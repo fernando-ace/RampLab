@@ -127,7 +127,7 @@ void ARampLabWorldActor::BeginPlay()
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
     AircraftWaitingMaterial = CreateMaterial(FLinearColor(0.76f, 0.80f, 0.84f));
     AircraftReadyMaterial = CreateMaterial(FLinearColor(0.025f, 0.24f, 0.055f));
-    FuelMaterial = CreateMaterial(FLinearColor(0.42f, 0.075f, 0.004f));
+    FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
     bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
@@ -356,7 +356,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
-        auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), CubeMesh);
+        auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), SphereMesh);
         Wings->SetActorScale3D(FVector(6.0f, 35.0f, 0.20f));
         Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         AircraftWingActors.Add(Aircraft.id.value(), Wings);
@@ -447,6 +447,9 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         if (!bFuel) {
             AddVehiclePart(TEXT("BaggageCartWheelL"), CylinderMesh, FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
             AddVehiclePart(TEXT("BaggageCartWheelR"), CylinderMesh, FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
+        } else {
+            AddVehiclePart(TEXT("FuelTankSafetyBandL"), CubeMesh, FVector(3.3f, 0.08f, 0.18f), FLinearColor(0.98f, 0.58f, 0.045f));
+            AddVehiclePart(TEXT("FuelTankSafetyBandR"), CubeMesh, FVector(3.3f, 0.08f, 0.18f), FLinearColor(0.98f, 0.58f, 0.045f));
         }
         VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
 
@@ -780,22 +783,36 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
 
         bool bPresentationServicePosition = false;
         TOptional<airside::Vec2> ServiceFacingTarget;
+        const airside::AircraftSnapshot* ServiceAircraft = nullptr;
         if (Vehicle.state == airside::VehicleState::Servicing && Vehicle.assigned_aircraft) {
-            const auto Aircraft = std::ranges::find(Snapshot.aircraft, *Vehicle.assigned_aircraft, &airside::AircraftSnapshot::id);
-            if (Aircraft != Snapshot.aircraft.end()) {
-                const auto Gate = std::ranges::find(Snapshot.gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
-                const airside::Vec2 Center = Aircraft->surface_position_m.value_or(
+            const auto Assigned = std::ranges::find(Snapshot.aircraft, *Vehicle.assigned_aircraft, &airside::AircraftSnapshot::id);
+            if (Assigned != Snapshot.aircraft.end()) ServiceAircraft = &*Assigned;
+        }
+        if (ServiceAircraft == nullptr) {
+            for (const auto& Candidate : Snapshot.aircraft) {
+                const auto ActiveTask = std::ranges::find_if(Candidate.services, [&Vehicle](const auto& Service) {
+                    return Service.type == Vehicle.type && Service.assigned_vehicle
+                        && *Service.assigned_vehicle == Vehicle.id && Service.started_at && !Service.completed_at;
+                });
+                if (ActiveTask != Candidate.services.end()) {
+                    ServiceAircraft = &Candidate;
+                    break;
+                }
+            }
+        }
+        if (ServiceAircraft != nullptr) {
+                const auto Gate = std::ranges::find(Snapshot.gates, ServiceAircraft->assigned_gate, &airside::GateSnapshot::id);
+                const airside::Vec2 Center = ServiceAircraft->surface_position_m.value_or(
                     Gate == Snapshot.gates.end() ? airside::Vec2{} : Gate->position_m);
-                const double Heading = Aircraft->surface_heading_rad;
+                const double Heading = ServiceAircraft->surface_heading_rad;
                 const double ForwardX = std::cos(Heading), ForwardY = std::sin(Heading);
                 const double SideX = -ForwardY, SideY = ForwardX;
                 const double Along = Vehicle.type == airside::ServiceType::Fueling ? 1.0 : -8.0;
-                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 9.0 : -7.0;
+                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 17.0 : -7.0;
                 PositionMeters = {Center.x_m + ForwardX * Along + SideX * Across,
                     Center.y_m + ForwardY * Along + SideY * Across};
                 ServiceFacingTarget = Center;
                 bPresentationServicePosition = true;
-            }
         }
 
         const double Heading = Vehicle.observed_heading_rad.value_or(0.0);
@@ -835,7 +852,15 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             Accessories[Wheel + 2]->SetActorLocation(RenderPosition + Smooth.RotateVector(FVector(Longitudinal, Lateral, -64.0f)));
             Accessories[Wheel + 2]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
         }
-        if (!bFuelVehicle) for (int32 Wheel = 0; Wheel < 2; ++Wheel) {
+        if (bFuelVehicle) {
+            for (int32 SideIndex = 0; SideIndex < 2; ++SideIndex) {
+                const int32 Index = SideIndex + 6;
+                if (!Accessories.IsValidIndex(Index) || !Accessories[Index]) continue;
+                const float Side = SideIndex == 0 ? -145.0f : 145.0f;
+                Accessories[Index]->SetActorLocation(RearOrTank + Smooth.RotateVector(FVector(0.0f, Side, 0.0f)));
+                Accessories[Index]->SetActorRotation(Smooth);
+            }
+        } else for (int32 Wheel = 0; Wheel < 2; ++Wheel) {
             const int32 Index = Wheel + 6;
             if (!Accessories.IsValidIndex(Index) || !Accessories[Index]) continue;
             const float Side = Wheel == 0 ? -85.0f : 85.0f;

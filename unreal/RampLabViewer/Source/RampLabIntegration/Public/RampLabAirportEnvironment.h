@@ -46,6 +46,8 @@ private:
 
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMesh> CubeMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> CylinderMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> ConeMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<ACesiumGeoreference> Georeference;
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;

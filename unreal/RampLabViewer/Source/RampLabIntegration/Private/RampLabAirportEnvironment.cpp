@@ -118,6 +118,10 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     RootComponent = SceneRoot;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     CubeMesh = Cube.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    CylinderMesh = Cylinder.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
+    ConeMesh = Cone.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -343,6 +347,60 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     return false;
                 };
+
+                // The fictional airport sits in a larger turf envelope. Add a
+                // restrained, static tree line beyond all simulator-authored
+                // surfaces to give the airport a readable boundary at overview
+                // distance. These instances have no collision or sim meaning.
+                const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
+                UInstancedStaticMeshComponent* TreeTrunks = NewObject<UInstancedStaticMeshComponent>(this, TEXT("DemoTreeTrunks"));
+                TreeTrunks->SetupAttachment(SceneRoot);
+                TreeTrunks->SetStaticMesh(CylinderMesh);
+                TreeTrunks->SetMobility(EComponentMobility::Static);
+                TreeTrunks->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                TreeTrunks->SetMaterial(0, TrunkMaterial);
+                TreeTrunks->RegisterComponent();
+                const FLinearColor CanopyColors[] = {
+                    FLinearColor(0.035f, 0.105f, 0.045f), FLinearColor(0.045f, 0.135f, 0.052f),
+                    FLinearColor(0.055f, 0.16f, 0.065f)};
+                UInstancedStaticMeshComponent* TreeCanopies[UE_ARRAY_COUNT(CanopyColors)]{};
+                for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
+                    TreeCanopies[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                        this, *FString::Printf(TEXT("DemoTreeCanopies_%d"), Variant));
+                    TreeCanopies[Variant]->SetupAttachment(SceneRoot);
+                    TreeCanopies[Variant]->SetStaticMesh(ConeMesh);
+                    TreeCanopies[Variant]->SetMobility(EComponentMobility::Static);
+                    TreeCanopies[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TreeCanopies[Variant]->SetMaterial(0, CreateMaterial(CanopyColors[Variant]));
+                    TreeCanopies[Variant]->RegisterComponent();
+                }
+                int32 TreeCount = 0;
+                auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeTrunks, TreeCanopies, &TreeCount](
+                    double X, double Y, uint32 Seed) {
+                    if (IsOnDesignSurface({X, Y})) return;
+                    uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
+                    Pattern ^= Pattern >> 16;
+                    const float TrunkHeight = 3.0f + static_cast<float>(Pattern % 140u) / 100.0f;
+                    const float CanopyHeight = 7.0f + static_cast<float>((Pattern >> 8) % 250u) / 100.0f;
+                    const float CanopyRadius = 2.5f + static_cast<float>((Pattern >> 16) % 120u) / 100.0f;
+                    const FVector Ground = ToLocal({X, Y});
+                    TreeTrunks->AddInstance(FTransform(FRotator::ZeroRotator,
+                        Ground + FVector(0.0f, 0.0f, TrunkHeight * 50.0f), FVector(0.22f, 0.22f, TrunkHeight)));
+                    const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(CanopyColors));
+                    TreeCanopies[Variant]->AddInstance(FTransform(FRotator(0.0f, static_cast<float>(Pattern % 360u), 0.0f),
+                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyHeight * 0.42f) * 100.0f),
+                        FVector(CanopyRadius, CanopyRadius, CanopyHeight)));
+                    ++TreeCount;
+                };
+                uint32 TreeSeed = 1;
+                for (double X = -700.0; X <= 700.0; X += 50.0) {
+                    AddTree(X, -230.0, TreeSeed++);
+                    AddTree(X, 620.0, TreeSeed++);
+                }
+                for (double Y = -180.0; Y <= 600.0; Y += 78.0) {
+                    AddTree(-850.0, Y, TreeSeed++);
+                    AddTree(850.0, Y, TreeSeed++);
+                }
 
                 // Break the broad concrete apron into restrained, irregularly
                 // tinted expansion panels. The layout is derived from the apron
@@ -665,10 +723,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
-                    ApronPanelCount, FencePosts->GetInstanceCount());
+                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount);
                 return;
             }
         }
