@@ -11,9 +11,10 @@
     "aab3449db809030537b64658c80447984fd0ce2f",
     "5f035b1894d4f8181e00a522689073c645c5eb02",
     "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
-    "16568e63321788fa3eeaf5ff6528a7ae336165a5"
+    "16568e63321788fa3eeaf5ff6528a7ae336165a5",
+    "87663eb18a545759fd95ebae2220ba383bebc880"
   ],
-  "source_head": "16568e63321788fa3eeaf5ff6528a7ae336165a5",
+  "source_head": "87663eb18a545759fd95ebae2220ba383bebc880",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -60,6 +61,22 @@
       "result": "Succeeded",
       "engine": "Unreal Engine 5.8.3",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "87663eb18a545759fd95ebae2220ba383bebc880",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-turf-detail-final.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "87663eb18a545759fd95ebae2220ba383bebc880",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-turf-detail-final.log"
     }
   ],
   "runtime": {
@@ -94,7 +111,14 @@
       "latest_apron_panel_iteration_fps_near_capture": 58.6,
       "latest_apron_panel_iteration_fps_after_capture": 57.0,
       "latest_apron_panel_iteration_max_frame_delta_seconds": 0.4,
-      "latest_apron_panel_iteration_frames_over_500ms": 0
+      "latest_apron_panel_iteration_frames_over_500ms": 0,
+      "latest_surface_material_overview_fps_before_capture": 55.6,
+      "latest_surface_material_overview_fps_after_capture": 55.3,
+      "latest_surface_material_overview_first_cold_sample_fps": 41.9,
+      "latest_surface_material_overview_max_frame_delta_seconds": 0.4,
+      "latest_surface_material_overview_frames_over_500ms": 0,
+      "latest_surface_material_overview_fps_min": 41.9,
+      "latest_surface_material_overview_fps_max": 57.8
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -199,12 +223,13 @@
       "Visual transformation bar: broad flat pavement, primitive aircraft/GSE and sparse infrastructure remain visible in reference captures."
     ],
     "performance_reference_capture": {
-      "status": "passed in the latest fresh Gate A1 reference capture",
-      "fps_near_capture": 59.2,
+      "status": "passed near the latest textured overview screenshot; first cold sample below target remains recorded",
+      "fps_near_capture": 55.6,
+      "fps_after_capture": 55.3,
       "max_frame_delta_seconds": 0.4,
       "frames_over_500ms": 0,
-      "runtime_log": "evidence/goal52/runtime-aircraft-active-service-task-correlated.log",
-      "note": "Lower cold-start and post-capture samples from other sessions remain recorded; the Goal 52 threshold applies to the reference capture."
+      "runtime_log": "evidence/goal52/runtime-overview-grass-blended-final.log",
+      "note": "The initial cold runtime sample was 41.9 FPS. The screenshot-window samples exceeded 45 FPS; this does not satisfy the separate visual transformation acceptance bar."
     }
   },
   "kauo_status": "DATA_BLOCKED",
@@ -346,6 +371,46 @@
     {
       "path": "evidence/goal52/runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log",
       "sha256": "1376bb5f598bbc81457c7639cbff1d459f59e556208bbf9289947b523f5d0286"
+    },
+    {
+      "path": "evidence/goal52/airport-textured-pavement-balanced-iteration.png",
+      "sha256": "21b5e1b7807d2914b7fbe2a54406e86802e3342ee8b4e216ba4b885daf28d315"
+    },
+    {
+      "path": "evidence/goal52/runtime-airport-textured-pavement-balanced-iteration.log",
+      "sha256": "6056843193bd84ff87c0620a7dde4490bedf17dd74d5dd843fd4f6519ae937af"
+    },
+    {
+      "path": "evidence/goal52/airport-textured-runway-iteration.png",
+      "sha256": "eaefb3fd02eb08de42f8575fc9c918e1bea56e12cc614520103aee3f4557d3e5"
+    },
+    {
+      "path": "evidence/goal52/runtime-airport-textured-runway-iteration.log",
+      "sha256": "1e5141684e5025fd5868d49324298713f0a07313bb64ef43e98122d98c23fa25"
+    },
+    {
+      "path": "evidence/goal52/overview-grass-blended-final.png",
+      "sha256": "017e0bcff558ef47b9e499fe788ce573d60b27a46b48857068bb92f1772f725e"
+    },
+    {
+      "path": "evidence/goal52/runtime-overview-grass-blended-final.log",
+      "sha256": "06aab585139c33c428f6758ed357ce1c2cd451f7da771a77197bd4a4374d4240"
+    },
+    {
+      "path": "evidence/goal52/overview-grass-surface-iteration.png",
+      "sha256": "f8668ce45f425bd6bacddaa92e323dcf19705b21670bdcfe60e4ae365c6d1553"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-turf-detail-final.log",
+      "sha256": "b6e9482ca8774e6a27ce411a2993328aff281a5fbfbb180d399d8233c0d1f832"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-turf-detail-final.log",
+      "sha256": "66e0f78520bb263ee05f6d73c72ba4528833fe0f9bd9bccc8219911403ba7c50"
+    },
+    {
+      "path": "evidence/goal52/runtime-surface-detail-material-authoring-final.log",
+      "sha256": "60039f3164a8612517a82ae9180d12e3ee7d9d16b19e07a9999873796bfdb006"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -419,7 +484,11 @@
       "apron-panel-randomized-iteration.png",
       "runtime-apron-panel-contrast-iteration.log",
       "runtime-apron-panel-randomized-iteration.log",
-      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log"
+      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log",
+      "airport-textured-pavement-balanced-iteration.png",
+      "airport-textured-runway-iteration.png",
+      "overview-grass-blended-final.png",
+      "overview-grass-surface-iteration.png"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar.",
     "sha256": {
@@ -454,7 +523,47 @@
       "apron-panel-randomized-iteration.png": "3a155215e199bb6690990a1457e63bea2ae04a0adbbcf3b4ff6306fc4136390c",
       "runtime-apron-panel-contrast-iteration.log": "a401e74c6a28a9923e043f0ea54b81d3fe6dfe6976f4d867b0498e0b673e5f1a",
       "runtime-apron-panel-randomized-iteration.log": "5e86cd58c8e9408fa5e02846bf8896ad353b8e0237748438570ba06b68c0b2a9",
-      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log": "1376bb5f598bbc81457c7639cbff1d459f59e556208bbf9289947b523f5d0286"
+      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log": "1376bb5f598bbc81457c7639cbff1d459f59e556208bbf9289947b523f5d0286",
+      "airport-textured-pavement-balanced-iteration.png": "21b5e1b7807d2914b7fbe2a54406e86802e3342ee8b4e216ba4b885daf28d315",
+      "airport-textured-runway-iteration.png": "eaefb3fd02eb08de42f8575fc9c918e1bea56e12cc614520103aee3f4557d3e5",
+      "overview-grass-blended-final.png": "017e0bcff558ef47b9e499fe788ce573d60b27a46b48857068bb92f1772f725e",
+      "overview-grass-surface-iteration.png": "f8668ce45f425bd6bacddaa92e323dcf19705b21670bdcfe60e4ae365c6d1553"
     }
+  },
+  "pavement_material_assets": {
+    "material": "unreal/RampLabViewer/Content/RampLab/Materials/M_AirportSurfacePbr.uasset",
+    "material_sha256": "2157106d581bd6ee36b926c61c4c26d988e1ada17518a5aca1c38e467374035d",
+    "authoring_script": "tools/goal52/create_airport_surface_material.py",
+    "textures": [
+      {
+        "name": "T_AirportConcrete",
+        "source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png",
+        "source_sha256": "00ae94fd6a49e14b076305355e1d41a887323297a32773b2bf5256114d6e5d96",
+        "asset_sha256": "de832724063d82494238c057cfa735d56b5b6b0ba7343752b4012d4304e54119"
+      },
+      {
+        "name": "T_AirportAsphalt",
+        "source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png",
+        "source_sha256": "68f470f6b8f2aa12bb23337f4ca7901a45fad2e3f3a775318b831c05b9f285fb",
+        "asset_sha256": "9460fbbbe9517addbf26afbbe9948d54a10c834e463d58dec8d7bca8710c286e"
+      },
+      {
+        "name": "T_AirportGrass",
+        "source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.png",
+        "source_sha256": "f7b9fb4bf9e093eae15673eb90cf3721eae26393b18fab8eed483541d60e52bc",
+        "asset_sha256": "ca891f7707637fec3a80537733e2f11a607482302c103a547c176123d0a2a58e"
+      }
+    ],
+    "provenance": "Generated specifically for this fictional synthetic scene with OpenAI image generation; no marketplace or third-party art assets imported."
+  },
+  "latest_surface_material_iteration": {
+    "source_commit": "87663eb18a545759fd95ebae2220ba383bebc880",
+    "capture": "evidence/goal52/overview-grass-blended-final.png",
+    "runtime_log": "evidence/goal52/runtime-overview-grass-blended-final.log",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "simulation_seconds": 44,
+    "resolution": "1280x800",
+    "result": "World-projected asphalt, concrete and low-strength turf texture are present. The overview remains visually plain and the full transformation bar is unmet."
   }
 }
