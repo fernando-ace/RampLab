@@ -6,7 +6,7 @@
 
 - Branch: `goal52-production-quality-airport-visuals`
 - Required base: `625e1a3918b065cf132c567d37f7303543a388ab`
-- Goal 52 source commits: `ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99`, `36f1a07b1d2b7faaeeb62e1f2360da69f72aae54`, `65f39cd3bd3941b2483ca55e691710e25ea0540c`, `aab3449db809030537b64658c80447984fd0ce2f`
+- Goal 52 source commits: `ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99`, `36f1a07b1d2b7faaeeb62e1f2360da69f72aae54`, `65f39cd3bd3941b2483ca55e691710e25ea0540c`, `aab3449db809030537b64658c80447984fd0ce2f`, `5f035b1894d4f8181e00a522689073c645c5eb02`
 - Worktree: `C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab`
 - The C++23 simulator remains authoritative for airport design, scenario timing, aircraft and vehicle identity, routes, services, and state. Unreal consumes simulator snapshots and derives presentation meshes from that data.
 - The simulator sources and `scenarios/ramplab_demo_airport.yaml` are unchanged from the base. No KAUO geometry or operational permissions were added.
@@ -17,7 +17,7 @@
 - Added procedural terminal and service-building detail, a non-colliding instanced perimeter fence, windsock, ramp light poles and static depot baggage carts. These are scene dressing only and do not enter the simulator entity roster.
 - Added a rounded procedural fuselage, instanced cabin windows, darker engine pods, cockpit glazing, accent fin/stripe, visible landing gear and service-vehicle cab, glass and wheel parts. Vehicle transforms remain snapshot-driven. The latest aircraft-window captures are retained as exploratory evidence; they confirm the window transform but still show the primitive silhouette and sparse apron, so they do not replace the canonical reference captures.
 - Added Operations, Gate A1 and Cinematic camera presets; tightened the synthetic airport overview. Existing Runway and Follow Aircraft presets are also captured.
-- Presentation mode hides entity labels and route topology by default. `-RampLabDebug` enables labels and route diagnostics at startup; F3 toggles the same mode in the viewer. The command-line debug and presentation captures are verified. A live F3 keypress was attempted in the interactive viewer, but its runtime log contains no `Visualization mode` transition event; this remains unverified. The probe is retained as non-canonical evidence.
+- Presentation mode hides entity labels and route topology by default. `-RampLabDebug` enables labels and route diagnostics at startup; F3 toggles the same mode in the viewer. The command-line debug and presentation captures are verified. A live focused runtime probe verified F3 toggling from presentation to debug and back; `runtime-f3-live-transition3.log` records both events. The earlier polling-based probe did not register a short key press, so the viewer now binds the key to an Unreal input event.
 - All airport surfaces and decoration use Unreal engine basic meshes and procedural material instances. No marketplace or external art assets were imported, so no third-party visual asset license was introduced.
 
 ## Geometry and simulator regression
@@ -45,7 +45,7 @@ Directly launching the un-packaged Development game executable did not enter a g
 
 ## Current visual limitations and remaining acceptance work
 
-The goal remains open. Current screenshots still show mostly flat gray pavement despite the new close-view apron joints; texture and roughness remain weak, distant markings faint, buildings and airport infrastructure sparse, and aircraft/GSE visibly primitive. The rounded fuselage and window instances improve the aircraft silhouette, but do not close that gap. Fresh Gate A1 telemetry measured 46.3 FPS shortly before the capture and 45.4 FPS afterward, with a 0.400-second maximum frame delta and no frames over 500 ms; a cinematic aircraft run measured 50.5 FPS before and 44.9 FPS after. Performance therefore remains near the threshold and varies by launch. The F3 transition remains unverified. The new aircraft iteration images are non-canonical; use the full capture set to assess the remaining visual gap.
+The goal remains open. Current screenshots still show mostly flat gray pavement despite the new close-view apron joints; texture and roughness remain weak, distant markings faint, buildings and airport infrastructure sparse, and aircraft/GSE visibly primitive. The rounded fuselage and window instances improve the aircraft silhouette, but do not close that gap. Fresh Gate A1 telemetry measured 46.3 FPS shortly before the capture and 45.4 FPS afterward, with a 0.400-second maximum frame delta and no frames over 500 ms; a cinematic aircraft run measured 50.5 FPS before and 44.9 FPS after. Performance therefore remains near the threshold and varies by launch. The live F3 transition is verified after replacing polling with an input event binding. The new aircraft iteration images are non-canonical; use the full capture set to assess the remaining visual gap.
 
 This is a fictional synthetic Demo Airport. **KAUO remains `DATA_BLOCKED`; no KAUO reconstruction or accuracy claim is made.**
 
