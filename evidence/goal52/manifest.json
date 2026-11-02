@@ -242,7 +242,7 @@
     },
     {
       "path": "evidence/goal52/runtime-f3-live-transition.log",
-      "sha256": "6e6c9e7558586784f618b705e540ba7faed1717f3cbf68970d73c7478727b539"
+      "sha256": "f7c1fc0ca17ed1dd09e3e7513911e6a98aed3dc15504ef5e901597782f90177e"
     }
   ],
   "non_canonical_iteration_artifacts": {
