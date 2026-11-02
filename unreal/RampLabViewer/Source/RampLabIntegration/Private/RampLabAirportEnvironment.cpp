@@ -407,8 +407,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // region bounds, uses four instanced batches, and has no physics
                 // representation or simulator-facing meaning.
                 const FLinearColor ApronPanelColors[] = {
-                    FLinearColor(0.178f, 0.183f, 0.168f), FLinearColor(0.181f, 0.186f, 0.171f),
-                    FLinearColor(0.184f, 0.188f, 0.173f), FLinearColor(0.179f, 0.184f, 0.169f)};
+                    FLinearColor(0.174f, 0.179f, 0.165f), FLinearColor(0.181f, 0.186f, 0.171f),
+                    FLinearColor(0.187f, 0.190f, 0.175f), FLinearColor(0.177f, 0.182f, 0.168f)};
                 UInstancedStaticMeshComponent* ApronPanelBatches[UE_ARRAY_COUNT(ApronPanelColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(ApronPanelColors); ++Variant) {
                     ApronPanelBatches[Variant] = NewObject<UInstancedStaticMeshComponent>(
@@ -421,8 +421,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     ApronPanelBatches[Variant]->RegisterComponent();
                 }
                 int32 ApronPanelCount = 0;
-                const double ApronPanelPitchXMeters = 12.0;
-                const double ApronPanelPitchYMeters = 8.0;
+                const double ApronPanelPitchXMeters = 8.0;
+                const double ApronPanelPitchYMeters = 6.0;
                 const double ApronJointWidthMeters = 0.02;
                 for (const auto& Region : Design.regions) {
                     if (Region.kind != "apron" || Region.footprint.size() < 3) continue;
@@ -448,7 +448,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 + static_cast<uint32>(PanelY) * 0xd8163841u;
                             Pattern = (Pattern ^ (Pattern >> 13)) * 0x85ebca6bu;
                             Pattern ^= Pattern >> 16;
-                            const int32 Variant = static_cast<int32>(Pattern % UE_ARRAY_COUNT(ApronPanelColors));
+                            const int32 Variant = static_cast<int32>((Pattern >> 28) % UE_ARRAY_COUNT(ApronPanelColors));
                             const double Z = 19.0 + FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
                             const FTransform Instance(FRotator::ZeroRotator,
                                 FVector(Center.x_m * 100.0, -Center.y_m * 100.0, Z),
