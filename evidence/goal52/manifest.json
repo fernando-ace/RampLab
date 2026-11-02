@@ -12,9 +12,10 @@
     "5f035b1894d4f8181e00a522689073c645c5eb02",
     "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
     "16568e63321788fa3eeaf5ff6528a7ae336165a5",
-    "87663eb18a545759fd95ebae2220ba383bebc880"
+    "87663eb18a545759fd95ebae2220ba383bebc880",
+    "77f04a25eebea237394771db67c914da566206e3"
   ],
-  "source_head": "87663eb18a545759fd95ebae2220ba383bebc880",
+  "source_head": "77f04a25eebea237394771db67c914da566206e3",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -77,6 +78,22 @@
       "source_commit": "87663eb18a545759fd95ebae2220ba383bebc880",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-turf-detail-final.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "77f04a25eebea237394771db67c914da566206e3",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-aircraft-model.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "77f04a25eebea237394771db67c914da566206e3",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-aircraft-model.log"
     }
   ],
   "runtime": {
@@ -118,7 +135,11 @@
       "latest_surface_material_overview_max_frame_delta_seconds": 0.4,
       "latest_surface_material_overview_frames_over_500ms": 0,
       "latest_surface_material_overview_fps_min": 41.9,
-      "latest_surface_material_overview_fps_max": 57.8
+      "latest_surface_material_overview_fps_max": 57.8,
+      "latest_regional_aircraft_fps_min": 52.4,
+      "latest_regional_aircraft_fps_max": 61.1,
+      "latest_regional_aircraft_max_frame_delta_seconds": 0.4,
+      "latest_regional_aircraft_frames_over_500ms": 0
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -214,6 +235,17 @@
         "simulation_seconds": 61,
         "purpose": "Close operational view showing restrained instanced apron panel joints with AX101 fueling active",
         "runtime_log": "evidence/goal52/runtime-active-service-panels2.log"
+      },
+      {
+        "id": "regional_aircraft_mesh_milestone",
+        "path": "evidence/goal52/aircraft-regional-jet-iteration.png",
+        "sha256": "987a06a7725be8517ccfd3ca25032505113d9446000573906457019ec3dc05d0",
+        "resolution": "1280x800",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 69,
+        "purpose": "Project-owned regional aircraft mesh at G1 during AX101 fueling; broad visual acceptance remains unmet",
+        "runtime_log": "evidence/goal52/runtime-aircraft-regional-jet-iteration_2.log"
       }
     ]
   },
@@ -411,6 +443,30 @@
     {
       "path": "evidence/goal52/runtime-surface-detail-material-authoring-final.log",
       "sha256": "60039f3164a8612517a82ae9180d12e3ee7d9d16b19e07a9999873796bfdb006"
+    },
+    {
+      "path": "evidence/goal52/aircraft-model-authoring.log",
+      "sha256": "2a2519ba9e90c03b5294e2a0eb1df186b70ec70d24fbd68ac4c9003e9be6e092"
+    },
+    {
+      "path": "evidence/goal52/aircraft-static-mesh-import.log",
+      "sha256": "9bf96b2340fccf5ce95d2b685d81b79309e443321d8be610d5938b1407e80547"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-aircraft-model.log",
+      "sha256": "ff23c59d36c6c441f777db6916e7b32a42ecc932c3226f4977a57dbed876a131"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-aircraft-model.log",
+      "sha256": "65a164396c3cf610deb16e452f8c20e86712cf1259b4da4fed496f09f74bb49b"
+    },
+    {
+      "path": "evidence/goal52/runtime-aircraft-regional-jet-iteration_2.log",
+      "sha256": "858181bb188001360f8b1cb4ce8a3d030fa5a6fdeef13d1d21f2bd4c9cf2f527"
+    },
+    {
+      "path": "evidence/goal52/aircraft-regional-jet-iteration.png",
+      "sha256": "987a06a7725be8517ccfd3ca25032505113d9446000573906457019ec3dc05d0"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -488,9 +544,21 @@
       "airport-textured-pavement-balanced-iteration.png",
       "airport-textured-runway-iteration.png",
       "overview-grass-blended-final.png",
-      "overview-grass-surface-iteration.png"
+      "overview-grass-surface-iteration.png",
+      "aircraft-regional-jet-follow-final.png",
+      "aircraft-regional-jet-follow-framing-iteration.png",
+      "aircraft-regional-jet-follow-iteration.png",
+      "aircraft-regional-jet-gate-a1-iteration.png",
+      "build-RampLabViewerEditor-regional-jet-framing.log",
+      "build-RampLabViewer-regional-jet-framing.log",
+      "runtime-aircraft-regional-jet-follow-final.log",
+      "runtime-aircraft-regional-jet-follow-framing-iteration.log",
+      "runtime-aircraft-regional-jet-follow-iteration.log",
+      "runtime-aircraft-regional-jet-gate-a1-iteration.log",
+      "runtime-aircraft-regional-jet-gate-a1-iteration_2.log",
+      "runtime-aircraft-regional-jet-iteration.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar.",
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
     "sha256": {
       "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
       "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
@@ -527,7 +595,19 @@
       "airport-textured-pavement-balanced-iteration.png": "21b5e1b7807d2914b7fbe2a54406e86802e3342ee8b4e216ba4b885daf28d315",
       "airport-textured-runway-iteration.png": "eaefb3fd02eb08de42f8575fc9c918e1bea56e12cc614520103aee3f4557d3e5",
       "overview-grass-blended-final.png": "017e0bcff558ef47b9e499fe788ce573d60b27a46b48857068bb92f1772f725e",
-      "overview-grass-surface-iteration.png": "f8668ce45f425bd6bacddaa92e323dcf19705b21670bdcfe60e4ae365c6d1553"
+      "overview-grass-surface-iteration.png": "f8668ce45f425bd6bacddaa92e323dcf19705b21670bdcfe60e4ae365c6d1553",
+      "aircraft-regional-jet-follow-final.png": "91a3a8d9c7a659f8faaae3d42469ccfdbaa679517f2fef134772b354f8097a51",
+      "aircraft-regional-jet-follow-framing-iteration.png": "663a62ae8c5d0b0f24b3a0e2af216bd4590e6e3935876019b75510d930709b7d",
+      "aircraft-regional-jet-follow-iteration.png": "57429cc5dbd8e3717d83d73b18365525845f470ced334c597d3c748dd380c9e0",
+      "aircraft-regional-jet-gate-a1-iteration.png": "2b88938ef7e11a83b70ae566ad857f2dca063c8e24b199a63b8c592710914d81",
+      "build-RampLabViewerEditor-regional-jet-framing.log": "16482eca9fd4662cbaff6805f8b062a5fb059088c19e35bc8e77fdfaeee78f29",
+      "build-RampLabViewer-regional-jet-framing.log": "d1fd28d2963d5681a3d21d9cd0a393498d31d54e5e9f7642aeddb2f0a471f332",
+      "runtime-aircraft-regional-jet-follow-final.log": "3efb7156cd70c4a5b066664d7f9293b341e6724feba74f96a093c89f4b5f8ca3",
+      "runtime-aircraft-regional-jet-follow-framing-iteration.log": "49635fa0667a30c9f7ecb0c5aee031c55089d5d9020148d8af97023e3c8859a9",
+      "runtime-aircraft-regional-jet-follow-iteration.log": "30dfb11ba2278d19f7e600290e1b6dcf7dfaf3bb3f0e0acbbc0a26e1c33c4e74",
+      "runtime-aircraft-regional-jet-gate-a1-iteration.log": "3d62956e791dcb5e47b74c897f1856b224e496a592355d43165e524177c9e85e",
+      "runtime-aircraft-regional-jet-gate-a1-iteration_2.log": "206a4cef5c408ff01c1d4e2ea353362af5d8375a1e6398405e8bd7818c630d6a",
+      "runtime-aircraft-regional-jet-iteration.log": "e8c79c0401edc9001a393c184b3842f49bf83795ebcdd4a57506a292ac5ff3ae"
     }
   },
   "pavement_material_assets": {
@@ -565,5 +645,46 @@
     "simulation_seconds": 44,
     "resolution": "1280x800",
     "result": "World-projected asphalt, concrete and low-strength turf texture are present. The overview remains visually plain and the full transformation bar is unmet."
+  },
+  "regional_aircraft_model": {
+    "source_commit": "77f04a25eebea237394771db67c914da566206e3",
+    "authoring_script": "tools/goal52/create_regional_jet.py",
+    "import_script": "tools/goal52/import_regional_jet.py",
+    "source_fbx": "tools/goal52/assets/SM_GenericRegionalJet.fbx",
+    "source_fbx_sha256": "71d5bdeea8bed8c0786c738b5d72fe04e46fd8c702634c3e0b82b08dc0a87917",
+    "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
+    "unreal_asset_sha256": "d45a94167a16d64fa2946bd975ed395bbd3a11f68b2ae89435181c6f2cddbd7e",
+    "dimensions_m": {
+      "length": 31.8,
+      "wingspan": 32.9,
+      "height": 7.35
+    },
+    "material_slots": [
+      "AircraftBodyPearl",
+      "AircraftGlassDeepBlue",
+      "AircraftLiveryNavy",
+      "AircraftEngineAluminum",
+      "AircraftTireRubber",
+      "AircraftLandingGear"
+    ],
+    "collision": "disabled",
+    "simulator_transform": "position and heading continue to be derived from aircraft snapshots",
+    "fallback": "original sphere representation remains available if the imported asset is unavailable",
+    "provenance": "Generic fictional aircraft authored from project-owned Blender geometry; no third-party mesh or airline livery."
+  },
+  "latest_aircraft_mesh_iteration": {
+    "source_commit": "77f04a25eebea237394771db67c914da566206e3",
+    "capture": "evidence/goal52/aircraft-regional-jet-iteration.png",
+    "runtime_log": "evidence/goal52/runtime-aircraft-regional-jet-iteration_2.log",
+    "camera": "Cinematic",
+    "mode": "presentation",
+    "simulation_seconds": 69,
+    "resolution": "1280x800",
+    "active_service": "AX101 Fueling at G1",
+    "fps_min": 52.4,
+    "fps_max": 61.1,
+    "maximum_frame_delta_seconds": 0.4,
+    "frames_over_500ms": 0,
+    "result": "The mesh improves aircraft silhouette and remains simulator-driven; GSE remains blocky and the overall scene remains below the visual acceptance bar."
   }
 }
