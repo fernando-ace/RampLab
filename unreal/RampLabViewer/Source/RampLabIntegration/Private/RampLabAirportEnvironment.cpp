@@ -307,7 +307,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     return FVector2D((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
                 };
 
-                AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(2800, 1900, 2), 0,
+                AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0,
                     CreateMaterial(FLinearColor(0.105f, 0.19f, 0.095f)));
                 AddBox(TEXT("DemoAirport_SouthApronVerge"), FVector(0, 37000, -2), FVector(1200, 70, 0.5), 0,
                     CreateMaterial(FLinearColor(0.20f, 0.28f, 0.14f)));
