@@ -344,6 +344,64 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     return false;
                 };
 
+                // Break the broad concrete apron into restrained, irregularly
+                // tinted expansion panels. The layout is derived from the apron
+                // region bounds, uses four instanced batches, and has no physics
+                // representation or simulator-facing meaning.
+                const FLinearColor ApronPanelColors[] = {
+                    FLinearColor(0.178f, 0.183f, 0.168f), FLinearColor(0.181f, 0.186f, 0.171f),
+                    FLinearColor(0.184f, 0.188f, 0.173f), FLinearColor(0.179f, 0.184f, 0.169f)};
+                UInstancedStaticMeshComponent* ApronPanelBatches[UE_ARRAY_COUNT(ApronPanelColors)]{};
+                for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(ApronPanelColors); ++Variant) {
+                    ApronPanelBatches[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                        this, *FString::Printf(TEXT("DemoApronPanelBatch_%d"), Variant));
+                    ApronPanelBatches[Variant]->SetupAttachment(SceneRoot);
+                    ApronPanelBatches[Variant]->SetStaticMesh(CubeMesh);
+                    ApronPanelBatches[Variant]->SetMobility(EComponentMobility::Static);
+                    ApronPanelBatches[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    ApronPanelBatches[Variant]->SetMaterial(0, CreateMaterial(ApronPanelColors[Variant]));
+                    ApronPanelBatches[Variant]->RegisterComponent();
+                }
+                int32 ApronPanelCount = 0;
+                const double ApronPanelPitchXMeters = 12.0;
+                const double ApronPanelPitchYMeters = 8.0;
+                const double ApronJointWidthMeters = 0.02;
+                for (const auto& Region : Design.regions) {
+                    if (Region.kind != "apron" || Region.footprint.size() < 3) continue;
+                    double MinX = Region.footprint.front().x_m, MaxX = MinX;
+                    double MinY = Region.footprint.front().y_m, MaxY = MinY;
+                    for (const auto& Point : Region.footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                        MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    const int32 CountY = FMath::CeilToInt((MaxY - MinY) / ApronPanelPitchYMeters);
+                    for (int32 PanelY = 0; PanelY < CountY; ++PanelY) {
+                        const double Y0 = MinY + PanelY * ApronPanelPitchYMeters;
+                        const double Height = FMath::Min(ApronPanelPitchYMeters, MaxY - Y0);
+                        const double RowOffset = (PanelY % 2 == 0) ? 0.0 : ApronPanelPitchXMeters * 0.5;
+                        const int32 CountX = FMath::CeilToInt((MaxX - MinX - RowOffset) / ApronPanelPitchXMeters);
+                        for (int32 PanelX = 0; PanelX < CountX; ++PanelX) {
+                            const double X0 = MinX + RowOffset + PanelX * ApronPanelPitchXMeters;
+                            const double Width = FMath::Min(ApronPanelPitchXMeters, MaxX - X0);
+                            if (Width <= 0.0 || Height <= 0.0) continue;
+                            const airside::Point2d Center{X0 + Width * 0.5, Y0 + Height * 0.5};
+                            if (!IsOnDesignSurface(Center)) continue;
+                            uint32 Pattern = static_cast<uint32>(PanelX) * 0x8da6b343u
+                                + static_cast<uint32>(PanelY) * 0xd8163841u;
+                            Pattern = (Pattern ^ (Pattern >> 13)) * 0x85ebca6bu;
+                            Pattern ^= Pattern >> 16;
+                            const int32 Variant = static_cast<int32>(Pattern % UE_ARRAY_COUNT(ApronPanelColors));
+                            const double Z = 19.0 + FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                            const FTransform Instance(FRotator::ZeroRotator,
+                                FVector(Center.x_m * 100.0, -Center.y_m * 100.0, Z),
+                                FVector(FMath::Max(0.1, Width - ApronJointWidthMeters),
+                                    FMath::Max(0.1, Height - ApronJointWidthMeters), 0.06));
+                            ApronPanelBatches[Variant]->AddInstance(Instance);
+                            ++ApronPanelCount;
+                        }
+                    }
+                }
+
                 TSet<FString> MarkedConnections;
                 for (const auto& Road : Snapshot->roads) {
                     const uint32 Low = FMath::Min(Road.source.value(), Road.destination.value());
@@ -607,9 +665,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d fence_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
-                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()), FencePosts->GetInstanceCount());
+                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
+                    ApronPanelCount, FencePosts->GetInstanceCount());
                 return;
             }
         }
