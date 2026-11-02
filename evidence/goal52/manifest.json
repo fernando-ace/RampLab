@@ -75,7 +75,7 @@
       "latest_apron_panels_fps": 57.0,
       "latest_apron_panels_max_frame_delta_seconds": 0.242
     },
-    "f3_runtime_transition": "not directly captured",
+    "f3_runtime_transition": "attempted in the interactive RampLab window; no Visualization mode transition event appeared in the runtime log, so the toggle remains unverified",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
   },
   "before_after": {
@@ -239,6 +239,10 @@
     {
       "path": "evidence/goal52/runtime-active-service-panels2.log",
       "sha256": "a86115e2cd3fa89e53064af8c14ccde05319190088c0891d0b85521b2f71e5d1"
+    },
+    {
+      "path": "evidence/goal52/runtime-f3-live-transition.log",
+      "sha256": "6e6c9e7558586784f618b705e540ba7faed1717f3cbf68970d73c7478727b539"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -278,7 +282,9 @@
       "runtime-runway.log",
       "runtime-taxiing-aircraft.log",
       "runway.png",
-      "taxiing-aircraft.png"
+      "taxiing-aircraft.png",
+      "f3-live-transition.png",
+      "runtime-f3-live-transition.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure."
   }

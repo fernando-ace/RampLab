@@ -17,7 +17,7 @@
 - Added procedural terminal and service-building detail, a non-colliding instanced perimeter fence, windsock, ramp light poles and static depot baggage carts. These are scene dressing only and do not enter the simulator entity roster.
 - Added aircraft cockpit/window bands, accent stripe, visible landing gear and service-vehicle cab, glass and wheel parts. Vehicle transforms remain snapshot-driven.
 - Added Operations, Gate A1 and Cinematic camera presets; tightened the synthetic airport overview. Existing Runway and Follow Aircraft presets are also captured.
-- Presentation mode hides entity labels and route topology by default. `-RampLabDebug` enables labels and route diagnostics at startup; F3 toggles the same mode in the viewer. The command-line debug and presentation captures are verified. A live F3 keypress transition has not been captured yet.
+- Presentation mode hides entity labels and route topology by default. `-RampLabDebug` enables labels and route diagnostics at startup; F3 toggles the same mode in the viewer. The command-line debug and presentation captures are verified. A live F3 keypress was attempted in the interactive viewer, but its runtime log contains no `Visualization mode` transition event; this remains unverified. The probe is retained as non-canonical evidence.
 - All airport surfaces and decoration use Unreal engine basic meshes and procedural material instances. No marketplace or external art assets were imported, so no third-party visual asset license was introduced.
 
 ## Geometry and simulator regression
