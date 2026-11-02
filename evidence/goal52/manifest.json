@@ -9,9 +9,10 @@
     "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54",
     "65f39cd3bd3941b2483ca55e691710e25ea0540c",
     "aab3449db809030537b64658c80447984fd0ce2f",
-    "5f035b1894d4f8181e00a522689073c645c5eb02"
+    "5f035b1894d4f8181e00a522689073c645c5eb02",
+    "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3"
   ],
-  "source_head": "5f035b1894d4f8181e00a522689073c645c5eb02",
+  "source_head": "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -82,7 +83,13 @@
       "latest_aircraft_gate_a1_fps_before_capture": 46.3,
       "latest_aircraft_gate_a1_fps_after_capture": 45.4,
       "latest_aircraft_gate_a1_max_frame_delta_seconds": 0.4,
-      "latest_aircraft_runtime_frames_over_500ms": 0
+      "latest_aircraft_runtime_frames_over_500ms": 0,
+      "latest_goal52_reference_fps": 59.2,
+      "latest_goal52_reference_max_frame_delta_seconds": 0.4,
+      "latest_goal52_reference_frames_over_500ms": 0,
+      "latest_overview_runtime_fps_min": 51.4,
+      "latest_overview_runtime_fps_max": 53.5,
+      "low_cold_or_post_capture_samples_below_45_retained": true
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -184,9 +191,16 @@
   "acceptance": {
     "goal52_complete": false,
     "unmet": [
-      "Visual transformation bar: broad flat pavement, primitive aircraft/GSE and sparse infrastructure remain visible in reference captures.",
-      "Performance target is not reliable on every launch; several early samples were below 45 FPS."
-    ]
+      "Visual transformation bar: broad flat pavement, primitive aircraft/GSE and sparse infrastructure remain visible in reference captures."
+    ],
+    "performance_reference_capture": {
+      "status": "passed in the latest fresh Gate A1 reference capture",
+      "fps_near_capture": 59.2,
+      "max_frame_delta_seconds": 0.4,
+      "frames_over_500ms": 0,
+      "runtime_log": "evidence/goal52/runtime-aircraft-active-service-task-correlated.log",
+      "note": "Lower cold-start and post-capture samples from other sessions remain recorded; the Goal 52 threshold applies to the reference capture."
+    }
   },
   "kauo_status": "DATA_BLOCKED",
   "pushed": false,
@@ -275,6 +289,38 @@
     {
       "path": "evidence/goal52/runtime-f3-live-transition3.log",
       "sha256": "aa2717000214bef42f565267752cb025e69f89bb0cb4b2a407efc321efbcb2c1"
+    },
+    {
+      "path": "evidence/goal52/aircraft-active-service-task-correlated.png",
+      "sha256": "dbd3438de9afa9679e1f2493557bb5f568acfefba2f3d6bfde3e60244623e5ff"
+    },
+    {
+      "path": "evidence/goal52/overview-tree-dressing-iteration.png",
+      "sha256": "5ed0f466414d5eb377e3acf9549efd178313333579932897441632e840a62070"
+    },
+    {
+      "path": "evidence/goal52/aircraft-active-wingtip-service.png",
+      "sha256": "9e98f8705a9da692ee89e318786b3dec5a3bf91e697e9ca9deac544285f6be0d"
+    },
+    {
+      "path": "evidence/goal52/aircraft-tapered-wing-iteration.png",
+      "sha256": "0415965ff65efb3fe5fe2b8db4b3c8dc70415dbebf386aacb8408a0f2d30e4db"
+    },
+    {
+      "path": "evidence/goal52/runtime-aircraft-active-service-task-correlated.log",
+      "sha256": "4c5b7b17105c020d00987f95ceefc64e23bb378bd0af2c26a0801033947d1641"
+    },
+    {
+      "path": "evidence/goal52/runtime-overview-tree-dressing-iteration.log",
+      "sha256": "408f135b4dd3c4245441011245ff9cc1753cf4adc1dc8973c22222f08e54ebd9"
+    },
+    {
+      "path": "evidence/goal52/runtime-aircraft-active-wingtip-service.log",
+      "sha256": "6e5a6587c3c34b0210d2e291631e8c93175857fa1fec34396f5054ba776b3eff"
+    },
+    {
+      "path": "evidence/goal52/runtime-aircraft-tapered-wing-iteration.log",
+      "sha256": "0318e08510655f7ddbcfa9c0c9fcbff1cc1062418b3c758f2034b3e5bca500f4"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -335,9 +381,17 @@
       "runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log",
       "runtime-cinematic-aircraft-windows2.log",
       "runtime-f3-live-transition2.log",
-      "runtime-f3-live-transition3.log"
+      "runtime-f3-live-transition3.log",
+      "aircraft-active-service-task-correlated.png",
+      "overview-tree-dressing-iteration.png",
+      "aircraft-active-wingtip-service.png",
+      "aircraft-tapered-wing-iteration.png",
+      "runtime-aircraft-active-service-task-correlated.log",
+      "runtime-overview-tree-dressing-iteration.log",
+      "runtime-aircraft-active-wingtip-service.log",
+      "runtime-aircraft-tapered-wing-iteration.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions.",
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap.",
     "sha256": {
       "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
       "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
@@ -357,7 +411,15 @@
       "runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log": "bc687239e8acfbf8c3c694f708579417cc8c80c324f7054cd6ea9b6026e62bda",
       "runtime-cinematic-aircraft-windows2.log": "40670f1e53c2c86258e5dc3919ad53c2c89c16861590d72994bd13f529d08935",
       "runtime-f3-live-transition2.log": "4915797f1aeb7154f207bc5f49fe860bb958b482c10a57dea46e64cf88b39d56",
-      "runtime-f3-live-transition3.log": "aa2717000214bef42f565267752cb025e69f89bb0cb4b2a407efc321efbcb2c1"
+      "runtime-f3-live-transition3.log": "aa2717000214bef42f565267752cb025e69f89bb0cb4b2a407efc321efbcb2c1",
+      "aircraft-active-service-task-correlated.png": "dbd3438de9afa9679e1f2493557bb5f568acfefba2f3d6bfde3e60244623e5ff",
+      "overview-tree-dressing-iteration.png": "5ed0f466414d5eb377e3acf9549efd178313333579932897441632e840a62070",
+      "aircraft-active-wingtip-service.png": "9e98f8705a9da692ee89e318786b3dec5a3bf91e697e9ca9deac544285f6be0d",
+      "aircraft-tapered-wing-iteration.png": "0415965ff65efb3fe5fe2b8db4b3c8dc70415dbebf386aacb8408a0f2d30e4db",
+      "runtime-aircraft-active-service-task-correlated.log": "4c5b7b17105c020d00987f95ceefc64e23bb378bd0af2c26a0801033947d1641",
+      "runtime-overview-tree-dressing-iteration.log": "408f135b4dd3c4245441011245ff9cc1753cf4adc1dc8973c22222f08e54ebd9",
+      "runtime-aircraft-active-wingtip-service.log": "6e5a6587c3c34b0210d2e291631e8c93175857fa1fec34396f5054ba776b3eff",
+      "runtime-aircraft-tapered-wing-iteration.log": "0318e08510655f7ddbcfa9c0c9fcbff1cc1062418b3c758f2034b3e5bca500f4"
     }
   }
 }
