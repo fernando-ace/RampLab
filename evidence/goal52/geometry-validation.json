@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "airport": "RampLab Demo Airport",
+  "fictional": true,
+  "source": "scenarios/ramplab_demo_airport.yaml",
+  "source_sha256": "DD7B945686295F32E963E1E33D3DBAC2F22B26E3E0636CB30BC6F48E0163F31C",
+  "coordinate_transform": {
+    "source_units": "meters",
+    "target_units": "Unreal centimeters",
+    "x_axis": "east",
+    "y_axis": "north",
+    "z_axis": "up",
+    "mapping": "(x, y, z) -> (100*x, -100*y, 100*z)",
+    "cesium_used": false
+  },
+  "runways": [
+    {
+      "id": "RWY09_27",
+      "designation": "09/27",
+      "threshold_09_m": [-700, 0],
+      "threshold_27_m": [700, 0],
+      "threshold_09_unreal_cm": [-70000, 0, 0],
+      "threshold_27_unreal_cm": [70000, 0, 0],
+      "length_m": 1400,
+      "width_m": 30,
+      "projected_length_cm": 140000,
+      "projected_width_cm": 3000
+    }
+  ],
+  "surface_regions": [
+    {"id": "RUNWAY_PAVEMENT", "kind": "runway", "bounds_m": [-700, -15, 700, 15]},
+    {"id": "TAXIWAY_A", "kind": "taxiway", "bounds_m": [-600, 91, 600, 109], "centerline_y_m": 100, "width_m": 18},
+    {"id": "APRON", "kind": "apron", "bounds_m": [-500, 180, 500, 320]},
+    {"id": "SERVICE_ROAD", "kind": "service_road", "bounds_m": [-600, 426.5, 600, 433.5], "centerline_y_m": 430, "width_m": 7}
+  ],
+  "stands": [
+    {"id": "A1", "center_m": [-400, 270], "unreal_cm": [-40000, -27000, 0]},
+    {"id": "A2", "center_m": [-200, 270], "unreal_cm": [-20000, -27000, 0]},
+    {"id": "A3", "center_m": [0, 270], "unreal_cm": [0, -27000, 0]},
+    {"id": "A4", "center_m": [200, 270], "unreal_cm": [20000, -27000, 0]},
+    {"id": "A5", "center_m": [400, 270], "unreal_cm": [40000, -27000, 0]}
+  ],
+  "validation_basis": [
+    "Goal 50 loader and geometry tests in the fresh 232-test Release CTest run",
+    "VisualizationTest.ConvertsMetersWithOneCentralTransform",
+    "DemoAirportTest.LoaderKeepsFictionalGeometryAndOperationalMetadata",
+    "Runtime reports four design-derived surface regions, five stands, four support areas, and one runway"
+  ],
+  "visual_offsets": {
+    "runway_shoulders_m": 6,
+    "markings_and_fixture_vertical_offsets_cm": "documented at call sites; presentation only",
+    "operational_geometry_changed": false
+  },
+  "static_decoration_collision": false,
+  "kauo_geometry_used": false
+}

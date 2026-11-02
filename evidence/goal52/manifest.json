@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "goal": "RampLab Goal 52",
+  "status": "IN_PROGRESS",
+  "branch": "goal52-production-quality-airport-visuals",
+  "base_commit": "625e1a3918b065cf132c567d37f7303543a388ab",
+  "source_commits": [
+    "ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99",
+    "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54"
+  ],
+  "source_head": "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario": {
+    "path": "scenarios/ramplab_demo_airport.yaml",
+    "sha256": "DD7B945686295F32E963E1E33D3DBAC2F22B26E3E0636CB30BC6F48E0163F31C"
+  },
+  "simulation_regression": {
+    "release_ctest_passed": 232,
+    "release_ctest_failed": 0,
+    "seed": 50,
+    "simulated_duration_seconds": 12747,
+    "completed_turnarounds": 5,
+    "total_turnarounds": 5,
+    "arrivals": 2,
+    "departures": 5,
+    "mobile_requests_completed": 30,
+    "mobile_requests_total": 30,
+    "failed_objectives": 0,
+    "unresolved_requests": 0,
+    "collisions": 0,
+    "deadlock_count": 0,
+    "safety_failures": 0,
+    "deterministic_replay": "passed in Release CTest"
+  },
+  "geometry": {
+    "evidence": "evidence/goal52/geometry-validation.json",
+    "runway": "RWY09_27",
+    "runway_dimensions_m": "1400 x 30",
+    "stands": 5,
+    "service_road_layout_validated": true,
+    "coordinate_mapping": "(x,y,z) meters -> (100x,-100y,100z) Unreal cm",
+    "static_decoration_collision": false,
+    "kauo_geometry_used": false
+  },
+  "unreal_builds": [
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload"
+    }
+  ],
+  "runtime": {
+    "host_resolution": "1600x900 window",
+    "verified_route": "UnrealEditor.exe -game",
+    "performance_samples": {
+      "active_gse_fps": 52.9,
+      "cinematic_fps": 52.4,
+      "presentation_fps": 55.9,
+      "warm_runtime_fps_min": 51.1,
+      "warm_runtime_fps_max": 56.8,
+      "warm_runtime_max_frame_delta_seconds": 0.311,
+      "reference_max_frame_delta_seconds": 0.355,
+      "frames_over_500ms": 0,
+      "lowest_early_sample_fps": 29.7,
+      "all_launches_meet_45_fps_target": false
+    },
+    "f3_runtime_transition": "not directly captured",
+    "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
+  },
+  "before_after": {
+    "goal51_baseline_path": "evidence/goal51/hero-turnaround.png",
+    "goal51_baseline_sha256": "31675CD35D980BB55684244FEA913B4E0B1E9AB8B66345BEBC3D5841E0BB96A9",
+    "captures": [
+      {
+        "id": "airport_overview",
+        "path": "evidence/goal52/overview-final2.png",
+        "sha256": "84962fd25c67d7e3d141e12d2c20fecbcc7fe644614240d9d47aac82a5d1bdfd",
+        "resolution": "1280x800",
+        "camera": "Airport Overview",
+        "mode": "presentation",
+        "simulation_seconds": 23,
+        "purpose": "Whole synthetic airport layout",
+        "runtime_log": "evidence/goal52/runtime-overview-final2.log"
+      },
+      {
+        "id": "aircraft_active_gse",
+        "path": "evidence/goal52/active-service-final.png",
+        "sha256": "947701d3d7a3dc4c74a1e8bbe257e1b0abca88fa969205be1c27b00e92243e3e",
+        "resolution": "1280x800",
+        "camera": "Gate A1",
+        "mode": "presentation",
+        "simulation_seconds": 62,
+        "purpose": "AX101 fueling active beside G1, verified in runtime log",
+        "runtime_log": "evidence/goal52/runtime-active-service-final.log"
+      },
+      {
+        "id": "aircraft_taxi_transition",
+        "path": "evidence/goal52/taxiing-final2.png",
+        "sha256": "9ad82bbd9ac1096fb3d297d5cd28e786fc4d921bc2ad4883487115ee6add62f6",
+        "resolution": "1280x800",
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "simulation_seconds": 420,
+        "purpose": "AX101 pushback/taxi transition; route assignment appears in runtime log",
+        "runtime_log": "evidence/goal52/runtime-taxiing-final2.log"
+      },
+      {
+        "id": "runway_taxiway",
+        "path": "evidence/goal52/runway-final.png",
+        "sha256": "365a30b641f37b79d1123df68708b7573c3ec83e665421935826ef9209b55914",
+        "resolution": "1280x800",
+        "camera": "Runway",
+        "mode": "presentation",
+        "simulation_seconds": 22,
+        "purpose": "Runway, taxiway and apron surfaces",
+        "runtime_log": "evidence/goal52/runtime-runway-final.log"
+      },
+      {
+        "id": "cinematic",
+        "path": "evidence/goal52/presentation-final2.png",
+        "sha256": "acce08a7c9a0d99528feb8ff477b2820ed34a2dffaf1c55345e9c418e19df059",
+        "resolution": "1280x800",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 62,
+        "purpose": "Low-angle active GSE/cinematic framing",
+        "runtime_log": "evidence/goal52/runtime-presentation-final2.log"
+      },
+      {
+        "id": "debug_mode",
+        "path": "evidence/goal52/debug-final2.png",
+        "sha256": "5d4eb378e5f126f8d25044a534c838f2c8efbc07aa5638c6a95cd2b460f59e44",
+        "resolution": "1280x800",
+        "camera": "Cinematic",
+        "mode": "debug via -RampLabDebug",
+        "simulation_seconds": 61,
+        "purpose": "Labels and route diagnostics visible",
+        "runtime_log": "evidence/goal52/runtime-debug-final2.log"
+      },
+      {
+        "id": "presentation_mode",
+        "path": "evidence/goal52/presentation-final2.png",
+        "sha256": "acce08a7c9a0d99528feb8ff477b2820ed34a2dffaf1c55345e9c418e19df059",
+        "resolution": "1280x800",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 62,
+        "purpose": "Equivalent clean presentation composition",
+        "runtime_log": "evidence/goal52/runtime-presentation-final2.log"
+      }
+    ]
+  },
+  "acceptance": {
+    "goal52_complete": false,
+    "unmet": [
+      "Visual transformation bar: broad flat pavement, primitive aircraft/GSE and sparse infrastructure remain visible in reference captures.",
+      "Performance target is not reliable on every launch; several early samples were below 45 FPS.",
+      "Live F3 mode transition was not captured."
+    ]
+  },
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false,
+  "evidence_artifacts": [
+    {
+      "path": "evidence/goal52/runtime-overview-final2.log",
+      "sha256": "d0810e1d3d8327e1b6f96f4288a55e0e5596e0e60b82c3824ceae46a32924671"
+    },
+    {
+      "path": "evidence/goal52/runtime-active-service-final.log",
+      "sha256": "911761f4bfee2e2069fd0e787480a2bd72f1198158f0bb7c5dfba75c45618c20"
+    },
+    {
+      "path": "evidence/goal52/runtime-taxiing-final2.log",
+      "sha256": "f3c01330f3197a7e6ae604c024098121467b1ebe784ac933b0096a4036b6adc0"
+    },
+    {
+      "path": "evidence/goal52/runtime-runway-final.log",
+      "sha256": "1a3a0ed1e9fc0e3ff8063cd485fb853f095383c110b1f2c3dc9d17842aee3284"
+    },
+    {
+      "path": "evidence/goal52/runtime-presentation-final2.log",
+      "sha256": "cb17a268352464bb6c174f48e939c51991a3b583667c785bb404a9703bea642f"
+    },
+    {
+      "path": "evidence/goal52/runtime-debug-final2.log",
+      "sha256": "ee246e0c0231f4b4b256ffabc4733519a8d1676a0373d414d2441b94b2e323f2"
+    },
+    {
+      "path": "evidence/goal52/runtime-presentation-final2.log",
+      "sha256": "cb17a268352464bb6c174f48e939c51991a3b583667c785bb404a9703bea642f"
+    },
+    {
+      "path": "evidence/goal52/runtime-performance-final.log",
+      "sha256": "3dd42824e0edccafdede033da2329d412e459e58e301e9531763cd8c69db62ed"
+    },
+    {
+      "path": "evidence/goal52/runtime-final-overview.log",
+      "sha256": "0c6322ae07c41c50f8ed984debfc450553ce62c92247119f3ac972f4a1d151a2"
+    },
+    {
+      "path": "evidence/goal52/simulator-ctest.log",
+      "sha256": "4862407fbdee40e47e04e237470aa19b0fdb5dd3822f2cea034becd19d7719f0"
+    },
+    {
+      "path": "evidence/goal52/simulator-events.jsonl",
+      "sha256": "119dee87e12abba739f97a6233ecfd33ccf019c1dd02452fa25960c5ed84c0e6"
+    },
+    {
+      "path": "evidence/goal52/simulator-metrics.json",
+      "sha256": "15f236211e85ab3384bc3799c54b58684563d2f4566ba28a9963315cfa160c3a"
+    },
+    {
+      "path": "evidence/goal52/geometry-validation.json",
+      "sha256": "dbb29681b860481f00f166d8037bedfe6d7b528888ea23b5c7d0c27e4a90d1d2"
+    }
+  ],
+  "non_canonical_iteration_artifacts": {
+    "files": [
+      "aircraft-active-gse.png",
+      "aircraft-active-service.png",
+      "apron-service.png",
+      "cinematic-final.png",
+      "cinematic.png",
+      "debug-final-latest.png",
+      "debug-final.png",
+      "debug-mode.png",
+      "operations.png",
+      "overview-final.png",
+      "overview-sky.png",
+      "overview.png",
+      "presentation-final.png",
+      "presentation-mode.png",
+      "reference-final.png",
+      "runtime-aircraft-active-gse.log",
+      "runtime-aircraft-active-service.log",
+      "runtime-apron-service.log",
+      "runtime-cinematic-final.log",
+      "runtime-cinematic.log",
+      "runtime-debug-final-latest.log",
+      "runtime-debug-final.log",
+      "runtime-debug-mode.log",
+      "runtime-operations.log",
+      "runtime-overview-backup-2026.11.02-18.26.39.log",
+      "runtime-overview-final.log",
+      "runtime-overview-sky.log",
+      "runtime-overview.log",
+      "runtime-presentation-final-good.log",
+      "runtime-presentation-final.log",
+      "runtime-presentation-mode.log",
+      "runtime-reference-final.log",
+      "runtime-runway.log",
+      "runtime-taxiing-aircraft.log",
+      "runway.png",
+      "taxiing-aircraft.png"
+    ],
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure."
+  }
+}
