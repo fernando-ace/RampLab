@@ -10,6 +10,7 @@
 #include "CesiumIonServer.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/Engine.h"
@@ -154,23 +155,35 @@ void ARampLabAirportEnvironment::BeginPlay()
                 if (auto* GameInstance = World->GetGameInstance()) {
                     if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
                         Subsystem->SetCameraPreset(ScreenshotCameraPreset);
-                        if (const auto* Snapshot = Subsystem->GetSnapshot()) {
-                            FString AircraftStates;
-                            for (const auto& Aircraft : Snapshot->aircraft) {
-                                if (!AircraftStates.IsEmpty()) AircraftStates += TEXT(",");
-                                AircraftStates += FString::Printf(TEXT("%s:%d@G%u"),
-                                    UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), static_cast<int32>(Aircraft.state),
-                                    Aircraft.assigned_gate.value());
-                            }
-                            UE_LOG(LogRampLab, Display, TEXT("Goal 51 screenshot state: simulation_seconds=%lld aircraft=[%s]"),
-                                Subsystem->GetPlaybackTime().count(), *AircraftStates);
-                        }
                     }
                 }
                 FTimerHandle CaptureTimer;
                 World->GetTimerManager().SetTimer(CaptureTimer, FTimerDelegate::CreateLambda([ScreenshotPath]() {
+                    if (auto* CaptureWorld = GEngine == nullptr ? nullptr : GEngine->GetCurrentPlayWorld()) {
+                        if (auto* GameInstance = CaptureWorld->GetGameInstance()) {
+                            if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
+                                if (const auto* Snapshot = Subsystem->GetSnapshot()) {
+                                    FString AircraftStates;
+                                    for (const auto& Aircraft : Snapshot->aircraft) {
+                                        if (!AircraftStates.IsEmpty()) AircraftStates += TEXT(",");
+                                        AircraftStates += FString::Printf(TEXT("%s:%d@G%u"),
+                                            UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), static_cast<int32>(Aircraft.state),
+                                            Aircraft.assigned_gate.value());
+                                    }
+                                    FString VehicleStates;
+                                    for (const auto& Vehicle : Snapshot->vehicles) {
+                                        if (!VehicleStates.IsEmpty()) VehicleStates += TEXT(",");
+                                        VehicleStates += FString::Printf(TEXT("%u:%d"), Vehicle.id.value(), static_cast<int32>(Vehicle.state));
+                                    }
+                                    UE_LOG(LogRampLab, Display,
+                                        TEXT("Goal 52 screenshot state: simulation_seconds=%lld aircraft=[%s] vehicles=[%s]"),
+                                        Subsystem->GetPlaybackTime().count(), *AircraftStates, *VehicleStates);
+                                }
+                            }
+                        }
+                    }
                     FScreenshotRequest::RequestScreenshot(ScreenshotPath, false, false);
-                    UE_LOG(LogRampLab, Display, TEXT("Requested delayed KAUO validation screenshot: %s"), *ScreenshotPath);
+                    UE_LOG(LogRampLab, Display, TEXT("Requested Goal 52 reference screenshot: %s"), *ScreenshotPath);
                 }), 2.0f, false);
             }
         }), static_cast<float>(ScreenshotDelaySeconds), false);
@@ -258,9 +271,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // The basic-shape material is lit in linear space. Keep the base values
     // deliberately restrained so automatic exposure does not wash the overlay
     // out against darker aerial imagery.
-    auto* RunwayMaterial = CreateMaterial(FLinearColor(0.055f, 0.062f, 0.067f));
-    auto* Taxiway = CreateMaterial(FLinearColor(0.075f, 0.082f, 0.078f));
-    auto* Apron = CreateMaterial(FLinearColor(0.12f, 0.13f, 0.13f));
+    auto* RunwayMaterial = CreateMaterial(FLinearColor(0.055f, 0.063f, 0.071f));
+    auto* Taxiway = CreateMaterial(FLinearColor(0.095f, 0.105f, 0.091f));
+    auto* Apron = CreateMaterial(FLinearColor(0.18f, 0.185f, 0.17f));
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
@@ -503,7 +516,78 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddBox(TEXT("DemoTerminalGlazing"), Location + FVector(0, -Size.Y * 0.42, 40.0),
                             FVector(Size.X * 0.82, 0.6, Size.Z * 0.30), 0.0f,
                             CreateMaterial(FLinearColor(0.18f, 0.34f, 0.39f)));
+                        const auto Mullion = CreateMaterial(FLinearColor(0.075f, 0.13f, 0.15f));
+                        for (int32 Window = -5; Window <= 5; ++Window)
+                            AddBox(FString::Printf(TEXT("DemoTerminalMullion_%d"), Window),
+                                Location + FVector(Window * Size.X * 0.073, -Size.Y * 0.425, 40.0),
+                                FVector(0.32, 0.8, Size.Z * 0.31), 0.0f, Mullion);
+                        AddBox(TEXT("DemoTerminalCanopy"), Location + FVector(0.0, -Size.Y * 0.53, 78.0),
+                            FVector(Size.X * 0.89, 3.8, 0.42), 0.0f, CreateMaterial(FLinearColor(0.16f, 0.22f, 0.23f)));
+                    } else {
+                        // Repeated narrow door ribs and a high-contrast service door
+                        // give the fictional depot and maintenance sheds scale cues.
+                        const auto Door = CreateMaterial(FLinearColor(0.12f, 0.18f, 0.20f));
+                        const int32 DoorCount = Area.kind == "maintenance_overflow" ? 4 : 2;
+                        for (int32 DoorIndex = 0; DoorIndex < DoorCount; ++DoorIndex) {
+                            const double X = (DoorIndex - (DoorCount - 1) * 0.5) * Size.X * 0.22;
+                            AddBox(FString::Printf(TEXT("DemoServiceDoor_%s_%d"), *Id, DoorIndex),
+                                Location + FVector(X, -Size.Y * 0.51, Size.Z * 0.12),
+                                FVector(Size.X * 0.19, 0.36, Size.Z * 0.69), 0.0f, Door);
+                            for (int32 Rib = 1; Rib < 5; ++Rib)
+                                AddBox(FString::Printf(TEXT("DemoServiceDoorRib_%s_%d_%d"), *Id, DoorIndex, Rib),
+                                    Location + FVector(X, -Size.Y * 0.516, Size.Z * (-0.18 + Rib * 0.13)),
+                                    FVector(Size.X * 0.18, 0.18, 0.12), 0.0f, BuildingRoof);
+                        }
+                        AddBox(TEXT("DemoBuildingGutter_") + Id,
+                            Location + FVector(0.0, -Size.Y * 0.49, Size.Z * 0.56),
+                            FVector(Size.X * 0.94, 0.35, 0.28), 0.0f, BuildingRoof);
                     }
+                }
+
+                // Static airport dressing is deliberately clear of every
+                // simulator-authored movement surface and has no collision.
+                const auto FenceMaterial = CreateMaterial(FLinearColor(0.19f, 0.23f, 0.22f));
+                const auto FenceShadow = CreateMaterial(FLinearColor(0.10f, 0.14f, 0.14f));
+                auto* FencePosts = NewObject<UInstancedStaticMeshComponent>(this, TEXT("DemoPerimeterFencePosts"));
+                FencePosts->SetupAttachment(SceneRoot);
+                FencePosts->SetStaticMesh(CubeMesh);
+                FencePosts->SetMobility(EComponentMobility::Static);
+                FencePosts->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                FencePosts->SetMaterial(0, FenceMaterial);
+                FencePosts->RegisterComponent();
+                for (const double X : {-760.0, 760.0}) {
+                    for (double Y = -42.0; Y < 590.0; Y += 8.0) {
+                        const FVector PostLocation = ToLocal({X, Y}, 0.0) + FVector(0, 0, 110);
+                        FencePosts->AddInstance(FTransform(FRotator::ZeroRotator, PostLocation, FVector(0.12, 0.12, 2.2)));
+                    }
+                    AddBox(FString::Printf(TEXT("DemoPerimeterRailLow_%d"), static_cast<int32>(X)),
+                        ToLocal({X, 274.0}, 0.0) + FVector(0, 0, 60), FVector(0.08, 6.3, 0.08), 0.0f, FenceShadow);
+                    AddBox(FString::Printf(TEXT("DemoPerimeterRailHigh_%d"), static_cast<int32>(X)),
+                        ToLocal({X, 274.0}, 0.0) + FVector(0, 0, 165), FVector(0.08, 6.3, 0.08), 0.0f, FenceMaterial);
+                }
+
+                // A windsock and segmented mast provide a recognizable human
+                // scale landmark beside the runway without implying extra traffic.
+                const FVector SockBase = ToLocal({-670.0, 68.0}, 0.0);
+                const auto SockOrange = CreateMaterial(FLinearColor(0.88f, 0.19f, 0.045f));
+                AddBox(TEXT("DemoWindsockPole"), SockBase + FVector(0, 0, 420), FVector(0.22, 0.22, 8.4), 0.0f, FenceMaterial);
+                AddBox(TEXT("DemoWindsockBoom"), SockBase + FVector(430, 0, 820), FVector(8.6, 0.16, 0.16), 0.0f, FenceMaterial);
+                for (int32 Band = 0; Band < 5; ++Band)
+                    AddBox(FString::Printf(TEXT("DemoWindsockBand_%d"), Band), SockBase + FVector(900 + Band * 125, 0, 820),
+                        FVector(2.3, 0.82, 0.16), 0.0f, Band % 2 == 0 ? SockOrange : Marking);
+
+                // Equipment parked inside the simulator-authored depot pad is
+                // static scenery; it never joins the operational entity roster.
+                const auto ParkedBlue = CreateMaterial(FLinearColor(0.025f, 0.16f, 0.23f));
+                const auto Tire = CreateMaterial(FLinearColor(0.025f, 0.028f, 0.029f));
+                for (int32 Cart = 0; Cart < 3; ++Cart) {
+                    const FVector CartPosition = ToLocal({-625.0 + Cart * 19.0, 422.0}, 0.0) + FVector(0, 0, 75);
+                    AddBox(FString::Printf(TEXT("DemoParkedBaggageCart_%d"), Cart), CartPosition,
+                        FVector(6.2, 2.4, 1.1), 0.0f, ParkedBlue);
+                    AddBox(FString::Printf(TEXT("DemoParkedCartWheelL_%d"), Cart), CartPosition + FVector(0, -112, -42),
+                        FVector(0.68, 0.24, 0.68), 0.0f, Tire);
+                    AddBox(FString::Printf(TEXT("DemoParkedCartWheelR_%d"), Cart), CartPosition + FVector(0, 112, -42),
+                        FVector(0.68, 0.24, 0.68), 0.0f, Tire);
                 }
                 const auto PoleMaterial = CreateMaterial(FLinearColor(0.19f, 0.21f, 0.20f));
                 const auto LampMaterial = CreateMaterial(FLinearColor(0.72f, 0.62f, 0.40f));
@@ -523,9 +607,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d; local meters at 100 cm/m"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d fence_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
-                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()));
+                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()), FencePosts->GetInstanceCount());
                 return;
             }
         }

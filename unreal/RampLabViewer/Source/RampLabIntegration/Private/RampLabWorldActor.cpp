@@ -118,11 +118,14 @@ void ARampLabWorldActor::BeginPlay()
     ObstacleMaterial = CreateMaterial(FLinearColor(0.62f, 0.045f, 0.025f));
     AircraftMaterial = CreateMaterial(FLinearColor(0.72f, 0.77f, 0.82f));
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
+    AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
+    AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
     AircraftWaitingMaterial = CreateMaterial(FLinearColor(0.76f, 0.80f, 0.84f));
     AircraftReadyMaterial = CreateMaterial(FLinearColor(0.025f, 0.24f, 0.055f));
     FuelMaterial = CreateMaterial(FLinearColor(0.42f, 0.075f, 0.004f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
+    bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     ApplyCameraPreset(bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
@@ -270,7 +273,7 @@ void ARampLabWorldActor::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult
 void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapshot)
 {
     const bool bDemoAirport = Snapshot.airport_design.has_value() && Snapshot.airport_design->name == "RampLab Demo Airport";
-    const bool bShowRoutes = FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
+    const bool bShowRoutes = bDebugVisualization || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
     for (const auto& Road : Snapshot.roads) {
         if (bDemoAirport && !bShowRoutes) continue;
         if (RoadMeshes.Contains(Road.id.value())) continue;
@@ -361,6 +364,14 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         for (int32 Strut = 0; Strut < 3; ++Strut) {
             auto* GearStrut = AddAircraftPart(TEXT("AircraftLandingStrut"), CubeMesh, FVector(0.14f, 0.14f, Strut == 2 ? 3.0f : 3.4f));
             GearStrut->GetStaticMeshComponent()->SetMaterial(0, AircraftGearMaterial);
+        }
+        for (int32 Side = 0; Side < 2; ++Side) {
+            auto* CockpitGlass = AddAircraftPart(TEXT("AircraftCockpitGlass"), CubeMesh, FVector(1.8f, 0.2f, 0.65f));
+            CockpitGlass->GetStaticMeshComponent()->SetMaterial(0, AircraftGlassMaterial);
+            auto* CabinGlass = AddAircraftPart(TEXT("AircraftCabinWindowBand"), CubeMesh, FVector(6.2f, 0.16f, 0.32f));
+            CabinGlass->GetStaticMeshComponent()->SetMaterial(0, AircraftGlassMaterial);
+            auto* Livery = AddAircraftPart(TEXT("AircraftLiveryStripe"), CubeMesh, FVector(12.0f, 0.07f, 0.12f));
+            Livery->GetStaticMeshComponent()->SetMaterial(0, AircraftAccentMaterial);
         }
         AircraftDetailActors.Add(Aircraft.id.value(), MoveTemp(Details));
 
@@ -607,7 +618,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         Wings->SetActorHiddenInGame(!bVisible);
         TArray<AStaticMeshActor*>& Details = AircraftDetailActors.FindOrAdd(Aircraft.id.value());
         for (auto& DetailPart : Details) if (DetailPart) DetailPart->SetActorHiddenInGame(!bVisible);
-        Label->SetVisibility(bVisible);
+        Label->SetVisibility(bVisible && bDebugVisualization);
         if (!bVisible) continue;
 
         const auto Gate = std::ranges::find(Snapshot.gates, Aircraft.assigned_gate, &airside::GateSnapshot::id);
@@ -652,12 +663,18 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         SetAircraftPart(9, PlanRotation.RotateVector(FVector(MainGearLeft.X, MainGearLeft.Y, -238.0f)), PlanRotation);
         SetAircraftPart(10, PlanRotation.RotateVector(FVector(MainGearRight.X, MainGearRight.Y, -238.0f)), PlanRotation);
         SetAircraftPart(11, PlanRotation.RotateVector(FVector(NoseGear.X, NoseGear.Y, -265.0f)), PlanRotation);
+        for (int32 Side = 0; Side < 2; ++Side) {
+            const float SideSign = Side == 0 ? -1.0f : 1.0f;
+            SetAircraftPart(12 + Side, PlanRotation.RotateVector(FVector(1260.0f, SideSign * 164.0f, 76.0f)), PlanRotation);
+            SetAircraftPart(14 + Side, PlanRotation.RotateVector(FVector(-180.0f, SideSign * 164.0f, 38.0f)), PlanRotation);
+            SetAircraftPart(16 + Side, PlanRotation.RotateVector(FVector(-80.0f, SideSign * 164.0f, -42.0f)), PlanRotation);
+        }
         Label->SetWorldLocation(Position + FVector(0.0f, 0.0f, 1350.0f));
         const FString SurfaceState = Aircraft.surface_state.empty() ? AircraftStateText(Aircraft.state)
             : UTF8_TO_TCHAR(Aircraft.surface_state.c_str());
         Label->SetText(FText::FromString(FString::Printf(TEXT("%s  /  %s"),
             UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), *SurfaceState)));
-        if (Aircraft.surface_route.size() > 1 && FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"))) {
+        if (Aircraft.surface_route.size() > 1 && (bDebugVisualization || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes")))) {
             const FColor RouteColor = Aircraft.surface_state == "WaitingForTraffic" ? FColor::Yellow : FColor::Cyan;
             for (std::size_t RouteIndex = 1; RouteIndex < Aircraft.surface_route.size(); ++RouteIndex) {
                 const auto FromNode = std::ranges::find(Snapshot.road_nodes, Aircraft.surface_route[RouteIndex - 1], &airside::RoadNodeSnapshot::id);
@@ -671,7 +688,13 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             : (Aircraft.state == airside::AircraftState::WaitingForServices ? AircraftWaitingMaterial : AircraftMaterial);
         Actor->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
         Wings->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
-        for (auto& DetailPart : Details) if (DetailPart) DetailPart->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
+        for (int32 PartIndex = 0; PartIndex < Details.Num(); ++PartIndex) {
+            if (!Details[PartIndex]) continue;
+            auto* PartMaterial = PartIndex >= 6 && PartIndex < 12 ? AircraftGearMaterial.Get()
+                : PartIndex < 6 ? StateMaterial
+                : PartIndex == 16 || PartIndex == 17 ? AircraftAccentMaterial.Get() : AircraftGlassMaterial.Get();
+            Details[PartIndex]->GetStaticMeshComponent()->SetMaterial(0, PartMaterial);
+        }
     }
 
     const auto* GameInstance = GetGameInstance();
@@ -814,6 +837,7 @@ UTextRenderComponent* ARampLabWorldActor::CreateLabel(const FString& Prefix, uin
     Label->SetWorldSize(190.0f);
     Label->SetTextRenderColor(FColor::White);
     Label->SetWorldRotation(FRotator(0.0f, 0.0f, 0.0f));
+    Label->SetVisibility(bDebugVisualization);
     Label->RegisterComponent();
     return Label;
 }
@@ -923,6 +947,15 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     }
 
     if (auto* Controller = GetWorld()->GetFirstPlayerController()) {
+        const bool bDebugKeyDown = Controller->IsInputKeyDown(EKeys::F3);
+        if (bDebugKeyDown && !bDebugToggleWasDown) {
+            bDebugVisualization = !bDebugVisualization;
+            ClearTopology();
+            bTopologyBuilt = false;
+            UE_LOG(LogRampLab, Display, TEXT("Visualization mode: %s (F3 toggles)"),
+                bDebugVisualization ? TEXT("DEBUG") : TEXT("PRESENTATION"));
+        }
+        bDebugToggleWasDown = bDebugKeyDown;
         const float Move = 18000.0f * DeltaSeconds;
         const FVector Forward = FRotationMatrix(FRotator(0.0f, CameraYaw, 0.0f)).GetUnitAxis(EAxis::X);
         const FVector Right = FRotationMatrix(FRotator(0.0f, CameraYaw, 0.0f)).GetUnitAxis(EAxis::Y);
@@ -945,15 +978,21 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
-        CameraFocus = ToWorld({0.0, 150.0}, 0.0f); CameraDistance = 184000.0f; CameraYaw = -36.0f; CameraPitch = -66.0f;
+        CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 132000.0f; CameraYaw = -36.0f; CameraPitch = -52.0f;
     } else if (bDemoAirport && Preset == TEXT("Apron")) {
         CameraFocus = ToWorld({0.0, 380.0}, 0.0f); CameraDistance = 100000.0f; CameraYaw = -27.0f; CameraPitch = -57.0f;
     } else if (bDemoAirport && (Preset == TEXT("Ramp") || Preset == TEXT("Ramp Level"))) {
         CameraFocus = ToWorld({300.0, 270.0}, 350.0f); CameraDistance = 35000.0f; CameraYaw = -22.0f; CameraPitch = -53.0f;
+    } else if (bDemoAirport && Preset == TEXT("Operations")) {
+        CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
+    } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
+        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 13000.0f; CameraYaw = -30.0f; CameraPitch = -8.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 154000.0f; CameraYaw = -90.0f; CameraPitch = -76.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {
         CameraFocus = ToWorld({-200.0, 270.0}, 0.0f); CameraDistance = 26000.0f; CameraYaw = -30.0f; CameraPitch = -42.0f;
+    } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
+        CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 20000.0f; CameraYaw = -35.0f; CameraPitch = -48.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {

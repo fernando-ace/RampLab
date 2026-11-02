@@ -65,6 +65,8 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GateOccupiedMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftGearMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftGlassMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftAccentMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftWaitingMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftReadyMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FuelMaterial;
@@ -98,6 +100,8 @@ private:
     uint32 TopologyGeneration{0};
     uint32 MirrorActorSerial{0};
     bool bCaptureRun{false};
+    bool bDebugVisualization{false};
+    bool bDebugToggleWasDown{false};
     int32 CaptureStage{0};
     float CaptureExitCountdown{-1.0f};
     int32 DemoCameraStage{-1};
