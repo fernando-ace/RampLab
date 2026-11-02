@@ -8,6 +8,7 @@
 
 #include "Components/SceneComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/InputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -133,6 +134,20 @@ void ARampLabWorldActor::BeginPlay()
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     ApplyCameraPreset(bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
+    if (auto* Controller = GetWorld()->GetFirstPlayerController()) {
+        EnableInput(Controller);
+        if (InputComponent != nullptr)
+            InputComponent->BindKey(EKeys::F3, IE_Pressed, this, &ARampLabWorldActor::ToggleDebugVisualization);
+    }
+}
+
+void ARampLabWorldActor::ToggleDebugVisualization()
+{
+    bDebugVisualization = !bDebugVisualization;
+    ClearTopology();
+    bTopologyBuilt = false;
+    UE_LOG(LogRampLab, Display, TEXT("Visualization mode: %s (F3 toggles)"),
+        bDebugVisualization ? TEXT("DEBUG") : TEXT("PRESENTATION"));
 }
 
 void ARampLabWorldActor::Tick(float DeltaSeconds)
@@ -980,15 +995,6 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     }
 
     if (auto* Controller = GetWorld()->GetFirstPlayerController()) {
-        const bool bDebugKeyDown = Controller->IsInputKeyDown(EKeys::F3);
-        if (bDebugKeyDown && !bDebugToggleWasDown) {
-            bDebugVisualization = !bDebugVisualization;
-            ClearTopology();
-            bTopologyBuilt = false;
-            UE_LOG(LogRampLab, Display, TEXT("Visualization mode: %s (F3 toggles)"),
-                bDebugVisualization ? TEXT("DEBUG") : TEXT("PRESENTATION"));
-        }
-        bDebugToggleWasDown = bDebugKeyDown;
         const float Move = 18000.0f * DeltaSeconds;
         const FVector Forward = FRotationMatrix(FRotator(0.0f, CameraYaw, 0.0f)).GetUnitAxis(EAxis::X);
         const FVector Right = FRotationMatrix(FRotator(0.0f, CameraYaw, 0.0f)).GetUnitAxis(EAxis::Y);

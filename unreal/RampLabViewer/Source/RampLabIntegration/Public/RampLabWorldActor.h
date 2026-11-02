@@ -40,6 +40,7 @@ private:
     void BuildAutonomyTopology(const airside::autonomy::AutonomySnapshot& Snapshot);
     void ReconcileAutonomy(const airside::autonomy::AutonomySnapshot& Snapshot);
     void ReconcileFleet(const std::vector<airside::autonomy::FleetVehicleSnapshot>& Snapshots);
+    void ToggleDebugVisualization();
     void MaybeCapture();
     void UpdateCamera(float DeltaSeconds);
     void ApplyCameraPreset(const FString& Preset);
@@ -105,7 +106,6 @@ private:
     uint32 MirrorActorSerial{0};
     bool bCaptureRun{false};
     bool bDebugVisualization{false};
-    bool bDebugToggleWasDown{false};
     int32 CaptureStage{0};
     float CaptureExitCountdown{-1.0f};
     int32 DemoCameraStage{-1};
