@@ -7,6 +7,7 @@
 #include "airside/integration/visualization.hpp"
 
 #include "Components/SceneComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -96,6 +97,8 @@ ARampLabWorldActor::ARampLabWorldActor()
     CylinderMesh = Cylinder.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
     ConeMesh = Cone.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -116,7 +119,8 @@ void ARampLabWorldActor::BeginPlay()
     AutonomyMaterial = CreateMaterial(FLinearColor(0.92f, 0.37f, 0.035f));
     GnssMaterial = CreateMaterial(FLinearColor(0.02f, 0.76f, 0.94f));
     ObstacleMaterial = CreateMaterial(FLinearColor(0.62f, 0.045f, 0.025f));
-    AircraftMaterial = CreateMaterial(FLinearColor(0.72f, 0.77f, 0.82f));
+    AircraftMaterial = CreateMaterial(FLinearColor(0.82f, 0.85f, 0.86f));
+    AircraftEngineMaterial = CreateMaterial(FLinearColor(0.20f, 0.24f, 0.27f));
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
     AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
@@ -332,14 +336,13 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
 
     for (const auto& Aircraft : Snapshot.aircraft) {
         if (AircraftActors.Contains(Aircraft.id.value())) continue;
-        auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(), CylinderMesh);
-        Actor->SetActorScale3D(FVector(3.2f, 3.2f, 34.0f));
-        Actor->SetActorRotation(FRotator(90.0f, 0.0f, 0.0f));
+        auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(), SphereMesh);
+        Actor->SetActorScale3D(FVector(31.0f, 3.35f, 3.35f));
         Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
         auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), CubeMesh);
-        Wings->SetActorScale3D(FVector(6.2f, 35.0f, 0.22f));
+        Wings->SetActorScale3D(FVector(6.0f, 35.0f, 0.20f));
         Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         AircraftWingActors.Add(Aircraft.id.value(), Wings);
 
@@ -353,8 +356,8 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         };
         AddAircraftPart(TEXT("AircraftTailplane"), CubeMesh, FVector(4.5f, 11.5f, 0.18f));
         AddAircraftPart(TEXT("AircraftFin"), ConeMesh, FVector(1.5f, 0.38f, 2.2f));
-        AddAircraftPart(TEXT("AircraftEngineL"), CylinderMesh, FVector(0.72f, 0.72f, 4.5f));
-        AddAircraftPart(TEXT("AircraftEngineR"), CylinderMesh, FVector(0.72f, 0.72f, 4.5f));
+        AddAircraftPart(TEXT("AircraftEngineL"), CylinderMesh, FVector(1.60f, 1.60f, 4.2f));
+        AddAircraftPart(TEXT("AircraftEngineR"), CylinderMesh, FVector(1.60f, 1.60f, 4.2f));
         AddAircraftPart(TEXT("AircraftNose"), ConeMesh, FVector(1.15f, 1.15f, 3.8f));
         AddAircraftPart(TEXT("AircraftTailCone"), ConeMesh, FVector(1.05f, 1.05f, 2.4f));
         for (int32 Gear = 0; Gear < 3; ++Gear) {
@@ -368,12 +371,32 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         for (int32 Side = 0; Side < 2; ++Side) {
             auto* CockpitGlass = AddAircraftPart(TEXT("AircraftCockpitGlass"), CubeMesh, FVector(1.8f, 0.2f, 0.65f));
             CockpitGlass->GetStaticMeshComponent()->SetMaterial(0, AircraftGlassMaterial);
-            auto* CabinGlass = AddAircraftPart(TEXT("AircraftCabinWindowBand"), CubeMesh, FVector(6.2f, 0.16f, 0.32f));
-            CabinGlass->GetStaticMeshComponent()->SetMaterial(0, AircraftGlassMaterial);
             auto* Livery = AddAircraftPart(TEXT("AircraftLiveryStripe"), CubeMesh, FVector(12.0f, 0.07f, 0.12f));
             Livery->GetStaticMeshComponent()->SetMaterial(0, AircraftAccentMaterial);
         }
+        if (Details.IsValidIndex(1)) Details[1]->GetStaticMeshComponent()->SetMaterial(0, AircraftAccentMaterial);
+        for (int32 Engine = 2; Engine <= 3 && Details.IsValidIndex(Engine); ++Engine)
+            Details[Engine]->GetStaticMeshComponent()->SetMaterial(0, AircraftEngineMaterial);
         AircraftDetailActors.Add(Aircraft.id.value(), MoveTemp(Details));
+
+        auto* CabinWindows = NewObject<UInstancedStaticMeshComponent>(this,
+            *FString::Printf(TEXT("AircraftCabinWindows_%u_G%u"), Aircraft.id.value(), TopologyGeneration));
+        CabinWindows->SetupAttachment(SceneRoot);
+        CabinWindows->SetStaticMesh(CubeMesh);
+        CabinWindows->SetMobility(EComponentMobility::Movable);
+        CabinWindows->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        CabinWindows->SetMaterial(0, AircraftGlassMaterial);
+        CabinWindows->RegisterComponent();
+        for (int32 Side = 0; Side < 2; ++Side) {
+            const float SideSign = Side == 0 ? -1.0f : 1.0f;
+            for (int32 Window = 0; Window < 10; ++Window) {
+                const float Longitudinal = 1100.0f - Window * 210.0f;
+                const FVector LocalOffset(Longitudinal, SideSign * 152.0f, 68.0f);
+                CabinWindows->AddInstance(FTransform(FRotator::ZeroRotator, LocalOffset,
+                    FVector(0.32f, 0.08f, 0.28f)));
+            }
+        }
+        AircraftCabinWindows.Add(Aircraft.id.value(), CabinWindows);
 
         auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
         Label->SetText(FText::FromString(UTF8_TO_TCHAR(Aircraft.flight_number.c_str())));
@@ -436,6 +459,7 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : GateActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->Destroy();
+    for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : AircraftDetailActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
@@ -452,6 +476,7 @@ void ARampLabWorldActor::ClearTopology()
     GateActors.Empty();
     AircraftActors.Empty();
     AircraftWingActors.Empty();
+    AircraftCabinWindows.Empty();
     AircraftDetailActors.Empty();
     VehicleActors.Empty();
     VehicleDetailActors.Empty();
@@ -474,6 +499,7 @@ void ARampLabWorldActor::BuildAutonomyTopology(const airside::autonomy::Autonomy
 {
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
+    for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->SetHiddenInGame(true);
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : AircraftLabels) if (Pair.Value) Pair.Value->SetVisibility(false);
@@ -612,10 +638,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         AStaticMeshActor* Actor = AircraftActors.FindRef(Aircraft.id.value()).Get();
         AStaticMeshActor* Wings = AircraftWingActors.FindRef(Aircraft.id.value()).Get();
         UTextRenderComponent* Label = AircraftLabels.FindRef(Aircraft.id.value()).Get();
-        if (Actor == nullptr || Wings == nullptr || Label == nullptr) continue;
+        UInstancedStaticMeshComponent* CabinWindows = AircraftCabinWindows.FindRef(Aircraft.id.value()).Get();
+        if (Actor == nullptr || Wings == nullptr || Label == nullptr || CabinWindows == nullptr) continue;
         const bool bVisible = Aircraft.state != airside::AircraftState::Scheduled && Aircraft.state != airside::AircraftState::Departed;
         Actor->SetActorHiddenInGame(!bVisible);
         Wings->SetActorHiddenInGame(!bVisible);
+        CabinWindows->SetHiddenInGame(!bVisible);
         TArray<AStaticMeshActor*>& Details = AircraftDetailActors.FindOrAdd(Aircraft.id.value());
         for (auto& DetailPart : Details) if (DetailPart) DetailPart->SetActorHiddenInGame(!bVisible);
         Label->SetVisibility(bVisible && bDebugVisualization);
@@ -632,7 +660,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const FVector WorldForward = ToWorld(HeadingPoint) - ToWorld(StandPosition);
         const float WorldYaw = FMath::RadiansToDegrees(FMath::Atan2(WorldForward.Y, WorldForward.X));
         const FRotator PlanRotation(0.0f, WorldYaw, 0.0f);
-        const FRotator FuselageTarget(90.0f, WorldYaw, 0.0f);
+        const FRotator FuselageTarget = PlanRotation;
         const FVector Position = (Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate")
             ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, DeltaSeconds, 4.0f) : TargetPosition;
         const FRotator FuselageRotation = FMath::RInterpTo(Actor->GetActorRotation(), FuselageTarget, DeltaSeconds, 4.0f);
@@ -640,6 +668,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
         Actor->SetActorRotation(FuselageRotation);
         Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, DeltaSeconds, 4.0f));
+        CabinWindows->SetWorldTransform(FTransform(FuselageRotation, Position, FVector::OneVector));
         auto SetAircraftPart = [&Details, &Position, DeltaSeconds](int32 Index, FVector Offset, FRotator Rotation) {
             if (Details.IsValidIndex(Index) && Details[Index]) {
                 Details[Index]->SetActorLocation(Position + Offset);
@@ -650,8 +679,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         SetAircraftPart(0, TailOffset + FVector(0.0f, 0.0f, -30.0f), PlanRotation);
         SetAircraftPart(1, TailOffset + FVector(0.0f, 0.0f, 180.0f), PlanRotation);
         const FRotator EngineRotation(90.0f, WorldYaw, 0.0f);
-        SetAircraftPart(2, PlanRotation.RotateVector(FVector(170.0f, -570.0f, -65.0f)), EngineRotation);
-        SetAircraftPart(3, PlanRotation.RotateVector(FVector(170.0f, 570.0f, -65.0f)), EngineRotation);
+        constexpr float EngineX = 170.0f;
+        constexpr float EngineOffsetY = 690.0f;
+        constexpr float EngineOffsetZ = -195.0f;
+        SetAircraftPart(2, PlanRotation.RotateVector(FVector(EngineX, -EngineOffsetY, EngineOffsetZ)), EngineRotation);
+        SetAircraftPart(3, PlanRotation.RotateVector(FVector(EngineX, EngineOffsetY, EngineOffsetZ)), EngineRotation);
         SetAircraftPart(4, PlanRotation.RotateVector(FVector(1580.0f, 0.0f, 0.0f)), EngineRotation);
         SetAircraftPart(5, PlanRotation.RotateVector(FVector(-1580.0f, 0.0f, 0.0f)), FRotator(90.0f, WorldYaw + 180.0f, 0.0f));
         const FVector MainGearLeft(-180.0f, -300.0f, -408.0f);
@@ -666,8 +698,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         for (int32 Side = 0; Side < 2; ++Side) {
             const float SideSign = Side == 0 ? -1.0f : 1.0f;
             SetAircraftPart(12 + Side, PlanRotation.RotateVector(FVector(1260.0f, SideSign * 164.0f, 76.0f)), PlanRotation);
-            SetAircraftPart(14 + Side, PlanRotation.RotateVector(FVector(-180.0f, SideSign * 164.0f, 38.0f)), PlanRotation);
-            SetAircraftPart(16 + Side, PlanRotation.RotateVector(FVector(-80.0f, SideSign * 164.0f, -42.0f)), PlanRotation);
+            SetAircraftPart(14 + Side, PlanRotation.RotateVector(FVector(-80.0f, SideSign * 164.0f, -42.0f)), PlanRotation);
         }
         Label->SetWorldLocation(Position + FVector(0.0f, 0.0f, 1350.0f));
         const FString SurfaceState = Aircraft.surface_state.empty() ? AircraftStateText(Aircraft.state)
@@ -690,9 +721,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         Wings->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
         for (int32 PartIndex = 0; PartIndex < Details.Num(); ++PartIndex) {
             if (!Details[PartIndex]) continue;
-            auto* PartMaterial = PartIndex >= 6 && PartIndex < 12 ? AircraftGearMaterial.Get()
-                : PartIndex < 6 ? StateMaterial
-                : PartIndex == 16 || PartIndex == 17 ? AircraftAccentMaterial.Get() : AircraftGlassMaterial.Get();
+            UMaterialInterface* PartMaterial = StateMaterial;
+            if (PartIndex >= 6 && PartIndex < 12) PartMaterial = AircraftGearMaterial.Get();
+            else if (PartIndex == 1 || PartIndex == 13 || PartIndex == 15) PartMaterial = AircraftAccentMaterial.Get();
+            else if (PartIndex == 2 || PartIndex == 3) PartMaterial = AircraftEngineMaterial.Get();
+            else if (PartIndex == 12 || PartIndex == 14) PartMaterial = AircraftGlassMaterial.Get();
             Details[PartIndex]->GetStaticMeshComponent()->SetMaterial(0, PartMaterial);
         }
     }

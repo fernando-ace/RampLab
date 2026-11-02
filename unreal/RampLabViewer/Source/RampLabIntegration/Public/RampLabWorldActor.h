@@ -14,6 +14,7 @@ class UCameraComponent;
 class USceneComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
+class UInstancedStaticMeshComponent;
 class UTextRenderComponent;
 class AStaticMeshActor;
 class URampLabLidarSensorComponent;
@@ -53,6 +54,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> CubeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> CylinderMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> ConeMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadOpenMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadClosedMaterial;
@@ -64,6 +66,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GateOpenMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> GateOccupiedMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftEngineMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftGearMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftGlassMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftAccentMaterial;
@@ -87,6 +90,7 @@ private:
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> GateActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> AircraftActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> AircraftWingActors;
+    UPROPERTY() TMap<uint32, TObjectPtr<UInstancedStaticMeshComponent>> AircraftCabinWindows;
     TMap<uint32, TArray<AStaticMeshActor*>> AircraftDetailActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleDetailActors;
