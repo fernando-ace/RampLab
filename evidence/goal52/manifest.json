@@ -10,9 +10,10 @@
     "65f39cd3bd3941b2483ca55e691710e25ea0540c",
     "aab3449db809030537b64658c80447984fd0ce2f",
     "5f035b1894d4f8181e00a522689073c645c5eb02",
-    "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3"
+    "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
+    "16568e63321788fa3eeaf5ff6528a7ae336165a5"
   ],
-  "source_head": "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
+  "source_head": "16568e63321788fa3eeaf5ff6528a7ae336165a5",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -89,7 +90,11 @@
       "latest_goal52_reference_frames_over_500ms": 0,
       "latest_overview_runtime_fps_min": 51.4,
       "latest_overview_runtime_fps_max": 53.5,
-      "low_cold_or_post_capture_samples_below_45_retained": true
+      "low_cold_or_post_capture_samples_below_45_retained": true,
+      "latest_apron_panel_iteration_fps_near_capture": 58.6,
+      "latest_apron_panel_iteration_fps_after_capture": 57.0,
+      "latest_apron_panel_iteration_max_frame_delta_seconds": 0.4,
+      "latest_apron_panel_iteration_frames_over_500ms": 0
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -321,6 +326,26 @@
     {
       "path": "evidence/goal52/runtime-aircraft-tapered-wing-iteration.log",
       "sha256": "c5bb74d19e5d2ef69c17fb208d92af310ed038562d6755e2169e5a5dcef410f9"
+    },
+    {
+      "path": "evidence/goal52/apron-panel-contrast-iteration.png",
+      "sha256": "067b2bd1f9be744b08458bc981a6f4f61fbc02c561bf00599e831b6794cff4c7"
+    },
+    {
+      "path": "evidence/goal52/apron-panel-randomized-iteration.png",
+      "sha256": "3a155215e199bb6690990a1457e63bea2ae04a0adbbcf3b4ff6306fc4136390c"
+    },
+    {
+      "path": "evidence/goal52/runtime-apron-panel-contrast-iteration.log",
+      "sha256": "a401e74c6a28a9923e043f0ea54b81d3fe6dfe6976f4d867b0498e0b673e5f1a"
+    },
+    {
+      "path": "evidence/goal52/runtime-apron-panel-randomized-iteration.log",
+      "sha256": "5e86cd58c8e9408fa5e02846bf8896ad353b8e0237748438570ba06b68c0b2a9"
+    },
+    {
+      "path": "evidence/goal52/runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log",
+      "sha256": "1376bb5f598bbc81457c7639cbff1d459f59e556208bbf9289947b523f5d0286"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -389,9 +414,14 @@
       "runtime-aircraft-active-service-task-correlated.log",
       "runtime-overview-tree-dressing-iteration.log",
       "runtime-aircraft-active-wingtip-service.log",
-      "runtime-aircraft-tapered-wing-iteration.log"
+      "runtime-aircraft-tapered-wing-iteration.log",
+      "apron-panel-contrast-iteration.png",
+      "apron-panel-randomized-iteration.png",
+      "runtime-apron-panel-contrast-iteration.log",
+      "runtime-apron-panel-randomized-iteration.log",
+      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies.",
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar.",
     "sha256": {
       "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
       "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
@@ -419,7 +449,12 @@
       "runtime-aircraft-active-service-task-correlated.log": "ed2d0a243bc42b736665c56cdc4c741c11a05bb6d8403384730f2d4cb39fc313",
       "runtime-overview-tree-dressing-iteration.log": "d9e42ecb1dd35258a6d61d5911109955a48890413453ba8c9b45e5d8d3856d26",
       "runtime-aircraft-active-wingtip-service.log": "fd46138cfb20d37c1f6d54b0478959b36c1c62a0f2b5c0652bfe3ac609ad4539",
-      "runtime-aircraft-tapered-wing-iteration.log": "c5bb74d19e5d2ef69c17fb208d92af310ed038562d6755e2169e5a5dcef410f9"
+      "runtime-aircraft-tapered-wing-iteration.log": "c5bb74d19e5d2ef69c17fb208d92af310ed038562d6755e2169e5a5dcef410f9",
+      "apron-panel-contrast-iteration.png": "067b2bd1f9be744b08458bc981a6f4f61fbc02c561bf00599e831b6794cff4c7",
+      "apron-panel-randomized-iteration.png": "3a155215e199bb6690990a1457e63bea2ae04a0adbbcf3b4ff6306fc4136390c",
+      "runtime-apron-panel-contrast-iteration.log": "a401e74c6a28a9923e043f0ea54b81d3fe6dfe6976f4d867b0498e0b673e5f1a",
+      "runtime-apron-panel-randomized-iteration.log": "5e86cd58c8e9408fa5e02846bf8896ad353b8e0237748438570ba06b68c0b2a9",
+      "runtime-apron-panel-contrast-iteration-backup-2026.11.02-21.32.38.log": "1376bb5f598bbc81457c7639cbff1d459f59e556208bbf9289947b523f5d0286"
     }
   }
 }
