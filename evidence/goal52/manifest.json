@@ -308,19 +308,19 @@
     },
     {
       "path": "evidence/goal52/runtime-aircraft-active-service-task-correlated.log",
-      "sha256": "4c5b7b17105c020d00987f95ceefc64e23bb378bd0af2c26a0801033947d1641"
+      "sha256": "ed2d0a243bc42b736665c56cdc4c741c11a05bb6d8403384730f2d4cb39fc313"
     },
     {
       "path": "evidence/goal52/runtime-overview-tree-dressing-iteration.log",
-      "sha256": "408f135b4dd3c4245441011245ff9cc1753cf4adc1dc8973c22222f08e54ebd9"
+      "sha256": "d9e42ecb1dd35258a6d61d5911109955a48890413453ba8c9b45e5d8d3856d26"
     },
     {
       "path": "evidence/goal52/runtime-aircraft-active-wingtip-service.log",
-      "sha256": "6e5a6587c3c34b0210d2e291631e8c93175857fa1fec34396f5054ba776b3eff"
+      "sha256": "fd46138cfb20d37c1f6d54b0478959b36c1c62a0f2b5c0652bfe3ac609ad4539"
     },
     {
       "path": "evidence/goal52/runtime-aircraft-tapered-wing-iteration.log",
-      "sha256": "0318e08510655f7ddbcfa9c0c9fcbff1cc1062418b3c758f2034b3e5bca500f4"
+      "sha256": "c5bb74d19e5d2ef69c17fb208d92af310ed038562d6755e2169e5a5dcef410f9"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -391,7 +391,7 @@
       "runtime-aircraft-active-wingtip-service.log",
       "runtime-aircraft-tapered-wing-iteration.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap.",
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies.",
     "sha256": {
       "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
       "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
@@ -416,10 +416,10 @@
       "overview-tree-dressing-iteration.png": "5ed0f466414d5eb377e3acf9549efd178313333579932897441632e840a62070",
       "aircraft-active-wingtip-service.png": "9e98f8705a9da692ee89e318786b3dec5a3bf91e697e9ca9deac544285f6be0d",
       "aircraft-tapered-wing-iteration.png": "0415965ff65efb3fe5fe2b8db4b3c8dc70415dbebf386aacb8408a0f2d30e4db",
-      "runtime-aircraft-active-service-task-correlated.log": "4c5b7b17105c020d00987f95ceefc64e23bb378bd0af2c26a0801033947d1641",
-      "runtime-overview-tree-dressing-iteration.log": "408f135b4dd3c4245441011245ff9cc1753cf4adc1dc8973c22222f08e54ebd9",
-      "runtime-aircraft-active-wingtip-service.log": "6e5a6587c3c34b0210d2e291631e8c93175857fa1fec34396f5054ba776b3eff",
-      "runtime-aircraft-tapered-wing-iteration.log": "0318e08510655f7ddbcfa9c0c9fcbff1cc1062418b3c758f2034b3e5bca500f4"
+      "runtime-aircraft-active-service-task-correlated.log": "ed2d0a243bc42b736665c56cdc4c741c11a05bb6d8403384730f2d4cb39fc313",
+      "runtime-overview-tree-dressing-iteration.log": "d9e42ecb1dd35258a6d61d5911109955a48890413453ba8c9b45e5d8d3856d26",
+      "runtime-aircraft-active-wingtip-service.log": "fd46138cfb20d37c1f6d54b0478959b36c1c62a0f2b5c0652bfe3ac609ad4539",
+      "runtime-aircraft-tapered-wing-iteration.log": "c5bb74d19e5d2ef69c17fb208d92af310ed038562d6755e2169e5a5dcef410f9"
     }
   }
 }

@@ -892,7 +892,7 @@ LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
 [2026.11.02-21.23.22:090][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
 [2026.11.02-21.23.22:115][  0]LogD3D12RHI: Integrated GPU (iGPU): true
 [2026.11.02-21.23.22:116][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM5
-[2026.11.02-21.23.22:117][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
+[2026.11.02-21.23.22:117][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary:
 	- TDR settings OK - Level: Recover, Delay: 2, DdiDelay: 5
 [2026.11.02-21.23.22:117][  0]LogWindows: Attached monitors:
 [2026.11.02-21.23.22:117][  0]LogWindows:     resolution: 1536x960, work area: (0, 0) -> (1536, 912), device: '\\.\DISPLAY1' [PRIMARY]
