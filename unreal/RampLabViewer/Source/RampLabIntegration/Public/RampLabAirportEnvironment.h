@@ -12,6 +12,7 @@ class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class USceneComponent;
 class UStaticMesh;
+class UTexture2D;
 class UStaticMeshComponent;
 class UTextRenderComponent;
 
@@ -49,6 +50,10 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> CylinderMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> ConeMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
+    UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;
     UPROPERTY() TObjectPtr<ACesiumGeoreference> Georeference;
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;
     UPROPERTY() TObjectPtr<ACesium3DTileset> Terrain;

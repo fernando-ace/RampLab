@@ -16,6 +16,7 @@
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
@@ -124,6 +125,14 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     ConeMesh = Cone.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
+    PavementMaterial = SurfaceMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
+    ConcreteTexture = Concrete.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(TEXT("/Game/RampLab/Textures/T_AirportAsphalt.T_AirportAsphalt"));
+    AsphaltTexture = Asphalt.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass.T_AirportGrass"));
+    GrassTexture = Grass.Object;
 }
 
 void ARampLabAirportEnvironment::BeginPlay()
@@ -275,9 +284,29 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // The basic-shape material is lit in linear space. Keep the base values
     // deliberately restrained so automatic exposure does not wash the overlay
     // out against darker aerial imagery.
-    auto* RunwayMaterial = CreateMaterial(FLinearColor(0.055f, 0.063f, 0.071f));
-    auto* Taxiway = CreateMaterial(FLinearColor(0.095f, 0.105f, 0.091f));
-    auto* Apron = CreateMaterial(FLinearColor(0.18f, 0.185f, 0.17f));
+    auto CreatePavementMaterial = [this](UTexture2D* Texture, FLinearColor Tint,
+        FLinearColor FallbackColor, float Roughness, float Brightness) -> UMaterialInstanceDynamic* {
+        if (PavementMaterial == nullptr || Texture == nullptr) return CreateMaterial(FallbackColor);
+        auto* Material = UMaterialInstanceDynamic::Create(PavementMaterial, this);
+        Material->SetTextureParameterValue(TEXT("SurfaceTexture"), Texture);
+        Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
+        Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
+        Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
+        return Material;
+    };
+    auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),
+        FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
+    auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
+        FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
+    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.70f, 0.72f, 0.67f),
+        FLinearColor(0.18f, 0.185f, 0.17f), 0.84f, 1.0f);
+    auto* Turf = CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
+        FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
+    if (Turf != nullptr) {
+        Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.15f);
+        Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.1302f, 0.1564f, 0.0237f));
+        Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00008f);
+    }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
@@ -312,9 +341,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 };
 
                 AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0,
-                    CreateMaterial(FLinearColor(0.105f, 0.19f, 0.095f)));
+                    Turf);
                 AddBox(TEXT("DemoAirport_SouthApronVerge"), FVector(0, 37000, -2), FVector(1200, 70, 0.5), 0,
-                    CreateMaterial(FLinearColor(0.20f, 0.28f, 0.14f)));
+                    Turf);
                 auto* ShoulderMaterial = CreateMaterial(FLinearColor(0.105f, 0.112f, 0.116f));
                 for (const auto& Runway : Design.runways) {
                     const FVector A = ToLocal(Runway.threshold_09), B = ToLocal(Runway.threshold_27);
@@ -417,7 +446,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     ApronPanelBatches[Variant]->SetStaticMesh(CubeMesh);
                     ApronPanelBatches[Variant]->SetMobility(EComponentMobility::Static);
                     ApronPanelBatches[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    ApronPanelBatches[Variant]->SetMaterial(0, CreateMaterial(ApronPanelColors[Variant]));
+                    const FLinearColor PanelColor = ApronPanelColors[Variant];
+                    const FLinearColor PanelTint(PanelColor.R / 0.256f, PanelColor.G / 0.256f,
+                        PanelColor.B / 0.256f, 1.0f);
+                    ApronPanelBatches[Variant]->SetMaterial(0, CreatePavementMaterial(
+                        ConcreteTexture, PanelTint, PanelColor, 0.84f, 1.0f));
                     ApronPanelBatches[Variant]->RegisterComponent();
                 }
                 int32 ApronPanelCount = 0;
@@ -476,7 +509,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     UMaterialInstanceDynamic* RoadSurface = Road.surface_type.find("taxiway") != std::string::npos
                         || Road.surface_type.find("asphalt") != std::string::npos ? Taxiway
-                        : CreateMaterial(FLinearColor(0.095f, 0.104f, 0.101f));
+                        : CreatePavementMaterial(AsphaltTexture, FLinearColor(1.70f, 1.78f, 1.72f),
+                            FLinearColor(0.095f, 0.104f, 0.101f), 0.93f, 1.0f);
                     for (std::size_t Index = 1; Index < Points.size(); ++Index) {
                         const auto Start = Points[Index - 1], End = Points[Index];
                         const double DX = End.x_m - Start.x_m, DY = End.y_m - Start.y_m;
