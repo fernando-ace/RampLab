@@ -7,9 +7,10 @@
   "source_commits": [
     "ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99",
     "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54",
-    "65f39cd3bd3941b2483ca55e691710e25ea0540c"
+    "65f39cd3bd3941b2483ca55e691710e25ea0540c",
+    "aab3449db809030537b64658c80447984fd0ce2f"
   ],
-  "source_head": "65f39cd3bd3941b2483ca55e691710e25ea0540c",
+  "source_head": "aab3449db809030537b64658c80447984fd0ce2f",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -73,7 +74,14 @@
       "lowest_early_sample_fps": 29.7,
       "all_launches_meet_45_fps_target": false,
       "latest_apron_panels_fps": 57.0,
-      "latest_apron_panels_max_frame_delta_seconds": 0.242
+      "latest_apron_panels_max_frame_delta_seconds": 0.242,
+      "latest_aircraft_cinematic_fps_before_capture": 50.5,
+      "latest_aircraft_cinematic_fps_after_capture": 44.9,
+      "latest_aircraft_cinematic_max_frame_delta_seconds": 0.4,
+      "latest_aircraft_gate_a1_fps_before_capture": 46.3,
+      "latest_aircraft_gate_a1_fps_after_capture": 45.4,
+      "latest_aircraft_gate_a1_max_frame_delta_seconds": 0.4,
+      "latest_aircraft_runtime_frames_over_500ms": 0
     },
     "f3_runtime_transition": "attempted in the interactive RampLab window; no Visualization mode transition event appeared in the runtime log, so the toggle remains unverified",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -243,6 +251,22 @@
     {
       "path": "evidence/goal52/runtime-f3-live-transition.log",
       "sha256": "f7c1fc0ca17ed1dd09e3e7513911e6a98aed3dc15504ef5e901597782f90177e"
+    },
+    {
+      "path": "evidence/goal52/cinematic-aircraft-windows2.png",
+      "sha256": "7bf418056063fab42058ea8cfe20f65584611f20d7b59c09ffc956729e4440a2"
+    },
+    {
+      "path": "evidence/goal52/runtime-cinematic-aircraft-windows2.log",
+      "sha256": "40670f1e53c2c86258e5dc3919ad53c2c89c16861590d72994bd13f529d08935"
+    },
+    {
+      "path": "evidence/goal52/aircraft-service-windows2.png",
+      "sha256": "8c7e8d139ad84558d94468b1de3a007c4db79f2222ba172fcedd0ce7066c23cb"
+    },
+    {
+      "path": "evidence/goal52/runtime-aircraft-service-windows2.log",
+      "sha256": "9ff631d71832f60472ec5f456c86d96e3abd3ad7738ab7cf5f6bab50509fb389"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -284,8 +308,44 @@
       "runway.png",
       "taxiing-aircraft.png",
       "f3-live-transition.png",
-      "runtime-f3-live-transition.log"
+      "runtime-f3-live-transition.log",
+      "aircraft-geometry-iteration.png",
+      "aircraft-geometry-iteration2.png",
+      "aircraft-rounded-fuselage.png",
+      "aircraft-service-rounded-warm.png",
+      "aircraft-service-windows2.png",
+      "cinematic-aircraft-rounded-warm.png",
+      "cinematic-aircraft-windows.png",
+      "cinematic-aircraft-windows2.png",
+      "runtime-aircraft-geometry-iteration.log",
+      "runtime-aircraft-geometry-iteration2.log",
+      "runtime-aircraft-rounded-fuselage.log",
+      "runtime-aircraft-service-rounded-warm.log",
+      "runtime-aircraft-service-windows2.log",
+      "runtime-cinematic-aircraft-rounded-warm.log",
+      "runtime-cinematic-aircraft-windows.log",
+      "runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log",
+      "runtime-cinematic-aircraft-windows2.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure."
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game.",
+    "sha256": {
+      "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
+      "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
+      "aircraft-rounded-fuselage.png": "cbc51684151d7b80bd5b830266090855b2044cee892596d110593b7f314b99b0",
+      "aircraft-service-rounded-warm.png": "a185bb19f1dac307638f0bcd0b8c6dcdad2f761707b27e8ed16203b6519143c0",
+      "aircraft-service-windows2.png": "8c7e8d139ad84558d94468b1de3a007c4db79f2222ba172fcedd0ce7066c23cb",
+      "cinematic-aircraft-rounded-warm.png": "a6f28c2e30cbb897bfbe5cad294e865337d1517ba730ee73e6808327bd78bc8e",
+      "cinematic-aircraft-windows.png": "161fe311c954d833d6bd1e30b70adcae453b3ff3900a92ef8b49782d388386d8",
+      "cinematic-aircraft-windows2.png": "7bf418056063fab42058ea8cfe20f65584611f20d7b59c09ffc956729e4440a2",
+      "runtime-aircraft-geometry-iteration.log": "140f751c04096a7ace599664b274b07129fe02bcc9495d7358dd79f4e9f5a030",
+      "runtime-aircraft-geometry-iteration2.log": "b693d8e4d0e9f25aef6f86f42467ea7c999e6ac7130bafa4b2d6bc226cc287c5",
+      "runtime-aircraft-rounded-fuselage.log": "c5383ddbfc26df15d5941ae9dd1af326b4c022cf3f34f4c06e511144b4d7d852",
+      "runtime-aircraft-service-rounded-warm.log": "7ce6f545d2f33498a4e13316c34541e7701055e96063369fe425abd3830ea731",
+      "runtime-aircraft-service-windows2.log": "9ff631d71832f60472ec5f456c86d96e3abd3ad7738ab7cf5f6bab50509fb389",
+      "runtime-cinematic-aircraft-rounded-warm.log": "450206fc2519f4d744382a8526b638ff5d542211cc59b2f1d3a7a3da8372b826",
+      "runtime-cinematic-aircraft-windows.log": "0bebb00cc02f34c2022caf944e25ecc51fe7b5dd63d05859a08ab524302ee9f7",
+      "runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log": "bc687239e8acfbf8c3c694f708579417cc8c80c324f7054cd6ea9b6026e62bda",
+      "runtime-cinematic-aircraft-windows2.log": "40670f1e53c2c86258e5dc3919ad53c2c89c16861590d72994bd13f529d08935"
+    }
   }
 }
