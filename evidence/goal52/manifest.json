@@ -6,9 +6,10 @@
   "base_commit": "625e1a3918b065cf132c567d37f7303543a388ab",
   "source_commits": [
     "ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99",
-    "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54"
+    "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54",
+    "65f39cd3bd3941b2483ca55e691710e25ea0540c"
   ],
-  "source_head": "36f1a07b1d2b7faaeeb62e1f2360da69f72aae54",
+  "source_head": "65f39cd3bd3941b2483ca55e691710e25ea0540c",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -70,7 +71,9 @@
       "reference_max_frame_delta_seconds": 0.355,
       "frames_over_500ms": 0,
       "lowest_early_sample_fps": 29.7,
-      "all_launches_meet_45_fps_target": false
+      "all_launches_meet_45_fps_target": false,
+      "latest_apron_panels_fps": 57.0,
+      "latest_apron_panels_max_frame_delta_seconds": 0.242
     },
     "f3_runtime_transition": "not directly captured",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -155,6 +158,17 @@
         "simulation_seconds": 62,
         "purpose": "Equivalent clean presentation composition",
         "runtime_log": "evidence/goal52/runtime-presentation-final2.log"
+      },
+      {
+        "id": "apron_surface_detail",
+        "path": "evidence/goal52/active-service-panels2.png",
+        "sha256": "4953f6e9180ad48a4c58be2b08952b32834f9ab82a24621c3d60ad44d8cf7484",
+        "resolution": "1280x800",
+        "camera": "Gate A1",
+        "mode": "presentation",
+        "simulation_seconds": 61,
+        "purpose": "Close operational view showing restrained instanced apron panel joints with AX101 fueling active",
+        "runtime_log": "evidence/goal52/runtime-active-service-panels2.log"
       }
     ]
   },
@@ -221,6 +235,10 @@
     {
       "path": "evidence/goal52/geometry-validation.json",
       "sha256": "dbb29681b860481f00f166d8037bedfe6d7b528888ea23b5c7d0c27e4a90d1d2"
+    },
+    {
+      "path": "evidence/goal52/runtime-active-service-panels2.log",
+      "sha256": "a86115e2cd3fa89e53064af8c14ccde05319190088c0891d0b85521b2f71e5d1"
     }
   ],
   "non_canonical_iteration_artifacts": {
