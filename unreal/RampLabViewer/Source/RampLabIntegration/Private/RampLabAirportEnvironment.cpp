@@ -129,6 +129,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
         TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
     BroadleafTreeMesh = BroadleafTree.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
+        TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
+    DemoAirportTerrainMesh = DemoTerrain.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -347,8 +350,21 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     return FVector2D((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
                 };
 
-                AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0,
-                    Turf);
+                if (DemoAirportTerrainMesh != nullptr) {
+                    const auto Placement = FRampLabAirportPlacement::Load();
+                    auto* TerrainGround = NewObject<UStaticMeshComponent>(this, TEXT("DemoAirportRollingTerrain"));
+                    TerrainGround->SetupAttachment(SceneRoot);
+                    TerrainGround->SetStaticMesh(DemoAirportTerrainMesh);
+                    TerrainGround->SetMobility(EComponentMobility::Static);
+                    TerrainGround->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TerrainGround->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 115.0));
+                    TerrainGround->SetWorldScale3D(FVector::OneVector);
+                    TerrainGround->SetMaterial(0, Turf);
+                    TerrainGround->RegisterComponent();
+                    StaticGeometry.Add(TerrainGround);
+                } else {
+                    AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0, Turf);
+                }
                 AddBox(TEXT("DemoAirport_SouthApronVerge"), FVector(0, 37000, -2), FVector(1200, 70, 0.5), 0,
                     Turf);
                 auto* ShoulderMaterial = CreateMaterial(FLinearColor(0.105f, 0.112f, 0.116f));
@@ -1004,9 +1020,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
+                    DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
                     ApronPanelCount, FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
                     ParkingStallCount, ParkingCarCount,
