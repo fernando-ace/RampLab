@@ -50,9 +50,10 @@
     "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
     "2c1f487165df68c5eb62daad0039341e74c5999b",
     "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
-    "dc2dede36b0e525fd871ae6e2c590bd933919060"
+    "dc2dede36b0e525fd871ae6e2c590bd933919060",
+    "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb"
   ],
-  "source_head": "dc2dede36b0e525fd871ae6e2c590bd933919060",
+  "source_head": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -542,6 +543,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-terrain-fields-v2-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development <RampLabViewer.uproject> -WaitMutex -NoHotReloadFromIDE",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-terrain-fields-v2-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development <RampLabViewer.uproject> -WaitMutex -NoHotReloadFromIDE",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb"
     }
   ],
   "runtime": {
@@ -1855,6 +1872,26 @@
     {
       "path": "evidence/goal52/current-terrain-taxiing.log",
       "sha256": "E3F354081B56BF14180FC6D3F0090089D49BC43E37B411A69CBB51D32C1734DA"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-fields-v2-iteration.png",
+      "sha256": "B52977A852604C04AC416BC704401734AD6F3623C9DD9EF3CAA4F46E5CF1EA8C"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-fields-v2-iteration.log",
+      "sha256": "57B572B7D87E0F07B43FC0AA7CD9E27DCDE89C6921F4007E757F271AD90869E0"
+    },
+    {
+      "path": "evidence/goal52/demo-terrain-material-fields-v2-authoring.log",
+      "sha256": "3416A50D261001A7F29AEB1B1EEC7B8C3B9204F523A15D58AC15D92398396532"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-terrain-fields-v2-build.log",
+      "sha256": "9010D6C1E18938BDAD0AB090FCEE747915451C6DD40BE113C68B153D323BE0B0"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-terrain-fields-v2-build.log",
+      "sha256": "4FDB57E00EC4E2473EE61B4C933724B8BCF50B15B3B8F7650BE007A027AD26B0"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -2066,7 +2103,12 @@
       "current-terrain-active-gse.png",
       "current-terrain-active-gse.log",
       "current-terrain-taxiing.png",
-      "current-terrain-taxiing.log"
+      "current-terrain-taxiing.log",
+      "overview-terrain-fields-v2-iteration.png",
+      "overview-terrain-fields-v2-iteration.log",
+      "demo-terrain-material-fields-v2-authoring.log",
+      "RampLabViewerEditor-terrain-fields-v2-build.log",
+      "RampLabViewer-terrain-fields-v2-build.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -2194,7 +2236,12 @@
       "current-terrain-active-gse.png": "EEA943CE7B35A7BF48063B4A6D9A925EAC7AF6C67833AA9FE09EF5B942CD858C",
       "current-terrain-active-gse.log": "94F53EB23C4A63CC2C3A172C2293BC3133E4277CBC23DC6C91AE77E7238C784E",
       "current-terrain-taxiing.png": "61F4E1E88661C1162B15CAFD28D60421DEFE0DD87092BE1CE0AD2E8F9DF8C8F4",
-      "current-terrain-taxiing.log": "E3F354081B56BF14180FC6D3F0090089D49BC43E37B411A69CBB51D32C1734DA"
+      "current-terrain-taxiing.log": "E3F354081B56BF14180FC6D3F0090089D49BC43E37B411A69CBB51D32C1734DA",
+      "overview-terrain-fields-v2-iteration.png": "B52977A852604C04AC416BC704401734AD6F3623C9DD9EF3CAA4F46E5CF1EA8C",
+      "overview-terrain-fields-v2-iteration.log": "57B572B7D87E0F07B43FC0AA7CD9E27DCDE89C6921F4007E757F271AD90869E0",
+      "demo-terrain-material-fields-v2-authoring.log": "3416A50D261001A7F29AEB1B1EEC7B8C3B9204F523A15D58AC15D92398396532",
+      "RampLabViewerEditor-terrain-fields-v2-build.log": "9010D6C1E18938BDAD0AB090FCEE747915451C6DD40BE113C68B153D323BE0B0",
+      "RampLabViewer-terrain-fields-v2-build.log": "4FDB57E00EC4E2473EE61B4C933724B8BCF50B15B3B8F7650BE007A027AD26B0"
     }
   },
   "pavement_material_assets": {
@@ -4027,5 +4074,49 @@
         "reason": "Unquoted multiword camera preset was parsed incorrectly; the image did not show the followed aircraft."
       }
     ]
+  },
+  "terrain_multiscale_noise_iteration": {
+    "status": "ACCEPTED_NON_CANONICAL",
+    "source_commit": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb",
+    "based_on_source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060",
+    "description": "Replaces the single-scale terrain-only Gradient ALU field with two non-tiled world-position layers: 0.00008 scale weighted 0.72 (approximately 2 km features) plus 0.0003 scale weighted 0.28 (approximately 533 m detail). All terrain bands, including slot 0, receive their matching low/high palette. Operational surfaces and simulator geometry are unchanged.",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "comparison": {
+      "baseline": "evidence/goal52/current-terrain-overview.png",
+      "baseline_sha256": "B1E0E2B028710395F8ABD5E96947D10DD65D7379DE0D73171ADBF15CA97C866C",
+      "candidate": "evidence/goal52/overview-terrain-fields-v2-iteration.png",
+      "candidate_sha256": "B52977A852604C04AC416BC704401734AD6F3623C9DD9EF3CAA4F46E5CF1EA8C",
+      "same_camera": "Overview",
+      "simulation_seconds": 139,
+      "mean_abs_luma_difference": 5.3461,
+      "pixels_luma_difference_gt5": 415532,
+      "pixels_luma_difference_gt15": 21081,
+      "visual_review": "The candidate shows broader, softer field transitions and less fine mottling without a visible repeating tile."
+    },
+    "runtime": {
+      "camera": "Overview",
+      "presentation_mode": true,
+      "simulation_seconds": 139,
+      "aircraft_state_at_capture": "AX101 parked at G1; other arrivals not yet at stands",
+      "fps_near_capture": 51.1,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.222,
+      "fps_after_capture": 52.1
+    },
+    "editor_build_log": "evidence/goal52/RampLabViewerEditor-terrain-fields-v2-build.log",
+    "game_build_log": "evidence/goal52/RampLabViewer-terrain-fields-v2-build.log",
+    "material_authoring_log": "evidence/goal52/demo-terrain-material-fields-v2-authoring.log",
+    "runtime_log": "evidence/goal52/overview-terrain-fields-v2-iteration.log",
+    "capture": "evidence/goal52/overview-terrain-fields-v2-iteration.png",
+    "canonical": false,
+    "known_limit": "The synthetic airport still occupies a small campus in broad fields and remains visibly stylized; this terrain treatment does not satisfy the Goal 52 transformation bar.",
+    "sha256": {
+      "overview-terrain-fields-v2-iteration.png": "B52977A852604C04AC416BC704401734AD6F3623C9DD9EF3CAA4F46E5CF1EA8C",
+      "overview-terrain-fields-v2-iteration.log": "57B572B7D87E0F07B43FC0AA7CD9E27DCDE89C6921F4007E757F271AD90869E0",
+      "demo-terrain-material-fields-v2-authoring.log": "3416A50D261001A7F29AEB1B1EEC7B8C3B9204F523A15D58AC15D92398396532",
+      "RampLabViewerEditor-terrain-fields-v2-build.log": "9010D6C1E18938BDAD0AB090FCEE747915451C6DD40BE113C68B153D323BE0B0",
+      "RampLabViewer-terrain-fields-v2-build.log": "4FDB57E00EC4E2473EE61B4C933724B8BCF50B15B3B8F7650BE007A027AD26B0"
+    }
   }
 }
