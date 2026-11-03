@@ -428,23 +428,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Ground + FVector(0.0f, 0.0f, CrownHeight * 100.0f),
                         FVector(CanopyRadius, CanopyRadius, CanopyRadius * 0.85f)));
                     const float ClusterAngle = static_cast<float>((Pattern >> 8) % 360u);
-                    for (int32 Lobe = 0; Lobe < 2; ++Lobe) {
-                        const float Angle = FMath::DegreesToRadians(ClusterAngle + Lobe * 180.0f);
-                        const float LobeRadius = CanopyRadius * (0.58f + 0.04f * Lobe);
+                    for (int32 Lobe = 0; Lobe < 3; ++Lobe) {
+                        const float Angle = FMath::DegreesToRadians(ClusterAngle + Lobe * 120.0f);
+                        const float LobeRadius = CanopyRadius * (0.48f + 0.035f * Lobe);
                         const FVector LobeOffset(FMath::Cos(Angle) * CanopyRadius * 0.43f * 100.0f,
-                            FMath::Sin(Angle) * CanopyRadius * 0.43f * 100.0f, CanopyRadius * 0.12f * 100.0f);
+                            FMath::Sin(Angle) * CanopyRadius * 0.43f * 100.0f,
+                            CanopyRadius * (0.08f + 0.035f * Lobe) * 100.0f);
                         TreeCanopies[(Variant + Lobe + 1) % UE_ARRAY_COUNT(CanopyColors)]->AddInstance(
                             FTransform(FRotator::ZeroRotator, Ground + LobeOffset + FVector(0, 0, TrunkHeight * 100.0f),
-                                FVector(LobeRadius, LobeRadius, LobeRadius * 0.82f)));
+                                FVector(LobeRadius, LobeRadius * (Lobe == 1 ? 0.88f : 1.0f), LobeRadius * 0.78f)));
                     }
                     ++TreeCount;
                 };
                 uint32 TreeSeed = 1;
-                for (double X = -700.0; X <= 700.0; X += 24.0) {
+                for (double X = -700.0; X <= 700.0; X += 18.0) {
                     AddTree(X, -230.0, TreeSeed++);
                     AddTree(X, 620.0, TreeSeed++);
                 }
-                for (double Y = -180.0; Y <= 600.0; Y += 34.0) {
+                for (double Y = -180.0; Y <= 600.0; Y += 26.0) {
                     AddTree(-850.0, Y, TreeSeed++);
                     AddTree(850.0, Y, TreeSeed++);
                 }
