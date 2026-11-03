@@ -48,7 +48,7 @@
     "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
     "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
   ],
-  "source_head": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+  "source_head": "7a323cd3f528e40060d700b48871fde83b3a42e3",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -598,7 +598,20 @@
     "latest_synthetic_terrain_overview_fps_after_capture": 51.4,
     "latest_synthetic_terrain_overview_frames_over_500ms": 0,
     "latest_synthetic_terrain_overview_max_frame_delta_seconds": 0.4,
-    "latest_synthetic_terrain_overview_runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log"
+    "latest_synthetic_terrain_overview_runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
+    "latest_field_grass_pack_fps_min": 41.3,
+    "latest_field_grass_pack_fps_max": 51.0,
+    "latest_field_grass_pack_frames_over_500ms": 0,
+    "latest_field_grass_pack_maximum_frame_delta_seconds_near_capture": 0.325,
+    "latest_field_grass_pack_fps_by_view": {
+      "overview": 47.5,
+      "active_aircraft_gse": 49.3,
+      "taxiing": 51.0,
+      "runway_taxiway": 41.3,
+      "cinematic": 45.9,
+      "debug_mode": 43.7,
+      "presentation_mode": 44.3
+    }
   },
   "before_after": {
     "goal51_baseline_path": "evidence/goal51/hero-turnaround.png",
@@ -1493,6 +1506,70 @@
     {
       "path": "evidence/goal52/overview-lower-angle-iteration.png",
       "sha256": "656A72E7AFD22990089DC2AD210F8458CD5CADE70354466E8230948023E0C281"
+    },
+    {
+      "path": "evidence/goal52/overview-clean-current-field-grass-pack.png",
+      "sha256": "9A98B9E61D31E97D9A55DE5EA300167DD92274B1643D8FE045D833E4111A075F"
+    },
+    {
+      "path": "evidence/goal52/overview-clean-current-field-grass-pack.log",
+      "sha256": "7DF029DC35F6735EDA04408E4D8F7C97D3CDB9C22AB666309EB6EED3E00AA29C"
+    },
+    {
+      "path": "evidence/goal52/active-service-clean-current-field-grass-pack.png",
+      "sha256": "ECC6E16F2D838B0A2254D10C2C5BFED5EDE9EBCD51AF5E2662830F63B473F25E"
+    },
+    {
+      "path": "evidence/goal52/active-service-clean-current-field-grass-pack.log",
+      "sha256": "3702614F6B3D06A6BBEE1F9382F08D3A5A0EA4C9E0C4E7DFB239086B019847AD"
+    },
+    {
+      "path": "evidence/goal52/taxi-current-field-grass-pack.png",
+      "sha256": "9FDC35CE28C5B9E6E6FA10D0F9E1ACAA9B5ADDAF515B45DB82383B06C06853F2"
+    },
+    {
+      "path": "evidence/goal52/taxi-current-field-grass-pack.log",
+      "sha256": "2D9005ACD808C1D2E7E4FA5AB718745D8564BBE93850A285FDA52802405494BF"
+    },
+    {
+      "path": "evidence/goal52/runway-current-field-grass-pack.png",
+      "sha256": "D47D76E109A0D54A3B14CAD435CE28882F1C6C014BFB3343512344886EEFCC1A"
+    },
+    {
+      "path": "evidence/goal52/runway-current-field-grass-pack.log",
+      "sha256": "EF7F84763DEAB73A816CE99A0DCB38AE818F1D3D3AE226709A2F01E0F34F3AEE"
+    },
+    {
+      "path": "evidence/goal52/cinematic-current-field-grass-pack.png",
+      "sha256": "E1F1B31684F85796731D84D2AB91F2A407F0405CAD960BEC8CE9A5931349BCFD"
+    },
+    {
+      "path": "evidence/goal52/cinematic-current-field-grass-pack.log",
+      "sha256": "4E061EE6022681B0831DD3AAF3B65CB5A3E56C8BC6958F075083D1FD6FC8AE68"
+    },
+    {
+      "path": "evidence/goal52/debug-current-field-grass-pack.png",
+      "sha256": "C0B4F1D4F4A291843FF127A969DBB02A01B7A36CD9A9079E6CD2F25EBB6283C4"
+    },
+    {
+      "path": "evidence/goal52/debug-current-field-grass-pack.log",
+      "sha256": "3299174C60E607D74843A76D6C999733CAF921101952FB271C7DDA3443ADF0C4"
+    },
+    {
+      "path": "evidence/goal52/presentation-current-field-grass-pack.png",
+      "sha256": "DB1E4ED19AC7015DD7B427224E40AF1B62D67491EF8E0B5CC39C7472F33C6903"
+    },
+    {
+      "path": "evidence/goal52/presentation-current-field-grass-pack.log",
+      "sha256": "4906DABBE274F0E7BD340C67E1683DBFE89D627D3314B28D3BC8D6A9CC4BAF07"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-field-grass-final.log",
+      "sha256": "449B126FD800F93FA52A82F10FAA86D4E0A8A402527CC7D2E443AB5E944A5B20"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-field-grass-final.log",
+      "sha256": "01E982B1FCFF2C1ED9ECDBB9AA478F943700EB4BC25753369EDA2C46D783A6EF"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1631,7 +1708,23 @@
       "build-RampLabViewer-overview-angle-test.log",
       "build-RampLabViewerEditor-overview-angle-test.log",
       "overview-lower-angle-iteration.log",
-      "overview-lower-angle-iteration.png"
+      "overview-lower-angle-iteration.png",
+      "overview-clean-current-field-grass-pack.png",
+      "overview-clean-current-field-grass-pack.log",
+      "active-service-clean-current-field-grass-pack.png",
+      "active-service-clean-current-field-grass-pack.log",
+      "taxi-current-field-grass-pack.png",
+      "taxi-current-field-grass-pack.log",
+      "runway-current-field-grass-pack.png",
+      "runway-current-field-grass-pack.log",
+      "cinematic-current-field-grass-pack.png",
+      "cinematic-current-field-grass-pack.log",
+      "debug-current-field-grass-pack.png",
+      "debug-current-field-grass-pack.log",
+      "presentation-current-field-grass-pack.png",
+      "presentation-current-field-grass-pack.log",
+      "build-RampLabViewer-field-grass-final.log",
+      "build-RampLabViewerEditor-field-grass-final.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1686,7 +1779,23 @@
       "overview-synthetic-terrain-framed-iteration.png": "FB653FFBCC5F85BCA49FDEA09D5818322D23105AD754C0E8127122A2BAE02C90",
       "overview-synthetic-terrain-framed-iteration.log": "009928C0DDBB31445594192C0A59AE60D9E6F6DAEDC0243509EA68EA0899FD9F",
       "overview-rollingscape-full-airport-iteration.png": "7436CE93902CC5E5AACC6D13D06BA4C26A0BD70F5AE5CE0D1931B783A16B91E4",
-      "overview-rollingscape-full-airport-iteration.log": "A9A8B345FD79F930D58F7E2D6855DEB18450F30B49D0363F24B965E27A8224A8"
+      "overview-rollingscape-full-airport-iteration.log": "A9A8B345FD79F930D58F7E2D6855DEB18450F30B49D0363F24B965E27A8224A8",
+      "overview-clean-current-field-grass-pack.png": "9A98B9E61D31E97D9A55DE5EA300167DD92274B1643D8FE045D833E4111A075F",
+      "overview-clean-current-field-grass-pack.log": "7DF029DC35F6735EDA04408E4D8F7C97D3CDB9C22AB666309EB6EED3E00AA29C",
+      "active-service-clean-current-field-grass-pack.png": "ECC6E16F2D838B0A2254D10C2C5BFED5EDE9EBCD51AF5E2662830F63B473F25E",
+      "active-service-clean-current-field-grass-pack.log": "3702614F6B3D06A6BBEE1F9382F08D3A5A0EA4C9E0C4E7DFB239086B019847AD",
+      "taxi-current-field-grass-pack.png": "9FDC35CE28C5B9E6E6FA10D0F9E1ACAA9B5ADDAF515B45DB82383B06C06853F2",
+      "taxi-current-field-grass-pack.log": "2D9005ACD808C1D2E7E4FA5AB718745D8564BBE93850A285FDA52802405494BF",
+      "runway-current-field-grass-pack.png": "D47D76E109A0D54A3B14CAD435CE28882F1C6C014BFB3343512344886EEFCC1A",
+      "runway-current-field-grass-pack.log": "EF7F84763DEAB73A816CE99A0DCB38AE818F1D3D3AE226709A2F01E0F34F3AEE",
+      "cinematic-current-field-grass-pack.png": "E1F1B31684F85796731D84D2AB91F2A407F0405CAD960BEC8CE9A5931349BCFD",
+      "cinematic-current-field-grass-pack.log": "4E061EE6022681B0831DD3AAF3B65CB5A3E56C8BC6958F075083D1FD6FC8AE68",
+      "debug-current-field-grass-pack.png": "C0B4F1D4F4A291843FF127A969DBB02A01B7A36CD9A9079E6CD2F25EBB6283C4",
+      "debug-current-field-grass-pack.log": "3299174C60E607D74843A76D6C999733CAF921101952FB271C7DDA3443ADF0C4",
+      "presentation-current-field-grass-pack.png": "DB1E4ED19AC7015DD7B427224E40AF1B62D67491EF8E0B5CC39C7472F33C6903",
+      "presentation-current-field-grass-pack.log": "4906DABBE274F0E7BD340C67E1683DBFE89D627D3314B28D3BC8D6A9CC4BAF07",
+      "build-RampLabViewer-field-grass-final.log": "449B126FD800F93FA52A82F10FAA86D4E0A8A402527CC7D2E443AB5E944A5B20",
+      "build-RampLabViewerEditor-field-grass-final.log": "01E982B1FCFF2C1ED9ECDBB9AA478F943700EB4BC25753369EDA2C46D783A6EF"
     }
   },
   "pavement_material_assets": {
@@ -2977,5 +3086,157 @@
     "base_source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
     "candidate_source_changes_retained": false,
     "disposition": "rejected; restore Overview to 160000 cm, -25 degrees yaw, -16 degrees pitch"
+  },
+  "current_field_grass_reference_view_pack": {
+    "status": "ITERATION",
+    "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+    "reason_not_canonical": "The airport still reads as sparse and stylized at whole-airport scale, with broad empty turf and simple building silhouettes. The taxi frame also contains closely spaced simulator-authored aircraft. These images exercise the current views but do not demonstrate final presentation quality.",
+    "all_views_meet_fps_target": false,
+    "fps_range": {
+      "minimum": 41.3,
+      "maximum": 51.0
+    },
+    "all_views_frames_over_500ms": 0,
+    "maximum_frame_delta_seconds_near_capture": 0.325,
+    "views": [
+      {
+        "id": "overview",
+        "path": "evidence/goal52/overview-clean-current-field-grass-pack.png",
+        "sha256": "9A98B9E61D31E97D9A55DE5EA300167DD92274B1643D8FE045D833E4111A075F",
+        "runtime_log": "evidence/goal52/overview-clean-current-field-grass-pack.log",
+        "runtime_log_sha256": "7DF029DC35F6735EDA04408E4D8F7C97D3CDB9C22AB666309EB6EED3E00AA29C",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Overview",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "whole-airport layout and simulator-authored runway, apron and taxi network",
+        "fps_near_capture": 47.5,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.269,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3"
+      },
+      {
+        "id": "active_aircraft_gse",
+        "path": "evidence/goal52/active-service-clean-current-field-grass-pack.png",
+        "sha256": "ECC6E16F2D838B0A2254D10C2C5BFED5EDE9EBCD51AF5E2662830F63B473F25E",
+        "runtime_log": "evidence/goal52/active-service-clean-current-field-grass-pack.log",
+        "runtime_log_sha256": "3702614F6B3D06A6BBEE1F9382F08D3A5A0EA4C9E0C4E7DFB239086B019847AD",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Follow Vehicle",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 Fueling active with assigned FuelTruck-1 beside stand G1",
+        "fps_near_capture": 49.3,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.195,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+        "active_aircraft": "AX101",
+        "active_service": "Fueling",
+        "assigned_vehicle": "FuelTruck-1 (vehicle_id=1)"
+      },
+      {
+        "id": "taxiing",
+        "path": "evidence/goal52/taxi-current-field-grass-pack.png",
+        "sha256": "9FDC35CE28C5B9E6E6FA10D0F9E1ACAA9B5ADDAF515B45DB82383B06C06853F2",
+        "runtime_log": "evidence/goal52/taxi-current-field-grass-pack.log",
+        "runtime_log_sha256": "2D9005ACD808C1D2E7E4FA5AB718745D8564BBE93850A285FDA52802405494BF",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 535,
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 pushback/taxi-out and taxi-route assignment; simulator-authored arrivals are also visible",
+        "fps_near_capture": 51.0,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.298,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+        "aircraft": [
+          "AX101",
+          "AR401",
+          "AR502"
+        ],
+        "taxi_route_confirmed": true,
+        "debug_overlay": false
+      },
+      {
+        "id": "runway_taxiway",
+        "path": "evidence/goal52/runway-current-field-grass-pack.png",
+        "sha256": "D47D76E109A0D54A3B14CAD435CE28882F1C6C014BFB3343512344886EEFCC1A",
+        "runtime_log": "evidence/goal52/runway-current-field-grass-pack.log",
+        "runtime_log_sha256": "EF7F84763DEAB73A816CE99A0DCB38AE818F1D3D3AE226709A2F01E0F34F3AEE",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Runway",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "top-down runway, taxiway and apron relationship",
+        "fps_near_capture": 41.3,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.325,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3"
+      },
+      {
+        "id": "cinematic",
+        "path": "evidence/goal52/cinematic-current-field-grass-pack.png",
+        "sha256": "E1F1B31684F85796731D84D2AB91F2A407F0405CAD960BEC8CE9A5931349BCFD",
+        "runtime_log": "evidence/goal52/cinematic-current-field-grass-pack.log",
+        "runtime_log_sha256": "4E061EE6022681B0831DD3AAF3B65CB5A3E56C8BC6958F075083D1FD6FC8AE68",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 74,
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "low-angle AX101 active service with terminal and adjacent stands",
+        "fps_near_capture": 45.9,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.193,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3"
+      },
+      {
+        "id": "debug_mode",
+        "path": "evidence/goal52/debug-current-field-grass-pack.png",
+        "sha256": "C0B4F1D4F4A291843FF127A969DBB02A01B7A36CD9A9079E6CD2F25EBB6283C4",
+        "runtime_log": "evidence/goal52/debug-current-field-grass-pack.log",
+        "runtime_log_sha256": "3299174C60E607D74843A76D6C999733CAF921101952FB271C7DDA3443ADF0C4",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 74,
+        "camera": "Cinematic",
+        "mode": "debug",
+        "canonical": false,
+        "purpose": "entity labels and route diagnostics visible with -RampLabDebug",
+        "fps_near_capture": 43.7,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.303,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+        "debug_toggle": "-RampLabDebug"
+      },
+      {
+        "id": "presentation_mode",
+        "path": "evidence/goal52/presentation-current-field-grass-pack.png",
+        "sha256": "DB1E4ED19AC7015DD7B427224E40AF1B62D67491EF8E0B5CC39C7472F33C6903",
+        "runtime_log": "evidence/goal52/presentation-current-field-grass-pack.log",
+        "runtime_log_sha256": "4906DABBE274F0E7BD340C67E1683DBFE89D627D3314B28D3BC8D6A9CC4BAF07",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "same camera as Debug with debug labels and route diagnostics hidden",
+        "fps_near_capture": 44.3,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.228,
+        "source_commit": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+        "debug_toggle": "off; -RampLabHideControlPanel"
+      }
+    ]
   }
 }
