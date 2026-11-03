@@ -18,9 +18,10 @@
     "71e086c6dc7c8a4984add144b226489cab374c72",
     "7a29b5974e47c4457534163674fa47eac2dee12c",
     "4ead2a8172ac99185e86b30adad9e0503f01105c",
-    "ca119b0e55416986716bad707e6d3c7c816e97c3"
+    "ca119b0e55416986716bad707e6d3c7c816e97c3",
+    "d5e18f7d087643766e1713e9f1a98dd2b36e3f29"
   ],
-  "source_head": "ca119b0e55416986716bad707e6d3c7c816e97c3",
+  "source_head": "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -939,6 +940,19 @@
       "purpose": "Checks enlarged cabin glazing and stronger fuselage stripe on the imported regional jet during active AX101 fueling. Details survive in-engine but remain small at this wide composition; overall visual acceptance remains open.",
       "runtime_log": "evidence/goal52/runtime-regional-jet-cabin-detail-active-fueling-iteration.log",
       "runtime_log_sha256": "1F681622D4CA477DC0BF21B4D0208F74D065611C9D7CA508953DF92C7F3F6FA0"
+    },
+    {
+      "id": "cinematic_camera_clamp_active_fueling",
+      "path": "evidence/goal52/cinematic-closer-clamp-active-fueling-iteration.png",
+      "sha256": "5E023FA5E0C3512D23F68D0A03CAEA4855DE5459EEF1AF3784C945F134AFB2FC",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Cinematic",
+      "canonical": false,
+      "purpose": "Validates the closer Cinematic framing after correcting a per-frame minimum-distance clamp that previously overrode authored preset distances. The aircraft and stand are more prominent; active fuel truck remains partly obscured by the wing, and the overall art remains below acceptance.",
+      "runtime_log": "evidence/goal52/runtime-cinematic-closer-clamp-active-fueling-iteration.log",
+      "runtime_log_sha256": "C4D9A02611AA82142C5C0EA297CA3B6F0F33B1B1D27700FAA038C9315A202786"
     }
   ],
   "asset_validation": {
