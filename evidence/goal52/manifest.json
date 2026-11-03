@@ -1892,6 +1892,18 @@
     {
       "path": "evidence/goal52/RampLabViewer-terrain-fields-v2-build.log",
       "sha256": "4FDB57E00EC4E2473EE61B4C933724B8BCF50B15B3B8F7650BE007A027AD26B0"
+    },
+    {
+      "path": "evidence/goal52/overview-fields-v2-current-source-editor-game.png",
+      "sha256": "B4058FCDB300249F5D3DB5C922302CD2B35E39A1C27D23B94AC5826CD9FE8723"
+    },
+    {
+      "path": "evidence/goal52/overview-fields-v2-current-source-editor-game.log",
+      "sha256": "B0DBF73A6F5A59F2B02696F6C9A5B6908E5E47041324DABB5D54132B50E3F6C1"
+    },
+    {
+      "path": "evidence/goal52/viewer-standalone-startup-probe.log",
+      "sha256": "5387456ABF5202CFFEEE24F4DCE2445A62C7457B12925A30FB43798E640C9BED"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -4117,6 +4129,31 @@
       "demo-terrain-material-fields-v2-authoring.log": "3416A50D261001A7F29AEB1B1EEC7B8C3B9204F523A15D58AC15D92398396532",
       "RampLabViewerEditor-terrain-fields-v2-build.log": "9010D6C1E18938BDAD0AB090FCEE747915451C6DD40BE113C68B153D323BE0B0",
       "RampLabViewer-terrain-fields-v2-build.log": "4FDB57E00EC4E2473EE61B4C933724B8BCF50B15B3B8F7650BE007A027AD26B0"
+    }
+  },
+  "current_v2_overview_capture": {
+    "source_commit": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb",
+    "camera": "Overview",
+    "mode": "presentation",
+    "resolution": "1280x800",
+    "simulation_seconds": 239,
+    "capture": "evidence/goal52/overview-fields-v2-current-source-editor-game.png",
+    "capture_sha256": "B4058FCDB300249F5D3DB5C922302CD2B35E39A1C27D23B94AC5826CD9FE8723",
+    "runtime_log": "evidence/goal52/overview-fields-v2-current-source-editor-game.log",
+    "runtime_log_sha256": "B0DBF73A6F5A59F2B02696F6C9A5B6908E5E47041324DABB5D54132B50E3F6C1",
+    "runtime": {
+      "fps_near_capture": 53.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.4,
+      "synchronized_aircraft": 5,
+      "synchronized_vehicles": 2
+    },
+    "visual_review": "Current-source capture confirms V2 terrain material in runtime. Airport footprint remains small against broad turf and reads as sparse, stylized scenery; non-canonical.",
+    "standalone_game_probe": {
+      "status": "FAILED_BEFORE_SCENE_LOAD",
+      "log": "evidence/goal52/viewer-standalone-startup-probe.log",
+      "log_sha256": "5387456ABF5202CFFEEE24F4DCE2445A62C7457B12925A30FB43798E640C9BED",
+      "reason": "Standalone viewer could not initialize the missing Global shader code library; editor-hosted Game runtime was used for scene validation."
     }
   }
 }
