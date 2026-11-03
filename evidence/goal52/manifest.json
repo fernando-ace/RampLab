@@ -47,9 +47,10 @@
     "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
     "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
     "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
-    "ec8b3ba973b3307669a7be50ae0198a241bb2caa"
+    "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
+    "2c1f487165df68c5eb62daad0039341e74c5999b"
   ],
-  "source_head": "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
+  "source_head": "2c1f487165df68c5eb62daad0039341e74c5999b",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -1673,6 +1674,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-fuel-hose-iteration-game.log",
       "sha256": "169ADE7538AE20E8DDA5D01D0E833EC2A37DB6D0CA34788CEAE28F6BD05FEDB4"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-oblique-overview-iteration.log",
+      "sha256": "C70A1BCB74FEE7E11E040D852F9FF09E28DE438C52DC5005C82496E36723C6C8"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-oblique-overview-iteration-game.log",
+      "sha256": "347FA7DAAF0CD622A33899FC04F11532510C1C6811A61CE10D64DB4C6489A46B"
+    },
+    {
+      "path": "evidence/goal52/overview-oblique-composed-iteration.png",
+      "sha256": "5069F6C245912497A99D701B2DD75D077DFAE65BA62038CD78A5B4D7D988DA8D"
+    },
+    {
+      "path": "evidence/goal52/overview-oblique-composed-iteration.log",
+      "sha256": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1851,7 +1868,11 @@
       "active-fueling-fuel-hose-iteration.png",
       "active-fueling-fuel-hose-iteration.log",
       "build-RampLabViewerEditor-fuel-hose-iteration.log",
-      "build-RampLabViewer-fuel-hose-iteration-game.log"
+      "build-RampLabViewer-fuel-hose-iteration-game.log",
+      "build-RampLabViewerEditor-oblique-overview-iteration.log",
+      "build-RampLabViewer-oblique-overview-iteration-game.log",
+      "overview-oblique-composed-iteration.png",
+      "overview-oblique-composed-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1946,7 +1967,11 @@
       "active-fueling-fuel-hose-iteration.png": "C19A71B017F8CE76C593E18D9A4D7C312A87F0E8E3646FD1E0B73F824466B644",
       "active-fueling-fuel-hose-iteration.log": "18CEB144ADE4DDF6FF889BCEFBB423909E50EFF7E78FA21BB228E9EA36742202",
       "build-RampLabViewerEditor-fuel-hose-iteration.log": "9B5D1356A741B992E0FE85902C9EB6137222BB396312E26669A04525C8FB9391",
-      "build-RampLabViewer-fuel-hose-iteration-game.log": "169ADE7538AE20E8DDA5D01D0E833EC2A37DB6D0CA34788CEAE28F6BD05FEDB4"
+      "build-RampLabViewer-fuel-hose-iteration-game.log": "169ADE7538AE20E8DDA5D01D0E833EC2A37DB6D0CA34788CEAE28F6BD05FEDB4",
+      "build-RampLabViewerEditor-oblique-overview-iteration.log": "C70A1BCB74FEE7E11E040D852F9FF09E28DE438C52DC5005C82496E36723C6C8",
+      "build-RampLabViewer-oblique-overview-iteration-game.log": "347FA7DAAF0CD622A33899FC04F11532510C1C6811A61CE10D64DB4C6489A46B",
+      "overview-oblique-composed-iteration.png": "5069F6C245912497A99D701B2DD75D077DFAE65BA62038CD78A5B4D7D988DA8D",
+      "overview-oblique-composed-iteration.log": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47"
     }
   },
   "pavement_material_assets": {
@@ -3500,5 +3525,36 @@
     "runtime_log_sha256": "18CEB144ADE4DDF6FF889BCEFBB423909E50EFF7E78FA21BB228E9EA36742202",
     "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-fuel-hose-iteration.log",
     "game_build_log": "evidence/goal52/build-RampLabViewer-fuel-hose-iteration-game.log"
+  },
+  "current_oblique_overview_iteration": {
+    "status": "ACCEPTED",
+    "source_commit": "2c1f487165df68c5eb62daad0039341e74c5999b",
+    "canonical": false,
+    "description": "The synthetic Demo Airport Overview uses a closer oblique view centered over the runway/apron campus. The full runway remains in frame while terminal and perimeter grove scale improves. The primary airport-wide sparsity limitation remains.",
+    "camera": {
+      "preset": "Overview",
+      "focus_local_m": [
+        0.0,
+        220.0
+      ],
+      "distance_cm": 150000.0,
+      "yaw_degrees": -36.0,
+      "pitch_degrees": -32.0
+    },
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "runtime": {
+      "simulation_seconds": 75,
+      "fps_near_capture": 52.2,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.224,
+      "fps_after_capture": 51.4
+    },
+    "capture": "evidence/goal52/overview-oblique-composed-iteration.png",
+    "capture_sha256": "5069F6C245912497A99D701B2DD75D077DFAE65BA62038CD78A5B4D7D988DA8D",
+    "runtime_log": "evidence/goal52/overview-oblique-composed-iteration.log",
+    "runtime_log_sha256": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47",
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-oblique-overview-iteration.log",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-oblique-overview-iteration-game.log"
   }
 }
