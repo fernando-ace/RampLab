@@ -32,9 +32,10 @@
     "bcc1294d302112ea8fd1f6043aab4814d740379a",
     "0bb49424e5e71dd0aee9853538b59de0024db0cb",
     "86351cabdc92b1f9be2b8746463784c27e95297b",
-    "339821e0b08c56bf68d927f07ee3230f2b0e413e"
+    "339821e0b08c56bf68d927f07ee3230f2b0e413e",
+    "71c10ec78c8f5b0016424bebdab1938b161204a0"
   ],
-  "source_head": "339821e0b08c56bf68d927f07ee3230f2b0e413e",
+  "source_head": "71c10ec78c8f5b0016424bebdab1938b161204a0",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -289,6 +290,22 @@
       "source_commit": "0bb49424e5e71dd0aee9853538b59de0024db0cb",
       "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "71c10ec78c8f5b0016424bebdab1938b161204a0",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-broadleaf-tree-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "71c10ec78c8f5b0016424bebdab1938b161204a0",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-game-broadleaf-tree-iteration.log"
     }
   ],
   "runtime": {
@@ -866,6 +883,30 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-turf-detail-iteration.log",
       "sha256": "464F92D6D015EFB31F78260EB98CE871577BC8E631DFAB0150E17A5B0E979E77"
+    },
+    {
+      "path": "evidence/goal52/overview-broadleaf-tree-iteration2.png",
+      "sha256": "7CFF08A51354E2720501C5DBFABD15A94218A5A7739D27BEA05A7A5489EBCD0D"
+    },
+    {
+      "path": "evidence/goal52/overview-broadleaf-tree-iteration2.log",
+      "sha256": "0C13CB4C85A41577487717B672F6E3590001FCB80C85AECA80625F828CDF008C"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-broadleaf-tree-iteration.log",
+      "sha256": "AE4D4832855525E8DF2B4CE7115AF5A62F36B5ED16754FC134DB74F17EB6E02C"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-broadleaf-tree-iteration.log",
+      "sha256": "76BEFDF59A3C564EB1298160D3F744BAEBC9DA6676B60AEA2B9A3A3810F2EF3A"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-asset-preview.png",
+      "sha256": "967FA9A2432DEEB0578183C92F8F8C539DB912A4DA22F715D59E51D8FA22C89D"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-import-summary.log",
+      "sha256": "02AF9115EE45C5E8F3873A07ABC7528FAA099AD3514AEE64D7A7E74BDC079AFF"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -959,7 +1000,9 @@
       "tree-line-density-iteration.png",
       "tree-line-density-iteration.log",
       "overview-turf-strong-blend-iteration.png",
-      "overview-turf-strong-blend-iteration.log"
+      "overview-turf-strong-blend-iteration.log",
+      "overview-broadleaf-tree-iteration2.png",
+      "overview-broadleaf-tree-iteration2.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
     "sha256": {
@@ -1435,6 +1478,35 @@
       "editor_build_log_sha256": "32174D4CF168D76112C2B5CAD6D2461098F3EF3E4E6DA4884AF3B488F3C59887",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-turf-detail-iteration.log",
       "game_build_log_sha256": "464F92D6D015EFB31F78260EB98CE871577BC8E631DFAB0150E17A5B0E979E77"
+    },
+    {
+      "id": "custom_broadleaf_tree_line",
+      "path": "evidence/goal52/overview-broadleaf-tree-iteration2.png",
+      "sha256": "7CFF08A51354E2720501C5DBFABD15A94218A5A7739D27BEA05A7A5489EBCD0D",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 3420,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Reviews the project-authored, fused broadleaf mesh in the synthetic airport boundary tree line from the full-airport Overview.",
+      "tree_asset": "SM_BroadleafTree",
+      "tree_mesh_instances": 218,
+      "tree_mesh_faces": 7082,
+      "tree_mesh_collision": false,
+      "runtime_synthetic_coordinate_frame": true,
+      "fps_near_capture": 52.2,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.242,
+      "runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log",
+      "runtime_log_sha256": "0C13CB4C85A41577487717B672F6E3590001FCB80C85AECA80625F828CDF008C",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-broadleaf-tree-iteration.log",
+      "editor_build_log_sha256": "AE4D4832855525E8DF2B4CE7115AF5A62F36B5ED16754FC134DB74F17EB6E02C",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-broadleaf-tree-iteration.log",
+      "game_build_log_sha256": "76BEFDF59A3C564EB1298160D3F744BAEBC9DA6676B60AEA2B9A3A3810F2EF3A",
+      "asset_preview": "evidence/goal52/broadleaf-tree-asset-preview.png",
+      "asset_preview_sha256": "967FA9A2432DEEB0578183C92F8F8C539DB912A4DA22F715D59E51D8FA22C89D",
+      "import_summary": "evidence/goal52/broadleaf-tree-import-summary.log",
+      "import_summary_sha256": "02AF9115EE45C5E8F3873A07ABC7528FAA099AD3514AEE64D7A7E74BDC079AFF"
     }
   ],
   "asset_validation": {
@@ -1466,7 +1538,24 @@
         "material_slots": 6
       }
     ],
-    "service_vehicle_import_log": "evidence/goal52/ground-service-static-mesh-reimport.log"
+    "service_vehicle_import_log": "evidence/goal52/ground-service-static-mesh-reimport.log",
+    "broadleaf_tree": {
+      "source_fbx": "tools/goal52/assets/SM_BroadleafTree.fbx",
+      "source_fbx_sha256": "E31DC165342FB14B102003B9510AF9C271B4E21444D6973F2573F1F302B27360",
+      "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
+      "unreal_asset_sha256": "F5DCD52D83033423F92965218DDC376B2CAEF8ED5286D7A4367237D2E9F0DAD5",
+      "faces": 7082,
+      "material_slots": [
+        "Bark",
+        "Foliage"
+      ],
+      "tree_instances": 218,
+      "collision": false,
+      "geometry_generator": "tools/goal52/create_broadleaf_tree.py",
+      "import_script": "tools/goal52/import_broadleaf_tree.py",
+      "import_summary": "evidence/goal52/broadleaf-tree-import-summary.log",
+      "asset_preview": "evidence/goal52/broadleaf-tree-asset-preview.png"
+    }
   },
   "environment_decoration": {
     "runway_edge_light_instances": 92,
@@ -1478,7 +1567,12 @@
     ],
     "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
     "tree_instances": 218,
-    "canopy_instances": 872
+    "tree_mesh": "SM_BroadleafTree",
+    "tree_mesh_instances": 218,
+    "tree_mesh_collision": false,
+    "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
+    "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
+    "latest_tree_runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log"
   },
   "service_presentation": {
     "fuel_truck_visual_offset_across_m": 34.0,
@@ -1506,8 +1600,12 @@
     "world_uv_per_centimeter": 0.00018,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/overview-turf-strong-blend-iteration.log",
-    "canopy_instances": 872
+    "latest_runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log",
+    "tree_mesh_instances": 218,
+    "tree_mesh": "SM_BroadleafTree",
+    "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
+    "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
+    "tree_mesh_faces": 7082
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
