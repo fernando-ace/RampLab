@@ -13,9 +13,11 @@
     "97e2a4f2a33d11759c33bf4de0d806c25e69d8d3",
     "16568e63321788fa3eeaf5ff6528a7ae336165a5",
     "87663eb18a545759fd95ebae2220ba383bebc880",
-    "77f04a25eebea237394771db67c914da566206e3"
+    "77f04a25eebea237394771db67c914da566206e3",
+    "a26d6d47290f6741a29c26345a35d0c8e8646927",
+    "71e086c6dc7c8a4984add144b226489cab374c72"
   ],
-  "source_head": "77f04a25eebea237394771db67c914da566206e3",
+  "source_head": "71e086c6dc7c8a4984add144b226489cab374c72",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -94,6 +96,22 @@
       "source_commit": "77f04a25eebea237394771db67c914da566206e3",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-aircraft-model.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "71e086c6dc7c8a4984add144b226489cab374c72",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-unique-dressing.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "71e086c6dc7c8a4984add144b226489cab374c72",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-unique-dressing.log"
     }
   ],
   "runtime": {
@@ -139,7 +157,16 @@
       "latest_regional_aircraft_fps_min": 52.4,
       "latest_regional_aircraft_fps_max": 61.1,
       "latest_regional_aircraft_max_frame_delta_seconds": 0.4,
-      "latest_regional_aircraft_frames_over_500ms": 0
+      "latest_regional_aircraft_frames_over_500ms": 0,
+      "latest_unique_dressing_overview_fps_near_capture": 60.6,
+      "latest_unique_dressing_overview_fps_before_capture": 61.0,
+      "latest_unique_dressing_overview_max_frame_delta_seconds": 0.207,
+      "latest_unique_dressing_overview_frames_over_500ms": 0,
+      "latest_unique_dressing_overview_runtime_log": "evidence/goal52/runtime-overview-unique-dressing-iteration.log",
+      "latest_corrected_wing_service_fps_near_capture": 59.7,
+      "latest_corrected_wing_service_max_frame_delta_seconds": 0.4,
+      "latest_corrected_wing_service_frames_over_500ms": 0,
+      "latest_corrected_wing_service_runtime_log": "evidence/goal52/runtime-ground-service-follow-vehicle-corrected-wing-iteration.log"
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -252,16 +279,16 @@
   "acceptance": {
     "goal52_complete": false,
     "unmet": [
-      "Visual transformation bar: broad flat pavement, primitive aircraft/GSE and sparse infrastructure remain visible in reference captures."
+      "Visual transformation bar: the environment still reads as a sparse, stylized low-poly scene with broad turf and concrete fields; the custom service vehicle and aircraft details need stronger framing and refinement."
     ],
     "performance_reference_capture": {
-      "status": "passed near the latest textured overview screenshot; first cold sample below target remains recorded",
-      "fps_near_capture": 55.6,
-      "fps_after_capture": 55.3,
-      "max_frame_delta_seconds": 0.4,
+      "status": "passed at the latest unique-dressing overview capture; previous cold samples below target remain recorded",
+      "fps_near_capture": 60.6,
+      "fps_before_capture": 61.0,
+      "max_frame_delta_seconds": 0.207,
       "frames_over_500ms": 0,
-      "runtime_log": "evidence/goal52/runtime-overview-grass-blended-final.log",
-      "note": "The initial cold runtime sample was 41.9 FPS. The screenshot-window samples exceeded 45 FPS; this does not satisfy the separate visual transformation acceptance bar."
+      "runtime_log": "evidence/goal52/runtime-overview-unique-dressing-iteration.log",
+      "note": "This warm reference window meets the FPS gate. Visual acceptance remains unmet."
     }
   },
   "kauo_status": "DATA_BLOCKED",
@@ -467,6 +494,46 @@
     {
       "path": "evidence/goal52/aircraft-regional-jet-iteration.png",
       "sha256": "987a06a7725be8517ccfd3ca25032505113d9446000573906457019ec3dc05d0"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-unique-dressing.log",
+      "sha256": "60DDEB76E54B7D0FF72A3A028A9F17911F7A48A741C7E128B95F9594D116223E"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-unique-dressing.log",
+      "sha256": "1C44D1DBFB47F1560C12DBE42BE14D84047A7755B1D13BAE3837B07FB1B60EE0"
+    },
+    {
+      "path": "evidence/goal52/aircraft-wing-geometry-reimport.log",
+      "sha256": "50FB64081F53B0A0E4C17441343A929DFE33D5CE268FE2470F7E2ACA7D4B9133"
+    },
+    {
+      "path": "evidence/goal52/regional-jet-wing-geometry-regenerate.log",
+      "sha256": "94891CD3F8C560B1ECD8DB7BB21C2900C3ED2220377AA69B5506F3BC444F917D"
+    },
+    {
+      "path": "evidence/goal52/runtime-overview-unique-dressing-iteration.log",
+      "sha256": "6A4441433E368D85DE9F5BBBA92DD0B5DD1FDE179381FEFB31A08651E34AACE3"
+    },
+    {
+      "path": "evidence/goal52/runtime-ground-service-follow-vehicle-corrected-wing-iteration.log",
+      "sha256": "314B39E08B532F7FE6EE83FE5537368514646EAC504F76EE834FA508EB73E86F"
+    },
+    {
+      "path": "evidence/goal52/runtime-terminal-tower-overview-iteration2.log",
+      "sha256": "579FE15128ACA9C72E530A1BAD560A50FADE99469194E06BF6EB6A0580040957"
+    },
+    {
+      "path": "evidence/goal52/overview-unique-dressing-iteration.png",
+      "sha256": "86C3B343468374FDAB5AAAD6AC5D396B1C18BC93ADB4D86CB8A184AA5CEE5A14"
+    },
+    {
+      "path": "evidence/goal52/ground-service-follow-vehicle-corrected-wing-iteration.png",
+      "sha256": "2256CB1560A0D165FF2FA5EB8ED544549672031157F05F6283D0739C0BB52D51"
+    },
+    {
+      "path": "evidence/goal52/terminal-tower-overview-iteration2.png",
+      "sha256": "8F92E3A8A96E4C0004A5EC9B86594AF778D982A60CAC36F6C77667B482BE17D0"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -686,5 +753,77 @@
     "maximum_frame_delta_seconds": 0.4,
     "frames_over_500ms": 0,
     "result": "The mesh improves aircraft silhouette and remains simulator-driven; GSE remains blocky and the overall scene remains below the visual acceptance bar."
+  },
+  "iteration_evidence": [
+    {
+      "id": "unique_dressing_airport_overview",
+      "path": "evidence/goal52/overview-unique-dressing-iteration.png",
+      "sha256": "86C3B343468374FDAB5AAAD6AC5D396B1C18BC93ADB4D86CB8A184AA5CEE5A14",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Checks repeated runway/taxi/service markings, terminal tower, apron and perimeter dressing after unique component naming.",
+      "runtime_log": "evidence/goal52/runtime-overview-unique-dressing-iteration.log",
+      "runtime_log_sha256": "6A4441433E368D85DE9F5BBBA92DD0B5DD1FDE179381FEFB31A08651E34AACE3"
+    },
+    {
+      "id": "active_fueling_corrected_wing",
+      "path": "evidence/goal52/ground-service-follow-vehicle-corrected-wing-iteration.png",
+      "sha256": "2256CB1560A0D165FF2FA5EB8ED544549672031157F05F6283D0739C0BB52D51",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Follow Vehicle",
+      "canonical": false,
+      "purpose": "AX101 Fueling task active; verifies the corrected regional jet wing surfaces and modified follow framing. Fuel vehicle remains partly obscured in this angle.",
+      "runtime_log": "evidence/goal52/runtime-ground-service-follow-vehicle-corrected-wing-iteration.log",
+      "runtime_log_sha256": "314B39E08B532F7FE6EE83FE5537368514646EAC504F76EE834FA508EB73E86F"
+    },
+    {
+      "id": "terminal_tower_overview",
+      "path": "evidence/goal52/terminal-tower-overview-iteration2.png",
+      "sha256": "8F92E3A8A96E4C0004A5EC9B86594AF778D982A60CAC36F6C77667B482BE17D0",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 320,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Runtime check of a terminal tower derived from the synthetic terminal footprint.",
+      "runtime_log": "evidence/goal52/runtime-terminal-tower-overview-iteration2.log",
+      "runtime_log_sha256": "579FE15128ACA9C72E530A1BAD560A50FADE99469194E06BF6EB6A0580040957"
+    }
+  ],
+  "asset_validation": {
+    "regional_aircraft": {
+      "source_fbx": "tools/goal52/assets/SM_GenericRegionalJet.fbx",
+      "source_fbx_sha256": "8EC4D9BF8AE99DA5DD046D561621CAEA63D2060F05F40D87F2C033A7B10ADA77",
+      "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
+      "unreal_asset_sha256": "2ADB0FE304759A17A1F791D505582F816339E31DFB307C00DDA8C7EA1014D516",
+      "faces": 5832,
+      "material_slots": 6,
+      "import_log": "evidence/goal52/aircraft-wing-geometry-reimport.log",
+      "geometry_generator": "tools/goal52/create_regional_jet.py"
+    },
+    "ground_service_vehicles": [
+      {
+        "type": "fuel truck",
+        "source_fbx": "tools/goal52/assets/SM_FuelServiceTruck.fbx",
+        "source_fbx_sha256": "7C02D37DF33656C0AB7945F07702E2A2FB8483755BC6F3A7F74FB1E0019CF519",
+        "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_FuelServiceTruck.uasset",
+        "unreal_asset_sha256": "6F1DF2F786419F28D94E7894C415C18104387125C59F77C784FAC62E9E2ECD2E",
+        "material_slots": 6
+      },
+      {
+        "type": "baggage tractor and carts",
+        "source_fbx": "tools/goal52/assets/SM_BaggageTractor.fbx",
+        "source_fbx_sha256": "3AE33405F64182FF5DEC62A971BA084E292A822DF395378368A90FD21712C5B5",
+        "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_BaggageTractor.uasset",
+        "unreal_asset_sha256": "3EDCDF4AF99E1E87FF81E6C14038A27FAB6CAD6A2396AA3760A9427ECB763E88",
+        "material_slots": 6
+      }
+    ],
+    "service_vehicle_import_log": "evidence/goal52/ground-service-static-mesh-reimport.log"
   }
 }
