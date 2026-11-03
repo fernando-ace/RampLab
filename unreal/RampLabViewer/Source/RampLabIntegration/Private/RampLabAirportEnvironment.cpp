@@ -307,9 +307,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     auto* Turf = CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
         FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
     if (Turf != nullptr) {
-        Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.24f);
+        Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
         Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
-        Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00011f);
+        Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
     }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
