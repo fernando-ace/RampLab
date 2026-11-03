@@ -136,6 +136,8 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
     PavementMaterial = SurfaceMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFields.M_DemoAirportTerrainFields"));
+    DemoTerrainMaterial = TerrainSurface.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(TEXT("/Game/RampLab/Textures/T_AirportAsphalt.T_AirportAsphalt"));
@@ -316,9 +318,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
     auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.70f, 0.72f, 0.67f),
         FLinearColor(0.18f, 0.185f, 0.17f), 0.84f, 1.0f);
-    auto* Turf = CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
-        FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
-    if (Turf != nullptr) {
+    auto* Turf = DemoTerrainMaterial != nullptr
+        ? UMaterialInstanceDynamic::Create(DemoTerrainMaterial, this)
+        : CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
+            FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
+    if (Turf != nullptr && DemoTerrainMaterial == nullptr) {
         Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
         Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
         Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
@@ -332,14 +336,20 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     UMaterialInstanceDynamic* TerrainBandMaterials[UE_ARRAY_COUNT(TerrainFlatColors)]{};
     TerrainBandMaterials[0] = Turf;
     for (int32 Band = 1; Band < UE_ARRAY_COUNT(TerrainBandMaterials); ++Band) {
-        const float TintShift = static_cast<float>(Band) * 0.008f;
-        auto* BandMaterial = CreatePavementMaterial(GrassTexture,
-            FLinearColor(0.84f + TintShift, 0.86f + TintShift, 0.72f + TintShift * 0.5f),
-            TerrainFlatColors[Band], 0.98f, 1.0f);
+        auto* BandMaterial = DemoTerrainMaterial != nullptr
+            ? UMaterialInstanceDynamic::Create(DemoTerrainMaterial, this)
+            : CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
+                TerrainFlatColors[Band], 0.98f, 1.0f);
         if (BandMaterial != nullptr) {
-            BandMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
-            BandMaterial->SetVectorParameterValue(TEXT("SurfaceFlatColor"), TerrainFlatColors[Band]);
-            BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
+            if (DemoTerrainMaterial != nullptr) {
+                const FLinearColor Color = TerrainFlatColors[Band];
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.58f);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.42f);
+            } else {
+                BandMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
+                BandMaterial->SetVectorParameterValue(TEXT("SurfaceFlatColor"), TerrainFlatColors[Band]);
+                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
+            }
         }
         TerrainBandMaterials[Band] = BandMaterial;
     }
