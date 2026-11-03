@@ -31,9 +31,10 @@
     "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
     "bcc1294d302112ea8fd1f6043aab4814d740379a",
     "0bb49424e5e71dd0aee9853538b59de0024db0cb",
-    "86351cabdc92b1f9be2b8746463784c27e95297b"
+    "86351cabdc92b1f9be2b8746463784c27e95297b",
+    "339821e0b08c56bf68d927f07ee3230f2b0e413e"
   ],
-  "source_head": "86351cabdc92b1f9be2b8746463784c27e95297b",
+  "source_head": "339821e0b08c56bf68d927f07ee3230f2b0e413e",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -849,6 +850,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-tree-line-density-iteration.log",
       "sha256": "EBB33DAA6BE523D8AC2A425FC97711D404916A8492A33A25B31CC4BB36F88EFC"
+    },
+    {
+      "path": "evidence/goal52/overview-turf-strong-blend-iteration.png",
+      "sha256": "79CDE3BB4AFE6D9D72FB623E73FFE8D5AE3B02E1D94A65128FA735CCAA3BA542"
+    },
+    {
+      "path": "evidence/goal52/overview-turf-strong-blend-iteration.log",
+      "sha256": "37190331757C4830E0B8F3EE744D1397A6E0E66AA3D2C079EEAC73A66A3094DB"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-turf-detail-iteration.log",
+      "sha256": "32174D4CF168D76112C2B5CAD6D2461098F3EF3E4E6DA4884AF3B488F3C59887"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-turf-detail-iteration.log",
+      "sha256": "464F92D6D015EFB31F78260EB98CE871577BC8E631DFAB0150E17A5B0E979E77"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -940,7 +957,9 @@
       "runtime-aircraft-regional-jet-gate-a1-iteration_2.log",
       "runtime-aircraft-regional-jet-iteration.log",
       "tree-line-density-iteration.png",
-      "tree-line-density-iteration.log"
+      "tree-line-density-iteration.log",
+      "overview-turf-strong-blend-iteration.png",
+      "overview-turf-strong-blend-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
     "sha256": {
@@ -1021,14 +1040,18 @@
     "provenance": "Generated specifically for this fictional synthetic scene with OpenAI image generation; no marketplace or third-party art assets imported."
   },
   "latest_surface_material_iteration": {
-    "source_commit": "87663eb18a545759fd95ebae2220ba383bebc880",
-    "capture": "evidence/goal52/overview-grass-blended-final.png",
-    "runtime_log": "evidence/goal52/runtime-overview-grass-blended-final.log",
-    "camera": "Airport Overview",
+    "source_commit": "339821e0b08c56bf68d927f07ee3230f2b0e413e",
+    "capture": "evidence/goal52/overview-turf-strong-blend-iteration.png",
+    "runtime_log": "evidence/goal52/overview-turf-strong-blend-iteration.log",
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-turf-detail-iteration.log",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-game-turf-detail-iteration.log",
+    "camera": "Overview",
     "mode": "presentation",
-    "simulation_seconds": 44,
+    "simulation_seconds": 3420,
     "resolution": "1280x800",
-    "result": "World-projected asphalt, concrete and low-strength turf texture are present. The overview remains visually plain and the full transformation bar is unmet."
+    "turf_texture_strength": 0.65,
+    "world_uv_per_centimeter": 0.00018,
+    "result": "A stronger world-projected turf texture is visibly legible in the overview. No obvious tile grid is visible at this scale; this remains iteration evidence and the whole airport remains sparse."
   },
   "regional_aircraft_model": {
     "source_commit": "77f04a25eebea237394771db67c914da566206e3",
@@ -1390,6 +1413,28 @@
       "editor_build_log_sha256": "5069B9792FCF587818B97EC07436CD485E3455B266DB7E7FBC9EB3C13DCA8E2E",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-tree-line-density-iteration.log",
       "game_build_log_sha256": "EBB33DAA6BE523D8AC2A425FC97711D404916A8492A33A25B31CC4BB36F88EFC"
+    },
+    {
+      "id": "stronger_world_projected_turf_detail",
+      "path": "evidence/goal52/overview-turf-strong-blend-iteration.png",
+      "sha256": "79CDE3BB4AFE6D9D72FB623E73FFE8D5AE3B02E1D94A65128FA735CCAA3BA542",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 3420,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Compares stronger world-projected synthetic grass detail in the same fixed full-airport overview composition.",
+      "turf_texture_strength": 0.65,
+      "world_uv_per_centimeter": 0.00018,
+      "fps_near_capture": 54.3,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.293,
+      "runtime_log": "evidence/goal52/overview-turf-strong-blend-iteration.log",
+      "runtime_log_sha256": "37190331757C4830E0B8F3EE744D1397A6E0E66AA3D2C079EEAC73A66A3094DB",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-turf-detail-iteration.log",
+      "editor_build_log_sha256": "32174D4CF168D76112C2B5CAD6D2461098F3EF3E4E6DA4884AF3B488F3C59887",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-turf-detail-iteration.log",
+      "game_build_log_sha256": "464F92D6D015EFB31F78260EB98CE871577BC8E631DFAB0150E17A5B0E979E77"
     }
   ],
   "asset_validation": {
@@ -1453,16 +1498,16 @@
     "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log"
   },
   "terrain_vegetation_refinement": {
-    "tree_instances": 164,
+    "tree_instances": 218,
     "canopies_instanced": true,
     "placement_jittered": true,
     "static_decoration_collision": false,
-    "turf_texture_strength": 0.24,
-    "world_uv_per_centimeter": 0.00011,
+    "turf_texture_strength": 0.65,
+    "world_uv_per_centimeter": 0.00018,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/runtime-trees-grounded-overview-iteration.log",
-    "canopy_instances": 492
+    "latest_runtime_log": "evidence/goal52/overview-turf-strong-blend-iteration.log",
+    "canopy_instances": 872
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
