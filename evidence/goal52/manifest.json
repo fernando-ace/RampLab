@@ -43,9 +43,10 @@
     "97d3bd8cda5272c3fe0680bba94d13deae16e867",
     "e71506ce35ea463c0c245b0783c2324479951821",
     "fbce5a35653f37917af7b85d9a2c69d064de7d9e",
-    "9a31e1ce55d52351753f2295981a57cd7f175cf8"
+    "9a31e1ce55d52351753f2295981a57cd7f175cf8",
+    "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
   ],
-  "source_head": "9a31e1ce55d52351753f2295981a57cd7f175cf8",
+  "source_head": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -464,6 +465,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "9a31e1ce55d52351753f2295981a57cd7f175cf8"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-warm-daylight-iteration-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-warm-daylight-iteration-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
     }
   ],
   "runtime": {
@@ -663,6 +680,17 @@
       "after_path": "evidence/goal52/overview-no-south-verge-iteration.png",
       "after_sha256": "3BBDBC529F29916A39B39F1A7EB48FE7A9C01B49FA973E41F4DF3263D3082B24",
       "purpose": "Direct runtime comparison shows the raised turf rectangle is removed without changing simulator-authored airport geometry."
+    },
+    "warm_daylight_lighting": {
+      "overview_before_path": "evidence/goal52/overview-no-south-verge-iteration.png",
+      "overview_before_sha256": "3BBDBC529F29916A39B39F1A7EB48FE7A9C01B49FA973E41F4DF3263D3082B24",
+      "overview_after_path": "evidence/goal52/overview-warm-daylight-iteration.png",
+      "overview_after_sha256": "F98B68E452A51FE004000B387812C64D55897192491CB674988A592DA43B196C",
+      "service_before_path": "evidence/goal52/active-service-near-wingtip-iteration.png",
+      "service_before_sha256": "0B530126F1A3BAE5A9ABBFC87172C797179474AAE9AEB50A17F16AF6AAAAC8AA",
+      "service_after_path": "evidence/goal52/active-service-warm-daylight-iteration.png",
+      "service_after_sha256": "92B28444DB82EA5750D082090205C84370ADF708063046A868C9D2CD2FB205A6",
+      "purpose": "Same camera and scenario pair for visual review of the lower, warmer sun and reduced skylight fill."
     }
   },
   "acceptance": {
@@ -1252,6 +1280,30 @@
     {
       "path": "evidence/goal52/RampLabViewer-remove-south-verge-terrain-build.log",
       "sha256": "BF25530F5F4739A939C9FC5870A69758906A3EFA5FE76330D909A8416E9ABE75"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-warm-daylight-iteration-build.log",
+      "sha256": "15473A41A58771DEC1B9DAA9755B2E212136156C99371AFB88E70019590A4368"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-warm-daylight-iteration-build.log",
+      "sha256": "A03FDB87F261F83708ADEE55C635A64DA87AE7014098F209155472CC89E29B90"
+    },
+    {
+      "path": "evidence/goal52/overview-warm-daylight-iteration.log",
+      "sha256": "0037E45DC58CEB7741CA63F7FC03083F0FF7D2623910B1DE079180EB1025D77E"
+    },
+    {
+      "path": "evidence/goal52/overview-warm-daylight-iteration.png",
+      "sha256": "F98B68E452A51FE004000B387812C64D55897192491CB674988A592DA43B196C"
+    },
+    {
+      "path": "evidence/goal52/active-service-warm-daylight-iteration.log",
+      "sha256": "FE9E1C358285B88BCF74F3CFE0A4A23743BAA7D19A7DB886C7CB2ABFCBF8AD0C"
+    },
+    {
+      "path": "evidence/goal52/active-service-warm-daylight-iteration.png",
+      "sha256": "92B28444DB82EA5750D082090205C84370ADF708063046A868C9D2CD2FB205A6"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -2110,6 +2162,48 @@
       "game_build_log": "evidence/goal52/RampLabViewer-remove-south-verge-terrain-build.log",
       "game_build_log_sha256": "BF25530F5F4739A939C9FC5870A69758906A3EFA5FE76330D909A8416E9ABE75",
       "source_commit": "9a31e1ce55d52351753f2295981a57cd7f175cf8"
+    },
+    {
+      "id": "warm_daylight_lighting_iteration",
+      "path": "evidence/goal52/overview-warm-daylight-iteration.png",
+      "sha256": "F98B68E452A51FE004000B387812C64D55897192491CB674988A592DA43B196C",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 80,
+      "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+      "canonical": false,
+      "purpose": "A lower sun angle, restrained warm light color and reduced sky fill increase directional form and surface readability. The paired active-service view overlaps active AX101 fueling and FuelTruck-1. This is a lighting iteration, not a canonical reference.",
+      "sun_pitch_degrees": -38,
+      "sun_yaw_degrees": -35,
+      "sun_linear_color": [
+        1.0,
+        0.94,
+        0.84
+      ],
+      "sun_intensity": 3.0,
+      "sky_intensity": 0.7,
+      "tree_instances": 1200,
+      "overview_fps_near_capture": 50.4,
+      "overview_fps_after_capture": 52.7,
+      "service_fps_near_capture": 49.7,
+      "service_fps_after_capture": 52.7,
+      "frames_over_500ms": 0,
+      "overview_maximum_frame_delta_seconds": 0.242,
+      "service_maximum_frame_delta_seconds": 0.271,
+      "overview_runtime_log": "evidence/goal52/overview-warm-daylight-iteration.log",
+      "overview_runtime_log_sha256": "0037E45DC58CEB7741CA63F7FC03083F0FF7D2623910B1DE079180EB1025D77E",
+      "active_aircraft": "AX101",
+      "active_service": "Fueling",
+      "assigned_vehicle": "FuelTruck-1 (vehicle_id=1)",
+      "service_runtime_log": "evidence/goal52/active-service-warm-daylight-iteration.log",
+      "service_runtime_log_sha256": "FE9E1C358285B88BCF74F3CFE0A4A23743BAA7D19A7DB886C7CB2ABFCBF8AD0C",
+      "service_capture": "evidence/goal52/active-service-warm-daylight-iteration.png",
+      "service_capture_sha256": "92B28444DB82EA5750D082090205C84370ADF708063046A868C9D2CD2FB205A6",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-warm-daylight-iteration-build.log",
+      "editor_build_log_sha256": "15473A41A58771DEC1B9DAA9755B2E212136156C99371AFB88E70019590A4368",
+      "game_build_log": "evidence/goal52/RampLabViewer-warm-daylight-iteration-build.log",
+      "game_build_log_sha256": "A03FDB87F261F83708ADEE55C635A64DA87AE7014098F209155472CC89E29B90",
+      "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
     }
   ],
   "asset_validation": {
