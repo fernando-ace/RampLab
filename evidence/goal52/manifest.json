@@ -27,9 +27,10 @@
     "37dba942491fcdb5f66915ec13e1a00565babaa6",
     "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
     "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
-    "0d57f23bb3928d62ae510a1d0db57a7ecacde987"
+    "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
+    "f35528bae4e763e2666a43d7f0d7806c1641eb8a"
   ],
-  "source_head": "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
+  "source_head": "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -236,6 +237,22 @@
       "source_commit": "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
       "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
       "log": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-service-spacing-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log"
     }
   ],
   "runtime": {
@@ -733,6 +750,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log",
       "sha256": "15CF43CAE8EAC843D1E85F65A07464916F1E1AEB3523AAA14B8588CA66E36CBB"
+    },
+    {
+      "path": "evidence/goal52/follow-vehicle-service-spacing-active-iteration.png",
+      "sha256": "50143031D3F2FD9CE17BFCCAD4B648136C5397021FCEC9E7960BA1B39BE40137"
+    },
+    {
+      "path": "evidence/goal52/runtime-follow-vehicle-service-spacing-active-iteration.log",
+      "sha256": "DD80BBC2D189828E5E878D79040227A233A2C8A030DB11ADC4AF5AFD482575B0"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-service-spacing-iteration.log",
+      "sha256": "B2A3F32BC88D458F5FE2818360626510744160ADCD8584DB5E64B361FD0CB30C"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log",
+      "sha256": "C17754C291D2EAF9CB5CB185F9F7F381F446E84F815D13452B8C3ED2EA66BFFF"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1184,6 +1217,27 @@
       "editor_build_log_sha256": "9BF1A6C3312831A0333EB5B2BA25F673A6489CFA4FFB17C37CAA6EC6F7F789DA",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log",
       "game_build_log_sha256": "15CF43CAE8EAC843D1E85F65A07464916F1E1AEB3523AAA14B8588CA66E36CBB"
+    },
+    {
+      "id": "active_fueling_follow_vehicle_spacing",
+      "path": "evidence/goal52/follow-vehicle-service-spacing-active-iteration.png",
+      "sha256": "50143031D3F2FD9CE17BFCCAD4B648136C5397021FCEC9E7960BA1B39BE40137",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 80,
+      "camera": "Follow Vehicle",
+      "canonical": false,
+      "purpose": "Reviews the 34 m outboard, slightly forward fuel-truck presentation offset and wider Follow Vehicle framing during AX101 fueling; some aircraft silhouette overlap remains.",
+      "service_task_active_at_capture_request": true,
+      "fps_near_capture": 53.5,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.22,
+      "runtime_log": "evidence/goal52/runtime-follow-vehicle-service-spacing-active-iteration.log",
+      "runtime_log_sha256": "DD80BBC2D189828E5E878D79040227A233A2C8A030DB11ADC4AF5AFD482575B0",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-service-spacing-iteration.log",
+      "editor_build_log_sha256": "B2A3F32BC88D458F5FE2818360626510744160ADCD8584DB5E64B361FD0CB30C",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log",
+      "game_build_log_sha256": "C17754C291D2EAF9CB5CB185F9F7F381F446E84F815D13452B8C3ED2EA66BFFF"
     }
   ],
   "asset_validation": {
@@ -1230,11 +1284,14 @@
     "canopy_instances": 492
   },
   "service_presentation": {
-    "fuel_truck_visual_offset_across_m": 28.0,
+    "fuel_truck_visual_offset_across_m": 34.0,
     "baggage_vehicle_visual_offset_across_m": -12.0,
     "offset_is_presentation_only": true,
     "fuel_tank_material": "dark graphite metal with safety-orange body/bands",
-    "runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log"
+    "runtime_log": "evidence/goal52/runtime-follow-vehicle-service-spacing-active-iteration.log",
+    "fuel_truck_visual_offset_along_m": 5.0,
+    "follow_vehicle_camera_distance_cm": 7200,
+    "follow_vehicle_camera_pitch_degrees": -12
   },
   "hold_short_signage": {
     "placement_source": "simulator hold-point node, road graph and protected clearance",
