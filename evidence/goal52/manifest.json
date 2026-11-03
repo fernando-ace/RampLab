@@ -41,9 +41,10 @@
     "af195f34cbad361c0dc057b9143199bf980dd649",
     "9da6028007331c56e07af4ee861fdfb5e67a1fc2",
     "97d3bd8cda5272c3fe0680bba94d13deae16e867",
-    "e71506ce35ea463c0c245b0783c2324479951821"
+    "e71506ce35ea463c0c245b0783c2324479951821",
+    "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
   ],
-  "source_head": "e71506ce35ea463c0c245b0783c2324479951821",
+  "source_head": "fbce5a35653f37917af7b85d9a2c69d064de7d9e",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -430,6 +431,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "e71506ce35ea463c0c245b0783c2324479951821"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-woodland-density-iteration-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-woodland-density-iteration-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
     }
   ],
   "runtime": {
@@ -1171,6 +1188,22 @@
     {
       "path": "evidence/goal52/RampLabViewer-active-service-close-game-build.log",
       "sha256": "78D58CFEADDE365AD2154B34966B5DC48A1C4BC2568FE516C9901948E4D0A23A"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-woodland-density-iteration-build.log",
+      "sha256": "88D79905C6E5F0D5CEB6078AFAC3A8B4C85FAD1DF21DA85FD230AD3E3BCFD504"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-woodland-density-iteration-build.log",
+      "sha256": "0C617846334D45592982BD514730D426A00B2704BC8DC7553DD63117449D2597"
+    },
+    {
+      "path": "evidence/goal52/overview-woodland-density-iteration.log",
+      "sha256": "5C840E6D2B90F29E8EEB9612E3E10F38DCDE977ABB8E15D9F017CF09DC3B80E3"
+    },
+    {
+      "path": "evidence/goal52/overview-woodland-density-iteration.png",
+      "sha256": "192B72E631B8197010BCCCD9277D248C855BABE9AFB46350DBDF02A86543FDE2"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1974,6 +2007,30 @@
       "editor_build_log_sha256": "45C5C12D694971EC8698DCDB594B0F1DABD12FB4340C33834FFB9D25418D0E2F",
       "game_build_log": "evidence/goal52/RampLabViewer-active-service-close-game-build.log",
       "game_build_log_sha256": "78D58CFEADDE365AD2154B34966B5DC48A1C4BC2568FE516C9901948E4D0A23A"
+    },
+    {
+      "id": "woodland_density_overview_iteration",
+      "path": "evidence/goal52/overview-woodland-density-iteration.png",
+      "sha256": "192B72E631B8197010BCCCD9277D248C855BABE9AFB46350DBDF02A86543FDE2",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 79,
+      "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+      "canonical": false,
+      "purpose": "Expands the four deterministic synthetic tree groves from 218 to 1200 instances. Placement filters both simulator-design regions and support-area footprints. The runtime image shows denser campus-adjacent landscaping but also confirms that the terrain boundary and broad sparse fields remain unresolved.",
+      "tree_instances": 1200,
+      "tree_placement": "four irregular seeded groves centered at +/-900 m X and +/-600 m Y, 220 m radius; no placement in simulator region or support footprints; static and collision-free",
+      "fps_near_capture": 49.6,
+      "fps_after_capture": 52.2,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.248,
+      "runtime_log": "evidence/goal52/overview-woodland-density-iteration.log",
+      "runtime_log_sha256": "5C840E6D2B90F29E8EEB9612E3E10F38DCDE977ABB8E15D9F017CF09DC3B80E3",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-woodland-density-iteration-build.log",
+      "editor_build_log_sha256": "88D79905C6E5F0D5CEB6078AFAC3A8B4C85FAD1DF21DA85FD230AD3E3BCFD504",
+      "game_build_log": "evidence/goal52/RampLabViewer-woodland-density-iteration-build.log",
+      "game_build_log_sha256": "0C617846334D45592982BD514730D426A00B2704BC8DC7553DD63117449D2597",
+      "source_commit": "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
     }
   ],
   "asset_validation": {
@@ -2088,7 +2145,7 @@
     "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log"
   },
   "terrain_vegetation_refinement": {
-    "tree_instances": 218,
+    "tree_instances": 1200,
     "canopies_instanced": true,
     "placement_jittered": true,
     "static_decoration_collision": false,
@@ -2096,13 +2153,13 @@
     "world_uv_per_centimeter": 0.00018,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/overview-campus-tree-groves-iteration.log",
-    "tree_mesh_instances": 218,
+    "latest_runtime_log": "evidence/goal52/overview-woodland-density-iteration.log",
+    "tree_mesh_instances": 1200,
     "tree_mesh": "SM_BroadleafTree",
     "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
     "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
     "tree_mesh_faces": 7082,
-    "tree_placement_pattern": "four deterministic irregular groves; operational-surface filtering retained"
+    "tree_placement_pattern": "four deterministic irregular groves centered at +/-900 m X and +/-600 m Y, radius 220 m; filtered against simulator region and support-area footprints"
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
