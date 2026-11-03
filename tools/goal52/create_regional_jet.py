@@ -266,10 +266,10 @@ def build_mesh():
             x = -9.0 + window * 1.06
             y = sign * 1.31
             z = BODY_Z + 0.31
-            mesh.ellipsoid((x, y, z), (0.20, 0.065, 0.125), GLASS, rings=6, segments=12)
+            mesh.ellipsoid((x, y, z), (0.26, 0.095, 0.18), GLASS, rings=6, segments=12)
         stripe_vertices = []
         for x in (-10.2, -9.0, -6.0, -3.0, 0.0, 3.0, 6.0, 9.0, 10.5):
-            stripe_vertices.extend(((x, sign * 1.34, BODY_Z - 0.18), (x, sign * 1.34, BODY_Z - 0.34)))
+            stripe_vertices.extend(((x, sign * 1.34, BODY_Z - 0.13), (x, sign * 1.34, BODY_Z - 0.42)))
         stripe_faces = []
         for point in range(8):
             start = point * 2
