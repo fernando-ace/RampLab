@@ -153,3 +153,8 @@ Commit `c74c046` replaces the single terrain noise layer with two non-tiled Grad
 ### Current-source terrain runtime check — 2026-11-03
 
 A fresh Editor-hosted Game capture from source commit `c74c04608c51407c40cbf3a402cfdf3b0e7d23fb` confirms the multiscale terrain material is active in runtime. The 1280×800 Overview at simulation second 239 recorded 53.9 FPS near capture, zero frames over 500 ms, and a 0.4 second maximum frame delta. Five aircraft and two vehicles remained synchronized. The image remains non-canonical: broad turf still dominates and the airport campus reads sparse and stylized. The standalone `RampLabViewer.exe` probe exited before scene load because its Global shader code library is absent; the validated runtime used `UnrealEditor.exe -game`. The capture, both logs, and hashes are indexed in the manifest.
+
+
+### Follow Vehicle service framing refinement — 2026-11-03
+
+Commit `cae99ce` tightens the Demo Airport Follow Vehicle camera from 120 m at -24° to 96 m at -19°. The same-camera comparison at simulation second 75 shows the aircraft and assigned FuelTruck-1 larger in frame without clipping, while keeping apron and airport context visible. The runtime camera diagnostic identifies AX101 during active Fueling; the screenshot state and task log confirm the service event. Near-capture performance was 52.7 FPS with zero frames over 500 ms and a 0.4 second maximum frame delta. UE 5.8.3 Editor and Game targets both succeeded. This is a non-canonical service-view improvement; the airport-wide sparsity limitation remains. Both images, runtime log, build logs, and SHA-256 values are indexed in the manifest.
