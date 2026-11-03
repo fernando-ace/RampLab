@@ -853,7 +853,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 const double ForwardX = std::cos(Heading), ForwardY = std::sin(Heading);
                 const double SideX = -ForwardY, SideY = ForwardX;
                 const double Along = Vehicle.type == airside::ServiceType::Fueling ? 5.0 : -8.0;
-                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 34.0 : -12.0;
+                // Keep the visual-only tanker beyond the regional jet's wing
+                // silhouette so active fueling reads clearly from ramp cameras.
+                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 48.0 : -12.0;
                 PositionMeters = {Center.x_m + ForwardX * Along + SideX * Across,
                     Center.y_m + ForwardY * Along + SideY * Across};
                 ServiceFacingTarget = Center;
@@ -1057,32 +1059,50 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, 180.0f), DeltaSeconds, 3.0f);
             }
         } else if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Vehicle")) {
-            auto Vehicle = std::ranges::find(Snapshot->vehicles, Subsystem->GetSelectedEntityId(),
-                [](const auto& Item) { return Item.id.value(); });
+            auto Vehicle = Snapshot->vehicles.end();
+            const airside::AircraftSnapshot* ServiceAircraft = nullptr;
+            for (const auto& Aircraft : Snapshot->aircraft) {
+                const auto ActiveService = std::ranges::find_if(Aircraft.services, [](const auto& Service) {
+                    return Service.assigned_vehicle && Service.started_at && !Service.completed_at;
+                });
+                if (ActiveService == Aircraft.services.end()) continue;
+                Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveService->assigned_vehicle,
+                    [](const auto& Item) { return Item.id; });
+                if (Vehicle != Snapshot->vehicles.end()) {
+                    ServiceAircraft = &Aircraft;
+                    break;
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end())
+                Vehicle = std::ranges::find(Snapshot->vehicles, Subsystem->GetSelectedEntityId(),
+                    [](const auto& Item) { return Item.id.value(); });
             if (Vehicle == Snapshot->vehicles.end())
                 Vehicle = std::ranges::find_if(Snapshot->vehicles, [](const auto& Item) {
                     return Item.assigned_aircraft.has_value() || Item.journey.has_value() || Item.observed_position_m.has_value();
                 });
             if (Vehicle == Snapshot->vehicles.end() && !Snapshot->vehicles.empty()) Vehicle = Snapshot->vehicles.begin();
             if (Vehicle != Snapshot->vehicles.end()) {
-                if (AStaticMeshActor* VehicleActor = VehicleActors.FindRef(Vehicle->id.value()).Get())
+                FVector VehicleWorldPosition = FVector::ZeroVector;
+                if (AStaticMeshActor* VehicleActor = VehicleActors.FindRef(Vehicle->id.value()).Get()) {
+                    VehicleWorldPosition = VehicleActor->GetActorLocation();
                     CameraFocus = FMath::VInterpTo(CameraFocus, VehicleActor->GetActorLocation() + FVector(0.0f, 0.0f, 85.0f), DeltaSeconds, 5.0f);
-                else if (Vehicle->observed_position_m)
+                } else if (Vehicle->observed_position_m) {
+                    VehicleWorldPosition = ToWorld(*Vehicle->observed_position_m, 160.0f);
                     CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 5.0f);
+                }
 
-                // During active service, look along the aircraft axis so the
-                // visual-only outboard vehicle offset reads beside the fuselage.
-                // Camera framing does not change simulator or vehicle state.
-                for (const auto& Aircraft : Snapshot->aircraft) {
-                    const auto ActiveService = std::ranges::find_if(Aircraft.services, [&Vehicle](const auto& Service) {
-                        return Service.assigned_vehicle && *Service.assigned_vehicle == Vehicle->id
-                            && Service.started_at && !Service.completed_at;
-                    });
-                    if (ActiveService == Aircraft.services.end()) continue;
-                    const double Heading = Aircraft.surface_heading_rad;
-                    const FVector Forward = ToWorld({std::cos(Heading), std::sin(Heading)}) - ToWorld({0.0, 0.0});
-                    CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(Forward.Y, Forward.X));
-                    break;
+                // Prefer the vehicle assigned to an active simulator service,
+                // then view it from the service side of the aircraft.
+                if (ServiceAircraft != nullptr) {
+                    const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
+                        &airside::GateSnapshot::id);
+                    const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
+                        Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                    const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
+                    if (!VehicleFromAircraft.IsNearlyZero()) {
+                        const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                        CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X));
+                    }
                 }
             }
         }
