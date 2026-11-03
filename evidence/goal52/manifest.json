@@ -611,7 +611,10 @@
       "cinematic": 45.9,
       "debug_mode": 43.7,
       "presentation_mode": 44.3
-    }
+    },
+    "rejected_terrain_macro_tint_fps_near_capture": 47.6,
+    "rejected_terrain_macro_tint_frames_over_500ms": 0,
+    "rejected_terrain_macro_tint_maximum_frame_delta_seconds": 0.256
   },
   "before_after": {
     "goal51_baseline_path": "evidence/goal51/hero-turnaround.png",
@@ -1570,6 +1573,38 @@
     {
       "path": "evidence/goal52/build-RampLabViewerEditor-field-grass-final.log",
       "sha256": "01E982B1FCFF2C1ED9ECDBB9AA478F943700EB4BC25753369EDA2C46D783A6EF"
+    },
+    {
+      "path": "evidence/goal52/terrain-macro-tint-authoring.log",
+      "sha256": "5A0893453C6D3A886DD755F357C1E56411A0C3C4F7C4ACFE7C9FFACAB7C7ACC5"
+    },
+    {
+      "path": "evidence/goal52/terrain-macro-material-authoring.log",
+      "sha256": "3915EC6C0A88E7AD6DF5C394CACF2FFF6975B905F85DBDE767F953AEB2EC4720"
+    },
+    {
+      "path": "evidence/goal52/terrain-macro-mesh-reimport-colors.log",
+      "sha256": "6A6E8535BC6E55B4313EEBF1B9760D1827A5079BF66701E00D1464FC98BA7AB2"
+    },
+    {
+      "path": "evidence/goal52/terrain-vertex-color-buffer-audit.log",
+      "sha256": "8FB6136CE6FC49B2A3F5500294CDF8CAA13E824B5598BF6E002DE43507730B86"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-terrain-macro-tint.log",
+      "sha256": "F63AB9355B2F33B39ECA744157D8FDCD59027D70A6A194C65BDAD9AAE4679958"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-terrain-macro-tint.log",
+      "sha256": "B2F8A2B645148496EE9842BE4B57AD40C904E78A95574FBF16DEEA1218FA282A"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-tint-imported-colors-iteration.png",
+      "sha256": "70BEFBA86080C56CE1953F9B464BE46CD67AF051D7E799AA20F68229BA49E22E"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-tint-imported-colors-iteration.log",
+      "sha256": "C1E5D7BACBE7CC39F66E933939C752B9F1743F781DD96259148B450322F816EB"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1724,7 +1759,15 @@
       "presentation-current-field-grass-pack.png",
       "presentation-current-field-grass-pack.log",
       "build-RampLabViewer-field-grass-final.log",
-      "build-RampLabViewerEditor-field-grass-final.log"
+      "build-RampLabViewerEditor-field-grass-final.log",
+      "terrain-macro-tint-authoring.log",
+      "terrain-macro-material-authoring.log",
+      "terrain-macro-mesh-reimport-colors.log",
+      "terrain-vertex-color-buffer-audit.log",
+      "build-RampLabViewerEditor-terrain-macro-tint.log",
+      "build-RampLabViewer-terrain-macro-tint.log",
+      "overview-terrain-macro-tint-imported-colors-iteration.png",
+      "overview-terrain-macro-tint-imported-colors-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1795,7 +1838,15 @@
       "presentation-current-field-grass-pack.png": "DB1E4ED19AC7015DD7B427224E40AF1B62D67491EF8E0B5CC39C7472F33C6903",
       "presentation-current-field-grass-pack.log": "4906DABBE274F0E7BD340C67E1683DBFE89D627D3314B28D3BC8D6A9CC4BAF07",
       "build-RampLabViewer-field-grass-final.log": "449B126FD800F93FA52A82F10FAA86D4E0A8A402527CC7D2E443AB5E944A5B20",
-      "build-RampLabViewerEditor-field-grass-final.log": "01E982B1FCFF2C1ED9ECDBB9AA478F943700EB4BC25753369EDA2C46D783A6EF"
+      "build-RampLabViewerEditor-field-grass-final.log": "01E982B1FCFF2C1ED9ECDBB9AA478F943700EB4BC25753369EDA2C46D783A6EF",
+      "terrain-macro-tint-authoring.log": "5A0893453C6D3A886DD755F357C1E56411A0C3C4F7C4ACFE7C9FFACAB7C7ACC5",
+      "terrain-macro-material-authoring.log": "3915EC6C0A88E7AD6DF5C394CACF2FFF6975B905F85DBDE767F953AEB2EC4720",
+      "terrain-macro-mesh-reimport-colors.log": "6A6E8535BC6E55B4313EEBF1B9760D1827A5079BF66701E00D1464FC98BA7AB2",
+      "terrain-vertex-color-buffer-audit.log": "8FB6136CE6FC49B2A3F5500294CDF8CAA13E824B5598BF6E002DE43507730B86",
+      "build-RampLabViewerEditor-terrain-macro-tint.log": "F63AB9355B2F33B39ECA744157D8FDCD59027D70A6A194C65BDAD9AAE4679958",
+      "build-RampLabViewer-terrain-macro-tint.log": "B2F8A2B645148496EE9842BE4B57AD40C904E78A95574FBF16DEEA1218FA282A",
+      "overview-terrain-macro-tint-imported-colors-iteration.png": "70BEFBA86080C56CE1953F9B464BE46CD67AF051D7E799AA20F68229BA49E22E",
+      "overview-terrain-macro-tint-imported-colors-iteration.log": "C1E5D7BACBE7CC39F66E933939C752B9F1743F781DD96259148B450322F816EB"
     }
   },
   "pavement_material_assets": {
@@ -3238,5 +3289,36 @@
         "debug_toggle": "off; -RampLabHideControlPanel"
       }
     ]
+  },
+  "rejected_terrain_macro_tint_iteration": {
+    "status": "REJECTED",
+    "basis_source_commit": "5440ea67f2cfc13057f1fe83bbd3d2dcb7b5ded5",
+    "canonical": false,
+    "description": "A deterministic broad terrain tint was added to an isolated FBX candidate as point-domain vertex colors and applied through a separate terrain-only material. Unreal FBX import defaulted to VertexColorImportOption.IGNORE; the candidate was reimported with REPLACE, and both UE 5.8.3 targets built successfully. The rendered Overview remained visually indistinguishable from the current source, so candidate source and assets were removed.",
+    "visible_delta_comparison": {
+      "baseline": "evidence/goal52/overview-clean-current-field-grass-pack.png",
+      "capture": "evidence/goal52/overview-terrain-macro-tint-imported-colors-iteration.png",
+      "mean_absolute_rgb_delta": 0.0417,
+      "pixels_with_channel_delta_over_5": 2014,
+      "interpretation": "No meaningful terrain-scale visual change was visible."
+    },
+    "runtime": {
+      "fps_near_capture": 47.6,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.256
+    },
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "candidate_source_and_assets_retained": false,
+    "capture": "evidence/goal52/overview-terrain-macro-tint-imported-colors-iteration.png",
+    "capture_sha256": "70BEFBA86080C56CE1953F9B464BE46CD67AF051D7E799AA20F68229BA49E22E",
+    "runtime_log": "evidence/goal52/overview-terrain-macro-tint-imported-colors-iteration.log",
+    "runtime_log_sha256": "C1E5D7BACBE7CC39F66E933939C752B9F1743F781DD96259148B450322F816EB",
+    "authoring_log": "evidence/goal52/terrain-macro-tint-authoring.log",
+    "material_authoring_log": "evidence/goal52/terrain-macro-material-authoring.log",
+    "reimport_log": "evidence/goal52/terrain-macro-mesh-reimport-colors.log",
+    "vertex_color_import_audit": "evidence/goal52/terrain-vertex-color-buffer-audit.log",
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terrain-macro-tint.log",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-macro-tint.log"
   }
 }
