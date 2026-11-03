@@ -585,7 +585,10 @@
       "latest_synthetic_field_grass_fps_near_capture": 48.3,
       "latest_synthetic_field_grass_fps_after_capture": 44.9,
       "latest_synthetic_field_grass_frames_over_500ms": 0,
-      "latest_synthetic_field_grass_maximum_frame_delta_seconds": 0.199
+      "latest_synthetic_field_grass_maximum_frame_delta_seconds": 0.199,
+      "latest_lower_angle_overview_fps_near_capture": 47.6,
+      "latest_lower_angle_overview_fps_after_capture": 44.9,
+      "latest_lower_angle_overview_frames_over_500ms": 0
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log",
@@ -1474,6 +1477,22 @@
     {
       "path": "evidence/goal52/overview-field-grass-iteration.log",
       "sha256": "F862E2D8CBE1061CD20475345E36478A01ECE587975C2124955FD59FFE11CBF8"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-overview-angle-test.log",
+      "sha256": "4861F21590A9C4877ECA1E4C20466A6F1F466710F778AF8AE3096E7290457F64"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-overview-angle-test.log",
+      "sha256": "DBB15CB913FCEC8C5568EC391D3B72942B86129FF6C69C3D3FBF973CA2360236"
+    },
+    {
+      "path": "evidence/goal52/overview-lower-angle-iteration.log",
+      "sha256": "93023452DD9D6A5F4C177463570C1F643971978043F97CC51B7D1D005B19A4A1"
+    },
+    {
+      "path": "evidence/goal52/overview-lower-angle-iteration.png",
+      "sha256": "656A72E7AFD22990089DC2AD210F8458CD5CADE70354466E8230948023E0C281"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1608,7 +1627,11 @@
       "build-RampLabViewer-field-grass.log",
       "build-RampLabViewerEditor-field-grass.log",
       "overview-field-grass-iteration.png",
-      "overview-field-grass-iteration.log"
+      "overview-field-grass-iteration.log",
+      "build-RampLabViewer-overview-angle-test.log",
+      "build-RampLabViewerEditor-overview-angle-test.log",
+      "overview-lower-angle-iteration.log",
+      "overview-lower-angle-iteration.png"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -2524,6 +2547,31 @@
       "maximum_frame_delta_seconds_after_capture": 0.4,
       "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
       "simulator_sources_changed": false
+    },
+    {
+      "id": "overview_lower_angle_rejected_iteration",
+      "path": "evidence/goal52/overview-lower-angle-iteration.png",
+      "sha256": "656A72E7AFD22990089DC2AD210F8458CD5CADE70354466E8230948023E0C281",
+      "runtime_log": "evidence/goal52/overview-lower-angle-iteration.log",
+      "runtime_log_sha256": "93023452DD9D6A5F4C177463570C1F643971978043F97CC51B7D1D005B19A4A1",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 74,
+      "camera": "Overview, 140000 cm, -25 degrees yaw, -8 degrees pitch",
+      "canonical": false,
+      "purpose": "Tested a shallower, lower Overview framing. It retains the runway and shows the horizon, but the larger foreground groves and reduced apron/terminal readability make it a worse whole-airport composition than the retained 160000 cm, -16 degree view.",
+      "fps_near_capture": 47.6,
+      "fps_after_capture": 44.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.206,
+      "maximum_frame_delta_seconds_after_capture": 0.4,
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-overview-angle-test.log",
+      "editor_build_log_sha256": "DBB15CB913FCEC8C5568EC391D3B72942B86129FF6C69C3D3FBF973CA2360236",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-overview-angle-test.log",
+      "game_build_log_sha256": "4861F21590A9C4877ECA1E4C20466A6F1F466710F778AF8AE3096E7290457F64",
+      "base_source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+      "candidate_source_changes_retained": false,
+      "disposition": "rejected; restore Overview to 160000 cm, -25 degrees yaw, -16 degrees pitch"
     }
   ],
   "asset_validation": {
@@ -2904,5 +2952,30 @@
     "canonical": false,
     "purpose": "Adds muted, low-frequency field variation and a more natural green base tone to the synthetic terrain at airport overview distance. Does not change terrain geometry or operational surfaces; airport remains too sparse and stylized for canonical acceptance.",
     "captured_logs_trailing_whitespace_removed_for_repository_hygiene": true
+  },
+  "latest_overview_camera_comparison": {
+    "id": "overview_lower_angle_rejected_iteration",
+    "path": "evidence/goal52/overview-lower-angle-iteration.png",
+    "sha256": "656A72E7AFD22990089DC2AD210F8458CD5CADE70354466E8230948023E0C281",
+    "runtime_log": "evidence/goal52/overview-lower-angle-iteration.log",
+    "runtime_log_sha256": "93023452DD9D6A5F4C177463570C1F643971978043F97CC51B7D1D005B19A4A1",
+    "resolution": "1280x800",
+    "scenario": "ramplab_demo_airport seed 50",
+    "simulation_seconds": 74,
+    "camera": "Overview, 140000 cm, -25 degrees yaw, -8 degrees pitch",
+    "canonical": false,
+    "purpose": "Tested a shallower, lower Overview framing. It retains the runway and shows the horizon, but the larger foreground groves and reduced apron/terminal readability make it a worse whole-airport composition than the retained 160000 cm, -16 degree view.",
+    "fps_near_capture": 47.6,
+    "fps_after_capture": 44.9,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds_near_capture": 0.206,
+    "maximum_frame_delta_seconds_after_capture": 0.4,
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-overview-angle-test.log",
+    "editor_build_log_sha256": "DBB15CB913FCEC8C5568EC391D3B72942B86129FF6C69C3D3FBF973CA2360236",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-overview-angle-test.log",
+    "game_build_log_sha256": "4861F21590A9C4877ECA1E4C20466A6F1F466710F778AF8AE3096E7290457F64",
+    "base_source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+    "candidate_source_changes_retained": false,
+    "disposition": "rejected; restore Overview to 160000 cm, -25 degrees yaw, -16 degrees pitch"
   }
 }
