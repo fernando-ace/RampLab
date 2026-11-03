@@ -29,9 +29,10 @@
     "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
     "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
     "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
-    "bcc1294d302112ea8fd1f6043aab4814d740379a"
+    "bcc1294d302112ea8fd1f6043aab4814d740379a",
+    "0bb49424e5e71dd0aee9853538b59de0024db0cb"
   ],
-  "source_head": "bcc1294d302112ea8fd1f6043aab4814d740379a",
+  "source_head": "0bb49424e5e71dd0aee9853538b59de0024db0cb",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -270,6 +271,22 @@
       "source_commit": "bcc1294d302112ea8fd1f6043aab4814d740379a",
       "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0bb49424e5e71dd0aee9853538b59de0024db0cb",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-landside-parking-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0bb49424e5e71dd0aee9853538b59de0024db0cb",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log"
     }
   ],
   "runtime": {
@@ -799,6 +816,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log",
       "sha256": "9F7EBF1953EB8EAC37BAD11C51B6562BDB015FC513AB857DBE6871E6E8D30F5D"
+    },
+    {
+      "path": "evidence/goal52/terminal-landside-parking-iteration.png",
+      "sha256": "B5F6580F591EE665EFEECD0F417705EB7430CDA7339C0367AE9665730FDBA596"
+    },
+    {
+      "path": "evidence/goal52/runtime-terminal-landside-parking-iteration.log",
+      "sha256": "16FA18C14744B46AB3AF21CCE60D705155F4D2B55B683DC16C1DEB1F738EA390"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-landside-parking-iteration.log",
+      "sha256": "BFCC32854AB88F47810883181661AB2005EF83C233840F06F6E72A556429258F"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log",
+      "sha256": "C1157B6677967DC48575D29394C516C8E9C03111BE154E25C93C28A0E264237B"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1292,6 +1325,29 @@
       "editor_build_log_sha256": "566818E7ECCCBF7F7CDD71A4EDE86598D61117E7DC23A841F4056280C26D6796",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log",
       "game_build_log_sha256": "9F7EBF1953EB8EAC37BAD11C51B6562BDB015FC513AB857DBE6871E6E8D30F5D"
+    },
+    {
+      "id": "terminal_landside_parking_and_preset",
+      "path": "evidence/goal52/terminal-landside-parking-iteration.png",
+      "sha256": "B5F6580F591EE665EFEECD0F417705EB7430CDA7339C0367AE9665730FDBA596",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 120,
+      "camera": "Landside",
+      "canonical": false,
+      "purpose": "Reviews the synthetic landside parking area, terminal support building, painted stalls and stationary passenger-car dressing from the new Landside camera preset.",
+      "parking_stalls": 48,
+      "stationary_passenger_cars": 24,
+      "parking_dressing_collision": false,
+      "fps_near_capture": 59.6,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.233,
+      "runtime_log": "evidence/goal52/runtime-terminal-landside-parking-iteration.log",
+      "runtime_log_sha256": "16FA18C14744B46AB3AF21CCE60D705155F4D2B55B683DC16C1DEB1F738EA390",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-landside-parking-iteration.log",
+      "editor_build_log_sha256": "BFCC32854AB88F47810883181661AB2005EF83C233840F06F6E72A556429258F",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log",
+      "game_build_log_sha256": "C1157B6677967DC48575D29394C516C8E9C03111BE154E25C93C28A0E264237B"
     }
   ],
   "asset_validation": {
@@ -1383,5 +1439,15 @@
     "maximum_opacity": 0.18,
     "scope": "only when simulator snapshot airport_design.name is RampLab Demo Airport",
     "runtime_log": "evidence/goal52/runtime-follow-vehicle-distance-haze-iteration.log"
+  },
+  "terminal_landside_parking": {
+    "placement_source": "simulator terminal_apron support-area bounds",
+    "painted_stalls": 48,
+    "stationary_passenger_cars": 24,
+    "collision": false,
+    "simulator_entities": 0,
+    "extra_access_pavement_is_visual_only": true,
+    "runtime_log": "evidence/goal52/runtime-terminal-landside-parking-iteration.log",
+    "camera_preset": "Landside"
   }
 }
