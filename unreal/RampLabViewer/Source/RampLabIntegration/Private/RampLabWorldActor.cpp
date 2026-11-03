@@ -1104,7 +1104,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Operations")) {
         CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
     } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
-        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 13000.0f; CameraYaw = -30.0f; CameraPitch = -8.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 9500.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 154000.0f; CameraYaw = -90.0f; CameraPitch = -76.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {

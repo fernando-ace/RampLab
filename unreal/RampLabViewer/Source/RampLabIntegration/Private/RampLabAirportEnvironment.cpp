@@ -494,6 +494,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                auto CreateLightBatch = [this](const FName Name, const FLinearColor Color) {
+                    auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
+                    Batch->SetupAttachment(SceneRoot);
+                    Batch->SetStaticMesh(CylinderMesh);
+                    Batch->SetMobility(EComponentMobility::Static);
+                    Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Batch->SetMaterial(0, CreateMaterial(Color));
+                    Batch->RegisterComponent();
+                    return Batch;
+                };
+                auto* RunwayEdgeLights = CreateLightBatch(TEXT("DemoRunwayEdgeLights"),
+                    FLinearColor(0.86f, 0.83f, 0.68f));
+                auto* TaxiwayEdgeLights = CreateLightBatch(TEXT("DemoTaxiwayEdgeLights"),
+                    FLinearColor(0.055f, 0.25f, 0.82f));
+                int32 RunwayLightCount = 0;
+                int32 TaxiwayLightCount = 0;
                 TSet<FString> MarkedConnections;
                 for (const auto& Road : Snapshot->roads) {
                     const uint32 Low = FMath::Min(Road.source.value(), Road.destination.value());
@@ -533,14 +549,29 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const auto Start = Points[Index - 1], End = Points[Index];
                         const double Length = FMath::Sqrt(FMath::Square(End.x_m - Start.x_m) + FMath::Square(End.y_m - Start.y_m));
                         if (Length < 0.1) continue;
+                        const double UnitX = (End.x_m - Start.x_m) / Length;
+                        const double UnitY = (End.y_m - Start.y_m) / Length;
                         if (Road.aircraft_allowed || Road.crosses_runway) {
                             AddLocalSegment(TEXT("DemoTaxiCenterline"), Start, End, 0.28, Centerline, 27.0);
                         } else {
-                            const double DX = (End.x_m - Start.x_m) / Length, DY = (End.y_m - Start.y_m) / Length;
                             for (double Along = 0.0; Along < Length; Along += 24.0) {
                                 const double DashEnd = FMath::Min(Along + 11.0, Length);
-                                AddLocalSegment(TEXT("DemoServiceRoadDash"), {Start.x_m + DX * Along, Start.y_m + DY * Along},
-                                    {Start.x_m + DX * DashEnd, Start.y_m + DY * DashEnd}, 0.20, Centerline, 26.0);
+                                AddLocalSegment(TEXT("DemoServiceRoadDash"), {Start.x_m + UnitX * Along, Start.y_m + UnitY * Along},
+                                    {Start.x_m + UnitX * DashEnd, Start.y_m + UnitY * DashEnd}, 0.20, Centerline, 26.0);
+                            }
+                        }
+                        if (Road.aircraft_allowed) {
+                            const double SideX = -UnitY * Road.width_m * 0.5;
+                            const double SideY = UnitX * Road.width_m * 0.5;
+                            for (double Along = 15.0; Along < Length - 7.5; Along += 30.0) {
+                                for (const double Side : {-1.0, 1.0}) {
+                                    const airside::Point2d LightPosition{
+                                        Start.x_m + UnitX * Along + SideX * Side,
+                                        Start.y_m + UnitY * Along + SideY * Side};
+                                    TaxiwayEdgeLights->AddInstance(FTransform(FRotator::ZeroRotator,
+                                        ToLocal(LightPosition, 42.0), FVector(0.12, 0.12, 0.08)));
+                                    ++TaxiwayLightCount;
+                                }
                             }
                         }
                     }
@@ -551,6 +582,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double HalfWidth = Runway.width_m * 0.5;
                     const double CenterX = (Runway.threshold_09.x_m + Runway.threshold_27.x_m) * 0.5;
                     const double CenterY = (Runway.threshold_09.y_m + Runway.threshold_27.y_m) * 0.5;
+                    const double RunwayDX = Runway.threshold_27.x_m - Runway.threshold_09.x_m;
+                    const double RunwayDY = Runway.threshold_27.y_m - Runway.threshold_09.y_m;
+                    const double RunwayLength = FMath::Sqrt(RunwayDX * RunwayDX + RunwayDY * RunwayDY);
+                    const double SideX = -RunwayDY / RunwayLength * HalfWidth;
+                    const double SideY = RunwayDX / RunwayLength * HalfWidth;
+                    for (double Along = 15.0; Along < RunwayLength - 7.5; Along += 30.0) {
+                        const double Fraction = Along / RunwayLength;
+                        const double X = Runway.threshold_09.x_m + RunwayDX * Fraction;
+                        const double Y = Runway.threshold_09.y_m + RunwayDY * Fraction;
+                        for (const double Side : {-1.0, 1.0}) {
+                            RunwayEdgeLights->AddInstance(FTransform(FRotator::ZeroRotator,
+                                ToLocal({X + SideX * Side, Y + SideY * Side}, 42.0),
+                                FVector(0.15, 0.15, 0.08)));
+                            ++RunwayLightCount;
+                        }
+                    }
                     AddLocalSegment(TEXT("DemoRunwayEdgeNorth"), {CenterX - HalfLength, CenterY + HalfWidth - 1.0},
                         {CenterX + HalfLength, CenterY + HalfWidth - 1.0}, 0.8, Marking, 34.0);
                     AddLocalSegment(TEXT("DemoRunwayEdgeSouth"), {CenterX - HalfLength, CenterY - HalfWidth + 1.0},
@@ -775,10 +822,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
-                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount);
+                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount, RunwayLightCount, TaxiwayLightCount);
                 return;
             }
         }
