@@ -1083,7 +1083,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         if (Controller->IsInputKeyDown(EKeys::A)) CameraFocus -= Right * Move;
         if (Controller->IsInputKeyDown(EKeys::Q)) CameraYaw -= 35.0f * DeltaSeconds;
         if (Controller->IsInputKeyDown(EKeys::E)) CameraYaw += 35.0f * DeltaSeconds;
-        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f, 12000.0f, 260000.0f);
+        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f, 3500.0f, 260000.0f);
     }
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     CameraComponent->SetWorldRotation(Rotation);
@@ -1104,7 +1104,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Operations")) {
         CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
     } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
-        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 9500.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 7800.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 154000.0f; CameraYaw = -90.0f; CameraPitch = -76.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {
