@@ -162,6 +162,7 @@ void ARampLabAirportEnvironment::BeginPlay()
     FString ScreenshotPath;
     FString ScreenshotCameraPreset = TEXT("KAUO Overview");
     double ScreenshotDelaySeconds = 35.0;
+    double ScreenshotSettleSeconds = 2.0;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), ScreenshotCameraPreset);
     ScreenshotCameraPreset.ReplaceInline(TEXT("\""), TEXT(""));
     FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotDelaySeconds="), ScreenshotDelaySeconds);
@@ -169,11 +170,16 @@ void ARampLabAirportEnvironment::BeginPlay()
         UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotDelaySeconds override: %.3f"), ScreenshotDelaySeconds);
         ScreenshotDelaySeconds = 35.0;
     }
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotSettleSeconds="), ScreenshotSettleSeconds);
+    if (!FMath::IsFinite(ScreenshotSettleSeconds) || ScreenshotSettleSeconds < 0.0) {
+        UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotSettleSeconds override: %.3f"), ScreenshotSettleSeconds);
+        ScreenshotSettleSeconds = 2.0;
+    }
     if (FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshot="), ScreenshotPath) && !ScreenshotPath.IsEmpty()) {
         const FString ScreenshotDirectory = FPaths::GetPath(ScreenshotPath);
         if (!ScreenshotDirectory.IsEmpty()) IFileManager::Get().MakeDirectory(*ScreenshotDirectory, true);
         FTimerHandle ScreenshotTimer;
-        GetWorld()->GetTimerManager().SetTimer(ScreenshotTimer, FTimerDelegate::CreateLambda([ScreenshotPath, ScreenshotCameraPreset]() {
+        GetWorld()->GetTimerManager().SetTimer(ScreenshotTimer, FTimerDelegate::CreateLambda([ScreenshotPath, ScreenshotCameraPreset, ScreenshotSettleSeconds]() {
             if (auto* World = GEngine == nullptr ? nullptr : GEngine->GetCurrentPlayWorld()) {
                 if (auto* GameInstance = World->GetGameInstance()) {
                     if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
@@ -207,7 +213,7 @@ void ARampLabAirportEnvironment::BeginPlay()
                     }
                     FScreenshotRequest::RequestScreenshot(ScreenshotPath, false, false);
                     UE_LOG(LogRampLab, Display, TEXT("Requested Goal 52 reference screenshot: %s"), *ScreenshotPath);
-                }), 2.0f, false);
+                }), static_cast<float>(ScreenshotSettleSeconds), false);
             }
         }), static_cast<float>(ScreenshotDelaySeconds), false);
     }
