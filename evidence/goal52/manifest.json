@@ -19,9 +19,10 @@
     "7a29b5974e47c4457534163674fa47eac2dee12c",
     "4ead2a8172ac99185e86b30adad9e0503f01105c",
     "ca119b0e55416986716bad707e6d3c7c816e97c3",
-    "d5e18f7d087643766e1713e9f1a98dd2b36e3f29"
+    "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
+    "d799b0ba0114b29c5a14f4b7cec55f423251fc0b"
   ],
-  "source_head": "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
+  "source_head": "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -953,6 +954,19 @@
       "purpose": "Validates the closer Cinematic framing after correcting a per-frame minimum-distance clamp that previously overrode authored preset distances. The aircraft and stand are more prominent; active fuel truck remains partly obscured by the wing, and the overall art remains below acceptance.",
       "runtime_log": "evidence/goal52/runtime-cinematic-closer-clamp-active-fueling-iteration.log",
       "runtime_log_sha256": "C4D9A02611AA82142C5C0EA297CA3B6F0F33B1B1D27700FAA038C9315A202786"
+    },
+    {
+      "id": "cinematic_apron_subtle_variation",
+      "path": "evidence/goal52/cinematic-apron-subtle-variation-iteration.png",
+      "sha256": "2EAE54ACBCA8405148BDA1D3EB9CB1657DB9DBEB12D033F9138D453D71AA08F5",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Cinematic",
+      "canonical": false,
+      "purpose": "Checks reduced tint spread between 8 x 6 m concrete apron panels. Surface remains textured and geometry-aligned; panel grid is less contrasty but still visible, so this is iteration evidence.",
+      "runtime_log": "evidence/goal52/runtime-cinematic-apron-subtle-variation-iteration.log",
+      "runtime_log_sha256": "297184EA17A1EE2007149FA171264264D0F8B489CA782E27129DE90DE70DACFF"
     }
   ],
   "asset_validation": {
