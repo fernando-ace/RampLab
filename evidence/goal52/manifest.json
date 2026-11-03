@@ -26,9 +26,10 @@
     "e42e3a5869b14133f3db21094cb5961883a72def",
     "37dba942491fcdb5f66915ec13e1a00565babaa6",
     "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
-    "fd14dc90a0e11c8479db596c4cc85c2e2ca844be"
+    "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
+    "0d57f23bb3928d62ae510a1d0db57a7ecacde987"
   ],
-  "source_head": "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
+  "source_head": "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -219,6 +220,22 @@
       "source_commit": "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
       "log": "evidence/goal52/build-RampLabViewer-canopy-grounding-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewerEditor-tree-canopy-cluster-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log"
     }
   ],
   "runtime": {
@@ -700,6 +717,22 @@
     {
       "path": "evidence/goal52/active-fueling-opposite-side-iteration.png",
       "sha256": "B81F45A4238422F061B103AA3764B92EB73E03B3CA02E4A849DB70DB31A78211"
+    },
+    {
+      "path": "evidence/goal52/tree-canopy-cluster-iteration.png",
+      "sha256": "2632CDCB8378CC7B5F604531022DF3B702F9790F5666C02232B18BAD61AFC5B1"
+    },
+    {
+      "path": "evidence/goal52/runtime-tree-canopy-cluster-iteration.log",
+      "sha256": "BB1BD913A81C76E88150473C2373B7F43075509C329D007CC206AE8EE1042E4C"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-tree-canopy-cluster-iteration.log",
+      "sha256": "9BF1A6C3312831A0333EB5B2BA25F673A6489CFA4FFB17C37CAA6EC6F7F789DA"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log",
+      "sha256": "15CF43CAE8EAC843D1E85F65A07464916F1E1AEB3523AAA14B8588CA66E36CBB"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1131,6 +1164,26 @@
       "editor_build_log_sha256": "78A7EFAF223343BB1A562689E1DA30EC41BB854E0F0AA03CE0F1D7AF03B283E4",
       "game_build_log": "evidence/goal52/build-RampLabViewer-canopy-grounding-iteration.log",
       "game_build_log_sha256": "05B384F59812200CA2FF9EF80F5A3A7C76E9656382A1FF276D54A6AE96A89B0E"
+    },
+    {
+      "id": "clustered_tree_canopy_refinement",
+      "path": "evidence/goal52/tree-canopy-cluster-iteration.png",
+      "sha256": "2632CDCB8378CC7B5F604531022DF3B702F9790F5666C02232B18BAD61AFC5B1",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 119,
+      "camera": "Airport Overview",
+      "canonical": false,
+      "purpose": "Reviews denser deterministic perimeter trees with three instanced crown lobes per trunk; the airport remains visually sparse and this is iteration evidence.",
+      "fps_near_capture": 46.7,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.312,
+      "runtime_log": "evidence/goal52/runtime-tree-canopy-cluster-iteration.log",
+      "runtime_log_sha256": "BB1BD913A81C76E88150473C2373B7F43075509C329D007CC206AE8EE1042E4C",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-tree-canopy-cluster-iteration.log",
+      "editor_build_log_sha256": "9BF1A6C3312831A0333EB5B2BA25F673A6489CFA4FFB17C37CAA6EC6F7F789DA",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-tree-canopy-cluster-iteration.log",
+      "game_build_log_sha256": "15CF43CAE8EAC843D1E85F65A07464916F1E1AEB3523AAA14B8588CA66E36CBB"
     }
   ],
   "asset_validation": {
@@ -1172,7 +1225,9 @@
       "simulator airport runway threshold endpoints",
       "aircraft-allowed simulator road graph"
     ],
-    "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log"
+    "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
+    "tree_instances": 164,
+    "canopy_instances": 492
   },
   "service_presentation": {
     "fuel_truck_visual_offset_across_m": 28.0,
@@ -1189,7 +1244,7 @@
     "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log"
   },
   "terrain_vegetation_refinement": {
-    "tree_instances": 114,
+    "tree_instances": 164,
     "canopies_instanced": true,
     "placement_jittered": true,
     "static_decoration_collision": false,
@@ -1197,7 +1252,8 @@
     "world_uv_per_centimeter": 0.00011,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/runtime-trees-grounded-overview-iteration.log"
+    "latest_runtime_log": "evidence/goal52/runtime-trees-grounded-overview-iteration.log",
+    "canopy_instances": 492
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
