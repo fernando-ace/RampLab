@@ -112,3 +112,8 @@ Near-capture FPS by view was 47.5 Overview, 49.3 active service, 51.0 taxiing, 4
 ### Rejected terrain macro-tint experiment — 2026-11-03
 
 A deterministic broad vertex-color tint was tested on an isolated copy of the synthetic terrain mesh, using a terrain-only material. The FBX carried the tint layer, and the Unreal importer was explicitly set to `VertexColorImportOption.REPLACE` after an audit found its default was `IGNORE`. Both UE 5.8.3 Editor and Game targets built, and the candidate ran at 47.6 FPS near the Overview capture with zero frames over 500 ms and a 0.256 second maximum frame delta. The final capture differed from the same-camera current-source Overview by only 0.0417 mean absolute RGB per channel, with 2,014 pixels differing by more than five levels; no useful terrain variation was visible. The candidate source and generated mesh/material assets were removed. The failed experiment and capture are indexed in the manifest. The original terrain material path remains active and the broad uniform-looking turf problem is unresolved.
+
+
+### Rejected terrain wide-texture iteration — 2026-11-03
+
+The existing field-grass texture was tested at a terrain-only `WorldUvPerCentimeter` scale of 0.000003, roughly sixty times larger per tile than the prior 0.00018 setting. Both UE 5.8.3 targets succeeded. The Overview ran at 48.7 FPS near capture, with zero frames over 500 ms and a 0.219 second maximum frame delta. Comparing against the same-camera current-source view produced a 0.2809 mean absolute RGB delta and 6,373 pixels differing by more than five levels, but the change was not visibly useful: the repeated grass tile lacks broad field variation. The scale was restored. This failed comparison is indexed in the manifest.
