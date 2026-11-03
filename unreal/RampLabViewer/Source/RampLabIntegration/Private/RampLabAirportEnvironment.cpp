@@ -1009,8 +1009,34 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
                     AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f, Building);
-                    AddBox(FString(TEXT("DemoBuildingRoof_")) + Id, Location + FVector(0, 0, Size.Z * 55.0),
-                        FVector(Size.X + 5.0, Size.Y + 5.0, 1.2), 0.0f, BuildingRoof);
+                    if (Area.kind == "maintenance_overflow") {
+                        // The simulator's maintenance support footprint anchors a
+                        // static gabled hangar. Its roof is purely visual and adds
+                        // no operational or collision semantics.
+                        const double HalfWidthMeters = Size.Y * 0.5;
+                        const double RoofRiseMeters = 2.5;
+                        const double RoofSlopeDegrees = FMath::RadiansToDegrees(
+                            FMath::Atan2(RoofRiseMeters, HalfWidthMeters));
+                        const double RoofPanelWidthMeters = FMath::Sqrt(
+                            HalfWidthMeters * HalfWidthMeters + RoofRiseMeters * RoofRiseMeters);
+                        const double EaveHeightCm = Size.Z * 50.0;
+                        for (const double Side : {-1.0, 1.0}) {
+                            const FVector RoofLocation = Location + FVector(0.0,
+                                Side * HalfWidthMeters * 50.0,
+                                EaveHeightCm + RoofRiseMeters * 50.0);
+                            AddRotatedBox(FString::Printf(TEXT("DemoHangarRoof_%s_%d"), *Id,
+                                    Side < 0.0 ? 0 : 1),
+                                RoofLocation,
+                                FVector(Size.X + 5.0, RoofPanelWidthMeters, 0.8),
+                                FRotator(-Side * RoofSlopeDegrees, 0.0, 0.0), BuildingRoof);
+                        }
+                        AddBox(TEXT("DemoHangarRidge_") + Id,
+                            Location + FVector(0.0, 0.0, EaveHeightCm + RoofRiseMeters * 100.0 + 18.0),
+                            FVector(Size.X + 7.0, 0.9, 0.35), 0.0f, BuildingRoof);
+                    } else {
+                        AddBox(FString(TEXT("DemoBuildingRoof_")) + Id, Location + FVector(0, 0, Size.Z * 55.0),
+                            FVector(Size.X + 5.0, Size.Y + 5.0, 1.2), 0.0f, BuildingRoof);
+                    }
                     if (Area.kind == "terminal_apron") {
                         // Local simulator north maps to negative Unreal Y; the
                         // apron-facing terminal facade is therefore positive Y.
@@ -1388,6 +1414,16 @@ void ARampLabAirportEnvironment::AddBox(
     float YawDegrees,
     UMaterialInstanceDynamic* Material)
 {
+    AddRotatedBox(Name, LocationCm, SizeMeters, FRotator(0.0, YawDegrees, 0.0), Material);
+}
+
+void ARampLabAirportEnvironment::AddRotatedBox(
+    const FString& Name,
+    FVector LocationCm,
+    FVector SizeMeters,
+    FRotator Rotation,
+    UMaterialInstanceDynamic* Material)
+{
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
     const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
     auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
@@ -1395,7 +1431,7 @@ void ARampLabAirportEnvironment::AddBox(
     Mesh->SetStaticMesh(CubeMesh);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
-    Mesh->SetWorldRotation(FRotator(0.0, YawDegrees, 0.0));
+    Mesh->SetWorldRotation(Rotation);
     Mesh->SetWorldScale3D(SizeMeters / 1.0);
     Mesh->SetMaterial(0, Material);
     Mesh->RegisterComponent();

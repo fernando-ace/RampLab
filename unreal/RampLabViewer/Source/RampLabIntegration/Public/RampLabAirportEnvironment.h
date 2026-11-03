@@ -43,6 +43,7 @@ private:
     void BuildGeographicContext();
     void BuildOperationalContext();
     void AddBox(const FString& Name, FVector LocationCm, FVector SizeMeters, float YawDegrees, UMaterialInstanceDynamic* Material);
+    void AddRotatedBox(const FString& Name, FVector LocationCm, FVector SizeMeters, FRotator Rotation, UMaterialInstanceDynamic* Material);
     UMaterialInstanceDynamic* CreateMaterial(FLinearColor Color);
 
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
