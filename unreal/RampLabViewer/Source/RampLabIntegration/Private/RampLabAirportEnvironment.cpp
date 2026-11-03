@@ -427,6 +427,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (bInside) return true;
                     }
+                    // Support footprints can describe structures or dedicated
+                    // service areas without duplicating a region. Keep all
+                    // static landscaping outside those simulator-authored
+                    // campus surfaces as well.
+                    for (const auto& Area : Design.support_areas) {
+                        if (Area.footprint.size() < 3) continue;
+                        bool bInside = false;
+                        for (std::size_t Current = 0, Previous = Area.footprint.size() - 1;
+                            Current < Area.footprint.size(); Previous = Current++) {
+                            const auto& A = Area.footprint[Previous];
+                            const auto& B = Area.footprint[Current];
+                            const bool bCrosses = ((A.y_m > Point.y_m) != (B.y_m > Point.y_m))
+                                && (Point.x_m < (B.x_m - A.x_m) * (Point.y_m - A.y_m)
+                                    / (B.y_m - A.y_m) + A.x_m);
+                            if (bCrosses) bInside = !bInside;
+                        }
+                        if (bInside) return true;
+                    }
                     return false;
                 };
 
@@ -470,21 +488,21 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
-                // Distribute the same tree budget among four irregular groves
-                // beyond the simulator campus instead of outlining it with a
-                // visibly artificial rectangular row.
+                // Distribute a restrained woodland budget among four broad,
+                // irregular groves beyond the simulator campus instead of
+                // outlining it with a visibly artificial rectangular row.
                 constexpr airside::Vec2 GroveCenters[] = {
-                    {-1000.0, -700.0}, {1000.0, -700.0},
-                    {-1000.0, 700.0}, {1000.0, 700.0}
+                    {-900.0, -600.0}, {900.0, -600.0},
+                    {-900.0, 600.0}, {900.0, 600.0}
                 };
-                for (uint32 TreeIndex = 0; TreeIndex < 218; ++TreeIndex) {
+                for (uint32 TreeIndex = 0; TreeIndex < 1200; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
                     Pattern *= 0x45d9f3bu;
                     Pattern ^= Pattern >> 16;
                     const double Angle = static_cast<double>(Pattern & 0xffffu) / 65535.0 * UE_TWO_PI;
-                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0) * 130.0;
+                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0) * 220.0;
                     const auto& Grove = GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)];
                     const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
                     const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
