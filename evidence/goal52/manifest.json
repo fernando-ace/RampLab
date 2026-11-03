@@ -24,9 +24,10 @@
     "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
     "492aad91423a1485a2444fa1511522b8dc9f0166",
     "e42e3a5869b14133f3db21094cb5961883a72def",
-    "37dba942491fcdb5f66915ec13e1a00565babaa6"
+    "37dba942491fcdb5f66915ec13e1a00565babaa6",
+    "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2"
   ],
-  "source_head": "37dba942491fcdb5f66915ec13e1a00565babaa6",
+  "source_head": "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -185,6 +186,22 @@
       "source_commit": "37dba942491fcdb5f66915ec13e1a00565babaa6",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
       "log": "evidence/goal52/build-RampLabViewer-terrain-vegetation-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewerEditor-terminal-facade-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewer-terminal-facade-iteration.log"
     }
   ],
   "runtime": {
@@ -1063,6 +1080,23 @@
       "editor_build_log_sha256": "0526DDEB5BBF354CD3EFFA56F1587594CA240BAA24696CD5E6B20E1341B862DC",
       "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-vegetation-iteration.log",
       "game_build_log_sha256": "7A54E3E959D3429B5384B444C28BE381ADF57C26E681CC5AD47F9F5F29C7FDB1"
+    },
+    {
+      "id": "terminal_apron_facing_facade_and_unit_correction",
+      "path": "evidence/goal52/terminal-apron-facing-facade-iteration.png",
+      "sha256": "7543D5C87197A34B6C163A0C9D49B29A5FFD2E83952A9A8AFFCA2F144DE58EB2",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 22,
+      "camera": "Apron",
+      "canonical": false,
+      "purpose": "Confirms terminal glazing, mullions and canopy on the apron-facing side; relocates the terminal tower and service-building details using the simulator meters-to-Unreal-centimeters conversion. This is an iteration capture, not a final visual reference.",
+      "runtime_log": "evidence/goal52/runtime-terminal-apron-facing-facade-iteration.log",
+      "runtime_log_sha256": "525DCF90EFDA365A612817694D4EC17450B34ACD6D1DA22EAC654BFD5D4E1D5D",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terminal-facade-iteration.log",
+      "editor_build_log_sha256": "47C995BE8E74F30EE80A9D4C27BDE1F321D9BDB0B3FB01EC80B679CDD312493E",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-terminal-facade-iteration.log",
+      "game_build_log_sha256": "9E2A6E98DED4A13BE923D47B5535954963EDAF15855879F90391B0547B6BAFEF"
     }
   ],
   "asset_validation": {
@@ -1128,5 +1162,14 @@
     "turf_texture_strength": 0.24,
     "world_uv_per_centimeter": 0.00011,
     "runtime_attachment_warnings": "none observed in captured session"
+  },
+  "building_placement_refinement": {
+    "relative_position_units": "centimeters",
+    "simulator_bounds_units": "meters",
+    "conversion": "100 cm per meter",
+    "terminal_glazing_on_apron_side": true,
+    "terminal_rooftop_units": 5,
+    "terminal_canopy_supports": 7,
+    "runtime_static_attachment_warnings": "none observed"
   }
 }
