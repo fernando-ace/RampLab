@@ -22,9 +22,10 @@
     "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
     "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
     "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
-    "492aad91423a1485a2444fa1511522b8dc9f0166"
+    "492aad91423a1485a2444fa1511522b8dc9f0166",
+    "e42e3a5869b14133f3db21094cb5961883a72def"
   ],
-  "source_head": "492aad91423a1485a2444fa1511522b8dc9f0166",
+  "source_head": "e42e3a5869b14133f3db21094cb5961883a72def",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -151,6 +152,22 @@
       "source_commit": "4ead2a8172ac99185e86b30adad9e0503f01105c",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-service-framing.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "e42e3a5869b14133f3db21094cb5961883a72def",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewerEditor-hold-signs-final.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "e42e3a5869b14133f3db21094cb5961883a72def",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewer-hold-signs-final.log"
     }
   ],
   "runtime": {
@@ -995,6 +1012,23 @@
       "purpose": "Checks the low service-follow angle and camera azimuth derived from the serviced aircraft heading. AX101 Fueling was active and FuelTruck-1 was dispatched; the fuel tanker remains partly within the fuselage/wing silhouette, so further service framing work remains.",
       "runtime_log": "evidence/goal52/runtime-follow-vehicle-service-axis-iteration.log",
       "runtime_log_sha256": "3D1E3E3FB28D1187C3E4B31456C01508DF67059348285677EEF820E4F208FE07"
+    },
+    {
+      "id": "simulator_derived_hold_short_sign",
+      "path": "evidence/goal52/hold-short-sign-close-iteration.png",
+      "sha256": "B740B732A92CFDEAE0CCA38B0699320F7A29A2DAE42FC61A93D357A25517A1BC",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 36,
+      "camera": "Hold Short",
+      "canonical": false,
+      "purpose": "Verifies simulator-derived hold-short bars, sign placement and runway-designation face from an approach view. The raised yellow legend is readable in the close view; broader environment still needs an art pass.",
+      "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log",
+      "runtime_log_sha256": "B24875DC02E4F8743C9A7F8EFA206946C949E47210D6DF1F5DCEB390404DEC40",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-hold-signs-final.log",
+      "editor_build_log_sha256": "35291F6B465954C984F5D2363C5B4CB10B55B67D5993C6FEC1132CC553C90C7C",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-hold-signs-final.log",
+      "game_build_log_sha256": "27B25825FDD15AAE55F2ACC9315735979D6EE4ECA232428D8AE93B83495F6192"
     }
   ],
   "asset_validation": {
@@ -1044,5 +1078,12 @@
     "offset_is_presentation_only": true,
     "fuel_tank_material": "dark graphite metal with safety-orange body/bands",
     "runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log"
+  },
+  "hold_short_signage": {
+    "placement_source": "simulator hold-point node, road graph and protected clearance",
+    "designation_source": "simulator runway designation",
+    "static_noncolliding": true,
+    "camera_preset": "Hold Short",
+    "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log"
   }
 }
