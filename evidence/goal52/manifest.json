@@ -49,9 +49,10 @@
     "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
     "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
     "2c1f487165df68c5eb62daad0039341e74c5999b",
-    "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7"
+    "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
+    "dc2dede36b0e525fd871ae6e2c590bd933919060"
   ],
-  "source_head": "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
+  "source_head": "dc2dede36b0e525fd871ae6e2c590bd933919060",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -525,6 +526,22 @@
       "target": "RampLabViewerEditor Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-terrain-noise-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development <RampLabViewer.uproject> -WaitMutex -NoHotReloadFromIDE",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-terrain-noise-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development <RampLabViewer.uproject> -WaitMutex -NoHotReloadFromIDE",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
     }
   ],
   "runtime": {
@@ -1722,6 +1739,50 @@
     {
       "path": "evidence/goal52/RampLabViewer-terminal-access-road-build.log",
       "sha256": "E594BB7448D7791AA8EDB383BEDD3009D31DA5D9EEC4D822FF98A2B9335867DD"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-iteration.png",
+      "sha256": "CA9016742115C120E2100A529AC0A9B0668271583D121043E8DF376DCC1410D7"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-iteration.log",
+      "sha256": "46ED4C8E7AE2AEEFE62463314CBB6A802E3CFDE7355A3195A737B3033EF65F14"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-macro-iteration.png",
+      "sha256": "9FF98015FD682A4E22934B0CCD464EA6287598EAA9F87CD7AA97DC318B0427BB"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-macro-iteration.log",
+      "sha256": "402235C5524D6721055F246E50D553743C1C1DEB622CAB3529973E64DD0C8DEA"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-natural-iteration.png",
+      "sha256": "601EEC57071D9426A5EEC30391F29F7CA8081A8B184061AB4159EA379CD87119"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-natural-iteration.log",
+      "sha256": "CAE387FBEA917156F900BBEC23A869C609F9F127FC971876D8E916DD61885C0A"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-fields-iteration.png",
+      "sha256": "824806D7461988F9C98EA33DEEBE69257F6C03A8C3EE3815F062CC04C90F318F"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-noise-fields-iteration.log",
+      "sha256": "5025E76B94271C092E068BE90213CB7FA8769B9DA1C59FB212EFE468EFC05F75"
+    },
+    {
+      "path": "evidence/goal52/demo-terrain-material-authoring-fields.log",
+      "sha256": "522FDFC693205E78CAD80333592835541FF21C68C6C062BB5264C20E323333B9"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-terrain-noise-build.log",
+      "sha256": "081EA592208C237E274EA29A20CCCE436C315C2293A3EDE352C45544B7E5A2CC"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-terrain-noise-build.log",
+      "sha256": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1904,7 +1965,18 @@
       "build-RampLabViewerEditor-oblique-overview-iteration.log",
       "build-RampLabViewer-oblique-overview-iteration-game.log",
       "overview-oblique-composed-iteration.png",
-      "overview-oblique-composed-iteration.log"
+      "overview-oblique-composed-iteration.log",
+      "overview-terrain-noise-iteration.png",
+      "overview-terrain-noise-iteration.log",
+      "overview-terrain-noise-macro-iteration.png",
+      "overview-terrain-noise-macro-iteration.log",
+      "overview-terrain-noise-natural-iteration.png",
+      "overview-terrain-noise-natural-iteration.log",
+      "overview-terrain-noise-fields-iteration.png",
+      "overview-terrain-noise-fields-iteration.log",
+      "demo-terrain-material-authoring-fields.log",
+      "RampLabViewerEditor-terrain-noise-build.log",
+      "RampLabViewer-terrain-noise-build.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -2003,7 +2075,18 @@
       "build-RampLabViewerEditor-oblique-overview-iteration.log": "C70A1BCB74FEE7E11E040D852F9FF09E28DE438C52DC5005C82496E36723C6C8",
       "build-RampLabViewer-oblique-overview-iteration-game.log": "347FA7DAAF0CD622A33899FC04F11532510C1C6811A61CE10D64DB4C6489A46B",
       "overview-oblique-composed-iteration.png": "5069F6C245912497A99D701B2DD75D077DFAE65BA62038CD78A5B4D7D988DA8D",
-      "overview-oblique-composed-iteration.log": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47"
+      "overview-oblique-composed-iteration.log": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47",
+      "overview-terrain-noise-iteration.png": "CA9016742115C120E2100A529AC0A9B0668271583D121043E8DF376DCC1410D7",
+      "overview-terrain-noise-iteration.log": "46ED4C8E7AE2AEEFE62463314CBB6A802E3CFDE7355A3195A737B3033EF65F14",
+      "overview-terrain-noise-macro-iteration.png": "9FF98015FD682A4E22934B0CCD464EA6287598EAA9F87CD7AA97DC318B0427BB",
+      "overview-terrain-noise-macro-iteration.log": "402235C5524D6721055F246E50D553743C1C1DEB622CAB3529973E64DD0C8DEA",
+      "overview-terrain-noise-natural-iteration.png": "601EEC57071D9426A5EEC30391F29F7CA8081A8B184061AB4159EA379CD87119",
+      "overview-terrain-noise-natural-iteration.log": "CAE387FBEA917156F900BBEC23A869C609F9F127FC971876D8E916DD61885C0A",
+      "overview-terrain-noise-fields-iteration.png": "824806D7461988F9C98EA33DEEBE69257F6C03A8C3EE3815F062CC04C90F318F",
+      "overview-terrain-noise-fields-iteration.log": "5025E76B94271C092E068BE90213CB7FA8769B9DA1C59FB212EFE468EFC05F75",
+      "demo-terrain-material-authoring-fields.log": "522FDFC693205E78CAD80333592835541FF21C68C6C062BB5264C20E323333B9",
+      "RampLabViewerEditor-terrain-noise-build.log": "081EA592208C237E274EA29A20CCCE436C315C2293A3EDE352C45544B7E5A2CC",
+      "RampLabViewer-terrain-noise-build.log": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
     }
   },
   "pavement_material_assets": {
@@ -3639,5 +3722,64 @@
     "runtime_log_sha256": "F1AFE777169937F285794CC12855752DE925105E6AD61FD2DE6A69550FD01235",
     "editor_build_log": "evidence/goal52/RampLabViewerEditor-terminal-access-road-build.log",
     "game_build_log": "evidence/goal52/RampLabViewer-terminal-access-road-build.log"
+  },
+  "terrain_field_noise_iteration": {
+    "status": "ACCEPTED_NON_CANONICAL",
+    "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060",
+    "description": "Adds a dedicated terrain-only material using non-tiled Gradient ALU world-position noise (scale 0.0003, one level). Each terrain band receives a restrained low/high field palette. Simulator surfaces, routes, scenario and collision behavior are unchanged.",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "rejected_candidates": [
+      {
+        "name": "default-scale GradientTex3D",
+        "reason": "No useful broad variation at Overview scale.",
+        "capture": "evidence/goal52/overview-terrain-noise-iteration.png",
+        "runtime_log": "evidence/goal52/overview-terrain-noise-iteration.log"
+      },
+      {
+        "name": "macro GradientTex3D",
+        "reason": "Repeated tiled ripples were visually distracting.",
+        "capture": "evidence/goal52/overview-terrain-noise-macro-iteration.png",
+        "runtime_log": "evidence/goal52/overview-terrain-noise-macro-iteration.log"
+      },
+      {
+        "name": "macro Value ALU",
+        "reason": "Cell-like contour pattern remained visible.",
+        "capture": "evidence/goal52/overview-terrain-noise-natural-iteration.png",
+        "runtime_log": "evidence/goal52/overview-terrain-noise-natural-iteration.log"
+      }
+    ],
+    "runtime": {
+      "camera": "Overview",
+      "presentation_mode": true,
+      "simulation_seconds": 139,
+      "aircraft_state_at_capture": "AX101 parked at G1; other arrivals not yet at stands",
+      "fps_near_capture": 51.6,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.254,
+      "fps_later_samples": [
+        52.2,
+        51.1
+      ]
+    },
+    "capture": "evidence/goal52/overview-terrain-noise-fields-iteration.png",
+    "runtime_log": "evidence/goal52/overview-terrain-noise-fields-iteration.log",
+    "material_authoring_log": "evidence/goal52/demo-terrain-material-authoring-fields.log",
+    "editor_build_log": "evidence/goal52/RampLabViewerEditor-terrain-noise-build.log",
+    "game_build_log": "evidence/goal52/RampLabViewer-terrain-noise-build.log",
+    "canonical": false,
+    "sha256": {
+      "overview-terrain-noise-iteration.png": "CA9016742115C120E2100A529AC0A9B0668271583D121043E8DF376DCC1410D7",
+      "overview-terrain-noise-iteration.log": "46ED4C8E7AE2AEEFE62463314CBB6A802E3CFDE7355A3195A737B3033EF65F14",
+      "overview-terrain-noise-macro-iteration.png": "9FF98015FD682A4E22934B0CCD464EA6287598EAA9F87CD7AA97DC318B0427BB",
+      "overview-terrain-noise-macro-iteration.log": "402235C5524D6721055F246E50D553743C1C1DEB622CAB3529973E64DD0C8DEA",
+      "overview-terrain-noise-natural-iteration.png": "601EEC57071D9426A5EEC30391F29F7CA8081A8B184061AB4159EA379CD87119",
+      "overview-terrain-noise-natural-iteration.log": "CAE387FBEA917156F900BBEC23A869C609F9F127FC971876D8E916DD61885C0A",
+      "overview-terrain-noise-fields-iteration.png": "824806D7461988F9C98EA33DEEBE69257F6C03A8C3EE3815F062CC04C90F318F",
+      "overview-terrain-noise-fields-iteration.log": "5025E76B94271C092E068BE90213CB7FA8769B9DA1C59FB212EFE468EFC05F75",
+      "demo-terrain-material-authoring-fields.log": "522FDFC693205E78CAD80333592835541FF21C68C6C062BB5264C20E323333B9",
+      "RampLabViewerEditor-terrain-noise-build.log": "081EA592208C237E274EA29A20CCCE436C315C2293A3EDE352C45544B7E5A2CC",
+      "RampLabViewer-terrain-noise-build.log": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
+    }
   }
 }
