@@ -1304,6 +1304,62 @@
     {
       "path": "evidence/goal52/active-service-warm-daylight-iteration.png",
       "sha256": "92B28444DB82EA5750D082090205C84370ADF708063046A868C9D2CD2FB205A6"
+    },
+    {
+      "path": "evidence/goal52/overview-current-lighting-pack-iteration.png",
+      "sha256": "634B6AF9AA775997498533E35E4CFD0660D99F21191F5E90671990C29D8195FA"
+    },
+    {
+      "path": "evidence/goal52/overview-current-lighting-pack-iteration.log",
+      "sha256": "3223AA65D4C5C0E127F356AE9AD38BE64BD9D945B82AC387124BC4A009E503AB"
+    },
+    {
+      "path": "evidence/goal52/active-service-current-lighting-pack-iteration.png",
+      "sha256": "C08BF7E957713C03C63C94163DF4F59D3519146DFBC2CE149B22487DC4324AE1"
+    },
+    {
+      "path": "evidence/goal52/active-service-current-lighting-pack-iteration.log",
+      "sha256": "34E9F2E5D7B9BCD8C08867E63525EDE4F318E315328FA01249D80EEC3184D419"
+    },
+    {
+      "path": "evidence/goal52/taxiing-current-lighting-pack-iteration.png",
+      "sha256": "862265CB1B0C297F8BC273CF4E91D8760A80418210939A458DD1FE49A1730DF3"
+    },
+    {
+      "path": "evidence/goal52/taxiing-current-lighting-pack-iteration.log",
+      "sha256": "B874C17ACC582FABC103B09BC4A390EDB971325941BA0B818D96FB172798F3D3"
+    },
+    {
+      "path": "evidence/goal52/runway-current-lighting-pack-iteration.png",
+      "sha256": "347A3282D482345013D7240DE2C167BB4CD334F1337B047A9C3C332C311E4E3A"
+    },
+    {
+      "path": "evidence/goal52/runway-current-lighting-pack-iteration.log",
+      "sha256": "81F17154A9A1F69A469DDABB524E7C511BDD16686BC3E0BC80F867415225C0C0"
+    },
+    {
+      "path": "evidence/goal52/cinematic-current-lighting-pack-iteration.png",
+      "sha256": "02CDAC6BD7D4AB7ED49FDE6EABDB4D4AFF5146E8067D22D4D1C95548E060BE05"
+    },
+    {
+      "path": "evidence/goal52/cinematic-current-lighting-pack-iteration.log",
+      "sha256": "EB787434EC6C6E364985EF730711AFEFE8B13DFD232B2F3217F69D5D0936BB42"
+    },
+    {
+      "path": "evidence/goal52/debug-current-lighting-pack-iteration.png",
+      "sha256": "FCE5339A68F86F5638597D4EA9F28C6D35C11A3C0361CA8A49C0864EC337662E"
+    },
+    {
+      "path": "evidence/goal52/debug-current-lighting-pack-iteration.log",
+      "sha256": "79EC4E4DB8B55434608622D6662F8B58533BDC0D26F046E37210ACA3A41E9FB5"
+    },
+    {
+      "path": "evidence/goal52/presentation-current-lighting-pack-iteration.png",
+      "sha256": "9BCE8548D9AD4B97164178EA64051E00B4A165F4DF58BA9E0F1D63E751141911"
+    },
+    {
+      "path": "evidence/goal52/presentation-current-lighting-pack-iteration.log",
+      "sha256": "A5B9D2871A901593A11CEECDCCCB02800B5B2867A5F9CA1BFAEA2237021DBFB4"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -2379,5 +2435,151 @@
     "pitch_degrees": -16,
     "runtime_capture": "evidence/goal52/overview-centered-full-runway-iteration.png",
     "canonical": false
+  },
+  "current_reference_view_pack": {
+    "status": "ITERATION",
+    "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
+    "reason_not_canonical": "The broad airport environment remains sparse and stylized at overview scale; these current-build captures exercise every required view but do not claim final production presentation quality.",
+    "all_views_meet_fps_target": true,
+    "all_views_frames_over_500ms": 0,
+    "views": [
+      {
+        "id": "overview",
+        "path": "evidence/goal52/overview-current-lighting-pack-iteration.png",
+        "sha256": "634B6AF9AA775997498533E35E4CFD0660D99F21191F5E90671990C29D8195FA",
+        "runtime_log": "evidence/goal52/overview-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "3223AA65D4C5C0E127F356AE9AD38BE64BD9D945B82AC387124BC4A009E503AB",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Overview",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "whole airport layout, trees and simulator-authored runway, apron and taxi network",
+        "fps_near_capture": 49.8,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.312,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
+      },
+      {
+        "id": "active_aircraft_gse",
+        "path": "evidence/goal52/active-service-current-lighting-pack-iteration.png",
+        "sha256": "C08BF7E957713C03C63C94163DF4F59D3519146DFBC2CE149B22487DC4324AE1",
+        "runtime_log": "evidence/goal52/active-service-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "34E9F2E5D7B9BCD8C08867E63525EDE4F318E315328FA01249D80EEC3184D419",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 74,
+        "camera": "Follow Vehicle",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 Fueling active with assigned FuelTruck-1; task start precedes and completion follows the capture",
+        "fps_near_capture": 51.1,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.238,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
+        "active_aircraft": "AX101",
+        "active_service": "Fueling",
+        "assigned_vehicle": "FuelTruck-1 (vehicle_id=1)"
+      },
+      {
+        "id": "taxiing",
+        "path": "evidence/goal52/taxiing-current-lighting-pack-iteration.png",
+        "sha256": "862265CB1B0C297F8BC273CF4E91D8760A80418210939A458DD1FE49A1730DF3",
+        "runtime_log": "evidence/goal52/taxiing-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "B874C17ACC582FABC103B09BC4A390EDB971325941BA0B818D96FB172798F3D3",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 521,
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 begins pushback/taxi-out and receives a taxi route; AR401 is also visible ahead",
+        "fps_near_capture": 51.4,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.226,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
+        "aircraft": [
+          "AX101",
+          "AR401"
+        ],
+        "taxi_route_confirmed": true,
+        "debug_overlay": false
+      },
+      {
+        "id": "runway_taxiway",
+        "path": "evidence/goal52/runway-current-lighting-pack-iteration.png",
+        "sha256": "347A3282D482345013D7240DE2C167BB4CD334F1337B047A9C3C332C311E4E3A",
+        "runtime_log": "evidence/goal52/runway-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "81F17154A9A1F69A469DDABB524E7C511BDD16686BC3E0BC80F867415225C0C0",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 75,
+        "camera": "Runway",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "top-down full runway, taxiway and apron relationship",
+        "fps_near_capture": 50.9,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.227,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
+      },
+      {
+        "id": "cinematic",
+        "path": "evidence/goal52/cinematic-current-lighting-pack-iteration.png",
+        "sha256": "02CDAC6BD7D4AB7ED49FDE6EABDB4D4AFF5146E8067D22D4D1C95548E060BE05",
+        "runtime_log": "evidence/goal52/cinematic-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "EB787434EC6C6E364985EF730711AFEFE8B13DFD232B2F3217F69D5D0936BB42",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 77,
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "low-angle AX101 and active fuel service with terminal and adjacent gates",
+        "fps_near_capture": 53.5,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.207,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904"
+      },
+      {
+        "id": "debug_mode",
+        "path": "evidence/goal52/debug-current-lighting-pack-iteration.png",
+        "sha256": "FCE5339A68F86F5638597D4EA9F28C6D35C11A3C0361CA8A49C0864EC337662E",
+        "runtime_log": "evidence/goal52/debug-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "79EC4E4DB8B55434608622D6662F8B58533BDC0D26F046E37210ACA3A41E9FB5",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 77,
+        "camera": "Cinematic",
+        "mode": "debug",
+        "canonical": false,
+        "purpose": "entity labels and route overlay remain visible with -RampLabDebug",
+        "fps_near_capture": 52.2,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.203,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
+        "debug_toggle": "-RampLabDebug"
+      },
+      {
+        "id": "presentation_mode",
+        "path": "evidence/goal52/presentation-current-lighting-pack-iteration.png",
+        "sha256": "9BCE8548D9AD4B97164178EA64051E00B4A165F4DF58BA9E0F1D63E751141911",
+        "runtime_log": "evidence/goal52/presentation-current-lighting-pack-iteration.log",
+        "runtime_log_sha256": "A5B9D2871A901593A11CEECDCCCB02800B5B2867A5F9CA1BFAEA2237021DBFB4",
+        "resolution": "1280x800",
+        "scenario": "ramplab_demo_airport seed 50",
+        "simulation_seconds": 77,
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "same camera as debug with debug labels and overlays hidden",
+        "fps_near_capture": 46.1,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds": 0.217,
+        "source_commit": "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
+        "debug_toggle": "off; -RampLabHideControlPanel"
+      }
+    ]
   }
 }
