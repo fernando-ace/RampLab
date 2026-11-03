@@ -1783,6 +1783,78 @@
     {
       "path": "evidence/goal52/RampLabViewer-terrain-noise-build.log",
       "sha256": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-overview.png",
+      "sha256": "B1E0E2B028710395F8ABD5E96947D10DD65D7379DE0D73171ADBF15CA97C866C"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-overview.log",
+      "sha256": "0FB88A8F00ABA011BF58490347AAD3EE8645372B051F491D4AB0FD33A2263A5E"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-active-gse-quoted.png",
+      "sha256": "A6C8B23B1512CBC6B647E94579F391EAF95DCD78CD947355CB088CCAC8145BB9"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-active-gse-quoted.log",
+      "sha256": "452362E6DCC013649C1225A3F2FDE8FCBC9A5788537B113A85C1DF5952FA7BF9"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-taxiing-quoted.png",
+      "sha256": "04DC66A5108E2B35BD9D6AA825E9268DA479F07AE3EB5BEF82178910BC92DE48"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-taxiing-quoted.log",
+      "sha256": "CA5D15CB97D659C12AFC23F5FC7494BB47B61623A988866D026D1E48B9B8327E"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-runway-taxiway.png",
+      "sha256": "C26C22DC25EA83BFA9F87DC3813870EC9E61B780B53C7B15AAF93B8180F75459"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-runway-taxiway.log",
+      "sha256": "E5775B6BBAE87849EE6402D41F43F101B164A375E0C132FD96DE6836AC61FCCE"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-cinematic.png",
+      "sha256": "8F647F813291E245C5FD27F1C0DAFE623107AED6F6240C9ED3F74207F2EC6308"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-cinematic.log",
+      "sha256": "83E549AC0363D0A7189DEC08C06D3DAE8C535BC91980C4573F93B6667E6951C7"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-debug-operations.png",
+      "sha256": "0AF277742E3E897F71F11F95264F76E92E504B4780B4A28B47E9F547C0AFF6B5"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-debug-operations.log",
+      "sha256": "BF552361DA7749A0E98CF82BFB2DE3DA894BEC860B1297CED95688E71606E7EE"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-presentation-operations.png",
+      "sha256": "DF7D356E1623D077E7ECBA973B53B4143D05A14D550C04A1C1F016E1E2A94165"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-presentation-operations.log",
+      "sha256": "6188F2AE89C47DE3D0268297C898CBC98216A71FAE5081DCDF2AA1D12AF8943E"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-active-gse.png",
+      "sha256": "EEA943CE7B35A7BF48063B4A6D9A925EAC7AF6C67833AA9FE09EF5B942CD858C"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-active-gse.log",
+      "sha256": "94F53EB23C4A63CC2C3A172C2293BC3133E4277CBC23DC6C91AE77E7238C784E"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-taxiing.png",
+      "sha256": "61F4E1E88661C1162B15CAFD28D60421DEFE0DD87092BE1CE0AD2E8F9DF8C8F4"
+    },
+    {
+      "path": "evidence/goal52/current-terrain-taxiing.log",
+      "sha256": "E3F354081B56BF14180FC6D3F0090089D49BC43E37B411A69CBB51D32C1734DA"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1976,7 +2048,25 @@
       "overview-terrain-noise-fields-iteration.log",
       "demo-terrain-material-authoring-fields.log",
       "RampLabViewerEditor-terrain-noise-build.log",
-      "RampLabViewer-terrain-noise-build.log"
+      "RampLabViewer-terrain-noise-build.log",
+      "current-terrain-overview.png",
+      "current-terrain-overview.log",
+      "current-terrain-active-gse-quoted.png",
+      "current-terrain-active-gse-quoted.log",
+      "current-terrain-taxiing-quoted.png",
+      "current-terrain-taxiing-quoted.log",
+      "current-terrain-runway-taxiway.png",
+      "current-terrain-runway-taxiway.log",
+      "current-terrain-cinematic.png",
+      "current-terrain-cinematic.log",
+      "current-terrain-debug-operations.png",
+      "current-terrain-debug-operations.log",
+      "current-terrain-presentation-operations.png",
+      "current-terrain-presentation-operations.log",
+      "current-terrain-active-gse.png",
+      "current-terrain-active-gse.log",
+      "current-terrain-taxiing.png",
+      "current-terrain-taxiing.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -2086,7 +2176,25 @@
       "overview-terrain-noise-fields-iteration.log": "5025E76B94271C092E068BE90213CB7FA8769B9DA1C59FB212EFE468EFC05F75",
       "demo-terrain-material-authoring-fields.log": "522FDFC693205E78CAD80333592835541FF21C68C6C062BB5264C20E323333B9",
       "RampLabViewerEditor-terrain-noise-build.log": "081EA592208C237E274EA29A20CCCE436C315C2293A3EDE352C45544B7E5A2CC",
-      "RampLabViewer-terrain-noise-build.log": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
+      "RampLabViewer-terrain-noise-build.log": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36",
+      "current-terrain-overview.png": "B1E0E2B028710395F8ABD5E96947D10DD65D7379DE0D73171ADBF15CA97C866C",
+      "current-terrain-overview.log": "0FB88A8F00ABA011BF58490347AAD3EE8645372B051F491D4AB0FD33A2263A5E",
+      "current-terrain-active-gse-quoted.png": "A6C8B23B1512CBC6B647E94579F391EAF95DCD78CD947355CB088CCAC8145BB9",
+      "current-terrain-active-gse-quoted.log": "452362E6DCC013649C1225A3F2FDE8FCBC9A5788537B113A85C1DF5952FA7BF9",
+      "current-terrain-taxiing-quoted.png": "04DC66A5108E2B35BD9D6AA825E9268DA479F07AE3EB5BEF82178910BC92DE48",
+      "current-terrain-taxiing-quoted.log": "CA5D15CB97D659C12AFC23F5FC7494BB47B61623A988866D026D1E48B9B8327E",
+      "current-terrain-runway-taxiway.png": "C26C22DC25EA83BFA9F87DC3813870EC9E61B780B53C7B15AAF93B8180F75459",
+      "current-terrain-runway-taxiway.log": "E5775B6BBAE87849EE6402D41F43F101B164A375E0C132FD96DE6836AC61FCCE",
+      "current-terrain-cinematic.png": "8F647F813291E245C5FD27F1C0DAFE623107AED6F6240C9ED3F74207F2EC6308",
+      "current-terrain-cinematic.log": "83E549AC0363D0A7189DEC08C06D3DAE8C535BC91980C4573F93B6667E6951C7",
+      "current-terrain-debug-operations.png": "0AF277742E3E897F71F11F95264F76E92E504B4780B4A28B47E9F547C0AFF6B5",
+      "current-terrain-debug-operations.log": "BF552361DA7749A0E98CF82BFB2DE3DA894BEC860B1297CED95688E71606E7EE",
+      "current-terrain-presentation-operations.png": "DF7D356E1623D077E7ECBA973B53B4143D05A14D550C04A1C1F016E1E2A94165",
+      "current-terrain-presentation-operations.log": "6188F2AE89C47DE3D0268297C898CBC98216A71FAE5081DCDF2AA1D12AF8943E",
+      "current-terrain-active-gse.png": "EEA943CE7B35A7BF48063B4A6D9A925EAC7AF6C67833AA9FE09EF5B942CD858C",
+      "current-terrain-active-gse.log": "94F53EB23C4A63CC2C3A172C2293BC3133E4277CBC23DC6C91AE77E7238C784E",
+      "current-terrain-taxiing.png": "61F4E1E88661C1162B15CAFD28D60421DEFE0DD87092BE1CE0AD2E8F9DF8C8F4",
+      "current-terrain-taxiing.log": "E3F354081B56BF14180FC6D3F0090089D49BC43E37B411A69CBB51D32C1734DA"
     }
   },
   "pavement_material_assets": {
@@ -3781,5 +3889,143 @@
       "RampLabViewerEditor-terrain-noise-build.log": "081EA592208C237E274EA29A20CCCE436C315C2293A3EDE352C45544B7E5A2CC",
       "RampLabViewer-terrain-noise-build.log": "1C7235E76BD10E92352C24FD9A74B0C70827D4D644CC570D55F1FB74C0428F36"
     }
+  },
+  "current_terrain_source_reference_view_pack": {
+    "status": "ITERATION",
+    "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060",
+    "reason_not_canonical": "The wide view still shows sparse, stylized airport infrastructure and terrain; the taxi image contains closely spaced simulator-authored aircraft. These views document current-source runtime behavior but do not prove final production presentation quality.",
+    "all_views_meet_fps_target": true,
+    "fps_range": {
+      "minimum": 51.1,
+      "maximum": 54.9
+    },
+    "all_views_frames_over_500ms": 0,
+    "maximum_frame_delta_seconds_near_capture": 0.269,
+    "views": [
+      {
+        "id": "overview",
+        "path": "evidence/goal52/current-terrain-overview.png",
+        "runtime_log": "evidence/goal52/current-terrain-overview.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 139,
+        "camera": "Overview",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "whole-airport layout and field material",
+        "fps_near_capture": 52.8,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.235,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "active_aircraft_gse",
+        "path": "evidence/goal52/current-terrain-active-gse-quoted.png",
+        "runtime_log": "evidence/goal52/current-terrain-active-gse-quoted.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 89,
+        "camera": "Follow Vehicle",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 at G1 with fuel truck; hose activation confirmed in runtime log",
+        "fps_near_capture": 53.4,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.211,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "taxiing_aircraft",
+        "path": "evidence/goal52/current-terrain-taxiing-quoted.png",
+        "runtime_log": "evidence/goal52/current-terrain-taxiing-quoted.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 580,
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "AX101 after pushback and taxi-route assignment; other simulator aircraft are close together",
+        "fps_near_capture": 54.9,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.215,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "runway_taxiway",
+        "path": "evidence/goal52/current-terrain-runway-taxiway.png",
+        "runtime_log": "evidence/goal52/current-terrain-runway-taxiway.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 140,
+        "camera": "Runway",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "runway, parallel taxiway, apron and connecting taxiways",
+        "fps_near_capture": 52.6,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.227,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "cinematic",
+        "path": "evidence/goal52/current-terrain-cinematic.png",
+        "runtime_log": "evidence/goal52/current-terrain-cinematic.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 80,
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "low-angle AX101 fueling view with terminal in background",
+        "fps_near_capture": 52.5,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.255,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "debug_mode",
+        "path": "evidence/goal52/current-terrain-debug-operations.png",
+        "runtime_log": "evidence/goal52/current-terrain-debug-operations.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 140,
+        "camera": "Operations",
+        "mode": "debug",
+        "canonical": false,
+        "purpose": "route and entity diagnostics visible",
+        "fps_near_capture": 51.1,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.218,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      },
+      {
+        "id": "presentation_mode",
+        "path": "evidence/goal52/current-terrain-presentation-operations.png",
+        "runtime_log": "evidence/goal52/current-terrain-presentation-operations.log",
+        "resolution": "1280x800",
+        "scenario": "RampLab Demo Airport seed 50",
+        "simulation_seconds": 140,
+        "camera": "Operations",
+        "mode": "presentation",
+        "canonical": false,
+        "purpose": "matched camera and simulation time with debug annotations hidden",
+        "fps_near_capture": 52.0,
+        "frames_over_500ms": 0,
+        "maximum_frame_delta_seconds_near_capture": 0.269,
+        "source_commit": "dc2dede36b0e525fd871ae6e2c590bd933919060"
+      }
+    ],
+    "rejected_camera_framing_attempts": [
+      {
+        "path": "evidence/goal52/current-terrain-active-gse.png",
+        "runtime_log": "evidence/goal52/current-terrain-active-gse.log",
+        "reason": "Unquoted multiword camera preset was parsed incorrectly; aircraft and fuel truck were outside the frame."
+      },
+      {
+        "path": "evidence/goal52/current-terrain-taxiing.png",
+        "runtime_log": "evidence/goal52/current-terrain-taxiing.log",
+        "reason": "Unquoted multiword camera preset was parsed incorrectly; the image did not show the followed aircraft."
+      }
+    ]
   }
 }
