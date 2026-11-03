@@ -34,9 +34,10 @@
     "86351cabdc92b1f9be2b8746463784c27e95297b",
     "339821e0b08c56bf68d927f07ee3230f2b0e413e",
     "71c10ec78c8f5b0016424bebdab1938b161204a0",
-    "c359150deff96c32ed8bcbcad46273f18b24a559"
+    "c359150deff96c32ed8bcbcad46273f18b24a559",
+    "3186e47e8aa8027102ab0d5feae8b6e734de7f2c"
   ],
-  "source_head": "c359150deff96c32ed8bcbcad46273f18b24a559",
+  "source_head": "3186e47e8aa8027102ab0d5feae8b6e734de7f2c",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -76,7 +77,11 @@
       "flat_operational_core": true,
       "extends_beyond_tree_boundary": true,
       "static_noncolliding": true,
-      "kauo_geometry_used": false
+      "kauo_geometry_used": false,
+      "bounds_m": "60000 x 50000",
+      "maximum_relief_m": 220.66,
+      "altitude_grass_material_bands": 8,
+      "static_mesh_cast_shadows": false
     }
   },
   "unreal_builds": [
@@ -327,6 +332,18 @@
       "result": "Succeeded",
       "engine": "Unreal Engine 5.8.3",
       "log": "evidence/goal52/RampLabViewerEditor-overview-framing-build.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "log": "evidence/goal52/RampLabViewer-overview-full-runway-build.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "log": "evidence/goal52/RampLabViewerEditor-overview-full-runway-build.log"
     }
   ],
   "runtime": {
@@ -397,13 +414,13 @@
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log",
-    "latest_synthetic_terrain_overview_fps_min": 46.8,
-    "latest_synthetic_terrain_overview_fps_max": 49.9,
-    "latest_synthetic_terrain_overview_fps_near_capture": 49.9,
-    "latest_synthetic_terrain_overview_fps_after_capture": 48.0,
+    "latest_synthetic_terrain_overview_fps_min": 50.3,
+    "latest_synthetic_terrain_overview_fps_max": 52.5,
+    "latest_synthetic_terrain_overview_fps_near_capture": 52.1,
+    "latest_synthetic_terrain_overview_fps_after_capture": 51.4,
     "latest_synthetic_terrain_overview_frames_over_500ms": 0,
     "latest_synthetic_terrain_overview_max_frame_delta_seconds": 0.4,
-    "latest_synthetic_terrain_overview_runtime_log": "evidence/goal52/overview-synthetic-terrain-framed-iteration.log"
+    "latest_synthetic_terrain_overview_runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log"
   },
   "before_after": {
     "goal51_baseline_path": "evidence/goal51/hero-turnaround.png",
@@ -507,6 +524,17 @@
         "simulation_seconds": 69,
         "purpose": "Project-owned regional aircraft mesh at G1 during AX101 fueling; broad visual acceptance remains unmet",
         "runtime_log": "evidence/goal52/runtime-aircraft-regional-jet-iteration_2.log"
+      },
+      {
+        "id": "rolling_synthetic_landscape_overview_iteration",
+        "path": "evidence/goal52/overview-rollingscape-full-airport-iteration.png",
+        "sha256": "7436CE93902CC5E5AACC6D13D06BA4C26A0BD70F5AE5CE0D1931B783A16B91E4",
+        "resolution": "1280x800",
+        "camera": "Overview",
+        "mode": "presentation",
+        "simulation_seconds": 2219,
+        "purpose": "Current non-canonical full-airport overview with a complete runway, sky horizon and rolling synthetic landscape.",
+        "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log"
       }
     ]
   },
@@ -516,13 +544,14 @@
       "Visual transformation bar: the environment still reads as a sparse, stylized low-poly scene with broad turf and concrete fields; the custom service vehicle and aircraft details need stronger framing and refinement."
     ],
     "performance_reference_capture": {
-      "status": "passed near latest synthetic terrain Overview capture; all recorded warm samples meet 45 FPS",
-      "fps_near_capture": 49.9,
-      "fps_after_capture": 48.0,
+      "status": "passed near latest rolling-landscape Overview capture; all recorded warm samples exceed 45 FPS",
+      "fps_min_recorded": 50.3,
+      "fps_near_capture": 52.1,
+      "fps_after_capture": 51.4,
       "max_frame_delta_seconds": 0.4,
       "frames_over_500ms": 0,
-      "runtime_log": "evidence/goal52/overview-synthetic-terrain-framed-iteration.log",
-      "note": "The overview capture meets the 45 FPS goal. Earlier cold-start samples below target remain recorded; the full visual acceptance gap remains open."
+      "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
+      "note": "The reference overview meets the 45 FPS goal. The scene remains non-canonical because the full visual transformation bar is not yet met; earlier cold-start samples below target remain recorded."
     }
   },
   "kauo_status": "DATA_BLOCKED",
@@ -956,6 +985,26 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-overview-framing-build.log",
       "sha256": "95FB804E5A5BE7EE8D13BB8138B9AAC5C13D464D25E099C11E0CFFEE2EAFF94D"
+    },
+    {
+      "path": "evidence/goal52/overview-rollingscape-full-airport-iteration.png",
+      "sha256": "7436CE93902CC5E5AACC6D13D06BA4C26A0BD70F5AE5CE0D1931B783A16B91E4"
+    },
+    {
+      "path": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
+      "sha256": "A9A8B345FD79F930D58F7E2D6855DEB18450F30B49D0363F24B965E27A8224A8"
+    },
+    {
+      "path": "evidence/goal52/synthetic-terrain-material-bands-import.log",
+      "sha256": "EBD904C05E459E5472BF6F32BCEB60062EC81FBB7510345E13E9250124E09A80"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-overview-full-runway-build.log",
+      "sha256": "D58D88B95836573077E3B435EE18885773280380FE5D5E2C64137039BDAD72CA"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-overview-full-runway-build.log",
+      "sha256": "4B624C6880502620889BB0D7C8724F4D329C68CC8EEF28B151DF9019A15771D3"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1053,7 +1102,9 @@
       "overview-broadleaf-tree-iteration2.png",
       "overview-broadleaf-tree-iteration2.log",
       "overview-synthetic-terrain-framed-iteration.png",
-      "overview-synthetic-terrain-framed-iteration.log"
+      "overview-synthetic-terrain-framed-iteration.log",
+      "overview-rollingscape-full-airport-iteration.png",
+      "overview-rollingscape-full-airport-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
     "sha256": {
@@ -1106,7 +1157,9 @@
       "runtime-aircraft-regional-jet-gate-a1-iteration_2.log": "206a4cef5c408ff01c1d4e2ea353362af5d8375a1e6398405e8bd7818c630d6a",
       "runtime-aircraft-regional-jet-iteration.log": "e8c79c0401edc9001a393c184b3842f49bf83795ebcdd4a57506a292ac5ff3ae",
       "overview-synthetic-terrain-framed-iteration.png": "FB653FFBCC5F85BCA49FDEA09D5818322D23105AD754C0E8127122A2BAE02C90",
-      "overview-synthetic-terrain-framed-iteration.log": "009928C0DDBB31445594192C0A59AE60D9E6F6DAEDC0243509EA68EA0899FD9F"
+      "overview-synthetic-terrain-framed-iteration.log": "009928C0DDBB31445594192C0A59AE60D9E6F6DAEDC0243509EA68EA0899FD9F",
+      "overview-rollingscape-full-airport-iteration.png": "7436CE93902CC5E5AACC6D13D06BA4C26A0BD70F5AE5CE0D1931B783A16B91E4",
+      "overview-rollingscape-full-airport-iteration.log": "A9A8B345FD79F930D58F7E2D6855DEB18450F30B49D0363F24B965E27A8224A8"
     }
   },
   "pavement_material_assets": {
@@ -1590,6 +1643,41 @@
       "editor_build_log_sha256": "95FB804E5A5BE7EE8D13BB8138B9AAC5C13D464D25E099C11E0CFFEE2EAFF94D",
       "game_build_log": "evidence/goal52/RampLabViewer-overview-framing-build.log",
       "game_build_log_sha256": "4AC7D9B7F803F0032AB135D464B94457FFFFE4DF0044AB108769158F88332E87"
+    },
+    {
+      "id": "rolling_synthetic_landscape_full_airport_overview",
+      "path": "evidence/goal52/overview-rollingscape-full-airport-iteration.png",
+      "sha256": "7436CE93902CC5E5AACC6D13D06BA4C26A0BD70F5AE5CE0D1931B783A16B91E4",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 2219,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Reviews a low-angle full-airport composition with a complete runway, rolling synthetic horizon and altitude-based grass tint sections.",
+      "terrain_asset": "SM_DemoAirportTerrain",
+      "terrain_vertices": 75551,
+      "terrain_faces": 75000,
+      "terrain_bounds_m": "60000 x 50000",
+      "terrain_maximum_relief_m": 220.66,
+      "terrain_material_slots": 8,
+      "terrain_collision": false,
+      "terrain_cast_shadow": false,
+      "overview_camera_distance_cm": 140000,
+      "overview_camera_pitch_degrees": -8,
+      "tree_instances": 218,
+      "fps_min_recorded": 50.3,
+      "fps_near_capture": 52.1,
+      "fps_after_capture": 51.4,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
+      "runtime_log_sha256": "A9A8B345FD79F930D58F7E2D6855DEB18450F30B49D0363F24B965E27A8224A8",
+      "terrain_import_log": "evidence/goal52/synthetic-terrain-material-bands-import.log",
+      "terrain_import_log_sha256": "EBD904C05E459E5472BF6F32BCEB60062EC81FBB7510345E13E9250124E09A80",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-overview-full-runway-build.log",
+      "editor_build_log_sha256": "4B624C6880502620889BB0D7C8724F4D329C68CC8EEF28B151DF9019A15771D3",
+      "game_build_log": "evidence/goal52/RampLabViewer-overview-full-runway-build.log",
+      "game_build_log_sha256": "D58D88B95836573077E3B435EE18885773280380FE5D5E2C64137039BDAD72CA"
     }
   ],
   "asset_validation": {
@@ -1641,22 +1729,24 @@
     },
     "synthetic_terrain": {
       "source_fbx": "tools/goal52/assets/SM_DemoAirportTerrain.fbx",
-      "source_fbx_sha256": "EA517EB8C241A21BBFB9CDEDC34567A4FB87A9818978205960CC93EDB89FE60E",
+      "source_fbx_sha256": "08C6EB870B75B6064B1BB373C596FDB4C703E05D5D28B74F749AC85B3360B4F9",
       "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_DemoAirportTerrain.uasset",
-      "unreal_asset_sha256": "6C3FBFEBC1F92F077506D6AB5ECE4C7DF8BDBD7667970CE33960E24D4DCE6CD4",
+      "unreal_asset_sha256": "CF9CB24A651991E10D932629503B7F269D4DE36054FFB4AEA27EE4EE506DCF9F",
       "generator": "tools/goal52/create_airport_terrain.py",
       "import_script": "tools/goal52/import_airport_terrain.py",
-      "vertices": 12221,
-      "faces": 12000,
+      "vertices": 75551,
+      "faces": 75000,
       "bounds_m": {
-        "x": 12000.0,
-        "y": 10000.0,
-        "maximum_relief": 52.3
+        "x": 60000.0,
+        "y": 50000.0,
+        "maximum_relief": 220.66
       },
       "flat_operational_core": true,
       "collision": false,
-      "import_log": "evidence/goal52/synthetic-terrain-static-mesh-import.log",
-      "runtime_log": "evidence/goal52/overview-synthetic-terrain-framed-iteration.log"
+      "import_log": "evidence/goal52/synthetic-terrain-material-bands-import.log",
+      "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
+      "material_slots": 8,
+      "cast_shadow": false
     }
   },
   "environment_decoration": {
