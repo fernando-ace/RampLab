@@ -49,6 +49,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> CubeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> CylinderMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> ConeMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;

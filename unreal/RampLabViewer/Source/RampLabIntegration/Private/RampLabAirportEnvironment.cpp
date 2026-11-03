@@ -116,6 +116,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
 {
     PrimaryActorTick.bCanEverTick = false;
     SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("AirportEnvironmentRoot"));
+    SceneRoot->SetMobility(EComponentMobility::Static);
     RootComponent = SceneRoot;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     CubeMesh = Cube.Object;
@@ -123,6 +124,8 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     CylinderMesh = Cylinder.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
     ConeMesh = Cone.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -304,9 +307,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     auto* Turf = CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
         FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
     if (Turf != nullptr) {
-        Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.15f);
-        Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.1302f, 0.1564f, 0.0237f));
-        Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00008f);
+        Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.24f);
+        Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
+        Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00011f);
     }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
@@ -398,7 +401,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TreeCanopies[Variant] = NewObject<UInstancedStaticMeshComponent>(
                         this, *FString::Printf(TEXT("DemoTreeCanopies_%d"), Variant));
                     TreeCanopies[Variant]->SetupAttachment(SceneRoot);
-                    TreeCanopies[Variant]->SetStaticMesh(ConeMesh);
+                    TreeCanopies[Variant]->SetStaticMesh(SphereMesh);
                     TreeCanopies[Variant]->SetMobility(EComponentMobility::Static);
                     TreeCanopies[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                     TreeCanopies[Variant]->SetMaterial(0, CreateMaterial(CanopyColors[Variant]));
@@ -407,27 +410,28 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 int32 TreeCount = 0;
                 auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeTrunks, TreeCanopies, &TreeCount](
                     double X, double Y, uint32 Seed) {
-                    if (IsOnDesignSurface({X, Y})) return;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
+                    X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 18.0;
+                    Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 18.0;
+                    if (IsOnDesignSurface({X, Y})) return;
                     const float TrunkHeight = 3.0f + static_cast<float>(Pattern % 140u) / 100.0f;
-                    const float CanopyHeight = 7.0f + static_cast<float>((Pattern >> 8) % 250u) / 100.0f;
-                    const float CanopyRadius = 2.5f + static_cast<float>((Pattern >> 16) % 120u) / 100.0f;
+                    const float CanopyRadius = 5.0f + static_cast<float>((Pattern >> 16) % 200u) / 100.0f;
                     const FVector Ground = ToLocal({X, Y});
                     TreeTrunks->AddInstance(FTransform(FRotator::ZeroRotator,
                         Ground + FVector(0.0f, 0.0f, TrunkHeight * 50.0f), FVector(0.22f, 0.22f, TrunkHeight)));
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(CanopyColors));
                     TreeCanopies[Variant]->AddInstance(FTransform(FRotator(0.0f, static_cast<float>(Pattern % 360u), 0.0f),
-                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyHeight * 0.42f) * 100.0f),
-                        FVector(CanopyRadius, CanopyRadius, CanopyHeight)));
+                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyRadius * 0.85f) * 100.0f),
+                        FVector(CanopyRadius, CanopyRadius, CanopyRadius * 0.85f)));
                     ++TreeCount;
                 };
                 uint32 TreeSeed = 1;
-                for (double X = -700.0; X <= 700.0; X += 50.0) {
+                for (double X = -700.0; X <= 700.0; X += 35.0) {
                     AddTree(X, -230.0, TreeSeed++);
                     AddTree(X, 620.0, TreeSeed++);
                 }
-                for (double Y = -180.0; Y <= 600.0; Y += 78.0) {
+                for (double Y = -180.0; Y <= 600.0; Y += 52.0) {
                     AddTree(-850.0, Y, TreeSeed++);
                     AddTree(850.0, Y, TreeSeed++);
                 }
