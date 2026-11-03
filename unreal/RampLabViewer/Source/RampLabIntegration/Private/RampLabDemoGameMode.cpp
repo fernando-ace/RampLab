@@ -34,16 +34,17 @@ void ARampLabDemoGameMode::BeginPlay()
     auto* Viewer = GetWorld()->SpawnActor<ARampLabWorldActor>();
     GetWorld()->SpawnActor<ARampLabAirportEnvironment>();
     GetWorld()->SpawnActor<ASkyAtmosphere>();
-    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-55.0f, -35.0f, 0.0f))) {
+    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-38.0f, -35.0f, 0.0f))) {
         auto* SunComponent = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
         SunComponent->SetMobility(EComponentMobility::Movable);
         SunComponent->SetIntensity(3.0f);
+        SunComponent->SetLightColor(FLinearColor(1.0f, 0.94f, 0.84f));
         SunComponent->SetCastShadows(true);
         SunComponent->SetAtmosphereSunLight(true);
     }
     if (auto* Sky = GetWorld()->SpawnActor<ASkyLight>()) {
         Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
-        Sky->GetLightComponent()->SetIntensity(1.1f);
+        Sky->GetLightComponent()->SetIntensity(0.7f);
         Sky->GetLightComponent()->SetRealTimeCapture(true);
     }
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
