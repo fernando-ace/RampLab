@@ -38,9 +38,10 @@
     "3186e47e8aa8027102ab0d5feae8b6e734de7f2c",
     "7aefe24a8453de493fca880be682b7a9e7e86659",
     "6c4c5c44c0e39fc7bef265ca943faaad46a77f28",
-    "af195f34cbad361c0dc057b9143199bf980dd649"
+    "af195f34cbad361c0dc057b9143199bf980dd649",
+    "9da6028007331c56e07af4ee861fdfb5e67a1fc2"
   ],
-  "source_head": "af195f34cbad361c0dc057b9143199bf980dd649",
+  "source_head": "9da6028007331c56e07af4ee861fdfb5e67a1fc2",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -379,6 +380,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "af195f34cbad361c0dc057b9143199bf980dd649"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-overview-angle-balance-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "9da6028007331c56e07af4ee861fdfb5e67a1fc2"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-overview-angle-balance-game-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "9da6028007331c56e07af4ee861fdfb5e67a1fc2"
     }
   ],
   "runtime": {
@@ -1072,6 +1089,22 @@
     {
       "path": "evidence/goal52/RampLabViewer-campus-tree-groves-build.log",
       "sha256": "5D35976FF161EDA69F947BF7D08E89C6542F0BFF4075509C0D62D76C33B13885"
+    },
+    {
+      "path": "evidence/goal52/overview-balanced-angle-iteration.png",
+      "sha256": "C33E66192A6FB8A366BF0376AE26AE936464CCECB5DAAB62D01A3D5DC562DC16"
+    },
+    {
+      "path": "evidence/goal52/overview-balanced-angle-iteration.log",
+      "sha256": "D72F0C640350F9591A07C567A48FA37EFF9A994D0BAC5DDF430E4EC47871E6E3"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-overview-angle-balance-build.log",
+      "sha256": "C2A7CC4E00EDF752F0D0A288CDBB11C06AB94615D319ACAE111694D7A83CF3B6"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-overview-angle-balance-game-build.log",
+      "sha256": "C5B4E4B59FC20073A0E9A15D85C32C71329B709CBE2D6494F867BE2456301C68"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1179,7 +1212,11 @@
       "overview-campus-tree-groves-iteration.png",
       "overview-campus-tree-groves-iteration.log",
       "RampLabViewerEditor-campus-tree-groves-build.log",
-      "RampLabViewer-campus-tree-groves-build.log"
+      "RampLabViewer-campus-tree-groves-build.log",
+      "overview-balanced-angle-iteration.png",
+      "overview-balanced-angle-iteration.log",
+      "RampLabViewerEditor-overview-angle-balance-build.log",
+      "RampLabViewer-overview-angle-balance-game-build.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1797,6 +1834,26 @@
       "editor_build_log_sha256": "0915144DDDBEE558017A9833C02FF39B7AC24CB2AB4778573451649D83B8A605",
       "game_build_log": "evidence/goal52/RampLabViewer-campus-tree-groves-build.log",
       "game_build_log_sha256": "5D35976FF161EDA69F947BF7D08E89C6542F0BFF4075509C0D62D76C33B13885"
+    },
+    {
+      "id": "balanced_full_airport_overview_camera",
+      "path": "evidence/goal52/overview-balanced-angle-iteration.png",
+      "sha256": "C33E66192A6FB8A366BF0376AE26AE936464CCECB5DAAB62D01A3D5DC562DC16",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 32,
+      "camera": "Overview: 135000 cm, yaw -25 degrees, pitch -16 degrees",
+      "canonical": false,
+      "purpose": "Tests a steeper, slightly closer and less oblique overview. The whole runway fits in frame, apron and taxi markings are more legible, and the abrupt green edge visible in the prior low-angle view falls outside the composition. This is a camera framing iteration, not a terrain geometry fix or canonical reference.",
+      "fps_near_capture": 55.0,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.24,
+      "runtime_log": "evidence/goal52/overview-balanced-angle-iteration.log",
+      "runtime_log_sha256": "D72F0C640350F9591A07C567A48FA37EFF9A994D0BAC5DDF430E4EC47871E6E3",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-overview-angle-balance-build.log",
+      "editor_build_log_sha256": "C2A7CC4E00EDF752F0D0A288CDBB11C06AB94615D319ACAE111694D7A83CF3B6",
+      "game_build_log": "evidence/goal52/RampLabViewer-overview-angle-balance-game-build.log",
+      "game_build_log_sha256": "C5B4E4B59FC20073A0E9A15D85C32C71329B709CBE2D6494F867BE2456301C68"
     }
   ],
   "asset_validation": {
@@ -1949,5 +2006,12 @@
     "extra_access_pavement_is_visual_only": true,
     "runtime_log": "evidence/goal52/runtime-terminal-landside-parking-iteration.log",
     "camera_preset": "Landside"
+  },
+  "overview_camera_iteration": {
+    "distance_cm": 135000,
+    "yaw_degrees": -25,
+    "pitch_degrees": -16,
+    "runtime_capture": "evidence/goal52/overview-balanced-angle-iteration.png",
+    "canonical": false
   }
 }
