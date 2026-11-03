@@ -51,6 +51,13 @@
     "markings_and_fixture_vertical_offsets_cm": "documented at call sites; presentation only",
     "operational_geometry_changed": false
   },
+  "landside_access_road": {
+    "source": "synthetic terminal support-area bounds and adjacent terminal parking lot",
+    "waypoints_relative_to_parking_north_edge_local_m": [[0, 2], [10, 90], [34, 205], [38, 360], [12, 545], [-8, 770], [4, 1010]],
+    "width_m": 10,
+    "simulator_routing_added": false,
+    "static_collision": false
+  },
   "static_decoration_collision": false,
   "kauo_geometry_used": false
 }

@@ -48,9 +48,10 @@
     "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
     "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
     "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
-    "2c1f487165df68c5eb62daad0039341e74c5999b"
+    "2c1f487165df68c5eb62daad0039341e74c5999b",
+    "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7"
   ],
-  "source_head": "2c1f487165df68c5eb62daad0039341e74c5999b",
+  "source_head": "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -84,6 +85,13 @@
     "coordinate_mapping": "(x,y,z) meters -> (100x,-100y,100z) Unreal cm",
     "static_decoration_collision": false,
     "kauo_geometry_used": false,
+    "landside_access_road": {
+      "source": "synthetic terminal support-area bounds and adjacent terminal parking lot",
+      "width_m": 10,
+      "simulator_routing_added": false,
+      "static_collision": false,
+      "geometry_validation": "evidence/goal52/geometry-validation.json"
+    },
     "synthetic_terrain": {
       "scope": "RampLab Demo Airport synthetic presentation only",
       "operational_surfaces_unchanged": true,
@@ -825,7 +833,7 @@
     },
     {
       "path": "evidence/goal52/geometry-validation.json",
-      "sha256": "dbb29681b860481f00f166d8037bedfe6d7b528888ea23b5c7d0c27e4a90d1d2"
+      "sha256": "4F9F90127641530527AF84C535B29C941C47ABC4750312E7CD58A079CFAD248E"
     },
     {
       "path": "evidence/goal52/runtime-active-service-panels2.log",
@@ -1698,6 +1706,22 @@
     {
       "path": "evidence/goal52/overview-arrival-traffic-iteration.log",
       "sha256": "46576D5B00E73545EEF440754C773940D159345B933B80A6C17371EE53512514"
+    },
+    {
+      "path": "evidence/goal52/overview-terminal-access-road-baseline-iteration.png",
+      "sha256": "3FEF75DFFE0480E3BEA2E6090E73C2C729986E4DE01F5BA7330C5F2EE5C1F54D"
+    },
+    {
+      "path": "evidence/goal52/overview-terminal-access-road-baseline-iteration.log",
+      "sha256": "F1AFE777169937F285794CC12855752DE925105E6AD61FD2DE6A69550FD01235"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-terminal-access-road-build.log",
+      "sha256": "6119ED8C73FC0AF2F878CAC707804CC3A1D1419015E39A7DD504338F66A30465"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-terminal-access-road-build.log",
+      "sha256": "E594BB7448D7791AA8EDB383BEDD3009D31DA5D9EEC4D822FF98A2B9335867DD"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3589,5 +3613,31 @@
     "capture_sha256": "A990F35B2693BCD94025670D328E9FFDA85033ABEB944977053E49564604BBEE",
     "runtime_log": "evidence/goal52/overview-arrival-traffic-iteration.log",
     "runtime_log_sha256": "46576D5B00E73545EEF440754C773940D159345B933B80A6C17371EE53512514"
+  },
+  "terminal_landside_access_road_iteration": {
+    "status": "ACCEPTED",
+    "source_commit": "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
+    "canonical": false,
+    "description": "Adds a curved, two-lane synthetic access road from the terminal parking lot into the surrounding landscape. Its origin derives from the simulator-authored terminal support-area bounds and existing presentation parking layout; it is static visual dressing only and does not enter simulator routing or collision.",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "geometry_validation": "evidence/goal52/geometry-validation.json",
+    "runtime": {
+      "camera": "Overview",
+      "presentation_mode": true,
+      "simulation_seconds": 140,
+      "aircraft_state_at_capture": "AX101 parked at G1; other arrivals not yet at stands",
+      "fps_near_capture": 53.5,
+      "fps_after_capture_min": 53.5,
+      "fps_after_capture_max": 54.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.216
+    },
+    "capture": "evidence/goal52/overview-terminal-access-road-baseline-iteration.png",
+    "capture_sha256": "3FEF75DFFE0480E3BEA2E6090E73C2C729986E4DE01F5BA7330C5F2EE5C1F54D",
+    "runtime_log": "evidence/goal52/overview-terminal-access-road-baseline-iteration.log",
+    "runtime_log_sha256": "F1AFE777169937F285794CC12855752DE925105E6AD61FD2DE6A69550FD01235",
+    "editor_build_log": "evidence/goal52/RampLabViewerEditor-terminal-access-road-build.log",
+    "game_build_log": "evidence/goal52/RampLabViewer-terminal-access-road-build.log"
   }
 }
