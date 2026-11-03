@@ -136,7 +136,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
     PavementMaterial = SurfaceMaterial.Object;
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV2.M_DemoAirportTerrainFieldsV2"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV3.M_DemoAirportTerrainFieldsV3"));
     DemoTerrainMaterial = TerrainSurface.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
     ConcreteTexture = Concrete.Object;
@@ -332,6 +332,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         if (DemoTerrainMaterial != nullptr) {
             Turf->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.58f);
             Turf->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.42f);
+            Turf->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture);
+            Turf->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
+            Turf->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
+            Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
         } else {
             Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
             Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
@@ -350,6 +354,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 const FLinearColor Color = TerrainFlatColors[Band];
                 BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.58f);
                 BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.42f);
+                BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
+                BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
+                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
             } else {
                 BandMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
                 BandMaterial->SetVectorParameterValue(TEXT("SurfaceFlatColor"), TerrainFlatColors[Band]);
