@@ -412,26 +412,37 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
-                    X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 18.0;
-                    Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 18.0;
+                    X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 12.0;
+                    Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     if (IsOnDesignSurface({X, Y})) return;
-                    const float TrunkHeight = 3.0f + static_cast<float>(Pattern % 140u) / 100.0f;
-                    const float CanopyRadius = 5.0f + static_cast<float>((Pattern >> 16) % 200u) / 100.0f;
+                    const float TrunkHeight = 4.0f + static_cast<float>(Pattern % 280u) / 100.0f;
+                    const float CanopyRadius = 7.0f + static_cast<float>((Pattern >> 16) % 350u) / 100.0f;
                     const FVector Ground = ToLocal({X, Y});
                     TreeTrunks->AddInstance(FTransform(FRotator::ZeroRotator,
                         Ground + FVector(0.0f, 0.0f, TrunkHeight * 50.0f), FVector(0.22f, 0.22f, TrunkHeight)));
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(CanopyColors));
-                    TreeCanopies[Variant]->AddInstance(FTransform(FRotator(0.0f, static_cast<float>(Pattern % 360u), 0.0f),
-                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyRadius * 0.425f) * 100.0f),
+                    const float CrownHeight = TrunkHeight + CanopyRadius * 0.425f;
+                    TreeCanopies[Variant]->AddInstance(FTransform(FRotator::ZeroRotator,
+                        Ground + FVector(0.0f, 0.0f, CrownHeight * 100.0f),
                         FVector(CanopyRadius, CanopyRadius, CanopyRadius * 0.85f)));
+                    const float ClusterAngle = static_cast<float>((Pattern >> 8) % 360u);
+                    for (int32 Lobe = 0; Lobe < 2; ++Lobe) {
+                        const float Angle = FMath::DegreesToRadians(ClusterAngle + Lobe * 180.0f);
+                        const float LobeRadius = CanopyRadius * (0.58f + 0.04f * Lobe);
+                        const FVector LobeOffset(FMath::Cos(Angle) * CanopyRadius * 0.43f * 100.0f,
+                            FMath::Sin(Angle) * CanopyRadius * 0.43f * 100.0f, CanopyRadius * 0.12f * 100.0f);
+                        TreeCanopies[(Variant + Lobe + 1) % UE_ARRAY_COUNT(CanopyColors)]->AddInstance(
+                            FTransform(FRotator::ZeroRotator, Ground + LobeOffset + FVector(0, 0, TrunkHeight * 100.0f),
+                                FVector(LobeRadius, LobeRadius, LobeRadius * 0.82f)));
+                    }
                     ++TreeCount;
                 };
                 uint32 TreeSeed = 1;
-                for (double X = -700.0; X <= 700.0; X += 35.0) {
+                for (double X = -700.0; X <= 700.0; X += 24.0) {
                     AddTree(X, -230.0, TreeSeed++);
                     AddTree(X, 620.0, TreeSeed++);
                 }
-                for (double Y = -180.0; Y <= 600.0; Y += 52.0) {
+                for (double Y = -180.0; Y <= 600.0; Y += 34.0) {
                     AddTree(-850.0, Y, TreeSeed++);
                     AddTree(850.0, Y, TreeSeed++);
                 }
