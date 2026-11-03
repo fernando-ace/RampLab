@@ -422,7 +422,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Ground + FVector(0.0f, 0.0f, TrunkHeight * 50.0f), FVector(0.22f, 0.22f, TrunkHeight)));
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(CanopyColors));
                     TreeCanopies[Variant]->AddInstance(FTransform(FRotator(0.0f, static_cast<float>(Pattern % 360u), 0.0f),
-                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyRadius * 0.85f) * 100.0f),
+                        Ground + FVector(0.0f, 0.0f, (TrunkHeight + CanopyRadius * 0.425f) * 100.0f),
                         FVector(CanopyRadius, CanopyRadius, CanopyRadius * 0.85f)));
                     ++TreeCount;
                 };
