@@ -395,8 +395,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 } else {
                     AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0, Turf);
                 }
-                AddBox(TEXT("DemoAirport_SouthApronVerge"), FVector(0, 37000, -2), FVector(1200, 70, 0.5), 0,
-                    Turf);
                 auto* ShoulderMaterial = CreateMaterial(FLinearColor(0.105f, 0.112f, 0.116f));
                 for (const auto& Runway : Design.runways) {
                     const FVector A = ToLocal(Runway.threshold_09), B = ToLocal(Runway.threshold_27);

@@ -15,15 +15,16 @@ def smoothstep(value):
 
 def terrain_height(x, y):
     # Keep all simulator-authored surfaces and the tree boundary on the same
-    # level grade. Relief begins well outside the airport perimeter.
-    normalized = math.sqrt((x / 1450.0) ** 2 + (y / 1300.0) ** 2)
-    relief = smoothstep((normalized - 0.92) / 0.62)
+    # level grade. Relief begins several kilometres beyond the campus and
+    # rises gradually so the near-field does not read as a polygonal berm.
+    normalized = math.sqrt((x / 9000.0) ** 2 + (y / 7800.0) ** 2)
+    relief = smoothstep((normalized - 0.32) / 0.52)
     broad = math.sin(x * 0.00024 + 1.1 * math.cos(y * 0.00016))
     broad *= math.cos(y * 0.00021 + 0.7 * math.sin(x * 0.00012))
     secondary = math.sin((x + y * 0.58) * 0.00068 + 0.6)
     secondary *= math.cos((y - x * 0.34) * 0.00058)
     fine = math.sin((x - y * 0.31) * 0.00135 + 0.8) * math.cos((y + x * 0.27) * 0.0011)
-    elevation = max(5.0, 105.0 + broad * 78.0 + secondary * 34.0 + fine * 12.0)
+    elevation = max(5.0, 82.0 + broad * 50.0 + secondary * 20.0 + fine * 8.0)
     edge_x = 1.0 - smoothstep((abs(x) / 30000.0 - 0.82) / 0.18)
     edge_y = 1.0 - smoothstep((abs(y) / 25000.0 - 0.82) / 0.18)
     return relief * elevation * edge_x * edge_y
