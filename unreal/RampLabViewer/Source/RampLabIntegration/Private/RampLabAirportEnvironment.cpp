@@ -140,7 +140,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(TEXT("/Game/RampLab/Textures/T_AirportAsphalt.T_AirportAsphalt"));
     AsphaltTexture = Asphalt.Object;
-    static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass.T_AirportGrass"));
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass_Field.T_AirportGrass_Field"));
     GrassTexture = Grass.Object;
 }
 
