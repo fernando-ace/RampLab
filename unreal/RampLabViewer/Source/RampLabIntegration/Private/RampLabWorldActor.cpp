@@ -1112,6 +1112,22 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 132000.0f; CameraYaw = -36.0f; CameraPitch = -32.0f;
+    } else if (bDemoAirport && Preset == TEXT("Landside")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto TerminalArea = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+            if (TerminalArea != Snapshot->airport_design->support_areas.end()) {
+                double MinX = TerminalArea->footprint.front().x_m, MaxX = MinX, MaxY = TerminalArea->footprint.front().y_m;
+                for (const auto& Point : TerminalArea->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MaxX = FMath::Max(MaxX, Point.x_m);
+                    MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5, MaxY + 34.0}, 120.0f);
+            }
+        }
+        CameraDistance = 28000.0f; CameraYaw = 58.0f; CameraPitch = -35.0f;
     } else if (bDemoAirport && Preset == TEXT("Apron")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 16000.0f; CameraYaw = -35.0f; CameraPitch = -14.0f;
     } else if (bDemoAirport && (Preset == TEXT("Ramp") || Preset == TEXT("Ramp Level"))) {

@@ -408,6 +408,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TreeCanopies[Variant]->RegisterComponent();
                 }
                 int32 TreeCount = 0;
+                int32 ParkingCarCount = 0;
+                int32 ParkingStallCount = 0;
                 auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeTrunks, TreeCanopies, &TreeCount](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
@@ -445,6 +447,99 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 for (double Y = -180.0; Y <= 600.0; Y += 34.0) {
                     AddTree(-850.0, Y, TreeSeed++);
                     AddTree(850.0, Y, TreeSeed++);
+                }
+
+                // A small landside lot extends from the simulator-derived
+                // terminal footprint. The access pavement, paint and parked
+                // passenger cars are synthetic static dressing with no route,
+                // collision or simulator-entity meaning.
+                const auto TerminalArea = std::ranges::find_if(Design.support_areas,
+                    [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+                if (TerminalArea != Design.support_areas.end()) {
+                    double MinX = TerminalArea->footprint.front().x_m;
+                    double MaxX = MinX;
+                    double MaxY = TerminalArea->footprint.front().y_m;
+                    for (const auto& Point : TerminalArea->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m);
+                        MaxX = FMath::Max(MaxX, Point.x_m);
+                        MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    const double ParkingWidthMeters = FMath::Clamp((MaxX - MinX) * 0.62, 130.0, 170.0);
+                    const double ParkingCenterX = (MinX + MaxX) * 0.5;
+                    const double ParkingMinX = ParkingCenterX - ParkingWidthMeters * 0.5;
+                    const double ParkingMaxX = ParkingCenterX + ParkingWidthMeters * 0.5;
+                    const double ParkingMinY = MaxY + 12.0;
+                    const double ParkingMaxY = ParkingMinY + 44.0;
+                    const double ParkingCenterY = (ParkingMinY + ParkingMaxY) * 0.5;
+                    auto* ParkingSurface = CreatePavementMaterial(AsphaltTexture,
+                        FLinearColor(1.14f, 1.19f, 1.20f), FLinearColor(0.11f, 0.12f, 0.13f), 0.91f, 1.0f);
+                    AddBox(TEXT("DemoTerminalParkingLot"), ToLocal({ParkingCenterX, ParkingCenterY}, 8.0),
+                        FVector(ParkingWidthMeters, ParkingMaxY - ParkingMinY, 0.28), 0.0f, ParkingSurface);
+                    AddBox(TEXT("DemoTerminalParkingAccess"), ToLocal({ParkingCenterX, MaxY + 6.0}, 8.0),
+                        FVector(24.0, 12.0, 0.28), 0.0f, ParkingSurface);
+
+                    const double AisleMinY = ParkingMinY + 17.0;
+                    const double AisleMaxY = ParkingMinY + 27.0;
+                    constexpr int32 StallColumns = 24;
+                    const double StallPitch = ParkingWidthMeters / StallColumns;
+                    for (int32 Column = 0; Column <= StallColumns; ++Column) {
+                        const double X = ParkingMinX + Column * StallPitch;
+                        AddLocalSegment(FString::Printf(TEXT("DemoParkingStallLower_%02d"), Column),
+                            {X, ParkingMinY}, {X, AisleMinY}, 0.12, Marking, 24.0);
+                        AddLocalSegment(FString::Printf(TEXT("DemoParkingStallUpper_%02d"), Column),
+                            {X, AisleMaxY}, {X, ParkingMaxY}, 0.12, Marking, 24.0);
+                    }
+                    ParkingStallCount = StallColumns * 2;
+
+                    const FLinearColor CarPaint[] = {
+                        FLinearColor(0.68f, 0.70f, 0.67f), FLinearColor(0.08f, 0.20f, 0.28f),
+                        FLinearColor(0.43f, 0.18f, 0.12f), FLinearColor(0.13f, 0.16f, 0.18f)};
+                    UInstancedStaticMeshComponent* CarBodies[UE_ARRAY_COUNT(CarPaint)]{};
+                    for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CarPaint); ++Variant) {
+                        CarBodies[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                            this, *FString::Printf(TEXT("DemoParkingCarBodies_%d"), Variant));
+                        CarBodies[Variant]->SetupAttachment(SceneRoot);
+                        CarBodies[Variant]->SetStaticMesh(CubeMesh);
+                        CarBodies[Variant]->SetMobility(EComponentMobility::Static);
+                        CarBodies[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        CarBodies[Variant]->SetMaterial(0, CreateMaterial(CarPaint[Variant]));
+                        CarBodies[Variant]->RegisterComponent();
+                    }
+                    auto CreateCarDetailBatch = [this](const TCHAR* Name, UStaticMesh* Mesh, FLinearColor Color) {
+                        auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
+                        Batch->SetupAttachment(SceneRoot);
+                        Batch->SetStaticMesh(Mesh);
+                        Batch->SetMobility(EComponentMobility::Static);
+                        Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Batch->SetMaterial(0, CreateMaterial(Color));
+                        Batch->RegisterComponent();
+                        return Batch;
+                    };
+                    auto* CarCabins = CreateCarDetailBatch(TEXT("DemoParkingCarCabins"), CubeMesh,
+                        FLinearColor(0.035f, 0.075f, 0.095f));
+                    auto* CarWheels = CreateCarDetailBatch(TEXT("DemoParkingCarWheels"), CylinderMesh,
+                        FLinearColor(0.018f, 0.021f, 0.023f));
+                    for (int32 Row = 0; Row < 2; ++Row) {
+                        const double CarY = Row == 0 ? ParkingMinY + 8.5 : ParkingMaxY - 8.5;
+                        const float Yaw = Row == 0 ? 90.0f : -90.0f;
+                        const FRotator Rotation(0.0f, Yaw, 0.0f);
+                        for (int32 Column = 0; Column < StallColumns; Column += 2) {
+                            const double CarX = ParkingMinX + (Column + 0.5) * StallPitch;
+                            const int32 Variant = (Column * 3 + Row * 2) % UE_ARRAY_COUNT(CarPaint);
+                            CarBodies[Variant]->AddInstance(FTransform(Rotation,
+                                ToLocal({CarX, CarY}, 68.0), FVector(4.3, 1.78, 0.62)));
+                            CarCabins->AddInstance(FTransform(Rotation,
+                                ToLocal({CarX, CarY}, 112.0), FVector(2.25, 1.52, 0.48)));
+                            for (const double Along : {-1.28, 1.28}) {
+                                for (const double Across : {-0.82, 0.82}) {
+                                    const FVector Offset = Rotation.RotateVector(FVector(Along * 100.0, Across * 100.0, 0.0));
+                                    CarWheels->AddInstance(FTransform(FRotator(90.0f, Yaw, 0.0f),
+                                        ToLocal({CarX, CarY}, 48.0) + Offset, FVector(0.56, 0.56, 0.22)));
+                                }
+                            }
+                            ++ParkingCarCount;
+                        }
+                    }
                 }
 
                 // Break the broad concrete apron into restrained, irregularly
@@ -924,10 +1019,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
-                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount, RunwayLightCount, TaxiwayLightCount);
+                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount, ParkingStallCount, ParkingCarCount,
+                    RunwayLightCount, TaxiwayLightCount);
                 return;
             }
         }
