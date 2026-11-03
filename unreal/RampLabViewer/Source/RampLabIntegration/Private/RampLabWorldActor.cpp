@@ -1114,7 +1114,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
-        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 9000.0f; CameraYaw = 55.0f; CameraPitch = -25.0f;
+        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 6500.0f; CameraYaw = -35.0f; CameraPitch = -24.0f;
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {

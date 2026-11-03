@@ -155,10 +155,10 @@ class MeshBuilder:
                         b = a + 1
                         c = next_start + row + chord_index + 1
                         d = next_start + row + chord_index
-                    # The outward top surface needs +Z normals on both halves;
-                    # the underside needs -Z normals so Unreal renders both.
-                    bReverse = (sign > 0 and surface_index == 0) or (sign < 0 and surface_index == 1)
-                    faces.append((d, c, b, a) if bReverse else (a, b, c, d))
+                        # The outward top surface needs +Z normals on both halves;
+                        # the underside needs -Z normals so Unreal renders both.
+                        bReverse = (sign > 0 and surface_index == 0) or (sign < 0 and surface_index == 1)
+                        faces.append((d, c, b, a) if bReverse else (a, b, c, d))
                 # Leading/trailing edge closes the top and bottom surfaces.
                 for chord_index in (0, len(chord_steps) - 1):
                     a = start + chord_index

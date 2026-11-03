@@ -674,6 +674,23 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FVector(0.32, 0.8, Size.Z * 0.31), 0.0f, Mullion);
                         AddBox(TEXT("DemoTerminalCanopy"), Location + FVector(0.0, -Size.Y * 0.53, 78.0),
                             FVector(Size.X * 0.89, 3.8, 0.42), 0.0f, CreateMaterial(FLinearColor(0.16f, 0.22f, 0.23f)));
+
+                        // A compact control tower gives the fictional terminal
+                        // a readable airport silhouette in the overview. Its
+                        // placement is derived from the terminal support-area
+                        // bounds and remains collision-free scene dressing.
+                        const FVector TowerBase = Location + FVector(Size.X * 0.40, 0.0, Size.Z * 50.0);
+                        const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
+                        const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));
+                        const auto TowerRoof = CreateMaterial(FLinearColor(0.10f, 0.15f, 0.16f));
+                        AddBox(TEXT("DemoTerminalTowerShaft"), TowerBase + FVector(0, 0, 1100),
+                            FVector(7.0, 7.0, 22.0), 0.0f, TowerWall);
+                        AddBox(TEXT("DemoTerminalTowerCab"), TowerBase + FVector(0, 0, 2450),
+                            FVector(13.0, 9.0, 5.0), 0.0f, TowerGlass);
+                        AddBox(TEXT("DemoTerminalTowerRoof"), TowerBase + FVector(0, 0, 2730),
+                            FVector(14.0, 10.0, 0.7), 0.0f, TowerRoof);
+                        AddBox(TEXT("DemoTerminalTowerAntenna"), TowerBase + FVector(0, 0, 3150),
+                            FVector(0.18, 0.18, 8.0), 0.0f, TowerRoof);
                     } else {
                         // Repeated narrow door ribs and a high-contrast service door
                         // give the fictional depot and maintenance sheds scale cues.
@@ -998,7 +1015,8 @@ void ARampLabAirportEnvironment::AddBox(
     UMaterialInstanceDynamic* Material)
 {
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
-    auto* Mesh = NewObject<UStaticMeshComponent>(this, *Name);
+    const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
+    auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
     Mesh->SetupAttachment(SceneRoot);
     Mesh->SetStaticMesh(CubeMesh);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
