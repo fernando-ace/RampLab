@@ -45,9 +45,10 @@
     "fbce5a35653f37917af7b85d9a2c69d064de7d9e",
     "9a31e1ce55d52351753f2295981a57cd7f175cf8",
     "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
-    "f8f5eab6ea0379894dc8a21ab256286ccba13e9d"
+    "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
+    "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
   ],
-  "source_head": "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
+  "source_head": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -498,6 +499,22 @@
       "target": "RampLabViewerEditor Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "f8f5eab6ea0379894dc8a21ab256286ccba13e9d"
+    },
+    {
+      "log": "evidence/goal52/build-RampLabViewer-field-grass.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
+    },
+    {
+      "log": "evidence/goal52/build-RampLabViewerEditor-field-grass.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
     }
   ],
   "runtime": {
@@ -564,7 +581,11 @@
       "latest_active_fueling_follow_vehicle_fps_near_capture": 60.1,
       "latest_active_fueling_follow_vehicle_max_frame_delta_seconds": 0.223,
       "latest_active_fueling_follow_vehicle_frames_over_500ms": 0,
-      "latest_active_fueling_follow_vehicle_runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log"
+      "latest_active_fueling_follow_vehicle_runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log",
+      "latest_synthetic_field_grass_fps_near_capture": 48.3,
+      "latest_synthetic_field_grass_fps_after_capture": 44.9,
+      "latest_synthetic_field_grass_frames_over_500ms": 0,
+      "latest_synthetic_field_grass_maximum_frame_delta_seconds": 0.199
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log",
@@ -1433,6 +1454,26 @@
     {
       "path": "evidence/goal52/build-RampLabViewerEditor-terrain-detail-iteration.log",
       "sha256": "3A402B3D6F7AF8F7E559C47B6A01C4628F247819DEE547B8E385E949EC5490E5"
+    },
+    {
+      "path": "evidence/goal52/synthetic-field-grass-import.log",
+      "sha256": "33FD7C11B1813A92345C1616B768F4132C8BC8E5347AF8FBED412593A4ADAAED"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-field-grass.log",
+      "sha256": "8CB9D9F9ECDDEF770352BD286D823DBB973202CD2FA5998BC5BC9AEE8E23C2EE"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-field-grass.log",
+      "sha256": "E68176262724A30F2F9C9AF55AE24C38ED0F4D6EBFD31BDE7022CD87E1AA08F4"
+    },
+    {
+      "path": "evidence/goal52/overview-field-grass-iteration.png",
+      "sha256": "196EF64BC8FFA6FD71DB2ED5A8FA365FFA06541D40D81C7A8AD564387060B071"
+    },
+    {
+      "path": "evidence/goal52/overview-field-grass-iteration.log",
+      "sha256": "F862E2D8CBE1061CD20475345E36478A01ECE587975C2124955FD59FFE11CBF8"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1562,7 +1603,12 @@
       "overview-terrain-texture-scale-iteration.png",
       "overview-terrain-texture-scale-iteration.log",
       "build-RampLabViewer-terrain-detail-iteration.log",
-      "build-RampLabViewerEditor-terrain-detail-iteration.log"
+      "build-RampLabViewerEditor-terrain-detail-iteration.log",
+      "synthetic-field-grass-import.log",
+      "build-RampLabViewer-field-grass.log",
+      "build-RampLabViewerEditor-field-grass.log",
+      "overview-field-grass-iteration.png",
+      "overview-field-grass-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1642,9 +1688,19 @@
         "source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.png",
         "source_sha256": "f7b9fb4bf9e093eae15673eb90cf3721eae26393b18fab8eed483541d60e52bc",
         "asset_sha256": "ca891f7707637fec3a80537733e2f11a607482302c103a547c176123d0a2a58e"
+      },
+      {
+        "name": "T_AirportGrass_Field",
+        "source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png",
+        "source_sha256": "287422D8DA21A792F1EAD12B402B23357DD2DF1D79888D7B54589CB35FC95094",
+        "asset_sha256": "6C91032A9E5BC74AF583A746A360759E227CBCF225D655C35EBC9BF8DC45F014",
+        "dimensions": "1254x1254",
+        "sRGB": true,
+        "address": "wrap",
+        "provenance": "Generated with OpenAI image generation specifically for the fictional synthetic airport; edge-refined as a seamless repeating tile; no third-party or marketplace texture."
       }
     ],
-    "provenance": "Generated specifically for this fictional synthetic scene with OpenAI image generation; no marketplace or third-party art assets imported."
+    "provenance": "Airport surface textures are generated specifically for this fictional synthetic scene; T_AirportGrass_Field was generated and edge-refined with OpenAI image generation. No marketplace or third-party art assets imported."
   },
   "latest_surface_material_iteration": {
     "source_commit": "339821e0b08c56bf68d927f07ee3230f2b0e413e",
@@ -2444,6 +2500,30 @@
       "game_build_log_sha256": "FFB7C85FCA3CC0F7DC6DB816E86F652C47E6F495559CE8B09E36027950F7FAF1",
       "disposition": "rejected: negligible visible change; no source changes retained",
       "log_trailing_whitespace_removed_for_repository_hygiene": true
+    },
+    {
+      "id": "synthetic_field_grass_texture",
+      "path": "evidence/goal52/overview-field-grass-iteration.png",
+      "sha256": "196EF64BC8FFA6FD71DB2ED5A8FA365FFA06541D40D81C7A8AD564387060B071",
+      "runtime_log": "evidence/goal52/overview-field-grass-iteration.log",
+      "runtime_log_sha256": "F862E2D8CBE1061CD20475345E36478A01ECE587975C2124955FD59FFE11CBF8",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 74,
+      "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+      "canonical": false,
+      "purpose": "Uses the generated, edge-refined field grass texture on synthetic airport turf. The overview has a greener base tone and low-frequency variation; the broader environment still reads sparse and stylized.",
+      "texture": "T_AirportGrass_Field",
+      "texture_dimensions": "1254x1254",
+      "texture_blend_strength": 0.65,
+      "world_uv_per_centimeter": 0.00018,
+      "fps_near_capture": 48.3,
+      "fps_after_capture": 44.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.199,
+      "maximum_frame_delta_seconds_after_capture": 0.4,
+      "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+      "simulator_sources_changed": false
     }
   ],
   "asset_validation": {
@@ -2585,7 +2665,19 @@
     "latest_runtime_fps_after_capture": 48.8,
     "latest_runtime_frames_over_500ms": 0,
     "latest_runtime_maximum_frame_delta_seconds_near_capture": 0.206,
-    "latest_runtime_maximum_frame_delta_seconds_after_capture": 0.4
+    "latest_runtime_maximum_frame_delta_seconds_after_capture": 0.4,
+    "grass_texture": "T_AirportGrass_Field",
+    "grass_texture_source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png",
+    "grass_texture_asset": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.uasset",
+    "grass_texture_dimensions": "1254x1254",
+    "grass_texture_world_uv_per_centimeter": 0.00018,
+    "grass_texture_blend_strength": 0.65,
+    "latest_surface_runtime_log": "evidence/goal52/overview-field-grass-iteration.log",
+    "latest_surface_runtime_fps_near_capture": 48.3,
+    "latest_surface_runtime_fps_after_capture": 44.9,
+    "latest_surface_runtime_frames_over_500ms": 0,
+    "latest_surface_runtime_maximum_frame_delta_seconds_near_capture": 0.199,
+    "latest_surface_runtime_maximum_frame_delta_seconds_after_capture": 0.4
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
@@ -2771,5 +2863,46 @@
         "debug_toggle": "off; -RampLabHideControlPanel"
       }
     ]
+  },
+  "latest_synthetic_field_grass_iteration": {
+    "source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+    "texture_source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png",
+    "texture_source_sha256": "287422D8DA21A792F1EAD12B402B23357DD2DF1D79888D7B54589CB35FC95094",
+    "texture_asset": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.uasset",
+    "texture_asset_sha256": "6C91032A9E5BC74AF583A746A360759E227CBCF225D655C35EBC9BF8DC45F014",
+    "import_script": "tools/goal52/import_synthetic_field_grass.py",
+    "import_script_sha256": "B6C320AE847F8E1AE48E3F5E645652813997F63EAF79F990C95315659F13AA6A",
+    "import_log": "evidence/goal52/synthetic-field-grass-import.log",
+    "import_log_sha256": "33FD7C11B1813A92345C1616B768F4132C8BC8E5347AF8FBED412593A4ADAAED",
+    "capture": "evidence/goal52/overview-field-grass-iteration.png",
+    "capture_sha256": "196EF64BC8FFA6FD71DB2ED5A8FA365FFA06541D40D81C7A8AD564387060B071",
+    "runtime_log": "evidence/goal52/overview-field-grass-iteration.log",
+    "runtime_log_sha256": "F862E2D8CBE1061CD20475345E36478A01ECE587975C2124955FD59FFE11CBF8",
+    "resolution": "1280x800",
+    "scenario": "ramplab_demo_airport seed 50",
+    "simulation_seconds": 74,
+    "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+    "texture_dimensions": "1254x1254",
+    "texture_group": "World",
+    "srgb": true,
+    "address_x": "wrap",
+    "address_y": "wrap",
+    "world_uv_per_centimeter": 0.00018,
+    "texture_blend_strength": 0.65,
+    "fps_near_capture": 48.3,
+    "fps_after_capture": 44.9,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds_near_capture": 0.199,
+    "maximum_frame_delta_seconds_after_capture": 0.4,
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-field-grass.log",
+    "editor_build_log_sha256": "E68176262724A30F2F9C9AF55AE24C38ED0F4D6EBFD31BDE7022CD87E1AA08F4",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-field-grass.log",
+    "game_build_log_sha256": "8CB9D9F9ECDDEF770352BD286D823DBB973202CD2FA5998BC5BC9AEE8E23C2EE",
+    "provenance": "AI-generated and edge-refined synthetic game texture; no third-party license dependency",
+    "simulator_sources_changed": false,
+    "scenario_yaml_sha256": "DD7B945686295F32E963E1E33D3DBAC2F22B26E3E0636CB30BC6F48E0163F31C",
+    "canonical": false,
+    "purpose": "Adds muted, low-frequency field variation and a more natural green base tone to the synthetic terrain at airport overview distance. Does not change terrain geometry or operational surfaces; airport remains too sparse and stylized for canonical acceptance.",
+    "captured_logs_trailing_whitespace_removed_for_repository_hygiene": true
   }
 }
