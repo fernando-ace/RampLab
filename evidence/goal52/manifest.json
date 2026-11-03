@@ -1624,6 +1624,38 @@
     {
       "path": "evidence/goal52/overview-terrain-wide-texture-iteration.log",
       "sha256": "85DBA1EBE72474C6D37A9B6EDBF0A5F73A29FE8BD3AE684E35F6F37D6C60AAEA"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-terrain-macro-map.log",
+      "sha256": "D9E897FAD046F835AB744BED299E03C08112205DF3463563CCA6716D51D9C25B"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-terrain-macro-map-game.log",
+      "sha256": "C3767CA67D4BC4B05CC06F6EC23F3AF98D0C6B870FAB0314272156CBCB27624B"
+    },
+    {
+      "path": "evidence/goal52/terrain-macro-texture-import.log",
+      "sha256": "BE3B8535DDA654EEBDE8AE71F3D833976CB94E2D3BEAE4E948DDD62F3D0C7F59"
+    },
+    {
+      "path": "evidence/goal52/terrain-macro-world-uv-range-authoring.log",
+      "sha256": "08B9EE6AEBF7C7CDF00DE7BEC21698443942B9CA0CC20834736FC0BD0308AFA1"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-map-iteration.png",
+      "sha256": "19703587F1A7A2ADD891FA86419443B71AFDD5B445F45DA538BBB5F1D6DF0EDC"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-map-iteration.log",
+      "sha256": "6CCA4BD9C6F58CDE1C72A3C9F8E5B32A83F0A4116C713F025D8C009EC3629FEE"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-map-uv-range-iteration.png",
+      "sha256": "0F4C67FA175C2B255B96F63687F258A90439A1395325CCBC5AA134BCE166DC44"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-macro-map-uv-range-iteration.log",
+      "sha256": "5B3C11F11437B9B1EA62DD45180BC4DA9DA617BAC5DCC589E90396F0ADC83125"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1790,7 +1822,15 @@
       "build-RampLabViewerEditor-terrain-wide-texture-iteration.log",
       "build-RampLabViewer-terrain-wide-texture-iteration-game.log",
       "overview-terrain-wide-texture-iteration.png",
-      "overview-terrain-wide-texture-iteration.log"
+      "overview-terrain-wide-texture-iteration.log",
+      "build-RampLabViewerEditor-terrain-macro-map.log",
+      "build-RampLabViewer-terrain-macro-map-game.log",
+      "terrain-macro-texture-import.log",
+      "terrain-macro-world-uv-range-authoring.log",
+      "overview-terrain-macro-map-iteration.png",
+      "overview-terrain-macro-map-iteration.log",
+      "overview-terrain-macro-map-uv-range-iteration.png",
+      "overview-terrain-macro-map-uv-range-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1873,7 +1913,15 @@
       "build-RampLabViewerEditor-terrain-wide-texture-iteration.log": "29B1AC598B7FC19C7849BA6D7E0F1A7D015315E73689A29A4B08297FDA1396C7",
       "build-RampLabViewer-terrain-wide-texture-iteration-game.log": "0AD828F5B1A3D9956C74B2E20EE765C83EA51702F8ECACD0AE2543BBBE980031",
       "overview-terrain-wide-texture-iteration.png": "C8B0E089A5AB95F8DD6950FF6E16AFF5557ED5A2FC41289D1402CB326F53FF15",
-      "overview-terrain-wide-texture-iteration.log": "85DBA1EBE72474C6D37A9B6EDBF0A5F73A29FE8BD3AE684E35F6F37D6C60AAEA"
+      "overview-terrain-wide-texture-iteration.log": "85DBA1EBE72474C6D37A9B6EDBF0A5F73A29FE8BD3AE684E35F6F37D6C60AAEA",
+      "build-RampLabViewerEditor-terrain-macro-map.log": "D9E897FAD046F835AB744BED299E03C08112205DF3463563CCA6716D51D9C25B",
+      "build-RampLabViewer-terrain-macro-map-game.log": "C3767CA67D4BC4B05CC06F6EC23F3AF98D0C6B870FAB0314272156CBCB27624B",
+      "terrain-macro-texture-import.log": "BE3B8535DDA654EEBDE8AE71F3D833976CB94E2D3BEAE4E948DDD62F3D0C7F59",
+      "terrain-macro-world-uv-range-authoring.log": "08B9EE6AEBF7C7CDF00DE7BEC21698443942B9CA0CC20834736FC0BD0308AFA1",
+      "overview-terrain-macro-map-iteration.png": "19703587F1A7A2ADD891FA86419443B71AFDD5B445F45DA538BBB5F1D6DF0EDC",
+      "overview-terrain-macro-map-iteration.log": "6CCA4BD9C6F58CDE1C72A3C9F8E5B32A83F0A4116C713F025D8C009EC3629FEE",
+      "overview-terrain-macro-map-uv-range-iteration.png": "0F4C67FA175C2B255B96F63687F258A90439A1395325CCBC5AA134BCE166DC44",
+      "overview-terrain-macro-map-uv-range-iteration.log": "5B3C11F11437B9B1EA62DD45180BC4DA9DA617BAC5DCC589E90396F0ADC83125"
     }
   },
   "pavement_material_assets": {
@@ -3374,5 +3422,36 @@
     "runtime_log_sha256": "85DBA1EBE72474C6D37A9B6EDBF0A5F73A29FE8BD3AE684E35F6F37D6C60AAEA",
     "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terrain-wide-texture-iteration.log",
     "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-wide-texture-iteration-game.log"
+  },
+  "rejected_terrain_macro_texture_iteration": {
+    "status": "REJECTED",
+    "basis_source_commit": "1c5a261c7461f1d66afc3d6e773a5e21600404ac",
+    "canonical": false,
+    "description": "A deterministic 2048x2048 tileable grass macro map was imported and applied to the synthetic terrain, with a dedicated low world-UV scale and a wider authoring slider range. The Overview capture remained visually indistinguishable at airport scale: no coherent broad terrain structure appeared. The candidate runtime/material source and imported texture assets were removed; build, import and runtime evidence are retained.",
+    "runtime": {
+      "fps_near_capture": 48.7,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.188
+    },
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "candidate_source_and_assets_retained": false,
+    "baseline": "evidence/goal52/overview-clean-current-field-grass-pack.png",
+    "captures": [
+      "evidence/goal52/overview-terrain-macro-map-iteration.png",
+      "evidence/goal52/overview-terrain-macro-map-uv-range-iteration.png"
+    ],
+    "capture_sha256": {
+      "overview-terrain-macro-map-iteration.png": "19703587F1A7A2ADD891FA86419443B71AFDD5B445F45DA538BBB5F1D6DF0EDC",
+      "overview-terrain-macro-map-uv-range-iteration.png": "0F4C67FA175C2B255B96F63687F258A90439A1395325CCBC5AA134BCE166DC44"
+    },
+    "runtime_logs": [
+      "evidence/goal52/overview-terrain-macro-map-iteration.log",
+      "evidence/goal52/overview-terrain-macro-map-uv-range-iteration.log"
+    ],
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terrain-macro-map.log",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-macro-map-game.log",
+    "texture_import_log": "evidence/goal52/terrain-macro-texture-import.log",
+    "material_authoring_log": "evidence/goal52/terrain-macro-world-uv-range-authoring.log"
   }
 }
