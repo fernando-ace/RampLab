@@ -772,28 +772,49 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         continue;
                     }
+                    // LocationCm and SizeMeters intentionally use different units;
+                    // convert all proportional position offsets before adding them.
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
                     AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f, Building);
                     AddBox(FString(TEXT("DemoBuildingRoof_")) + Id, Location + FVector(0, 0, Size.Z * 55.0),
                         FVector(Size.X + 5.0, Size.Y + 5.0, 1.2), 0.0f, BuildingRoof);
                     if (Area.kind == "terminal_apron") {
-                        AddBox(TEXT("DemoTerminalGlazing"), Location + FVector(0, -Size.Y * 0.42, 40.0),
+                        // Local simulator north maps to negative Unreal Y; the
+                        // apron-facing terminal facade is therefore positive Y.
+                        AddBox(TEXT("DemoTerminalGlazing"), Location + FVector(0, Size.Y * 0.51 * 100.0, 40.0),
                             FVector(Size.X * 0.82, 0.6, Size.Z * 0.30), 0.0f,
-                            CreateMaterial(FLinearColor(0.18f, 0.34f, 0.39f)));
+                            CreateMaterial(FLinearColor(0.23f, 0.43f, 0.48f)));
                         const auto Mullion = CreateMaterial(FLinearColor(0.075f, 0.13f, 0.15f));
-                        for (int32 Window = -5; Window <= 5; ++Window)
+                        for (int32 Window = -10; Window <= 10; ++Window)
                             AddBox(FString::Printf(TEXT("DemoTerminalMullion_%d"), Window),
-                                Location + FVector(Window * Size.X * 0.073, -Size.Y * 0.425, 40.0),
-                                FVector(0.32, 0.8, Size.Z * 0.31), 0.0f, Mullion);
-                        AddBox(TEXT("DemoTerminalCanopy"), Location + FVector(0.0, -Size.Y * 0.53, 78.0),
+                                Location + FVector(Window * Size.X * 0.04 * 100.0, Size.Y * 0.516 * 100.0, 40.0),
+                                FVector(0.42, 0.82, Size.Z * 0.31), 0.0f, Mullion);
+                        for (int32 Rail = -1; Rail <= 1; Rail += 2)
+                            AddBox(FString::Printf(TEXT("DemoTerminalGlazingRail_%d"), Rail),
+                                Location + FVector(0.0, Size.Y * 0.525 * 100.0, 40.0 + Rail * Size.Z * 0.10 * 100.0),
+                                FVector(Size.X * 0.82, 0.84, 0.16), 0.0f, Mullion);
+                        AddBox(TEXT("DemoTerminalCanopy"), Location + FVector(0.0, Size.Y * 0.55 * 100.0, 78.0),
                             FVector(Size.X * 0.89, 3.8, 0.42), 0.0f, CreateMaterial(FLinearColor(0.16f, 0.22f, 0.23f)));
+                        const auto CanopySupport = CreateMaterial(FLinearColor(0.27f, 0.30f, 0.30f));
+                        for (int32 Support = -3; Support <= 3; ++Support) {
+                            const double X = Support * Size.X * 0.115 * 100.0;
+                            AddBox(FString::Printf(TEXT("DemoTerminalCanopySupport_%d"), Support),
+                                Location + FVector(X, Size.Y * 0.55 * 100.0, -155.0),
+                                FVector(0.34, 0.34, 5.9), 0.0f, CanopySupport);
+                        }
+                        const auto RoofEquipment = CreateMaterial(FLinearColor(0.30f, 0.33f, 0.33f));
+                        for (int32 Unit = -2; Unit <= 2; ++Unit) {
+                            AddBox(FString::Printf(TEXT("DemoTerminalRooftopUnit_%d"), Unit),
+                                Location + FVector(Unit * Size.X * 0.17 * 100.0, -Size.Y * 0.08 * 100.0, Size.Z * 0.66 * 100.0),
+                                FVector(5.2, 3.4, 1.8), 0.0f, RoofEquipment);
+                        }
 
                         // A compact control tower gives the fictional terminal
                         // a readable airport silhouette in the overview. Its
                         // placement is derived from the terminal support-area
                         // bounds and remains collision-free scene dressing.
-                        const FVector TowerBase = Location + FVector(Size.X * 0.40, 0.0, Size.Z * 50.0);
+                        const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, Size.Z * 50.0);
                         const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
                         const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));
                         const auto TowerRoof = CreateMaterial(FLinearColor(0.10f, 0.15f, 0.16f));
@@ -811,17 +832,20 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const auto Door = CreateMaterial(FLinearColor(0.12f, 0.18f, 0.20f));
                         const int32 DoorCount = Area.kind == "maintenance_overflow" ? 4 : 2;
                         for (int32 DoorIndex = 0; DoorIndex < DoorCount; ++DoorIndex) {
-                            const double X = (DoorIndex - (DoorCount - 1) * 0.5) * Size.X * 0.22;
+                            const double X = (DoorIndex - (DoorCount - 1) * 0.5) * Size.X * 0.22 * 100.0;
+                            const FVector DoorLocation = Location + FVector(X,
+                                -Size.Y * 0.51 * 100.0, -Size.Z * 0.155 * 100.0);
                             AddBox(FString::Printf(TEXT("DemoServiceDoor_%s_%d"), *Id, DoorIndex),
-                                Location + FVector(X, -Size.Y * 0.51, Size.Z * 0.12),
+                                DoorLocation,
                                 FVector(Size.X * 0.19, 0.36, Size.Z * 0.69), 0.0f, Door);
                             for (int32 Rib = 1; Rib < 5; ++Rib)
                                 AddBox(FString::Printf(TEXT("DemoServiceDoorRib_%s_%d_%d"), *Id, DoorIndex, Rib),
-                                    Location + FVector(X, -Size.Y * 0.516, Size.Z * (-0.18 + Rib * 0.13)),
+                                    DoorLocation + FVector(0.0, -Size.Y * 0.006 * 100.0,
+                                        Size.Z * (Rib * 0.14 - 0.35) * 100.0),
                                     FVector(Size.X * 0.18, 0.18, 0.12), 0.0f, BuildingRoof);
                         }
                         AddBox(TEXT("DemoBuildingGutter_") + Id,
-                            Location + FVector(0.0, -Size.Y * 0.49, Size.Z * 0.56),
+                            Location + FVector(0.0, -Size.Y * 0.49 * 100.0, Size.Z * 0.56 * 100.0),
                             FVector(Size.X * 0.94, 0.35, 0.28), 0.0f, BuildingRoof);
                     }
                 }
