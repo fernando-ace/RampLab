@@ -46,9 +46,10 @@
     "9a31e1ce55d52351753f2295981a57cd7f175cf8",
     "91505ae04e8ffddbac11d3a2eaa2dab46b183904",
     "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
-    "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27"
+    "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
+    "ec8b3ba973b3307669a7be50ae0198a241bb2caa"
   ],
-  "source_head": "7a323cd3f528e40060d700b48871fde83b3a42e3",
+  "source_head": "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -1656,6 +1657,22 @@
     {
       "path": "evidence/goal52/overview-terrain-macro-map-uv-range-iteration.log",
       "sha256": "5B3C11F11437B9B1EA62DD45180BC4DA9DA617BAC5DCC589E90396F0ADC83125"
+    },
+    {
+      "path": "evidence/goal52/active-fueling-fuel-hose-iteration.png",
+      "sha256": "C19A71B017F8CE76C593E18D9A4D7C312A87F0E8E3646FD1E0B73F824466B644"
+    },
+    {
+      "path": "evidence/goal52/active-fueling-fuel-hose-iteration.log",
+      "sha256": "18CEB144ADE4DDF6FF889BCEFBB423909E50EFF7E78FA21BB228E9EA36742202"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-fuel-hose-iteration.log",
+      "sha256": "9B5D1356A741B992E0FE85902C9EB6137222BB396312E26669A04525C8FB9391"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-fuel-hose-iteration-game.log",
+      "sha256": "169ADE7538AE20E8DDA5D01D0E833EC2A37DB6D0CA34788CEAE28F6BD05FEDB4"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1830,7 +1847,11 @@
       "overview-terrain-macro-map-iteration.png",
       "overview-terrain-macro-map-iteration.log",
       "overview-terrain-macro-map-uv-range-iteration.png",
-      "overview-terrain-macro-map-uv-range-iteration.log"
+      "overview-terrain-macro-map-uv-range-iteration.log",
+      "active-fueling-fuel-hose-iteration.png",
+      "active-fueling-fuel-hose-iteration.log",
+      "build-RampLabViewerEditor-fuel-hose-iteration.log",
+      "build-RampLabViewer-fuel-hose-iteration-game.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1921,7 +1942,11 @@
       "overview-terrain-macro-map-iteration.png": "19703587F1A7A2ADD891FA86419443B71AFDD5B445F45DA538BBB5F1D6DF0EDC",
       "overview-terrain-macro-map-iteration.log": "6CCA4BD9C6F58CDE1C72A3C9F8E5B32A83F0A4116C713F025D8C009EC3629FEE",
       "overview-terrain-macro-map-uv-range-iteration.png": "0F4C67FA175C2B255B96F63687F258A90439A1395325CCBC5AA134BCE166DC44",
-      "overview-terrain-macro-map-uv-range-iteration.log": "5B3C11F11437B9B1EA62DD45180BC4DA9DA617BAC5DCC589E90396F0ADC83125"
+      "overview-terrain-macro-map-uv-range-iteration.log": "5B3C11F11437B9B1EA62DD45180BC4DA9DA617BAC5DCC589E90396F0ADC83125",
+      "active-fueling-fuel-hose-iteration.png": "C19A71B017F8CE76C593E18D9A4D7C312A87F0E8E3646FD1E0B73F824466B644",
+      "active-fueling-fuel-hose-iteration.log": "18CEB144ADE4DDF6FF889BCEFBB423909E50EFF7E78FA21BB228E9EA36742202",
+      "build-RampLabViewerEditor-fuel-hose-iteration.log": "9B5D1356A741B992E0FE85902C9EB6137222BB396312E26669A04525C8FB9391",
+      "build-RampLabViewer-fuel-hose-iteration-game.log": "169ADE7538AE20E8DDA5D01D0E833EC2A37DB6D0CA34788CEAE28F6BD05FEDB4"
     }
   },
   "pavement_material_assets": {
@@ -3453,5 +3478,27 @@
     "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-macro-map-game.log",
     "texture_import_log": "evidence/goal52/terrain-macro-texture-import.log",
     "material_authoring_log": "evidence/goal52/terrain-macro-world-uv-range-authoring.log"
+  },
+  "active_fueling_hose_visual_iteration": {
+    "status": "ACCEPTED",
+    "source_commit": "ec8b3ba973b3307669a7be50ae0198a241bb2caa",
+    "canonical": false,
+    "description": "Adds three low-collision hose segments between the simulator-assigned fuel truck and aircraft only while the assigned fueling task is started and incomplete. The viewer follows the simulator task timestamps; no service state, position or timing is fabricated. The segments are hidden after completion and destroyed on topology reset.",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "runtime": {
+      "simulation_seconds": 74,
+      "fps_near_capture": 47.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.291,
+      "fps_after_capture": 52.4
+    },
+    "active_task_log_marker": "Goal 52 fuel hose visual active: vehicle_id=1 aircraft=AX101",
+    "capture": "evidence/goal52/active-fueling-fuel-hose-iteration.png",
+    "capture_sha256": "C19A71B017F8CE76C593E18D9A4D7C312A87F0E8E3646FD1E0B73F824466B644",
+    "runtime_log": "evidence/goal52/active-fueling-fuel-hose-iteration.log",
+    "runtime_log_sha256": "18CEB144ADE4DDF6FF889BCEFBB423909E50EFF7E78FA21BB228E9EA36742202",
+    "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-fuel-hose-iteration.log",
+    "game_build_log": "evidence/goal52/build-RampLabViewer-fuel-hose-iteration-game.log"
   }
 }
