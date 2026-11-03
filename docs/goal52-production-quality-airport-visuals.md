@@ -127,3 +127,7 @@ Commit `ec8b3ba` adds three low-collision hose segments between the assigned fue
 ### Oblique airport overview — 2026-11-03
 
 Commit `2c1f487` adjusts the synthetic Demo Airport Overview to a 150,000 cm oblique view centered over the runway/apron campus. The full runway fits in the fresh capture, with the terminal and perimeter grove more legible than in the former wider composition. Both UE 5.8.3 targets succeeded. The 1280x800 runtime capture at simulation second 75 measured 52.2 FPS near capture, zero frames over 500 ms and a 0.224 second maximum frame delta; the next sample was 51.4 FPS. This improves airport-wide framing, while broad empty turf and the stylized low-poly environment remain visible. Goal 52 remains IN_PROGRESS. The capture and build/runtime logs are indexed in the manifest.
+
+### Later-time traffic overview diagnostic — 2026-11-03
+
+A natural playback session logged simulator-authored arrivals at Gates A2 and A3, but at the second-5294 screenshot AX101, AR401 and AR502 had departed; DEMO202 was taxiing and DEMO303 was approaching. The resulting Overview still reads as broad empty turf around sparse airport infrastructure, so this did not provide a stronger presentation candidate. Runtime measured 44.6 FPS near capture and 44.0–44.9 FPS in later samples, below the 45 FPS target, with zero frames over 500 ms and a 0.400 second maximum frame delta. No aircraft, scheduling or scenario state was altered. The diagnostic screenshot and runtime log are hash-indexed in the manifest; Goal 52 remains IN_PROGRESS.

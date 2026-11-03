@@ -1690,6 +1690,14 @@
     {
       "path": "evidence/goal52/overview-oblique-composed-iteration.log",
       "sha256": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47"
+    },
+    {
+      "path": "evidence/goal52/overview-arrival-traffic-iteration.png",
+      "sha256": "A990F35B2693BCD94025670D328E9FFDA85033ABEB944977053E49564604BBEE"
+    },
+    {
+      "path": "evidence/goal52/overview-arrival-traffic-iteration.log",
+      "sha256": "46576D5B00E73545EEF440754C773940D159345B933B80A6C17371EE53512514"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3556,5 +3564,30 @@
     "runtime_log_sha256": "1F429DACC2E51B451EF6A7435AF3F675D94D5CB28F5FECDFF3C518DCE12BED47",
     "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-oblique-overview-iteration.log",
     "game_build_log": "evidence/goal52/build-RampLabViewer-oblique-overview-iteration-game.log"
+  },
+  "later_time_aircraft_traffic_iteration": {
+    "status": "REJECTED_AS_PRESENTATION_CANDIDATE",
+    "canonical": false,
+    "description": "A natural playback session reached two additional simulator-authored arrivals, but both had departed by the screenshot. The remaining frame still reads as broad empty turf around sparse infrastructure; no aircraft or scenario state was fabricated to improve the composition.",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "runtime": {
+      "screenshot_simulation_seconds": 5294,
+      "aircraft_at_screenshot": [
+        "AX101: departed",
+        "AR401: departed",
+        "AR502: departed",
+        "DEMO202: taxiing at A2",
+        "DEMO303: approaching A3"
+      ],
+      "fps_near_capture": 44.6,
+      "fps_after_capture_min": 44.0,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4
+    },
+    "capture": "evidence/goal52/overview-arrival-traffic-iteration.png",
+    "capture_sha256": "A990F35B2693BCD94025670D328E9FFDA85033ABEB944977053E49564604BBEE",
+    "runtime_log": "evidence/goal52/overview-arrival-traffic-iteration.log",
+    "runtime_log_sha256": "46576D5B00E73545EEF440754C773940D159345B933B80A6C17371EE53512514"
   }
 }
