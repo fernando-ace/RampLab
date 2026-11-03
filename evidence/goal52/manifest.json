@@ -35,9 +35,11 @@
     "339821e0b08c56bf68d927f07ee3230f2b0e413e",
     "71c10ec78c8f5b0016424bebdab1938b161204a0",
     "c359150deff96c32ed8bcbcad46273f18b24a559",
-    "3186e47e8aa8027102ab0d5feae8b6e734de7f2c"
+    "3186e47e8aa8027102ab0d5feae8b6e734de7f2c",
+    "7aefe24a8453de493fca880be682b7a9e7e86659",
+    "6c4c5c44c0e39fc7bef265ca943faaad46a77f28"
   ],
-  "source_head": "3186e47e8aa8027102ab0d5feae8b6e734de7f2c",
+  "source_head": "6c4c5c44c0e39fc7bef265ca943faaad46a77f28",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -344,6 +346,22 @@
       "result": "Succeeded",
       "engine": "Unreal Engine 5.8.3",
       "log": "evidence/goal52/RampLabViewerEditor-overview-full-runway-build.log"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-service-camera-position-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "6c4c5c44c0e39fc7bef265ca943faaad46a77f28"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-service-camera-position-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "6c4c5c44c0e39fc7bef265ca943faaad46a77f28"
     }
   ],
   "runtime": {
@@ -1005,6 +1023,22 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-overview-full-runway-build.log",
       "sha256": "4B624C6880502620889BB0D7C8724F4D329C68CC8EEF28B151DF9019A15771D3"
+    },
+    {
+      "path": "evidence/goal52/active-service-follow-service-side-position-camera.png",
+      "sha256": "53E9DE204C2EE53459DEBBFED0B6D1D60203D508737F4F0A15468CCF718E3D02"
+    },
+    {
+      "path": "evidence/goal52/active-service-follow-service-side-position-camera.log",
+      "sha256": "0BD090DE3A63783E1BB8903E222BB686F8453976ADBD2D0A2FE517F37BBAF2AF"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-service-camera-position-build.log",
+      "sha256": "40DC296F9248EC1463CE9AEDB0087B192099B11DCAAB785EE7931ABA15E0F407"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-service-camera-position-build.log",
+      "sha256": "C21C4C650861CFA635D1F9F46DB07288947CB971CBDCD7214634664DF723FDC2"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1104,9 +1138,13 @@
       "overview-synthetic-terrain-framed-iteration.png",
       "overview-synthetic-terrain-framed-iteration.log",
       "overview-rollingscape-full-airport-iteration.png",
-      "overview-rollingscape-full-airport-iteration.log"
+      "overview-rollingscape-full-airport-iteration.log",
+      "active-service-follow-service-side-position-camera.png",
+      "active-service-follow-service-side-position-camera.log",
+      "RampLabViewerEditor-service-camera-position-build.log",
+      "RampLabViewer-service-camera-position-build.log"
     ],
-    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
+    "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
       "aircraft-geometry-iteration.png": "3824cebe9802d5f8827f99340869e7f4f4d966ee386adbf6b4c3b591706a76b2",
       "aircraft-geometry-iteration2.png": "9ba24076cb10320ef940051a63bb7e2e7fde088560ab844d76143f0cf1b58ffe",
@@ -1678,6 +1716,28 @@
       "editor_build_log_sha256": "4B624C6880502620889BB0D7C8724F4D329C68CC8EEF28B151DF9019A15771D3",
       "game_build_log": "evidence/goal52/RampLabViewer-overview-full-runway-build.log",
       "game_build_log_sha256": "D58D88B95836573077E3B435EE18885773280380FE5D5E2C64137039BDAD72CA"
+    },
+    {
+      "id": "active_service_follow_vehicle_service_side",
+      "path": "evidence/goal52/active-service-follow-service-side-position-camera.png",
+      "sha256": "53E9DE204C2EE53459DEBBFED0B6D1D60203D508737F4F0A15468CCF718E3D02",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 75,
+      "playback_speed": 5,
+      "camera": "Follow Vehicle, active-service side",
+      "canonical": false,
+      "purpose": "AX101 fueling was active at capture. Follow Vehicle selects the assigned active service vehicle and derives camera azimuth from its presentation offset. The tanker remains partly occluded by the wing, so this is exploratory evidence and does not replace the canonical active-service reference.",
+      "fuel_truck_visual_offset_across_m": 48.0,
+      "fps_near_capture": 49.2,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.245,
+      "runtime_log": "evidence/goal52/active-service-follow-service-side-position-camera.log",
+      "runtime_log_sha256": "0BD090DE3A63783E1BB8903E222BB686F8453976ADBD2D0A2FE517F37BBAF2AF",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-service-camera-position-build.log",
+      "editor_build_log_sha256": "40DC296F9248EC1463CE9AEDB0087B192099B11DCAAB785EE7931ABA15E0F407",
+      "game_build_log": "evidence/goal52/RampLabViewer-service-camera-position-build.log",
+      "game_build_log_sha256": "C21C4C650861CFA635D1F9F46DB07288947CB971CBDCD7214634664DF723FDC2"
     }
   ],
   "asset_validation": {
@@ -1767,14 +1827,16 @@
     "latest_tree_runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log"
   },
   "service_presentation": {
-    "fuel_truck_visual_offset_across_m": 34.0,
+    "fuel_truck_visual_offset_across_m": 48.0,
     "baggage_vehicle_visual_offset_across_m": -12.0,
     "offset_is_presentation_only": true,
     "fuel_tank_material": "dark graphite metal with safety-orange body/bands",
     "runtime_log": "evidence/goal52/runtime-follow-vehicle-service-spacing-active-iteration.log",
     "fuel_truck_visual_offset_along_m": 5.0,
     "follow_vehicle_camera_distance_cm": 7200,
-    "follow_vehicle_camera_pitch_degrees": -12
+    "follow_vehicle_camera_pitch_degrees": -12,
+    "follow_vehicle_prioritizes_active_service": true,
+    "camera_side_derived_from_visual_service_offset": true
   },
   "hold_short_signage": {
     "placement_source": "simulator hold-point node, road graph and protected clearance",
