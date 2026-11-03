@@ -37,9 +37,10 @@
     "c359150deff96c32ed8bcbcad46273f18b24a559",
     "3186e47e8aa8027102ab0d5feae8b6e734de7f2c",
     "7aefe24a8453de493fca880be682b7a9e7e86659",
-    "6c4c5c44c0e39fc7bef265ca943faaad46a77f28"
+    "6c4c5c44c0e39fc7bef265ca943faaad46a77f28",
+    "af195f34cbad361c0dc057b9143199bf980dd649"
   ],
-  "source_head": "6c4c5c44c0e39fc7bef265ca943faaad46a77f28",
+  "source_head": "af195f34cbad361c0dc057b9143199bf980dd649",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -362,6 +363,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "6c4c5c44c0e39fc7bef265ca943faaad46a77f28"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-campus-tree-groves-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "af195f34cbad361c0dc057b9143199bf980dd649"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-campus-tree-groves-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "af195f34cbad361c0dc057b9143199bf980dd649"
     }
   ],
   "runtime": {
@@ -1039,6 +1056,22 @@
     {
       "path": "evidence/goal52/RampLabViewer-service-camera-position-build.log",
       "sha256": "C21C4C650861CFA635D1F9F46DB07288947CB971CBDCD7214634664DF723FDC2"
+    },
+    {
+      "path": "evidence/goal52/overview-campus-tree-groves-iteration.png",
+      "sha256": "C5C89F7C7D2A0C9381D84BBD048E4FFE81559E3DB77990E9E97E98BAE8A84D45"
+    },
+    {
+      "path": "evidence/goal52/overview-campus-tree-groves-iteration.log",
+      "sha256": "07AEF86421D20604D597A7EF883605C462E0BBADAE11A4F6967C8033CBB3D870"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-campus-tree-groves-build.log",
+      "sha256": "0915144DDDBEE558017A9833C02FF39B7AC24CB2AB4778573451649D83B8A605"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-campus-tree-groves-build.log",
+      "sha256": "5D35976FF161EDA69F947BF7D08E89C6542F0BFF4075509C0D62D76C33B13885"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1142,7 +1175,11 @@
       "active-service-follow-service-side-position-camera.png",
       "active-service-follow-service-side-position-camera.log",
       "RampLabViewerEditor-service-camera-position-build.log",
-      "RampLabViewer-service-camera-position-build.log"
+      "RampLabViewer-service-camera-position-build.log",
+      "overview-campus-tree-groves-iteration.png",
+      "overview-campus-tree-groves-iteration.log",
+      "RampLabViewerEditor-campus-tree-groves-build.log",
+      "RampLabViewer-campus-tree-groves-build.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -1738,6 +1775,28 @@
       "editor_build_log_sha256": "40DC296F9248EC1463CE9AEDB0087B192099B11DCAAB785EE7931ABA15E0F407",
       "game_build_log": "evidence/goal52/RampLabViewer-service-camera-position-build.log",
       "game_build_log_sha256": "C21C4C650861CFA635D1F9F46DB07288947CB971CBDCD7214634664DF723FDC2"
+    },
+    {
+      "id": "seeded_irregular_campus_tree_groves",
+      "path": "evidence/goal52/overview-campus-tree-groves-iteration.png",
+      "sha256": "C5C89F7C7D2A0C9381D84BBD048E4FFE81559E3DB77990E9E97E98BAE8A84D45",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 32,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Replaces a rigid rectangular tree perimeter with four deterministic irregular grove distributions using the same 218 collision-free tree instances. Only one cluster is visible in this camera and the broader airport remains sparse; exploratory landscaping evidence only.",
+      "tree_instances": 218,
+      "tree_placement": "four deterministic irregular groves beyond the simulator campus; operational-surface filter retained",
+      "fps_near_capture": 57.4,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.218,
+      "runtime_log": "evidence/goal52/overview-campus-tree-groves-iteration.log",
+      "runtime_log_sha256": "07AEF86421D20604D597A7EF883605C462E0BBADAE11A4F6967C8033CBB3D870",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-campus-tree-groves-build.log",
+      "editor_build_log_sha256": "0915144DDDBEE558017A9833C02FF39B7AC24CB2AB4778573451649D83B8A605",
+      "game_build_log": "evidence/goal52/RampLabViewer-campus-tree-groves-build.log",
+      "game_build_log_sha256": "5D35976FF161EDA69F947BF7D08E89C6542F0BFF4075509C0D62D76C33B13885"
     }
   ],
   "asset_validation": {
@@ -1824,7 +1883,8 @@
     "tree_mesh_collision": false,
     "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
     "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
-    "latest_tree_runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log"
+    "latest_tree_runtime_log": "evidence/goal52/overview-campus-tree-groves-iteration.log",
+    "tree_placement": "four deterministic irregular groves beyond the simulator campus; 218 instances; collision disabled"
   },
   "service_presentation": {
     "fuel_truck_visual_offset_across_m": 48.0,
@@ -1854,12 +1914,13 @@
     "world_uv_per_centimeter": 0.00018,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/overview-broadleaf-tree-iteration2.log",
+    "latest_runtime_log": "evidence/goal52/overview-campus-tree-groves-iteration.log",
     "tree_mesh_instances": 218,
     "tree_mesh": "SM_BroadleafTree",
     "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
     "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
-    "tree_mesh_faces": 7082
+    "tree_mesh_faces": 7082,
+    "tree_placement_pattern": "four deterministic irregular groves; operational-surface filtering retained"
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
