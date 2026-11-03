@@ -126,6 +126,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     ConeMesh = Cone.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     SphereMesh = Sphere.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
+        TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
+    BroadleafTreeMesh = BroadleafTree.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -385,59 +388,40 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // restrained, static tree line beyond all simulator-authored
                 // surfaces to give the airport a readable boundary at overview
                 // distance. These instances have no collision or sim meaning.
-                const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
-                UInstancedStaticMeshComponent* TreeTrunks = NewObject<UInstancedStaticMeshComponent>(this, TEXT("DemoTreeTrunks"));
-                TreeTrunks->SetupAttachment(SceneRoot);
-                TreeTrunks->SetStaticMesh(CylinderMesh);
-                TreeTrunks->SetMobility(EComponentMobility::Static);
-                TreeTrunks->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                TreeTrunks->SetMaterial(0, TrunkMaterial);
-                TreeTrunks->RegisterComponent();
                 const FLinearColor CanopyColors[] = {
                     FLinearColor(0.035f, 0.105f, 0.045f), FLinearColor(0.045f, 0.135f, 0.052f),
                     FLinearColor(0.055f, 0.16f, 0.065f)};
-                UInstancedStaticMeshComponent* TreeCanopies[UE_ARRAY_COUNT(CanopyColors)]{};
+                const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
+                UInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
-                    TreeCanopies[Variant] = NewObject<UInstancedStaticMeshComponent>(
-                        this, *FString::Printf(TEXT("DemoTreeCanopies_%d"), Variant));
-                    TreeCanopies[Variant]->SetupAttachment(SceneRoot);
-                    TreeCanopies[Variant]->SetStaticMesh(SphereMesh);
-                    TreeCanopies[Variant]->SetMobility(EComponentMobility::Static);
-                    TreeCanopies[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    TreeCanopies[Variant]->SetMaterial(0, CreateMaterial(CanopyColors[Variant]));
-                    TreeCanopies[Variant]->RegisterComponent();
+                    TreeInstances[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                        this, *FString::Printf(TEXT("DemoBroadleafTrees_%d"), Variant));
+                    TreeInstances[Variant]->SetupAttachment(SceneRoot);
+                    TreeInstances[Variant]->SetStaticMesh(BroadleafTreeMesh);
+                    TreeInstances[Variant]->SetMobility(EComponentMobility::Static);
+                    TreeInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
+                    TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
+                    TreeInstances[Variant]->RegisterComponent();
+                    StaticGeometry.Add(TreeInstances[Variant]);
                 }
                 int32 TreeCount = 0;
                 int32 ParkingCarCount = 0;
                 int32 ParkingStallCount = 0;
-                auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeTrunks, TreeCanopies, &TreeCount](
+                auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeInstances, &TreeCount](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
                     X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     if (IsOnDesignSurface({X, Y})) return;
-                    const float TrunkHeight = 4.0f + static_cast<float>(Pattern % 280u) / 100.0f;
-                    const float CanopyRadius = 7.0f + static_cast<float>((Pattern >> 16) % 350u) / 100.0f;
                     const FVector Ground = ToLocal({X, Y});
-                    TreeTrunks->AddInstance(FTransform(FRotator::ZeroRotator,
-                        Ground + FVector(0.0f, 0.0f, TrunkHeight * 50.0f), FVector(0.22f, 0.22f, TrunkHeight)));
-                    const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(CanopyColors));
-                    const float CrownHeight = TrunkHeight + CanopyRadius * 0.425f;
-                    TreeCanopies[Variant]->AddInstance(FTransform(FRotator::ZeroRotator,
-                        Ground + FVector(0.0f, 0.0f, CrownHeight * 100.0f),
-                        FVector(CanopyRadius, CanopyRadius, CanopyRadius * 0.85f)));
-                    const float ClusterAngle = static_cast<float>((Pattern >> 8) % 360u);
-                    for (int32 Lobe = 0; Lobe < 3; ++Lobe) {
-                        const float Angle = FMath::DegreesToRadians(ClusterAngle + Lobe * 120.0f);
-                        const float LobeRadius = CanopyRadius * (0.48f + 0.035f * Lobe);
-                        const FVector LobeOffset(FMath::Cos(Angle) * CanopyRadius * 0.43f * 100.0f,
-                            FMath::Sin(Angle) * CanopyRadius * 0.43f * 100.0f,
-                            CanopyRadius * (0.08f + 0.035f * Lobe) * 100.0f);
-                        TreeCanopies[(Variant + Lobe + 1) % UE_ARRAY_COUNT(CanopyColors)]->AddInstance(
-                            FTransform(FRotator::ZeroRotator, Ground + LobeOffset + FVector(0, 0, TrunkHeight * 100.0f),
-                                FVector(LobeRadius, LobeRadius * (Lobe == 1 ? 0.88f : 1.0f), LobeRadius * 0.78f)));
-                    }
+                    const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
+                    const float ScaleXY = 0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f;
+                    const float ScaleZ = 0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f;
+                    const float Yaw = static_cast<float>((Pattern >> 20) % 360u);
+                    TreeInstances[Variant]->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Ground,
+                        FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
                 uint32 TreeSeed = 1;
@@ -1020,10 +1004,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
-                    ApronPanelCount, FencePosts->GetInstanceCount(), TreeCount, ParkingStallCount, ParkingCarCount,
+                    ApronPanelCount, FencePosts->GetInstanceCount(),
+                    BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
+                    ParkingStallCount, ParkingCarCount,
                     RunwayLightCount, TaxiwayLightCount);
                 return;
             }

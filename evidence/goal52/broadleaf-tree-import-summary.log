@@ -1,0 +1,7 @@
+Goal 52 broadleaf tree Unreal import summary
+source=tools/goal52/assets/SM_BroadleafTree.fbx
+asset=/Game/RampLab/Environment/SM_BroadleafTree
+[2026.11.03-07.43.44:410][  0]LogPython: GOAL52_TREE_SLOT index=0 name=Bark material=<Object '/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial' (0x000002501A0D7000) Class 'Material'>
+[2026.11.03-07.43.44:410][  0]LogPython: GOAL52_TREE_SLOT index=1 name=Foliage material=<Object '/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial' (0x000002501A0D7000) Class 'Material'>
+[2026.11.03-07.43.44:410][  0]LogPython: GOAL52_TREE_BOUNDS origin=<Struct 'Vector' (0x0000025066195EC0) {x: 27.398987, y: 11.654999, z: 705.320218}> extent=<Struct 'Vector' (0x0000025066195ED8) {x: 566.321411, y: 598.291656, z: 706.220432}> radius=857.9186268863583
+[2026.11.03-07.43.44:430][  0]LogPython: GOAL52_TREE_MESH_READY path=/Game/RampLab/Environment/SM_BroadleafTree material_slots=2
