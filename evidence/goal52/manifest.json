@@ -1417,6 +1417,22 @@
     {
       "path": "evidence/goal52/overview-woodland-1600-iteration.log",
       "sha256": "BBB30DD6DD647A9C22507063AA1A85EE05E71194537272ED17397F8116316504"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-texture-scale-iteration.png",
+      "sha256": "618ED42DF39A07169F8893D7D9B8E4D1945824CEC49537925D411ACFF6E2F962"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-texture-scale-iteration.log",
+      "sha256": "62BEA8FA374AD1527C3F9A69B07835490025C52AD977CE89DFDD54697DD80F4D"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-terrain-detail-iteration.log",
+      "sha256": "FFB7C85FCA3CC0F7DC6DB816E86F652C47E6F495559CE8B09E36027950F7FAF1"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-terrain-detail-iteration.log",
+      "sha256": "3A402B3D6F7AF8F7E559C47B6A01C4628F247819DEE547B8E385E949EC5490E5"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1542,7 +1558,11 @@
       "overview-woodland-budget-iteration.png",
       "overview-woodland-budget-iteration.log",
       "overview-woodland-1600-iteration.png",
-      "overview-woodland-1600-iteration.log"
+      "overview-woodland-1600-iteration.log",
+      "overview-terrain-texture-scale-iteration.png",
+      "overview-terrain-texture-scale-iteration.log",
+      "build-RampLabViewer-terrain-detail-iteration.log",
+      "build-RampLabViewerEditor-terrain-detail-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet. The 2026-11-03 active-service Follow Vehicle iteration records AX101 fueling at simulation second 75 and 49.2 FPS immediately before screenshot. It tests active-task camera targeting and a 48 m visual-only tanker offset, but the tanker remains partly hidden by the wing, so it is not canonical.",
     "sha256": {
@@ -2392,6 +2412,38 @@
           "disposition": "retained instance budget; tightened grove radius to 260 m for final capture"
         }
       ]
+    },
+    {
+      "id": "terrain_texture_scale_rejected_iteration",
+      "path": "evidence/goal52/overview-terrain-texture-scale-iteration.png",
+      "sha256": "618ED42DF39A07169F8893D7D9B8E4D1945824CEC49537925D411ACFF6E2F962",
+      "runtime_log": "evidence/goal52/overview-terrain-texture-scale-iteration.log",
+      "runtime_log_sha256": "62BEA8FA374AD1527C3F9A69B07835490025C52AD977CE89DFDD54697DD80F4D",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 74,
+      "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+      "canonical": false,
+      "purpose": "Tested stronger turf texture contribution and a larger world-projected repeat to add visible variation at overview distance. Side-by-side visual inspection found negligible change, so the source adjustment was reverted.",
+      "base_source_commit": "f8f5eab6ea0379894dc8a21ab256286ccba13e9d",
+      "candidate_parameters": {
+        "SurfaceTextureStrength": 0.78,
+        "WorldUvPerCentimeter": 0.00014,
+        "previous_strength": 0.65,
+        "previous_world_uv_per_centimeter": 0.00018
+      },
+      "candidate_source_changes_retained": false,
+      "fps_near_capture": 48.8,
+      "fps_after_capture": 45.6,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.233,
+      "maximum_frame_delta_seconds_after_capture": 0.4,
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terrain-detail-iteration.log",
+      "editor_build_log_sha256": "3A402B3D6F7AF8F7E559C47B6A01C4628F247819DEE547B8E385E949EC5490E5",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-detail-iteration.log",
+      "game_build_log_sha256": "FFB7C85FCA3CC0F7DC6DB816E86F652C47E6F495559CE8B09E36027950F7FAF1",
+      "disposition": "rejected: negligible visible change; no source changes retained",
+      "log_trailing_whitespace_removed_for_repository_hygiene": true
     }
   ],
   "asset_validation": {
