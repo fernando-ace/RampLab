@@ -53,9 +53,10 @@
     "dc2dede36b0e525fd871ae6e2c590bd933919060",
     "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb",
     "cae99ce660a308838196ce2c12661655b9efd734",
-    "a96a51f75553e62cbca97c81795ce15567698228"
+    "a96a51f75553e62cbca97c81795ce15567698228",
+    "de2983e"
   ],
-  "source_head": "a96a51f75553e62cbca97c81795ce15567698228",
+  "source_head": "de2983e",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -561,6 +562,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-irregular-woodland-build.log",
+      "sha256": "5457AFA052FB776A20D836D8F643B6A2A64332DE357CC7856088AC0DBF75365F",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "de2983e"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-irregular-woodland-build.log",
+      "sha256": "FFB3C841901D6257B14B1F603971A6E1E5B4DA537228836BD39DA5D14BC94AC5",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "de2983e"
     }
   ],
   "runtime": {
@@ -802,7 +819,7 @@
   "acceptance": {
     "goal52_complete": false,
     "unmet": [
-      "Visual transformation bar: the environment still reads as a sparse, stylized low-poly scene with broad turf and concrete fields; the custom service vehicle and aircraft details need stronger framing and refinement."
+      "Visual transformation bar remains unmet: the new woodland candidate only modestly improves environmental context; the airport still reads as a sparse, stylized low-poly scene with broad turf and concrete fields, and aircraft/GSE detail needs stronger presentation."
     ],
     "performance_reference_capture": {
       "status": "passed near latest rolling-landscape Overview capture; all recorded warm samples exceed 45 FPS",
@@ -1942,6 +1959,30 @@
     {
       "path": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.png",
       "sha256": "E7BDD7F93458622E66EB496E8C0C8E2273A7F9FC96A9A8DC2384CAF18BF407ED"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-irregular-woodland-build.log",
+      "sha256": "5457AFA052FB776A20D836D8F643B6A2A64332DE357CC7856088AC0DBF75365F"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-irregular-woodland-build.log",
+      "sha256": "FFB3C841901D6257B14B1F603971A6E1E5B4DA537228836BD39DA5D14BC94AC5"
+    },
+    {
+      "path": "evidence/goal52/overview-irregular-woodland-1800-warm-iteration.log",
+      "sha256": "D714952D765545BFAD733902EDD8BD9E571C1B90C1211D94318FEA0B56219373"
+    },
+    {
+      "path": "evidence/goal52/overview-irregular-woodland-1800-warm-iteration.png",
+      "sha256": "1C36246C13658FC720BE20AE0C003F53E3F45BD19818475F7FDAC68F24D550F0"
+    },
+    {
+      "path": "evidence/goal52/overview-expanded-irregular-woodland-iteration.log",
+      "sha256": "C3E3687F62F0DDBF6B92EF3916BAF34788F7B649495FA0FCDB08007ED98A766B"
+    },
+    {
+      "path": "evidence/goal52/overview-expanded-irregular-woodland-iteration.png",
+      "sha256": "E2EDC1C1500B771AE8E2672D0C83D7C2E97565A1E633CF9BB6CC49854D51337C"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3177,6 +3218,42 @@
       "base_source_commit": "0e2920e1345b77fb4fc630b1e66ec7af6fa69e27",
       "candidate_source_changes_retained": false,
       "disposition": "rejected; restore Overview to 160000 cm, -25 degrees yaw, -16 degrees pitch"
+    },
+    {
+      "id": "irregular_woodland_1800_iteration",
+      "source_commit": "de2983e",
+      "path": "evidence/goal52/overview-irregular-woodland-1800-warm-iteration.png",
+      "sha256": "1C36246C13658FC720BE20AE0C003F53E3F45BD19818475F7FDAC68F24D550F0",
+      "runtime_log": "evidence/goal52/overview-irregular-woodland-1800-warm-iteration.log",
+      "runtime_log_sha256": "D714952D765545BFAD733902EDD8BD9E571C1B90C1211D94318FEA0B56219373",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 150,
+      "camera": "Overview",
+      "tree_instances": 1775,
+      "canonical": false,
+      "fps_startup": 40.3,
+      "fps_near_capture": 45.1,
+      "fps_after_capture": 45.1,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.394,
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-irregular-woodland-build.log",
+      "editor_build_log_sha256": "FFB3C841901D6257B14B1F603971A6E1E5B4DA537228836BD39DA5D14BC94AC5",
+      "game_build_log": "evidence/goal52/RampLabViewer-irregular-woodland-build.log",
+      "game_build_log_sha256": "5457AFA052FB776A20D836D8F643B6A2A64332DE357CC7856088AC0DBF75365F",
+      "purpose": "Expands four deterministic irregular synthetic tree groves from 1600 to 1800 candidates and widens their radius from 260 m to 360 m with angular variation. The warm overview meets 45 FPS at and after capture, but the image still shows broad empty turf and the groves read as isolated patches. This is exploratory density evidence, not a canonical visual acceptance view.",
+      "rejected_comparison": {
+        "path": "evidence/goal52/overview-expanded-irregular-woodland-iteration.png",
+        "sha256": "E2EDC1C1500B771AE8E2672D0C83D7C2E97565A1E633CF9BB6CC49854D51337C",
+        "runtime_log": "evidence/goal52/overview-expanded-irregular-woodland-iteration.log",
+        "runtime_log_sha256": "C3E3687F62F0DDBF6B92EF3916BAF34788F7B649495FA0FCDB08007ED98A766B",
+        "tree_instances": 2371,
+        "fps_near_capture": 42.9,
+        "frames_over_500ms": 0,
+        "reason": "The 2400-candidate grove expansion falls below the 45 FPS target and reads overly dense in the background; rejected."
+      },
+      "simulator_sources_changed": false,
+      "scenario_yaml_changed": false
     }
   ],
   "asset_validation": {
