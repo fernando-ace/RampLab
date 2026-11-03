@@ -1641,7 +1641,7 @@ System max path length: 260.
 [2026.11.03-16.30.17:732][  0]LogPython: GOAL52_AIRCRAFT_MESH_READY path=/Game/RampLab/Aircraft/SM_GenericRegionalJet material_slots=6
 [2026.11.03-16.30.17:732][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
 [2026.11.03-16.30.17:732][  0]LogCore: Engine exit requested (reason: Commandlet PythonScriptCommandlet_0 finished execution (result 0))
-[2026.11.03-16.30.17:732][  0]LogInit: Display: 
+[2026.11.03-16.30.17:732][  0]LogInit: Display:
 [2026.11.03-16.30.17:732][  0]LogInit: Display: Warning/Error Summary (Unique only)
 [2026.11.03-16.30.17:732][  0]LogInit: Display: -----------------------------------
 [2026.11.03-16.30.17:732][  0]LogInit: Display: LogInterchangeCore: Warning: The Interchange.MaxAssetPathLength value (160) is too high for the current setup.
@@ -1649,9 +1649,9 @@ Content path: 'C:/Users/Ferna/.codex/worktrees/goal52-production-quality-airport
 System max path length: 260.
 
 [2026.11.03-16.30.17:732][  0]LogInit: Display: LogInterchangeEngine: Warning: [C:/Users/Ferna/.codex/worktrees/goal52-production-quality-airport-visuals/RampLab/tools/goal52/assets/SM_GenericRegionalJet.fbx : 'SM_GenericRegionalJet', StaticMesh] No smoothing group information was found for this mesh 'GenericRegionalJetMesh' in the FBX file. Please make sure to enable the 'Export Smoothing Groups' option in the FBX Exporter before exporting the file.
-[2026.11.03-16.30.17:732][  0]LogInit: Display: 
+[2026.11.03-16.30.17:732][  0]LogInit: Display:
 [2026.11.03-16.30.17:732][  0]LogInit: Display: Success - 0 error(s), 2 warning(s)
-[2026.11.03-16.30.17:732][  0]LogInit: Display: 
+[2026.11.03-16.30.17:732][  0]LogInit: Display:
 Execution of commandlet took:  1.66 seconds, PeakPhysMemoryMB=1747 MB, PeakVirtMemoryMB=1707 MB
 [2026.11.03-16.30.17:732][  0]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
 [2026.11.03-16.30.17:733][  0]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
