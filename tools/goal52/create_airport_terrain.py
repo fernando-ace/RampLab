@@ -1,4 +1,4 @@
-"""Generate low-relief synthetic terrain outside the flat operational airport."""
+"""Generate a broad synthetic landscape around the flat operational airport."""
 
 import math
 import sys
@@ -18,18 +18,23 @@ def terrain_height(x, y):
     # level grade. Relief begins well outside the airport perimeter.
     normalized = math.sqrt((x / 1450.0) ** 2 + (y / 1300.0) ** 2)
     relief = smoothstep((normalized - 0.92) / 0.62)
-    broad = math.sin(x * 0.0010 + 1.1 * math.cos(y * 0.00065))
-    broad *= math.cos(y * 0.00082 + 0.7 * math.sin(x * 0.00048))
-    secondary = math.sin((x + y * 0.58) * 0.0021 + 0.6)
-    secondary *= math.cos((y - x * 0.34) * 0.0018)
-    elevation = max(1.5, 27.0 + broad * 20.0 + secondary * 6.0)
-    return relief * elevation
+    broad = math.sin(x * 0.00024 + 1.1 * math.cos(y * 0.00016))
+    broad *= math.cos(y * 0.00021 + 0.7 * math.sin(x * 0.00012))
+    secondary = math.sin((x + y * 0.58) * 0.00068 + 0.6)
+    secondary *= math.cos((y - x * 0.34) * 0.00058)
+    fine = math.sin((x - y * 0.31) * 0.00135 + 0.8) * math.cos((y + x * 0.27) * 0.0011)
+    elevation = max(5.0, 105.0 + broad * 78.0 + secondary * 34.0 + fine * 12.0)
+    edge_x = 1.0 - smoothstep((abs(x) / 30000.0 - 0.82) / 0.18)
+    edge_y = 1.0 - smoothstep((abs(y) / 25000.0 - 0.82) / 0.18)
+    return relief * elevation * edge_x * edge_y
 
 
 def build_terrain():
-    columns, rows = 121, 101
-    min_x, max_x = -6000.0, 6000.0
-    min_y, max_y = -5000.0, 5000.0
+    # 200 m sampling supports broad, rolling background hills over a 50 x 60 km
+    # area while keeping the airport core and nearby tree line level.
+    columns, rows = 301, 251
+    min_x, max_x = -30000.0, 30000.0
+    min_y, max_y = -25000.0, 25000.0
     vertices = []
     faces = []
     for row in range(rows):
@@ -48,11 +53,21 @@ def build_terrain():
     mesh = bpy.data.meshes.new('DemoAirportTerrainMesh')
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
-    material = bpy.data.materials.new('SyntheticTurf')
-    material.diffuse_color = (0.13, 0.18, 0.07, 1.0)
-    mesh.materials.append(material)
+    material_colors = (
+        (0.13, 0.18, 0.07, 1.0), (0.14, 0.19, 0.075, 1.0),
+        (0.15, 0.20, 0.08, 1.0), (0.16, 0.21, 0.085, 1.0),
+        (0.17, 0.22, 0.09, 1.0), (0.18, 0.23, 0.095, 1.0),
+        (0.16, 0.21, 0.09, 1.0), (0.14, 0.19, 0.08, 1.0),
+    )
+    thresholds = (10.0, 25.0, 45.0, 70.0, 100.0, 135.0, 175.0)
+    for index, color in enumerate(material_colors):
+        material = bpy.data.materials.new('SyntheticTurf_{}'.format(index))
+        material.diffuse_color = color
+        mesh.materials.append(material)
     for polygon in mesh.polygons:
         polygon.use_smooth = True
+        mean_height = sum(mesh.vertices[vertex].co.z for vertex in polygon.vertices) / len(polygon.vertices)
+        polygon.material_index = sum(mean_height >= threshold for threshold in thresholds)
     obj = bpy.data.objects.new('SM_DemoAirportTerrain', mesh)
     bpy.context.collection.objects.link(obj)
     return obj

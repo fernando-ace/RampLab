@@ -317,6 +317,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
         Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
     }
+    const FLinearColor TerrainFlatColors[] = {
+        FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
+        FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),
+        FLinearColor(0.121f, 0.155f, 0.058f), FLinearColor(0.128f, 0.161f, 0.063f),
+        FLinearColor(0.121f, 0.154f, 0.057f), FLinearColor(0.111f, 0.146f, 0.05f),
+    };
+    UMaterialInstanceDynamic* TerrainBandMaterials[UE_ARRAY_COUNT(TerrainFlatColors)]{};
+    TerrainBandMaterials[0] = Turf;
+    for (int32 Band = 1; Band < UE_ARRAY_COUNT(TerrainBandMaterials); ++Band) {
+        const float TintShift = static_cast<float>(Band) * 0.008f;
+        auto* BandMaterial = CreatePavementMaterial(GrassTexture,
+            FLinearColor(0.84f + TintShift, 0.86f + TintShift, 0.72f + TintShift * 0.5f),
+            TerrainFlatColors[Band], 0.98f, 1.0f);
+        if (BandMaterial != nullptr) {
+            BandMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
+            BandMaterial->SetVectorParameterValue(TEXT("SurfaceFlatColor"), TerrainFlatColors[Band]);
+            BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
+        }
+        TerrainBandMaterials[Band] = BandMaterial;
+    }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
@@ -357,9 +377,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TerrainGround->SetStaticMesh(DemoAirportTerrainMesh);
                     TerrainGround->SetMobility(EComponentMobility::Static);
                     TerrainGround->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TerrainGround->SetCastShadow(false);
                     TerrainGround->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 115.0));
                     TerrainGround->SetWorldScale3D(FVector::OneVector);
-                    TerrainGround->SetMaterial(0, Turf);
+                    for (int32 Slot = 0; Slot < DemoAirportTerrainMesh->GetStaticMaterials().Num(); ++Slot) {
+                        TerrainGround->SetMaterial(Slot, TerrainBandMaterials[FMath::Clamp(
+                            Slot, 0, UE_ARRAY_COUNT(TerrainBandMaterials) - 1)]);
+                    }
                     TerrainGround->RegisterComponent();
                     StaticGeometry.Add(TerrainGround);
                 } else {

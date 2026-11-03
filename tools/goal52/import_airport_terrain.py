@@ -35,7 +35,10 @@ mesh = unreal.EditorAssetLibrary.load_asset(asset_path)
 if not mesh:
     raise RuntimeError('Synthetic terrain static mesh import failed: ' + asset_path)
 bounds = mesh.get_bounds()
+slots = mesh.get_editor_property('static_materials')
 unreal.log('GOAL52_TERRAIN_BOUNDS origin={} extent={} radius={}'.format(
     bounds.origin, bounds.box_extent, bounds.sphere_radius))
+unreal.log('GOAL52_TERRAIN_MATERIAL_SLOTS count={} names={}'.format(
+    len(slots), [str(slot.get_editor_property('material_slot_name')) for slot in slots]))
 unreal.EditorAssetLibrary.save_asset(asset_path, only_if_is_dirty=False)
 unreal.log('GOAL52_TERRAIN_MESH_READY path={} collision=disabled'.format(asset_path))
