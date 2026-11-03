@@ -23,9 +23,10 @@
     "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
     "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
     "492aad91423a1485a2444fa1511522b8dc9f0166",
-    "e42e3a5869b14133f3db21094cb5961883a72def"
+    "e42e3a5869b14133f3db21094cb5961883a72def",
+    "37dba942491fcdb5f66915ec13e1a00565babaa6"
   ],
-  "source_head": "e42e3a5869b14133f3db21094cb5961883a72def",
+  "source_head": "37dba942491fcdb5f66915ec13e1a00565babaa6",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -168,6 +169,22 @@
       "source_commit": "e42e3a5869b14133f3db21094cb5961883a72def",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
       "log": "evidence/goal52/build-RampLabViewer-hold-signs-final.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "37dba942491fcdb5f66915ec13e1a00565babaa6",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewerEditor-terrain-vegetation-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "37dba942491fcdb5f66915ec13e1a00565babaa6",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload",
+      "log": "evidence/goal52/build-RampLabViewer-terrain-vegetation-iteration.log"
     }
   ],
   "runtime": {
@@ -1029,6 +1046,23 @@
       "editor_build_log_sha256": "35291F6B465954C984F5D2363C5B4CB10B55B67D5993C6FEC1132CC553C90C7C",
       "game_build_log": "evidence/goal52/build-RampLabViewer-hold-signs-final.log",
       "game_build_log_sha256": "27B25825FDD15AAE55F2ACC9315735979D6EE4ECA232428D8AE93B83495F6192"
+    },
+    {
+      "id": "terrain_vegetation_overview_refinement",
+      "path": "evidence/goal52/terrain-vegetation-overview-iteration.png",
+      "sha256": "A2754757CCD60CC4BFD982B601E14CA0A82B9656985CAD792D77A2FEAA0BB031",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 36,
+      "camera": "Airport Overview",
+      "canonical": false,
+      "purpose": "Reviews the refined turf tint/texture, larger irregularly placed broadleaf-like static canopies and overview camera angle. This remains an iteration; the airport still reads sparse at overview scale.",
+      "runtime_log": "evidence/goal52/runtime-terrain-vegetation-overview-iteration.log",
+      "runtime_log_sha256": "BA25D2E400CF57635BF9E93CE402871B595948E26E4C79093FE8580D76758185",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-terrain-vegetation-iteration.log",
+      "editor_build_log_sha256": "0526DDEB5BBF354CD3EFFA56F1587594CA240BAA24696CD5E6B20E1341B862DC",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-terrain-vegetation-iteration.log",
+      "game_build_log_sha256": "7A54E3E959D3429B5384B444C28BE381ADF57C26E681CC5AD47F9F5F29C7FDB1"
     }
   ],
   "asset_validation": {
@@ -1085,5 +1119,14 @@
     "static_noncolliding": true,
     "camera_preset": "Hold Short",
     "runtime_log": "evidence/goal52/runtime-hold-short-sign-close-iteration.log"
+  },
+  "terrain_vegetation_refinement": {
+    "tree_instances": 114,
+    "canopies_instanced": true,
+    "placement_jittered": true,
+    "static_decoration_collision": false,
+    "turf_texture_strength": 0.24,
+    "world_uv_per_centimeter": 0.00011,
+    "runtime_attachment_warnings": "none observed in captured session"
   }
 }
