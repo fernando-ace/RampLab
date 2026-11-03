@@ -513,17 +513,20 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // irregular groves beyond the simulator campus instead of
                 // outlining it with a visibly artificial rectangular row.
                 constexpr airside::Vec2 GroveCenters[] = {
-                    {-900.0, -600.0}, {900.0, -600.0},
-                    {-900.0, 600.0}, {900.0, 600.0}
+                    {-820.0, -570.0}, {820.0, -570.0},
+                    {-820.0, 570.0}, {820.0, 570.0}
                 };
-                for (uint32 TreeIndex = 0; TreeIndex < 1600; ++TreeIndex) {
+                for (uint32 TreeIndex = 0; TreeIndex < 1800; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
                     Pattern *= 0x45d9f3bu;
                     Pattern ^= Pattern >> 16;
                     const double Angle = static_cast<double>(Pattern & 0xffffu) / 65535.0 * UE_TWO_PI;
-                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0) * 260.0;
+                    const double RadialVariation = 1.0 + 0.13 * std::sin(3.0 * Angle)
+                        + 0.07 * std::cos(5.0 * Angle);
+                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0)
+                        * 360.0 * RadialVariation;
                     const auto& Grove = GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)];
                     const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
                     const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
