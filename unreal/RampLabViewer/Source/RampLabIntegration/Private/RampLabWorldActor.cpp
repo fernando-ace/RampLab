@@ -1069,6 +1069,21 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     CameraFocus = FMath::VInterpTo(CameraFocus, VehicleActor->GetActorLocation() + FVector(0.0f, 0.0f, 85.0f), DeltaSeconds, 5.0f);
                 else if (Vehicle->observed_position_m)
                     CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 5.0f);
+
+                // During active service, look along the aircraft axis so the
+                // visual-only outboard vehicle offset reads beside the fuselage.
+                // Camera framing does not change simulator or vehicle state.
+                for (const auto& Aircraft : Snapshot->aircraft) {
+                    const auto ActiveService = std::ranges::find_if(Aircraft.services, [&Vehicle](const auto& Service) {
+                        return Service.assigned_vehicle && *Service.assigned_vehicle == Vehicle->id
+                            && Service.started_at && !Service.completed_at;
+                    });
+                    if (ActiveService == Aircraft.services.end()) continue;
+                    const double Heading = Aircraft.surface_heading_rad;
+                    const FVector Forward = ToWorld({std::cos(Heading), std::sin(Heading)}) - ToWorld({0.0, 0.0});
+                    CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(Forward.Y, Forward.X));
+                    break;
+                }
             }
         }
     }
@@ -1114,7 +1129,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
-        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 5000.0f; CameraYaw = 145.0f; CameraPitch = -22.0f;
+        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 5000.0f; CameraYaw = 145.0f; CameraPitch = -5.0f;
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {
