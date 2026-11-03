@@ -2,12 +2,15 @@
 
 #include "RampLabSimulationSubsystem.h"
 #include "RampLabAirportEnvironment.h"
+#include "RampLabIntegration.h"
 #include "RampLabWorldActor.h"
 
 #include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Engine/GameInstance.h"
+#include "Engine/ExponentialHeightFog.h"
 #include "Engine/World.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
@@ -44,6 +47,18 @@ void ARampLabDemoGameMode::BeginPlay()
         Sky->GetLightComponent()->SetRealTimeCapture(true);
     }
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
+        if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
+            && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
+            if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
+                auto* Fog = Haze->GetComponent();
+                Fog->SetFogDensity(0.001f);
+                Fog->SetFogHeightFalloff(0.2f);
+                Fog->SetFogInscatteringColor(FLinearColor(0.74f, 0.81f, 0.9f));
+                Fog->SetFogMaxOpacity(0.18f);
+                Fog->SetStartDistance(60000.0f);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport distance haze enabled: density=0.001 start=600m max_opacity=0.18"));
+            }
+        }
         if (FParse::Param(FCommandLine::Get(), TEXT("RampLabHideControlPanel")))
             Subsystem->InitializeViewer();
         else
