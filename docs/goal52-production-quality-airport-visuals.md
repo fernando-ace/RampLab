@@ -6,7 +6,7 @@
 
 - Branch: `goal52-production-quality-airport-visuals`
 - Required base: `625e1a3918b065cf132c567d37f7303543a388ab`
-- Goal 52 source commits: `ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99`, `36f1a07b1d2b7faaeeb62e1f2360da69f72aae54`, `65f39cd3bd3941b2483ca55e691710e25ea0540c`, `aab3449db809030537b64658c80447984fd0ce2f`, `5f035b1894d4f8181e00a522689073c645c5eb02`, `97e2a4f2a33d11759c33bf4de0d806c25e69d8d3`, `16568e63321788fa3eeaf5ff6528a7ae336165a5`, `87663eb18a545759fd95ebae2220ba383bebc880`, `77f04a25eebea237394771db67c914da566206e3`, `a26d6d47290f6741a29c26345a35d0c8e8646927`, `71e086c6dc7c8a4984add144b226489cab374c72`, `7a29b5974e47c4457534163674fa47eac2dee12c`, `4ead2a8172ac99185e86b30adad9e0503f01105c`, `ca119b0e55416986716bad707e6d3c7c816e97c3`, `d5e18f7d087643766e1713e9f1a98dd2b36e3f29`, `d799b0ba0114b29c5a14f4b7cec55f423251fc0b`, `b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0`
+- Goal 52 source commits: `ae0c1f18b7077cdcdcb4c5b24f9025ccd49d7c99`, `36f1a07b1d2b7faaeeb62e1f2360da69f72aae54`, `65f39cd3bd3941b2483ca55e691710e25ea0540c`, `aab3449db809030537b64658c80447984fd0ce2f`, `5f035b1894d4f8181e00a522689073c645c5eb02`, `97e2a4f2a33d11759c33bf4de0d806c25e69d8d3`, `16568e63321788fa3eeaf5ff6528a7ae336165a5`, `87663eb18a545759fd95ebae2220ba383bebc880`, `77f04a25eebea237394771db67c914da566206e3`, `a26d6d47290f6741a29c26345a35d0c8e8646927`, `71e086c6dc7c8a4984add144b226489cab374c72`, `7a29b5974e47c4457534163674fa47eac2dee12c`, `4ead2a8172ac99185e86b30adad9e0503f01105c`, `ca119b0e55416986716bad707e6d3c7c816e97c3`, `d5e18f7d087643766e1713e9f1a98dd2b36e3f29`, `d799b0ba0114b29c5a14f4b7cec55f423251fc0b`, `b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0`, `492aad91423a1485a2444fa1511522b8dc9f0166`
 - Worktree: `C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab`
 - The C++23 simulator remains authoritative for airport design, scenario timing, aircraft and vehicle identity, routes, services, and state. Unreal consumes simulator snapshots and derives presentation meshes from that data.
 - The simulator sources and `scenarios/ramplab_demo_airport.yaml` are unchanged from the base. No KAUO geometry or operational permissions were added.
@@ -35,11 +35,11 @@
 
 ## Unreal build and runtime evidence
 
-Both UE 5.8.3 Win64 Development targets were rebuilt successfully from the Apron-camera source state at `b1b8cda`:
+Both UE 5.8.3 Win64 Development targets were rebuilt successfully from the active-service camera source state at `492aad9`:
 
 - `RampLabViewerEditor Win64 Development` — succeeded.
 - `RampLabViewer Win64 Development` — succeeded.
-- Logs: `build-RampLabViewerEditor-apron-camera.log` and `build-RampLabViewer-apron-camera-game.log`.
+- Logs: `build-RampLabViewerEditor-service-axis-camera-final.log` and `build-RampLabViewer-service-axis-camera-final-game.log`.
 
 The actual interactive game world was exercised with `UnrealEditor.exe -game`; launches requested a 1600×900 window and the captured PNGs are 1280×800 on this desktop. Captures, commands, simulation time and runtime logs are indexed in `evidence/goal52/manifest.json`. The captures include overview, active fueling beside G1, pushback/taxi transition, runway/taxiway, low-angle cinematic, presentation mode and debug mode. The Goal 51 baseline is `evidence/goal51/hero-turnaround.png` (SHA-256 `31675CD35D980BB55684244FEA913B4E0B1E9AB8B66345BEBC3D5841E0BB96A9`).
 
@@ -49,7 +49,7 @@ Directly launching the un-packaged Development game executable did not enter a g
 
 ## Current visual limitations and remaining acceptance work
 
-The goal remains open. The per-frame camera clamp previously overrode close preset distances; it now permits the authored Cinematic and Follow Vehicle ranges. The closer Cinematic capture gives the aircraft and stand more frame area while retaining the terminal and other gates, but the active fuel truck remains partly obscured by the wing. The overview still reads as a sparse, stylized low-poly scene with broad turf and concrete fields. The daylight light housings are too small to read clearly at airport overview scale. These views are iteration evidence, not replacement final references. F3 presentation/debug transitions and the simulator regression remain verified. A more convincing environment and polished set of overview, service, taxi, runway, cinematic, debug, and presentation captures remain outstanding.
+The goal remains open. The per-frame camera clamp now permits the authored Cinematic and Follow Vehicle ranges. The Follow Vehicle view uses a lower angle and, during an active service, derives its azimuth from the serviced aircraft heading. The capture shows AX101 and the fuel tanker during active fueling, though the tanker remains partly occluded by the fuselage and wing. The closer Cinematic capture gives the aircraft and stand more frame area while retaining the terminal and other gates. The overview still reads as a sparse, stylized low-poly scene with broad turf and concrete fields. The daylight light housings are too small to read clearly at airport overview scale. These views are iteration evidence, not replacement final references. F3 presentation/debug transitions and the simulator regression remain verified. A more convincing environment and polished set of overview, service, taxi, runway, cinematic, debug, and presentation captures remain outstanding.
 
 This is a fictional synthetic Demo Airport. **KAUO remains `DATA_BLOCKED`; no KAUO reconstruction or accuracy claim is made.**
 
@@ -57,4 +57,4 @@ No push, merge, pull request or deployment was performed. The primary checkout w
 
 ### Latest iteration evidence (2026-11-03)
 
-The latest source milestone is `b1b8cda`. `apron-service-framing-iteration.png` shows AX101 at G1, with Fueling active and FuelTruck-1 dispatched at simulation second 64. The updated Apron preset focuses on the active stand from a lower medium-range view while retaining A2, the terminal and the service road. Runtime telemetry near capture is 61.4 FPS, with no frames over 500 ms and a 0.245-second maximum frame delta. Editor and game targets both built successfully. The fuel truck remains partly hidden by the wing, and the airport still requires a broader visual art pass. Earlier camera-clamp, apron-material and regional-jet cabin-detail evidence remain indexed in the manifest. These are iteration captures; the goal remains IN PROGRESS.
+The latest source milestone is `492aad9`. `follow-vehicle-service-axis-iteration.png` shows AX101 during active fueling at simulation second 65. The Follow Vehicle camera tracks the assigned service vehicle at a low angle and uses the serviced aircraft heading for its azimuth. Runtime telemetry near capture is 59.6 FPS, with no frames over 500 ms; the full maximum frame delta is recorded in the log. Editor and game targets both built successfully. The tanker remains partly occluded by the aircraft, and the airport still requires a broader visual art pass. The medium-angle Apron, camera-clamp, apron-material and regional-jet detail evidence remain indexed in the manifest. These are iteration captures; the goal remains IN_PROGRESS.

@@ -21,9 +21,10 @@
     "ca119b0e55416986716bad707e6d3c7c816e97c3",
     "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
     "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
-    "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0"
+    "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
+    "492aad91423a1485a2444fa1511522b8dc9f0166"
   ],
-  "source_head": "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
+  "source_head": "492aad91423a1485a2444fa1511522b8dc9f0166",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -981,6 +982,19 @@
       "purpose": "Adds a low/medium-angle service composition focused on G1, with neighboring A2, terminal, service road and synthetic airport grounds in view. AX101 Fueling was active and FuelTruck-1 was dispatched; the tanker remains partly obscured under the wing.",
       "runtime_log": "evidence/goal52/runtime-apron-service-framing-iteration.log",
       "runtime_log_sha256": "F973E7A08662AAF639B72AE874AB6CBF6D7DAA40F54D0105B9C1CE384B2DBE3E"
+    },
+    {
+      "id": "follow_vehicle_service_axis",
+      "path": "evidence/goal52/follow-vehicle-service-axis-iteration.png",
+      "sha256": "61576E35984913019F27B94FAA2E2B93888B67B112051A2B29D90030C21A4733",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 65,
+      "camera": "Follow Vehicle",
+      "canonical": false,
+      "purpose": "Checks the low service-follow angle and camera azimuth derived from the serviced aircraft heading. AX101 Fueling was active and FuelTruck-1 was dispatched; the fuel tanker remains partly within the fuselage/wing silhouette, so further service framing work remains.",
+      "runtime_log": "evidence/goal52/runtime-follow-vehicle-service-axis-iteration.log",
+      "runtime_log_sha256": "3D1E3E3FB28D1187C3E4B31456C01508DF67059348285677EEF820E4F208FE07"
     }
   ],
   "asset_validation": {
