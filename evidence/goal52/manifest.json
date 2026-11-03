@@ -20,9 +20,10 @@
     "4ead2a8172ac99185e86b30adad9e0503f01105c",
     "ca119b0e55416986716bad707e6d3c7c816e97c3",
     "d5e18f7d087643766e1713e9f1a98dd2b36e3f29",
-    "d799b0ba0114b29c5a14f4b7cec55f423251fc0b"
+    "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
+    "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0"
   ],
-  "source_head": "d799b0ba0114b29c5a14f4b7cec55f423251fc0b",
+  "source_head": "b1b8cda32f4654a4b41b20b6d19dea17dcd9d8f0",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -967,6 +968,19 @@
       "purpose": "Checks reduced tint spread between 8 x 6 m concrete apron panels. Surface remains textured and geometry-aligned; panel grid is less contrasty but still visible, so this is iteration evidence.",
       "runtime_log": "evidence/goal52/runtime-cinematic-apron-subtle-variation-iteration.log",
       "runtime_log_sha256": "297184EA17A1EE2007149FA171264264D0F8B489CA782E27129DE90DE70DACFF"
+    },
+    {
+      "id": "apron_service_medium_angle",
+      "path": "evidence/goal52/apron-service-framing-iteration.png",
+      "sha256": "B6084C97789250F5BDE264C9BD0838F7924C84926522EE228FEC284D88F7BF0F",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Apron",
+      "canonical": false,
+      "purpose": "Adds a low/medium-angle service composition focused on G1, with neighboring A2, terminal, service road and synthetic airport grounds in view. AX101 Fueling was active and FuelTruck-1 was dispatched; the tanker remains partly obscured under the wing.",
+      "runtime_log": "evidence/goal52/runtime-apron-service-framing-iteration.log",
+      "runtime_log_sha256": "F973E7A08662AAF639B72AE874AB6CBF6D7DAA40F54D0105B9C1CE384B2DBE3E"
     }
   ],
   "asset_validation": {
