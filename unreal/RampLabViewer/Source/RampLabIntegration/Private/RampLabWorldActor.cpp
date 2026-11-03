@@ -36,6 +36,22 @@
 
 namespace {
 
+const airside::ServiceTaskSnapshot* FindActiveAssignedService(
+    const airside::SimulationSnapshot& Snapshot, airside::AircraftId AircraftId,
+    std::optional<airside::ServiceType> RequiredType = std::nullopt,
+    std::optional<airside::VehicleId> RequiredVehicle = std::nullopt)
+{
+    const auto Turnaround = std::ranges::find(Snapshot.turnarounds, AircraftId,
+        &airside::TurnaroundSnapshot::aircraft);
+    if (Turnaround == Snapshot.turnarounds.end()) return nullptr;
+    const auto Service = std::ranges::find_if(Turnaround->tasks, [&](const auto& Task) {
+        return Task.assigned_vehicle && Task.started_at && !Task.completed_at
+            && (!RequiredType || Task.type == *RequiredType)
+            && (!RequiredVehicle || *Task.assigned_vehicle == *RequiredVehicle);
+    });
+    return Service == Turnaround->tasks.end() ? nullptr : &*Service;
+}
+
 const airside::RoadNodeSnapshot* FindNode(const airside::SimulationSnapshot& Snapshot, airside::NodeId Id)
 {
     const auto Match = std::ranges::find(Snapshot.road_nodes, Id, &airside::RoadNodeSnapshot::id);
@@ -835,11 +851,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         }
         if (ServiceAircraft == nullptr) {
             for (const auto& Candidate : Snapshot.aircraft) {
-                const auto ActiveTask = std::ranges::find_if(Candidate.services, [&Vehicle](const auto& Service) {
-                    return Service.type == Vehicle.type && Service.assigned_vehicle
-                        && *Service.assigned_vehicle == Vehicle.id && Service.started_at && !Service.completed_at;
-                });
-                if (ActiveTask != Candidate.services.end()) {
+                const auto* ActiveTask = FindActiveAssignedService(
+                    Snapshot, Candidate.id, Vehicle.type, Vehicle.id);
+                if (ActiveTask != nullptr) {
                     ServiceAircraft = &Candidate;
                     break;
                 }
@@ -855,7 +869,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 const double Along = Vehicle.type == airside::ServiceType::Fueling ? 5.0 : -8.0;
                 // Keep the visual-only tanker beyond the regional jet's wing
                 // silhouette so active fueling reads clearly from ramp cameras.
-                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 48.0 : -12.0;
+                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 24.0 : -12.0;
                 PositionMeters = {Center.x_m + ForwardX * Along + SideX * Across,
                     Center.y_m + ForwardY * Along + SideY * Across};
                 ServiceFacingTarget = Center;
@@ -1062,10 +1076,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             auto Vehicle = Snapshot->vehicles.end();
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
             for (const auto& Aircraft : Snapshot->aircraft) {
-                const auto ActiveService = std::ranges::find_if(Aircraft.services, [](const auto& Service) {
-                    return Service.assigned_vehicle && Service.started_at && !Service.completed_at;
-                });
-                if (ActiveService == Aircraft.services.end()) continue;
+                const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                if (ActiveService == nullptr) continue;
                 Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveService->assigned_vehicle,
                     [](const auto& Item) { return Item.id; });
                 if (Vehicle != Snapshot->vehicles.end()) {
@@ -1098,10 +1110,26 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         &airside::GateSnapshot::id);
                     const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
                         Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                    const FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                    CameraFocus = FMath::VInterpTo(CameraFocus,
+                        (VehicleWorldPosition + AircraftWorldPosition) * 0.5f, DeltaSeconds, 5.0f);
                     const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
                     if (!VehicleFromAircraft.IsNearlyZero()) {
                         const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
-                        CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X));
+                        CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                    }
+                }
+                static double LastCameraDiagnosticSeconds = -100.0;
+                if (FParse::Param(FCommandLine::Get(), TEXT("RampLabCameraDiagnostics"))) {
+                    const double Now = GetWorld()->GetTimeSeconds();
+                    if (Now - LastCameraDiagnosticSeconds >= 1.0) {
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+                            Vehicle == Snapshot->vehicles.end() ? -1 : static_cast<int32>(Vehicle->id.value()),
+                            ServiceAircraft == nullptr ? TEXT("none") : UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()),
+                            *VehicleWorldPosition.ToCompactString(), *CameraFocus.ToCompactString(),
+                            CameraDistance, CameraYaw, CameraPitch);
+                        LastCameraDiagnosticSeconds = Now;
                     }
                 }
             }
@@ -1178,7 +1206,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
-        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 7200.0f; CameraYaw = 145.0f; CameraPitch = -12.0f;
+        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 12000.0f; CameraYaw = 145.0f; CameraPitch = -24.0f;
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {
@@ -1200,6 +1228,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
+    UE_LOG(LogRampLab, Display,
+        TEXT("Camera preset applied: name='%s' focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+        *Preset, *CameraFocus.ToCompactString(), CameraDistance, CameraYaw, CameraPitch);
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     CameraComponent->SetWorldRotation(Rotation);
     CameraComponent->SetWorldLocation(CameraFocus - Rotation.Vector() * CameraDistance);
