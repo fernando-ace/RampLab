@@ -17,9 +17,10 @@
     "a26d6d47290f6741a29c26345a35d0c8e8646927",
     "71e086c6dc7c8a4984add144b226489cab374c72",
     "7a29b5974e47c4457534163674fa47eac2dee12c",
-    "4ead2a8172ac99185e86b30adad9e0503f01105c"
+    "4ead2a8172ac99185e86b30adad9e0503f01105c",
+    "ca119b0e55416986716bad707e6d3c7c816e97c3"
   ],
-  "source_head": "4ead2a8172ac99185e86b30adad9e0503f01105c",
+  "source_head": "ca119b0e55416986716bad707e6d3c7c816e97c3",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -925,17 +926,30 @@
       "purpose": "AX101 Fueling task active with FuelTruck-1 dispatched; evaluates a visual-only outboard vehicle offset and the revised follow-camera composition. Truck is still partly occluded by the wing.",
       "runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log",
       "runtime_log_sha256": "F72C2002C2B8FBAAE4103D3A51DD52E6BD6C83F890A7A0943684F4258FCEC4D6"
+    },
+    {
+      "id": "regional_jet_cabin_detail_active_fueling",
+      "path": "evidence/goal52/regional-jet-cabin-detail-active-fueling-iteration.png",
+      "sha256": "EA2CBA81997E6F171F0F8B0569B9E2370EF47AA1F94075E41B62E1209AB0E84E",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Cinematic",
+      "canonical": false,
+      "purpose": "Checks enlarged cabin glazing and stronger fuselage stripe on the imported regional jet during active AX101 fueling. Details survive in-engine but remain small at this wide composition; overall visual acceptance remains open.",
+      "runtime_log": "evidence/goal52/runtime-regional-jet-cabin-detail-active-fueling-iteration.log",
+      "runtime_log_sha256": "1F681622D4CA477DC0BF21B4D0208F74D065611C9D7CA508953DF92C7F3F6FA0"
     }
   ],
   "asset_validation": {
     "regional_aircraft": {
       "source_fbx": "tools/goal52/assets/SM_GenericRegionalJet.fbx",
-      "source_fbx_sha256": "8EC4D9BF8AE99DA5DD046D561621CAEA63D2060F05F40D87F2C033A7B10ADA77",
+      "source_fbx_sha256": "00C23D00C96EEDF9EDD553CC1F41E3A85AA0E7D5D2E2FBB5BAFDD48AF674FBC6",
       "unreal_asset": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
-      "unreal_asset_sha256": "2ADB0FE304759A17A1F791D505582F816339E31DFB307C00DDA8C7EA1014D516",
+      "unreal_asset_sha256": "A1CA73527B9261B999DC9B1E87F0F421780484311F5F4CFDF49DEDB692B9E743",
       "faces": 5832,
       "material_slots": 6,
-      "import_log": "evidence/goal52/aircraft-wing-geometry-reimport.log",
+      "import_log": "evidence/goal52/regional-jet-cabin-detail-reimport.log",
       "geometry_generator": "tools/goal52/create_regional_jet.py"
     },
     "ground_service_vehicles": [
