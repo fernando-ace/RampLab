@@ -28,9 +28,10 @@
     "85d8e37c8ab7e90311efe0f1f70b24a36b7294f2",
     "fd14dc90a0e11c8479db596c4cc85c2e2ca844be",
     "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
-    "f35528bae4e763e2666a43d7f0d7806c1641eb8a"
+    "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
+    "bcc1294d302112ea8fd1f6043aab4814d740379a"
   ],
-  "source_head": "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
+  "source_head": "bcc1294d302112ea8fd1f6043aab4814d740379a",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -253,6 +254,22 @@
       "source_commit": "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
       "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "bcc1294d302112ea8fd1f6043aab4814d740379a",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-distance-haze-iteration.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "bcc1294d302112ea8fd1f6043aab4814d740379a",
+      "command": "Build.bat <target> Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log"
     }
   ],
   "runtime": {
@@ -766,6 +783,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log",
       "sha256": "C17754C291D2EAF9CB5CB185F9F7F381F446E84F815D13452B8C3ED2EA66BFFF"
+    },
+    {
+      "path": "evidence/goal52/follow-vehicle-distance-haze-iteration.png",
+      "sha256": "7721C3C1EBACA3F40F23497E969E84C5FDA921F884F0ED2FB47DAD7BF413625A"
+    },
+    {
+      "path": "evidence/goal52/runtime-follow-vehicle-distance-haze-iteration.log",
+      "sha256": "054B10B06857FC4861F64863693524AC310F8680107A3226A4B71300C45C521D"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-distance-haze-iteration.log",
+      "sha256": "566818E7ECCCBF7F7CDD71A4EDE86598D61117E7DC23A841F4056280C26D6796"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log",
+      "sha256": "9F7EBF1953EB8EAC37BAD11C51B6562BDB015FC513AB857DBE6871E6E8D30F5D"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -1238,6 +1271,27 @@
       "editor_build_log_sha256": "B2A3F32BC88D458F5FE2818360626510744160ADCD8584DB5E64B361FD0CB30C",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-service-spacing-iteration.log",
       "game_build_log_sha256": "C17754C291D2EAF9CB5CB185F9F7F381F446E84F815D13452B8C3ED2EA66BFFF"
+    },
+    {
+      "id": "follow_vehicle_distance_haze",
+      "path": "evidence/goal52/follow-vehicle-distance-haze-iteration.png",
+      "sha256": "7721C3C1EBACA3F40F23497E969E84C5FDA921F884F0ED2FB47DAD7BF413625A",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 79,
+      "camera": "Follow Vehicle",
+      "canonical": false,
+      "purpose": "Reviews synthetic-only exponential distance haze in the same low-angle active-fueling composition; the horizon edge is softened while the near apron and markings stay legible.",
+      "service_task_active_at_capture_request": true,
+      "fps_near_capture": 58.7,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "runtime_log": "evidence/goal52/runtime-follow-vehicle-distance-haze-iteration.log",
+      "runtime_log_sha256": "054B10B06857FC4861F64863693524AC310F8680107A3226A4B71300C45C521D",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-distance-haze-iteration.log",
+      "editor_build_log_sha256": "566818E7ECCCBF7F7CDD71A4EDE86598D61117E7DC23A841F4056280C26D6796",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-distance-haze-iteration.log",
+      "game_build_log_sha256": "9F7EBF1953EB8EAC37BAD11C51B6562BDB015FC513AB857DBE6871E6E8D30F5D"
     }
   ],
   "asset_validation": {
@@ -1320,5 +1374,14 @@
     "terminal_rooftop_units": 5,
     "terminal_canopy_supports": 7,
     "runtime_static_attachment_warnings": "none observed"
+  },
+  "synthetic_atmosphere": {
+    "actor": "AExponentialHeightFog",
+    "density": 0.001,
+    "height_falloff": 0.2,
+    "start_distance_cm": 60000,
+    "maximum_opacity": 0.18,
+    "scope": "only when simulator snapshot airport_design.name is RampLab Demo Airport",
+    "runtime_log": "evidence/goal52/runtime-follow-vehicle-distance-haze-iteration.log"
   }
 }
