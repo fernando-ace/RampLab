@@ -4255,7 +4255,7 @@
       "maximum_frame_delta_seconds_near_capture": 0.4,
       "synchronized_aircraft": 5,
       "synchronized_vehicles": 2,
-      "handled_startup_ensure": "Unreal Editor logged one handled MTAccessDetector race ensure during startup; the runtime continued to load, captured the scene, and reported telemetry. Cause is unconfirmed; it is retained in the runtime log."
+      "handled_startup_ensure": "Unreal Editor logged two handled MTAccessDetector race ensures during startup; the runtime continued to load, captured the scene, and reported telemetry. Cause is unconfirmed; both are retained in the runtime log."
     },
     "authoring_log": "evidence/goal52/demo-terrain-material-fields-v3-authoring.log",
     "authoring_log_sha256": "52FC7A3E8C18767FAC0B76EFCAD652EF63D71F5EF22145992825F125D9D5D9C6",
