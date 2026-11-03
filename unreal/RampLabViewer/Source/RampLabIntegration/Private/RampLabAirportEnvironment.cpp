@@ -598,6 +598,48 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             ++ParkingCarCount;
                         }
                     }
+
+                    // Continue the terminal parking access into the surrounding
+                    // synthetic landscape. This landside road is static visual
+                    // scenery; it is not added to simulator routing or collision.
+                    const airside::Point2d AccessRoad[] = {
+                        {ParkingCenterX, ParkingMaxY + 2.0},
+                        {ParkingCenterX + 10.0, ParkingMaxY + 90.0},
+                        {ParkingCenterX + 34.0, ParkingMaxY + 205.0},
+                        {ParkingCenterX + 38.0, ParkingMaxY + 360.0},
+                        {ParkingCenterX + 12.0, ParkingMaxY + 545.0},
+                        {ParkingCenterX - 8.0, ParkingMaxY + 770.0},
+                        {ParkingCenterX + 4.0, ParkingMaxY + 1010.0}
+                    };
+                    auto* AccessRoadSurface = CreatePavementMaterial(AsphaltTexture,
+                        FLinearColor(1.12f, 1.15f, 1.17f), FLinearColor(0.095f, 0.103f, 0.105f), 0.93f, 1.0f);
+                    for (int32 Segment = 0; Segment < UE_ARRAY_COUNT(AccessRoad) - 1; ++Segment) {
+                        const auto A = AccessRoad[Segment];
+                        const auto B = AccessRoad[Segment + 1];
+                        const double DX = B.x_m - A.x_m;
+                        const double DY = B.y_m - A.y_m;
+                        const double Length = FMath::Sqrt(DX * DX + DY * DY);
+                        if (Length < 1.0) continue;
+                        const double NormalX = -DY / Length;
+                        const double NormalY = DX / Length;
+                        AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoad_%d"), Segment),
+                            A, B, 10.0, AccessRoadSurface, 12.0);
+                        for (const double Side : {-1.0, 1.0}) {
+                            const airside::Point2d Offset{NormalX * Side * 4.9, NormalY * Side * 4.9};
+                            AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoadEdge_%d_%d"),
+                                    Segment, static_cast<int32>(Side)),
+                                {A.x_m + Offset.x_m, A.y_m + Offset.y_m},
+                                {B.x_m + Offset.x_m, B.y_m + Offset.y_m}, 0.14, Marking, 25.0);
+                        }
+                        for (double Along = 7.0; Along < Length - 4.0; Along += 19.0) {
+                            const double T0 = Along / Length;
+                            const double T1 = FMath::Min((Along + 7.0) / Length, 1.0);
+                            AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoadCenter_%d_%d"),
+                                    Segment, FMath::RoundToInt(Along)),
+                                {A.x_m + DX * T0, A.y_m + DY * T0},
+                                {A.x_m + DX * T1, A.y_m + DY * T1}, 0.16, TaxiMarking, 26.0);
+                        }
+                    }
                 }
 
                 // Break the broad concrete apron into restrained, irregularly
