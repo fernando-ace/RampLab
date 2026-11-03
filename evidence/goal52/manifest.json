@@ -30,9 +30,10 @@
     "0d57f23bb3928d62ae510a1d0db57a7ecacde987",
     "f35528bae4e763e2666a43d7f0d7806c1641eb8a",
     "bcc1294d302112ea8fd1f6043aab4814d740379a",
-    "0bb49424e5e71dd0aee9853538b59de0024db0cb"
+    "0bb49424e5e71dd0aee9853538b59de0024db0cb",
+    "86351cabdc92b1f9be2b8746463784c27e95297b"
   ],
-  "source_head": "0bb49424e5e71dd0aee9853538b59de0024db0cb",
+  "source_head": "86351cabdc92b1f9be2b8746463784c27e95297b",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -832,6 +833,22 @@
     {
       "path": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log",
       "sha256": "C1157B6677967DC48575D29394C516C8E9C03111BE154E25C93C28A0E264237B"
+    },
+    {
+      "path": "evidence/goal52/tree-line-density-iteration.png",
+      "sha256": "D53839149CEC90872361F3BB093269930D1FD1D77CD99D63E5E13B20B8AF9A90"
+    },
+    {
+      "path": "evidence/goal52/tree-line-density-iteration.log",
+      "sha256": "9877BD0EDA861233CD555F849D5A4C988848B8A4EA08D23394ED108958EB7F99"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-tree-line-density-iteration.log",
+      "sha256": "5069B9792FCF587818B97EC07436CD485E3455B266DB7E7FBC9EB3C13DCA8E2E"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-game-tree-line-density-iteration.log",
+      "sha256": "EBB33DAA6BE523D8AC2A425FC97711D404916A8492A33A25B31CC4BB36F88EFC"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -921,7 +938,9 @@
       "runtime-aircraft-regional-jet-follow-iteration.log",
       "runtime-aircraft-regional-jet-gate-a1-iteration.log",
       "runtime-aircraft-regional-jet-gate-a1-iteration_2.log",
-      "runtime-aircraft-regional-jet-iteration.log"
+      "runtime-aircraft-regional-jet-iteration.log",
+      "tree-line-density-iteration.png",
+      "tree-line-density-iteration.log"
     ],
     "note": "Older exploratory captures and their logs are retained for audit. Only before_after.captures are canonical reference images. overview-sky.png is a discarded washed-out lighting experiment; runtime-final-overview.log records the un-packaged game executable shader-library failure. New procedural-aircraft iterations include a rounded fuselage, darker engine pods, and instanced cabin windows. The windows2 captures verify alignment but remain exploratory because the aircraft and service vehicle still read as primitive in these compositions. The direct RampLabViewer.exe shader-library startup failure is logged in runtime-cinematic-aircraft-windows2-backup-2026.11.02-20.54.38.log; the valid capture used UnrealEditor.exe -game. The first live F3 probes were not detected by frame polling; after binding the toggle to an input event, runtime-f3-live-transition3.log records presentation-to-debug and debug-to-presentation transitions. The 2026-11-02 ellipsoidal wing, 80-tree perimeter, and fuel tanker iterations are logged in aircraft-tapered-wing-iteration.png, overview-tree-dressing-iteration.png, and aircraft-active-service-task-correlated.png with their Unreal runtime logs. The overview shows the trees at distant scale as sparse points, and the active-service capture still reads the tanker as a block below the aircraft; these iterations are exploratory and do not replace the canonical captures or resolve the Goal 52 visual acceptance gap. The four 2026-11-02 exploratory Unreal logs had trailing spaces removed from captured log lines for repository whitespace hygiene; no content fields were changed, and the manifest hashes cover the normalized copies. The apron palette trial in apron-panel-contrast-iteration.png exposed a visible checker pattern; this was corrected with 8 x 6 m slabs, lower contrast, and hash-derived variant selection. The follow-up apron-panel-randomized-iteration.png shows finer, less contrasty joints. This remains exploratory evidence, not a replacement for the canonical capture, and the broad scene still falls below the visual acceptance bar. The project-owned regional aircraft replaces the primitive fuselage in source commit 77f04a2. Follow Aircraft camera-distance and pitch trials and the Gate A1 framing attempt are retained as non-canonical evidence; Gate A1 points away from the aircraft and the follow views do not improve the overall presentation. The Cinematic capture is the current aircraft-mesh milestone reference. The broad visual acceptance bar remains unmet.",
     "sha256": {
@@ -1348,6 +1367,29 @@
       "editor_build_log_sha256": "BFCC32854AB88F47810883181661AB2005EF83C233840F06F6E72A556429258F",
       "game_build_log": "evidence/goal52/build-RampLabViewer-game-landside-parking-iteration.log",
       "game_build_log_sha256": "C1157B6677967DC48575D29394C516C8E9C03111BE154E25C93C28A0E264237B"
+    },
+    {
+      "id": "denser_irregular_tree_line",
+      "path": "evidence/goal52/tree-line-density-iteration.png",
+      "sha256": "D53839149CEC90872361F3BB093269930D1FD1D77CD99D63E5E13B20B8AF9A90",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 3420,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Reviews a denser perimeter tree line with irregular three-lobe crowns in the full synthetic airport composition. The airport remains visually sparse at this scale.",
+      "tree_instances": 218,
+      "canopy_instances": 872,
+      "static_noncolliding": true,
+      "fps_near_capture": 50.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.239,
+      "runtime_log": "evidence/goal52/tree-line-density-iteration.log",
+      "runtime_log_sha256": "9877BD0EDA861233CD555F849D5A4C988848B8A4EA08D23394ED108958EB7F99",
+      "editor_build_log": "evidence/goal52/build-RampLabViewerEditor-tree-line-density-iteration.log",
+      "editor_build_log_sha256": "5069B9792FCF587818B97EC07436CD485E3455B266DB7E7FBC9EB3C13DCA8E2E",
+      "game_build_log": "evidence/goal52/build-RampLabViewer-game-tree-line-density-iteration.log",
+      "game_build_log_sha256": "EBB33DAA6BE523D8AC2A425FC97711D404916A8492A33A25B31CC4BB36F88EFC"
     }
   ],
   "asset_validation": {
@@ -1390,8 +1432,8 @@
       "aircraft-allowed simulator road graph"
     ],
     "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
-    "tree_instances": 164,
-    "canopy_instances": 492
+    "tree_instances": 218,
+    "canopy_instances": 872
   },
   "service_presentation": {
     "fuel_truck_visual_offset_across_m": 34.0,
