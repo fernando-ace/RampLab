@@ -470,14 +470,25 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
-                uint32 TreeSeed = 1;
-                for (double X = -700.0; X <= 700.0; X += 18.0) {
-                    AddTree(X, -230.0, TreeSeed++);
-                    AddTree(X, 620.0, TreeSeed++);
-                }
-                for (double Y = -180.0; Y <= 600.0; Y += 26.0) {
-                    AddTree(-850.0, Y, TreeSeed++);
-                    AddTree(850.0, Y, TreeSeed++);
+                // Distribute the same tree budget among four irregular groves
+                // beyond the simulator campus instead of outlining it with a
+                // visibly artificial rectangular row.
+                constexpr airside::Vec2 GroveCenters[] = {
+                    {-1000.0, -700.0}, {1000.0, -700.0},
+                    {-1000.0, 700.0}, {1000.0, 700.0}
+                };
+                for (uint32 TreeIndex = 0; TreeIndex < 218; ++TreeIndex) {
+                    const uint32 Seed = TreeIndex + 1;
+                    uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
+                    Pattern ^= Pattern >> 16;
+                    Pattern *= 0x45d9f3bu;
+                    Pattern ^= Pattern >> 16;
+                    const double Angle = static_cast<double>(Pattern & 0xffffu) / 65535.0 * UE_TWO_PI;
+                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0) * 130.0;
+                    const auto& Grove = GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)];
+                    const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
+                    const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
+                    AddTree(X, Y, Seed);
                 }
 
                 // A small landside lot extends from the simulator-derived
