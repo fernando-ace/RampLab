@@ -267,11 +267,21 @@ def build_mesh():
             y = sign * 1.31
             z = BODY_Z + 0.31
             mesh.ellipsoid((x, y, z), (0.26, 0.095, 0.18), GLASS, rings=6, segments=12)
+        # Follow the fuselage's faceted side instead of placing this band on a
+        # fixed-Y plane. A fixed offset sits inside the wider cabin section and
+        # makes the livery disappear in Unreal's runtime material override.
         stripe_vertices = []
-        for x in (-10.2, -9.0, -6.0, -3.0, 0.0, 3.0, 6.0, 9.0, 10.5):
-            stripe_vertices.extend(((x, sign * 1.34, BODY_Z - 0.13), (x, sign * 1.34, BODY_Z - 0.42)))
+        for x, radius_y, radius_z in smooth_stations:
+            if not -10.2 <= x <= 10.5:
+                continue
+            for angle in (0.06, -0.42):
+                stripe_vertices.append((
+                    x,
+                    sign * radius_y * math.cos(angle) * 1.012,
+                    BODY_Z + radius_z * math.sin(angle) * 1.012,
+                ))
         stripe_faces = []
-        for point in range(8):
+        for point in range(len(stripe_vertices) // 2 - 1):
             start = point * 2
             stripe_faces.append((start, start + 2, start + 3, start + 1) if sign < 0
                 else (start + 1, start + 3, start + 2, start))
