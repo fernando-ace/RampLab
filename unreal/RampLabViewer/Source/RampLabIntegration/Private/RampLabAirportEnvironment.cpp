@@ -154,6 +154,7 @@ void ARampLabAirportEnvironment::BeginPlay()
     FString ScreenshotCameraPreset = TEXT("KAUO Overview");
     double ScreenshotDelaySeconds = 35.0;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), ScreenshotCameraPreset);
+    ScreenshotCameraPreset.ReplaceInline(TEXT("\""), TEXT(""));
     FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotDelaySeconds="), ScreenshotDelaySeconds);
     if (!FMath::IsFinite(ScreenshotDelaySeconds) || ScreenshotDelaySeconds < 0.0) {
         UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotDelaySeconds override: %.3f"), ScreenshotDelaySeconds);
