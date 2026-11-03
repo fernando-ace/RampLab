@@ -16,9 +16,10 @@
     "77f04a25eebea237394771db67c914da566206e3",
     "a26d6d47290f6741a29c26345a35d0c8e8646927",
     "71e086c6dc7c8a4984add144b226489cab374c72",
-    "7a29b5974e47c4457534163674fa47eac2dee12c"
+    "7a29b5974e47c4457534163674fa47eac2dee12c",
+    "4ead2a8172ac99185e86b30adad9e0503f01105c"
   ],
-  "source_head": "7a29b5974e47c4457534163674fa47eac2dee12c",
+  "source_head": "4ead2a8172ac99185e86b30adad9e0503f01105c",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -129,6 +130,22 @@
       "source_commit": "7a29b5974e47c4457534163674fa47eac2dee12c",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-edge-lights.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "4ead2a8172ac99185e86b30adad9e0503f01105c",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-service-framing.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "4ead2a8172ac99185e86b30adad9e0503f01105c",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-service-framing.log"
     }
   ],
   "runtime": {
@@ -191,7 +208,11 @@
       "latest_cinematic_airport_lights_fps_near_capture": 61.8,
       "latest_cinematic_airport_lights_max_frame_delta_seconds": 0.219,
       "latest_cinematic_airport_lights_frames_over_500ms": 0,
-      "latest_cinematic_airport_lights_runtime_log": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log"
+      "latest_cinematic_airport_lights_runtime_log": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log",
+      "latest_active_fueling_follow_vehicle_fps_near_capture": 60.1,
+      "latest_active_fueling_follow_vehicle_max_frame_delta_seconds": 0.223,
+      "latest_active_fueling_follow_vehicle_frames_over_500ms": 0,
+      "latest_active_fueling_follow_vehicle_runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log"
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -590,6 +611,22 @@
     {
       "path": "evidence/goal52/edge-lights-cinematic-iteration.png",
       "sha256": "C93C48048BA1DD47DB7AE4CFBC89800B72286FED31663CF5F23E3ED8E4A7DC68"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-service-framing.log",
+      "sha256": "4FE819D5DD84E46F15402FB7618661F04683EB7E421FC98E19587049775B3192"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-service-framing.log",
+      "sha256": "89070A43A0A59FA5F5DD66D4CA6F93336EF9B5E6DFE45500D9F02643AD57B44F"
+    },
+    {
+      "path": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log",
+      "sha256": "F72C2002C2B8FBAAE4103D3A51DD52E6BD6C83F890A7A0943684F4258FCEC4D6"
+    },
+    {
+      "path": "evidence/goal52/active-fueling-opposite-side-iteration.png",
+      "sha256": "B81F45A4238422F061B103AA3764B92EB73E03B3CA02E4A849DB70DB31A78211"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -875,6 +912,19 @@
       "purpose": "Cinematic framing iteration with terminal tower and active fueling scene; not a final accepted hero capture.",
       "runtime_log": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log",
       "runtime_log_sha256": "73F82BBE024784E02CA9BF9CA602D8578FE16F5DFD6B5B6B57DE5CD3F932A2F7"
+    },
+    {
+      "id": "active_fueling_follow_vehicle_opposite_side",
+      "path": "evidence/goal52/active-fueling-opposite-side-iteration.png",
+      "sha256": "B81F45A4238422F061B103AA3764B92EB73E03B3CA02E4A849DB70DB31A78211",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 64,
+      "camera": "Follow Vehicle, opposite-side view",
+      "canonical": false,
+      "purpose": "AX101 Fueling task active with FuelTruck-1 dispatched; evaluates a visual-only outboard vehicle offset and the revised follow-camera composition. Truck is still partly occluded by the wing.",
+      "runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log",
+      "runtime_log_sha256": "F72C2002C2B8FBAAE4103D3A51DD52E6BD6C83F890A7A0943684F4258FCEC4D6"
     }
   ],
   "asset_validation": {
@@ -917,5 +967,12 @@
       "aircraft-allowed simulator road graph"
     ],
     "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log"
+  },
+  "service_presentation": {
+    "fuel_truck_visual_offset_across_m": 28.0,
+    "baggage_vehicle_visual_offset_across_m": -12.0,
+    "offset_is_presentation_only": true,
+    "fuel_tank_material": "dark graphite metal with safety-orange body/bands",
+    "runtime_log": "evidence/goal52/runtime-active-fueling-opposite-side-iteration.log"
   }
 }
