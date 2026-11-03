@@ -52,9 +52,10 @@
     "1e6ed0a5d2c16a62e8b2aa27fafb7f090fac6ea7",
     "dc2dede36b0e525fd871ae6e2c590bd933919060",
     "c74c04608c51407c40cbf3a402cfdf3b0e7d23fb",
-    "cae99ce660a308838196ce2c12661655b9efd734"
+    "cae99ce660a308838196ce2c12661655b9efd734",
+    "a96a51f75553e62cbca97c81795ce15567698228"
   ],
-  "source_head": "cae99ce660a308838196ce2c12661655b9efd734",
+  "source_head": "a96a51f75553e62cbca97c81795ce15567698228",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -1921,6 +1922,26 @@
     {
       "path": "evidence/goal52/RampLabViewer-follow-vehicle-framing-v2-game-build.log",
       "sha256": "013B535DA97CBF3FD6F778C5B63E2235E7500377E9F16797C336060B8CFB1C5B"
+    },
+    {
+      "path": "evidence/goal52/demo-terrain-material-fields-v3-authoring.log",
+      "sha256": "52FC7A3E8C18767FAC0B76EFCAD652EF63D71F5EF22145992825F125D9D5D9C6"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-terrain-fields-texture-v3-build.log",
+      "sha256": "67695908E524514864C996BDCD0C853930DF1938FD683F71B608517DA3FF27E1"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-terrain-fields-texture-v3-game-build.log",
+      "sha256": "F45AE3247348743C225E28CB3A833521B91F03439B5F1916541EEF687B3A06FB"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.log",
+      "sha256": "4F57118ECC2BA408615068E59312007D8EAD0DB7CC70C40E256EE3A841DA1684"
+    },
+    {
+      "path": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.png",
+      "sha256": "E7BDD7F93458622E66EB496E8C0C8E2273A7F9FC96A9A8DC2384CAF18BF407ED"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -4206,5 +4227,48 @@
     "capture": "evidence/goal52/active-service-follow-vehicle-framing-v2.png",
     "canonical": false,
     "known_limit": "The whole-airport environment still appears sparse and stylized; this camera refinement improves the active-service view only."
+  },
+  "terrain_texture_detail_v3": {
+    "status": "ACCEPTED_NON_CANONICAL",
+    "source_commit": "a96a51f75553e62cbca97c81795ce15567698228",
+    "description": "Keeps the two non-tiled world-position field layers (2 km and 533 m) and blends in the existing project-authored AirportGrass_Field texture as fine world-projected detail at 0.00018 UV/cm (about 55.6 m per tile), with 0.45 blend strength. Runway/apron/taxiway and simulator-authored geometry are untouched.",
+    "texture_asset": "/Game/RampLab/Textures/T_AirportGrass_Field",
+    "texture_source": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png",
+    "material_asset": "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFieldsV3.uasset",
+    "comparison": {
+      "baseline": "evidence/goal52/overview-fields-v2-current-source-editor-game.png",
+      "baseline_sha256": "B4058FCDB300249F5D3DB5C922302CD2B35E39A1C27D23B94AC5826CD9FE8723",
+      "candidate": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.png",
+      "candidate_sha256": "E7BDD7F93458622E66EB496E8C0C8E2273A7F9FC96A9A8DC2384CAF18BF407ED",
+      "camera": "Overview",
+      "baseline_simulation_seconds": 239,
+      "candidate_simulation_seconds": 247,
+      "mean_abs_rgb_difference_per_channel": 4.531,
+      "pixels_with_any_channel_difference_gt5": 840042,
+      "visual_review": "The candidate restores visible fine grass grain while preserving broad field transitions; no obvious repeating cell grid is visible at overview distance. Airport scale and sparse stylized infrastructure remain unresolved."
+    },
+    "runtime": {
+      "fps_before_capture": 44.8,
+      "fps_near_capture": 50.3,
+      "fps_after_capture": 50.8,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.4,
+      "synchronized_aircraft": 5,
+      "synchronized_vehicles": 2,
+      "handled_startup_ensure": "Unreal Editor logged one handled MTAccessDetector race ensure during startup; the runtime continued to load, captured the scene, and reported telemetry. Cause is unconfirmed; it is retained in the runtime log."
+    },
+    "authoring_log": "evidence/goal52/demo-terrain-material-fields-v3-authoring.log",
+    "authoring_log_sha256": "52FC7A3E8C18767FAC0B76EFCAD652EF63D71F5EF22145992825F125D9D5D9C6",
+    "editor_build_log": "evidence/goal52/RampLabViewerEditor-terrain-fields-texture-v3-build.log",
+    "editor_build_log_sha256": "67695908E524514864C996BDCD0C853930DF1938FD683F71B608517DA3FF27E1",
+    "game_build_log": "evidence/goal52/RampLabViewer-terrain-fields-texture-v3-game-build.log",
+    "game_build_log_sha256": "F45AE3247348743C225E28CB3A833521B91F03439B5F1916541EEF687B3A06FB",
+    "runtime_log": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.log",
+    "runtime_log_sha256": "4F57118ECC2BA408615068E59312007D8EAD0DB7CC70C40E256EE3A841DA1684",
+    "capture": "evidence/goal52/overview-terrain-fields-texture-v3-iteration.png",
+    "canonical": false,
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "known_limit": "Material detail improves the surrounding turf but does not resolve the sparse airport-wide composition or low-poly buildings/vehicles."
   }
 }
