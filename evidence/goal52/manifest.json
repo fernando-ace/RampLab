@@ -42,9 +42,10 @@
     "9da6028007331c56e07af4ee861fdfb5e67a1fc2",
     "97d3bd8cda5272c3fe0680bba94d13deae16e867",
     "e71506ce35ea463c0c245b0783c2324479951821",
-    "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
+    "fbce5a35653f37917af7b85d9a2c69d064de7d9e",
+    "9a31e1ce55d52351753f2295981a57cd7f175cf8"
   ],
-  "source_head": "fbce5a35653f37917af7b85d9a2c69d064de7d9e",
+  "source_head": "9a31e1ce55d52351753f2295981a57cd7f175cf8",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -447,6 +448,22 @@
       "target": "RampLabViewer Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-remove-south-verge-terrain-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "9a31e1ce55d52351753f2295981a57cd7f175cf8"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-remove-south-verge-terrain-build.log",
+      "result": "Succeeded",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "9a31e1ce55d52351753f2295981a57cd7f175cf8"
     }
   ],
   "runtime": {
@@ -639,7 +656,14 @@
         "purpose": "Current non-canonical full-airport overview with a complete runway, sky horizon and rolling synthetic landscape.",
         "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log"
       }
-    ]
+    ],
+    "terrain_patch_correction": {
+      "before_path": "evidence/goal52/overview-woodland-density-iteration.png",
+      "before_sha256": "192B72E631B8197010BCCCD9277D248C855BABE9AFB46350DBDF02A86543FDE2",
+      "after_path": "evidence/goal52/overview-no-south-verge-iteration.png",
+      "after_sha256": "3BBDBC529F29916A39B39F1A7EB48FE7A9C01B49FA973E41F4DF3263D3082B24",
+      "purpose": "Direct runtime comparison shows the raised turf rectangle is removed without changing simulator-authored airport geometry."
+    }
   },
   "acceptance": {
     "goal52_complete": false,
@@ -1204,6 +1228,30 @@
     {
       "path": "evidence/goal52/overview-woodland-density-iteration.png",
       "sha256": "192B72E631B8197010BCCCD9277D248C855BABE9AFB46350DBDF02A86543FDE2"
+    },
+    {
+      "path": "evidence/goal52/airport-terrain-gentle-relief-authoring.log",
+      "sha256": "EC804662A7025563E0CA3723E24B40E7369F4171CF6D3BE76463EB7E41C702F2"
+    },
+    {
+      "path": "evidence/goal52/synthetic-terrain-gentle-relief-import.log",
+      "sha256": "1BE4FC7E62A885BD78FD878378A1C8E12C2A327D9827643B910129DF17EA0DDD"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-remove-south-verge-terrain-build.log",
+      "sha256": "D2DEFD90F63B920D4AFAA28D8D555558B9C720F44AC1C21F13AA5C2479D4F886"
+    },
+    {
+      "path": "evidence/goal52/overview-no-south-verge-iteration.log",
+      "sha256": "CACCBFBDA1BD447C46581E0D838D66C275E1C8EDCDBE81936028916321CCB155"
+    },
+    {
+      "path": "evidence/goal52/overview-no-south-verge-iteration.png",
+      "sha256": "3BBDBC529F29916A39B39F1A7EB48FE7A9C01B49FA973E41F4DF3263D3082B24"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-remove-south-verge-terrain-build.log",
+      "sha256": "BF25530F5F4739A939C9FC5870A69758906A3EFA5FE76330D909A8416E9ABE75"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -2031,6 +2079,37 @@
       "game_build_log": "evidence/goal52/RampLabViewer-woodland-density-iteration-build.log",
       "game_build_log_sha256": "0C617846334D45592982BD514730D426A00B2704BC8DC7553DD63117449D2597",
       "source_commit": "fbce5a35653f37917af7b85d9a2c69d064de7d9e"
+    },
+    {
+      "id": "remove_raised_verge_gentle_relief_iteration",
+      "path": "evidence/goal52/overview-no-south-verge-iteration.png",
+      "sha256": "3BBDBC529F29916A39B39F1A7EB48FE7A9C01B49FA973E41F4DF3263D3082B24",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 80,
+      "camera": "Overview, 160000 cm, -25 degrees yaw, -16 degrees pitch",
+      "canonical": false,
+      "purpose": "Removes the hard-edged rectangle created by a separate hard-coded 1200 m by 70 m raised turf verge. The procedural synthetic terrain now transitions from the level campus into low-relief background terrain over several kilometres. The image confirms the rectangle is absent, while the overall airport still looks sparse and stylized.",
+      "tree_instances": 1200,
+      "terrain_asset": "SM_DemoAirportTerrain",
+      "terrain_mesh_extent_m": "60000 x 50000",
+      "terrain_height_extent_m": 154.76,
+      "removed_visual_only_component": "DemoAirport_SouthApronVerge (1200 m x 70 m)",
+      "fps_near_capture": 50.9,
+      "fps_after_capture": 53.0,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.243,
+      "runtime_log": "evidence/goal52/overview-no-south-verge-iteration.log",
+      "runtime_log_sha256": "CACCBFBDA1BD447C46581E0D838D66C275E1C8EDCDBE81936028916321CCB155",
+      "terrain_authoring_log": "evidence/goal52/airport-terrain-gentle-relief-authoring.log",
+      "terrain_authoring_log_sha256": "EC804662A7025563E0CA3723E24B40E7369F4171CF6D3BE76463EB7E41C702F2",
+      "terrain_import_log": "evidence/goal52/synthetic-terrain-gentle-relief-import.log",
+      "terrain_import_log_sha256": "1BE4FC7E62A885BD78FD878378A1C8E12C2A327D9827643B910129DF17EA0DDD",
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-remove-south-verge-terrain-build.log",
+      "editor_build_log_sha256": "D2DEFD90F63B920D4AFAA28D8D555558B9C720F44AC1C21F13AA5C2479D4F886",
+      "game_build_log": "evidence/goal52/RampLabViewer-remove-south-verge-terrain-build.log",
+      "game_build_log_sha256": "BF25530F5F4739A939C9FC5870A69758906A3EFA5FE76330D909A8416E9ABE75",
+      "source_commit": "9a31e1ce55d52351753f2295981a57cd7f175cf8"
     }
   ],
   "asset_validation": {
@@ -2153,13 +2232,20 @@
     "world_uv_per_centimeter": 0.00018,
     "runtime_attachment_warnings": "none observed in captured session",
     "canopy_base_contacts_trunk_top": true,
-    "latest_runtime_log": "evidence/goal52/overview-woodland-density-iteration.log",
+    "latest_runtime_log": "evidence/goal52/overview-no-south-verge-iteration.log",
     "tree_mesh_instances": 1200,
     "tree_mesh": "SM_BroadleafTree",
     "tree_mesh_source": "tools/goal52/assets/SM_BroadleafTree.fbx",
     "tree_mesh_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
     "tree_mesh_faces": 7082,
-    "tree_placement_pattern": "four deterministic irregular groves centered at +/-900 m X and +/-600 m Y, radius 220 m; filtered against simulator region and support-area footprints"
+    "tree_placement_pattern": "four deterministic irregular groves centered at +/-900 m X and +/-600 m Y, radius 220 m; filtered against simulator region and support-area footprints",
+    "terrain_source": "tools/goal52/create_airport_terrain.py",
+    "terrain_source_fbx": "tools/goal52/assets/SM_DemoAirportTerrain.fbx",
+    "terrain_unreal_asset": "unreal/RampLabViewer/Content/RampLab/Environment/SM_DemoAirportTerrain.uasset",
+    "terrain_relief_profile": "flat synthetic campus; relief begins several kilometres outside the campus and transitions over 0.52 normalized units; generated height extent 154.76 m",
+    "raised_verge_removed": "DemoAirport_SouthApronVerge, a hard-coded 1200 m by 70 m turf slab that caused the visible rectangular patch",
+    "terrain_authoring_log": "evidence/goal52/airport-terrain-gentle-relief-authoring.log",
+    "terrain_import_log": "evidence/goal52/synthetic-terrain-gentle-relief-import.log"
   },
   "building_placement_refinement": {
     "relative_position_units": "centimeters",
