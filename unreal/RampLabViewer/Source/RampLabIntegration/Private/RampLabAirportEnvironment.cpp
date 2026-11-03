@@ -639,6 +639,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                const auto HoldSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
+                const auto HoldSignPost = CreateMaterial(FLinearColor(0.12f, 0.15f, 0.15f));
+                const auto HoldSignLegend = CreateMaterial(FLinearColor(0.96f, 0.72f, 0.12f));
+                FString HoldRunwayNumber = TEXT("09");
+                if (!Design.runways.empty()) {
+                    FString Designation = UTF8_TO_TCHAR(Design.runways.front().designation.c_str());
+                    FString OppositeDesignation;
+                    Designation.Split(TEXT("/"), &HoldRunwayNumber, &OppositeDesignation);
+                }
                 for (const auto& Hold : Design.hold_points) {
                     const auto Node = std::ranges::find(Snapshot->road_nodes, Hold.node, &airside::RoadNodeSnapshot::id);
                     if (Node == Snapshot->road_nodes.end()) continue;
@@ -660,6 +669,60 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 {Node->position_m.x_m + DX * Along - AcrossX, Node->position_m.y_m + DY * Along - AcrossY},
                                 {Node->position_m.x_m + DX * Along + AcrossX, Node->position_m.y_m + DY * Along + AcrossY},
                                 0.45, TaxiMarking, 30.0);
+                        }
+
+                        // Place a small, non-colliding runway sign outside the
+                        // taxiway edge, derived from this simulator hold point.
+                        const double SignAcross = HalfClearance + 3.0;
+                        const airside::Point2d SignPoint{
+                            Node->position_m.x_m - DX * 8.0 - DY * SignAcross,
+                            Node->position_m.y_m - DY * 8.0 + DX * SignAcross};
+                        const FVector SignLocation = ToLocal(SignPoint, 245.0);
+                        const float ApproachYaw = FMath::RadiansToDegrees(FMath::Atan2(-DY, -DX));
+                        // Face the panel back toward approaching traffic.
+                        const float SignYaw = ApproachYaw + 90.0f;
+                        const FString SignId = UTF8_TO_TCHAR(Hold.id.c_str());
+                        AddBox(TEXT("DemoHoldSignBoard_") + SignId, SignLocation,
+                            FVector(3.2, 0.18, 1.05), SignYaw, HoldSignBoard);
+                        const FVector PostLateral(-FMath::Sin(FMath::DegreesToRadians(SignYaw)) * 135.0,
+                            FMath::Cos(FMath::DegreesToRadians(SignYaw)) * 135.0, 0.0);
+                        const FVector PostLowering(0.0, 0.0, -120.0);
+                        AddBox(TEXT("DemoHoldSignPostL_") + SignId, SignLocation + PostLateral + PostLowering,
+                            FVector(0.12, 0.12, 2.45), 0.0f, HoldSignPost);
+                        AddBox(TEXT("DemoHoldSignPostR_") + SignId, SignLocation - PostLateral + PostLowering,
+                            FVector(0.12, 0.12, 2.45), 0.0f, HoldSignPost);
+                        const double SignRadians = FMath::DegreesToRadians(SignYaw);
+                        const FVector SignForward(FMath::Cos(SignRadians), FMath::Sin(SignRadians), 0.0);
+                        const FVector SignFace(-FMath::Sin(SignRadians), FMath::Cos(SignRadians), 0.0);
+                        auto AddLegendBar = [&](const TCHAR* Suffix, const FVector& Position, const FVector& Size) {
+                            AddBox(TEXT("DemoHoldSignLegend_") + SignId + Suffix,
+                                Position, Size, SignYaw, HoldSignLegend);
+                        };
+                        TMap<TCHAR, uint8> DigitMasks;
+                        DigitMasks.Add('0', 0x3f); DigitMasks.Add('1', 0x06); DigitMasks.Add('2', 0x5b);
+                        DigitMasks.Add('3', 0x4f); DigitMasks.Add('4', 0x66); DigitMasks.Add('5', 0x6d);
+                        DigitMasks.Add('6', 0x7d); DigitMasks.Add('7', 0x07); DigitMasks.Add('8', 0x7f);
+                        DigitMasks.Add('9', 0x6f);
+                        for (int32 Digit = 0; Digit < HoldRunwayNumber.Len(); ++Digit) {
+                            const TCHAR Character = HoldRunwayNumber[Digit];
+                            const uint8* Mask = DigitMasks.Find(Character);
+                            if (Mask == nullptr) continue;
+                            const double DigitX = (Digit - (HoldRunwayNumber.Len() - 1) * 0.5) * 52.0;
+                            const FVector DigitCenter = SignLocation + SignForward * DigitX + SignFace * 12.0;
+                            const FVector SegmentCenters[] = {
+                                FVector(0, 0, 25), FVector(0, 0, 0), FVector(0, 0, -25),
+                                SignForward * -18.0 + FVector(0, 0, 12), SignForward * -18.0 - FVector(0, 0, 12),
+                                SignForward * 18.0 + FVector(0, 0, 12), SignForward * 18.0 - FVector(0, 0, 12)};
+                            const FVector SegmentSizes[] = {
+                                FVector(0.38, 0.045, 0.045), FVector(0.38, 0.045, 0.045), FVector(0.38, 0.045, 0.045),
+                                FVector(0.045, 0.045, 0.16), FVector(0.045, 0.045, 0.16),
+                                FVector(0.045, 0.045, 0.16), FVector(0.045, 0.045, 0.16)};
+                            const TCHAR* SegmentNames[] = {TEXT("T"), TEXT("M"), TEXT("B"), TEXT("LU"), TEXT("LL"), TEXT("RU"), TEXT("RL")};
+                            for (int32 Segment = 0; Segment < 7; ++Segment) {
+                                if ((*Mask & (1u << Segment)) == 0) continue;
+                                AddLegendBar(*FString::Printf(TEXT("_%d_%s"), Digit, SegmentNames[Segment]),
+                                    DigitCenter + SegmentCenters[Segment], SegmentSizes[Segment]);
+                            }
                         }
                         break;
                     }

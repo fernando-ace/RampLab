@@ -127,7 +127,7 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 5, 0)
                     [ SNew(SButton).Text(FText::FromString(TEXT("Runway"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Runway"))) ]
                     + SHorizontalBox::Slot().AutoWidth()
-                    [ SNew(SButton).Text(FText::FromString(TEXT("Operations"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Operations"))) ]
+                    [ SNew(SButton).Text(FText::FromString(TEXT("Hold Short"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Hold Short"))) ]
                     + SHorizontalBox::Slot().AutoWidth()
                     [ SNew(SButton).Text(FText::FromString(TEXT("Operations"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Operations"))) ]
                 ]
@@ -143,8 +143,6 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                 [ SNew(SButton).Text(FText::FromString(TEXT("Cinematic"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Cinematic"))) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
                 [ SNew(STextBlock).Text(FText::FromString(TEXT("F3  ·  Presentation / Debug"))).ColorAndOpacity(FLinearColor(0.68f, 0.75f, 0.78f)) ]
-                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
-                [ SNew(SButton).Text(FText::FromString(TEXT("Cinematic"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Cinematic"))) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
                 [ SNew(SSeparator) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)

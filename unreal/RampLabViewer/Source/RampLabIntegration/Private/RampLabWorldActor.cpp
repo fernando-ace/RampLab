@@ -1118,6 +1118,19 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({300.0, 270.0}, 350.0f); CameraDistance = 35000.0f; CameraYaw = -22.0f; CameraPitch = -53.0f;
     } else if (bDemoAirport && Preset == TEXT("Operations")) {
         CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
+    } else if (bDemoAirport && Preset == TEXT("Hold Short")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()
+            && !Snapshot->airport_design->runways.empty()) {
+            const auto& Runway = Snapshot->airport_design->runways.front();
+            CameraFocus = ToWorld(Runway.threshold_09, 120.0f);
+            const auto HoldNode = std::ranges::find(Snapshot->road_nodes, Runway.departure_hold_node,
+                &airside::RoadNodeSnapshot::id);
+            if (HoldNode != Snapshot->road_nodes.end()) CameraFocus = ToWorld(HoldNode->position_m, 120.0f);
+        } else {
+            CameraFocus = ToWorld({0.0, 0.0}, 120.0f);
+        }
+        CameraDistance = 2500.0f; CameraYaw = 0.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 7800.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
