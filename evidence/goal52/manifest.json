@@ -4270,5 +4270,58 @@
     "simulator_sources_changed": false,
     "scenario_yaml_changed": false,
     "known_limit": "Material detail improves the surrounding turf but does not resolve the sparse airport-wide composition or low-poly buildings/vehicles."
+  },
+  "regional_jet_fuselage_livery_refinement": {
+    "status": "ITERATION",
+    "source_commit": "39f38be27fbc460b60f9ab4c9abba78d7f9501d9",
+    "description": "The project-owned regional jet's navy fuselage stripe now follows the modeled fuselage surface along both sides and is widened below the cabin windows. This corrects the prior fixed-Y stripe, which intersected the wider cabin shell. No simulator, aircraft transform, airport geometry, or service behavior changed.",
+    "aircraft_source": "tools/goal52/create_regional_jet.py",
+    "source_fbx": "tools/goal52/assets/SM_GenericRegionalJet.fbx",
+    "source_fbx_sha256": "93A0081CB92B6C88E7424F6CE8E2D53A1A54E003BFC0863CE50C87D187DCC7A1",
+    "unreal_mesh_asset": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
+    "unreal_mesh_sha256": "D58908D8A01638EE4DCAFFE6010E7DE7D486A34615BFC7E06D88A53E60901CD7",
+    "material_slots": [
+      "AircraftBodyPearl",
+      "AircraftGlassDeepBlue",
+      "AircraftLiveryNavy",
+      "AircraftEngineAluminum",
+      "AircraftTireRubber",
+      "AircraftLandingGear"
+    ],
+    "comparison": {
+      "baseline": "evidence/goal52/cinematic-current-source-v3-warm.png",
+      "baseline_sha256": "A0A7D34948587F13F53995609A8CEA101024581578B233E2557E4201E341A7B8",
+      "baseline_source_commit": "a96a51f75553e62cbca97c81795ce15567698228",
+      "baseline_runtime_log": "evidence/goal52/cinematic-current-source-v3-warm.log",
+      "baseline_runtime_log_sha256": "666DEA7A19C40828E6D501233EBB8CB8C9A275EE086F76843B957A4A9AB5E9D2",
+      "candidate": "evidence/goal52/cinematic-regional-jet-follow-surface-livery-final.png",
+      "candidate_sha256": "7C265C93DA4E26C5259734A14663FF34569079151C51AC397B597D13FB3535FB",
+      "camera": "Cinematic",
+      "simulation_seconds": 75,
+      "resolution": "1280x800",
+      "visual_review": "The wider surface-conforming navy band is visible along the cabin side beneath the windows. The whole airport and vehicle presentation remain sparse and stylized, so this is iteration evidence rather than a canonical acceptance view."
+    },
+    "runtime": {
+      "fps_startup": 43.1,
+      "fps_near_capture": 46.0,
+      "fps_after_capture": 45.0,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "active_aircraft": "AX101",
+      "active_service": "Fueling",
+      "assigned_vehicle": "FuelTruck-1 (vehicle_id=1)"
+    },
+    "authoring_preview": "evidence/goal52/regional-jet-livery-follow-surface-preview.png",
+    "authoring_preview_sha256": "6EE4E80214240774712CE34D666DFFC4E83BF281C4ACCF99310D89A83531A1A3",
+    "authoring_log": "evidence/goal52/regional-jet-livery-follow-surface-authoring.log",
+    "authoring_log_sha256": "CE29BB22A78852C5A97486AD2871159A4D8D688D9A9EC09E829D77493536B860",
+    "asset_import_log": "evidence/goal52/regional-jet-livery-follow-surface-import.log",
+    "asset_import_log_sha256": "92F654AD8AE0D061B43E8348C87A8C857A6450900F06251FA16FE09AD3E2E243",
+    "runtime_log": "evidence/goal52/cinematic-regional-jet-follow-surface-livery-final.log",
+    "runtime_log_sha256": "B198A4AEE6C4A2F500F1EE01B10B985CD56FDDF2C7F11816AA34E610A8F1F189",
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "canonical": false,
+    "known_limit": "The cabin-side stripe is more legible, while the aircraft remains mostly plain white and broad airport-scale sparsity and stylized terminal/vehicle detail remain unresolved."
   }
 }
