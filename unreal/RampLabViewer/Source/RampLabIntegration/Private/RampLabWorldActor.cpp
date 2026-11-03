@@ -852,8 +852,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 const double Heading = ServiceAircraft->surface_heading_rad;
                 const double ForwardX = std::cos(Heading), ForwardY = std::sin(Heading);
                 const double SideX = -ForwardY, SideY = ForwardX;
-                const double Along = Vehicle.type == airside::ServiceType::Fueling ? 1.0 : -8.0;
-                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 28.0 : -12.0;
+                const double Along = Vehicle.type == airside::ServiceType::Fueling ? 5.0 : -8.0;
+                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 34.0 : -12.0;
                 PositionMeters = {Center.x_m + ForwardX * Along + SideX * Across,
                     Center.y_m + ForwardY * Along + SideY * Across};
                 ServiceFacingTarget = Center;
@@ -1142,7 +1142,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
-        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 5000.0f; CameraYaw = 145.0f; CameraPitch = -5.0f;
+        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 7200.0f; CameraYaw = 145.0f; CameraPitch = -12.0f;
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {
