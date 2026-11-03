@@ -15,9 +15,10 @@
     "87663eb18a545759fd95ebae2220ba383bebc880",
     "77f04a25eebea237394771db67c914da566206e3",
     "a26d6d47290f6741a29c26345a35d0c8e8646927",
-    "71e086c6dc7c8a4984add144b226489cab374c72"
+    "71e086c6dc7c8a4984add144b226489cab374c72",
+    "7a29b5974e47c4457534163674fa47eac2dee12c"
   ],
-  "source_head": "71e086c6dc7c8a4984add144b226489cab374c72",
+  "source_head": "7a29b5974e47c4457534163674fa47eac2dee12c",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -112,6 +113,22 @@
       "source_commit": "71e086c6dc7c8a4984add144b226489cab374c72",
       "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
       "log": "evidence/goal52/build-RampLabViewer-unique-dressing.log"
+    },
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "7a29b5974e47c4457534163674fa47eac2dee12c",
+      "command": "Build.bat RampLabViewerEditor Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewerEditor-edge-lights.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "result": "Succeeded",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "7a29b5974e47c4457534163674fa47eac2dee12c",
+      "command": "Build.bat RampLabViewer Win64 Development -Project=<RampLabViewer.uproject> -WaitMutex -NoHotReload -MaxParallelActions=4",
+      "log": "evidence/goal52/build-RampLabViewer-edge-lights.log"
     }
   ],
   "runtime": {
@@ -166,7 +183,15 @@
       "latest_corrected_wing_service_fps_near_capture": 59.7,
       "latest_corrected_wing_service_max_frame_delta_seconds": 0.4,
       "latest_corrected_wing_service_frames_over_500ms": 0,
-      "latest_corrected_wing_service_runtime_log": "evidence/goal52/runtime-ground-service-follow-vehicle-corrected-wing-iteration.log"
+      "latest_corrected_wing_service_runtime_log": "evidence/goal52/runtime-ground-service-follow-vehicle-corrected-wing-iteration.log",
+      "latest_edge_lights_overview_fps_near_capture": 61.3,
+      "latest_edge_lights_overview_max_frame_delta_seconds": 0.228,
+      "latest_edge_lights_overview_frames_over_500ms": 0,
+      "latest_edge_lights_overview_runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
+      "latest_cinematic_airport_lights_fps_near_capture": 61.8,
+      "latest_cinematic_airport_lights_max_frame_delta_seconds": 0.219,
+      "latest_cinematic_airport_lights_frames_over_500ms": 0,
+      "latest_cinematic_airport_lights_runtime_log": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log"
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log"
@@ -282,13 +307,12 @@
       "Visual transformation bar: the environment still reads as a sparse, stylized low-poly scene with broad turf and concrete fields; the custom service vehicle and aircraft details need stronger framing and refinement."
     ],
     "performance_reference_capture": {
-      "status": "passed at the latest unique-dressing overview capture; previous cold samples below target remain recorded",
-      "fps_near_capture": 60.6,
-      "fps_before_capture": 61.0,
-      "max_frame_delta_seconds": 0.207,
+      "status": "passed near the latest edge-light overview capture; prior cold samples below target remain recorded",
+      "fps_near_capture": 61.3,
+      "max_frame_delta_seconds": 0.228,
       "frames_over_500ms": 0,
-      "runtime_log": "evidence/goal52/runtime-overview-unique-dressing-iteration.log",
-      "note": "This warm reference window meets the FPS gate. Visual acceptance remains unmet."
+      "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
+      "note": "The latest warm reference window exceeds 45 FPS. The runway/taxiway light housings are small in daylight overview; broad visual acceptance remains unmet."
     }
   },
   "kauo_status": "DATA_BLOCKED",
@@ -534,6 +558,38 @@
     {
       "path": "evidence/goal52/terminal-tower-overview-iteration2.png",
       "sha256": "8F92E3A8A96E4C0004A5EC9B86594AF778D982A60CAC36F6C77667B482BE17D0"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewerEditor-edge-lights.log",
+      "sha256": "9DE013C525A3D05693D8F61B8EFBFDE49E4CF896616465639242696B192C13CE"
+    },
+    {
+      "path": "evidence/goal52/build-RampLabViewer-edge-lights.log",
+      "sha256": "DD9EFF74774A3DBB2A1E2F7248C5ADCA87EEA8C8DEC328556520A846C71EE778"
+    },
+    {
+      "path": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
+      "sha256": "044D853AB8F59D26B9E66B93C37FEBF7F53384D877A21827F45C3BE9F084DA66"
+    },
+    {
+      "path": "evidence/goal52/airport-edge-lights-overview-iteration.png",
+      "sha256": "C7C0AAB15D96A125F09E591B827495BB85F0569CAF9CD95108FA96D75F38EF04"
+    },
+    {
+      "path": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log",
+      "sha256": "73F82BBE024784E02CA9BF9CA602D8578FE16F5DFD6B5B6B57DE5CD3F932A2F7"
+    },
+    {
+      "path": "evidence/goal52/cinematic-airport-lights-iteration.png",
+      "sha256": "70990878E891D2FC5F46C6FBDAAE99710880F13603B8BBDBB8EE6AF31641CE76"
+    },
+    {
+      "path": "evidence/goal52/runtime-edge-lights-cinematic-iteration.log",
+      "sha256": "07EDD629776FBD08F08432B794996F48FC902D5278D72FAB6CEDCD24CEBEFD17"
+    },
+    {
+      "path": "evidence/goal52/edge-lights-cinematic-iteration.png",
+      "sha256": "C93C48048BA1DD47DB7AE4CFBC89800B72286FED31663CF5F23E3ED8E4A7DC68"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -793,6 +849,32 @@
       "purpose": "Runtime check of a terminal tower derived from the synthetic terminal footprint.",
       "runtime_log": "evidence/goal52/runtime-terminal-tower-overview-iteration2.log",
       "runtime_log_sha256": "579FE15128ACA9C72E530A1BAD560A50FADE99469194E06BF6EB6A0580040957"
+    },
+    {
+      "id": "geometry_aligned_edge_lights_overview",
+      "path": "evidence/goal52/airport-edge-lights-overview-iteration.png",
+      "sha256": "C7C0AAB15D96A125F09E591B827495BB85F0569CAF9CD95108FA96D75F38EF04",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 65,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Checks instanced runway/taxiway edge-light placement from simulator geometry; daylight fixtures remain small at this scale.",
+      "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log",
+      "runtime_log_sha256": "044D853AB8F59D26B9E66B93C37FEBF7F53384D877A21827F45C3BE9F084DA66"
+    },
+    {
+      "id": "cinematic_airport_with_edge_lights",
+      "path": "evidence/goal52/cinematic-airport-lights-iteration.png",
+      "sha256": "70990878E891D2FC5F46C6FBDAAE99710880F13603B8BBDBB8EE6AF31641CE76",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 65,
+      "camera": "Cinematic",
+      "canonical": false,
+      "purpose": "Cinematic framing iteration with terminal tower and active fueling scene; not a final accepted hero capture.",
+      "runtime_log": "evidence/goal52/runtime-cinematic-airport-lights-iteration.log",
+      "runtime_log_sha256": "73F82BBE024784E02CA9BF9CA602D8578FE16F5DFD6B5B6B57DE5CD3F932A2F7"
     }
   ],
   "asset_validation": {
@@ -825,5 +907,15 @@
       }
     ],
     "service_vehicle_import_log": "evidence/goal52/ground-service-static-mesh-reimport.log"
+  },
+  "environment_decoration": {
+    "runway_edge_light_instances": 92,
+    "taxiway_edge_light_instances": 134,
+    "static_noncolliding": true,
+    "geometry_sources": [
+      "simulator airport runway threshold endpoints",
+      "aircraft-allowed simulator road graph"
+    ],
+    "runtime_log": "evidence/goal52/runtime-airport-edge-lights-overview-iteration.log"
   }
 }
