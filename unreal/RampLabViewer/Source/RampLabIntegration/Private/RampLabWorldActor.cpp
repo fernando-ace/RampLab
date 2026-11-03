@@ -539,6 +539,7 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleAccessoryActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
+    for (auto& Pair : VehicleServiceHoseActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : FleetVehicleLabels) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : FleetVehicleActors) if (Pair.Value) Pair.Value->Destroy();
     RoadMeshes.Empty();
@@ -556,6 +557,7 @@ void ARampLabWorldActor::ClearTopology()
     VehicleActors.Empty();
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
+    VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
     if (GnssMarkerActor) GnssMarkerActor->Destroy();
@@ -930,6 +932,54 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 Accessories[Index]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
             }
         }
+
+        TArray<AStaticMeshActor*>& HoseSegments = VehicleServiceHoseActors.FindOrAdd(Vehicle.id.value());
+        const bool bHasActiveFuelTask = Vehicle.type == airside::ServiceType::Fueling
+            && ServiceAircraft != nullptr
+            && FindActiveAssignedService(Snapshot, ServiceAircraft->id,
+                airside::ServiceType::Fueling, Vehicle.id) != nullptr;
+        AStaticMeshActor* ServiceAircraftActor = bHasActiveFuelTask
+            ? AircraftActors.FindRef(ServiceAircraft->id.value()).Get() : nullptr;
+        if (ServiceAircraftActor != nullptr) {
+            const bool bCreatingHoseSegments = HoseSegments.Num() < 3;
+            while (HoseSegments.Num() < 3) {
+                AStaticMeshActor* Segment = CreateMirrorActor(TEXT("FuelHose"), Vehicle.id.value(), CylinderMesh);
+                Segment->GetStaticMeshComponent()->SetMaterial(0, AircraftGearMaterial);
+                HoseSegments.Add(Segment);
+            }
+            if (bCreatingHoseSegments) {
+                UE_LOG(LogRampLab, Display,
+                    TEXT("Goal 52 fuel hose visual active: vehicle_id=%u aircraft=%s"),
+                    Vehicle.id.value(), UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()));
+            }
+
+            const FTransform AircraftTransform = ServiceAircraftActor->GetActorTransform();
+            const FVector AircraftLocalVehicle = AircraftTransform.InverseTransformPosition(RenderPosition);
+            const float AircraftSide = AircraftLocalVehicle.Y >= 0.0f ? 1.0f : -1.0f;
+            const FVector TruckCoupling = RenderPosition + Smooth.RotateVector(FVector(-110.0f, -145.0f, 128.0f));
+            const FVector TruckHoseLow = RenderPosition + Smooth.RotateVector(FVector(90.0f, -145.0f, 72.0f));
+            const FVector AircraftCoupling = AircraftTransform.TransformPosition(
+                FVector(-80.0f, AircraftSide * 620.0f, -155.0f));
+            FVector Midpoint = (TruckHoseLow + AircraftCoupling) * 0.5f;
+            Midpoint.Z = FMath::Max(FMath::Min(TruckHoseLow.Z, AircraftCoupling.Z) - 12.0f, Position.Z + 45.0f);
+            const FVector HosePoints[] = {TruckCoupling, TruckHoseLow, Midpoint, AircraftCoupling};
+
+            for (int32 SegmentIndex = 0; SegmentIndex < HoseSegments.Num(); ++SegmentIndex) {
+                AStaticMeshActor* Segment = HoseSegments[SegmentIndex];
+                if (Segment == nullptr) continue;
+                const FVector Delta = HosePoints[SegmentIndex + 1] - HosePoints[SegmentIndex];
+                const float Length = Delta.Size();
+                Segment->SetActorHiddenInGame(false);
+                Segment->SetActorLocation((HosePoints[SegmentIndex] + HosePoints[SegmentIndex + 1]) * 0.5f);
+                Segment->SetActorRotation(Length > KINDA_SMALL_NUMBER
+                    ? FRotationMatrix::MakeFromZ(Delta / Length).Rotator() : FRotator::ZeroRotator);
+                Segment->SetActorScale3D(FVector(0.075f, 0.075f, Length / 100.0f));
+            }
+        } else {
+            for (AStaticMeshActor* Segment : HoseSegments)
+                if (Segment != nullptr) Segment->SetActorHiddenInGame(true);
+        }
+
         Label->SetWorldLocation(RenderPosition + FVector(0.0f, 0.0f, 240.0f));
         Label->SetText(FText::FromString(FString::Printf(
             TEXT("%s - %s"), UTF8_TO_TCHAR(Vehicle.name.c_str()),

@@ -99,6 +99,7 @@ private:
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleDetailActors;
     TMap<uint32, TArray<AStaticMeshActor*>> VehicleAccessoryActors;
+    TMap<uint32, TArray<AStaticMeshActor*>> VehicleServiceHoseActors;
     UPROPERTY() TMap<uint32, TObjectPtr<UTextRenderComponent>> GateLabels;
     UPROPERTY() TMap<uint32, TObjectPtr<UTextRenderComponent>> AircraftLabels;
     UPROPERTY() TMap<uint32, TObjectPtr<UTextRenderComponent>> VehicleLabels;
