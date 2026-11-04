@@ -1047,6 +1047,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
                 }
+                int32 FuelStorageTankCount = 0;
                 for (const auto& Area : Design.support_areas) {
                     if (Area.footprint.empty()) continue;
                     const FString Id = UTF8_TO_TCHAR(Area.id.c_str());
@@ -1058,6 +1059,69 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }();
                     const FVector Location(Center.X * 100.0, -Center.Y * 100.0, 500.0);
                     if (Area.kind == "fuel_staging") {
+                        // The simulator-authored FUEL_STAGING footprint anchors
+                        // visual-only storage tanks; these are not simulator entities.
+                        auto* FuelTankShells = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankShells"));
+                        FuelTankShells->SetupAttachment(SceneRoot);
+                        FuelTankShells->SetStaticMesh(CylinderMesh);
+                        FuelTankShells->SetMobility(EComponentMobility::Static);
+                        FuelTankShells->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankShells->SetMaterial(0, CreateMaterial(FLinearColor(0.48f, 0.56f, 0.57f)));
+                        FuelTankShells->RegisterComponent();
+                        StaticGeometry.Add(FuelTankShells);
+
+                        auto* FuelTankRoofs = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankRoofs"));
+                        FuelTankRoofs->SetupAttachment(SceneRoot);
+                        FuelTankRoofs->SetStaticMesh(CylinderMesh);
+                        FuelTankRoofs->SetMobility(EComponentMobility::Static);
+                        FuelTankRoofs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankRoofs->SetMaterial(0, CreateMaterial(FLinearColor(0.15f, 0.19f, 0.20f)));
+                        FuelTankRoofs->RegisterComponent();
+                        StaticGeometry.Add(FuelTankRoofs);
+
+                        auto* FuelTankVents = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankVents"));
+                        FuelTankVents->SetupAttachment(SceneRoot);
+                        FuelTankVents->SetStaticMesh(CylinderMesh);
+                        FuelTankVents->SetMobility(EComponentMobility::Static);
+                        FuelTankVents->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankVents->SetMaterial(0, CreateMaterial(FLinearColor(0.10f, 0.13f, 0.14f)));
+                        FuelTankVents->RegisterComponent();
+                        StaticGeometry.Add(FuelTankVents);
+
+                        const double OperationalOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                        const double FuelFarmCenterY = Center.Y + 12.0;
+                        constexpr double TankHeightMeters = 6.0;
+                        for (int32 Tank = 0; Tank < 3; ++Tank) {
+                            const double TankX = Center.X + (Tank - 1) * 21.0;
+                            const FVector TankLocation(TankX * 100.0, -FuelFarmCenterY * 100.0,
+                                OperationalOffsetCm + 16.0 + TankHeightMeters * 50.0);
+                            FuelTankShells->AddInstance(FTransform(FRotator::ZeroRotator, TankLocation,
+                                FVector(8.4, 8.4, TankHeightMeters)));
+                            FuelTankRoofs->AddInstance(FTransform(FRotator::ZeroRotator,
+                                TankLocation + FVector(0.0, 0.0, TankHeightMeters * 50.0 - 5.0),
+                                FVector(8.15, 8.15, 0.16)));
+                            FuelTankVents->AddInstance(FTransform(FRotator::ZeroRotator,
+                                TankLocation + FVector(0.0, 0.0, TankHeightMeters * 50.0 + 32.0),
+                                FVector(0.24, 0.24, 0.64)));
+                            ++FuelStorageTankCount;
+                        }
+
+                        // Low containment walls frame the tanks while leaving the
+                        // service-road side open; they have no collision or routing role.
+                        const FVector2D BermCenter = FVector2D(Center.X, FuelFarmCenterY);
+                        AddBox(TEXT("DemoFuelFarmBermWest"),
+                            FVector((BermCenter.X - 30.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                            FVector(0.6, 26.0, 0.7), 0.0f, Apron, false);
+                        AddBox(TEXT("DemoFuelFarmBermEast"),
+                            FVector((BermCenter.X + 30.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                            FVector(0.6, 26.0, 0.7), 0.0f, Apron, false);
+                        AddBox(TEXT("DemoFuelFarmBermNorth"),
+                            FVector(BermCenter.X * 100.0, -(BermCenter.Y + 13.0) * 100.0, 51.0),
+                            FVector(60.0, 0.6, 0.7), 0.0f, Apron, false);
+
                         for (int32 Bay = 0; Bay < 4; ++Bay) {
                             const FVector BayLocation(Center.X * 100.0 + (Bay - 1.5) * 1250.0, -Center.Y * 100.0, 48.0);
                             AddBox(TEXT("DemoFuelStagingBay"), BayLocation, FVector(9.0, 0.25, 0.12), 0.0f, Marking);
@@ -1235,13 +1299,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
                     ApronPanelCount, FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
-                    ParkingStallCount, ParkingCarCount,
+                    FuelStorageTankCount, ParkingStallCount, ParkingCarCount,
                     RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount);
                 return;
             }
