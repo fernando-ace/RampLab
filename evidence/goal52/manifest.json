@@ -5373,5 +5373,30 @@
     "fps_near_capture": 43.4,
     "later_warm_fps": 46.4,
     "frames_over_500ms": 0
+  },
+  "rejected_apron_concrete_texture_scale_iteration_2026_11_04": {
+    "status": "REJECTED_VISUALLY_INEFFECTIVE_AND_BELOW_PERFORMANCE_TARGET",
+    "parameter": "Apron panel WorldUvPerCentimeter temporarily increased from 0.0004 to 0.0008; source restored.",
+    "simulator_or_scenario_changes": false,
+    "capture": "evidence/goal52/overview-apron-texture-scale-iteration.png",
+    "capture_sha256": "9F8EDC258A69829B3D44D40DEB56B4BC8BFBFD0A9FE1A2784185F0B147B27724",
+    "runtime_log": "evidence/goal52/overview-apron-texture-scale-iteration.log",
+    "runtime_log_sha256": "CDC6D6BE65E8D15554816025ECB6459C04F644A4AF3913A012EFDF06B0F15452",
+    "resolution": "1280x800",
+    "camera": "Airport Overview",
+    "simulation_seconds_at_capture": 2242,
+    "scenario": "ramplab_demo_airport seed 50",
+    "runtime_fps_samples": 20,
+    "runtime_fps_range": [30.7, 45.4],
+    "runtime_fps_average": 43.1,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.4,
+    "game_build": "evidence/goal52/RampLabViewer-apron-world-texture-iteration-build.log",
+    "game_build_sha256": "0FB4A9BCBAB41F346BBAE1EF03F43F5098984EA9335654E4856EF54FC0ADC087",
+    "editor_build": "evidence/goal52/RampLabViewerEditor-apron-world-texture-iteration-build.log",
+    "editor_build_sha256": "E9AED7357686C835082C196310DB1111675A365AC939EE830BC6057920CAE1B4",
+    "performance_gate": "FAIL on average: 43.1 FPS against the 45 FPS target.",
+    "visual_result": "No convincing material improvement in the Overview; apron still reads as a nearly uniform broad strip.",
+    "disposition": "Rejected; source restored."
   }
 }
