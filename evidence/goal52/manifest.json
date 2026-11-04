@@ -696,6 +696,42 @@
       "target": "RampLabViewerEditor Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-tree-cutout-build.log",
+      "sha256": "75A5642413A96D1450E5406F928246F80E056CD5D439C21D829C096998A05552",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
+      "source_candidate_retained": false
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-tree-cutout-build.log",
+      "sha256": "D99EEA596F27629D866C2DC86BDD2187038F626BD578767348439E2DC054E0A6",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
+      "source_candidate_retained": false
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-tree-cutout-density-iteration-build.log",
+      "sha256": "7080C4486CC25B57C0BD00279AB6000235300FCEA3D2B6D3A6ED769A226A1562",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
+      "source_candidate_retained": false
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-tree-cutout-density-iteration-build.log",
+      "sha256": "8403BBE63232B3BCAED11658F9DCC84C7BF6FFDFAD748528C89E24C1E3332838",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
+      "source_candidate_retained": false
     }
   ],
   "runtime": {
@@ -2262,6 +2298,42 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-overview-angle-build.log",
       "sha256": "F6610442FB9CC38FBFA62425304009CAE1E067E4DB50804BD5B2DA4949D10710"
+    },
+    {
+      "path": "evidence/goal52/overview-tree-cutout-current-iteration.png",
+      "sha256": "ED0ECC1BF8608F4025BF90460450248A8AD740B994536B1F40280CAA7811CB2F"
+    },
+    {
+      "path": "evidence/goal52/overview-tree-cutout-current-iteration.log",
+      "sha256": "3F33823B83C4B2D6AF043F5C02A7E3FCDCDCBA6F65A70A35D675DF2CA15270A8"
+    },
+    {
+      "path": "evidence/goal52/overview-tree-cutout-tuned-iteration.png",
+      "sha256": "4210C6DB7A3675233E671946AA24D891FCB7AC390D130130EF36B150C82B75FA"
+    },
+    {
+      "path": "evidence/goal52/overview-tree-cutout-tuned-iteration.log",
+      "sha256": "FCF49D8A346CA41F291E3C6452B64D14B7229FC1C4E614D5104BB63F4BDB8447"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-tree-cutout-build.log",
+      "sha256": "75A5642413A96D1450E5406F928246F80E056CD5D439C21D829C096998A05552"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-tree-cutout-build.log",
+      "sha256": "D99EEA596F27629D866C2DC86BDD2187038F626BD578767348439E2DC054E0A6"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-tree-cutout-density-iteration-build.log",
+      "sha256": "7080C4486CC25B57C0BD00279AB6000235300FCEA3D2B6D3A6ED769A226A1562"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-tree-cutout-density-iteration-build.log",
+      "sha256": "8403BBE63232B3BCAED11658F9DCC84C7BF6FFDFAD748528C89E24C1E3332838"
+    },
+    {
+      "path": "evidence/goal52/tree-cutout-material-instancing-fix.log",
+      "sha256": "4947041F65F0962778519BF4D4C8141420FE9582754F0240365BEE2F9757D2DE"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3770,6 +3842,46 @@
       "frames_over_500ms": 0,
       "maximum_frame_delta_seconds": 0.4,
       "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59"
+    },
+    {
+      "id": "tree_cutout_masked_material_overview_rejected_2026_11_04",
+      "path": "evidence/goal52/overview-tree-cutout-tuned-iteration.png",
+      "sha256": "4210C6DB7A3675233E671946AA24D891FCB7AC390D130130EF36B150C82B75FA",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 2241,
+      "camera": "Overview, 118000 cm, -36 degrees yaw, -47 degrees pitch",
+      "canonical": false,
+      "purpose": "Tested the generated masked leaf-card mesh in three instanced batches with the corrected InstancedStaticMeshes material usage flag. The tuned variant reduced attempts to 1500, increased tree size 8–10%, and brightened tint. At 1455 created instances, foliage still reads as dark, isolated crowns cropped at the whole-airport Overview scale; no strong visual gain justified retaining the asset integration.",
+      "candidate_base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
+      "candidate_source_changes_retained": false,
+      "paired_runs": [
+        {
+          "path": "evidence/goal52/overview-tree-cutout-current-iteration.png",
+          "sha256": "ED0ECC1BF8608F4025BF90460450248A8AD740B994536B1F40280CAA7811CB2F",
+          "runtime_log": "evidence/goal52/overview-tree-cutout-current-iteration.log",
+          "runtime_log_sha256": "3F33823B83C4B2D6AF043F5C02A7E3FCDCDCBA6F65A70A35D675DF2CA15270A8",
+          "tree_instances": 1746,
+          "simulation_seconds": 2336,
+          "fps_near_capture": 43.8,
+          "fps_later_warm_sample": 45.6
+        },
+        {
+          "path": "evidence/goal52/overview-tree-cutout-tuned-iteration.png",
+          "sha256": "4210C6DB7A3675233E671946AA24D891FCB7AC390D130130EF36B150C82B75FA",
+          "runtime_log": "evidence/goal52/overview-tree-cutout-tuned-iteration.log",
+          "runtime_log_sha256": "FCF49D8A346CA41F291E3C6452B64D14B7229FC1C4E614D5104BB63F4BDB8447",
+          "tree_instances": 1455,
+          "simulation_seconds": 2241,
+          "fps_near_capture": 43.4,
+          "fps_later_warm_sample": 46.4
+        }
+      ],
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "material_instancing_fix_log": "evidence/goal52/tree-cutout-material-instancing-fix.log",
+      "material_instancing_fix_log_sha256": "4947041F65F0962778519BF4D4C8141420FE9582754F0240365BEE2F9757D2DE",
+      "disposition": "rejected: weak tree improvement at reference scale and below 45 FPS during screenshot; C++ integration restored to prior committed mesh."
     }
   ],
   "asset_validation": {
@@ -5252,5 +5364,14 @@
     "maximum_frame_delta_seconds": 0.4,
     "canonical": false,
     "note": "Steeper angle removes the empty horizon and enlarges airport features. The capture sample clears 45 FPS, one immediate post-capture sample is 44.9 FPS, and later warm samples recover to 48.0 FPS. Scene remains visibly stylized and sparse."
+  },
+  "latest_rejected_tree_cutout_iteration": {
+    "id": "tree_cutout_masked_material_overview_rejected_2026_11_04",
+    "disposition": "rejected; integration reverted to source_head; generated candidate assets and iteration evidence preserved",
+    "screenshot": "evidence/goal52/overview-tree-cutout-tuned-iteration.png",
+    "runtime_log": "evidence/goal52/overview-tree-cutout-tuned-iteration.log",
+    "fps_near_capture": 43.4,
+    "later_warm_fps": 46.4,
+    "frames_over_500ms": 0
   }
 }
