@@ -732,8 +732,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // region bounds, uses four instanced batches, and has no physics
                 // representation or simulator-facing meaning.
                 const FLinearColor ApronPanelColors[] = {
-                    FLinearColor(0.179f, 0.183f, 0.1715f), FLinearColor(0.180f, 0.184f, 0.172f),
-                    FLinearColor(0.181f, 0.1848f, 0.173f), FLinearColor(0.1795f, 0.1835f, 0.172f)};
+                    FLinearColor(0.168f, 0.175f, 0.165f), FLinearColor(0.178f, 0.183f, 0.171f),
+                    FLinearColor(0.188f, 0.192f, 0.180f), FLinearColor(0.196f, 0.199f, 0.185f)};
                 UInstancedStaticMeshComponent* ApronPanelBatches[UE_ARRAY_COUNT(ApronPanelColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(ApronPanelColors); ++Variant) {
                     ApronPanelBatches[Variant] = NewObject<UInstancedStaticMeshComponent>(
