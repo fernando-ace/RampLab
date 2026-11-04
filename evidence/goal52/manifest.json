@@ -68,9 +68,10 @@
     "658304c31f298b036b6b72ac6c28e6597013f5ed",
     "6266e8e4efa81dea718d65f90ca2e2f219ca9e6b",
     "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9",
-    "ba28c1f3873dc1f796a7521bb6377c5845a44f45"
+    "ba28c1f3873dc1f796a7521bb6377c5845a44f45",
+    "fd526254a89e7929d8892211a730d7bd5055bd35"
   ],
-  "source_head": "ba28c1f3873dc1f796a7521bb6377c5845a44f45",
+  "source_head": "fd526254a89e7929d8892211a730d7bd5055bd35",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2924,6 +2925,90 @@
     {
       "path": "evidence/goal52/goal52-current-ba28c1f-final-equipment-yard.log",
       "sha256": "525FEED5EAA308EA7631750AE0F3F4260CA946D8F2DBCAC4427C195C1B2E7402"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-apron-tonal-palette-build.log",
+      "sha256": "DB1A58BA47FDAEF95849822CC83D29028A02BA934663917A15FE3E787F62812C"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-apron-tonal-palette-build.log",
+      "sha256": "B46B89240B909522486CB1E5B25E3A9674071D873EDEC857184643965EC766B7"
+    },
+    {
+      "path": "evidence/goal52/goal52-apron-tonal-palette-candidate-overview-warm.png",
+      "sha256": "464D7FE995C5E0D1FDAA0A2E1D29706743A7729D6AB7CD9B93F812C0F8735E17"
+    },
+    {
+      "path": "evidence/goal52/goal52-apron-tonal-palette-candidate-overview-warm.log",
+      "sha256": "9661E1DD3C405ED6B4A70070B174DBE8D8AFF511D64B8659CB03E34CE9E9C702"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-reference-pack.json",
+      "sha256": "B05DC8E9E3D9F3E08B4F2FD33A534D24022C43D7BBB483FFAB4547850B503974"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-overview.png",
+      "sha256": "7AFDD5BE36AF8A9E6FD3F7EBD4B0642842E02CC297A9E81D2E72AE15F5285BC0"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-overview.log",
+      "sha256": "815EB67344BBD92AD326145060B952A60E2AA45EAA4EAD70A9632DDC9112C8BD"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-active-service.png",
+      "sha256": "1FFB63AE306D2AF1D24EA51F80C3BBDA0ED6583617067C4F34A7CE96187E3B13"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-active-service.log",
+      "sha256": "83905855F23B6757B74A6520BF9CCED10A0C1F17471E9C789102CCA1E865E55C"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-taxiing.png",
+      "sha256": "DC4E874BCFE163E68E4226DA911A381913FA73C108B5AB6A094C88E921613A0D"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-taxiing.log",
+      "sha256": "BB1F03D64FCF3588928C47C42EBB253E0061FFB76D0A2BF9B85295374940AD55"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-runway-taxiway.png",
+      "sha256": "080BC6B59CD559D369D9E4FF933810A9A36583C8263EF5624CAFD2BBB9E63283"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-runway-taxiway.log",
+      "sha256": "EB16B0E43C31EEA846467054D993E221BB0A2F72A84E03E133206EBD1357CBCA"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-cinematic.png",
+      "sha256": "1F42909CD321E8968527178872A1420464A2CD9EC1A4141DF229E6E4EC9DA037"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-cinematic.log",
+      "sha256": "73B71129FC6BED9A35131EB814B11035069CFF1A34354C538587672E74FAD03C"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-debug.png",
+      "sha256": "AADBF98D9930FE32CE989CB650F53BBEC57641C23AECDE4489E6732EEC17C549"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-debug.log",
+      "sha256": "F48DC005CF310767DA466A20B0B688C04E65152366151B692319A407E4456E1F"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-presentation.png",
+      "sha256": "C38E603884F4CA4291A379610E3032921CF54B8112BC74B7A63F2C6333C6DB2E"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-presentation.log",
+      "sha256": "A82C232C7686A55A871943C5220DF943B93CB9718E04C39A13AACB2677BB03FA"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-equipment-yard.png",
+      "sha256": "2129B3A53FF84D81F4BDD3A150EFC0DA108C6E790E987945CCC424BF9FBA6A5C"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-fd52625-final-equipment-yard.log",
+      "sha256": "DAFD5CE85167D45C824E899B69000E56960BDBE48916D436AE1E3C999D12E14C"
     }
   ],
   "non_canonical_iteration_artifacts": {
