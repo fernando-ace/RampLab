@@ -55,9 +55,10 @@
     "cae99ce660a308838196ce2c12661655b9efd734",
     "a96a51f75553e62cbca97c81795ce15567698228",
     "de2983e",
-    "75dd6c34964d510f99f2e62e53131cea4fc7755a"
+    "75dd6c34964d510f99f2e62e53131cea4fc7755a",
+    "f28c543dd96479f678d0f6e799223722e696eadb"
   ],
-  "source_head": "75dd6c34964d510f99f2e62e53131cea4fc7755a",
+  "source_head": "f28c543dd96479f678d0f6e799223722e696eadb",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2188,6 +2189,38 @@
     {
       "path": "evidence/goal52/overview-restored-current-source-warm-check.png",
       "sha256": "3B6486E2919C5698846F061E4CE04656DAC088C2FDF95BB7662848BF9E18C57A"
+    },
+    {
+      "path": "evidence/goal52/overview-118m-camera-iteration.png",
+      "sha256": "7CAD7D6D8C6793548334117ED82E16E30D1E84BAF5AE50610DEDBDB389227A0D"
+    },
+    {
+      "path": "evidence/goal52/overview-118m-camera-iteration.log",
+      "sha256": "7CE25602DCE62781942BFA6E053A8A25A04EB94101E2A051DD6A36BD4B76C446"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-overview-118m-build.log",
+      "sha256": "0594C077B90D8835C628F49A63A321EAB911CDD8B43BD88BA097166A87694EEC"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-overview-118m-build.log",
+      "sha256": "C5984915AD33568093C66E69BBC7103740656BC7C27C053B1B5FD18A11B9F0A8"
+    },
+    {
+      "path": "evidence/goal52/landside-tree-shadows-off.png",
+      "sha256": "E6C3CAD1AFFEC2254FEA75D3AC4C6C5F4C3F3A18A779F03D0512DB1C8932D687"
+    },
+    {
+      "path": "evidence/goal52/landside-tree-shadows-off.log",
+      "sha256": "FBF509FFA2AF623B841D6B943F2399A3E6D52E07A1683D944598255076D236B9"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-tree-shadows-off-build.log",
+      "sha256": "B066FDFA40240E8E8DBB964B01536899C833A022371F574FD09FCF38F7EFE18E"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-tree-shadows-off-build.log",
+      "sha256": "3788361BD655CFF3D6DAD15CF73868347DBDB89AF3A555A1E854C77487369DA6"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3641,6 +3674,42 @@
       "simulator_sources_changed": false,
       "scenario_yaml_changed": false,
       "purpose": "Confirms the restored source commit with terrain V3 and the gabled maintenance hangar after the rejected palette experiment. Performance is above the 45 FPS target with no long frames; the overview remains non-canonical due airport-wide visual sparsity."
+    },
+    {
+      "id": "overview_118m_framing",
+      "path": "evidence/goal52/overview-118m-camera-iteration.png",
+      "sha256": "7CAD7D6D8C6793548334117ED82E16E30D1E84BAF5AE50610DEDBDB389227A0D",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 150,
+      "camera": "Overview",
+      "canonical": false,
+      "purpose": "Frames the operational runway, apron, stands, terminal, and parking area larger while preserving the airport overview angle and focus.",
+      "runtime_log": "evidence/goal52/overview-118m-camera-iteration.log",
+      "runtime_log_sha256": "7CE25602DCE62781942BFA6E053A8A25A04EB94101E2A051DD6A36BD4B76C446",
+      "fps_near_capture": 47.8,
+      "fps_after_capture": 47.7,
+      "fps_later_minimum": 42.3,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "source_commit": "f28c543dd96479f678d0f6e799223722e696eadb"
+    },
+    {
+      "id": "tree_shadow_casting_off_trial",
+      "path": "evidence/goal52/landside-tree-shadows-off.png",
+      "sha256": "E6C3CAD1AFFEC2254FEA75D3AC4C6C5F4C3F3A18A779F03D0512DB1C8932D687",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 150,
+      "camera": "Landside",
+      "canonical": false,
+      "purpose": "Tests disabling shadows on the retained 1,775 static trees. This source-only candidate was not retained; later samples reached 39.6 FPS and did not improve runtime performance.",
+      "runtime_log": "evidence/goal52/landside-tree-shadows-off.log",
+      "runtime_log_sha256": "FBF509FFA2AF623B841D6B943F2399A3E6D52E07A1683D944598255076D236B9",
+      "fps_near_capture": 44.5,
+      "fps_later_minimum": 39.6,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4
     }
   ],
   "asset_validation": {
@@ -3827,12 +3896,19 @@
   "overview_camera_iteration": {
     "focus_local_m": [
       0,
-      0
+      220
     ],
-    "distance_cm": 160000,
-    "yaw_degrees": -25,
-    "pitch_degrees": -16,
-    "runtime_capture": "evidence/goal52/overview-centered-full-runway-iteration.png",
+    "distance_cm": 118000,
+    "yaw_degrees": -36,
+    "pitch_degrees": -32,
+    "runtime_capture": "evidence/goal52/overview-118m-camera-iteration.png",
+    "runtime_log": "evidence/goal52/overview-118m-camera-iteration.log",
+    "source_commit": "f28c543dd96479f678d0f6e799223722e696eadb",
+    "fps_near_capture": 47.8,
+    "fps_after_capture": 47.7,
+    "fps_later_minimum": 42.3,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.4,
     "canonical": false
   },
   "current_reference_view_pack": {
