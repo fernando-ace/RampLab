@@ -57,7 +57,7 @@
     {"source":"Project-authored Blender assets","license":"original project content; no third-party model license assumed","decision":"primary aircraft, GSE, scenery and texture plan"}
   ],
   "asset_prototypes_2026_11_04": {
-    "status":"SOURCE_ASSETS_GENERATED_AND_PREVIEWED_RUNTIME_IMPORT_PENDING",
+    "status":"SOURCE_ASSETS_GENERATED_PREVIEWED_AND_IMPORTED_RUNTIME_CAPTURE_PENDING",
     "blender":"5.2.3 LTS",
     "aircraft":{
       "generator":"tools/goal52b/create_regional_jet.py",
@@ -87,12 +87,21 @@
       "content_pngs":["unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png","unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png"]
     },
     "unreal_asset_import":"tools/goal52b/import_visual_assets.py",
+    "runtime_import":{
+      "status":"SUCCEEDED",
+      "log":"evidence/goal52b/visual-assets-import-final.log",
+      "mesh_assets":["/Game/RampLab/Aircraft/SM_GenericRegionalJet","/Game/RampLab/Vehicles/SM_FuelServiceTruck","/Game/RampLab/Vehicles/SM_BaggageTractor"],
+      "textures":["/Game/RampLab/Textures/T_AirportConcrete","/Game/RampLab/Textures/T_AirportAsphalt"],
+      "editor_target":"SUCCEEDED",
+      "editor_build_log":"evidence/goal52b/RampLabViewerEditor-asset-import-prerequisite-build.log",
+      "simulator_libraries":"MSVC 14.44.35207, pinned to Unreal's 14.44 toolchain"
+    },
     "runtime_captures":null
   },
   "after_visual_pack": null,
   "before_after_comparisons": [],
-  "unreal_builds": [],
-  "simulator_regression": null,
+  "unreal_builds":[{"target":"RampLabViewerEditor Win64 Development","status":"SUCCEEDED","log":"evidence/goal52b/RampLabViewerEditor-asset-import-prerequisite-build.log"},{"target":"RampLabViewer Win64 Development","status":"IN_PROGRESS","log":"evidence/goal52b/RampLabViewerGame-asset-import-prerequisite-build.log"}],
+  "simulator_regression":{"ctest":"232/232 passed","ctest_log":"evidence/goal52b/cmake-simulator-ctest-release.log","direct_test_binary":"231/231 passed","direct_test_log":"evidence/goal52b/cmake-simulator-ue-v143-tests.log","seed50_metrics_sha256":"15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A","seed50_events_sha256":"119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6","seed_runs_identical":true},
   "runtime_performance": null,
   "geometry_transform_checks": null,
   "remaining_visual_defects": ["All major airport-wide visual quality defects identified in diagnosis remain to be addressed."],

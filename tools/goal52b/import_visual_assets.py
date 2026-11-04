@@ -67,7 +67,6 @@ for name in ("T_AirportConcrete", "T_AirportAsphalt"):
     texture.set_editor_property("srgb", True)
     texture.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_DEFAULT)
     unreal.EditorAssetLibrary.save_asset(asset_path, only_if_is_dirty=False)
-    unreal.log("GOAL52B_TEXTURE_READY path={} dimensions={}x{} srgb=true".format(
-        asset_path, texture.get_editor_property("blueprint_width"), texture.get_editor_property("blueprint_height")))
+    unreal.log("GOAL52B_TEXTURE_READY path={} srgb=true".format(asset_path))
 
 unreal.log("GOAL52B_VISUAL_ASSET_IMPORT_COMPLETE")
