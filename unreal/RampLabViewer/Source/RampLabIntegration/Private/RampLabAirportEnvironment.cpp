@@ -1032,15 +1032,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (const auto& Point : Stand.footprint) { Center.x_m += Point.x_m; Center.y_m += Point.y_m; }
                     Center.x_m /= static_cast<double>(Stand.footprint.size());
                     Center.y_m /= static_cast<double>(Stand.footprint.size());
-                    const FVector LabelPosition = ToLocal({Center.x_m, 305.0}, 45.0);
+                    const FVector LabelPosition = ToLocal({Center.x_m, Center.y_m}, 30.0);
                     auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(TEXT("DemoStand_%s"), UTF8_TO_TCHAR(Stand.id.c_str())));
                     Label->SetupAttachment(SceneRoot);
                     Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
                     Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
-                    Label->SetWorldSize(600.0f);
+                    Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+                    Label->SetWorldSize(250.0f);
                     Label->SetTextRenderColor(FColor(240, 239, 222));
                     Label->SetWorldLocation(LabelPosition);
-                    Label->SetWorldRotation(FRotator(0.0f, 180.0f, 0.0f));
+                    Label->SetWorldRotation(FRotator::ZeroRotator);
                     Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                     Label->RegisterComponent();
                     AirportMarkings.Add(Label);
