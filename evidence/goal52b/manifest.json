@@ -14,6 +14,14 @@
   "kauo_status": "DATA_BLOCKED",
   "pushed": false,
   "merged": false,
+  "goal51_visual_baseline": {
+    "image": "evidence/goal51/hero-turnaround.png",
+    "image_sha256": "31675CD35D980BB55684244FEA913B4E0B1E9AB8B66345BEBC3D5841E0BB96A9",
+    "resolution": "1536x864",
+    "camera": "Follow Aircraft",
+    "simulation_seconds": 7199,
+    "visual_read": "single smooth white aircraft on a featureless gray surface with floating labels and no visible airport infrastructure"
+  },
   "baseline_visual_review": {
     "status": "INSPECTED_FAILS_VISUAL_GATE",
     "source_commit": "fd526254a89e7929d8892211a730d7bd5055bd35",

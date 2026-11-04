@@ -14,6 +14,8 @@
 
 ## Initial visual diagnosis
 
+The supplied Goal 51 hero screenshot is retained as the original before-state: `evidence/goal51/hero-turnaround.png` (1536×864; SHA-256 `31675CD35D980BB55684244FEA913B4E0B1E9AB8B66345BEBC3D5841E0BB96A9`). It shows a single smooth white aircraft over a featureless gray surface, floating aircraft/stand labels, and no airport buildings, runway, service equipment, or material detail. The eight Goal 52 captures below are an additional intermediate reference showing the incomplete airport environment before this recovery branch.
+
 I inspected the eight committed Goal 52 runtime screenshots at 1280×800. They are actual game captures, not editor previews. The image files, camera/mode, simulation second, raw runtime logs, and their hashes are recorded in `evidence/goal52/manifest.json` and the machine-readable pack `evidence/goal52/goal52-current-fd52625-final-reference-pack.json`.
 
 | View | Baseline capture | Specific failure seen |
