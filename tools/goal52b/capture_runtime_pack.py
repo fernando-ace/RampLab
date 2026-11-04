@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -15,7 +17,7 @@ EDITOR = Path(r"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealE
 SOURCE_COMMIT = subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True
 ).strip()
-CAPTURE_LABEL = f"goal52b-{SOURCE_COMMIT[:7]}"
+CAPTURE_LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal52b-{SOURCE_COMMIT[:7]}-nozen")
 OUTPUT_DIR = ROOT / "evidence" / "goal52b" / "runtime-after"
 
 VIEWS = [
@@ -59,7 +61,7 @@ def capture(view_id: str, camera: str, delay: float, debug: bool,
     # Pass the native command line verbatim. Popen(list) doubles embedded quotes
     # on Windows, which makes Unreal strip multiword preset values to empty.
     command_line = (
-        f'"{EDITOR}" "{PROJECT}" -game -windowed -ResX=1280 -ResY=800 -NoSplash '
+        f'"{EDITOR}" "{PROJECT}" -game -windowed -ResX=1280 -ResY=800 -NoSplash -DDC=NoZenLocalFallback '
         f'-RampLabDemoAirport -RampLabPlaybackSpeed=10 -abslog={log} '
         f'-RampLabScreenshot={image} -RampLabCameraPreset="{camera}" '
         f'-RampLabScreenshotDelaySeconds={delay} -RampLabScreenshotSettleSeconds=1.5 '
@@ -67,7 +69,7 @@ def capture(view_id: str, camera: str, delay: float, debug: bool,
     )
     process = subprocess.Popen(command_line, executable=str(EDITOR), cwd=ROOT)
     try:
-        deadline = time.monotonic() + max(120.0, delay + 90.0)
+        deadline = time.monotonic() + max(5400.0, delay + 180.0)
         while time.monotonic() < deadline:
             if process.poll() is not None:
                 raise RuntimeError(f"Unreal exited with code {process.returncode}: {view_id}")
@@ -139,8 +141,19 @@ def main() -> None:
     if not EDITOR.is_file() or not PROJECT.is_file():
         raise FileNotFoundError("Unreal 5.8 editor or RampLabViewer project is unavailable")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    results = [capture(*view) for view in VIEWS]
+    requested_views = set(sys.argv[1:])
+    selected_views = [view for view in VIEWS if not requested_views or view[0] in requested_views]
+    if requested_views and len(selected_views) != len(requested_views):
+        raise ValueError(f"Unknown view IDs requested: {sorted(requested_views - {view[0] for view in selected_views})}")
     output = OUTPUT_DIR / f"{CAPTURE_LABEL}-reference-pack.json"
+    prior_results = []
+    if output.is_file():
+        previous = json.loads(output.read_text(encoding="utf-8"))
+        if previous.get("source_commit") != SOURCE_COMMIT:
+            raise RuntimeError("Existing pack belongs to a different source commit")
+        prior_results = previous.get("views", [])
+    captured_ids = {result["id"] for result in prior_results}
+    results = prior_results + [capture(*view) for view in selected_views if view[0] not in captured_ids]
     output.write_text(json.dumps({"source_commit": SOURCE_COMMIT, "resolution": "1280x800", "views": results},
                                  indent=2) + "\n", encoding="utf-8")
     print(f"Pack: {output}", flush=True)
