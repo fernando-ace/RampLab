@@ -333,8 +333,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
     if (Turf != nullptr) {
         if (DemoTerrainMaterial != nullptr) {
-            Turf->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.58f);
-            Turf->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.42f);
+            Turf->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.42f);
+            Turf->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.65f);
             Turf->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture);
             Turf->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
             Turf->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
@@ -355,8 +355,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         if (BandMaterial != nullptr) {
             if (DemoTerrainMaterial != nullptr) {
                 const FLinearColor Color = TerrainFlatColors[Band];
-                BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.58f);
-                BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.42f);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.42f);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.65f);
                 BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture);
                 BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
                 BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
