@@ -5128,5 +5128,37 @@
     "visual_result": "No plainly visible terrain improvement at Overview distance; airport still reads as open flat turf around the operational surfaces.",
     "performance_gate": "FAIL: late-session samples remained below 45 FPS.",
     "disposition": "Rejected; retained capture/log provenance and restored all tested source and asset files."
+  },
+  "aircraft_livery_state_invariance_2026_11_04": {
+    "status": "ACCEPTED_AIRCRAFT_PRESENTATION_CONSISTENCY_GOAL_IN_PROGRESS",
+    "source_commit": "d88f0a830143b10c2e774e31dcac5bb584012295",
+    "change": "The regional aircraft body, wings and default-detail materials no longer switch to waiting/ready colors when simulator state changes. The authored pearl body, blue livery, glass, engine and gear materials remain consistent. Simulator state is still sourced and displayed through the existing operational labels/debug path.",
+    "simulator_or_scenario_changes": false,
+    "capture": "evidence/goal52/follow-aircraft-stable-livery-iteration.png",
+    "capture_sha256": "B6BD6BAA0958D4ECD87C5846CB17B197F455819A579FAAA73BD165663E733113",
+    "runtime_log": "evidence/goal52/follow-aircraft-stable-livery-iteration.log",
+    "runtime_log_sha256": "F03265A786539FE6DF8172E8DEFC2687EA359CB0310A563EE8C5572D2412A888",
+    "requested_camera": "Follow Aircraft",
+    "runtime_camera": "Follow Aircraft",
+    "resolution": "1280x800",
+    "simulation_seconds_at_capture": 521,
+    "aircraft_state_at_capture": "AX101 ReadyForPushback at G1; AR401 and AR502 Arriving at G4 and G5",
+    "synchronized_entities": "5 aircraft and 2 vehicles",
+    "runtime_fps_samples": 11,
+    "runtime_fps_range": [
+      36.6,
+      43.1
+    ],
+    "fps_near_capture": 40.7,
+    "fps_late_session": 43.1,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.4,
+    "game_build": "evidence/goal52/RampLabViewer-stable-aircraft-livery-build.log",
+    "game_build_sha256": "1D160DC0C9E90B0776FB626385E729B6AA1E74497CD0EF8BC0DFB812C1975750",
+    "editor_build": "evidence/goal52/RampLabViewerEditor-stable-aircraft-livery-build.log",
+    "editor_build_sha256": "890185710068CE1230D1A2F429A83B07701FC8C80663D69AC9E371CE8EC939AB",
+    "performance_gate": "FAIL for this session: late-session samples remained below the required 45 FPS.",
+    "visual_result": "Runtime view shows aircraft retaining pearl-and-blue livery at a ReadyForPushback snapshot; operational state does not recolor the fuselage.",
+    "limitation": "This fixes state-driven livery inconsistency but does not close the broader stylized-aircraft or airport-wide scene-density gap."
   }
 }
