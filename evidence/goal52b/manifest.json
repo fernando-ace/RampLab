@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "goal": "RampLab Goal 52B visual quality recovery",
+  "status": "IN_PROGRESS",
+  "disposition": null,
+  "branch": "goal52b-visual-quality-recovery",
+  "base_commit": "d3f7c9cffb399d37e19fe20ed6569dfe28324bef",
+  "goal51_ancestor": "625e1a3918b065cf132c567d37f7303543a388ab",
+  "goal52_source_commit": "fd526254a89e7929d8892211a730d7bd5055bd35",
+  "source_head": "d3f7c9cffb399d37e19fe20ed6569dfe28324bef",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false,
+  "baseline_visual_review": {
+    "status": "INSPECTED_FAILS_VISUAL_GATE",
+    "source_commit": "fd526254a89e7929d8892211a730d7bd5055bd35",
+    "pack": "evidence/goal52/goal52-current-fd52625-final-reference-pack.json",
+    "resolution": "1280x800",
+    "views": [
+      {"id":"overview","camera":"Airport Overview","mode":"presentation","simulation_seconds":2129,"image":"evidence/goal52/goal52-current-fd52625-final-overview.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-overview.log"},
+      {"id":"active-service","camera":"Cinematic","mode":"presentation","simulation_seconds":57,"image":"evidence/goal52/goal52-current-fd52625-final-active-service.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-active-service.log"},
+      {"id":"equipment-yard","camera":"Equipment Yard","mode":"presentation","simulation_seconds":465,"image":"evidence/goal52/goal52-current-fd52625-final-equipment-yard.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-equipment-yard.log"},
+      {"id":"taxiing","camera":"Follow Aircraft","mode":"presentation","simulation_seconds":565,"image":"evidence/goal52/goal52-current-fd52625-final-taxiing.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-taxiing.log"},
+      {"id":"runway-taxiway","camera":"Runway","mode":"presentation","simulation_seconds":565,"image":"evidence/goal52/goal52-current-fd52625-final-runway-taxiway.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-runway-taxiway.log"},
+      {"id":"cinematic","camera":"Cinematic","mode":"presentation","simulation_seconds":564,"image":"evidence/goal52/goal52-current-fd52625-final-cinematic.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-cinematic.log"},
+      {"id":"debug","camera":"Cinematic","mode":"debug","simulation_seconds":565,"image":"evidence/goal52/goal52-current-fd52625-final-debug.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-debug.log"},
+      {"id":"presentation","camera":"Cinematic","mode":"presentation","simulation_seconds":564,"image":"evidence/goal52/goal52-current-fd52625-final-presentation.png","runtime_log":"evidence/goal52/goal52-current-fd52625-final-presentation.log"}
+    ],
+    "highest_impact_causes": [
+      "regional jet looks like a smooth white placeholder at service distance",
+      "baggage train reads as isolated colored boxes; tractor form is obscured",
+      "broad regular apron panel grid dominates weak concrete finish",
+      "taxiway texture is overly noisy and aircraft forms repeat without visual distinction",
+      "terminal/hangar/support structures are small, dark, and underspecified",
+      "terrain is flat olive turf with sparse repeated stylized trees",
+      "overview is near-vertical and low views leave excessive empty foreground",
+      "daylight/material hierarchy is weak, with flat field, bright pavement, dark structures, and pale horizon"
+    ]
+  },
+  "asset_inventory": [
+    {"name":"SM_GenericRegionalJet","source":"tools/goal52/create_regional_jet.py; tools/goal52/assets/SM_GenericRegionalJet.fbx","provenance":"original project-owned procedural Blender mesh","issue":"generic silhouette and sparse details; dominant placeholder-like aircraft"},
+    {"name":"SM_FuelServiceTruck","source":"tools/goal52/create_ground_service_vehicles.py; tools/goal52/assets/SM_FuelServiceTruck.fbx","provenance":"original project-owned procedural Blender mesh","issue":"small/simple at service-view distance"},
+    {"name":"SM_BaggageTractor","source":"tools/goal52/create_ground_service_vehicles.py; tools/goal52/assets/SM_BaggageTractor.fbx","provenance":"original project-owned procedural Blender mesh","issue":"static staged train visually reads as cargo boxes"},
+    {"name":"SM_BroadleafTree","source":"tools/goal52/create_broadleaf_tree.py; tools/goal52/assets/SM_BroadleafTree.fbx","provenance":"original project-owned procedural Blender mesh","issue":"small repetitive stylized crown"},
+    {"name":"SM_DemoAirportTerrain","source":"tools/goal52/create_airport_terrain.py; tools/goal52/assets/SM_DemoAirportTerrain.fbx","provenance":"original project-owned procedural Blender mesh","issue":"broad flat field and weak terrain transition"},
+    {"name":"Asphalt, concrete, grass textures/materials","source":"unreal/RampLabViewer/Content/RampLab/Textures and Materials; tools/goal52 generators/importers","provenance":"project-owned/generated content; audit source dimensions and tile scale before replacement","issue":"apron grid too regular; concrete weak; taxiway noisy; turf flat"},
+    {"name":"Airport structures and dressing","source":"runtime components in RampLabAirportEnvironment.cpp and viewer integration","provenance":"project-authored scene dressing","issue":"small primitive/repeated forms; limited façade detail, density, access context, lighting"}
+  ],
+  "external_asset_review": [
+    {"source":"https://polyhaven.com/license","license":"CC0 for Poly Haven HDRIs, textures, and 3D models per official license page","decision":"potential source for environment/material assets; no aircraft/GSE selected or imported; verify exact asset utility and record exact page if used"},
+    {"source":"https://www.flightgear.org/about/license/","license":"FlightGear project GPL; individual aircraft file provenance/license still needs checking","decision":"not imported; distribution compatibility must be assessed per candidate"},
+    {"source":"https://sketchfab.com/developers/download-api/guidelines","license":"downloadable model terms vary; Creative Commons model use requires author/source credit per official guidance","decision":"not imported; a search result is insufficient; require exact model page, license, attribution, and redistribution notes"},
+    {"source":"Project-authored Blender assets","license":"original project content; no third-party model license assumed","decision":"primary aircraft, GSE, scenery and texture plan"}
+  ],
+  "after_visual_pack": null,
+  "before_after_comparisons": [],
+  "unreal_builds": [],
+  "simulator_regression": null,
+  "runtime_performance": null,
+  "geometry_transform_checks": null,
+  "remaining_visual_defects": ["All major airport-wide visual quality defects identified in diagnosis remain to be addressed."],
+  "final_disposition": null
+}
