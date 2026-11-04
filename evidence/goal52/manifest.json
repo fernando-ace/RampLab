@@ -64,9 +64,10 @@
     "883458593283d8b81077ce954773385b634e12df",
     "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
     "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
-    "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91"
+    "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
+    "658304c31f298b036b6b72ac6c28e6597013f5ed"
   ],
-  "source_head": "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
+  "source_head": "658304c31f298b036b6b72ac6c28e6597013f5ed",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2644,6 +2645,22 @@
     {
       "path": "evidence/goal52/goal52-current-f7060e9-presentation.log",
       "sha256": "124017240d624deb5ce3aa4a7b7791167a4aa6e2a15b327a3ac980bf8a0c862a"
+    },
+    {
+      "path": "evidence/goal52/goal52-stand-signage-double-sided-cinematic.png",
+      "sha256": "d07074744bb88b0791fa78dbcee2c6a07963a17174c66b73c1fe2bdce32ba0f3"
+    },
+    {
+      "path": "evidence/goal52/goal52-stand-signage-double-sided-cinematic.log",
+      "sha256": "cf8f977eaeb5b2a60702a9b66a060739db5eb80882fb632449662a5c976d881f"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-stand-signage-double-sided-build.log",
+      "sha256": "bb26776e1fa14aa6c57f9dbdea7c1dcfa5cdebdc6b6044bf3cf0931ee873175f"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-stand-signage-double-sided-build.log",
+      "sha256": "7b96482af21bb5644d093854e5f96b6273bcbd7d413ed2928a0b4ad2cfe70f5b"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -6416,5 +6433,33 @@
     "all_views_frames_over_500ms": 0,
     "all_views_meet_45_fps_in_short_capture_windows": false,
     "limitation": "Active-service, Runway, Cinematic, Debug, and Presentation captures use short per-launch delays and retain cold/early samples below 45 FPS. The full-airport scene still reads sparse and stylized."
+  },
+  "stand_identifier_signage_2026_11_04": {
+    "status": "ACCEPTED_NON_COLLIDING_SYNTHETIC_STAND_SIGNAGE_GOAL_IN_PROGRESS",
+    "source_commit": "658304c31f298b036b6b72ac6c28e6597013f5ed",
+    "geometry_source": "Signs are placed from the outer edge and X center of each simulator-authored stand footprint; stand footprint, routing, and operational state are unchanged.",
+    "visuals": "Fixed dark boards with pale stand IDs on both faces and two support posts; all decorative components are collisionless.",
+    "simulator_or_scenario_changes": false,
+    "runtime_capture": {
+      "image": "evidence/goal52/goal52-stand-signage-double-sided-cinematic.png",
+      "runtime_log": "evidence/goal52/goal52-stand-signage-double-sided-cinematic.log",
+      "camera": "Cinematic",
+      "resolution": "1280x800",
+      "simulation_seconds": 135,
+      "visible_identifier": "A1",
+      "fps_samples": [
+        38.2,
+        39.2
+      ],
+      "frames_over_500ms": [
+        0,
+        0
+      ]
+    },
+    "builds": [
+      "evidence/goal52/RampLabViewer-stand-signage-double-sided-build.log",
+      "evidence/goal52/RampLabViewerEditor-stand-signage-double-sided-build.log"
+    ],
+    "limitation": "Short close-view launch samples are below 45 FPS; this is a visual clarity change only."
   }
 }
