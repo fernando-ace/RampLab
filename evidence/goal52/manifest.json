@@ -63,9 +63,10 @@
     "1c8629ef4f056fa6911d520f506d5ff8df164a59",
     "883458593283d8b81077ce954773385b634e12df",
     "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
-    "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a"
+    "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
+    "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91"
   ],
-  "source_head": "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
+  "source_head": "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -817,7 +818,13 @@
       "latest_steeper_overview_post_capture_min_fps": 44.9,
       "latest_steeper_overview_later_warm_fps": 48.0,
       "latest_steeper_overview_frames_over_500ms": 0,
-      "latest_steeper_overview_max_frame_delta_seconds": 0.4
+      "latest_steeper_overview_max_frame_delta_seconds": 0.4,
+      "latest_committed_90pct_overview_fps_near_capture": 45.8,
+      "latest_committed_90pct_overview_fps_immediately_after_capture": 45.8,
+      "latest_committed_90pct_overview_late_warm_fps": 46.1,
+      "latest_committed_90pct_overview_frames_over_500ms": 0,
+      "latest_committed_90pct_overview_max_frame_delta_seconds": 0.4,
+      "latest_reference_pack_other_view_cold_samples_below_45": true
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log",
@@ -2553,6 +2560,90 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-fuel-farm-dressing-candidate-build.log",
       "sha256": "f133064e44b81efbe00b74b7a44727252eac5a5233226a2bbe3a3eafd0b63866"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-overview.png",
+      "sha256": "00a6d1488b60a9a919f0575a55efcc358f6a460a9cc731512ff07e60e20ebb74"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-overview.log",
+      "sha256": "1d274c10ef420185e44c2b815d780e68f8b44d869e61aa7f7e50ae6204cea6fc"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-repeat-overview.png",
+      "sha256": "2257aea56624db381180257a0b8c316f00d782bf56165cd023a557d342cfb20e"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-repeat-overview.log",
+      "sha256": "eaff38b4fc61eb8759050ccf6318b52780b6e358a8db34d385a244dc98f18d8d"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-committed-overview.png",
+      "sha256": "61ccf5d88b921fbef7323676b933768b9c19fded500431d24b9fe2b74c3b097d"
+    },
+    {
+      "path": "evidence/goal52/goal52-screenpercentage-90-committed-overview.log",
+      "sha256": "a4402908f31f5e580d4efc762d44e087d9fa0c9571a1c2d3e755fe99f8fb5ecc"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-reference-pack.json",
+      "sha256": "728bccb37d6f3bd9ed4de79537ce67adfbf85ba63f254d3744c187b395223aaf"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-overview.png",
+      "sha256": "fc9723a08738cbc28aa02f96e4621fb74348bec17ecac4f5bb0757ea38bad1c7"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-overview.log",
+      "sha256": "195dc139113c9ce3c593734384bd88e368eb8907e09d8b47d5fe59fa42419ec2"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-active-service.png",
+      "sha256": "c5fefdaa6bccd517fccd7d4d25fcff34185c367b7408c12b4fb1a0aad7dd192c"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-active-service.log",
+      "sha256": "63e0dbfed77afcd8056a21e8f99f8ee0d44d09c466b532ec2825f6f532318f28"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-taxiing.png",
+      "sha256": "dfa14e27bd12b9f9ceb3b358a1737404c7025882217c2bc3ea346413bdd1c6f7"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-taxiing.log",
+      "sha256": "516f260f44133cc7c188f6ebc8dd995567538e524e9f374e154a9b822dd96fb9"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-runway-taxiway.png",
+      "sha256": "cae62d321d3bc674c57d745c6ab429553f861a1c4edd3731eba505207ffdab73"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-runway-taxiway.log",
+      "sha256": "0f07be447aceb41128d1b8768d00f5f68565ca01c5efc303c78dec59e0a70a9d"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-cinematic.png",
+      "sha256": "769a63e6a82236daa46c95cd8b963f81ec3d3dfcf8aee56bf91a0320a669bf1e"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-cinematic.log",
+      "sha256": "0971648d09c6382ebdfb0d61de48a7cce7cebd14d1582260d20d717f682d8f26"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-debug.png",
+      "sha256": "bc113907c80357dfa35804e57a20005e545c9de2ff94801b739d13a004386dc2"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-debug.log",
+      "sha256": "bb15acda542811b1fb7e5b0568bdaeef077f743a2f08c976ba7bc3eefc31317a"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-presentation.png",
+      "sha256": "46b1417f6cd290e2cfc0c574a563a9748afc8e2fa548bd1546011264848b5c5a"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-f7060e9-presentation.log",
+      "sha256": "124017240d624deb5ce3aa4a7b7791167a4aa6e2a15b327a3ac980bf8a0c862a"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -6081,5 +6172,249 @@
       "evidence/goal52/RampLabViewerEditor-fuel-farm-dressing-candidate-build.log"
     ],
     "limitation": "The tanks read more clearly in Runway view than in whole-airport Overview; repeatable 45 FPS target remains unmet."
+  },
+  "latest_screen_percentage_optimization_2026_11_04": {
+    "status": "ACCEPTED_FOR_SYNTHETIC_AIRPORT_RUNTIME_GOAL_IN_PROGRESS",
+    "source_commit": "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
+    "setting": "r.ScreenPercentage=90, applied only when simulator airport design is RampLab Demo Airport; output screenshots remain 1280x800.",
+    "simulator_or_scenario_changes": false,
+    "candidate_runs": [
+      {
+        "image": "evidence/goal52/goal52-screenpercentage-90-overview.png",
+        "runtime_log": "evidence/goal52/goal52-screenpercentage-90-overview.log",
+        "fps_warm_peak": 47.2,
+        "frames_over_500ms": 0
+      },
+      {
+        "image": "evidence/goal52/goal52-screenpercentage-90-repeat-overview.png",
+        "runtime_log": "evidence/goal52/goal52-screenpercentage-90-repeat-overview.log",
+        "fps_warm_peak": 46.6,
+        "frames_over_500ms": 0
+      }
+    ],
+    "committed_default_capture": {
+      "image": "evidence/goal52/goal52-screenpercentage-90-committed-overview.png",
+      "runtime_log": "evidence/goal52/goal52-screenpercentage-90-committed-overview.log",
+      "fps_near_capture": 46.8,
+      "fps_after_capture": 46.8,
+      "fps_warm_range": [
+        45.8,
+        47.1
+      ],
+      "frames_over_500ms": 0,
+      "resolution": "1280x800",
+      "simulator_seconds": 2119
+    },
+    "builds": [
+      "evidence/goal52/RampLabViewer-screenpercentage-90-build.log",
+      "evidence/goal52/RampLabViewerEditor-screenpercentage-90-build.log"
+    ],
+    "visual_review": "At 1280x800, same-camera candidate review showed no obvious loss of pavement, marking, aircraft, or building legibility.",
+    "limitation": "Cold startup and short close-view captures still contain samples below 45 FPS; this setting does not cure every view during startup."
+  },
+  "latest_current_reference_pack_2026_11_04": {
+    "status": "FRESH_SOURCE_CAPTURE_GOAL_IN_PROGRESS",
+    "source_commit": "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
+    "pack": "evidence/goal52/goal52-current-f7060e9-reference-pack.json",
+    "resolution": "1280x800",
+    "view_records": [
+      {
+        "id": "overview",
+        "source_revision": "current-f7060e9",
+        "camera": "Airport Overview",
+        "mode": "presentation",
+        "simulation_seconds": 2117,
+        "image": "evidence/goal52/goal52-current-f7060e9-overview.png",
+        "image_sha256": "FC9723A08738CBC28AA02F96E4621FB74348BEC17ECAC4F5BB0757EA38BAD1C7",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-overview.log",
+        "runtime_log_sha256": "195DC139113C9CE3C593734384BD88E368EB8907E09D8B47D5FE59FA42419EC2",
+        "fps_samples_observed": [
+          41.6,
+          44.4,
+          45.8,
+          46.2,
+          46.6,
+          46.9,
+          47.1,
+          46.7,
+          46.5,
+          46.3,
+          46.2,
+          46.1,
+          46.1,
+          46.1,
+          46.1,
+          46.1,
+          46.1,
+          46.1,
+          46.1,
+          46.0,
+          46.1,
+          45.8
+        ],
+        "telemetry_samples_observed": 22,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "active-service",
+        "source_revision": "current-f7060e9",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 76,
+        "image": "evidence/goal52/goal52-current-f7060e9-active-service.png",
+        "image_sha256": "C5FEFDAA6BCCD517FCCD7D4D25FCFF34185C367B7408C12B4FB1A0AAD7DD192C",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-active-service.log",
+        "runtime_log_sha256": "63E0DBFED77AFCD8056A21E8F99F8EE0D44D09C466B532EC2825F6F532318F28",
+        "fps_samples_observed": [
+          39.6,
+          35.0
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "taxiing",
+        "source_revision": "current-f7060e9",
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "simulation_seconds": 566,
+        "image": "evidence/goal52/goal52-current-f7060e9-taxiing.png",
+        "image_sha256": "DFA14E27BD12B9F9CEB3B358A1737404C7025882217C2BC3EA346413BDD1C6F7",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-taxiing.log",
+        "runtime_log_sha256": "516F260F44133CC7C188F6EBC8DD995567538E524E9F374E154A9B822DD96FB9",
+        "fps_samples_observed": [
+          44.3,
+          44.9,
+          44.7,
+          45.6,
+          46.5,
+          46.0,
+          45.1
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "runway-taxiway",
+        "source_revision": "current-f7060e9",
+        "camera": "Runway",
+        "mode": "presentation",
+        "simulation_seconds": 75,
+        "image": "evidence/goal52/goal52-current-f7060e9-runway-taxiway.png",
+        "image_sha256": "CAE62D321D3BC674C57D745C6AB429553F861A1C4EDD3731EBA505207FFDAB73",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-runway-taxiway.log",
+        "runtime_log_sha256": "0F07BE447ACEB41128D1B8768D00F5F68565CA01C5EFC303C78DEC59E0A70A9D",
+        "fps_samples_observed": [
+          43.5,
+          40.5
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "cinematic",
+        "source_revision": "current-f7060e9",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 76,
+        "image": "evidence/goal52/goal52-current-f7060e9-cinematic.png",
+        "image_sha256": "769A63E6A82236DAA46C95CD8B963F81EC3D3DFCF8AEE56BF91A0320A669BF1E",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-cinematic.log",
+        "runtime_log_sha256": "0971648D09C6382EBDFB0D61DE48A7CCE7CEBD14D1582260D20D717F682D8F26",
+        "fps_samples_observed": [
+          44.2,
+          39.1
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "debug",
+        "source_revision": "current-f7060e9",
+        "camera": "Cinematic",
+        "mode": "debug",
+        "simulation_seconds": 76,
+        "image": "evidence/goal52/goal52-current-f7060e9-debug.png",
+        "image_sha256": "BC113907C80357DFA35804E57A20005E545C9DE2FF94801B739D13A004386DC2",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-debug.log",
+        "runtime_log_sha256": "BB15ACDA542811B1FB7E5B0568BDAEEF077F743A2F08C976BA7BC3EEFC31317A",
+        "fps_samples_observed": [
+          39.5,
+          36.6
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "presentation",
+        "source_revision": "current-f7060e9",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 75,
+        "image": "evidence/goal52/goal52-current-f7060e9-presentation.png",
+        "image_sha256": "46B1417F6CD290E2CFC0C574A563A9748AFC8E2FA548BD1546011264848B5C5A",
+        "runtime_log": "evidence/goal52/goal52-current-f7060e9-presentation.log",
+        "runtime_log_sha256": "124017240D624DEB5CE3AA4A7B7791167A4AA6E2A15B327A3AC980BF8A0C862A",
+        "fps_samples_observed": [
+          40.3,
+          35.2
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      }
+    ],
+    "overview_warmed_fps_min": 45.8,
+    "overview_warmed_fps_max": 47.1,
+    "overview_frames_over_500ms": 0,
+    "follow_aircraft_warmed_peak_fps": 46.5,
+    "all_views_frames_over_500ms": 0,
+    "all_views_meet_45_fps_in_short_capture_windows": false,
+    "limitation": "Active-service, Runway, Cinematic, Debug, and Presentation captures use short per-launch delays and retain cold/early samples below 45 FPS. The full-airport scene still reads sparse and stylized."
   }
 }
