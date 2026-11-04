@@ -1023,28 +1023,44 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         break;
                     }
                 }
+                auto* StandSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
+                auto* StandSignFrame = CreateMaterial(FLinearColor(0.14f, 0.17f, 0.17f));
                 for (const auto& Stand : Design.stands) {
                     for (std::size_t Index = 0; Index < Stand.footprint.size(); ++Index)
                         AddLocalSegment(FString(TEXT("DemoStandOutline_")) + UTF8_TO_TCHAR(Stand.id.c_str()), Stand.footprint[Index],
                             Stand.footprint[(Index + 1) % Stand.footprint.size()], 0.45, Marking, 28.0);
                     if (Stand.footprint.empty()) continue;
                     airside::Point2d Center{};
+                    double MaxY = Stand.footprint.front().y_m;
                     for (const auto& Point : Stand.footprint) { Center.x_m += Point.x_m; Center.y_m += Point.y_m; }
+                    for (const auto& Point : Stand.footprint) MaxY = FMath::Max(MaxY, Point.y_m);
                     Center.x_m /= static_cast<double>(Stand.footprint.size());
                     Center.y_m /= static_cast<double>(Stand.footprint.size());
-                    const FVector LabelPosition = ToLocal({Center.x_m, Center.y_m}, 30.0);
-                    auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(TEXT("DemoStand_%s"), UTF8_TO_TCHAR(Stand.id.c_str())));
-                    Label->SetupAttachment(SceneRoot);
-                    Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
-                    Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
-                    Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
-                    Label->SetWorldSize(250.0f);
-                    Label->SetTextRenderColor(FColor(240, 239, 222));
-                    Label->SetWorldLocation(LabelPosition);
-                    Label->SetWorldRotation(FRotator::ZeroRotator);
-                    Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    Label->RegisterComponent();
-                    AirportMarkings.Add(Label);
+                    // Stand identifiers are fixed, collisionless gate signs
+                    // at the outer edge of each simulator-defined footprint.
+                    const FVector SignBase = ToLocal({Center.x_m, MaxY + 2.0}, 0.0);
+                    AddBox(FString(TEXT("DemoStandSignBoard_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
+                        SignBase + FVector(0, 0, 220), FVector(3.4, 0.22, 1.25), 0.0f, StandSignBoard);
+                    for (const double Side : {-1.0, 1.0})
+                        AddBox(FString::Printf(TEXT("DemoStandSignPost_%s_%d"), UTF8_TO_TCHAR(Stand.id.c_str()),
+                                static_cast<int32>(Side)),
+                            SignBase + FVector(Side * 155.0, 0, 150), FVector(0.14, 0.14, 3.0),
+                            0.0f, StandSignFrame);
+                    for (const double Side : {-1.0, 1.0}) {
+                        auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(
+                            TEXT("DemoStand_%s_Face_%d"), UTF8_TO_TCHAR(Stand.id.c_str()), static_cast<int32>(Side)));
+                        Label->SetupAttachment(SceneRoot);
+                        Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
+                        Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
+                        Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+                        Label->SetWorldSize(92.0f);
+                        Label->SetTextRenderColor(FColor(240, 239, 222));
+                        Label->SetWorldLocation(SignBase + FVector(0, Side * 15.0, 220));
+                        Label->SetWorldRotation(FRotator(0.0f, Side < 0.0 ? 180.0f : 0.0f, 0.0f));
+                        Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Label->RegisterComponent();
+                        AirportMarkings.Add(Label);
+                    }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
                 }
