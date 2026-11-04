@@ -473,6 +473,27 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     return false;
                 };
+                auto IsNearSupportFootprint = [&Design](airside::Point2d Point, double ClearanceMeters) {
+                    const double ClearanceSquared = ClearanceMeters * ClearanceMeters;
+                    for (const auto& Area : Design.support_areas) {
+                        if (Area.footprint.size() < 2) continue;
+                        for (std::size_t Current = 0, Previous = Area.footprint.size() - 1;
+                            Current < Area.footprint.size(); Previous = Current++) {
+                            const auto& A = Area.footprint[Previous];
+                            const auto& B = Area.footprint[Current];
+                            const double EdgeX = B.x_m - A.x_m;
+                            const double EdgeY = B.y_m - A.y_m;
+                            const double EdgeLengthSquared = EdgeX * EdgeX + EdgeY * EdgeY;
+                            const double Projection = EdgeLengthSquared > 1e-9
+                                ? FMath::Clamp(((Point.x_m - A.x_m) * EdgeX + (Point.y_m - A.y_m) * EdgeY)
+                                    / EdgeLengthSquared, 0.0, 1.0) : 0.0;
+                            const double OffsetX = Point.x_m - (A.x_m + Projection * EdgeX);
+                            const double OffsetY = Point.y_m - (A.y_m + Projection * EdgeY);
+                            if (OffsetX * OffsetX + OffsetY * OffsetY <= ClearanceSquared) return true;
+                        }
+                    }
+                    return false;
+                };
 
                 // The fictional airport sits in a larger turf envelope. Add a
                 // restrained, static tree line beyond all simulator-authored
@@ -490,6 +511,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TreeInstances[Variant]->SetStaticMesh(BroadleafTreeMesh);
                     TreeInstances[Variant]->SetMobility(EComponentMobility::Static);
                     TreeInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TreeInstances[Variant]->SetCastShadow(false);
                     TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
                     TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
                     TreeInstances[Variant]->RegisterComponent();
@@ -498,13 +520,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 int32 TreeCount = 0;
                 int32 ParkingCarCount = 0;
                 int32 ParkingStallCount = 0;
-                auto AddTree = [&IsOnDesignSurface, &ToLocal, TreeInstances, &TreeCount](
+                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal, TreeInstances, &TreeCount](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
                     X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
-                    if (IsOnDesignSurface({X, Y})) return;
+                    const airside::Point2d Point{X, Y};
+                    if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
                     const FVector Ground = ToLocal({X, Y});
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
                     const float ScaleXY = 0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f;
