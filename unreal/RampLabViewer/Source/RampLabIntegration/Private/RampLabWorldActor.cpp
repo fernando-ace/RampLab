@@ -1207,6 +1207,22 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 118000.0f; CameraYaw = -36.0f; CameraPitch = -47.0f;
+    } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MaxX = MinX;
+                double MinY = Area->footprint.front().y_m, MaxY = MinY;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5, MinY + 8.0}, 120.0f);
+            }
+        }
+        CameraDistance = 4000.0f; CameraYaw = -35.0f; CameraPitch = -20.0f;
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();

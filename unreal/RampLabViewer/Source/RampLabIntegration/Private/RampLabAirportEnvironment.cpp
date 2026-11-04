@@ -132,6 +132,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
         TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
     DemoAirportTerrainMesh = DemoTerrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTrain(
+        TEXT("/Game/RampLab/Vehicles/SM_BaggageTractor.SM_BaggageTractor"));
+    ParkedBaggageTrainMesh = BaggageTrain.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -1075,6 +1078,45 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         return FVector2D(MaxX - MinX, MaxY - MinY);
                     }();
                     const FVector Location(Center.X * 100.0, -Center.Y * 100.0, 500.0);
+                    if (Area.kind == "gse_depot" && ParkedBaggageTrainMesh != nullptr) {
+                        // These project-owned tractor-and-dolly models are parked
+                        // inside the simulator-authored depot footprint. They are
+                        // static scenery only and never enter the entity roster.
+                        auto* ParkedTrains = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoParkedBaggageTrains"));
+                        ParkedTrains->SetupAttachment(SceneRoot);
+                        ParkedTrains->SetStaticMesh(ParkedBaggageTrainMesh);
+                        ParkedTrains->SetMobility(EComponentMobility::Static);
+                        ParkedTrains->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        const auto ParkedBody = CreateMaterial(FLinearColor(0.035f, 0.18f, 0.29f));
+                        const auto ParkedGlass = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
+                        const auto ParkedRubber = CreateMaterial(FLinearColor(0.012f, 0.015f, 0.018f));
+                        const auto ParkedMetal = CreateMaterial(FLinearColor(0.17f, 0.21f, 0.22f));
+                        const auto ParkedLuggage = CreateMaterial(FLinearColor(0.88f, 0.35f, 0.025f));
+                        const auto ParkedSafety = CreateMaterial(FLinearColor(0.95f, 0.65f, 0.06f));
+                        const auto& TrainSlots = ParkedBaggageTrainMesh->GetStaticMaterials();
+                        for (int32 MaterialIndex = 0; MaterialIndex < TrainSlots.Num(); ++MaterialIndex) {
+                            const FString SlotName = TrainSlots[MaterialIndex].MaterialSlotName.ToString();
+                            UMaterialInstanceDynamic* SlotMaterial = SlotName.Contains(TEXT("Glass")) ? ParkedGlass
+                                : SlotName.Contains(TEXT("Rubber")) ? ParkedRubber
+                                : SlotName.Contains(TEXT("Metal")) ? ParkedMetal
+                                : SlotName.Contains(TEXT("Luggage")) ? ParkedLuggage
+                                : SlotName.Contains(TEXT("Safety")) ? ParkedSafety : ParkedBody;
+                            ParkedTrains->SetMaterial(MaterialIndex, SlotMaterial);
+                        }
+                        ParkedTrains->RegisterComponent();
+                        double DepotMinY = Area.footprint.front().y_m;
+                        for (const auto& Point : Area.footprint)
+                            DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                        for (const double OffsetX : {-11.0, 11.0}) {
+                            ParkedTrains->AddInstance(FTransform(FRotator::ZeroRotator,
+                                ToLocal({Center.X + OffsetX, DepotMinY + 8.0}, 85.0), FVector::OneVector));
+                        }
+                        StaticGeometry.Add(ParkedTrains);
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Synthetic GSE staging dressing: parked_baggage_trains=%d area=%s static=true collision=false"),
+                            ParkedTrains->GetInstanceCount(), *Id);
+                    }
                     if (Area.kind == "fuel_staging") {
                         // The simulator-authored FUEL_STAGING footprint anchors
                         // visual-only storage tanks; these are not simulator entities.
@@ -1285,19 +1327,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddBox(FString::Printf(TEXT("DemoWindsockBand_%d"), Band), SockBase + FVector(900 + Band * 125, 0, 820),
                         FVector(2.3, 0.82, 0.16), 0.0f, Band % 2 == 0 ? SockOrange : Marking);
 
-                // Equipment parked inside the simulator-authored depot pad is
-                // static scenery; it never joins the operational entity roster.
-                const auto ParkedBlue = CreateMaterial(FLinearColor(0.025f, 0.16f, 0.23f));
-                const auto Tire = CreateMaterial(FLinearColor(0.025f, 0.028f, 0.029f));
-                for (int32 Cart = 0; Cart < 3; ++Cart) {
-                    const FVector CartPosition = ToLocal({-625.0 + Cart * 19.0, 422.0}, 0.0) + FVector(0, 0, 75);
-                    AddBox(FString::Printf(TEXT("DemoParkedBaggageCart_%d"), Cart), CartPosition,
-                        FVector(6.2, 2.4, 1.1), 0.0f, ParkedBlue);
-                    AddBox(FString::Printf(TEXT("DemoParkedCartWheelL_%d"), Cart), CartPosition + FVector(0, -112, -42),
-                        FVector(0.68, 0.24, 0.68), 0.0f, Tire);
-                    AddBox(FString::Printf(TEXT("DemoParkedCartWheelR_%d"), Cart), CartPosition + FVector(0, 112, -42),
-                        FVector(0.68, 0.24, 0.68), 0.0f, Tire);
-                }
                 const auto PoleMaterial = CreateMaterial(FLinearColor(0.19f, 0.21f, 0.20f));
                 const auto LampMaterial = CreateMaterial(FLinearColor(0.72f, 0.62f, 0.40f));
                 for (const double X : {-520.0, 520.0}) for (const double Y : {338.0, 450.0}) {

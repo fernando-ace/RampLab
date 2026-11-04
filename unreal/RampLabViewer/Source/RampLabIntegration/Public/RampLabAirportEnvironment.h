@@ -55,6 +55,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BroadleafTreeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> DemoAirportTerrainMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> ParkedBaggageTrainMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> DemoTerrainMaterial;
