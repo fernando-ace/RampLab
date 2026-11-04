@@ -643,6 +643,38 @@
       "target": "RampLabViewerEditor Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_candidate": "working tree terrain material V4 candidate based on de2983e"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-field-contrast-iteration-build.log",
+      "sha256": "4B493CBB2F419DFBBE07B28F5BE2F95FC1DE7DA8BCD386C3E13F352CC673D5C6",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_candidate": "temporary field palette trial based on 207c6e13d9b6490173825e8e78e4f8b1534bf011"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-field-contrast-iteration-build.log",
+      "sha256": "F1CDF1E0606CB759A563173CF3EF12FBB60DF2B8C20902E8D3B9DB675385134D",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_candidate": "temporary field palette trial based on 207c6e13d9b6490173825e8e78e4f8b1534bf011"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-restored-current-source-build.log",
+      "sha256": "D15E63C81AFD5F725105D617AE0BB3006CBAB725C7B78C98C825FBF67A159ADB",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "207c6e13d9b6490173825e8e78e4f8b1534bf011"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-restored-current-source-build.log",
+      "sha256": "5530572F3429B03EF2CA18D7B2E7140CDDE7B081CB568263C2BD3EC1DF1241DA",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "207c6e13d9b6490173825e8e78e4f8b1534bf011"
     }
   ],
   "runtime": {
@@ -2116,6 +2148,46 @@
     {
       "path": "evidence/goal52/overview-terrain-detail-v4-iteration.png",
       "sha256": "22B59C8EA6266544F758E08CE1A427BD26609AC779DF8DFC5E33741DADDA3DB2"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-field-contrast-iteration-build.log",
+      "sha256": "4B493CBB2F419DFBBE07B28F5BE2F95FC1DE7DA8BCD386C3E13F352CC673D5C6"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-field-contrast-iteration-build.log",
+      "sha256": "F1CDF1E0606CB759A563173CF3EF12FBB60DF2B8C20902E8D3B9DB675385134D"
+    },
+    {
+      "path": "evidence/goal52/overview-field-contrast-iteration.log",
+      "sha256": "629BD2569CCBE019426D872F4D7338CCF08D272BF88B0B15F4DF510CD8954ADD"
+    },
+    {
+      "path": "evidence/goal52/overview-field-contrast-iteration.png",
+      "sha256": "369551E277FCD0F612A1C2DB0D157FFA5CA3BDA17B34EB04292E787A08335B70"
+    },
+    {
+      "path": "evidence/goal52/overview-field-contrast-warm-repeat.log",
+      "sha256": "A907B0BF7DDA0D79538E6F947415B268AA5256F3629AEC05B37444209AD84B77"
+    },
+    {
+      "path": "evidence/goal52/overview-field-contrast-warm-repeat.png",
+      "sha256": "E80C6A18F717882CB20FD35D9908DDD35A07B6CEA5C87F940EC7524484544B33"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-restored-current-source-build.log",
+      "sha256": "D15E63C81AFD5F725105D617AE0BB3006CBAB725C7B78C98C825FBF67A159ADB"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-restored-current-source-build.log",
+      "sha256": "5530572F3429B03EF2CA18D7B2E7140CDDE7B081CB568263C2BD3EC1DF1241DA"
+    },
+    {
+      "path": "evidence/goal52/overview-restored-current-source-warm-check.log",
+      "sha256": "6A075C637E70544777429FF2E85ADE0713F41E45F5378CB29DC950C54A5A8FF2"
+    },
+    {
+      "path": "evidence/goal52/overview-restored-current-source-warm-check.png",
+      "sha256": "3B6486E2919C5698846F061E4CE04656DAC088C2FDF95BB7662848BF9E18C57A"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3505,6 +3577,70 @@
       "simulator_sources_changed": false,
       "scenario_yaml_changed": false,
       "purpose": "A temporary V4 material used the existing project-owned grass image at approximately 28.6 m per repeat with 0.65 blend. The overview remained predominantly flat and captured less than 45 FPS; the V4 asset and script were removed and V3 remains active."
+    },
+    {
+      "id": "field_palette_contrast_rejected",
+      "status": "REJECTED_PERFORMANCE",
+      "based_on_source_commit": "207c6e13d9b6490173825e8e78e4f8b1534bf011",
+      "candidate_low_color_multiplier": 0.42,
+      "candidate_high_color_multiplier": 1.65,
+      "baseline_low_color_multiplier": 0.58,
+      "baseline_high_color_multiplier": 1.42,
+      "first_capture": "evidence/goal52/overview-field-contrast-iteration.png",
+      "first_capture_sha256": "369551E277FCD0F612A1C2DB0D157FFA5CA3BDA17B34EB04292E787A08335B70",
+      "first_runtime_log": "evidence/goal52/overview-field-contrast-iteration.log",
+      "first_runtime_log_sha256": "629BD2569CCBE019426D872F4D7338CCF08D272BF88B0B15F4DF510CD8954ADD",
+      "warm_repeat_capture": "evidence/goal52/overview-field-contrast-warm-repeat.png",
+      "warm_repeat_capture_sha256": "E80C6A18F717882CB20FD35D9908DDD35A07B6CEA5C87F940EC7524484544B33",
+      "warm_repeat_runtime_log": "evidence/goal52/overview-field-contrast-warm-repeat.log",
+      "warm_repeat_runtime_log_sha256": "A907B0BF7DDA0D79538E6F947415B268AA5256F3629AEC05B37444209AD84B77",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 150,
+      "camera": "Overview",
+      "canonical": false,
+      "first_run_fps_near_capture": 44.2,
+      "first_run_fps_after_capture": 44.3,
+      "warm_repeat_fps_near_capture": 43.1,
+      "warm_repeat_fps_after_capture": 43.4,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-field-contrast-iteration-build.log",
+      "editor_build_log_sha256": "F1CDF1E0606CB759A563173CF3EF12FBB60DF2B8C20902E8D3B9DB675385134D",
+      "game_build_log": "evidence/goal52/RampLabViewer-field-contrast-iteration-build.log",
+      "game_build_log_sha256": "4B493CBB2F419DFBBE07B28F5BE2F95FC1DE7DA8BCD386C3E13F352CC673D5C6",
+      "simulator_sources_changed": false,
+      "scenario_yaml_changed": false,
+      "purpose": "A stronger deterministic terrain palette makes broad field variation more visible but both repeated runtime captures remain below 45 FPS. The candidate is rejected; source retains the 0.58/1.42 multipliers."
+    },
+    {
+      "id": "restored_current_source_overview_warm_check",
+      "status": "CURRENT_SOURCE_RUNTIME_CHECK",
+      "source_commit": "207c6e13d9b6490173825e8e78e4f8b1534bf011",
+      "path": "evidence/goal52/overview-restored-current-source-warm-check.png",
+      "sha256": "3B6486E2919C5698846F061E4CE04656DAC088C2FDF95BB7662848BF9E18C57A",
+      "runtime_log": "evidence/goal52/overview-restored-current-source-warm-check.log",
+      "runtime_log_sha256": "6A075C637E70544777429FF2E85ADE0713F41E45F5378CB29DC950C54A5A8FF2",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 150,
+      "camera": "Overview",
+      "tree_instances": 1775,
+      "canonical": false,
+      "fps_startup": 45.9,
+      "fps_near_capture": 49.0,
+      "fps_after_capture": 49.1,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds_near_capture": 0.4,
+      "synchronized_aircraft": 5,
+      "synchronized_vehicles": 2,
+      "editor_build_log": "evidence/goal52/RampLabViewerEditor-restored-current-source-build.log",
+      "editor_build_log_sha256": "5530572F3429B03EF2CA18D7B2E7140CDDE7B081CB568263C2BD3EC1DF1241DA",
+      "game_build_log": "evidence/goal52/RampLabViewer-restored-current-source-build.log",
+      "game_build_log_sha256": "D15E63C81AFD5F725105D617AE0BB3006CBAB725C7B78C98C825FBF67A159ADB",
+      "simulator_sources_changed": false,
+      "scenario_yaml_changed": false,
+      "purpose": "Confirms the restored source commit with terrain V3 and the gabled maintenance hangar after the rejected palette experiment. Performance is above the 45 FPS target with no long frames; the overview remains non-canonical due airport-wide visual sparsity."
     }
   ],
   "asset_validation": {
