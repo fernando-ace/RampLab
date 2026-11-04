@@ -2763,6 +2763,82 @@
     {
       "path": "evidence/goal52/goal52-wide-field-palette-85-candidate-warm-palette-overview-warm.log",
       "sha256": "1DB5D64B5F0A82CD03BAF5CB61E0C58666AE88173A9DE7DEB70D918B58672A3A"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-warm-reference-pack.json",
+      "sha256": "4C16797D7C47502ED5BA3154582F7939018AEAB6F63901D29BF72231A57886EC"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-overview.png",
+      "sha256": "16CDA795B28B72DD29DFA39FDBDD188FD59FD7AD5C2F92D27A1DD882B6B3CAE6"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-overview.log",
+      "sha256": "5BD1F8323B8031DC671B38E206D854FCF242A9786DEA88A0F81DE5F75FA78878"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.png",
+      "sha256": "1BBB79C64D93108B7C89A576937D2F2B4C9437F93F6FA4EF0324FEFBAB23D666"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.log",
+      "sha256": "EEE9C0E27F900B3D3ED78AD76A06FF4250501CC99A9316251935A01A40242720"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-taxiing.png",
+      "sha256": "6933E0C547A0E121FF0F10FCF646D86B2EFABB2D176A622B3E56273DC3627641"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-taxiing.log",
+      "sha256": "0D887B896E2B80883F7995825DAA10D165C613BDC13C1413EE0A48E883A36F77"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-runway-taxiway.png",
+      "sha256": "0ED3FE449ACDA0B161D819336BD8B1777E7EDB12235DDF709230794504F8078A"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-runway-taxiway.log",
+      "sha256": "5955033F5C54EF506CFC9CD8E7876E3D5C26B17C08F000B78295096B0E4A0DBF"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-cinematic.png",
+      "sha256": "DF1E62CD1CC00C4BC5E5A2CFB0D46A571D91D629090BE64787D26EB784D556CD"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-cinematic.log",
+      "sha256": "FE2E44220C8A2626533DB824F730A8AAF5F3891F1EB675F91850C10FEBF77E02"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.png",
+      "sha256": "166BD0FC738A842915B0AB0C3284B067DBBC39B020C45D296C550B07F8C06AFC"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.log",
+      "sha256": "06B9ECAA500121A7407A474D38803A4F71D8D3E24A1CAAA9AE9B276FDD5E8EEE"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-presentation.png",
+      "sha256": "53978C3681D2FD30BD972B33301733E205EB3FDC37B83339D64BC3DDBB4270B9"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-1fb6090-presentation.log",
+      "sha256": "A2A027BA87689F7415F6F20D69DAE0E89D72060ECCD7665FD731CD39E32900B3"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.png",
+      "sha256": "166BD0FC738A842915B0AB0C3284B067DBBC39B020C45D296C550B07F8C06AFC"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.log",
+      "sha256": "06B9ECAA500121A7407A474D38803A4F71D8D3E24A1CAAA9AE9B276FDD5E8EEE"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.png",
+      "sha256": "1BBB79C64D93108B7C89A576937D2F2B4C9437F93F6FA4EF0324FEFBAB23D666"
+    },
+    {
+      "path": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.log",
+      "sha256": "EEE9C0E27F900B3D3ED78AD76A06FF4250501CC99A9316251935A01A40242720"
     }
   ],
   "non_canonical_iteration_artifacts": {
