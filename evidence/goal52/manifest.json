@@ -61,9 +61,10 @@
     "d729600cc6ef5d2bcb7f67b7752b9e53f23b20ad",
     "d88f0a830143b10c2e774e31dcac5bb584012295",
     "1c8629ef4f056fa6911d520f506d5ff8df164a59",
-    "883458593283d8b81077ce954773385b634e12df"
+    "883458593283d8b81077ce954773385b634e12df",
+    "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121"
   ],
-  "source_head": "883458593283d8b81077ce954773385b634e12df",
+  "source_head": "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2479,6 +2480,46 @@
     {
       "path": "evidence/goal52/goal52-tree-lod-reverted-overview.log",
       "sha256": "AF128F87197ADF276D313D6CA75F9D183B9D4B9E9DD69D6035A513BFAF10405F"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-apron-panel-shadow-candidate-build.log",
+      "sha256": "1BF66EE114C168901B7807CFA3CB6EFC0E742C4F2C8E9888D1D632FBB5578C82"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-apron-panel-shadow-candidate-build.log",
+      "sha256": "D9A81AA801B76D88DEC810237B56EB2CD0C2C483365EF49A8AA4766AFD381B3C"
+    },
+    {
+      "path": "evidence/goal52/goal52-apron-panels-no-shadow-candidate-overview.png",
+      "sha256": "9F3DB004E38971EF3E296B9C6B22A7E9A388758DA588A3414A5DEAEA700E729D"
+    },
+    {
+      "path": "evidence/goal52/goal52-apron-panels-no-shadow-candidate-overview.log",
+      "sha256": "A35C9C358E20E1B236B64C1AC5720ED3F2F4D03D598FE3D4A0BB72D30CBD9778"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-operational-surface-shadow-candidate-build.log",
+      "sha256": "773BDC72B3F350A872FCEB305098F344C0481649D13C6872AE5E665EF3C9C538"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-operational-surface-shadow-candidate-build.log",
+      "sha256": "B01E0FC32E27B8CA5C3914B61F8C1854E413F845C38D79FA5232F7CDED61EC8A"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-overview.png",
+      "sha256": "99D0F5397E2A5EA3703547044AB2025DFADA3A2B07C6DDE1C2E0D0C33A884361"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-overview.log",
+      "sha256": "B1E743ECEA3875393B1463AA8098EFAF650BED57C8E4BF1711C57765E51EF869"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-active-service.png",
+      "sha256": "EF3A9230BF18D9E6229F0E334A011A5142633FE63D967D8E9DB4998D77964BBB"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-active-service.log",
+      "sha256": "C81170A78888A3D15E6783517116BEE0F51A3448983894E2CAA833A4F4B2A634"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -5888,5 +5929,92 @@
     "fps_interpretation": "Cold startup smoke samples; only used to confirm asset selection, not a performance-gate measurement.",
     "game_build": "evidence/goal52/RampLabViewer-tree-lod-reverted-build.log",
     "editor_build": "evidence/goal52/RampLabViewerEditor-tree-lod-reverted-build.log"
+  },
+  "latest_surface_shadow_optimization_2026_11_04": {
+    "status": "CAPTURE_TIME_TARGET_REACHED_WITH_POST_CAPTURE_DIP",
+    "source_commit": "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
+    "resolution": "1280x800",
+    "scenario": "RampLab Demo Airport synthetic seed 50 playback",
+    "overview_simulation_seconds": 2117,
+    "overview_camera": "Airport Overview",
+    "overview_screenshot": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-overview.png",
+    "overview_runtime_log": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-overview.log",
+    "fps_samples_observed": [
+      37.6,
+      42.3,
+      42.9,
+      43.4,
+      43.9,
+      44.1,
+      44.3,
+      44.2,
+      44.3,
+      44.4,
+      44.7,
+      44.8,
+      44.7,
+      44.8,
+      44.9,
+      44.9,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.1,
+      44.8
+    ],
+    "fps_nearest_pre_screenshot": 45.1,
+    "fps_first_post_screenshot_sample": 44.8,
+    "capture_time_fps_target": 45,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_observed_delta_seconds": 0.4,
+    "active_service_screenshot": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-active-service.png",
+    "active_service_simulation_seconds": 75,
+    "active_service_shadow_review": "aircraft shadow remains visible on the apron after ground surfaces stop casting shadows",
+    "optimization": {
+      "apron_panel_instances": 3000,
+      "apron_panels_cast_shadows": false,
+      "region_and_support_footprints_cast_shadows": false,
+      "runway_shoulders_cast_shadows": false,
+      "surfaces_still_receive_shadows": true
+    },
+    "builds": [
+      {
+        "target": "RampLabViewer Game",
+        "log": "evidence/goal52/RampLabViewer-operational-surface-shadow-candidate-build.log",
+        "result": "Succeeded"
+      },
+      {
+        "target": "RampLabViewer Editor",
+        "log": "evidence/goal52/RampLabViewerEditor-operational-surface-shadow-candidate-build.log",
+        "result": "Succeeded"
+      }
+    ],
+    "limitations": "The run met 45 FPS near the Overview screenshot only; the next sample was 44.8 FPS and early startup was below target. This does not prove every view or the entire run stays above target.",
+    "seconds_pre_screenshot_sample": 7.293,
+    "seconds_post_screenshot_sample": 3.273
   }
 }
