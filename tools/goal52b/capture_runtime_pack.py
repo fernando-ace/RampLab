@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "unreal" / "RampLabViewer" / "RampLabViewer.uproject"
 EDITOR = Path(r"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe")
+PACKAGED_GAME = Path(os.environ["RAMPLAB_CAPTURE_EXECUTABLE"]) if os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE") else None
 SOURCE_COMMIT = subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True
 ).strip()
@@ -60,14 +61,17 @@ def capture(view_id: str, camera: str, delay: float, debug: bool,
 
     # Pass the native command line verbatim. Popen(list) doubles embedded quotes
     # on Windows, which makes Unreal strip multiword preset values to empty.
+    executable = PACKAGED_GAME or EDITOR
+    working_directory = PACKAGED_GAME.parent.parent.parent if PACKAGED_GAME else ROOT
+    project_argument = f' "{PROJECT}" -game -DDC=NoZenLocalFallback' if PACKAGED_GAME is None else ""
     command_line = (
-        f'"{EDITOR}" "{PROJECT}" -game -windowed -ResX=1280 -ResY=800 -NoSplash -DDC=NoZenLocalFallback '
+        f'"{executable}"{project_argument} -windowed -ResX=1280 -ResY=800 -NoSplash '
         f'-RampLabDemoAirport -RampLabPlaybackSpeed=10 -abslog={log} '
         f'-RampLabScreenshot={image} -RampLabCameraPreset="{camera}" '
         f'-RampLabScreenshotDelaySeconds={delay} -RampLabScreenshotSettleSeconds=1.5 '
         f'-RampLabHideControlPanel{" -RampLabDebug" if debug else ""}'
     )
-    process = subprocess.Popen(command_line, executable=str(EDITOR), cwd=ROOT)
+    process = subprocess.Popen(command_line, executable=str(executable), cwd=working_directory)
     try:
         deadline = time.monotonic() + max(5400.0, delay + 180.0)
         while time.monotonic() < deadline:
@@ -138,8 +142,9 @@ def capture(view_id: str, camera: str, delay: float, debug: bool,
 
 
 def main() -> None:
-    if not EDITOR.is_file() or not PROJECT.is_file():
-        raise FileNotFoundError("Unreal 5.8 editor or RampLabViewer project is unavailable")
+    if not PROJECT.is_file() or (PACKAGED_GAME is not None and not PACKAGED_GAME.is_file()) \
+            or (PACKAGED_GAME is None and not EDITOR.is_file()):
+        raise FileNotFoundError("Unreal editor/project or packaged RampLabViewer executable is unavailable")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     requested_views = set(sys.argv[1:])
     selected_views = [view for view in VIEWS if not requested_views or view[0] in requested_views]
