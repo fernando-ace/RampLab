@@ -278,3 +278,8 @@ A fresh seven-view pack from the committed 85% source used a 210-second Overview
 The long-delay active-service slot in that pack runs after the fueling event, so a separate fresh source capture at simulation second 76 confirms AX101 at G1 with FuelTruck-1 Fueling active at screenshot time. Its short cold launch reads 40.0 and 34.8 FPS and is retained only as interaction evidence; it does not represent warmed performance. The visible A1 sign and positioned service vehicle are inspectable in the capture.
 
 Goal 52 remains IN_PROGRESS: the warmed performance target now passes, but the airport Overview still reads as a stylized field with a large uniform apron and sparse, small infrastructure; the aircraft remains visibly placeholder-like at airport scale. These image-quality gaps fail the production-quality completion bar.
+
+
+### Synthetic field color variation — 2026-11-04
+
+Commit `39f74ac` widens the procedural low/high color range on the synthetic Demo Airport turf and terrain bands. No simulator, scenario, or airport-geometry source changed. UE 5.8.3 Game and Editor targets both built successfully. A fresh 1280×800 Airport Overview at simulation second 2,116 shows broader field variation; 22 telemetry samples ranged from 40.0 to 48.0 FPS, with all samples after warm-up above 45 FPS, zero frames over 500 ms, and a 0.4-second maximum frame delta. The earlier 75-second candidate run was still cold and is not used as performance evidence. Visual review shows more terrain variation, while the plain apron and sparse, small infrastructure remain. Goal 52 stays IN_PROGRESS. The accepted capture and build logs are hashed in the manifest.

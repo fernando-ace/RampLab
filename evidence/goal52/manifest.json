@@ -66,9 +66,10 @@
     "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
     "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
     "658304c31f298b036b6b72ac6c28e6597013f5ed",
-    "6266e8e4efa81dea718d65f90ca2e2f219ca9e6b"
+    "6266e8e4efa81dea718d65f90ca2e2f219ca9e6b",
+    "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9"
   ],
-  "source_head": "6266e8e4efa81dea718d65f90ca2e2f219ca9e6b",
+  "source_head": "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2746,6 +2747,22 @@
     {
       "path": "evidence/goal52/goal52-current-6266e8e-warm-presentation.log",
       "sha256": "acf47fff3ca86c5520312559b7bb62bb9d633dce38ea02da0cbafd9499dd7e5f"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-wide-field-palette-85-build.log",
+      "sha256": "895ABB0C057F9EF1F0A62BDB6FE9C5564DE0C5E2F3DCDFF0F164773F207A5EDB"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-wide-field-palette-85-build.log",
+      "sha256": "A6DD59718223D0EFC374CA541505A9823187B1C0895C2F944C9BD41A3076D3A7"
+    },
+    {
+      "path": "evidence/goal52/goal52-wide-field-palette-85-candidate-warm-palette-overview-warm.png",
+      "sha256": "7BEBF2F5C926D77059A2450AE13B4B2236E23E839D312C6B989C85F2B33EDF05"
+    },
+    {
+      "path": "evidence/goal52/goal52-wide-field-palette-85-candidate-warm-palette-overview-warm.log",
+      "sha256": "1DB5D64B5F0A82CD03BAF5CB61E0C58666AE88173A9DE7DEB70D918B58672A3A"
     }
   ],
   "non_canonical_iteration_artifacts": {
