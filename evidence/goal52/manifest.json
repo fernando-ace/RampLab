@@ -67,9 +67,10 @@
     "f7060e97967c6e1d1507e9bd5158fb8cff9bcf91",
     "658304c31f298b036b6b72ac6c28e6597013f5ed",
     "6266e8e4efa81dea718d65f90ca2e2f219ca9e6b",
-    "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9"
+    "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9",
+    "ba28c1f3873dc1f796a7521bb6377c5845a44f45"
   ],
-  "source_head": "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9",
+  "source_head": "ba28c1f3873dc1f796a7521bb6377c5845a44f45",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2839,6 +2840,22 @@
     {
       "path": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.log",
       "sha256": "EEE9C0E27F900B3D3ED78AD76A06FF4250501CC99A9316251935A01A40242720"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-static-gse-yard-final-build.log",
+      "sha256": "3DA499A2C21201C200248070F4754C79C4CD8F8EBD1622A240708553176E381E"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-static-gse-yard-final-build.log",
+      "sha256": "865882DE38BBAAB3B9C0FCB57F7F94167A3FCBD32CC67A2390C1B9138CA7B150"
+    },
+    {
+      "path": "evidence/goal52/goal52-static-gse-trains-final-equipment-yard-static-gse-final.png",
+      "sha256": "5BF0D21C019DC4C769B622976C0C3B077439E9581E3F56133E8950B7B84ECF74"
+    },
+    {
+      "path": "evidence/goal52/goal52-static-gse-trains-final-equipment-yard-static-gse-final.log",
+      "sha256": "FFAAE71E4D9375C1ABB7A4FCAF1675599FC13310164831965055363BEAD4EE6D"
     }
   ],
   "non_canonical_iteration_artifacts": {
