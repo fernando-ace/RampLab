@@ -5102,5 +5102,31 @@
     "editor_build_sha256": "73A0EE02C03E8CEF25A7F5A1E07FAAF73B35835B5C77E3A0026B27A4ED18FC52",
     "performance_gate": "FAIL: below the required 45 FPS overview target",
     "visual_limit": "Support footprints are less crowded, but the overview still reads as a broad stylized apron and open turf."
+  },
+  "rejected_terrain_relief_profile_2026_11_04": {
+    "status": "REJECTED_VISUALLY_INEFFECTIVE_AND_BELOW_PERFORMANCE_TARGET",
+    "source_change_tested": "Moved the synthetic terrain relief transition from normalized radius 0.32 over 0.52 to radius 0.20 over 0.28, regenerated the active terrain FBX, and reimported the active mesh. Generator, FBX, and uasset have since been restored to the committed baseline.",
+    "simulator_or_scenario_changes": false,
+    "capture": "evidence/goal52/overview-visible-terrain-relief-iteration.png",
+    "capture_sha256": "8FCAA3E3685F14F8BA3579E1E63FD17A317683B1968529554AC198AD053C6BB4",
+    "runtime_log": "evidence/goal52/overview-visible-terrain-relief-iteration.log",
+    "runtime_log_sha256": "295B3B9BF864941046DF239A4218F22FE15E537B2E8970EF26A03712CF8CCEE5",
+    "authoring_log": "evidence/goal52/airport-terrain-visible-relief-authoring.log",
+    "authoring_log_sha256": "D2CD527ED02A0ECF06192FB1D824871ED184E69FDFAF1367F612402A10D7C67A",
+    "import_log": "evidence/goal52/synthetic-terrain-visible-relief-import.log",
+    "import_log_sha256": "20429F5C25BC7965D54B3B04B057D422BE71FAC42F3176E8DA6C419F09CE41B2",
+    "resolution": "1280x800",
+    "camera": "Airport Overview",
+    "simulation_seconds_at_capture": 343,
+    "aircraft_and_vehicles": "5 aircraft and 2 vehicles synchronized",
+    "runtime_fps_samples": 32,
+    "runtime_fps_range": [
+      21.1,
+      39.6
+    ],
+    "frames_over_500ms": 0,
+    "visual_result": "No plainly visible terrain improvement at Overview distance; airport still reads as open flat turf around the operational surfaces.",
+    "performance_gate": "FAIL: late-session samples remained below 45 FPS.",
+    "disposition": "Rejected; retained capture/log provenance and restored all tested source and asset files."
   }
 }
