@@ -147,8 +147,6 @@ void ARampLabWorldActor::BeginPlay()
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
     AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
-    AircraftWaitingMaterial = CreateMaterial(FLinearColor(0.76f, 0.80f, 0.84f));
-    AircraftReadyMaterial = CreateMaterial(FLinearColor(0.025f, 0.24f, 0.055f));
     FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
@@ -795,14 +793,13 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                     DrawDebugLine(GetWorld(), ToWorld(FromNode->position_m, 20.0f), ToWorld(ToNode->position_m, 20.0f), RouteColor, false, 0.05f, 0, 8.0f);
             }
         }
-        UMaterialInstanceDynamic* StateMaterial = Aircraft.state == airside::AircraftState::ReadyForPushback
-            ? AircraftReadyMaterial
-            : (Aircraft.state == airside::AircraftState::WaitingForServices ? AircraftWaitingMaterial : AircraftMaterial);
-        Actor->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
-        Wings->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
+        // Operational state belongs in labels and the debug view. Keep the
+        // presentation aircraft livery stable as the simulator state changes.
+        Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         for (int32 PartIndex = 0; PartIndex < Details.Num(); ++PartIndex) {
             if (!Details[PartIndex]) continue;
-            UMaterialInterface* PartMaterial = StateMaterial;
+            UMaterialInterface* PartMaterial = AircraftMaterial;
             if (PartIndex >= 6 && PartIndex < 12) PartMaterial = AircraftGearMaterial.Get();
             else if (PartIndex == 1 || PartIndex == 13 || PartIndex == 15) PartMaterial = AircraftAccentMaterial.Get();
             else if (PartIndex == 2 || PartIndex == 3) PartMaterial = AircraftEngineMaterial.Get();
