@@ -2415,6 +2415,70 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-segment-batch-shadow-build.log",
       "sha256": "A407DBD78520A0F835573E19F55C812CDB23418A11F5019595EF58602BA561DA"
+    },
+    {
+      "path": "tools/goal52/create_broadleaf_tree_lod_candidate.py",
+      "sha256": "1B53A1820EB273C71254D39F7ACD42B36E4C836A00EDB883A94F689181078C4F"
+    },
+    {
+      "path": "tools/goal52/import_broadleaf_tree_lod_candidate.py",
+      "sha256": "BAE076F2EB5C94198642327F2775D95500C44104E62E7D3EB698E5C57BB1083F"
+    },
+    {
+      "path": "tools/goal52/capture_tree_lod_candidate.py",
+      "sha256": "B4D6AE6EC9995E206387439FC37E34657104C616FAB5018C5FA8B7A3BD48ED46"
+    },
+    {
+      "path": "tools/goal52/assets/SM_BroadleafTreeLOD.fbx",
+      "sha256": "3F44194D1DE71C8645F31479CEC4030CB036E59325C10EF1A23C444F30F8258D"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-lod-candidate-preview.png",
+      "sha256": "23966C2C029E0C54DE6538A6468EA8413F28A81D6788B1A40ACCCF89D9CC6489"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-lod-candidate-authoring.log",
+      "sha256": "C8A7D039C38CEC43C916345ADEBCA75B9B05B25F3889DE31D5F7C137DB585A12"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-lod-candidate-import.log",
+      "sha256": "C7E10470ABEB71FB7F1E17766F952850AF1E9FBA8892B43F874FCBEC4DC1FBA0"
+    },
+    {
+      "path": "evidence/goal52/broadleaf-tree-original-check-authoring.log",
+      "sha256": "646CFF41B4F847E14E1A4BA584595877F7616895BB68ACAB90EDC4073601F0AC"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-tree-lod-candidate-build.log",
+      "sha256": "C213ECC3BE23DD6162B54CFA24F58E16E28B0573793D6F46B0EC474AB06C5BDE"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-tree-lod-candidate-build.log",
+      "sha256": "8CAA82671CED136E701544C41C9D8BD236A3014ECB39E951F18BCA62C23BFC76"
+    },
+    {
+      "path": "evidence/goal52/goal52-tree-lod-candidate-overview.png",
+      "sha256": "8364545F8058198FFA8E19F35B41B5EC3AF16A0CB2C79E71BD33928D3BBC79E1"
+    },
+    {
+      "path": "evidence/goal52/goal52-tree-lod-candidate-overview.log",
+      "sha256": "29EE4BA1C1AAED506112844C42CF66CE03987B430801EC0CF620B33909CB1F06"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-tree-lod-reverted-build.log",
+      "sha256": "DD0428BD9B6F702D09010714BB6F7D2782474DEF8ADB1129E62E85304912424C"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-tree-lod-reverted-build.log",
+      "sha256": "7ADB185A293EEE893839884017FA215ED84DD282239F0765E0FFFDF86FEFCA2D"
+    },
+    {
+      "path": "evidence/goal52/goal52-tree-lod-reverted-overview.png",
+      "sha256": "6E7892950860008B07314D7DEEAC59E156ED45951CFC337D4B3651D177F35B71"
+    },
+    {
+      "path": "evidence/goal52/goal52-tree-lod-reverted-overview.log",
+      "sha256": "AF128F87197ADF276D313D6CA75F9D183B9D4B9E9DD69D6035A513BFAF10405F"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -5719,5 +5783,110 @@
       "static_non_colliding": true,
       "simulator_geometry_changed": false
     }
+  },
+  "rejected_tree_lod_candidate_2026_11_04": {
+    "status": "REJECTED_NO_MEASURED_PERFORMANCE_GAIN",
+    "baseline_source_commit": "0c202c63341e7954ea1d37bfc5cd79617bdfd572",
+    "candidate_source_override": "uncommitted selection of /Game/RampLab/Environment/SM_BroadleafTreeLOD for the runtime comparison; source restored to SM_BroadleafTree after capture",
+    "source_geometry_faces_baseline": 7082,
+    "source_geometry_faces_candidate": 6306,
+    "airport_tree_instances": 1746,
+    "capture": {
+      "path": "evidence/goal52/goal52-tree-lod-candidate-overview.png",
+      "runtime_log": "evidence/goal52/goal52-tree-lod-candidate-overview.log",
+      "resolution": "1280x800",
+      "scenario": "RampLab Demo Airport synthetic seed 50 playback",
+      "simulation_seconds": 2116,
+      "camera": "Airport Overview",
+      "fps_samples_observed": [
+        39.5,
+        41.4,
+        42.4,
+        42.8,
+        42.4,
+        42.8,
+        43.1,
+        43.0,
+        43.3,
+        43.2,
+        43.4,
+        43.6,
+        43.5,
+        43.5,
+        43.3,
+        43.3,
+        43.4,
+        43.5,
+        43.5,
+        43.4,
+        43.5,
+        43.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fps_peak": 43.6,
+      "baseline_fps_peak": 43.8
+    },
+    "visual_assessment": "No airport-scale visual improvement; the candidate crown silhouette is slightly less full.",
+    "geometry_or_simulator_changes": false,
+    "candidate_source_files": [
+      "tools/goal52/create_broadleaf_tree_lod_candidate.py",
+      "tools/goal52/import_broadleaf_tree_lod_candidate.py",
+      "tools/goal52/capture_tree_lod_candidate.py",
+      "tools/goal52/assets/SM_BroadleafTreeLOD.fbx"
+    ],
+    "builds": [
+      {
+        "target": "RampLabViewer Game",
+        "log": "evidence/goal52/RampLabViewer-tree-lod-candidate-build.log",
+        "result": "Succeeded"
+      },
+      {
+        "target": "RampLabViewer Editor",
+        "log": "evidence/goal52/RampLabViewerEditor-tree-lod-candidate-build.log",
+        "result": "Succeeded"
+      }
+    ]
+  },
+  "tree_lod_restoration_2026_11_04": {
+    "status": "RESTORED_AND_RUNTIME_CONFIRMED",
+    "source_commit": "883458593283d8b81077ce954773385b634e12df",
+    "selected_tree_mesh": "/Game/RampLab/Environment/SM_BroadleafTree",
+    "runtime_log": "evidence/goal52/goal52-tree-lod-reverted-overview.log",
+    "screenshot": "evidence/goal52/goal52-tree-lod-reverted-overview.png",
+    "simulation_seconds": 79,
+    "fps_samples": [
+      29.0,
+      32.0
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ],
+    "fps_interpretation": "Cold startup smoke samples; only used to confirm asset selection, not a performance-gate measurement.",
+    "game_build": "evidence/goal52/RampLabViewer-tree-lod-reverted-build.log",
+    "editor_build": "evidence/goal52/RampLabViewerEditor-tree-lod-reverted-build.log"
   }
 }
