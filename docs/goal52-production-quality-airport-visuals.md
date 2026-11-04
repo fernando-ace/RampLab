@@ -48,6 +48,12 @@ The actual interactive game world was exercised with `UnrealEditor.exe -game`; l
 
 During clean single-process sessions, the edge-light overview reported 61.3 FPS near its reference capture, no frames over 500 ms and a maximum frame delta of 0.228 seconds. The cinematic iteration reported 61.8 FPS near its screenshot, no frames over 500 ms and a maximum frame delta of 0.219 seconds. The active-fueling follow view reported 60.1 FPS near its screenshot, no frames over 500 ms and a maximum frame delta of 0.223 seconds. Its log reports 92 runway and 134 taxiway edge-light instances. The current scene retains 3,000 apron panels, 158 fence instances and 1,594 static broadleaf instances, all collision-free. Earlier captures with smaller tree populations remain separately indexed. Earlier cold-start readings below 45 FPS remain recorded in the manifest.
 
+### Fresh reference pack — 2026-11-04
+
+After the hangar facade and roof correction, a fresh seven-view pack was captured from the rebuilt source state: Overview, active AX101 fueling with `Follow Vehicle`, AX101 taxiing with `Follow Aircraft`, Runway, Cinematic, Debug and Presentation. Every image is 1280×800. Logs confirm simulator snapshots contain five aircraft and two vehicles; the active-service capture records the fuel-hose activation marker, and the taxi capture records AX101 on its assigned route. Debug and Presentation use the same Cinematic camera, with simulator labels/routes visible only in Debug. Near-capture performance ranged from 48.5 to 51.7 FPS; every view logged zero frames over 500 ms and the largest near-capture delta was 0.321 seconds. The exact image/log hashes and per-view runtime details are in `reference_view_pack_2026_11_04` in the machine-readable manifest.
+
+A camera trial at pitch -18 degrees reduced the top-down appearance but made the airport campus smaller in frame and left too much sky. It was rejected; pitch -32 degrees was restored and both Unreal targets were rebuilt before the final Overview capture. The two captures produced by a split multiword camera argument are retained as invalid probes and excluded from the reference pack.
+
 Directly launching the un-packaged Development game executable did not enter a game session because its Global shader library is not staged outside a packaged build. That attempt is retained in `runtime-final-overview.log`; runtime verification used the Editor's `-game` path instead.
 
 ## Current visual limitations and remaining acceptance work
