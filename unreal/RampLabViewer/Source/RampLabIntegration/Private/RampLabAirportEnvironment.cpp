@@ -426,7 +426,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
                     }
                     const FVector Center((MinX + MaxX) * 50.0, -(MinY + MaxY) * 50.0, ZCm);
-                    AddBox(Name, Center, FVector(MaxX - MinX, MaxY - MinY, 0.24), 0.0f, Material);
+                    // Ground surfaces still receive shadows from aircraft/GSE;
+                    // casting shadows from their own flat footprints is redundant.
+                    AddBox(Name, Center, FVector(MaxX - MinX, MaxY - MinY, 0.24), 0.0f, Material, false);
                     return FVector2D((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
                 };
 
@@ -455,7 +457,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Delta = B - A;
                     AddBox(FString(TEXT("DemoRunwayShoulders_")) + UTF8_TO_TCHAR(Runway.id.c_str()), (A + B) * 0.5f,
                         FVector(Delta.Size2D() / 100.0, Runway.width_m + 12.0, 0.36),
-                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial);
+                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial, false);
                 }
                 for (const auto& Region : Design.regions) {
                     UMaterialInstanceDynamic* Surface = Region.kind == "runway" ? RunwayMaterial
@@ -737,6 +739,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     ApronPanelBatches[Variant]->SetStaticMesh(CubeMesh);
                     ApronPanelBatches[Variant]->SetMobility(EComponentMobility::Static);
                     ApronPanelBatches[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    // Flush apron panels receive aircraft shadows but do not need
+                    // to submit thousands of redundant panel silhouettes to shadow maps.
+                    ApronPanelBatches[Variant]->SetCastShadow(false);
                     const FLinearColor PanelColor = ApronPanelColors[Variant];
                     const FLinearColor PanelTint(PanelColor.R / 0.256f, PanelColor.G / 0.256f,
                         PanelColor.B / 0.256f, 1.0f);
@@ -1471,9 +1476,10 @@ void ARampLabAirportEnvironment::AddBox(
     FVector LocationCm,
     FVector SizeMeters,
     float YawDegrees,
-    UMaterialInstanceDynamic* Material)
+    UMaterialInstanceDynamic* Material,
+    bool bCastShadow)
 {
-    AddRotatedBox(Name, LocationCm, SizeMeters, FRotator(0.0, YawDegrees, 0.0), Material);
+    AddRotatedBox(Name, LocationCm, SizeMeters, FRotator(0.0, YawDegrees, 0.0), Material, bCastShadow);
 }
 
 void ARampLabAirportEnvironment::AddRotatedBox(
@@ -1481,7 +1487,8 @@ void ARampLabAirportEnvironment::AddRotatedBox(
     FVector LocationCm,
     FVector SizeMeters,
     FRotator Rotation,
-    UMaterialInstanceDynamic* Material)
+    UMaterialInstanceDynamic* Material,
+    bool bCastShadow)
 {
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
     const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
@@ -1493,6 +1500,7 @@ void ARampLabAirportEnvironment::AddRotatedBox(
     Mesh->SetWorldRotation(Rotation);
     Mesh->SetWorldScale3D(SizeMeters / 1.0);
     Mesh->SetMaterial(0, Material);
+    Mesh->SetCastShadow(bCastShadow);
     Mesh->RegisterComponent();
     StaticGeometry.Add(Mesh);
 }

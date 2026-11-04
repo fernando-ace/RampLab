@@ -42,8 +42,10 @@ private:
     void HandleTerrainLoaded();
     void BuildGeographicContext();
     void BuildOperationalContext();
-    void AddBox(const FString& Name, FVector LocationCm, FVector SizeMeters, float YawDegrees, UMaterialInstanceDynamic* Material);
-    void AddRotatedBox(const FString& Name, FVector LocationCm, FVector SizeMeters, FRotator Rotation, UMaterialInstanceDynamic* Material);
+    void AddBox(const FString& Name, FVector LocationCm, FVector SizeMeters, float YawDegrees,
+        UMaterialInstanceDynamic* Material, bool bCastShadow = true);
+    void AddRotatedBox(const FString& Name, FVector LocationCm, FVector SizeMeters, FRotator Rotation,
+        UMaterialInstanceDynamic* Material, bool bCastShadow = true);
     UMaterialInstanceDynamic* CreateMaterial(FLinearColor Color);
 
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
