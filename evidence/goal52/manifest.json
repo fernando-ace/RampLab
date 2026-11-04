@@ -59,9 +59,10 @@
     "f28c543dd96479f678d0f6e799223722e696eadb",
     "aec2292d2ecc20134eb346c03adc18f582af343e",
     "d729600cc6ef5d2bcb7f67b7752b9e53f23b20ad",
-    "d88f0a830143b10c2e774e31dcac5bb584012295"
+    "d88f0a830143b10c2e774e31dcac5bb584012295",
+    "1c8629ef4f056fa6911d520f506d5ff8df164a59"
   ],
-  "source_head": "d88f0a830143b10c2e774e31dcac5bb584012295",
+  "source_head": "1c8629ef4f056fa6911d520f506d5ff8df164a59",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -679,6 +680,22 @@
       "target": "RampLabViewerEditor Win64 Development",
       "engine": "Unreal Engine 5.8.3",
       "source_commit": "207c6e13d9b6490173825e8e78e4f8b1534bf011"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewer-overview-angle-build.log",
+      "sha256": "48AD4DD5BF76396A91CB7E1666420E169D38B762DCEFF4DDDF8130FD980393F1",
+      "result": "Succeeded",
+      "target": "RampLabViewer Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59"
+    },
+    {
+      "log": "evidence/goal52/RampLabViewerEditor-overview-angle-build.log",
+      "sha256": "F6610442FB9CC38FBFA62425304009CAE1E067E4DB50804BD5B2DA4949D10710",
+      "result": "Succeeded",
+      "target": "RampLabViewerEditor Win64 Development",
+      "engine": "Unreal Engine 5.8.3",
+      "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59"
     }
   ],
   "runtime": {
@@ -752,7 +769,12 @@
       "latest_synthetic_field_grass_maximum_frame_delta_seconds": 0.199,
       "latest_lower_angle_overview_fps_near_capture": 47.6,
       "latest_lower_angle_overview_fps_after_capture": 44.9,
-      "latest_lower_angle_overview_frames_over_500ms": 0
+      "latest_lower_angle_overview_frames_over_500ms": 0,
+      "latest_steeper_overview_capture_fps": 46.6,
+      "latest_steeper_overview_post_capture_min_fps": 44.9,
+      "latest_steeper_overview_later_warm_fps": 48.0,
+      "latest_steeper_overview_frames_over_500ms": 0,
+      "latest_steeper_overview_max_frame_delta_seconds": 0.4
     },
     "f3_runtime_transition": "Verified in one focused UnrealEditor.exe -game session: F3 changed PRESENTATION to DEBUG and back to PRESENTATION; runtime-f3-live-transition3.log records both transitions.",
     "unpackaged_game_executable": "build succeeded; direct run could not initialize unstaged Global shader library; see runtime-final-overview.log",
@@ -923,14 +945,14 @@
       "Visual transformation bar remains unmet: the new woodland candidate only modestly improves environmental context; the airport still reads as a sparse, stylized low-poly scene with broad turf and concrete fields, and aircraft/GSE detail needs stronger presentation."
     ],
     "performance_reference_capture": {
-      "status": "passed near latest rolling-landscape Overview capture; all recorded warm samples exceed 45 FPS",
-      "fps_min_recorded": 50.3,
-      "fps_near_capture": 52.1,
-      "fps_after_capture": 51.4,
+      "status": "capture sample passed at 46.6 FPS; one immediate post-capture warm sample dipped to 44.9 FPS, then later samples recovered to 48.0 FPS",
+      "fps_min_recorded": 44.9,
+      "fps_near_capture": 46.6,
+      "fps_after_capture": 44.9,
       "max_frame_delta_seconds": 0.4,
       "frames_over_500ms": 0,
-      "runtime_log": "evidence/goal52/overview-rollingscape-full-airport-iteration.log",
-      "note": "The reference overview meets the 45 FPS goal. The scene remains non-canonical because the full visual transformation bar is not yet met; earlier cold-start samples below target remain recorded."
+      "runtime_log": "evidence/goal52/overview-steeper-angle-seed50-iteration.log",
+      "note": "Measured from the seed-50 scenario-file run with the revised Overview angle. The screenshot-time sample meets 45 FPS, but the full warm session includes a 44.9 FPS sample; older cold-start dips remain recorded."
     }
   },
   "kauo_status": "DATA_BLOCKED",
@@ -2224,6 +2246,22 @@
     {
       "path": "evidence/goal52/RampLabViewerEditor-tree-shadows-off-build.log",
       "sha256": "3788361BD655CFF3D6DAD15CF73868347DBDB89AF3A555A1E854C77487369DA6"
+    },
+    {
+      "path": "evidence/goal52/overview-steeper-angle-seed50-iteration.png",
+      "sha256": "5894E94C9FD09FC0982E8EE43EBDE7362F946F554C825433E5ADFA8536229BA2"
+    },
+    {
+      "path": "evidence/goal52/overview-steeper-angle-seed50-iteration.log",
+      "sha256": "82A6C6ED670E2F8BAEE5194E9F9CE7D13830674131E48A5FF890638BFFD132FD"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-overview-angle-build.log",
+      "sha256": "48AD4DD5BF76396A91CB7E1666420E169D38B762DCEFF4DDDF8130FD980393F1"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-overview-angle-build.log",
+      "sha256": "F6610442FB9CC38FBFA62425304009CAE1E067E4DB50804BD5B2DA4949D10710"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -3713,6 +3751,25 @@
       "fps_later_minimum": 39.6,
       "frames_over_500ms": 0,
       "maximum_frame_delta_seconds": 0.4
+    },
+    {
+      "id": "overview_steeper_angle_seed50_2026_11_04",
+      "path": "evidence/goal52/overview-steeper-angle-seed50-iteration.png",
+      "sha256": "5894E94C9FD09FC0982E8EE43EBDE7362F946F554C825433E5ADFA8536229BA2",
+      "resolution": "1280x800",
+      "scenario": "ramplab_demo_airport seed 50",
+      "simulation_seconds": 2230,
+      "camera": "Overview, 118000 cm, -36 degrees yaw, -47 degrees pitch",
+      "canonical": false,
+      "purpose": "Steepened Goal 52 Overview from -32 to -47 degrees at the same 118000 cm distance and same airport focus, increasing the airport in frame and removing the empty horizon. Visual composition improved; sparse surroundings and stylized materials remain.",
+      "runtime_log": "evidence/goal52/overview-steeper-angle-seed50-iteration.log",
+      "runtime_log_sha256": "82A6C6ED670E2F8BAEE5194E9F9CE7D13830674131E48A5FF890638BFFD132FD",
+      "fps_near_capture": 46.6,
+      "fps_immediately_after_capture": 44.9,
+      "fps_later_warm_sample": 48.0,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59"
     }
   ],
   "asset_validation": {
@@ -3903,16 +3960,24 @@
     ],
     "distance_cm": 118000,
     "yaw_degrees": -36,
-    "pitch_degrees": -32,
-    "runtime_capture": "evidence/goal52/overview-118m-camera-iteration.png",
-    "runtime_log": "evidence/goal52/overview-118m-camera-iteration.log",
-    "source_commit": "f28c543dd96479f678d0f6e799223722e696eadb",
-    "fps_near_capture": 47.8,
-    "fps_after_capture": 47.7,
-    "fps_later_minimum": 42.3,
+    "pitch_degrees": -47,
+    "previous_pitch_degrees": -32,
+    "runtime_capture": "evidence/goal52/overview-steeper-angle-seed50-iteration.png",
+    "runtime_capture_sha256": "5894E94C9FD09FC0982E8EE43EBDE7362F946F554C825433E5ADFA8536229BA2",
+    "runtime_log": "evidence/goal52/overview-steeper-angle-seed50-iteration.log",
+    "runtime_log_sha256": "82A6C6ED670E2F8BAEE5194E9F9CE7D13830674131E48A5FF890638BFFD132FD",
+    "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59",
+    "simulation_seconds": 2230,
+    "scenario": "ramplab_demo_airport seed 50",
+    "aircraft_count": 5,
+    "vehicle_count": 2,
+    "fps_near_capture": 46.6,
+    "fps_after_capture": 44.9,
+    "fps_later_warm_sample": 48.0,
     "frames_over_500ms": 0,
     "maximum_frame_delta_seconds": 0.4,
-    "canonical": false
+    "canonical": false,
+    "note": "Steeper angle removes the empty horizon and enlarges airport features. The capture sample clears 45 FPS, one immediate post-capture sample is 44.9 FPS, and later warm samples recover to 48.0 FPS. Scene remains visibly stylized and sparse."
   },
   "current_reference_view_pack": {
     "status": "ITERATION",
@@ -5161,5 +5226,31 @@
     "performance_gate": "FAIL for this session: late-session samples remained below the required 45 FPS.",
     "visual_result": "Runtime view shows aircraft retaining pearl-and-blue livery at a ReadyForPushback snapshot; operational state does not recolor the fuselage.",
     "limitation": "This fixes state-driven livery inconsistency but does not close the broader stylized-aircraft or airport-wide scene-density gap."
+  },
+  "latest_accepted_overview_camera_iteration": {
+    "focus_local_m": [
+      0,
+      220
+    ],
+    "distance_cm": 118000,
+    "yaw_degrees": -36,
+    "pitch_degrees": -47,
+    "previous_pitch_degrees": -32,
+    "runtime_capture": "evidence/goal52/overview-steeper-angle-seed50-iteration.png",
+    "runtime_capture_sha256": "5894E94C9FD09FC0982E8EE43EBDE7362F946F554C825433E5ADFA8536229BA2",
+    "runtime_log": "evidence/goal52/overview-steeper-angle-seed50-iteration.log",
+    "runtime_log_sha256": "82A6C6ED670E2F8BAEE5194E9F9CE7D13830674131E48A5FF890638BFFD132FD",
+    "source_commit": "1c8629ef4f056fa6911d520f506d5ff8df164a59",
+    "simulation_seconds": 2230,
+    "scenario": "ramplab_demo_airport seed 50",
+    "aircraft_count": 5,
+    "vehicle_count": 2,
+    "fps_near_capture": 46.6,
+    "fps_after_capture": 44.9,
+    "fps_later_warm_sample": 48.0,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.4,
+    "canonical": false,
+    "note": "Steeper angle removes the empty horizon and enlarges airport features. The capture sample clears 45 FPS, one immediate post-capture sample is 44.9 FPS, and later warm samples recover to 48.0 FPS. Scene remains visibly stylized and sparse."
   }
 }
