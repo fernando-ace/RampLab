@@ -76,4 +76,11 @@ The recovery pack and results will be recorded in `evidence/goal52b/manifest.jso
 
 ## Implementation log
 
-No visual implementation changes have been made yet. Diagnosis, asset inventory, licensing constraints, and the ranked replacement plan above are the first committed milestone.
+### Original asset prototype source — 2026-11-04
+
+- Added independent Blender 5.2.3 generator copies under `tools/goal52b/` so Goal 52 source scripts and evidence remain unchanged. The aircraft source now has a broad tapered blue fuselage side band, enlarged cabin windows, flatter cockpit glazing, front-fan faces, and visible trailing-edge flap surfaces. Its source FBX retains the baseline regional-jet scale and is still transformed by the simulator mirror.
+- The service vehicle generator now gives the fuel tanker a clearer front face/lights and the baggage mesh open perimeter-railed dollies with separate luggage shapes. Its pre-import Blender preview shows distinct tanker, tractor/cab, wheels, and open cart structures. These are original hard-surface meshes with modest bevels; they remain stylized and require in-engine close-view review before they can count toward acceptance.
+- Generated fictional concrete and taxiway-asphalt source albedo images and stored the originals under `tools/goal52b/assets/`. `prepare_surface_textures.py` deterministically blends opposite borders and places import-ready tiles in Unreal's existing source texture locations. The source images are original OpenAI image-generation output; the [Terms of Use](https://openai.com/policies/row-terms-of-use/) assign ownership of Output to the user as between the user and OpenAI, to the extent permitted by law. No third-party aircraft or vehicle content was used.
+- `evidence/goal52b/previews/aircraft-v1.png` and `gse-v1.png` are Blender source-model previews, not runtime acceptance captures. FBX and texture source hashes are recorded in the manifest. The current clean worktree lacked CesiumForUnreal; a local UE 5.8.0/2.29.1 dependency was copied from the primary checkout into this recovery worktree, excluding plugin `Intermediate` data. This local dependency is not staged. The first Editor build is compiling it; Unreal import and runtime comparisons remain pending.
+
+These assets are a source-level prototype milestone only. They do not yet prove runtime appearance, airport-wide infrastructure completeness, 45 FPS, or visual-gate acceptance.

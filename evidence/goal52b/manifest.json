@@ -53,8 +53,42 @@
     {"source":"https://polyhaven.com/license","license":"CC0 for Poly Haven HDRIs, textures, and 3D models per official license page","decision":"potential source for environment/material assets; no aircraft/GSE selected or imported; verify exact asset utility and record exact page if used"},
     {"source":"https://www.flightgear.org/about/license/","license":"FlightGear project GPL; individual aircraft file provenance/license still needs checking","decision":"not imported; distribution compatibility must be assessed per candidate"},
     {"source":"https://sketchfab.com/developers/download-api/guidelines","license":"downloadable model terms vary; Creative Commons model use requires author/source credit per official guidance","decision":"not imported; a search result is insufficient; require exact model page, license, attribution, and redistribution notes"},
+    {"source":"https://openai.com/policies/row-terms-of-use/","license":"Terms state user owns generated Output as between user and OpenAI, to extent permitted by law","decision":"used only for original fictional concrete/asphalt textures; retain generation provenance and exact source hashes"},
     {"source":"Project-authored Blender assets","license":"original project content; no third-party model license assumed","decision":"primary aircraft, GSE, scenery and texture plan"}
   ],
+  "asset_prototypes_2026_11_04": {
+    "status":"SOURCE_ASSETS_GENERATED_AND_PREVIEWED_RUNTIME_IMPORT_PENDING",
+    "blender":"5.2.3 LTS",
+    "aircraft":{
+      "generator":"tools/goal52b/create_regional_jet.py",
+      "fbx":"tools/goal52b/assets/SM_GenericRegionalJet_G52B_v1.fbx",
+      "sha256":"55CA2671C16DBD901DBF79316229824E819A288792E7BC7D1516A0C5C3CD7A4F",
+      "preview":"evidence/goal52b/previews/aircraft-v1.png",
+      "preview_sha256":"6A94F1115D8521449359FACF406865D97FB3E17ACC0DC020F841820DE358840C",
+      "geometry":"9230 vertices, 8332 faces; generated on original 31.8 m regional-jet scale"
+    },
+    "ground_service":{
+      "generator":"tools/goal52b/create_ground_service_vehicles.py",
+      "fuel_truck_fbx":"tools/goal52b/assets/SM_FuelServiceTruck.fbx",
+      "fuel_truck_sha256":"FC2B3221F963A23335468A642B814BA3B70A65AC26604E3A13CF4EA294509F38",
+      "baggage_tractor_fbx":"tools/goal52b/assets/SM_BaggageTractor.fbx",
+      "baggage_tractor_sha256":"EC5C67D379DE399BF3DEED60D49BD30493E188934E242B3A52B17557A16D37C2",
+      "preview":"evidence/goal52b/previews/gse-v1.png",
+      "preview_sha256":"96550634BEF1F611564404D36019BD40BFA356DBD885576292428E94A93EA561",
+      "content":"original tanker refinements and open luggage dolly structure; procedural geometry remains stylized"
+    },
+    "surfaces":{
+      "preparation":"tools/goal52b/prepare_surface_textures.py",
+      "concrete_source":"tools/goal52b/assets/T_AirportConcrete_G52B_v1.png",
+      "concrete_source_sha256":"8CDCBD0B024D6870A014077F8FA7784812FE7500E9BF0A49474B120113642350",
+      "asphalt_source":"tools/goal52b/assets/T_AirportAsphalt_G52B_v1.png",
+      "asphalt_source_sha256":"D4229306D969F59DB5B9A9ED3890D6B55B0A2CE65D5AEB13E5F246E8411E786B",
+      "tile_size":"1254x1254 RGB",
+      "content_pngs":["unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png","unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png"]
+    },
+    "unreal_asset_import":"tools/goal52b/import_visual_assets.py",
+    "runtime_captures":null
+  },
   "after_visual_pack": null,
   "before_after_comparisons": [],
   "unreal_builds": [],
