@@ -57,9 +57,10 @@
     "de2983e",
     "75dd6c34964d510f99f2e62e53131cea4fc7755a",
     "f28c543dd96479f678d0f6e799223722e696eadb",
-    "aec2292d2ecc20134eb346c03adc18f582af343e"
+    "aec2292d2ecc20134eb346c03adc18f582af343e",
+    "d729600cc6ef5d2bcb7f67b7752b9e53f23b20ad"
   ],
-  "source_head": "aec2292d2ecc20134eb346c03adc18f582af343e",
+  "source_head": "d729600cc6ef5d2bcb7f67b7752b9e53f23b20ad",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -5079,5 +5080,27 @@
     "editor_build": "evidence/goal52/RampLabViewerEditor-overview-low-angle-build.log",
     "editor_build_sha256": "2C23BD14054F4E109D794F5028BD17535B1019128AB30A276AACFDA25A3CEFD8",
     "reason": "The lower viewpoint reduced the plan-view appearance but made the runway/apron campus smaller and introduced excessive sky. Restored pitch -32 and rebuilt both targets; final reference Overview uses restored framing."
+  },
+  "support_footprint_tree_clearance_2026_11_04": {
+    "status": "ACCEPTED_SCENE_DRESSING_ITERATION_GOAL_IN_PROGRESS",
+    "source_commit": "d729600cc6ef5d2bcb7f67b7752b9e53f23b20ad",
+    "change": "Static broadleaf instances now keep at least 20 m from simulator-authored support-area footprints, in addition to avoiding authored surfaces.",
+    "simulator_or_scenario_changes": false,
+    "capture": "evidence/goal52/overview-native-tree-clearance-warm-final.png",
+    "capture_sha256": "CDCB16371C0638FB80D4D45B6FF2D51CB2991F88E26AC1883F15ED1DCD6EEC74",
+    "runtime_log": "evidence/goal52/overview-native-tree-clearance-warm-final.log",
+    "runtime_log_sha256": "86E616D92F3AEF7B07DD5C5924FD7E90A6ACB188FAF392C42DA1507FC54F1155",
+    "resolution": "1280x800",
+    "camera": "Airport Overview",
+    "simulation_seconds": 681,
+    "aircraft_and_vehicles": "5 aircraft and 2 vehicles synchronized",
+    "fps_late_session": "41.9-42.0",
+    "frames_over_500ms": 0,
+    "game_build": "evidence/goal52/RampLabViewer-tree-support-clearance-build.log",
+    "game_build_sha256": "CAF709B82CBF5E09C6D6714465265DA516D3A3323E86621C50734A0F73AF4F4D",
+    "editor_build": "evidence/goal52/RampLabViewerEditor-tree-support-clearance-build.log",
+    "editor_build_sha256": "73A0EE02C03E8CEF25A7F5A1E07FAAF73B35835B5C77E3A0026B27A4ED18FC52",
+    "performance_gate": "FAIL: below the required 45 FPS overview target",
+    "visual_limit": "Support footprints are less crowded, but the overview still reads as a broad stylized apron and open turf."
   }
 }
