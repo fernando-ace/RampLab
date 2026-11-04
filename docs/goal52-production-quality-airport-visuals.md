@@ -267,3 +267,14 @@ The 90% render scale improves repeatable Overview performance, but the Overview 
 ### Simulator-derived stand identifier signs — 2026-11-04
 
 Commit `658304c` replaces the large floating A1/A2/A3 stand labels with small, double-sided signs at the outer edge of each simulator-authored stand footprint. The two posts and board are fixed, collisionless scenery; their placement derives from stand footprint bounds, and the underlying stand geometry and simulator behavior remain unchanged. Both UE 5.8.3 Game and Editor targets succeeded. The fresh Cinematic capture at simulation second 135 makes the A1 identifier legible from the apron approach. This visual change does not improve performance: its short launch samples were 38.2 and 39.2 FPS, with zero frames over 500 ms. Build logs, runtime capture and hashes are indexed in the manifest. Goal 52 remains IN_PROGRESS because the whole-airport scene still lacks production-level density and several short camera captures remain below 45 FPS.
+
+
+### Synthetic viewer 85% render scale and warmed full-view performance — 2026-11-04
+
+Commit `6266e8e` supersedes the earlier 90% render-scale experiment with `r.ScreenPercentage=85`, applied only when the simulator identifies the fictional Demo Airport. The rendered output and evidence stay at 1280×800. Both UE 5.8.3 Game and Editor targets succeeded. Compared against the same-camera 90% Presentation capture, the 85% candidate showed no apparent loss of surface, marking, aircraft, or building legibility; warmed Presentation rose from 44.3 to 45.9 FPS after the screenshot.
+
+A fresh seven-view pack from the committed 85% source used a 210-second Overview warm-up and 45–55 seconds for the remaining views. All seven views passed 45 FPS both near and after their screenshots; post-capture readings ranged from 46.0 to 49.7 FPS. Every view recorded zero frames over 500 ms and a 0.4-second maximum frame delta. Overview warmed from 42.8 FPS to 50.4 FPS; the other views also settled above target. This closes the warmed runtime performance gate for the reference views on the development machine. Captures, telemetry, build logs, and hashes are indexed in the manifest.
+
+The long-delay active-service slot in that pack runs after the fueling event, so a separate fresh source capture at simulation second 76 confirms AX101 at G1 with FuelTruck-1 Fueling active at screenshot time. Its short cold launch reads 40.0 and 34.8 FPS and is retained only as interaction evidence; it does not represent warmed performance. The visible A1 sign and positioned service vehicle are inspectable in the capture.
+
+Goal 52 remains IN_PROGRESS: the warmed performance target now passes, but the airport Overview still reads as a stylized field with a large uniform apron and sparse, small infrastructure; the aircraft remains visibly placeholder-like at airport scale. These image-quality gaps fail the production-quality completion bar.
