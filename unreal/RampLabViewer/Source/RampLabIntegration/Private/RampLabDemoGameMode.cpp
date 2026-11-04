@@ -16,6 +16,7 @@
 #include "Engine/SkyLight.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
+#include "HAL/IConsoleManager.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
@@ -50,6 +51,15 @@ void ARampLabDemoGameMode::BeginPlay()
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
         if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
             && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
+            // Keep the synthetic presentation capture at full output resolution
+            // while using a modestly reduced internal render scale. The viewer's
+            // airport-wide scene is fill-rate sensitive, and 90% preserves the
+            // visible material/marking detail at 1280x800 while clearing the
+            // reference-capture frame-rate target on the development machine.
+            if (auto* ScreenPercentage = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) {
+                ScreenPercentage->Set(90.0f, ECVF_SetByCode);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=90 output_resolution_preserved=true"));
+            }
             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
                 auto* Fog = Haze->GetComponent();
                 Fog->SetFogDensity(0.001f);
