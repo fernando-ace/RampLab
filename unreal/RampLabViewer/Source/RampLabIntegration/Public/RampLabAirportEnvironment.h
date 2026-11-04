@@ -56,6 +56,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> DemoTerrainMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInterface> HangarFacadeMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;
     UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
     UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;

@@ -138,6 +138,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     PavementMaterial = SurfaceMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV3.M_DemoAirportTerrainFieldsV3"));
     DemoTerrainMaterial = TerrainSurface.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
+        TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
+    HangarFacadeMaterial = HangarFacade.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(TEXT("/Game/RampLab/Textures/T_AirportAsphalt.T_AirportAsphalt"));
@@ -370,6 +373,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
     auto* BuildingRoof = CreateMaterial(FLinearColor(0.19f, 0.22f, 0.23f));
+    auto* HangarFacade = HangarFacadeMaterial != nullptr
+        ? UMaterialInstanceDynamic::Create(HangarFacadeMaterial, this) : Building;
 
     if (const auto* GameInstance = GetWorld()->GetGameInstance()) {
         if (const auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
@@ -1008,7 +1013,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     // convert all proportional position offsets before adding them.
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
-                    AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f, Building);
+                    UMaterialInstanceDynamic* StructureSurface =
+                        Area.kind == "maintenance_overflow" || Area.kind == "gse_depot"
+                            ? HangarFacade : Building;
+                    AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
+                        StructureSurface);
                     if (Area.kind == "maintenance_overflow") {
                         // The simulator's maintenance support footprint anchors a
                         // static gabled hangar. Its roof is purely visual and adds
@@ -1022,13 +1031,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double EaveHeightCm = Size.Z * 50.0;
                         for (const double Side : {-1.0, 1.0}) {
                             const FVector RoofLocation = Location + FVector(0.0,
-                                Side * HalfWidthMeters * 50.0,
+                                Side * HalfWidthMeters * 25.0,
                                 EaveHeightCm + RoofRiseMeters * 50.0);
                             AddRotatedBox(FString::Printf(TEXT("DemoHangarRoof_%s_%d"), *Id,
                                     Side < 0.0 ? 0 : 1),
                                 RoofLocation,
                                 FVector(Size.X + 5.0, RoofPanelWidthMeters, 0.8),
-                                FRotator(-Side * RoofSlopeDegrees, 0.0, 0.0), BuildingRoof);
+                                FRotator(0.0, 0.0, -Side * RoofSlopeDegrees), BuildingRoof);
                         }
                         AddBox(TEXT("DemoHangarRidge_") + Id,
                             Location + FVector(0.0, 0.0, EaveHeightCm + RoofRiseMeters * 100.0 + 18.0),
