@@ -384,12 +384,38 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 const auto ToLocal = [](airside::Point2d Point, double Z = 0.0) {
                     return FVector(Point.x_m * 100.0, -Point.y_m * 100.0, Z);
                 };
-                auto AddLocalSegment = [this, &ToLocal](const FString& Name, airside::Point2d A, airside::Point2d B,
+                const double OperationalLayerOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                TMap<UMaterialInstanceDynamic*, UInstancedStaticMeshComponent*> AirportSegmentBatches;
+                int32 AirportSegmentInstanceCount = 0;
+                auto AddLocalSegment = [this, &ToLocal, OperationalLayerOffsetCm, &AirportSegmentBatches,
+                    &AirportSegmentInstanceCount](const FString& Name, airside::Point2d A, airside::Point2d B,
                     double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0) {
                     const FVector Start = ToLocal(A, HeightCm), End = ToLocal(B, HeightCm);
                     const FVector Delta = End - Start;
-                    AddBox(Name, (Start + End) * 0.5f, FVector(Delta.Size2D() / 100.0, WidthMeters, 0.12),
-                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), Material);
+                    if (Delta.Size2D() < 1.0 || WidthMeters <= 0.0 || Material == nullptr) {
+                        UE_LOG(LogRampLab, Warning, TEXT("Skipping invalid simulator-derived airport segment '%s'"), *Name);
+                        return;
+                    }
+                    auto** Batch = AirportSegmentBatches.Find(Material);
+                    if (Batch == nullptr) {
+                        const FName BatchName(*FString::Printf(TEXT("DemoAirportSegmentBatch_%d"), AirportSegmentBatches.Num()));
+                        auto* NewBatch = NewObject<UInstancedStaticMeshComponent>(this, BatchName);
+                        NewBatch->SetupAttachment(SceneRoot);
+                        NewBatch->SetStaticMesh(CubeMesh);
+                        NewBatch->SetMobility(EComponentMobility::Static);
+                        NewBatch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        // Painted lines and flush road patches do not need to cast shadows.
+                        NewBatch->SetCastShadow(false);
+                        NewBatch->SetMaterial(0, Material);
+                        NewBatch->RegisterComponent();
+                        StaticGeometry.Add(NewBatch);
+                        Batch = &AirportSegmentBatches.Add(Material, NewBatch);
+                    }
+                    const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X));
+                    const FVector Center = (Start + End) * 0.5f + FVector(0.0, 0.0, OperationalLayerOffsetCm);
+                    (*Batch)->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Center,
+                        FVector(Delta.Size2D() / 100.0, WidthMeters, 0.12)));
+                    ++AirportSegmentInstanceCount;
                 };
                 auto AddFootprint = [this](const FString& Name, const std::vector<airside::Point2d>& Points,
                     UMaterialInstanceDynamic* Material, double ZCm = 12.0) -> FVector2D {
@@ -772,6 +798,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     FLinearColor(0.86f, 0.83f, 0.68f));
                 auto* TaxiwayEdgeLights = CreateLightBatch(TEXT("DemoTaxiwayEdgeLights"),
                     FLinearColor(0.055f, 0.25f, 0.82f));
+                auto* ServiceRoadSurface = CreatePavementMaterial(AsphaltTexture,
+                    FLinearColor(1.70f, 1.78f, 1.72f), FLinearColor(0.095f, 0.104f, 0.101f), 0.93f, 1.0f);
                 int32 RunwayLightCount = 0;
                 int32 TaxiwayLightCount = 0;
                 TSet<FString> MarkedConnections;
@@ -790,8 +818,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     UMaterialInstanceDynamic* RoadSurface = Road.surface_type.find("taxiway") != std::string::npos
                         || Road.surface_type.find("asphalt") != std::string::npos ? Taxiway
-                        : CreatePavementMaterial(AsphaltTexture, FLinearColor(1.70f, 1.78f, 1.72f),
-                            FLinearColor(0.095f, 0.104f, 0.101f), 0.93f, 1.0f);
+                        : ServiceRoadSurface;
                     for (std::size_t Index = 1; Index < Points.size(); ++Index) {
                         const auto Start = Points[Index - 1], End = Points[Index];
                         const double DX = End.x_m - Start.x_m, DY = End.y_m - Start.y_m;
@@ -1203,14 +1230,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
                     ApronPanelCount, FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
                     ParkingStallCount, ParkingCarCount,
-                    RunwayLightCount, TaxiwayLightCount);
+                    RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount);
                 return;
             }
         }
