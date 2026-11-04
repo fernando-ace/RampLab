@@ -85,7 +85,11 @@
     "collisions": 0,
     "deadlock_count": 0,
     "safety_failures": 0,
-    "deterministic_replay": "passed in Release CTest"
+    "deterministic_replay": "passed in Release CTest",
+    "latest_release_ctest_log": "evidence/goal52/goal50-simulator-ctest-release-2026-11-04.log",
+    "latest_release_ctest_log_sha256": "1E4290CC1F8887F611450B183C894E659C2073292410888B48BD06C1286E2547",
+    "latest_release_ctest_exit_code": 0,
+    "latest_release_ctest_tests": 232
   },
   "geometry": {
     "evidence": "evidence/goal52/geometry-validation.json",
