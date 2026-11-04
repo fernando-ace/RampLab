@@ -62,9 +62,10 @@
     "d88f0a830143b10c2e774e31dcac5bb584012295",
     "1c8629ef4f056fa6911d520f506d5ff8df164a59",
     "883458593283d8b81077ce954773385b634e12df",
-    "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121"
+    "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
+    "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a"
   ],
-  "source_head": "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
+  "source_head": "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -2520,6 +2521,38 @@
     {
       "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-candidate-active-service.log",
       "sha256": "C81170A78888A3D15E6783517116BEE0F51A3448983894E2CAA833A4F4B2A634"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-repeat-overview.png",
+      "sha256": "8091f35c031f1ac2ce8fd366e42522e101cbbdfc02579985f10964b876505092"
+    },
+    {
+      "path": "evidence/goal52/goal52-operational-surfaces-no-shadow-repeat-overview.log",
+      "sha256": "0c08241af89219bb62e40d5db09b08adb3124e2149e370ac7abec9c35b246170"
+    },
+    {
+      "path": "evidence/goal52/goal52-fuel-farm-dressing-candidate-overview.png",
+      "sha256": "1e3199dec361208f4815141be889cf03e3f92be2fc828c318858281a389274fb"
+    },
+    {
+      "path": "evidence/goal52/goal52-fuel-farm-dressing-candidate-overview.log",
+      "sha256": "913d0b586c3a6211d2fc6b5213ea84dc20bbe68160041b4ca4b220884df3f22f"
+    },
+    {
+      "path": "evidence/goal52/goal52-fuel-farm-dressing-candidate-runway-taxiway.png",
+      "sha256": "5ff66d041e903bf100a9ef77de0c1b078c7f319daf3de9167d6f66ed01f6e8b5"
+    },
+    {
+      "path": "evidence/goal52/goal52-fuel-farm-dressing-candidate-runway-taxiway.log",
+      "sha256": "d9053ca5e09af9c046723aa8581f0326fd62d6dadbc044664d36663e4e13c7ab"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewer-fuel-farm-dressing-candidate-build.log",
+      "sha256": "29490d9aa6296e8d637f7fea7d6ca27d0dbc087bf5fddfc4592191844b625546"
+    },
+    {
+      "path": "evidence/goal52/RampLabViewerEditor-fuel-farm-dressing-candidate-build.log",
+      "sha256": "f133064e44b81efbe00b74b7a44727252eac5a5233226a2bbe3a3eafd0b63866"
     }
   ],
   "non_canonical_iteration_artifacts": {
@@ -4038,7 +4071,7 @@
       "simulation_seconds": 2241,
       "camera": "Overview, 118000 cm, -36 degrees yaw, -47 degrees pitch",
       "canonical": false,
-      "purpose": "Tested the generated masked leaf-card mesh in three instanced batches with the corrected InstancedStaticMeshes material usage flag. The tuned variant reduced attempts to 1500, increased tree size 8\u201310%, and brightened tint. At 1455 created instances, foliage still reads as dark, isolated crowns cropped at the whole-airport Overview scale; no strong visual gain justified retaining the asset integration.",
+      "purpose": "Tested the generated masked leaf-card mesh in three instanced batches with the corrected InstancedStaticMeshes material usage flag. The tuned variant reduced attempts to 1500, increased tree size 8–10%, and brightened tint. At 1455 created instances, foliage still reads as dark, isolated crowns cropped at the whole-airport Overview scale; no strong visual gain justified retaining the asset integration.",
       "candidate_base_source_commit": "eb08f562b5cc8da26bb382a5951f92e61218b406",
       "candidate_source_changes_retained": false,
       "paired_runs": [
@@ -5931,7 +5964,7 @@
     "editor_build": "evidence/goal52/RampLabViewerEditor-tree-lod-reverted-build.log"
   },
   "latest_surface_shadow_optimization_2026_11_04": {
-    "status": "CAPTURE_TIME_TARGET_REACHED_WITH_POST_CAPTURE_DIP",
+    "status": "NOT_REPEATABLE_IN_SECOND_RUN",
     "source_commit": "a963e4a41ca1a6a035942a4c6c9e9dfe033bf121",
     "resolution": "1280x800",
     "scenario": "RampLab Demo Airport synthetic seed 50 playback",
@@ -6013,8 +6046,40 @@
         "result": "Succeeded"
       }
     ],
-    "limitations": "The run met 45 FPS near the Overview screenshot only; the next sample was 44.8 FPS and early startup was below target. This does not prove every view or the entire run stays above target.",
+    "limitations": "First run briefly reached 45.1 FPS before the screenshot; repeat peaked at 44.2 FPS. The target is not repeatable; every run remains below or near threshold and early samples are lower.",
     "seconds_pre_screenshot_sample": 7.293,
-    "seconds_post_screenshot_sample": 3.273
+    "seconds_post_screenshot_sample": 3.273,
+    "repeat_run": {
+      "screenshot": "evidence/goal52/goal52-operational-surfaces-no-shadow-repeat-overview.png",
+      "runtime_log": "evidence/goal52/goal52-operational-surfaces-no-shadow-repeat-overview.log",
+      "fps_min": 43.7,
+      "fps_max": 44.2,
+      "frames_over_500ms": 0,
+      "interpretation": "Repeat run stayed below 45 FPS; first-run 45.1 FPS result is not repeatable."
+    }
+  },
+  "fuel_storage_compound_2026_11_04": {
+    "status": "ACCEPTED_STATIC_DRESSING_GOAL_IN_PROGRESS",
+    "source_commit": "f0d0b01fc713fc0a714745aa9d6d2ee861f4a13a",
+    "simulator_or_scenario_changes": false,
+    "decorative_instances": "Three static collisionless tanks, roofs, vents, and containment walls derived from the FUEL_STAGING support footprint.",
+    "overview": {
+      "image": "evidence/goal52/goal52-fuel-farm-dressing-candidate-overview.png",
+      "runtime_log": "evidence/goal52/goal52-fuel-farm-dressing-candidate-overview.log",
+      "simulation_seconds": 2118,
+      "fps_max": 44.0,
+      "frames_over_500ms": 0
+    },
+    "runway_view": {
+      "image": "evidence/goal52/goal52-fuel-farm-dressing-candidate-runway-taxiway.png",
+      "runtime_log": "evidence/goal52/goal52-fuel-farm-dressing-candidate-runway-taxiway.log",
+      "simulation_seconds": 77,
+      "frames_over_500ms": 0
+    },
+    "builds": [
+      "evidence/goal52/RampLabViewer-fuel-farm-dressing-candidate-build.log",
+      "evidence/goal52/RampLabViewerEditor-fuel-farm-dressing-candidate-build.log"
+    ],
+    "limitation": "The tanks read more clearly in Runway view than in whole-airport Overview; repeatable 45 FPS target remains unmet."
   }
 }
