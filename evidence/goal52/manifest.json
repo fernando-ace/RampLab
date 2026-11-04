@@ -56,9 +56,10 @@
     "a96a51f75553e62cbca97c81795ce15567698228",
     "de2983e",
     "75dd6c34964d510f99f2e62e53131cea4fc7755a",
-    "f28c543dd96479f678d0f6e799223722e696eadb"
+    "f28c543dd96479f678d0f6e799223722e696eadb",
+    "aec2292d2ecc20134eb346c03adc18f582af343e"
   ],
-  "source_head": "f28c543dd96479f678d0f6e799223722e696eadb",
+  "source_head": "aec2292d2ecc20134eb346c03adc18f582af343e",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario": {
@@ -4863,5 +4864,42 @@
     "scenario_yaml_changed": false,
     "canonical": false,
     "known_limit": "The cabin-side stripe is more legible, while the aircraft remains mostly plain white and broad airport-scale sparsity and stylized terminal/vehicle detail remain unresolved."
+  },
+  "hangar_facade_and_roof_iteration": {
+    "status": "ITERATION",
+    "source_commit": "aec2292d2ecc20134eb346c03adc18f582af343e",
+    "description": "Added a project-authored seamless metal facade tile and Unreal material, applied to the simulator-footprint-derived maintenance hangar and GSE depot. Corrected the hangar roof panels to center between eave and ridge and rotate across the building span, removing the previous wing-like overhang. The Hangar camera targets the maintenance support-area bounds.",
+    "asset_provenance": "Facade texture generated specifically for this fictional airport using the image generation tool; no external marketplace or third-party asset. The material source script records its Unreal graph and tiling.",
+    "simulator_authority_preserved": true,
+    "simulator_sources_changed": false,
+    "scenario_yaml_changed": false,
+    "runway_stand_service_geometry_changed": false,
+    "camera": "Hangar",
+    "runtime": {
+      "simulation_seconds": 74,
+      "resolution": "1280x800",
+      "fps_near_capture": 52.4,
+      "fps_after_capture": 52.9,
+      "frames_over_500ms": 0,
+      "maximum_frame_delta_seconds": 0.4,
+      "synchronized_aircraft": 5,
+      "synchronized_vehicles": 2
+    },
+    "capture": "evidence/goal52/hangar-roof-fix-runtime.png",
+    "capture_sha256": "6B5F1DDA8CD51339F6A3F3DAA64D062B02296D9D4CEC0D62E870B3D03EBD18F1",
+    "runtime_log": "evidence/goal52/hangar-roof-fix-runtime.log",
+    "runtime_log_sha256": "81A325179B23246C3330480F0320C67AC4D6D2772137ACE00B429E853A9633FA",
+    "editor_build": "evidence/goal52/RampLabViewerEditor-hangar-roof-fix-build.log",
+    "editor_build_sha256": "3AE895FBDA44144386A6F6B30F38F162FE0039599039214099D48D6037662B12",
+    "game_build": "evidence/goal52/RampLabViewer-hangar-roof-fix-build.log",
+    "game_build_sha256": "ED264A4A6ADF24FFC50DEFAD64214143C50F83C896483A36F4DD5528B4E5E565",
+    "assets": {
+      "tools/goal52/create_hangar_facade_material.py": "F38A5AE49B93E03C76CF64B412D2EF04C595BE49EF443EF38DD541A99F0BAA24",
+      "evidence/goal52/hangar-facade-texture-iteration.png": "275E4F49CCC2A0AE926726B3D7F8922635A985F8387074F59F98EF1D86EB69F0",
+      "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.png": "275E4F49CCC2A0AE926726B3D7F8922635A985F8387074F59F98EF1D86EB69F0",
+      "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.uasset": "7FCA7989A773A5480CCBBC6E769C381CDB44725AE5F08790047DBCAC9ACF4345",
+      "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportHangarFacade.uasset": "1EA52553C7659FD220D60969A2E017A0E7E4122B34BD4B6F3AF772DC1069F991"
+    },
+    "known_limit": "Close Hangar view verifies the facade and corrected roof placement, but tree geometry remains stylized and dense, surrounding turf remains broad, and this view alone does not establish airport-wide Goal 52 completion."
   }
 }
