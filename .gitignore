@@ -28,10 +28,12 @@ CMakeUserPresets.json
 *.pdb
 
 # Unreal generated state and build output
+/Intermediate/
 unreal/**/Binaries/
 unreal/**/DerivedDataCache/
 unreal/**/Intermediate/
 unreal/**/Saved/
+unreal/**/Build/
 unreal/**/*.sln
 
 # Project-local Cesium dependency and credentials
