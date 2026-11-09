@@ -2,6 +2,14 @@
 
 **Status: INCOMPLETE — `HUMAN_ASSET_ACTION_REQUIRED` for production-quality GSE, after expanded no-account permissive-source search and candidate review.** Public acquisition, plugin availability, aircraft conversion, integration, and packaged-runtime evaluation are documented below. Do not treat historical exploratory notes as current where they conflict with this assessment.
 
+### Continuation — CC0 pavement material runtime check — 2026-11-09
+
+The public CC0 Poly Haven Asphalt 02 diffuse map was imported into the Goal 53 project but was not referenced by the runtime material. I connected it to the geometry-driven pavement material and packaged source commit `56d1eac839648e0fd76fe7721530516cd5aa4420` at its published approximately 2.1 m tile scale. Editor and Game targets built, and the packaged runtime produced all ten views. FPS samples were 50.4–64.7 with zero frames over 500 ms. The new captures showed that Asphalt 02's cracks still dominate the apron and appear as streaks at the apron/low-angle camera angles; this candidate is rejected for the visual gate. The captured test is indexed in [the runtime evaluation](../evidence/goal53/runtime/goal53-asphalt02-evaluation.json) and [the full capture manifest](../evidence/goal53/runtime/goal53-packaged-runtime.json). This is a measured material failure, not a completed paving pass.
+
+### Continuation — alternate CC0 pavement texture under evaluation
+
+To avoid repeating the failed scale tweak, four other public CC0 texture candidates were acquired at 1K for direct inspection. Asphalt 01 is the current test candidate: its authored tile measures about 2.08 × 2.08 m and has a fine, low-contrast surface. Its diffuse, normal, and roughness maps and local hashes are recorded in `evidence/goal53/pavement-review-candidates.json` and `evidence/goal53/pavement-asphalt01-pbr-maps.json`. No change to operational geometry is involved.
+
 ### Continuation — public GSE candidate and packaged check — 2026-11-09
 
 The FlightGear FGDATA public model tree yielded a recognizable Goldhofer pushback tug. The AC3D source, textures, XML attribution, and GPL-2.0 `COPYING` are retained under `tools/goal53/assets/flightgear-gse-review/`. Blender converted it to a 21,932-triangle static FBX; UE imported it at its measured 9.1 m source scale. It is wired only as non-colliding static scenery in the synthetic GSE depot, outside simulator entity authority. Its source/license and import evidence are in `evidence/goal53/flightgear-gse-review.json`.
