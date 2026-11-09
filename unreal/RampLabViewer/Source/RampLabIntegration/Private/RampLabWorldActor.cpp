@@ -752,7 +752,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const bool bUsesImportedAircraft = CurrentAircraftMesh != nullptr
             && CurrentAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
         const float AircraftGroundOffsetCm = bUsesImportedAircraft
-            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 2.0f : 430.0f;
+            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 22.0f : 430.0f;
         const FVector TargetPosition = ToWorld(StandPosition, AircraftGroundOffsetCm);
         const airside::Vec2 HeadingPoint{
             StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
@@ -917,7 +917,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const bool bUsesImportedVehicle = CurrentVehicleMesh != nullptr
             && CurrentVehicleMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
         const float VehicleGroundOffsetCm = bUsesImportedVehicle
-            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 2.0f : 85.0f;
+            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f;
         const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
             ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, DeltaSeconds, 5.0f);
@@ -932,7 +932,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
                 Cart->SetActorLocation(RenderPosition + Smooth.RotateVector(
-                    FVector(-360.0f - CartIndex * 300.0f, 0.0f, 8.0f)));
+                    FVector(-360.0f - CartIndex * 300.0f, 0.0f, 2.0f)));
                 Cart->SetActorRotation(Smooth);
             }
         }
