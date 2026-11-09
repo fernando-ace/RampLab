@@ -344,6 +344,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
+        if (bIsAsphalt) {
+            Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
+        }
         // Asphalt uses color-only world projection while a correct world-space
         // normal projection is evaluated; tangent-space maps do not match these UVs.
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
