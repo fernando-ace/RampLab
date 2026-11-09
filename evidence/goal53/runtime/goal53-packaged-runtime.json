@@ -49,7 +49,7 @@
       "image_sha256": "ABC55302844E96735CAC382DDC5B9B165E0C78558929A49D8405B5AD31F22673",
       "resolution": "1280x800",
       "runtime_log": "evidence/goal53/runtime/goal53-asphalt-blend-2bbe83a-apron-operation.log",
-      "runtime_log_sha256": "98576594EBC9204F70D626903F4B3C8FEF9DE38EB56EB1C6B5C9E3E3ABC0F06C",
+      "runtime_log_sha256": "617C8DD0E0CA9E2410D30B019AF8AADB83F7EAD219E8A982646FCB9D9C3F12FE",
       "simulation_state_captured": true,
       "fps_samples_observed": [
         59.8
