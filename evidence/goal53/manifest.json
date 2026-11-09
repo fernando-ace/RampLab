@@ -560,6 +560,32 @@
       "preview_sha256": "C9D851294BEA3696C3CA82F7DE76F696FC546CDBE95223677B14387FA93E965D",
       "observed_visual_assessment": "Blender render shows a large modern terminal with glazed facade, curved roof, and three passenger bridges; render is candidate review only, not runtime evidence."
     }
+    ,{
+      "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
+      "creator": "Rikhi Studio",
+      "url": "https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918",
+      "categories": ["baggage tractor and carts", "fuel bowser", "de-icing vehicle", "airport props"],
+      "formats": ["Unity package", "FBX", "Blender source ZIP"],
+      "listing_claims": ["30 asset sets", "90 FBX models across three authored LODs", "2048px PBR texture maps", "no native Unreal project"],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "Yes; publisher-directed AI-assisted workflow",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selectable terms were not exposed in this audit.",
+      "human_action": "No login, license selection, acceptance, or download. Human review required before acquisition."
+    },
+    {
+      "name": "Airport Baggage Tug",
+      "creator": "AIPRINTGEN",
+      "url": "https://aiprintgen.com/3d-models/realistic-airport-baggage-tug-3d-model-03f628",
+      "categories": ["airport baggage tug"],
+      "formats": ["GLB"],
+      "listing_claims": ["free optimized model", "full quality GLB about 40.2 MB for one credit after registration", "PBR material profile"],
+      "published_rating": "Not reviewed for this audit",
+      "listing_ai_flag": "Generated model platform",
+      "classification": "UNVERIFIED_HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Usage terms not verified; full quality requires registration and one credit.",
+      "human_action": "No registration or download. Listing reports triangle count, dimensions, file version, and usage terms as unverified."
+    }
   ],
   "fab_license_reference": {
     "url": "https://www.fab.com/eula?lang=en",

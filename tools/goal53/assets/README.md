@@ -23,3 +23,5 @@
 - Publisher reports 5,730 triangles, 9 materials, 2.57 x 2.425 x 6.201 m, no texture maps, and AI generation with Claude Opus 5.
 - SHA-256: D9EA120F55B31E1D56F52FB0178F3F8D295E8EF7A7BEFABB4492B4A8E3890637
 - Rejected for Goal 53 GSE quality after Blender review; preview at `evidence/goal53/candidates/aviation-fuel-bowser-rejected.png`. Do not confuse this with target-runtime evidence.
+- Candidate only, not downloaded: Rikhi Studio's [Airport Ground Support Equipment - 30 Vehicles & Props](https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918). License selection required; AI-assisted, no rating shown. Details are recorded in the manifest.
+- Candidate only, not downloaded: AIPRINTGEN's [Airport Baggage Tug](https://aiprintgen.com/3d-models/realistic-airport-baggage-tug-3d-model-03f628). Usage terms and technical facts are unverified; full quality requires registration and one credit.
