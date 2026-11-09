@@ -1,10 +1,19 @@
 import bpy
+import sys
 from mathutils import Vector
 from pathlib import Path
-src = Path(r'tools/goal53/assets/grab3d-airport-terminal/airport-terminal.glb').resolve()
-out = Path(r'evidence/goal53/candidates/grab3d-airport-terminal-review.png').resolve()
+arguments = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+if len(arguments) != 2:
+    raise SystemExit('Usage: blender -b --python render_asset_review.py -- <source.glb> <review.png>')
+src = Path(arguments[0]).resolve()
+out = Path(arguments[1]).resolve()
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
-bpy.ops.import_scene.gltf(filepath=str(src))
+if src.suffix.lower() == '.glb':
+    bpy.ops.import_scene.gltf(filepath=str(src))
+elif src.suffix.lower() == '.stl':
+    bpy.ops.wm.stl_import(filepath=str(src))
+else:
+    raise SystemExit(f'Unsupported review source format: {src.suffix}')
 meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
 pts=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector((min(p.x for p in pts),min(p.y for p in pts),min(p.z for p in pts)))

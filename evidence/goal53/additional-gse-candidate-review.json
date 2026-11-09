@@ -1,0 +1,49 @@
+{
+  "reviewed_utc_date": "2026-11-09",
+  "candidates": [
+    {
+      "name": "Aircraft Tug With Tow Bar",
+      "source": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-aircraft-tug-2c52813e",
+      "license": "CC0 1.0",
+      "file": "tools/goal53/assets/3dassets-airfield/aircraft-tug-with-tow-bar.glb",
+      "sha256": "5CEF344B921C6FC2CFA8E206AB7644C8E85C4C1BC7ABE667EE93AD89C4CC95AC",
+      "triangles": 3898,
+      "dimensions_m": [1.772, 2.244, 5.51],
+      "review_render": "evidence/goal53/candidates/3dassets-aircraft-tug-review.png",
+      "assessment": "Existing CC0 project asset, not a new acquisition. Direct catalog render confirms an untextured, flat-color, blocky low-poly vehicle; not sufficient for the production-quality close-view GSE gate."
+    },
+    {
+      "name": "Aviation Fuel Bowser",
+      "source": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8",
+      "license": "CC0 1.0",
+      "file": "tools/goal53/assets/3dassets-airfield/aviation-fuel-bowser.glb",
+      "sha256": "D9EA120F55B31E1D56F52FB0178F3F8D295E8EF7A7BEFABB4492B4A8E3890637",
+      "triangles": 5730,
+      "dimensions_m": [2.57, 2.425, 6.201],
+      "review_render": "evidence/goal53/candidates/3dassets-fleet-bowser-review.png",
+      "assessment": "Existing CC0 project asset, not a new acquisition. Its coherent truck silhouette is still flat-color, untextured low-poly geometry and does not replace the missing baggage tractor/cart set."
+    },
+    {
+      "name": "Pushbag tug",
+      "creator": "leusdend7",
+      "source": "https://www.3dstl.io/printable-detail/Pushbag-tug-hejHdo",
+      "license": "CC BY; version unspecified on listing",
+      "download_method": "Anonymous public download endpoint, no account",
+      "archive": "tools/goal53/assets/3dstl-pushbag-tug/pushbag-tug.zip",
+      "archive_sha256": "626D75C52D0D644C50076F0B96C252EDAE4B1193468110C063414D1B1D62A2D3",
+      "source_mesh": "tools/goal53/assets/3dstl-pushbag-tug/source/Pushbag tug-3DPEA/pushbacktug.stl",
+      "source_triangles": 854,
+      "source_bounds_stl_units": [7.0, 4.0, 15.2],
+      "materials": 0,
+      "review_render": "evidence/goal53/candidates/3dstl-pushbag-tug-review.png",
+      "assessment": "The downloaded archive contains only a bare STL. Its 854-triangle geometry is a simple 3D-printable shell with no material or PBR data and no documented game scale; it does not approach the required production close-view quality."
+    },
+    {
+      "name": "Narrow Body Twinjet Airliner",
+      "source": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93",
+      "license": "CC0 1.0",
+      "finding": "The 68,780-triangle GLB is byte-identical (SHA-256 851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929) to the already acquired project source. It does not provide a visual replacement for the current plain white aircraft."
+    }
+  ],
+  "result": "No new asset from this pass resolves the production-quality baggage/GSE requirement."
+}
