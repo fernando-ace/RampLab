@@ -1,0 +1,539 @@
+{
+  "inventory_source": "https://polyfork.dev/api/kits/airport-43b137",
+  "inventory_checked_utc": "2026-11-09T08:58:53Z",
+  "kit_title": "Airport",
+  "kit_status": "filling-up",
+  "parts_published": 31,
+  "parts_planned": 101,
+  "license_summary": "Each public GLB/FBX is CC BY 4.0 or Polyfork licence; GLB download requires no account. CC BY credit line is recorded per asset.",
+  "evaluated_disposition": "No baggage tug/tractor, fuel truck, baggage cart train, terminal or hangar among 31 published parts. Several airport props/GPU/container dolly have low-poly vertex-color style; reasonable background/dressing candidates only; do not treat as an integrated production GSE set.",
+  "assets": [
+    {
+      "name": "Rotating Airport Beacon",
+      "asset_id": "rotating-airport-beacon-e1ea5a",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 756,
+      "dimensions_m": {
+        "x": 2.69,
+        "y": 10.09,
+        "z": 2.69
+      },
+      "source_page": "https://polyfork.dev/asset/rotating-airport-beacon-e1ea5a",
+      "download_url": "https://polyfork.dev/cdn/rotating-airport-beacon-e1ea5a.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Rotating Airport Beacon by Polyfork (https://polyfork.dev/asset/rotating-airport-beacon-e1ea5a), CC BY 4.0"
+    },
+    {
+      "name": "Approach Lighting Bar",
+      "asset_id": "approach-lighting-bar-6bb554",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 714,
+      "dimensions_m": {
+        "x": 4,
+        "y": 3.43,
+        "z": 0.9
+      },
+      "source_page": "https://polyfork.dev/asset/approach-lighting-bar-6bb554",
+      "download_url": "https://polyfork.dev/cdn/approach-lighting-bar-6bb554.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Approach Lighting Bar by Polyfork (https://polyfork.dev/asset/approach-lighting-bar-6bb554), CC BY 4.0"
+    },
+    {
+      "name": "Apron Tile",
+      "asset_id": "apron-tile-8670c1",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 478,
+      "dimensions_m": {
+        "x": 4,
+        "y": 0.05,
+        "z": 4
+      },
+      "source_page": "https://polyfork.dev/asset/apron-tile-8670c1",
+      "download_url": "https://polyfork.dev/cdn/apron-tile-8670c1.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Apron Tile by Polyfork (https://polyfork.dev/asset/apron-tile-8670c1), CC BY 4.0"
+    },
+    {
+      "name": "Lifting Barrier Arm",
+      "asset_id": "lifting-barrier-arm-64a343",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 658,
+      "dimensions_m": {
+        "x": 4.23,
+        "y": 1.15,
+        "z": 0.52
+      },
+      "source_page": "https://polyfork.dev/asset/lifting-barrier-arm-64a343",
+      "download_url": "https://polyfork.dev/cdn/lifting-barrier-arm-64a343.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Lifting Barrier Arm by Polyfork (https://polyfork.dev/asset/lifting-barrier-arm-64a343), CC BY 4.0"
+    },
+    {
+      "name": "Business Jet",
+      "asset_id": "business-jet-684611",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 4493,
+      "dimensions_m": {
+        "x": 16.48,
+        "y": 5.93,
+        "z": 16.92
+      },
+      "source_page": "https://polyfork.dev/asset/business-jet-684611",
+      "download_url": "https://polyfork.dev/cdn/business-jet-684611.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Business Jet by Polyfork (https://polyfork.dev/asset/business-jet-684611), CC BY 4.0"
+    },
+    {
+      "name": "Cargo Freighter",
+      "asset_id": "cargo-freighter-b4377e",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 5151,
+      "dimensions_m": {
+        "x": 38.08,
+        "y": 13.55,
+        "z": 40.11
+      },
+      "source_page": "https://polyfork.dev/asset/cargo-freighter-b4377e",
+      "download_url": "https://polyfork.dev/cdn/cargo-freighter-b4377e.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Cargo Freighter by Polyfork (https://polyfork.dev/asset/cargo-freighter-b4377e), CC BY 4.0"
+    },
+    {
+      "name": "Container Dolly",
+      "asset_id": "container-dolly-0e4b32",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 2510,
+      "dimensions_m": {
+        "x": 1.62,
+        "y": 0.85,
+        "z": 3.16
+      },
+      "source_page": "https://polyfork.dev/asset/container-dolly-0e4b32",
+      "download_url": "https://polyfork.dev/cdn/container-dolly-0e4b32.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Container Dolly by Polyfork (https://polyfork.dev/asset/container-dolly-0e4b32), CC BY 4.0"
+    },
+    {
+      "name": "Control Tower",
+      "asset_id": "control-tower-c95a65",
+      "category": "building",
+      "kit": "airport-43b137",
+      "triangles": 1752,
+      "dimensions_m": {
+        "x": 12,
+        "y": 45.5,
+        "z": 12
+      },
+      "source_page": "https://polyfork.dev/asset/control-tower-c95a65",
+      "download_url": "https://polyfork.dev/cdn/control-tower-c95a65.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Control Tower by Polyfork (https://polyfork.dev/asset/control-tower-c95a65), CC BY 4.0"
+    },
+    {
+      "name": "Runway Distance Remaining Board",
+      "asset_id": "runway-distance-remaining-board-9681aa",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 486,
+      "dimensions_m": {
+        "x": 1.5,
+        "y": 1.29,
+        "z": 0.3
+      },
+      "source_page": "https://polyfork.dev/asset/runway-distance-remaining-board-9681aa",
+      "download_url": "https://polyfork.dev/cdn/runway-distance-remaining-board-9681aa.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Runway Distance Remaining Board by Polyfork (https://polyfork.dev/asset/runway-distance-remaining-board-9681aa), CC BY 4.0"
+    },
+    {
+      "name": "Spare Engine on Transport Stand",
+      "asset_id": "spare-engine-on-transport-db14e5",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 966,
+      "dimensions_m": {
+        "x": 2.66,
+        "y": 3.41,
+        "z": 4.5
+      },
+      "source_page": "https://polyfork.dev/asset/spare-engine-on-transport-db14e5",
+      "download_url": "https://polyfork.dev/cdn/spare-engine-on-transport-db14e5.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Spare Engine on Transport Stand by Polyfork (https://polyfork.dev/asset/spare-engine-on-transport-db14e5), CC BY 4.0"
+    },
+    {
+      "name": "Flight Attendant",
+      "asset_id": "flight-attendant-befaf4",
+      "category": "character",
+      "kit": "airport-43b137",
+      "triangles": 4679,
+      "dimensions_m": {
+        "x": 2.22,
+        "y": 1.83,
+        "z": 0.93
+      },
+      "source_page": "https://polyfork.dev/asset/flight-attendant-befaf4",
+      "download_url": "https://polyfork.dev/cdn/flight-attendant-befaf4.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Flight Attendant by Polyfork (https://polyfork.dev/asset/flight-attendant-befaf4), CC BY 4.0"
+    },
+    {
+      "name": "Fuel Farm Tank",
+      "asset_id": "fuel-farm-tank-ed67f0",
+      "category": "building",
+      "kit": "airport-43b137",
+      "triangles": 1762,
+      "dimensions_m": {
+        "x": 16,
+        "y": 13.52,
+        "z": 16
+      },
+      "source_page": "https://polyfork.dev/asset/fuel-farm-tank-ed67f0",
+      "download_url": "https://polyfork.dev/cdn/fuel-farm-tank-ed67f0.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Fuel Farm Tank by Polyfork (https://polyfork.dev/asset/fuel-farm-tank-ed67f0), CC BY 4.0"
+    },
+    {
+      "name": "Ground Power Unit",
+      "asset_id": "ground-power-unit-326361",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 2128,
+      "dimensions_m": {
+        "x": 2.34,
+        "y": 2.54,
+        "z": 4.47
+      },
+      "source_page": "https://polyfork.dev/asset/ground-power-unit-326361",
+      "download_url": "https://polyfork.dev/cdn/ground-power-unit-326361.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Ground Power Unit by Polyfork (https://polyfork.dev/asset/ground-power-unit-326361), CC BY 4.0"
+    },
+    {
+      "name": "Helicopter",
+      "asset_id": "helicopter-9d1986",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 4429,
+      "dimensions_m": {
+        "x": 7.97,
+        "y": 3.89,
+        "z": 11.4
+      },
+      "source_page": "https://polyfork.dev/asset/helicopter-9d1986",
+      "download_url": "https://polyfork.dev/cdn/helicopter-9d1986.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Helicopter by Polyfork (https://polyfork.dev/asset/helicopter-9d1986), CC BY 4.0"
+    },
+    {
+      "name": "Narrow-Body Airliner",
+      "asset_id": "narrow-body-airliner-619183",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 5885,
+      "dimensions_m": {
+        "x": 35.78,
+        "y": 12.04,
+        "z": 38.01
+      },
+      "source_page": "https://polyfork.dev/asset/narrow-body-airliner-619183",
+      "download_url": "https://polyfork.dev/cdn/narrow-body-airliner-619183.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Narrow-Body Airliner by Polyfork (https://polyfork.dev/asset/narrow-body-airliner-619183), CC BY 4.0"
+    },
+    {
+      "name": "PAPI Unit",
+      "asset_id": "papi-unit-adc7c4",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 826,
+      "dimensions_m": {
+        "x": 1.2,
+        "y": 1.03,
+        "z": 0.9
+      },
+      "source_page": "https://polyfork.dev/asset/papi-unit-adc7c4",
+      "download_url": "https://polyfork.dev/cdn/papi-unit-adc7c4.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "PAPI Unit by Polyfork (https://polyfork.dev/asset/papi-unit-adc7c4), CC BY 4.0"
+    },
+    {
+      "name": "Passport Control Booth",
+      "asset_id": "passport-control-booth-7724c6",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 692,
+      "dimensions_m": {
+        "x": 2.74,
+        "y": 3.34,
+        "z": 2.43
+      },
+      "source_page": "https://polyfork.dev/asset/passport-control-booth-7724c6",
+      "download_url": "https://polyfork.dev/cdn/passport-control-booth-7724c6.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Passport Control Booth by Polyfork (https://polyfork.dev/asset/passport-control-booth-7724c6), CC BY 4.0"
+    },
+    {
+      "name": "Queue Barrier Stanchion Run",
+      "asset_id": "queue-barrier-stanchion-run-1836c8",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 476,
+      "dimensions_m": {
+        "x": 6.35,
+        "y": 1,
+        "z": 0.35
+      },
+      "source_page": "https://polyfork.dev/asset/queue-barrier-stanchion-run-1836c8",
+      "download_url": "https://polyfork.dev/cdn/queue-barrier-stanchion-run-1836c8.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Queue Barrier Stanchion Run by Polyfork (https://polyfork.dev/asset/queue-barrier-stanchion-run-1836c8), CC BY 4.0"
+    },
+    {
+      "name": "Regional Turboprop",
+      "asset_id": "regional-turboprop-097f26",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 4788,
+      "dimensions_m": {
+        "x": 27.39,
+        "y": 8.71,
+        "z": 27.24
+      },
+      "source_page": "https://polyfork.dev/asset/regional-turboprop-097f26",
+      "download_url": "https://polyfork.dev/cdn/regional-turboprop-097f26.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Regional Turboprop by Polyfork (https://polyfork.dev/asset/regional-turboprop-097f26), CC BY 4.0"
+    },
+    {
+      "name": "Runway Guard Light",
+      "asset_id": "runway-guard-light-5a6541",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 588,
+      "dimensions_m": {
+        "x": 0.95,
+        "y": 1.45,
+        "z": 0.61
+      },
+      "source_page": "https://polyfork.dev/asset/runway-guard-light-5a6541",
+      "download_url": "https://polyfork.dev/cdn/runway-guard-light-5a6541.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Runway Guard Light by Polyfork (https://polyfork.dev/asset/runway-guard-light-5a6541), CC BY 4.0"
+    },
+    {
+      "name": "Self Check-In Kiosk",
+      "asset_id": "self-check-in-kiosk-3fe1c1",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 522,
+      "dimensions_m": {
+        "x": 0.6,
+        "y": 1.6,
+        "z": 0.57
+      },
+      "source_page": "https://polyfork.dev/asset/self-check-in-kiosk-3fe1c1",
+      "download_url": "https://polyfork.dev/cdn/self-check-in-kiosk-3fe1c1.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Self Check-In Kiosk by Polyfork (https://polyfork.dev/asset/self-check-in-kiosk-3fe1c1), CC BY 4.0"
+    },
+    {
+      "name": "Single-Engine Light Aircraft",
+      "asset_id": "single-engine-light-aircraft-24478f",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 3753,
+      "dimensions_m": {
+        "x": 10.9,
+        "y": 2.84,
+        "z": 8
+      },
+      "source_page": "https://polyfork.dev/asset/single-engine-light-aircraft-24478f",
+      "download_url": "https://polyfork.dev/cdn/single-engine-light-aircraft-24478f.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Single-Engine Light Aircraft by Polyfork (https://polyfork.dev/asset/single-engine-light-aircraft-24478f), CC BY 4.0"
+    },
+    {
+      "name": "Taxi Rank Sign",
+      "asset_id": "taxi-rank-sign-f5f39d",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 418,
+      "dimensions_m": {
+        "x": 0.84,
+        "y": 3,
+        "z": 0.64
+      },
+      "source_page": "https://polyfork.dev/asset/taxi-rank-sign-f5f39d",
+      "download_url": "https://polyfork.dev/cdn/taxi-rank-sign-f5f39d.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Taxi Rank Sign by Polyfork (https://polyfork.dev/asset/taxi-rank-sign-f5f39d), CC BY 4.0"
+    },
+    {
+      "name": "Taxiway Tile",
+      "asset_id": "taxiway-tile-d27d0c",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 156,
+      "dimensions_m": {
+        "x": 4,
+        "y": 0.05,
+        "z": 4
+      },
+      "source_page": "https://polyfork.dev/asset/taxiway-tile-d27d0c",
+      "download_url": "https://polyfork.dev/cdn/taxiway-tile-d27d0c.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Taxiway Tile by Polyfork (https://polyfork.dev/asset/taxiway-tile-d27d0c), CC BY 4.0"
+    },
+    {
+      "name": "Twin-Engine Piston Light Aircraft",
+      "asset_id": "twin-engine-piston-light-f417c7",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 3639,
+      "dimensions_m": {
+        "x": 12.46,
+        "y": 3.82,
+        "z": 10.07
+      },
+      "source_page": "https://polyfork.dev/asset/twin-engine-piston-light-f417c7",
+      "download_url": "https://polyfork.dev/cdn/twin-engine-piston-light-f417c7.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Twin-Engine Piston Light Aircraft by Polyfork (https://polyfork.dev/asset/twin-engine-piston-light-f417c7), CC BY 4.0"
+    },
+    {
+      "name": "VOR Navigation Beacon",
+      "asset_id": "vor-navigation-beacon-9b32ff",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 840,
+      "dimensions_m": {
+        "x": 9,
+        "y": 8.74,
+        "z": 9
+      },
+      "source_page": "https://polyfork.dev/asset/vor-navigation-beacon-9b32ff",
+      "download_url": "https://polyfork.dev/cdn/vor-navigation-beacon-9b32ff.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "VOR Navigation Beacon by Polyfork (https://polyfork.dev/asset/vor-navigation-beacon-9b32ff), CC BY 4.0"
+    },
+    {
+      "name": "Walk-Through Security Arch",
+      "asset_id": "walk-through-security-arch-5c2a43",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 564,
+      "dimensions_m": {
+        "x": 1.7,
+        "y": 2.32,
+        "z": 1.6
+      },
+      "source_page": "https://polyfork.dev/asset/walk-through-security-arch-5c2a43",
+      "download_url": "https://polyfork.dev/cdn/walk-through-security-arch-5c2a43.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Walk-Through Security Arch by Polyfork (https://polyfork.dev/asset/walk-through-security-arch-5c2a43), CC BY 4.0"
+    },
+    {
+      "name": "Wheeled Fire Extinguisher",
+      "asset_id": "wheeled-fire-extinguisher-4bde8b",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 932,
+      "dimensions_m": {
+        "x": 0.57,
+        "y": 1.21,
+        "z": 0.99
+      },
+      "source_page": "https://polyfork.dev/asset/wheeled-fire-extinguisher-4bde8b",
+      "download_url": "https://polyfork.dev/cdn/wheeled-fire-extinguisher-4bde8b.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Wheeled Fire Extinguisher by Polyfork (https://polyfork.dev/asset/wheeled-fire-extinguisher-4bde8b), CC BY 4.0"
+    },
+    {
+      "name": "Widebody Airliner",
+      "asset_id": "widebody-airliner-ae0a5a",
+      "category": "vehicle",
+      "kit": "airport-43b137",
+      "triangles": 7483,
+      "dimensions_m": {
+        "x": 60,
+        "y": 17.95,
+        "z": 64
+      },
+      "source_page": "https://polyfork.dev/asset/widebody-airliner-ae0a5a",
+      "download_url": "https://polyfork.dev/cdn/widebody-airliner-ae0a5a.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Widebody Airliner by Polyfork (https://polyfork.dev/asset/widebody-airliner-ae0a5a), CC BY 4.0"
+    },
+    {
+      "name": "Windsock",
+      "asset_id": "windsock-d5df79",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 744,
+      "dimensions_m": {
+        "x": 0.9,
+        "y": 6.33,
+        "z": 4.51
+      },
+      "source_page": "https://polyfork.dev/asset/windsock-d5df79",
+      "download_url": "https://polyfork.dev/cdn/windsock-d5df79.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "Windsock by Polyfork (https://polyfork.dev/asset/windsock-d5df79), CC BY 4.0"
+    },
+    {
+      "name": "X-Ray Baggage Conveyor",
+      "asset_id": "x-ray-baggage-conveyor-b3d1cc",
+      "category": "prop",
+      "kit": "airport-43b137",
+      "triangles": 678,
+      "dimensions_m": {
+        "x": 7.5,
+        "y": 1.5,
+        "z": 1.24
+      },
+      "source_page": "https://polyfork.dev/asset/x-ray-baggage-conveyor-b3d1cc",
+      "download_url": "https://polyfork.dev/cdn/x-ray-baggage-conveyor-b3d1cc.glb",
+      "download_auth": "none",
+      "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+      "credit": "X-Ray Baggage Conveyor by Polyfork (https://polyfork.dev/asset/x-ray-baggage-conveyor-b3d1cc), CC BY 4.0"
+    }
+  ]
+}

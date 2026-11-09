@@ -25,6 +25,12 @@ def sha(path: Path) -> str:
     with path.open('rb') as stream:
         for block in iter(lambda:stream.read(1024*1024),b''): digest.update(block)
     return digest.hexdigest().upper()
+def png_dimensions(path: Path) -> tuple[int,int]:
+    with path.open('rb') as stream:
+        header=stream.read(24)
+    if len(header) != 24 or header[:8] != b'\x89PNG\r\n\x1a\n':
+        raise ValueError(f"Invalid PNG header: {path}")
+    return int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')
 def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
     view_id,camera,delay,debug=view
     image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
@@ -55,6 +61,7 @@ def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
     applied=[line for line in log_text.splitlines() if "Camera preset applied: name='" in line]
     if not applied or f"name='{camera}'" not in applied[-1]: raise RuntimeError(f"Wrong camera applied for {view_id}")
     if not image.is_file() or image.stat().st_size<10000: raise RuntimeError(f"Invalid screenshot for {view_id}")
+    width,height=png_dimensions(image)
     perf=[]; stalls=[]
     for line in log_text.splitlines():
         if 'approximate_fps=' in line:
@@ -65,6 +72,7 @@ def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
             except ValueError: pass
     return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
+        "resolution":f"{width}x{height}",
         "runtime_log":str(log.relative_to(ROOT)).replace('\\','/'),"runtime_log_sha256":sha(log),
         "simulation_state_captured":"Goal 52 screenshot state:" in log_text,
         "fps_samples_observed":perf,"frames_over_500ms_samples":stalls}
@@ -80,7 +88,9 @@ def main()->None:
     by_id={item['id']:item for item in existing}
     by_id.update({item['id']:item for item in results})
     document={"source_commit":subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-        "runtime":"packaged Win64 Development game","resolution":"1920x1200",
-        "packaged_executable":str(GAME.resolve()),"views":[by_id[key] for key in [v[0] for v in VIEWS] if key in by_id]}
+        "runtime":"packaged Win64 Development game",
+        "requested_resolution":"1920x1200",
+        "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
+        "views":[by_id[key] for key in [v[0] for v in VIEWS] if key in by_id]}
     manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__': main()

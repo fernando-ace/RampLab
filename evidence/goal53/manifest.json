@@ -15,8 +15,8 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "IN_PROGRESS",
-    "reason": "Previous human-action conclusion was premature. Public CC0 sources now acquired for aircraft, pavement, fence, road barrier, industrial cart, and aircraft hangar; import, quality review, GSE search, integration, and packaged-runtime acceptance remain open.",
-    "no_scene_code_changed": true,
+    "reason": "Public CC0 aircraft, terminal, hangar, GSE candidates, environment assets, pavement textures, and signage have been acquired and target-imported. Runtime target build, package captures, production GSE quality, and visual acceptance remain open.",
+    "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
       "tools/goal53/assets/innerscene-airport-terminal.glb",
@@ -26,7 +26,11 @@
       "tools/goal53/assets/environment/concrete_road_barrier/",
       "tools/goal53/assets/environment/industrial_storage_cart/",
       "tools/goal53/assets/pavement/asphalt_02/",
-      "tools/goal53/assets/pavement/concrete_floor_01/"
+      "tools/goal53/assets/pavement/concrete_floor_01/",
+      "tools/goal53/assets/innerscene-airport-terminal.glb",
+      "tools/goal53/assets/3dassets-airfield/",
+      "tools/goal53/assets/baggage-gse-cc0/",
+      "tools/goal53/assets/environment/modular_chainlink_fence/"
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true
@@ -363,7 +367,7 @@
         "Unreal Engine"
       ],
       "listing_claims": [
-        "terminal approximately 130\u2013200 m by 16 m high",
+        "terminal approximately 130–200 m by 16 m high",
         "594 Blueprints including 156 signage variations"
       ],
       "published_rating": "1.0/5 from 1 rating",
@@ -1047,10 +1051,17 @@
     "inherited_evidence_is_not_goal53_after_proof": true
   },
   "unreal_builds": {
-    "goal53_status": "CESIUM_PLUGIN_BUILD_IN_PROGRESS",
+    "goal53_status": "TARGET_ASSETS_IMPORTED_EDITOR_BUILD_PENDING",
     "inherited_goal52b_editor": "SUCCEEDED",
     "inherited_goal52b_game": "SUCCEEDED",
-    "inherited_goal52b_packaged_runtime": "SUCCEEDED"
+    "inherited_goal52b_packaged_runtime": "SUCCEEDED",
+    "cesium_plugin": {
+      "official_public_installer": "unreal/RampLabViewer/Scripts/InstallCesium.ps1",
+      "license": "Apache-2.0",
+      "source": "Existing local Goal 21 sibling-worktree installation",
+      "version": "2.29.1",
+      "source_worktree_modified": false
+    }
   },
   "simulator_regression": {
     "goal53_status": "NOT_RERUN_ASSET_GATE_STOPPED_BEFORE_IMPLEMENTATION",
@@ -1062,7 +1073,7 @@
   },
   "human_action_required": {
     "required": false,
-    "current_disposition": "NOT_DETERMINED_PUBLIC_PERMISSIVE_SEARCH_CONTINUES",
+    "current_disposition": "NOT_DETERMINED_PUBLIC_SEARCH_AND_RUNTIME_VISUAL_EVALUATION_CONTINUE",
     "categories_under_review": [
       "production-quality baggage tractor and carts",
       "fuel/service vehicle",
@@ -1073,5 +1084,21 @@
     "purchase_or_license_acceptance_by_agent": false,
     "resume_worktree": "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab",
     "resume_branch": "goal53-asset-first-production-visuals"
+  },
+  "asset_import": {
+    "terminal_path": "/Game/Goal53/Environment/SM_CC0AirportTerminal",
+    "engine": "Unreal Engine 5.8.3",
+    "aircraft_material_slots": 11,
+    "baggage_import_log": "evidence/goal53/import-public-baggage-gse.log",
+    "aircraft_path": "/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner",
+    "import_log": "evidence/goal53/import-public-airfield-assets-2.log",
+    "candidate_baggage_cart_path": "/Game/Goal53/GSE/SM_CC0BaggageCart",
+    "status": "TARGET_IMPORT_SUCCEEDED",
+    "hangar_path": "/Game/Goal53/Environment/SM_CC0AircraftHangar",
+    "candidate_baggage_tug_path": "/Game/Goal53/GSE/SM_CC0BaggageTug",
+    "warning": "Interchange path length configuration warning",
+    "errors": 0,
+    "imported_meshes": 17,
+    "aircraft_static_mesh": true
   }
 }
