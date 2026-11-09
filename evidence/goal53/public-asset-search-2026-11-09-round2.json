@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-09",
+  "scope": [
+    "production-quality GSE",
+    "baggage tractors and carts",
+    "tugs/service vehicles",
+    "hangars",
+    "terminal/FBO exterior",
+    "airport props",
+    "fencing/lights/signage",
+    "environment dressing",
+    "pavement/materials",
+    "CesiumForUnreal",
+    "CC0 aircraft import"
+  ],
+  "acquisition_policy": "Direct publicly downloadable CC0/CC-BY or similarly clear permissive sources only. No purchases, marketplace license selections, account login, or terms acceptance.",
+  "newly_evaluated_sources": [
+    {
+      "name": "3DAssets.dev Airport Terminal and Ground Operations",
+      "url": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
+      "license": "CC0 1.0",
+      "access": "direct public download",
+      "details": "62 AI-assisted models, 108,576 triangles total, including tug/cart/belt-loader and terminal/building pieces. Individual baggage tug is 1,016 triangles, 5 materials, explicitly ModernStylizedExterior.",
+      "disposition": "Excluded as the missing quality upgrade: visual style/geometry scale is similar to the existing low-detail set; not enough to meet original production close-view bar."
+    },
+    {
+      "name": "3DAssets.dev individual baggage tug",
+      "url": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "license": "CC0 1.0",
+      "access": "direct public download",
+      "details": "1,016 triangles, five materials, two rigid-node animations.",
+      "disposition": "Already evaluated alongside existing stylized baggage fleet; insufficient detail."
+    },
+    {
+      "name": "Blendkit Baggage Tractor",
+      "url": "https://www.blendkit.com/asset-gallery-detail/9abce2b2-d0f5-4342-98e1-8f6d6cb70c02/",
+      "license": "Royalty free (not a clear permissive license grant on the listing)",
+      "access": "full subscription plan required",
+      "details": "4,184 polygons, 35.8 MiB; page marks Full Plan.",
+      "disposition": "Not acquired: requires paid access and a marketplace-style royalty-free license."
+    },
+    {
+      "name": "CadNav Airport baggage towing tractor",
+      "url": "https://www.cadnav.com/3d-models/model-31643.html",
+      "license": "Non-commercial",
+      "access": "public listing",
+      "details": "3,335 polygons, textures/materials, 3ds Max format.",
+      "disposition": "Excluded because non-commercial terms do not permit this project use."
+    },
+    {
+      "name": "Open3dModel Airport Baggage Tractor",
+      "url": "https://open3dmodel.com/3d-models/airport-baggage-tractor_12251.html",
+      "license": "Personal use or Education",
+      "access": "public listing",
+      "details": "9,900 triangles, OBJ.",
+      "disposition": "Excluded because license does not permit commercial/project redistribution."
+    },
+    {
+      "name": "Sketchfab Airport Tug scan",
+      "url": "https://sketchfab.com/3d-models/airport-tug-d6cda242978a4bf5882f5c859d1b1e4a",
+      "license": "CC BY-NC-SA",
+      "access": "account-authenticated download API",
+      "details": "246,600 triangles.",
+      "disposition": "Excluded: non-commercial license and authenticated downloader."
+    },
+    {
+      "name": "Polyfork Airport kit",
+      "url": "https://polyfork.dev/kit/airport-43b137",
+      "license": "CC BY 4.0 for model files",
+      "access": "direct public download, no account",
+      "details": "Low-poly airport props, lights and signs; new tower and windsock integrated in 3181d6b.",
+      "disposition": "Useful scene dressing; not production-quality fleet or a coherent high-detail airport environment."
+    },
+    {
+      "name": "Innerscene airport terminal and hangar",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/airport-terminal-dac2ab00",
+      "license": "CC0",
+      "access": "direct public download",
+      "details": "Full-scale generic terminal and hangar assets already integrated in project.",
+      "disposition": "Legally usable coverage exists, but packaged overview still looks sparse and simplified."
+    },
+    {
+      "name": "3D Warehouse airport tug/tractor candidates",
+      "url": "https://help.sketchup.com/en/3d-warehouse/3d-warehouse-terms-use-faq",
+      "license": "3D Warehouse Terms; no item-specific permissive license established",
+      "access": "download is terms-gated",
+      "details": "Relevant tractor/cart listings exist but no clear item-level CC grant was established.",
+      "disposition": "No terms accepted and no downloads attempted."
+    }
+  ],
+  "resolved_technical_blockers": {
+    "CesiumForUnreal": "2.29.1 Apache-2.0 recovered from existing local installation into this worktree; editor and packaged builds previously succeeded. No user account or terms action needed.",
+    "CC0_aircraft": "Interchange skeletal hierarchy converted to static FBX with Blender 5.2.3 and imported as static mesh; viewer adapter grounds it by bounds without changing simulator authority."
+  },
+  "latest_packaged_review": {
+    "commit": "3181d6b576103ff75acb7163358d40da2a4bd971",
+    "captures": "evidence/goal53/runtime/goal53-packaged-runtime.json",
+    "resolution": "1280x800 observed although 1920x1200 was requested",
+    "visual_disposition": "Does not meet original acceptance bar: sparse airport overview and low-detail baggage tractor/cart close view.",
+    "fps_samples": {
+      "airport-overview": 59.3,
+      "apron-operation": 41.2,
+      "gse-focused": 38.5,
+      "cinematic-hero": 42.5
+    },
+    "frames_over_500ms": [
+      0
+    ],
+    "limitation": "These captures do not establish the required-resolution performance/visual gate."
+  },
+  "human_action_gate": {
+    "required": "A project-redistributable, game-ready asset source set, already owned or separately obtained by the user, containing a production-quality baggage tractor with coupled carts plus a coherent high-detail terminal/FBO apron environment (buildings, dressing, and pavement materials); include source license text and required attribution. Place files and license evidence in tools/goal53/assets/human-supplied/.",
+    "why_public_sources_insufficient": "No accessible permissive set found in the serious search combines the needed close-view baggage fleet and production-quality coherent airport setting. The accessible CC0/CC-BY candidates are deliberately low-poly/stylized; more detailed candidates were noncommercial, required authentication, had unverified/terms-gated licenses, or required purchase.",
+    "resume": "Immediately, in this same worktree, after the source files and license evidence are available. Goal 53 will still need the complete packaged screenshot and performance gate."
+  }
+}
