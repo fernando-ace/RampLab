@@ -160,6 +160,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
     PavementMaterial = SurfaceMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AsphaltSurface(
+        TEXT("/Game/RampLab/Materials/M_AirportAsphaltColorProjected.M_AirportAsphaltColorProjected"));
+    AsphaltColorMaterial = AsphaltSurface.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV3.M_DemoAirportTerrainFieldsV3"));
     DemoTerrainMaterial = TerrainSurface.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
@@ -170,12 +173,6 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
     AsphaltTexture = Asphalt.Object;
-    static ConstructorHelpers::FObjectFinder<UTexture2D> AsphaltNormal(
-        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_nor_gl_1k.asphalt_01_nor_gl_1k"));
-    AsphaltNormalTexture = AsphaltNormal.Object;
-    static ConstructorHelpers::FObjectFinder<UTexture2D> AsphaltRoughness(
-        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_rough_1k.asphalt_01_rough_1k"));
-    AsphaltRoughnessTexture = AsphaltRoughness.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass_Field.T_AirportGrass_Field"));
     GrassTexture = Grass.Object;
 }
@@ -338,18 +335,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // out against darker aerial imagery.
     auto CreatePavementMaterial = [this](UTexture2D* Texture, FLinearColor Tint,
         FLinearColor FallbackColor, float Roughness, float Brightness) -> UMaterialInstanceDynamic* {
-        if (PavementMaterial == nullptr || Texture == nullptr) return CreateMaterial(FallbackColor);
-        auto* Material = UMaterialInstanceDynamic::Create(PavementMaterial, this);
+        const bool bIsAsphalt = Texture == AsphaltTexture;
+        UMaterialInterface* ParentMaterial = bIsAsphalt && AsphaltColorMaterial != nullptr
+            ? AsphaltColorMaterial.Get() : PavementMaterial.Get();
+        if (ParentMaterial == nullptr || Texture == nullptr) return CreateMaterial(FallbackColor);
+        auto* Material = UMaterialInstanceDynamic::Create(ParentMaterial, this);
         Material->SetTextureParameterValue(TEXT("SurfaceTexture"), Texture);
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
-        if (Texture == AsphaltTexture) {
-            Material->SetTextureParameterValue(TEXT("SurfaceNormalTexture"), AsphaltNormalTexture);
-            Material->SetTextureParameterValue(TEXT("SurfaceRoughnessTexture"), AsphaltRoughnessTexture);
-        }
-        // The public CC0 Asphalt 02 tile is authored at about 2.1 m. Match
-        // that world scale so its aggregate and cracks stay at pavement scale.
+        // Asphalt uses color-only world projection while a correct world-space
+        // normal projection is evaluated; tangent-space maps do not match these UVs.
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
         return Material;
     };
