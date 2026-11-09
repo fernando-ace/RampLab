@@ -162,6 +162,12 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByControlTower(
+        TEXT("/Game/Goal53/Environment/SM_PolyforkControlTower.SM_PolyforkControlTower"));
+    CcByControlTowerMesh = CcByControlTower.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByWindsock(
+        TEXT("/Game/Goal53/Environment/SM_PolyforkWindsock.SM_PolyforkWindsock"));
+    CcByWindsockMesh = CcByWindsock.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -1271,17 +1277,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // placement is derived from the terminal support-area
                         // bounds and remains collision-free scene dressing.
                         const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, Size.Z * 50.0);
-                        const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
-                        const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));
-                        const auto TowerRoof = CreateMaterial(FLinearColor(0.10f, 0.15f, 0.16f));
-                        AddBox(TEXT("DemoTerminalTowerShaft"), TowerBase + FVector(0, 0, 1100),
-                            FVector(7.0, 7.0, 22.0), 0.0f, TowerWall);
-                        AddBox(TEXT("DemoTerminalTowerCab"), TowerBase + FVector(0, 0, 2450),
-                            FVector(13.0, 9.0, 5.0), 0.0f, TowerGlass);
-                        AddBox(TEXT("DemoTerminalTowerRoof"), TowerBase + FVector(0, 0, 2730),
-                            FVector(14.0, 10.0, 0.7), 0.0f, TowerRoof);
-                        AddBox(TEXT("DemoTerminalTowerAntenna"), TowerBase + FVector(0, 0, 3150),
-                            FVector(0.18, 0.18, 8.0), 0.0f, TowerRoof);
+                        if (CcByControlTowerMesh != nullptr) {
+                            // The public CC-BY tower replaces the earlier box-built silhouette.
+                            // Its source pivot is at ground level; it remains static and non-colliding.
+                            AddStaticAsset(TEXT("DemoCCBYControlTower"), CcByControlTowerMesh,
+                                TowerBase, FVector(0.70, 0.70, 0.70));
+                        } else {
+                            const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
+                            const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));
+                            const auto TowerRoof = CreateMaterial(FLinearColor(0.10f, 0.15f, 0.16f));
+                            AddBox(TEXT("DemoTerminalTowerShaft"), TowerBase + FVector(0, 0, 1100),
+                                FVector(7.0, 7.0, 22.0), 0.0f, TowerWall);
+                            AddBox(TEXT("DemoTerminalTowerCab"), TowerBase + FVector(0, 0, 2450),
+                                FVector(13.0, 9.0, 5.0), 0.0f, TowerGlass);
+                            AddBox(TEXT("DemoTerminalTowerRoof"), TowerBase + FVector(0, 0, 2730),
+                                FVector(14.0, 10.0, 0.7), 0.0f, TowerRoof);
+                            AddBox(TEXT("DemoTerminalTowerAntenna"), TowerBase + FVector(0, 0, 3150),
+                                FVector(0.18, 0.18, 8.0), 0.0f, TowerRoof);
+                        }
                     } else {
                         // Repeated narrow door ribs and a high-contrast service door
                         // give the fictional depot and maintenance sheds scale cues.
@@ -1331,12 +1344,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // A windsock and segmented mast provide a recognizable human
                 // scale landmark beside the runway without implying extra traffic.
                 const FVector SockBase = ToLocal({-670.0, 68.0}, 0.0);
-                const auto SockOrange = CreateMaterial(FLinearColor(0.88f, 0.19f, 0.045f));
-                AddBox(TEXT("DemoWindsockPole"), SockBase + FVector(0, 0, 420), FVector(0.22, 0.22, 8.4), 0.0f, FenceMaterial);
-                AddBox(TEXT("DemoWindsockBoom"), SockBase + FVector(430, 0, 820), FVector(8.6, 0.16, 0.16), 0.0f, FenceMaterial);
-                for (int32 Band = 0; Band < 5; ++Band)
-                    AddBox(FString::Printf(TEXT("DemoWindsockBand_%d"), Band), SockBase + FVector(900 + Band * 125, 0, 820),
-                        FVector(2.3, 0.82, 0.16), 0.0f, Band % 2 == 0 ? SockOrange : Marking);
+                if (CcByWindsockMesh != nullptr) {
+                    AddStaticAsset(TEXT("DemoCCBYWindsock"), CcByWindsockMesh,
+                        SockBase, FVector::OneVector, 90.0f);
+                } else {
+                    const auto SockOrange = CreateMaterial(FLinearColor(0.88f, 0.19f, 0.045f));
+                    AddBox(TEXT("DemoWindsockPole"), SockBase + FVector(0, 0, 420), FVector(0.22, 0.22, 8.4), 0.0f, FenceMaterial);
+                    AddBox(TEXT("DemoWindsockBoom"), SockBase + FVector(430, 0, 820), FVector(8.6, 0.16, 0.16), 0.0f, FenceMaterial);
+                    for (int32 Band = 0; Band < 5; ++Band)
+                        AddBox(FString::Printf(TEXT("DemoWindsockBand_%d"), Band), SockBase + FVector(900 + Band * 125, 0, 820),
+                            FVector(2.3, 0.82, 0.16), 0.0f, Band % 2 == 0 ? SockOrange : Marking);
+                }
 
                 const auto PoleMaterial = CreateMaterial(FLinearColor(0.19f, 0.21f, 0.20f));
                 const auto LampMaterial = CreateMaterial(FLinearColor(0.72f, 0.62f, 0.40f));

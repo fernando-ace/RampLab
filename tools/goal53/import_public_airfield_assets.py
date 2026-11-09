@@ -18,6 +18,8 @@ items=[
  ('aircraft-tug-with-tow-bar','SM_Cc0AircraftTug','/Game/Goal53/GSE'),
  ('aviation-fuel-bowser','SM_CC0FuelBowser','/Game/Goal53/GSE'),
  ('ground-power-unit-cart','SM_CC0GroundPowerUnit','/Game/Goal53/GSE'),
+ ('polyfork-control-tower-c95a65','SM_PolyforkControlTower','/Game/Goal53/Environment'),
+ ('polyfork-windsock-d5df79','SM_PolyforkWindsock','/Game/Goal53/Environment'),
  ('airfield-bulk-fuel-store','SM_CC0BulkFuelStore','/Game/Goal53/Environment'),
  ('hangar-arch-bay-module','SM_CC0HangarArchBay','/Game/Goal53/Environment'),
  ('hangar-rear-wall','SM_CC0HangarRearWall','/Game/Goal53/Environment'),
