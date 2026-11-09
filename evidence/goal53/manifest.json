@@ -1,24 +1,26 @@
 {
   "schema_version": 1,
   "goal": "RampLab Goal 53 asset-first production visual overhaul",
-  "status": "HUMAN_ASSET_ACTION_REQUIRED",
+  "status": "ACTIVE_PUBLIC_ASSET_SEARCH_AND_VISUAL_ITERATION",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "2b6b6541e1f92dc8982760885825394b909dc9e9",
-  "latest_asset_search": "evidence/goal53/public-asset-search-continuation.json",
+  "latest_packaged_evaluation_commit": "3181d6b576103ff75acb7163358d40da2a4bd971",
+  "latest_asset_search": "evidence/goal53/polyfork-airport-asset-review.json",
   "asset_search_update": {
-    "source_review": "evidence/goal53/flightgear-vehicle-candidates.json",
-    "review_image": "evidence/goal53/flightgear-vehicle-candidates.png",
-    "source_repository_commit": "f889898187cabb1dfbebc28d29382f15a4d39d06",
-    "source_license": "GPL-2.0",
-    "reviewed_candidates": [
-      "FlightGear Douglas pushback, 19,119 triangles, dated texture treatment",
-      "FlightGear Forklift pushback, 22,638 triangles, compact old tow tractor",
-      "FlightGear Military pushback, 20,755 triangles, military styling",
-      "FlightGear Hoskosh TI-1500, 484 triangles, coarse airport rescue truck"
+    "source_review": "evidence/goal53/polyfork-airport-asset-review.json",
+    "source_license": "CC-BY-4.0",
+    "assets_acquired": [
+      "Polyfork control tower",
+      "Polyfork windsock",
+      "Polyfork runway guard light",
+      "Polyfork ground power unit"
     ],
-    "disposition": "Publicly licensed, but insufficient for the production baggage tractor and linked-cart gate; not imported into Unreal."
+    "imported": [
+      "Polyfork control tower",
+      "Polyfork windsock"
+    ],
+    "disposition": "Public no-account assets acquired and documented. Tower and windsock integrated as static non-colliding scenery. Their low-poly design improves airport landmarks but does not address the production GSE close-view or overall airport presentation gates; public asset search continues."
   },
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
@@ -29,8 +31,8 @@
   "asset_gate": {
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
-    "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
-    "reason": "Fresh packaged overview and GSE captures after the GSE import-axis fix remain below the original visual bar. Additional direct-license review found no production-quality, no-account baggage tractor plus coupled-cart set: downloaded CC0 models are stylized low-detail; the newly surfaced CC0 tractor is an OpenSCAD STL print model with no cart set; the free Booth set declares low detail and requires terms acceptance; the complete detailed PBR/LOD fleet is paid and excluded. Existing public assets cover aircraft, tug, service trucks, buildings, props and materials, but do not meet the active baggage-GSE close-view and coherent airport presentation gates. See public-asset-search-continuation.json and the latest packaged images.",
+    "disposition": "ACTIVE_PUBLIC_ASSET_SEARCH_AND_VISUAL_ITERATION",
+    "reason": "The new CC-BY airport tower and windsock are integrated and packaged, but current overview/GSE/hero captures still show sparse environment dressing and low-detail baggage tractor/cart models. The requested human-action decision is deferred while direct permissive public asset search continues; no production gate is claimed.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -48,7 +50,9 @@
       "tools/goal53/assets/environment/modular_chainlink_fence/"
     ],
     "no_external_asset_downloaded_or_licensed": false,
-    "no_marketplace_purchase_or_license_acceptance": true
+    "no_marketplace_purchase_or_license_acceptance": true,
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-packaged-runtime.json",
+    "human_action_required": false
   },
   "asset_inventory": {
     "project_content_file_count": 20,
@@ -382,7 +386,7 @@
         "Unreal Engine"
       ],
       "listing_claims": [
-        "terminal approximately 130–200 m by 16 m high",
+        "terminal approximately 130\u00e2\u20ac\u201c200 m by 16 m high",
         "594 Blueprints including 156 signage variations"
       ],
       "published_rating": "1.0/5 from 1 rating",
