@@ -15,9 +15,10 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
-    "reason": "Committed project content contains only procedural/basic aircraft, GSE, tree, terrain and facade materials; the inspected Goal52B runtime screenshots retain placeholder-like assets and an empty/grid-dominated scene.",
+    "reason": "Committed Unreal project content is still procedural/basic. Public CC0 source candidates now exist for aircraft and a single terminal, but are not integrated or runtime-proven; no suitable production GSE or supporting airport environment set is available.",
     "no_scene_code_changed": true,
-    "no_external_asset_downloaded_or_licensed": true,
+    "downloaded_cc0_sources": ["tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb", "tools/goal53/assets/innerscene-airport-terminal.glb"],
+    "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true
   },
   "asset_inventory": {
@@ -487,7 +488,7 @@
       "listing_ai_flag": "Yes, all pack files report AI-generated with Claude Opus 5",
       "classification": "USABLE_WITH_MODIFICATION",
       "license_and_price": "CC0 1.0 Universal; direct download does not require marketplace login or license acceptance.",
-      "human_action": "None for access. UE import and material/livery fit remain unverified in the project; preview does not prove the visual gate.",
+      "human_action": "None for access. Blender-to-FBX static-mesh import was proven in an isolated UE project; target-project import, visual fit, and runtime proof remain open.",
       "local_source": "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
       "sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
       "observed_visual_assessment": "Preview shows shaped fuselage, cockpit glazing, engines and landing gear with a very light default livery. Do not use the full pack scene: its previews are bright, low-detail and grid-heavy."
@@ -517,6 +518,27 @@
       "classification": "LICENSE_UNKNOWN",
       "license_and_price": "Fab shows Buy now/Add to cart and a license selector; current price and available terms were not visible.",
       "human_action": "Human must inspect gallery, terms and project fit, then claim/download through Fab if selected. Promising GSE candidate only; do not rely on its background terminal/aircraft."
+    },
+    {
+      "name": "Airport Terminal (Innerscene 3D Parts Library)",
+      "creator": "Innerscene",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/airport-terminal-dac2ab00",
+      "download_url": "https://files.innerscene.com/library/airport-terminal-dac2ab00/d22cf33afb433ed6a155/airport-terminal.glb",
+      "categories": ["terminal building", "passenger boarding bridges"],
+      "formats": ["GLB; converted and previewed with Blender 5.2.3"],
+      "listing_claims": ["128.0 x 114.7 x 25.1 m", "18 mesh objects", "CC0 public domain", "no attribution required"],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Not stated on source page",
+      "classification": "USABLE_WITH_MODIFICATION",
+      "license_and_price": "Source page states CC0/public domain and commercial use; direct file download required no account or license acceptance.",
+      "human_action": "No access action. Review as a single terminal candidate; it does not supply the wider airport prop, foliage, or hangar set and has not been imported into the target project.",
+      "local_source": "tools/goal53/assets/innerscene-airport-terminal.glb",
+      "sha256": "B30A9C4499AF68E317A79D390E5D3747AA76E318D2389E0076416B2530CE7D80",
+      "local_source_bytes": 14622408,
+      "preview": "evidence/goal53/candidates/innerscene-terminal-preview.png",
+      "preview_bytes": 620463,
+      "preview_sha256": "C9D851294BEA3696C3CA82F7DE76F696FC546CDBE95223677B14387FA93E965D",
+      "observed_visual_assessment": "Blender render shows a large modern terminal with glazed facade, curved roof, and three passenger bridges; render is candidate review only, not runtime evidence."
     }
   ],
   "fab_license_reference": {
