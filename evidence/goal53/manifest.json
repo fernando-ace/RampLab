@@ -529,8 +529,18 @@
     "target_project_import": "STOPPED_BEFORE_PYTHON: clean Goal53 worktree cannot load project-required CesiumForUnreal plugin",
     "isolated_import": "GLB parsed in temporary no-Cesium project; default Interchange created a SkeletalMesh hierarchy and animation assets rather than the single UStaticMesh used by the current RampLab actor",
     "static_mesh_options_attempted": "InterchangeGenericAssetsPipeline static-mesh settings passed through AssetImportTask; importer continued producing SkeletalMesh outputs",
+    "blender_fbx_conversion_probe": {
+      "status": "SUCCESS_IN_ISOLATED_TEMP_PROJECT",
+      "conversion": "Blender 5.2 imported the source GLB, joined its mesh objects, and exported a 2,763,740-byte FBX",
+      "unreal_import": "UE 5.8.3 imported the FBX into /Game/FBXReview/SM_Narrowbody as UStaticMesh with 1 LOD and 11 material slots",
+      "bounds_cm_origin": [0.0, 0.000732421875, 506.12969040870667],
+      "bounds_cm_extent": [1728.043212890625, 1969.29931640625, 506.12970900535583],
+      "bounds_dimensions_m": [34.5608643, 39.3859863, 10.1225942],
+      "smoothing_warning": "FBX importer warned that no smoothing group information was present; visual shading has not been assessed",
+      "scope": "Temporary no-Cesium project only; converted FBX and imported uassets were not copied into the Goal53 worktree"
+    },
     "visual_gate": "NOT_ASSESSED_IN_RUNTIME",
-    "next_step": "Determine supported static-mesh or scene import workflow, or use a human-selected FBX/native Unreal aircraft source. Do not wire the skeletal hierarchy as a static actor."
+    "next_step": "Use the Blender-to-FBX conversion route only after visual shading review; obtain missing GSE/environment assets through the human asset action and then test aircraft fit in the target project/runtime."
   },
   "before_images": [
     {
