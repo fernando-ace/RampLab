@@ -5,6 +5,8 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
+  "latest_packaged_evaluation_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60",
+  "latest_asset_search": "evidence/goal53/public-asset-search-continuation.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/flightgear-vehicle-candidates.json",
     "review_image": "evidence/goal53/flightgear-vehicle-candidates.png",
@@ -28,7 +30,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
-    "reason": "The Cesium and aircraft import blockers are resolved; ten packaged views were reviewed. Public CC0 architectural/environment and pavement assets improve coverage, but the acquired stylized 1k-triangle baggage tug/cart fail the close-view quality gate. Expanded FlightGear GPL-2.0 review found additional older pushback models and a 484-triangle rescue truck, still no production baggage tractor/cart fleet. Other public no-account candidates reviewed were low-detail or unclear. Final runtime is below the 45 FPS floor in one sample (44.9).",
+    "reason": "The Cesium plugin and aircraft static import blockers are resolved. Ten Asphalt 01 packaged views from 2788799 were reviewed; FPS samples were 53.8-66.0 with zero frames over 500 ms, but the pavement remains visibly streaked and the aircraft/GSE/environment visual gates still fail. Expanded direct-download CC0 review of the airport support compound, baggage tug/cart, and fuel bowser confirms stylized low-detail assets; FlightGear GPL-2.0 candidates are older pushback vehicles or a coarse rescue truck. No candidate supplies production-quality baggage tractor/cart fleet detail. See evidence/goal53/public-asset-search-continuation.json.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
