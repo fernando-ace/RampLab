@@ -620,6 +620,45 @@
       "classification": "UNUSABLE",
       "observed_visual_assessment": "Provides useful categories but is part of the same bright, stylized management-simulation pack with an eight-metre apron grid; not a production-quality coherent environment replacement.",
       "local_source": null
+    },
+    {
+      "name": "Airport Apron & Hangar - Modular Environment Kit",
+      "creator": "PK2711",
+      "url": "https://www.fab.com/listings/b9926264-cd2a-4e0f-b59a-55cb7962544f",
+      "categories": ["regional jet", "baggage tractor and cart", "pushback tug", "fuel and catering vehicles", "GPU", "airstair", "hangars", "terminal facade", "signs", "lights", "apron and taxiway"],
+      "formats": ["Blender", "GLB", "FBX"],
+      "listing_claims": ["30 modular meshes", "55,038 triangles for one of each", "shared 2K PBR textures", "real-world scale", "AI-assisted original design", "not tested in Unreal or Unity", "static meshes without Blueprints", "no lightmap UVs", "8 m apron grid modules"],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "Yes",
+      "classification": "PROMISING_HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human must inspect gallery and package contents and review the selected license. No login, selection, acceptance, purchase, or download performed."
+    },
+    {
+      "name": "Airport Environment Pack",
+      "creator": "Vojtech Vejtasa",
+      "url": "https://www.fab.com/listings/1e39cfe5-0a5d-4789-b5f2-b5ba2f8feca1",
+      "categories": ["hangars", "tower", "runway pieces", "decorations", "foliage", "vehicles"],
+      "formats": ["Unreal Engine 5.2", "FBX", "Blender"],
+      "listing_claims": ["116 assets", "290 PBR textures at 2K-4K", "10 hangars", "78 decorations", "21 runway parts", "3 foliage assets", "4 vehicles", "terminal/FBO not explicitly enumerated"],
+      "published_rating": "1.0/5 from one rating",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human should inspect gallery/package contents and confirm terminal/FBO fit and the selected license. No account or license action performed."
+    },
+    {
+      "name": "Airport Baggage Cart (438)",
+      "creator": "fade2black",
+      "url": "https://www.fab.com/listings/0ad3a434-cc31-4798-a661-8dfe1696f1d1",
+      "categories": ["baggage cart"],
+      "formats": ["Unreal Engine", "FBX", "OBJ", "GLB"],
+      "listing_claims": ["4,326 triangles", "4K PBR textures", "real-world scale", "commercial asset listing"],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human license and visual review required. No account or license action performed."
     }
   ],
   "fab_license_reference": {
