@@ -559,8 +559,8 @@
       "preview_bytes": 620463,
       "preview_sha256": "C9D851294BEA3696C3CA82F7DE76F696FC546CDBE95223677B14387FA93E965D",
       "observed_visual_assessment": "Blender render shows a large modern terminal with glazed facade, curved roof, and three passenger bridges; render is candidate review only, not runtime evidence."
-    }
-    ,{
+    },
+    {
       "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
       "creator": "Rikhi Studio",
       "url": "https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918",
@@ -585,6 +585,41 @@
       "classification": "UNVERIFIED_HUMAN_REVIEW_REQUIRED",
       "license_and_price": "Usage terms not verified; full quality requires registration and one credit.",
       "human_action": "No registration or download. Listing reports triangle count, dimensions, file version, and usage terms as unverified."
+    },
+    {
+      "name": "Baggage Tug (Airport Terminal and Ground Operations)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "download_url": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "categories": ["baggage tractor"],
+      "formats": ["GLB"],
+      "listing_claims": ["1,016 triangles", "1.76 x 2.36 x 3.14 m", "five materials", "CC0 1.0", "AI generated"],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Low-poly model in the bright eight-colour airport management-simulation pack; insufficient detail for the Goal 53 apron and cinematic cameras. Pack's grid-based art direction was already rejected.",
+      "local_source": null
+    },
+    {
+      "name": "Pushback tractor (Airport Terminal set)",
+      "creator": "1DesignTool / StoicSoft",
+      "url": "https://1designtool.com/3d/models/airport-terminal-pushback-tractor",
+      "download_url": "https://assets.stoicsoft.com/1designtool/3d/models/airport-terminal-pushback-tractor/5955d5111b/model.glb",
+      "categories": ["pushback tractor"],
+      "formats": ["GLB"],
+      "listing_claims": ["1,300 triangles", "38 meshes/materials", "2.7 x 2.7 x 6.4 m", "commercial use permitted", "low-poly", "AI-generated"],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Listing identifies the model as low-poly with opaque glazing and a highly faceted silhouette; below the required production presentation bar. Not downloaded.",
+      "local_source": null
+    },
+    {
+      "name": "Airfield Support Compound (Airport Terminal and Ground Operations)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-airfield-suppor-ba4d912e",
+      "categories": ["hangar", "equipment store", "crew building", "fence", "gate kiosk", "tower"],
+      "formats": ["GLB"],
+      "listing_claims": ["CC0 1.0", "AI-generated", "part of the 62-model Airport Terminal and Ground Operations pack"],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Provides useful categories but is part of the same bright, stylized management-simulation pack with an eight-metre apron grid; not a production-quality coherent environment replacement.",
+      "local_source": null
     }
   ],
   "fab_license_reference": {
