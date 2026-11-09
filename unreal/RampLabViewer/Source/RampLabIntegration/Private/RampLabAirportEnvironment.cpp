@@ -156,6 +156,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2CateringTruck(
         TEXT("/Game/Goal53/GSE/SM_GPL2CateringTruck.SM_GPL2CateringTruck"));
     Gpl2CateringTruckMesh = Gpl2CateringTruck.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2BaggageCartTrain(
+        TEXT("/Game/Goal53/GSE/SM_GPL2BaggageCartTrain.SM_GPL2BaggageCartTrain"));
+    Gpl2BaggageCartTrainMesh = Gpl2BaggageCartTrain.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
@@ -1080,12 +1083,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (Gpl2CateringTruckMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,
-                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}, 74.0), FVector::OneVector);
+                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}, 453.5), FVector::OneVector,
+                                0.0f, 0.0f, 180.0f);
+                        }
+                        if (Gpl2BaggageCartTrainMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
+                                ToLocal({Center.X, DepotMinY + 44.0}, 148.8), FVector::OneVector,
+                                0.0f, 180.0f, 0.0f);
                         }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s area=%s static=true collision=false"),
+                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s static=true collision=false"),
                             Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             Gpl2CateringTruckMesh != nullptr ? TEXT("present") : TEXT("missing"),
+                            Gpl2BaggageCartTrainMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             *Id);
                     }
                     if (Area.kind == "fuel_staging") {
@@ -1619,7 +1629,8 @@ void ARampLabAirportEnvironment::AddRotatedBox(
 }
 
 void ARampLabAirportEnvironment::AddStaticAsset(
-    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale, float YawDegrees, float RollDegrees)
+    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale,
+    float YawDegrees, float RollDegrees, float PitchDegrees)
 {
     if (Asset == nullptr) return;
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
@@ -1629,10 +1640,21 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     Mesh->SetStaticMesh(Asset);
     Mesh->SetMobility(EComponentMobility::Static);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
-    Mesh->SetWorldRotation(FRotator(0.0f, YawDegrees, RollDegrees));
+    const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);
+    const FRotator AssetRotation(PitchDegrees, YawDegrees, RollDegrees);
+    Mesh->SetWorldLocation(AssetLocation);
+    Mesh->SetWorldRotation(AssetRotation);
     Mesh->SetWorldScale3D(Scale);
     Mesh->RegisterComponent();
+    // Reapply the local adapter after registration so imported axis correction
+    // is explicit on the attached component.
+    Mesh->SetRelativeLocation(AssetLocation);
+    Mesh->SetRelativeRotation(AssetRotation);
+    if (Name.StartsWith(TEXT("DemoGPL2"))) {
+        UE_LOG(LogRampLab, Display, TEXT("Goal 53 static asset adapter: name=%s location=%s rotation=%s bounds=%s"),
+            *Name, *Mesh->GetComponentLocation().ToString(), *Mesh->GetComponentRotation().ToString(),
+            *Mesh->Bounds.BoxExtent.ToString());
+    }
     StaticGeometry.Add(Mesh);
 }
 

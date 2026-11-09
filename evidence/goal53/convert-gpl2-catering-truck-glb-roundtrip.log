@@ -1,0 +1,107 @@
+Imported bobcat: vertices=3855 triangles=7387 texture=complet.png
+Imported cater_backplate: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_base14: vertices=16 triangles=24 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_base15: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_base16: vertices=64 triangles=80 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_base17: vertices=96 triangles=176 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_bridge1: vertices=151 triangles=213 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported cater_truck1: vertices=681 triangles=1224 texture=Catering_Loader_Truck_VolvoFM.png
+Imported gourmet_cargo.001: vertices=16 triangles=24 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported gourmet_cargo1: vertices=137 triangles=198 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte1: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte2: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte3: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte4: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported porte5: vertices=8 triangles=12 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported gourmet_railing1: vertices=16 triangles=20 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported gourmet_railing1.001: vertices=16 triangles=20 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported gourmet_scissor_inner1: vertices=114 triangles=152 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported gourmet_scissor_outer1: vertices=50 triangles=88 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported roue: vertices=1802 triangles=3580 texture=Catering_Loader_Truck_VolvoFM.png
+Imported siren: vertices=25 triangles=36 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+Imported Light: vertices=12 triangles=6 texture=Catering_Loader_Truck_VolvoFM_cargo.png
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:30:51 | INFO: Starting glTF 2.0 export
+10:30:51 | INFO: Extracting primitive: bobcat
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_backplate
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_base14
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_base15
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_base16
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_base17
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_bridge1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: cater_truck1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_cargo1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_cargo.001
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_railing1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_railing1.001
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_scissor_inner1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: gourmet_scissor_outer1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: Light
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte1
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte2
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte3
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte4
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: porte5
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: roue
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Extracting primitive: siren
+10:30:51 | INFO: Primitives created: 1
+10:30:51 | INFO: Finished glTF 2.0 export in 0.1582319736480713 s
+
+10:30:51 | INFO: Data are loaded, start creating Blender stuff
+10:30:51 | INFO: Blender create Mesh node bobcat
+10:30:51 | INFO: Blender create Mesh node cater_backplate
+10:30:51 | INFO: Blender create Mesh node cater_base14
+10:30:51 | INFO: Blender create Mesh node cater_base15
+10:30:51 | INFO: Blender create Mesh node cater_base16
+10:30:51 | INFO: Blender create Mesh node cater_base17
+10:30:51 | INFO: Blender create Mesh node cater_bridge1
+10:30:51 | INFO: Blender create Mesh node cater_truck1
+10:30:51 | INFO: Blender create Mesh node gourmet_cargo1
+10:30:51 | INFO: Blender create Mesh node gourmet_cargo.001
+10:30:51 | INFO: Blender create Mesh node gourmet_railing1
+10:30:51 | INFO: Blender create Mesh node gourmet_railing1.001
+10:30:51 | INFO: Blender create Mesh node gourmet_scissor_inner1
+10:30:51 | INFO: Blender create Mesh node gourmet_scissor_outer1
+10:30:51 | INFO: Blender create Mesh node Light
+10:30:51 | INFO: Blender create Mesh node porte
+10:30:51 | INFO: Blender create Mesh node porte1
+10:30:51 | INFO: Blender create Mesh node porte2
+10:30:51 | INFO: Blender create Mesh node porte3
+10:30:51 | INFO: Blender create Mesh node porte4
+10:30:51 | INFO: Blender create Mesh node porte5
+10:30:51 | INFO: Blender create Mesh node roue
+10:30:51 | INFO: Blender create Mesh node siren
+10:30:51 | INFO: glTF import finished in 0.10s
+CENTER_GROUND_ORIGIN center=(-13.461760,7.986475,-5.536130)
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\flightgear-gpl2-catering-truck.fbx'
+export finished in 0.0675 sec.
+FBX=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\Intermediate\goal53-static-fbx\flightgear-gpl2-catering-truck.fbx triangles=13324
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

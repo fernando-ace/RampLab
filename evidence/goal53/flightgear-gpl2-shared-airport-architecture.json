@@ -1,0 +1,41 @@
+{
+  "reviewed_date": "2026-11-09",
+  "repository": "https://github.com/FGDATA/fgdata",
+  "revision": "e41d83b90f80b88b28a2027aa9caa6e02ae0d64a",
+  "license": "GPL-2.0-or-later under the FlightGear project contribution policy; COPYING retained",
+  "assets": [
+    {
+      "name": "FBO",
+      "source_files": [
+        "tools/goal53/assets/flightgear-gpl2-shared-airport-architecture/fbo.ac",
+        "tools/goal53/assets/flightgear-gpl2-shared-airport-architecture/fbo-sign.png"
+      ],
+      "sha256": {
+        "fbo.ac": "6DDF1C1C8A0BAB666FFAEA2583971F472A79AAD0AD791F61C577AA646FAE80C6",
+        "fbo-sign.png": "05194681F4B7129C2ABD56C88212F065CD07410C8D7DB664392A103AF73E7209"
+      },
+      "triangles": 143,
+      "dimensions_m": [38.132, 25.161, 16.61],
+      "review": "evidence/goal53/asset-research-review/flightgear-shared-fbo.png",
+      "disposition": "REJECTED_FOR_VISUAL_BAR: oversized roof lettering and sparse geometry"
+    },
+    {
+      "name": "Hangar 3",
+      "source_files": [
+        "tools/goal53/assets/flightgear-gpl2-shared-airport-architecture/hangar3.ac",
+        "tools/goal53/assets/flightgear-gpl2-shared-airport-architecture/hangar3.png"
+      ],
+      "sha256": {
+        "hangar3.ac": "7FCC6998B53DA32DE26B0D0B7F2644F120A50347DEFF824AC2BF93CD14606D0A",
+        "hangar3.png": "5EBAD055115ABA81A8F38C45882C9F8F6FDF12C4A2CB4274910E0221A23B6B8A"
+      },
+      "triangles": 82,
+      "dimensions_m": [23.74, 16.214, 9.437],
+      "review": "evidence/goal53/asset-research-review/flightgear-shared-hangar3.png",
+      "disposition": "REJECTED_FOR_VISUAL_BAR: essentially an unadorned low-detail shell"
+    }
+  ],
+  "source_license_sha256": "32B1062F7DA84967E7019D01AB805935CAA7AB7321A7CED0E30EBE75E5DF1670",
+  "individual_author_attribution": "not stated in the AC3D sources; model files were retained only as evaluation candidates",
+  "integration": "none"
+}

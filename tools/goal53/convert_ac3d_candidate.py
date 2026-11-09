@@ -3,20 +3,24 @@ import bpy
 import re
 import sys
 import xml.etree.ElementTree as ET
-from math import radians
 from pathlib import Path
+from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 if len(args) < 3:
-    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx> [rotate-x-90] [--texture-map-xml file.xml]")
+    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx> [--center-ground-origin] [--include-object-prefix PREFIX] [--texture-map-xml file.xml]")
 source, texture_path, output = map(lambda value: Path(value).resolve(), args[:3])
-rotate_x_90 = "rotate-x-90" in args[3:]
 texture_map_xml = None
 if "--texture-map-xml" in args[3:]:
     map_index = args.index("--texture-map-xml", 3)
     texture_map_xml = Path(args[map_index + 1]).resolve()
-if rotate_x_90 and output.suffix.lower() != ".fbx":
-    raise SystemExit("rotate-x-90 is only supported for FBX coordinate conversion")
+include_object_prefix = None
+if "--include-object-prefix" in args[3:]:
+    prefix_index = args.index("--include-object-prefix", 3)
+    include_object_prefix = args[prefix_index + 1]
+center_ground_origin = "--center-ground-origin" in args[3:]
+if "rotate-x-90" in args[3:] or "rotate-x-minus-90" in args[3:]:
+    raise SystemExit("Legacy rotate-x options are not supported; the GLB round-trip handles FBX axes")
 texture_overrides = {}
 if texture_map_xml is not None:
     for animation in ET.parse(texture_map_xml).iter("animation"):
@@ -115,6 +119,10 @@ while index < len(lines):
             faces.append(tuple(entry[0] for entry in tri))
             face_uvs.append(tuple(entry[1] for entry in tri))
             face_materials.append(material_index)
+    if include_object_prefix and not name.startswith(include_object_prefix):
+        while index < len(lines) and not lines[index].startswith("OBJECT "):
+            index += 1
+        continue
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(vertices, [], faces)
     mesh.materials.clear()
@@ -138,16 +146,37 @@ while index < len(lines):
 
 bpy.context.scene.render.engine = "BLENDER_EEVEE"
 if output.suffix.lower() == ".fbx":
+    # Round-trip through glTF so Blender applies the source axis metadata
+    # before FBX export; Unreal still needs a viewer-side orientation adapter.
+    stage_glb = output.with_suffix(".stage.glb")
+    meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in meshes:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.export_scene.gltf(
+        filepath=str(stage_glb), export_format="GLB", export_image_format="AUTO", export_yup=False
+    )
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    bpy.ops.import_scene.gltf(filepath=str(stage_glb))
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
     bpy.ops.object.select_all(action="DESELECT")
     for obj in meshes:
         obj.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.join()
-    if rotate_x_90:
-        bpy.context.view_layer.objects.active.rotation_euler[0] = radians(90.0)
-        bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
-    bpy.context.view_layer.objects.active.name = "SM_AC3DStaticCandidate"
+    active_mesh = bpy.context.view_layer.objects.active
+    if center_ground_origin:
+        corners = [active_mesh.matrix_world @ Vector(corner) for corner in active_mesh.bound_box]
+        center_x = (min(point.x for point in corners) + max(point.x for point in corners)) * 0.5
+        center_y = (min(point.y for point in corners) + max(point.y for point in corners)) * 0.5
+        ground_z = min(point.z for point in corners)
+        bpy.context.scene.cursor.location = (center_x, center_y, ground_z)
+        bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+        active_mesh.location = (0.0, 0.0, 0.0)
+        print(f"CENTER_GROUND_ORIGIN center=({center_x:.6f},{center_y:.6f},{ground_z:.6f})")
+    active_mesh.name = "SM_AC3DStaticCandidate"
     bpy.ops.export_scene.fbx(
         filepath=str(output),
         use_selection=True,
@@ -163,6 +192,7 @@ if output.suffix.lower() == ".fbx":
         path_mode="COPY",
         embed_textures=True,
     )
+    stage_glb.unlink(missing_ok=True)
     print(f"FBX={output} triangles={sum(len(p.vertices) - 2 for p in bpy.context.view_layer.objects.active.data.polygons)}")
 elif output.suffix.lower() == ".glb":
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_image_format="AUTO", export_yup=False)

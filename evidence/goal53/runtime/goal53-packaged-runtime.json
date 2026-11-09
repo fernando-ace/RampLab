@@ -1,5 +1,5 @@
 {
-  "source_commit": "07cffd44a64c3bac70746fd85cac0498bd237c89",
+  "source_commit": "076a26af0050c25c955ee32637652eeb7114a736",
   "runtime": "packaged Win64 Development game",
   "requested_resolution": "1920x1200",
   "packaged_executable": "unreal/RampLabViewer/Intermediate/goal53-packaged-runtime/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
@@ -8,19 +8,19 @@
       "id": "airport-overview",
       "camera": "Airport Overview",
       "mode": "presentation",
-      "image": "evidence/goal53/after/goal53-asphalt01-2788799-airport-overview.png",
-      "image_sha256": "47C599ABA5668DBA539B4C9113105DD247228889E48FB8C1FA79D4A0AB96D143",
+      "source_commit": "076a26af0050c25c955ee32637652eeb7114a736",
+      "image": "evidence/goal53/after/goal53-gse-axis-adapter-076a26a-airport-overview.png",
+      "image_sha256": "8D8BDF6B6FCB01871BF1352D906980257451403FD5922FAFE913291CE534A2D0",
       "resolution": "1280x800",
-      "runtime_log": "evidence/goal53/runtime/goal53-asphalt01-2788799-airport-overview.log",
-      "runtime_log_sha256": "85BF4210B2BEBD4F3C800ACC8B27BD98601B02F3A2EF45F8FCBE3BE58D8E2175",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-axis-adapter-076a26a-airport-overview.log",
+      "runtime_log_sha256": "144E3EB975553EA1BA5D24F3588CCE17893D36FC6868CAD4046B0A93C07CC3CF",
       "simulation_state_captured": true,
       "fps_samples_observed": [
-        61.7
+        54.3
       ],
       "frames_over_500ms_samples": [
         0
-      ],
-      "source_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60"
+      ]
     },
     {
       "id": "apron-operation",
@@ -119,19 +119,19 @@
       "id": "gse-focused",
       "camera": "Equipment Yard",
       "mode": "presentation",
-      "image": "evidence/goal53/after/goal53-asphalt01-2788799-gse-focused.png",
-      "image_sha256": "42A16BBD7701B488EEC292EBA5EAB522707F65B8C55D58B85CE4669FE99676B8",
+      "source_commit": "076a26af0050c25c955ee32637652eeb7114a736",
+      "image": "evidence/goal53/after/goal53-gse-transform-instrumented-076a26a-gse-focused.png",
+      "image_sha256": "3312B72BB6C80D10D63B931759AC580109B5EE7BB97E0F280B0EE6085FDD460F",
       "resolution": "1280x800",
-      "runtime_log": "evidence/goal53/runtime/goal53-asphalt01-2788799-gse-focused.log",
-      "runtime_log_sha256": "98835A6D5A05CEF687479366A63D2CAF3AF05625527C9757F4304AA157837876",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-transform-instrumented-076a26a-gse-focused.log",
+      "runtime_log_sha256": "A948A5196D3BDBC600F8CD10A2299A0902D4067FBAE7B8A18670AAFF02591B2B",
       "simulation_state_captured": true,
       "fps_samples_observed": [
-        56.0
+        55.4
       ],
       "frames_over_500ms_samples": [
         0
-      ],
-      "source_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60"
+      ]
     },
     {
       "id": "gse-fuel-truck-active",
@@ -173,19 +173,19 @@
       "id": "cinematic-hero",
       "camera": "Cinematic",
       "mode": "presentation",
-      "image": "evidence/goal53/after/goal53-asphalt01-2788799-cinematic-hero.png",
-      "image_sha256": "9908EDD4F0FADF54E4698BB8E1C18734FC773816BBA3AF545EC61C897B425838",
+      "source_commit": "076a26af0050c25c955ee32637652eeb7114a736",
+      "image": "evidence/goal53/after/goal53-gse-axis-adapter-076a26a-cinematic-hero.png",
+      "image_sha256": "F8E9A89DF18522BC99958DEE9438E273D7F6AB1D04EB246EED8D5996E04D2454",
       "resolution": "1280x800",
-      "runtime_log": "evidence/goal53/runtime/goal53-asphalt01-2788799-cinematic-hero.log",
-      "runtime_log_sha256": "30092808BB5441E6DFAB936A49B731E183A08929EC5155502ADA6D0A54BC0640",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-axis-adapter-076a26a-cinematic-hero.log",
+      "runtime_log_sha256": "08C1F6814A525347A548618EF02F3FB0F6BC5E67A5D4C147C4E33B4533A3D059",
       "simulation_state_captured": true,
       "fps_samples_observed": [
-        55.5
+        56.7
       ],
       "frames_over_500ms_samples": [
         0
-      ],
-      "source_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60"
+      ]
     },
     {
       "id": "debug-mode-proof",

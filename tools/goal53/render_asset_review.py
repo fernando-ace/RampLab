@@ -4,7 +4,7 @@ from mathutils import Vector
 from pathlib import Path
 arguments = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 if len(arguments) != 2:
-    raise SystemExit('Usage: blender -b --python render_asset_review.py -- <source.glb> <review.png>')
+    raise SystemExit('Usage: blender -b --python render_asset_review.py -- <source.glb|fbx|stl> <review.png>')
 src = Path(arguments[0]).resolve()
 out = Path(arguments[1]).resolve()
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
@@ -12,6 +12,8 @@ if src.suffix.lower() == '.glb':
     bpy.ops.import_scene.gltf(filepath=str(src))
 elif src.suffix.lower() == '.stl':
     bpy.ops.wm.stl_import(filepath=str(src))
+elif src.suffix.lower() == '.fbx':
+    bpy.ops.import_scene.fbx(filepath=str(src))
 else:
     raise SystemExit(f'Unsupported review source format: {src.suffix}')
 meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
