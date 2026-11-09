@@ -29,10 +29,33 @@
     "review_render": "evidence/goal53/candidates/flightgear-goldhofert-review.png",
     "review_sha256": "5C683378EF393A2CD6EF127E16AD001886B4F06EE8263453629A85CD98FB7890",
     "triangles": 21932,
-    "bounds_m": [9.092, 3.567, 2.294],
+    "bounds_m": [
+      9.092,
+      3.567,
+      2.294
+    ],
     "visual_assessment": "Textured and recognizable towbarless pushback tug with cab, wheels, warning markings, towing forks and readable surface detail. Suitable for static tug dressing after Unreal import review; not a baggage tractor or cart train.",
     "static_conversion_limit": "The GLB review conversion contains the main AC3D mesh only. Separate animated warning-light submodels are preserved as source but not merged into the static conversion.",
-    "use_conditions": "Keep the GPL-2.0 license, upstream source, and XPGoodWay Team attribution together with any converted derivative distributed in the project."
+    "use_conditions": "Keep the GPL-2.0 license, upstream source, and XPGoodWay Team attribution together with any converted derivative distributed in the project.",
+    "static_unreal_conversion": {
+      "source_fbx": "tools/goal53/assets/flightgear-gse-review/Goldhofert-static.fbx",
+      "sha256": "F8A6C21D6A94820BF08CBC855C97DB936C073C61C4DD461D529BCDE84FAC1701",
+      "unreal_mesh": "/Game/Goal53/GSE/SM_GPL2GoldhofertPushback",
+      "unreal_half_extents_cm": [
+        454.605,
+        114.685,
+        178.35
+      ],
+      "runtime_capture": "evidence/goal53/after/goal53-gpl2-upright-final2-gse-focused.png",
+      "runtime_capture_sha256": "F3158E151C07909B1F9E583C26D10FC814074515EC341628DF74C9EDAB724679",
+      "runtime_capture_resolution": "1280x800",
+      "fps_sample": 53.5,
+      "frames_over_500ms": 0,
+      "authority": "static visual-only placement in synthetic GSE depot; no simulator entity created",
+      "runtime_log": "evidence/goal53/runtime/goal53-gpl2-upright-final2-gse-focused.log",
+      "runtime_log_sha256": "AC4A3B743D513681FD94B21C69403E5DCA961A18E7C821FA8A46B93649A697DB",
+      "runtime_log_normalization": "Trailing whitespace removed from captured log before hashing."
+    }
   },
   "comparison": {
     "cc0_baggage_tug_triangles": 1240,
@@ -42,5 +65,6 @@
     "assessment": "The CC0 baggage assets are clearly stylized, near-box forms and remain insufficient for the requested close-view GSE gate. The GPL-2.0 tug improves only the tug category; no baggage tractor/cart replacement was found in the FlightGear model inventory."
   },
   "flightgear_inventory_result": "The public FGDATA model tree contains multiple pushback/tow vehicles and fuel/airport vehicle assets, but the searched tree contained no baggage tractor or luggage cart model. FlightGear's shared model license is GPL-2.0 rather than the preferred CC0/CC-BY permissive grants.",
-  "cesium_and_aircraft_status": "CesiumForUnreal 2.29.1 is present in the Goal 53 plugin directory; the CC0 aircraft is already converted and imported as a static mesh."
+  "cesium_and_aircraft_status": "CesiumForUnreal 2.29.1 is present in the Goal 53 plugin directory; the CC0 aircraft is already converted and imported as a static mesh.",
+  "current_assessment": "The static pushback tug is now imported at source scale and visible in one fresh packaged-runtime depot capture. It improves only the parked pushback-tug category; the low-detail baggage tractor/cart train and broader airport presentation remain below the original visual gate."
 }

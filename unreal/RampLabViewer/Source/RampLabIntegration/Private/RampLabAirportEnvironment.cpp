@@ -150,6 +150,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BaggageCart(
         TEXT("/Game/Goal53/GSE/SM_CC0BaggageCart.SM_CC0BaggageCart"));
     Cc0BaggageCartMesh = Cc0BaggageCart.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2GoldhofertPushback(
+        TEXT("/Game/Goal53/GSE/SM_GPL2GoldhofertPushback.SM_GPL2GoldhofertPushback"));
+    Gpl2GoldhofertPushbackMesh = Gpl2GoldhofertPushback.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
@@ -1058,8 +1061,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
                                 FVector::OneVector);
                         }
+                        if (Gpl2GoldhofertPushbackMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
+                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, 78.0), FVector::OneVector, 90.0f, 180.0f);
+                        }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 area=%s static=true collision=false"),
+                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s area=%s static=true collision=false"),
+                            Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             *Id);
                     }
                     if (Area.kind == "fuel_staging") {
@@ -1593,7 +1601,7 @@ void ARampLabAirportEnvironment::AddRotatedBox(
 }
 
 void ARampLabAirportEnvironment::AddStaticAsset(
-    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale, float YawDegrees)
+    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale, float YawDegrees, float RollDegrees)
 {
     if (Asset == nullptr) return;
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
@@ -1604,7 +1612,7 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     Mesh->SetMobility(EComponentMobility::Static);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
-    Mesh->SetWorldRotation(FRotator(0.0f, YawDegrees, 0.0f));
+    Mesh->SetWorldRotation(FRotator(0.0f, YawDegrees, RollDegrees));
     Mesh->SetWorldScale3D(Scale);
     Mesh->RegisterComponent();
     StaticGeometry.Add(Mesh);

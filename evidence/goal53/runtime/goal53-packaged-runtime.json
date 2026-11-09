@@ -1,5 +1,5 @@
 {
-  "source_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
+  "source_commit": "b3bdb8cfd177b43f45996f5843c92ff68312c2b3",
   "runtime": "packaged Win64 Development game",
   "requested_resolution": "1920x1200",
   "packaged_executable": "Intermediate/goal53-packaged-runtime/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
@@ -112,14 +112,14 @@
       "id": "gse-focused",
       "camera": "Equipment Yard",
       "mode": "presentation",
-      "image": "evidence/goal53/after/goal53-05c24d2-gse-focused.png",
-      "image_sha256": "C51F284BAD70CBD9297B02DF3086E883A2FAF00269B5079911772B1FF942C306",
+      "image": "evidence/goal53/after/goal53-gpl2-upright-final2-gse-focused.png",
+      "image_sha256": "F3158E151C07909B1F9E583C26D10FC814074515EC341628DF74C9EDAB724679",
       "resolution": "1280x800",
-      "runtime_log": "evidence/goal53/runtime/goal53-05c24d2-gse-focused.log",
-      "runtime_log_sha256": "E9E5D8CA60B055817F5C756DD173BD0D10C9E2DC08DCE471C73F6E8EF505EE7B",
+      "runtime_log": "evidence/goal53/runtime/goal53-gpl2-upright-final2-gse-focused.log",
+      "runtime_log_sha256": "AC4A3B743D513681FD94B21C69403E5DCA961A18E7C821FA8A46B93649A697DB",
       "simulation_state_captured": true,
       "fps_samples_observed": [
-        49.7
+        53.5
       ],
       "frames_over_500ms_samples": [
         0

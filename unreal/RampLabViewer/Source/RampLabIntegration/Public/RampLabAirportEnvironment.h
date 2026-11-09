@@ -47,7 +47,7 @@ private:
     void AddRotatedBox(const FString& Name, FVector LocationCm, FVector SizeMeters, FRotator Rotation,
         UMaterialInstanceDynamic* Material, bool bCastShadow = true);
     void AddStaticAsset(const FString& Name, UStaticMesh* Mesh, FVector LocationCm,
-        FVector Scale, float YawDegrees = 0.0f);
+        FVector Scale, float YawDegrees = 0.0f, float RollDegrees = 0.0f);
     UMaterialInstanceDynamic* CreateMaterial(FLinearColor Color);
 
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
@@ -63,6 +63,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0GroundPowerUnitMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BaggageTugMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BaggageCartMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Gpl2GoldhofertPushbackMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BulkFuelStoreMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;

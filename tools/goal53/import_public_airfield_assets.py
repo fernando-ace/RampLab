@@ -5,6 +5,7 @@ import sys
 root=Path(unreal.Paths.project_dir()).resolve().parents[1]
 fbx=root/'Intermediate/goal53-static-fbx'
 items=[
+ ('flightgear-goldhofert-pushback-tug-static','SM_GPL2GoldhofertPushback','/Game/Goal53/GSE'),
  ('3dassets-narrow-body-twinjet-airliner','SM_CC0NarrowBodyAirliner','/Game/Goal53/Aircraft'),
  ('aircraft-hangar-innerscene-cc0','SM_CC0AircraftHangar','/Game/Goal53/Environment'),
  ('innerscene-airport-terminal','SM_CC0AirportTerminal','/Game/Goal53/Environment'),
@@ -59,30 +60,31 @@ for source_name,asset_name,dest in items:
  mats=mesh.get_editor_property('static_materials')
  results.append({'asset':asset_path,'slots':len(mats),'extent_cm':str(bounds.box_extent),'source_bytes':source.stat().st_size})
  unreal.log('GOAL53_ASSET_IMPORTED '+json.dumps(results[-1]))
-# Import CC0 pavement maps. Normal and scalar maps are marked linear and assigned suitable compression.
-texture_dir=root/'tools/goal53/assets/pavement'
-for asset_id in ['asphalt_02','concrete_floor_01']:
- for path in sorted((texture_dir/asset_id).iterdir()):
-  if not path.is_file(): continue
-  dest='/Game/Goal53/Materials/Pavement/'+asset_id
-  task=unreal.AssetImportTask()
-  task.set_editor_property('filename',str(path))
-  task.set_editor_property('destination_path',dest)
-  task.set_editor_property('destination_name',path.stem)
-  task.set_editor_property('automated',True)
-  task.set_editor_property('replace_existing',True)
-  task.set_editor_property('save',True)
-  unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-  object_path=dest+'/'+path.stem
-  tex=unreal.EditorAssetLibrary.load_asset(object_path)
-  if not tex: raise RuntimeError('Texture import failed: '+object_path)
-  if '_nor_gl_' in path.name:
-   tex.set_editor_property('srgb',False)
-   tex.set_editor_property('compression_settings',unreal.TextureCompressionSettings.TC_NORMALMAP)
-  elif '_rough_' in path.name:
-   tex.set_editor_property('srgb',False)
-  unreal.EditorAssetLibrary.save_asset(object_path,only_if_is_dirty=False)
-  unreal.log('GOAL53_TEXTURE_IMPORTED '+object_path)
-# Verify every imported mesh and texture has a saved object.
-if len(results)!=len(items): raise RuntimeError('Imported asset count mismatch')
-unreal.log('GOAL53_TARGET_ASSET_IMPORT_COMPLETE '+json.dumps({'mesh_count':len(results),'texture_count':6}))
+if not asset_filter:
+ # Import CC0 pavement maps. Normal and scalar maps are marked linear and assigned suitable compression.
+ texture_dir=root/'tools/goal53/assets/pavement'
+ for asset_id in ['asphalt_02','concrete_floor_01']:
+  for path in sorted((texture_dir/asset_id).iterdir()):
+   if not path.is_file(): continue
+   dest='/Game/Goal53/Materials/Pavement/'+asset_id
+   task=unreal.AssetImportTask()
+   task.set_editor_property('filename',str(path))
+   task.set_editor_property('destination_path',dest)
+   task.set_editor_property('destination_name',path.stem)
+   task.set_editor_property('automated',True)
+   task.set_editor_property('replace_existing',True)
+   task.set_editor_property('save',True)
+   unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+   object_path=dest+'/'+path.stem
+   tex=unreal.EditorAssetLibrary.load_asset(object_path)
+   if not tex: raise RuntimeError('Texture import failed: '+object_path)
+   if '_nor_gl_' in path.name:
+    tex.set_editor_property('srgb',False)
+    tex.set_editor_property('compression_settings',unreal.TextureCompressionSettings.TC_NORMALMAP)
+   elif '_rough_' in path.name:
+    tex.set_editor_property('srgb',False)
+   unreal.EditorAssetLibrary.save_asset(object_path,only_if_is_dirty=False)
+   unreal.log('GOAL53_TEXTURE_IMPORTED '+object_path)
+ # Verify every imported mesh and texture has a saved object.
+ if len(results)!=len(items): raise RuntimeError('Imported asset count mismatch')
+ unreal.log('GOAL53_TARGET_ASSET_IMPORT_COMPLETE '+json.dumps({'mesh_count':len(results),'texture_count':6}))

@@ -6,7 +6,7 @@ from pathlib import Path
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 if len(args) != 3:
-    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb>")
+    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx>")
 source, texture_path, output = map(lambda value: Path(value).resolve(), args)
 lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
 
@@ -107,5 +107,32 @@ while index < len(lines):
         index += 1
 
 bpy.context.scene.render.engine = "BLENDER_EEVEE"
-bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_image_format="AUTO", export_yup=False)
-print(f"GLB={output}")
+if output.suffix.lower() == ".fbx":
+    meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in meshes:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.join()
+    bpy.context.view_layer.objects.active.name = "SM_GPL2GoldhofertPushback"
+    bpy.ops.export_scene.fbx(
+        filepath=str(output),
+        use_selection=True,
+        object_types={"MESH"},
+        global_scale=1.0,
+        apply_unit_scale=True,
+        apply_scale_options="FBX_SCALE_ALL",
+        axis_forward="-Y",
+        axis_up="Z",
+        mesh_smooth_type="FACE",
+        use_tspace=True,
+        add_leaf_bones=False,
+        path_mode="COPY",
+        embed_textures=True,
+    )
+    print(f"FBX={output} triangles={sum(len(p.vertices) - 2 for p in bpy.context.view_layer.objects.active.data.polygons)}")
+elif output.suffix.lower() == ".glb":
+    bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_image_format="AUTO", export_yup=False)
+    print(f"GLB={output}")
+else:
+    raise SystemExit(f"Unsupported output format: {output.suffix}")
