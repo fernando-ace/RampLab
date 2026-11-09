@@ -142,3 +142,66 @@ unreal.MaterialEditingLibrary.set_base_material_usage(material, unreal.MaterialU
 unreal.MaterialEditingLibrary.recompile_material(material)
 unreal.EditorAssetLibrary.save_asset(MATERIAL_PATH, only_if_is_dirty=False)
 unreal.log('GOAL52_SURFACE_DETAIL_BLEND_READY strength_parameter=SurfaceTextureStrength')
+
+# The CC0 asphalt master uses the same world projection for its authored
+# tangent-space normal and scalar roughness maps. RampLab supplies these through
+# dynamic material instances only for asphalt surfaces.
+normal_parameter = 'SurfaceNormalTexture'
+roughness_parameter = 'SurfaceRoughnessTexture'
+expressions = unreal.MaterialEditingLibrary.get_material_expressions(material)
+parameter_names = {
+    expression.get_editor_property('parameter_name')
+    for expression in expressions
+    if type(expression).__name__ == 'MaterialExpressionTextureSampleParameter2D'
+}
+asphalt_normal = unreal.EditorAssetLibrary.load_asset(
+    '/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_nor_gl_1k')
+asphalt_roughness = unreal.EditorAssetLibrary.load_asset(
+    '/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_rough_1k')
+if not asphalt_normal or not asphalt_roughness:
+    raise RuntimeError('Goal 53 CC0 asphalt normal/roughness maps are unavailable')
+
+def create_world_map(parameter_name, texture, x, y):
+    position = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionWorldPosition, x - 500, y)
+    xy = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionComponentMask, x - 320, y)
+    xy.set_editor_property('r', True)
+    xy.set_editor_property('g', True)
+    xy.set_editor_property('b', False)
+    xy.set_editor_property('a', False)
+    unreal.MaterialEditingLibrary.connect_material_expressions(position, '', xy, 'Input')
+    scale = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionScalarParameter, x - 300, y + 180)
+    scale.set_editor_property('parameter_name', 'WorldUvPerCentimeter')
+    scale.set_editor_property('default_value', 0.0048)
+    multiply_uv = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionMultiply, x - 100, y)
+    unreal.MaterialEditingLibrary.connect_material_expressions(xy, '', multiply_uv, 'A')
+    unreal.MaterialEditingLibrary.connect_material_expressions(scale, '', multiply_uv, 'B')
+    sample = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionTextureSampleParameter2D, x + 120, y)
+    sample.set_editor_property('parameter_name', parameter_name)
+    sample.set_editor_property('texture', texture)
+    unreal.MaterialEditingLibrary.connect_material_expressions(multiply_uv, '', sample, 'Coordinates')
+    return sample
+
+if normal_parameter not in parameter_names:
+    normal_sample = create_world_map(normal_parameter, asphalt_normal, -400, -420)
+    unreal.MaterialEditingLibrary.connect_material_property(
+        normal_sample, 'RGB', unreal.MaterialProperty.MP_NORMAL)
+if roughness_parameter not in parameter_names:
+    roughness_sample = create_world_map(roughness_parameter, asphalt_roughness, -400, -820)
+    scalar_roughness = next(expression for expression in expressions
+        if type(expression).__name__ == 'MaterialExpressionScalarParameter'
+        and expression.get_editor_property('parameter_name') == 'SurfaceRoughness')
+    roughness_mix = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionMultiply, 100, -760)
+    unreal.MaterialEditingLibrary.connect_material_expressions(scalar_roughness, '', roughness_mix, 'A')
+    unreal.MaterialEditingLibrary.connect_material_expressions(roughness_sample, 'R', roughness_mix, 'B')
+    unreal.MaterialEditingLibrary.connect_material_property(
+        roughness_mix, '', unreal.MaterialProperty.MP_ROUGHNESS)
+
+unreal.MaterialEditingLibrary.recompile_material(material)
+unreal.EditorAssetLibrary.save_asset(MATERIAL_PATH, only_if_is_dirty=False)
+unreal.log('GOAL53_PAVEMENT_PBR_MAPS_READY normal=SurfaceNormalTexture roughness=SurfaceRoughnessTexture')

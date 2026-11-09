@@ -71,6 +71,8 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> HangarFacadeMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;
     UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> AsphaltNormalTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> AsphaltRoughnessTexture;
     UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;
     UPROPERTY() TObjectPtr<ACesiumGeoreference> Georeference;
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;

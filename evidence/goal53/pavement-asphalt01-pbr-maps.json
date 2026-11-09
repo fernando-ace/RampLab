@@ -1,0 +1,16 @@
+[
+  {
+    "map": "normal-gl",
+    "file": "tools/goal53/assets/pavement/asphalt_01/asphalt_01_nor_gl_1k.exr",
+    "bytes": 2489469,
+    "api_md5": "243b77b8783e4c393e99260382a5b401",
+    "sha256": "0B1763359F94E4B0F03ABFFB4D72AE61E2EBCD8FC846ACFE9FC5B1E2543B562F"
+  },
+  {
+    "map": "roughness",
+    "file": "tools/goal53/assets/pavement/asphalt_01/asphalt_01_rough_1k.jpg",
+    "bytes": 344964,
+    "api_md5": "92ffad35bc543f59ffd9860c53a98214",
+    "sha256": "147891957807BB03CC565C9DAA8A16A4AF7713449A0F475C638F78F833AD0646"
+  }
+]

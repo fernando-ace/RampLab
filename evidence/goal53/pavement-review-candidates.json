@@ -1,0 +1,48 @@
+[
+  {
+    "asset": "asphalt_01",
+    "source_page": "https://polyhaven.com/a/asphalt_01",
+    "license": "CC0",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_diff_1k.jpg",
+    "api_md5": "43c88946c38109d77a24456686a376f9",
+    "bytes": 739513,
+    "local_file": "tools/goal53/assets/pavement/asphalt_01/asphalt_01_diff_1k.jpg",
+    "sha256": "99B6F6BDFBD09279F3F550AC9593336DF541AA2319537566EEB3E737D8512010",
+    "creator": "Dario Barresi (processing), Charlotte Baglioni (photography)",
+    "dimensions_m": [
+      2.08,
+      2.08
+    ],
+    "assessment": "Fine, low-contrast worn asphalt with subtle aggregate; preferred for apron-scale test over the visibly cracked Asphalt 02."
+  },
+  {
+    "asset": "asphalt_07",
+    "source_page": "https://polyhaven.com/a/asphalt_07",
+    "license": "CC0",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_07/asphalt_07_diff_1k.jpg",
+    "api_md5": "b9b53264d0cbb34746baead9aa626028",
+    "bytes": 912821,
+    "local_file": "tools/goal53/assets/pavement-review/asphalt_07/asphalt_07-diff-1k.jpg",
+    "sha256": "AC1DD04834E969F76C63773FD3CE7FBA75727E36ABD4BDDB2FBEB06098E0F810"
+  },
+  {
+    "asset": "clean_asphalt",
+    "source_page": "https://polyhaven.com/a/clean_asphalt",
+    "license": "CC0",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_diff_1k.jpg",
+    "api_md5": "7edccb95cbf72e63889baade8455f9e5",
+    "bytes": 697630,
+    "local_file": "tools/goal53/assets/pavement-review/clean_asphalt/clean_asphalt-diff-1k.jpg",
+    "sha256": "DDF9224E9CFA3EB2998D9097E4CD34BD3630C85E0E6798E5A0A000415A684083"
+  },
+  {
+    "asset": "aerial_asphalt_01",
+    "source_page": "https://polyhaven.com/a/aerial_asphalt_01",
+    "license": "CC0",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_diff_1k.jpg",
+    "api_md5": "b41fc0114556f15fe59b260cf0978b89",
+    "bytes": 635143,
+    "local_file": "tools/goal53/assets/pavement-review/aerial_asphalt_01/aerial_asphalt_01-diff-1k.jpg",
+    "sha256": "28BFD71288B364F825E0FEB750E487410422D80BF3C31D32DA01CAE3BF085B58"
+  }
+]

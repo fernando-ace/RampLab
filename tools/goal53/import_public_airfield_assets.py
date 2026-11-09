@@ -63,7 +63,7 @@ for source_name,asset_name,dest in items:
 if not asset_filter:
  # Import CC0 pavement maps. Normal and scalar maps are marked linear and assigned suitable compression.
  texture_dir=root/'tools/goal53/assets/pavement'
- for asset_id in ['asphalt_02','concrete_floor_01']:
+ for asset_id in ['asphalt_01','asphalt_02','concrete_floor_01']:
   for path in sorted((texture_dir/asset_id).iterdir()):
    if not path.is_file(): continue
    dest='/Game/Goal53/Materials/Pavement/'+asset_id

@@ -168,8 +168,14 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
-        TEXT("/Game/Goal53/Materials/Pavement/asphalt_02/asphalt_02_diff_2k.asphalt_02_diff_2k"));
+        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
     AsphaltTexture = Asphalt.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> AsphaltNormal(
+        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_nor_gl_1k.asphalt_01_nor_gl_1k"));
+    AsphaltNormalTexture = AsphaltNormal.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> AsphaltRoughness(
+        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_rough_1k.asphalt_01_rough_1k"));
+    AsphaltRoughnessTexture = AsphaltRoughness.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass_Field.T_AirportGrass_Field"));
     GrassTexture = Grass.Object;
 }
@@ -338,6 +344,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
+        if (Texture == AsphaltTexture) {
+            Material->SetTextureParameterValue(TEXT("SurfaceNormalTexture"), AsphaltNormalTexture);
+            Material->SetTextureParameterValue(TEXT("SurfaceRoughnessTexture"), AsphaltRoughnessTexture);
+        }
         // The public CC0 Asphalt 02 tile is authored at about 2.1 m. Match
         // that world scale so its aggregate and cracks stay at pavement scale.
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
