@@ -4,7 +4,20 @@
   "status": "HUMAN_ASSET_ACTION_REQUIRED",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
-  "head_at_gate": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
+  "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
+  "asset_search_update": {
+    "source_review": "evidence/goal53/flightgear-vehicle-candidates.json",
+    "review_image": "evidence/goal53/flightgear-vehicle-candidates.png",
+    "source_repository_commit": "f889898187cabb1dfbebc28d29382f15a4d39d06",
+    "source_license": "GPL-2.0",
+    "reviewed_candidates": [
+      "FlightGear Douglas pushback, 19,119 triangles, dated texture treatment",
+      "FlightGear Forklift pushback, 22,638 triangles, compact old tow tractor",
+      "FlightGear Military pushback, 20,755 triangles, military styling",
+      "FlightGear Hoskosh TI-1500, 484 triangles, coarse airport rescue truck"
+    ],
+    "disposition": "Publicly licensed, but insufficient for the production baggage tractor and linked-cart gate; not imported into Unreal."
+  },
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario_changed": false,
@@ -15,7 +28,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
-    "reason": "The Cesium and aircraft import blockers are resolved; ten packaged views were reviewed. Public CC0 architectural/environment and pavement assets improve coverage, but the acquired stylized 1k-triangle baggage tug/cart fail the close-view quality gate. Other no-account permissive public candidates reviewed were also low-detail or unclear. Final runtime is below the 45 FPS floor in one sample (44.9).",
+    "reason": "The Cesium and aircraft import blockers are resolved; ten packaged views were reviewed. Public CC0 architectural/environment and pavement assets improve coverage, but the acquired stylized 1k-triangle baggage tug/cart fail the close-view quality gate. Expanded FlightGear GPL-2.0 review found additional older pushback models and a 484-triangle rescue truck, still no production baggage tractor/cart fleet. Other public no-account candidates reviewed were low-detail or unclear. Final runtime is below the 45 FPS floor in one sample (44.9).",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -1116,6 +1129,9 @@
       "credible tug/service vehicle",
       "licensed/redistributable game-ready PBR assets"
     ],
+    "minimum_specific_human_action": "Place an already-owned or independently acquired production-quality baggage tractor and linked-cart source set, its attribution, and complete license text in this worktree. No marketplace, account, installation method, or particular vendor is required.",
+    "can_resume_immediately_after_action": true,
+    "goal_status": "INCOMPLETE; packaged screenshot acceptance gate not met",
     "purchase_or_license_acceptance_by_agent": false,
     "resume_worktree": "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab",
     "resume_branch": "goal53-asset-first-production-visuals"

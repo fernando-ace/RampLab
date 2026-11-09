@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-09",
+  "source": {
+    "repository": "https://gitlab.com/flightgear/fgdata",
+    "tree": "Models/Airport/Pushback and Models/Airport/Vehicle",
+    "branch": "next",
+    "commit": "f889898187cabb1dfbebc28d29382f15a4d39d06",
+    "license": "GPL-2.0",
+    "license_file": "tools/goal53/assets/flightgear-vehicle-review/LICENSE.md",
+    "copyright_attribution": "The upstream pushback XML wrappers attribute the truck models and artwork to XPGoodWay Team; the attribution is retained in the local README.",
+    "retrieval": "Direct public raw-file downloads; no account or terms acceptance."
+  },
+  "conversion": {
+    "tool": "Blender 5.2.3",
+    "converter": "tools/goal53/convert_ac3d_candidate.py",
+    "review_script": "tools/goal53/review_flightgear_vehicle_candidates.py",
+    "review_image": "evidence/goal53/flightgear-vehicle-candidates.png",
+    "review_image_sha256": "AC8ED88404B06141691E2B5F14E69F796A485A7CFE6CAD6D63C04CEE39FD8E7A",
+    "runtime_project_import": false
+  },
+  "candidates": [
+    {
+      "name": "Douglas pushback",
+      "upstream_files": ["Models/Airport/Pushback/Douglas.ac", "Models/Airport/Pushback/Douglas.png"],
+      "converted_review": "tools/goal53/assets/flightgear-vehicle-review/Pushback-Douglas.glb",
+      "triangles": 19119,
+      "dimensions_m_xyz": [7.669, 4.165, 2.415],
+      "sha256": {
+        "source_ac": "65D512F0BD4A4DB46E92AEB39FF19DE83C650CAC470B388B007CD2069884DFCB",
+        "texture_png": "A6A7C4CBCF552DCFDC7674E848BEFF58DC2B00020A10702D9DE615F518ECF953",
+        "converted_glb": "42E71256E5A0E4DEA30B0D06669B753803F03E28530AF13F78DCED1AB7AB0315"
+      },
+      "assessment": "Recognizable towbar pushback shape with dated, uneven texture presentation; not a baggage tractor/cart fleet."
+    },
+    {
+      "name": "Forklift pushback",
+      "upstream_files": ["Models/Airport/Pushback/Forklift.ac", "Models/Airport/Pushback/Forklift.png"],
+      "converted_review": "tools/goal53/assets/flightgear-vehicle-review/Pushback-Forklift.glb",
+      "triangles": 22638,
+      "dimensions_m_xyz": [4.844, 1.394, 2.211],
+      "sha256": {
+        "source_ac": "573623BEA74F487513F861699EA90689F316345ABA6503A2E59D11C006B38456",
+        "texture_png": "69ABAB4DD2789D12540B73B5AB81FF4CA34443D115DB1AA0CD95642347386329",
+        "converted_glb": "D2A0FEDFBBC17AEBA170441A8E512F36E5BD8570056483B889CDD3317E2CA638"
+      },
+      "assessment": "Recognizable compact tow tractor, but older low-detail appearance and no linked baggage cart train."
+    },
+    {
+      "name": "Military pushback",
+      "upstream_files": ["Models/Airport/Pushback/Military.ac", "Models/Airport/Pushback/Military.png"],
+      "converted_review": "tools/goal53/assets/flightgear-vehicle-review/Pushback-Military.glb",
+      "triangles": 20755,
+      "dimensions_m_xyz": [11.078, 2.123, 2.95],
+      "sha256": {
+        "source_ac": "3E08D0800D3ABF6437BA1CDA23DE6B4FE82139D176961255059D8784CB3DC2A3",
+        "texture_png": "5AEE881AD29811DC0FD3953AB486D3BF5A018B976B63BDF097F34C0AC902C7F6",
+        "converted_glb": "5385A57A8E137B92EA426905B291D9B33CCF9B28CD528EC7012DBF0C4705F517"
+      },
+      "assessment": "Military-styled tow vehicle with dated textures; inappropriate as a general commercial baggage tractor."
+    },
+    {
+      "name": "Hoskosh TI-1500 airport rescue truck",
+      "upstream_files": ["Models/Airport/Vehicle/hoskosh-ti-1500.ac", "Models/Airport/Vehicle/hoskosh-ti-1500.png"],
+      "converted_review": "tools/goal53/assets/flightgear-vehicle-review/Vehicle-Hoskosh.glb",
+      "triangles": 484,
+      "dimensions_m_xyz": [9.298, 2.923, 3.586],
+      "sha256": {
+        "source_ac": "58502632D2F19409CD8E25951987F8D555C7F09CA56850D8EAC7F1DD6414A714",
+        "texture_png": "A0C6690E02E24EED21CE80CCFAEBB41CB890CCF1682CBC0DC323E87B65FE1A34",
+        "converted_glb": "DC88FA8966D8EE98E64305FD0150771D7A4D7C4F931BE21BF1B21D4392C8462E"
+      },
+      "assessment": "Very coarse airport rescue truck. It does not visually qualify as a close-view service vehicle and is not a represented simulator class."
+    }
+  ],
+  "disposition": {
+    "public_license_clear": true,
+    "sufficient_for_goal53_gse_visual_gate": false,
+    "reason": "The higher-triangle pushback models are aged tow vehicles rather than a modern baggage tractor/cart fleet; the only airport rescue vehicle is 484 triangles. The set does not meet the packaged close-view GSE quality gate.",
+    "integrated_into_project": false,
+    "purchase_account_or_license_acceptance": false,
+    "goal53_visual_gate": "NOT_MET"
+  }
+}
