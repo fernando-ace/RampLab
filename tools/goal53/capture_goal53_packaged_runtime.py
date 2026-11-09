@@ -6,7 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_IMAGES = ROOT / "evidence" / "goal53" / "after"
 OUTPUT_LOGS = ROOT / "evidence" / "goal53" / "runtime"
-GAME = Path(os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE", ""))
+GAME_REQUEST = Path(os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE", ""))
+# Unreal's staged root executable is a launcher that starts the real game child.
+# Launch the packaged binary directly so capture cleanup terminates the process
+# that owns the viewport and stops it from appending to evidence logs afterward.
+GAME_BINARY = GAME_REQUEST.parent / GAME_REQUEST.stem / "Binaries" / "Win64" / GAME_REQUEST.name
+GAME = GAME_BINARY if GAME_BINARY.is_file() else GAME_REQUEST
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False),

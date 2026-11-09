@@ -10,6 +10,7 @@ items=[
  ('flightgear-gpl2-catering-truck','SM_GPL2CateringTruck','/Game/Goal53/GSE'),
  ('flightgear-gpl2-baggage-cart-train','SM_GPL2BaggageCartTrain','/Game/Goal53/GSE'),
  ('3dassets-narrow-body-twinjet-airliner','SM_CC0NarrowBodyAirliner','/Game/Goal53/Aircraft'),
+ ('amvlab-a320-with-cc0-gear','SM_AmvlabA320WithCC0Gear','/Game/Goal53/Aircraft'),
  ('aircraft-hangar-innerscene-cc0','SM_CC0AircraftHangar','/Game/Goal53/Environment'),
  ('innerscene-airport-terminal','SM_CC0AirportTerminal','/Game/Goal53/Environment'),
  ('modular_chainlink_fence','SM_CC0ModularChainlinkFence','/Game/Goal53/Environment'),
@@ -61,6 +62,40 @@ for source_name,asset_name,dest in items:
  asset_path=dest+'/'+asset_name
  mesh=unreal.EditorAssetLibrary.load_asset(asset_path)
  if not mesh: raise RuntimeError('Static mesh import failed: '+asset_path)
+ if source_name=='amvlab-a320-with-cc0-gear':
+  texture_source=root/'Intermediate/goal53-static-fbx/amvlab-a320-textures/UV_1KLM_random01_no_logo.png'
+  texture_dest='/Game/Goal53/Aircraft'
+  texture_task=unreal.AssetImportTask()
+  texture_task.set_editor_property('filename',str(texture_source))
+  texture_task.set_editor_property('destination_path',texture_dest)
+  texture_task.set_editor_property('destination_name','T_AmvlabA320NoLogo')
+  texture_task.set_editor_property('automated',True)
+  texture_task.set_editor_property('replace_existing',True)
+  texture_task.set_editor_property('save',True)
+  unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([texture_task])
+  texture=unreal.EditorAssetLibrary.load_asset(texture_dest+'/T_AmvlabA320NoLogo')
+  if not texture: raise RuntimeError('CC-BY A320 livery texture import failed')
+  material_path='/Game/Goal53/Aircraft/M_AmvlabA320Livery'
+  material=unreal.EditorAssetLibrary.load_asset(material_path)
+  if not material:
+   material=unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+    'M_AmvlabA320Livery','/Game/Goal53/Aircraft',unreal.Material,unreal.MaterialFactoryNew())
+  if not material: raise RuntimeError('CC-BY A320 material creation failed')
+  texture_sample=unreal.MaterialEditingLibrary.create_material_expression(
+   material,unreal.MaterialExpressionTextureSample,-360,0)
+  texture_sample.set_editor_property('texture',texture)
+  unreal.MaterialEditingLibrary.connect_material_property(
+   texture_sample,'RGB',unreal.MaterialProperty.MP_BASE_COLOR)
+  roughness=unreal.MaterialEditingLibrary.create_material_expression(
+   material,unreal.MaterialExpressionConstant,-360,180)
+  roughness.set_editor_property('r',0.43)
+  unreal.MaterialEditingLibrary.connect_material_property(
+   roughness,'',unreal.MaterialProperty.MP_ROUGHNESS)
+  unreal.MaterialEditingLibrary.recompile_material(material)
+  mesh.set_material(0,material)
+  unreal.EditorAssetLibrary.save_asset(material_path,only_if_is_dirty=False)
+  unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
+  unreal.log('GOAL53_AMV_A320_LIVERY_BOUND '+json.dumps({'mesh':asset_path,'material':material_path,'texture':texture_dest+'/T_AmvlabA320NoLogo'}))
  bounds=mesh.get_bounds()
  mats=mesh.get_editor_property('static_materials')
  results.append({'asset':asset_path,'slots':len(mats),'extent_cm':str(bounds.box_extent),'source_bytes':source.stat().st_size})

@@ -1,0 +1,29 @@
+{
+  "asset": "AMVLab logo-free A320 with detailed CC0 undercarriage",
+  "upstream": "https://github.com/amvlab/aircraft-models",
+  "license": "CC BY 4.0 for A320; CC0 1.0 for reused undercarriage",
+  "attribution": "A320_nologo by amvlab, CC BY 4.0; changes made. Landing gear from 3DAssets.dev CC0 narrow-body airliner.",
+  "source_a320_sha256": "08CC60CAAFE3D0937F3E12E72C28BCB96DFDB39763AC124BCD4DA8ADAEA11AB9",
+  "source_gear_sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
+  "source_dimensions_m": [
+    37.6814,
+    35.4787,
+    11.3221
+  ],
+  "conversion": "Blender 5.2.3; remove stray 2m cube, rotate the A320 to the project aircraft convention, center in plan, place its body above ground, combine the CC0 nose/main gear, embed the extracted livery image in FBX.",
+  "fbx_sha256": "271B1B15D62BE779B1B5B88FB53AACAB99B5DCA6B79A17BFF3771BAF7FDA7D0B",
+  "texture_sha256": "F331DF7AB669AD9299BD13EFBF63E03B588A7CBF127FAF54ED9507703C876462",
+  "unreal_assets": {
+    "unreal/RampLabViewer/Content/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.uasset": "1185929D0832061AB731790C6CF6C25EC167A53ADC68B0108CF230FD94105310",
+    "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery.uasset": "D3994D8F1082658DF4818727CE8BE1005AC034B8569D6AA62CB9392F5DC313FC",
+    "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320NoLogo.uasset": "28D70B308B5A8071696B8BA21911AD8CACB87C98FEFEC93EC31A1D8255FD5CF9"
+  },
+  "static_mesh_asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+  "material": "/Game/Goal53/Aircraft/M_AmvlabA320Livery",
+  "texture": "/Game/Goal53/Aircraft/T_AmvlabA320NoLogo",
+  "import_log": "evidence/goal53/import-amvlab-a320-cc0-gear-final.log",
+  "editor_build_log": "evidence/goal53/build-amvlab-a320-editor.log",
+  "blender_review": "evidence/goal53/candidates/amvlab-a320-cc0-gear-fbx-review.png",
+  "disposition": "Integrated as a deterministic viewer-only variant on aircraft IDs with even parity; packaged-runtime acceptance review pending. Simulator identities and behavior are unchanged.",
+  "capture_limitations": "The Blender review is an offline source review, not packaged-runtime visual acceptance."
+}

@@ -118,6 +118,8 @@ ARampLabWorldActor::ARampLabWorldActor()
     SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner.SM_CC0NarrowBodyAirliner"));
     RegionalAircraftMesh = RegionalJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> AmvlabA320(TEXT("/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.SM_AmvlabA320WithCC0Gear"));
+    AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
@@ -373,15 +375,21 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
 
     for (const auto& Aircraft : Snapshot.aircraft) {
         if (AircraftActors.Contains(Aircraft.id.value())) continue;
-        const bool bHasRegionalModel = RegionalAircraftMesh != nullptr;
+        // Deterministic, viewer-only livery variety for otherwise repeated narrow-body airframes.
+        const bool bUseAmvlabVariant = AmvlabA320WithCc0GearMesh != nullptr
+            && (Aircraft.id.value() % 2U == 0U);
+        const bool bHasRegionalModel = RegionalAircraftMesh != nullptr || bUseAmvlabVariant;
+        UStaticMesh* SelectedAircraftMesh = bUseAmvlabVariant
+            ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
-            bHasRegionalModel ? RegionalAircraftMesh.Get() : SphereMesh.Get());
+            bHasRegionalModel ? SelectedAircraftMesh : SphereMesh.Get());
         Actor->SetActorScale3D(bHasRegionalModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
-        if (bHasRegionalModel && RegionalAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+        if (bHasRegionalModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
             Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        if (bHasRegionalModel && RegionalAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
-            const auto& Slots = RegionalAircraftMesh->GetStaticMaterials();
+        if (!bUseAmvlabVariant && bHasRegionalModel
+            && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
+            const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
             for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
                 const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
                 UMaterialInstanceDynamic* SlotMaterial = SlotName.Contains(TEXT("Glass")) ? AircraftGlassMaterial
@@ -391,7 +399,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                         ? AircraftGearMaterial : AircraftMaterial;
                 Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
             }
-        } else {
+        } else if (!bUseAmvlabVariant) {
             Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         }
         AircraftActors.Add(Aircraft.id.value(), Actor);

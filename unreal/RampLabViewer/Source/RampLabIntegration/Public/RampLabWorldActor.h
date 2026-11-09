@@ -57,6 +57,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> ConeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RegionalAircraftMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> AmvlabA320WithCc0GearMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> FuelServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartMesh;
