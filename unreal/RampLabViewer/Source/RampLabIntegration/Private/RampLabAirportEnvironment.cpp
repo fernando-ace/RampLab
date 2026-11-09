@@ -167,7 +167,8 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     HangarFacadeMaterial = HangarFacade.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
     ConcreteTexture = Concrete.Object;
-    static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(TEXT("/Game/RampLab/Textures/T_AirportAsphalt.T_AirportAsphalt"));
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
+        TEXT("/Game/Goal53/Materials/Pavement/asphalt_02/asphalt_02_diff_2k.asphalt_02_diff_2k"));
     AsphaltTexture = Asphalt.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass_Field.T_AirportGrass_Field"));
     GrassTexture = Grass.Object;
@@ -337,10 +338,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
-        // Procedural airport footprints use unit-cube UVs. Map pavement from
-        // world position to avoid stretching a single texel set over each
-        // large runway/apron footprint.
-        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.001f);
+        // The public CC0 Asphalt 02 tile is authored at about 2.1 m. Match
+        // that world scale so its aggregate and cracks stay at pavement scale.
+        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
         return Material;
     };
     auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),
