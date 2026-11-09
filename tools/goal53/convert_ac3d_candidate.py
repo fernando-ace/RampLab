@@ -2,18 +2,31 @@
 import bpy
 import re
 import sys
+import xml.etree.ElementTree as ET
 from math import radians
 from pathlib import Path
 
 args = sys.argv[sys.argv.index("--") + 1 :]
-if len(args) not in (3, 4):
-    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx> [rotate-x-90]")
+if len(args) < 3:
+    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx> [rotate-x-90] [--texture-map-xml file.xml]")
 source, texture_path, output = map(lambda value: Path(value).resolve(), args[:3])
-rotate_x_90 = len(args) == 4 and args[3] == "rotate-x-90"
-if len(args) == 4 and not rotate_x_90:
-    raise SystemExit("The optional orientation must be rotate-x-90")
+rotate_x_90 = "rotate-x-90" in args[3:]
+texture_map_xml = None
+if "--texture-map-xml" in args[3:]:
+    map_index = args.index("--texture-map-xml", 3)
+    texture_map_xml = Path(args[map_index + 1]).resolve()
 if rotate_x_90 and output.suffix.lower() != ".fbx":
     raise SystemExit("rotate-x-90 is only supported for FBX coordinate conversion")
+texture_overrides = {}
+if texture_map_xml is not None:
+    for animation in ET.parse(texture_map_xml).iter("animation"):
+        if animation.findtext("type") != "material":
+            continue
+        texture_name = animation.findtext("texture")
+        if texture_name:
+            for object_name in animation.findall("object-name"):
+                if object_name.text:
+                    texture_overrides[object_name.text] = texture_name
 lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
 
 bpy.ops.object.select_all(action="SELECT")
@@ -73,6 +86,7 @@ while index < len(lines):
         elif line.startswith("texture "):
             texture_name = line.split('"', 2)[1]
         index += 1
+    texture_name = texture_overrides.get(name, texture_name)
     if index >= len(lines):
         raise ValueError(f"{name}: missing numvert")
     vertex_count = int(lines[index].split()[1]); index += 1

@@ -1,0 +1,7 @@
+[2026.11.09-15.08.00:595][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/Intermediate/goal53-static-fbx/flightgear-gpl2-catering-truck.fbx]
+[2026.11.09-15.08.00:788][  0]LogStaticMesh: Display: Building static mesh SM_GPL2CateringTruck (Required Memory Estimate: 20.526464 MB)...
+[2026.11.09-15.08.00:961][  0]LogStaticMesh: Display: SM_GPL2CateringTruck has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.11.09-15.08.01:047][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/Ferna/.code...te/goal53-static-fbx/flightgear-gpl2-catering-truck.fbx]
+[2026.11.09-15.08.01:097][  0]LogPython: GOAL53_ASSET_IMPORTED {"asset": "/Game/Goal53/GSE/SM_GPL2CateringTruck", "slots": 5, "extent_cm": "<Struct 'Vector' (0x0000020D60FB5418) {x: 168.462952, y: 499.099518, z: 240.757999}>", "source_bytes": 2574156}
+[2026.11.09-15.08.01:097][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.11.09-15.08.01:097][  0]LogInit: Display: Success - 0 error(s), 1 warning(s)

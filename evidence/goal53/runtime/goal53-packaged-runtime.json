@@ -1,27 +1,9 @@
 {
-  "source_commit": "2bbe83a52c087755d125cda6f1c8e09c1f674e3c",
+  "source_commit": "07cffd44a64c3bac70746fd85cac0498bd237c89",
   "runtime": "packaged Win64 Development game",
   "requested_resolution": "1920x1200",
   "packaged_executable": "unreal/RampLabViewer/Intermediate/goal53-packaged-runtime/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
   "views": [
-    {
-      "id": "apron-operation-color-only",
-      "camera": "Apron",
-      "mode": "presentation",
-      "image": "evidence/goal53/after/goal53-asphalt-coloronly-fcfa0ef-apron-operation.png",
-      "image_sha256": "FFDEEA8AA758A774639DB4E9F9B65A7C2259DE47422A737945B41E6F271A3AE6",
-      "resolution": "1280x800",
-      "runtime_log": "evidence/goal53/runtime/goal53-asphalt-coloronly-fcfa0ef-apron-operation.log",
-      "runtime_log_sha256": "36D041AA8536BE949C87BA1A1890ED082523521F0BF9E4068E2785BBE645BA5C",
-      "simulation_state_captured": true,
-      "fps_samples_observed": [
-        61.9
-      ],
-      "frames_over_500ms_samples": [
-        0
-      ],
-      "source_commit": "fcfa0ef060a5640f305980683bcea49872d9dee7"
-    },
     {
       "id": "airport-overview",
       "camera": "Airport Overview",
@@ -152,6 +134,42 @@
       "source_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60"
     },
     {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "source_commit": "dacbff6dea61baa7fe3d3ab4006aed20559c2296",
+      "image": "evidence/goal53/after/goal53-gpl3fuel-dacbff6-gse-fuel-truck-active.png",
+      "image_sha256": "CBCABDB089213687365D95B13A352D1F14D4594D82CD3E0F906E79DE1BFF68FA",
+      "resolution": "1280x800",
+      "runtime_log": "evidence/goal53/runtime/goal53-gpl3fuel-dacbff6-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "E968BE05260198605D1FDDA95B258E303F466D3D6777F9E07A4CADA9AF6C7BAD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "source_commit": "07cffd44a64c3bac70746fd85cac0498bd237c89",
+      "image": "evidence/goal53/after/goal53-fuel-side-07cffd4-gse-fuel-truck-follow-side.png",
+      "image_sha256": "4F93B05BB8C06E0691E367779AFE55FDD85C44D887307D5C299B05FB55F93726",
+      "resolution": "1280x800",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-side-07cffd4-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "B9DEAB54D383CFDFBC5D5110CAA55C8E1949264BAF082605111B89B8184B4B03",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
       "id": "cinematic-hero",
       "camera": "Cinematic",
       "mode": "presentation",
@@ -204,6 +222,24 @@
         0
       ],
       "source_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60"
+    },
+    {
+      "id": "apron-operation-color-only",
+      "camera": "Apron",
+      "mode": "presentation",
+      "image": "evidence/goal53/after/goal53-asphalt-coloronly-fcfa0ef-apron-operation.png",
+      "image_sha256": "FFDEEA8AA758A774639DB4E9F9B65A7C2259DE47422A737945B41E6F271A3AE6",
+      "resolution": "1280x800",
+      "runtime_log": "evidence/goal53/runtime/goal53-asphalt-coloronly-fcfa0ef-apron-operation.log",
+      "runtime_log_sha256": "36D041AA8536BE949C87BA1A1890ED082523521F0BF9E4068E2785BBE645BA5C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "source_commit": "fcfa0ef060a5640f305980683bcea49872d9dee7"
     }
   ]
 }

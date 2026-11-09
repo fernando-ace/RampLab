@@ -7,6 +7,7 @@ fbx=root/'Intermediate/goal53-static-fbx'
 items=[
  ('flightgear-goldhofert-pushback-tug-static','SM_GPL2GoldhofertPushback','/Game/Goal53/GSE'),
  ('flightgear-gpl3-volvo-fuel-truck','SM_GPL3VolvoFuelTruck','/Game/Goal53/GSE'),
+ ('flightgear-gpl2-catering-truck','SM_GPL2CateringTruck','/Game/Goal53/GSE'),
  ('3dassets-narrow-body-twinjet-airliner','SM_CC0NarrowBodyAirliner','/Game/Goal53/Aircraft'),
  ('aircraft-hangar-innerscene-cc0','SM_CC0AircraftHangar','/Game/Goal53/Environment'),
  ('innerscene-airport-terminal','SM_CC0AirportTerminal','/Game/Goal53/Environment'),

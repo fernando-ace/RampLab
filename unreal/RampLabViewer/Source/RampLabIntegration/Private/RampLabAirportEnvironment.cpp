@@ -153,6 +153,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2GoldhofertPushback(
         TEXT("/Game/Goal53/GSE/SM_GPL2GoldhofertPushback.SM_GPL2GoldhofertPushback"));
     Gpl2GoldhofertPushbackMesh = Gpl2GoldhofertPushback.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2CateringTruck(
+        TEXT("/Game/Goal53/GSE/SM_GPL2CateringTruck.SM_GPL2CateringTruck"));
+    Gpl2CateringTruckMesh = Gpl2CateringTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
@@ -1075,9 +1078,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
                                 ToLocal({Center.X + 26.0, DepotMinY + 12.0}, 78.0), FVector::OneVector, 90.0f, 180.0f);
                         }
+                        if (Gpl2CateringTruckMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,
+                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}, 74.0), FVector::OneVector);
+                        }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s area=%s static=true collision=false"),
+                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s area=%s static=true collision=false"),
                             Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
+                            Gpl2CateringTruckMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             *Id);
                     }
                     if (Area.kind == "fuel_staging") {
