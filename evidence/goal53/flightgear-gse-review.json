@@ -1,0 +1,46 @@
+{
+  "reviewed_utc_date": "2026-11-09",
+  "upstream_repository": "https://github.com/FGDATA/fgdata",
+  "upstream_revision": "e41d83b90f80b88b28a2027aa9caa6e02ae0d64a",
+  "upstream_license": "GPL-2.0",
+  "upstream_git_blob_shas": {
+    "Goldhofert.ac": "5676ffcba2bf416220dbf095b74f7dbcd330379d",
+    "Goldhofert.png": "ac529fd4076af9ce5f406c6ec75f9aaf7b1077b4",
+    "Goldhofert.xml": "bf4945656b385bf59b37e046a7992699a8adadec",
+    "Goldhofert-warning-light.ac": "677d563e7aba2b130d9e740b986c953a0ef05aeb",
+    "Goldhofert-warning-light.xml": "f5f386e343f090a40ad1dddbeffbcc1310955216",
+    "Goldhofert-lights.png": "d252f77ed5f8601ee557a8dfff7ddcf75a4dc326"
+  },
+  "local_source_adjustments": "Trailing whitespace and the final blank line were normalized in the two XML metadata files to satisfy repository diff hygiene; model and texture source files are unchanged.",
+  "attribution": "Goldhofert.xml credits the truck model and artwork to XPGoodWay Team",
+  "candidate": {
+    "name": "Goldhofer pushback tug",
+    "source_directory": "tools/goal53/assets/flightgear-gse-review",
+    "source_files": [
+      "Goldhofert.ac",
+      "Goldhofert.png",
+      "Goldhofert.xml",
+      "Goldhofert-warning-light.ac",
+      "Goldhofert-warning-light.xml",
+      "Goldhofert-lights.png",
+      "COPYING"
+    ],
+    "review_conversion": "Goldhofert.glb",
+    "review_render": "evidence/goal53/candidates/flightgear-goldhofert-review.png",
+    "review_sha256": "5C683378EF393A2CD6EF127E16AD001886B4F06EE8263453629A85CD98FB7890",
+    "triangles": 21932,
+    "bounds_m": [9.092, 3.567, 2.294],
+    "visual_assessment": "Textured and recognizable towbarless pushback tug with cab, wheels, warning markings, towing forks and readable surface detail. Suitable for static tug dressing after Unreal import review; not a baggage tractor or cart train.",
+    "static_conversion_limit": "The GLB review conversion contains the main AC3D mesh only. Separate animated warning-light submodels are preserved as source but not merged into the static conversion.",
+    "use_conditions": "Keep the GPL-2.0 license, upstream source, and XPGoodWay Team attribution together with any converted derivative distributed in the project."
+  },
+  "comparison": {
+    "cc0_baggage_tug_triangles": 1240,
+    "cc0_baggage_tug_review": "evidence/goal53/candidates/cc0-baggage-tug-detail-review.png",
+    "cc0_baggage_cart_triangles": 948,
+    "cc0_baggage_cart_review": "evidence/goal53/candidates/cc0-baggage-cart-detail-review.png",
+    "assessment": "The CC0 baggage assets are clearly stylized, near-box forms and remain insufficient for the requested close-view GSE gate. The GPL-2.0 tug improves only the tug category; no baggage tractor/cart replacement was found in the FlightGear model inventory."
+  },
+  "flightgear_inventory_result": "The public FGDATA model tree contains multiple pushback/tow vehicles and fuel/airport vehicle assets, but the searched tree contained no baggage tractor or luggage cart model. FlightGear's shared model license is GPL-2.0 rather than the preferred CC0/CC-BY permissive grants.",
+  "cesium_and_aircraft_status": "CesiumForUnreal 2.29.1 is present in the Goal 53 plugin directory; the CC0 aircraft is already converted and imported as a static mesh."
+}
