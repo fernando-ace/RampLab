@@ -1,0 +1,68 @@
+[
+  {
+    "asset_id": "asphalt_02",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "Diffuse",
+    "file": "tools/goal53/assets/pavement/asphalt_02/asphalt_02_diff_2k.jpg",
+    "bytes": 3075676,
+    "md5": "336af399fd98a39ab986d8b3bf73b4ff",
+    "sha256": "28F5BA8690553F192C0E5E1A5FF40F34765B4B93F4CC7059B1A3E9C795B6C28C"
+  },
+  {
+    "asset_id": "asphalt_02",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "nor_gl",
+    "file": "tools/goal53/assets/pavement/asphalt_02/asphalt_02_nor_gl_2k.exr",
+    "bytes": 9624239,
+    "md5": "c11ce366ca9f3cbe661364b9e248f068",
+    "sha256": "A1066A2CC063967F09836C664BEEE285176B46C7CFC4CB17E5AA192D711A0858"
+  },
+  {
+    "asset_id": "asphalt_02",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "Rough",
+    "file": "tools/goal53/assets/pavement/asphalt_02/asphalt_02_rough_2k.jpg",
+    "bytes": 2230457,
+    "md5": "6fe669ab38640ef2009d6a28d1ad5ee9",
+    "sha256": "B9A516B61B7040A9245AC206642D5F767AD9589A0169C4A1668221429E8A998C"
+  },
+  {
+    "asset_id": "concrete_floor_01",
+    "source": "https://polyhaven.com/a/concrete_floor_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "Diffuse",
+    "file": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_diff_2k.jpg",
+    "bytes": 2967720,
+    "md5": "bde1be20188bbec1d3970f37ee210ca1",
+    "sha256": "CA24C52DABAE67EF49093F91D8F9B9E5328A3B9FCB1327742FF6181EE542E017"
+  },
+  {
+    "asset_id": "concrete_floor_01",
+    "source": "https://polyhaven.com/a/concrete_floor_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "nor_gl",
+    "file": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_nor_gl_2k.exr",
+    "bytes": 7786531,
+    "md5": "1cb819008b90948eae23a4221ae2a7ed",
+    "sha256": "F23B30A7B234DCC6A9CF9FAA3C994FB1B13317EB87DD7C8C121A97342C960BF3"
+  },
+  {
+    "asset_id": "concrete_floor_01",
+    "source": "https://polyhaven.com/a/concrete_floor_01",
+    "license": "CC0 1.0",
+    "resolution": "2k",
+    "map": "Rough",
+    "file": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_rough_2k.jpg",
+    "bytes": 1488360,
+    "md5": "3e7d67a2c5444140a30570e93eb23bd3",
+    "sha256": "E66FA941D6DAA33BA334C853BF126C85F1D77E7B72778073237E4EF8C7C97774"
+  }
+]
