@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "goal": "RampLab Goal 53 asset-first production visual overhaul",
-  "status": "IN_PROGRESS",
+  "status": "HUMAN_ASSET_ACTION_REQUIRED",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
-  "head_at_gate": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
+  "head_at_gate": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
   "scenario_changed": false,
@@ -14,8 +14,8 @@
   "asset_gate": {
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
-    "disposition": "IN_PROGRESS",
-    "reason": "Public CC0 aircraft, terminal, hangar, GSE candidates, environment assets, pavement textures, and signage have been acquired and target-imported. Runtime target build, package captures, production GSE quality, and visual acceptance remain open.",
+    "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
+    "reason": "The Cesium and aircraft import blockers are resolved; ten packaged views were reviewed. Public CC0 architectural/environment and pavement assets improve coverage, but the acquired stylized 1k-triangle baggage tug/cart fail the close-view quality gate. Other no-account permissive public candidates reviewed were also low-detail or unclear. Final runtime is below the 45 FPS floor in one sample (44.9).",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -961,6 +961,24 @@
       ],
       "classification": "REJECTED_PAID_FALLBACK",
       "license_and_price": "Publisher requires purchase at or above $29.99. Explicit license terms do not override user instruction not to purchase. No account or transaction performed."
+    },
+    {
+      "name": "Asphalt Floor",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/asphalt_floor",
+      "license": "CC0 1.0",
+      "resolution": "2K diffuse JPG",
+      "source_file": "tools/goal53/assets/pavement/asphalt_floor/asphalt_floor_diff_2k.jpg",
+      "sha256": "BDBA2751C9E6EA3B9822438AD60B638F53BF1DE7743AC8F396C2D9F19E8B0916",
+      "classification": "PUBLIC_CC0_CANDIDATE_NOT_INTEGRATED",
+      "assessment": "Source preview has coarse visible aggregate and does not address the missing GSE category; retained only as reviewed candidate."
+    },
+    {
+      "name": "Airport Fuel Truck",
+      "creator": "Tim K. via 3D Warehouse",
+      "url": "https://embed-3dwarehouse-classic.sketchup.com/model/c433aa2ae94de36e92dd8154d7e0933a/Airport-Fuel-Truck",
+      "classification": "EXCLUDED_TERMS_ACCEPTANCE_REQUIRED",
+      "assessment": "Listing reports 33,057 polygons and 37 materials, but access/use is governed by 3D Warehouse terms. Not downloaded because doing so would require accepting terms on the user behalf."
     }
   ],
   "fab_license_reference": {
@@ -968,9 +986,9 @@
     "note": "Official Fab Standard License summary permits modification/incorporation and project distribution with the asset included, prohibits standalone redistribution, and says credit is not required under that license. This does not prove a particular listing is currently licensed under that option; human must confirm selected terms."
   },
   "asset_import_probe": {
-    "status": "SOURCE_CONVERSION_READY_TARGET_IMPORT_PENDING",
+    "status": "TARGET_STATIC_MESH_IMPORT_SUCCEEDED",
     "engine": "Unreal Engine 5.8.3",
-    "target_project_import": "PENDING_PLUGIN_BUILD_AND_EDITOR_PYTHON_IMPORT",
+    "target_project_import": "Succeeded in the Goal53 project after recovering CesiumForUnreal 2.29.1; converted aircraft imported as UStaticMesh.",
     "isolated_import": "GLB parsed in temporary no-Cesium project; default Interchange created a SkeletalMesh hierarchy and animation assets rather than the single UStaticMesh used by the current RampLab actor",
     "static_mesh_options_attempted": "InterchangeGenericAssetsPipeline static-mesh settings passed through AssetImportTask; importer continued producing SkeletalMesh outputs",
     "blender_fbx_conversion_probe": {
@@ -983,10 +1001,10 @@
         39.3859863,
         10.1225941
       ],
-      "isolated_unreal_import": "UE 5.8.3 previously imported the same conversion route as UStaticMesh with one LOD and 11 material slots; target project import pending"
+      "isolated_unreal_import": "Target project imported one UStaticMesh with 11 material slots."
     },
-    "visual_gate": "NOT_ASSESSED_IN_GOAL53_PACKAGED_RUNTIME",
-    "next_step": "Finish the target UE build with restored Cesium, import and visually inspect candidate assets, continue a no-account GSE search, integrate only suitable assets, and satisfy the original packaged-runtime visual gate."
+    "visual_gate": "ASSESSED_IN_PACKAGED_RUNTIME; quality gate failed",
+    "next_step": "Provide or acquire a clearly licensed production-quality GSE set, then continue visual integration and packaged acceptance captures."
   },
   "before_images": [
     {
@@ -1037,8 +1055,6 @@
   ],
   "after_images": [],
   "runtime_evidence": {
-    "goal53_packaged_runtime": "NOT_RUN",
-    "after_screenshots": [],
     "inherited_goal52b_pack": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-reference-pack.json",
     "inherited_goal52b_pack_sha256": "8E61A168F8936CD81B9DB557DA50489877DD10C1E89C4C35239058101E666511",
     "inherited_goal52b_runtime": "Cooked Unreal Game packaged runtime, UE 5.8.3; 1280x800; eight views.",
@@ -1048,10 +1064,31 @@
       "samples": 66,
       "frames_over_500ms": 0
     },
-    "inherited_evidence_is_not_goal53_after_proof": true
+    "inherited_evidence_is_not_goal53_after_proof": true,
+    "minimum_sampled_fps": 44.9,
+    "maximum_sampled_fps": 49.9,
+    "frames_over_500ms": 0,
+    "capture_resolution_requested": "1920x1200",
+    "capture_resolution_observed": "1280x800",
+    "goal53_packaged_runtime": "SUCCEEDED",
+    "after_screenshots": [
+      "evidence/goal53/after/goal53-05c24d2-airport-overview.png",
+      "evidence/goal53/after/goal53-05c24d2-apron-operation.png",
+      "evidence/goal53/after/goal53-05c24d2-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-05c24d2-taxi-operation.png",
+      "evidence/goal53/after/goal53-05c24d2-runway-environment.png",
+      "evidence/goal53/after/goal53-05c24d2-low-angle-aircraft.png",
+      "evidence/goal53/after/goal53-05c24d2-gse-focused.png",
+      "evidence/goal53/after/goal53-05c24d2-cinematic-hero.png",
+      "evidence/goal53/after/goal53-05c24d2-debug-mode-proof.png",
+      "evidence/goal53/after/goal53-05c24d2-presentation-mode-proof.png"
+    ],
+    "seed50_deterministic": true,
+    "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
+    "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6"
   },
   "unreal_builds": {
-    "goal53_status": "TARGET_ASSETS_IMPORTED_EDITOR_BUILD_PENDING",
+    "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",
     "inherited_goal52b_editor": "SUCCEEDED",
     "inherited_goal52b_game": "SUCCEEDED",
     "inherited_goal52b_packaged_runtime": "SUCCEEDED",
@@ -1064,7 +1101,7 @@
     }
   },
   "simulator_regression": {
-    "goal53_status": "NOT_RERUN_ASSET_GATE_STOPPED_BEFORE_IMPLEMENTATION",
+    "goal53_status": "232/232 passed serially in build-goal53-tests",
     "inherited_goal52b_ctest": "232/232 passed",
     "inherited_goal52b_direct_tests": "231/231 passed",
     "inherited_goal52b_seed50_runs_identical": true,
@@ -1072,14 +1109,12 @@
     "inherited_goal52b_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6"
   },
   "human_action_required": {
-    "required": false,
-    "current_disposition": "NOT_DETERMINED_PUBLIC_SEARCH_AND_RUNTIME_VISUAL_EVALUATION_CONTINUE",
+    "required": true,
+    "current_disposition": "PRODUCTION_QUALITY_GSE_SET_REQUIRED_AFTER_PUBLIC_ASSET_AND_RUNTIME_REVIEW",
     "categories_under_review": [
-      "production-quality baggage tractor and carts",
-      "fuel/service vehicle",
-      "terminal/FBO exterior fit",
-      "airport props, fencing, lighting, signage, environment dressing",
-      "pavement/material integration"
+      "production-quality baggage tractor and linked carts",
+      "credible tug/service vehicle",
+      "licensed/redistributable game-ready PBR assets"
     ],
     "purchase_or_license_acceptance_by_agent": false,
     "resume_worktree": "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab",
@@ -1100,5 +1135,6 @@
     "errors": 0,
     "imported_meshes": 17,
     "aircraft_static_mesh": true
-  }
+  },
+  "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9"
 }
