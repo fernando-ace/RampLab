@@ -642,9 +642,8 @@
   },
   "human_action_required": {
     "required_categories": [
-      "production aircraft imported and visually proven in the packaged runtime",
       "recognizable GSE fleet for existing active baggage/fuel service classes",
-      "coherent modular airport terminal/FBO and environmental prop/foliage set"
+      "supporting airport structures, props and foliage beyond the terminal candidate"
     ],
     "must_supply_editable_licensed_assets": true,
     "must_choose_license_and_review_price": true,
