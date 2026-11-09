@@ -53,6 +53,14 @@
   "no_integration": "Candidates were downloaded temporarily and rendered for evaluation only. Temporary source GLBs were removed after review; no asset was integrated into runtime.",
   "followup_search": [
     {
+      "candidate": "FlightGear GroundServices Volvo airport fuel truck",
+      "url": "https://github.com/thomass171/GroundServices",
+      "license": "GNU GPL version 3; upstream LICENSE and CREDITS retained with imported source",
+      "source_revision": "3c217f2d163e2921a999dbc5a6f8e2d2984690f7",
+      "technical_summary": "Direct public Git clone; 3,955 triangles, two texture atlases, 8.128 x 10.156 x 3.388 m imported dimensions",
+      "assessment": "ACQUIRED_AND_INTEGRATED_FOR_ACTIVE_FUELING_VEHICLE: actual model and both authored textures are preserved; static Unreal presentation follows simulator-authored vehicle transforms and service state."
+    },
+    {
       "candidate": "1DesignTool Airport Terminal baggage tug",
       "url": "https://1designtool.com/3d/models/airport-terminal-baggage-tug",
       "license": "Publisher's free commercial-use 3D library license; no sign-up or attribution, modification allowed",
@@ -74,7 +82,7 @@
       "assessment": "EXCLUDED: visually/technically promising but paid; no purchase made."
     }
   ],
-  "final_public_search_assessment": "No additional publicly downloadable, permissively licensed, no-account GSE source reviewed in this continuation meets the packaged close-view quality bar for a realistic baggage tractor, cart train, and complementary service fleet. Existing CC0 candidates are stylized low-poly; the realistic set found requires payment. The remaining public airport building and pavement assets are already represented in this worktree or fail its style/runtime check.",
+  "final_public_search_assessment": "The public FlightGear GPL-3.0 source supplies and now integrates an authored fuel truck, while the existing GPL-2.0 FlightGear asset supplies a pushback tug. No additional publicly downloadable, clearly licensed, no-account baggage tractor and linked cart-train set reviewed here meets the close-view production bar. The direct-download CC0/CC-BY candidates are stylized low-poly; the detailed fleet found requires payment. Public building, fencing, prop, and pavement resources are either already represented in this worktree or fail the Goal 53 style/runtime review.",
   "cesium_for_unreal": {
     "local_plugin": "unreal/RampLabViewer/Plugins/CesiumForUnreal/CesiumForUnreal.uplugin",
     "version": "2.29.1",
@@ -100,7 +108,7 @@
     ],
     "assessment": "REJECTED_FOR_VISUAL_GATE: asphalt remains visibly streaked in packaged views; GSE and aircraft visual gates also fail."
   },
-  "remaining_external_capability": "Production-quality realistic airport baggage tractor and coupled luggage-cart train, plus complementary service vehicles for close and medium apron views, with explicit redistributable license and attribution terms.",
-  "minimum_human_action": "Provide a downloadable production-quality GSE asset set containing a baggage tractor, coupled cart types, and complementary service vehicles, together with the source license/attribution terms permitting use and redistribution in this project. No account or marketplace terms need to be accepted on the user's behalf.",
+  "remaining_external_capability": "Production-quality airport baggage tractor and coupled luggage-cart train with clear project-redistributable license and attribution terms.",
+  "minimum_human_action": "Provide a downloadable production-quality baggage tractor and coupled cart-train set with source license and attribution terms permitting use and redistribution in this project. No account or marketplace terms need to be accepted on the user's behalf.",
   "resume": "Goal 53 can resume immediately in this same worktree once that licensed asset set is provided; provision alone does not imply completion, because the remaining airport visual and packaged screenshot gates still must pass."
 }

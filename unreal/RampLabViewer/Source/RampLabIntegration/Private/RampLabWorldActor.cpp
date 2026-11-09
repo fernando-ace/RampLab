@@ -118,7 +118,7 @@ ARampLabWorldActor::ARampLabWorldActor()
     SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner.SM_CC0NarrowBodyAirliner"));
     RegionalAircraftMesh = RegionalJet.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_CC0FuelBowser.SM_CC0FuelBowser"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;

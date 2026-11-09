@@ -2,12 +2,18 @@
 import bpy
 import re
 import sys
+from math import radians
 from pathlib import Path
 
 args = sys.argv[sys.argv.index("--") + 1 :]
-if len(args) != 3:
-    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx>")
-source, texture_path, output = map(lambda value: Path(value).resolve(), args)
+if len(args) not in (3, 4):
+    raise SystemExit("Usage: blender -b --python convert_ac3d_candidate.py -- <model.ac> <texture.png> <out.glb|out.fbx> [rotate-x-90]")
+source, texture_path, output = map(lambda value: Path(value).resolve(), args[:3])
+rotate_x_90 = len(args) == 4 and args[3] == "rotate-x-90"
+if len(args) == 4 and not rotate_x_90:
+    raise SystemExit("The optional orientation must be rotate-x-90")
+if rotate_x_90 and output.suffix.lower() != ".fbx":
+    raise SystemExit("rotate-x-90 is only supported for FBX coordinate conversion")
 lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
 
 bpy.ops.object.select_all(action="SELECT")
@@ -33,14 +39,24 @@ for line in lines:
         mat.surface_render_method = "DITHERED"
     materials.append(mat)
 
-texture = bpy.data.images.load(str(texture_path), check_existing=True)
-for mat in materials:
-    if mat.name.lower() == "windows":
-        continue
-    nodes = mat.node_tree.nodes
-    image_node = nodes.new("ShaderNodeTexImage")
-    image_node.image = texture
-    mat.node_tree.links.new(image_node.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+texture_cache = {}
+material_cache = {}
+
+def textured_material(base, texture_name):
+    key = (base.name, texture_name or "")
+    if key in material_cache:
+        return material_cache[key]
+    mat = base.copy()
+    if texture_name and base.name.lower() != "windows":
+        candidate = source.parent / texture_name
+        image_path = candidate if candidate.is_file() else texture_path
+        if image_path not in texture_cache:
+            texture_cache[image_path] = bpy.data.images.load(str(image_path), check_existing=True)
+        image_node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+        image_node.image = texture_cache[image_path]
+        mat.node_tree.links.new(image_node.outputs["Color"], mat.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
+    material_cache[key] = mat
+    return mat
 
 index = 0
 while index < len(lines):
@@ -89,7 +105,7 @@ while index < len(lines):
     mesh.from_pydata(vertices, [], faces)
     mesh.materials.clear()
     for mat in materials:
-        mesh.materials.append(mat)
+        mesh.materials.append(textured_material(mat, texture_name))
     mesh.update()
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -114,7 +130,10 @@ if output.suffix.lower() == ".fbx":
         obj.select_set(True)
     bpy.context.view_layer.objects.active = meshes[0]
     bpy.ops.object.join()
-    bpy.context.view_layer.objects.active.name = "SM_GPL2GoldhofertPushback"
+    if rotate_x_90:
+        bpy.context.view_layer.objects.active.rotation_euler[0] = radians(90.0)
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    bpy.context.view_layer.objects.active.name = "SM_AC3DStaticCandidate"
     bpy.ops.export_scene.fbx(
         filepath=str(output),
         use_selection=True,

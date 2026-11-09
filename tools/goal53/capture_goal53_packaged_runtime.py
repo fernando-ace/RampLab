@@ -16,6 +16,7 @@ VIEWS = [
     ("runway-environment", "Runway", 9.0, False),
     ("low-angle-aircraft", "Ramp Level", 6.5, False),
     ("gse-focused", "Equipment Yard", 6.5, False),
+    ("gse-fuel-truck-active", "Follow Vehicle", 5.7, False),
     ("cinematic-hero", "Cinematic", 6.5, False),
     ("debug-mode-proof", "Cinematic", 8.0, True),
     ("presentation-mode-proof", "Cinematic", 8.0, False),
@@ -89,10 +90,12 @@ def main()->None:
     if manifest.exists(): existing=json.loads(manifest.read_text()).get('views',[])
     by_id={item['id']:item for item in existing}
     by_id.update({item['id']:item for item in results})
+    ordered_ids=[v[0] for v in VIEWS]
+    ordered_ids.extend(key for key in by_id if key not in ordered_ids)
     document={"source_commit":source_commit,
         "runtime":"packaged Win64 Development game",
         "requested_resolution":"1920x1200",
         "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
-        "views":[by_id[key] for key in [v[0] for v in VIEWS] if key in by_id]}
+        "views":[by_id[key] for key in ordered_ids if key in by_id]}
     manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__': main()
