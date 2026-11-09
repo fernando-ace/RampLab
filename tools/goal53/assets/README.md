@@ -16,3 +16,10 @@
 - Blender inspection: 18 mesh objects; observed full-model bounds match the published dimensions.
 - SHA-256: B30A9C4499AF68E317A79D390E5D3747AA76E318D2389E0076416B2530CE7D80
 - The candidate preview is `evidence/goal53/candidates/innerscene-terminal-preview.png`; it is a Blender render, not target-project or runtime evidence. This candidate does not include the wider airport prop/foliage environment and has not been integrated into RampLabViewer.
+- Asset: Aviation Fuel Bowser, Aircraft Fleet and Airfield pack, 3DAssets.dev.
+- Direct model: https://cdn.3dassets.dev/assets/32825/v1/model.glb
+- Source listing: https://3dassets.dev/assets/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8
+- License: CC0 1.0 Universal, no account or license acceptance required.
+- Publisher reports 5,730 triangles, 9 materials, 2.57 x 2.425 x 6.201 m, no texture maps, and AI generation with Claude Opus 5.
+- SHA-256: D9EA120F55B31E1D56F52FB0178F3F8D295E8EF7A7BEFABB4492B4A8E3890637
+- Rejected for Goal 53 GSE quality after Blender review; preview at `evidence/goal53/candidates/aviation-fuel-bowser-rejected.png`. Do not confuse this with target-runtime evidence.

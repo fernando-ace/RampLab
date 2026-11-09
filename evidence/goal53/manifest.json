@@ -493,7 +493,27 @@
       "sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
       "observed_visual_assessment": "Preview shows shaped fuselage, cockpit glazing, engines and landing gear with a very light default livery. Do not use the full pack scene: its previews are bright, low-detail and grid-heavy."
     },
-    {
+        {
+      "name": "Aviation Fuel Bowser (Aircraft Fleet and Airfield)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8",
+      "download_url": "https://cdn.3dassets.dev/assets/32825/v1/model.glb",
+      "categories": ["aviation fuel bowser"],
+      "formats": ["GLB; Blender 5.2.3 previewed"],
+      "listing_claims": ["5,730 triangles", "2.57 x 2.425 x 6.201 m", "9 materials", "CC0 1.0", "flat colors with no texture maps"],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes; contributor-reported Claude Opus 5",
+      "classification": "UNUSABLE",
+      "license_and_price": "CC0 1.0 Universal; public direct download, no account or license acceptance required.",
+      "human_action": "No access action. Rejected for the Goal53 production GSE bar after direct Blender render review: simple, lightly faceted white tank, blocky cab and chassis, and no surface textures.",
+      "local_source": "tools/goal53/assets/cc0-aviation-fuel-bowser-rejected.glb",
+      "sha256": "D9EA120F55B31E1D56F52FB0178F3F8D295E8EF7A7BEFABB4492B4A8E3890637",
+      "preview": "evidence/goal53/candidates/aviation-fuel-bowser-rejected.png",
+      "preview_bytes": 1183967,
+      "preview_sha256": "2F178E9BF360AF5843E0B6ABE11C99663C468B58CEA1F4B78C0F75C2DA55FF0B",
+      "observed_visual_assessment": "Blender review preview shows correct tanker silhouette and service details but lacks the shape fidelity and material detail needed to lift the current GSE presentation. Candidate review only, not UE runtime evidence."
+    },
+{
       "name": "Airport Terminal and Ground Operations",
       "creator": "3DAssets.dev",
       "url": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
