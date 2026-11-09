@@ -334,13 +334,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
+        // Procedural airport footprints use unit-cube UVs. Map pavement from
+        // world position so each large surface does not stretch one texel set
+        // over its full runway/apron footprint.
+        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.001f);
         return Material;
     };
     auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),
         FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
     auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
-    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.70f, 0.72f, 0.67f),
+    auto* Apron = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.30f, 1.35f, 1.28f),
         FLinearColor(0.18f, 0.185f, 0.17f), 0.84f, 1.0f);
     const FLinearColor TerrainFlatColors[] = {
         FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),

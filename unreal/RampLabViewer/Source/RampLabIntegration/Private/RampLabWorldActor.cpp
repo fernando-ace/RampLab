@@ -748,7 +748,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         if (Gate == Snapshot.gates.end()) continue;
         const airside::Vec2 StandPosition = Aircraft.surface_position_m.value_or(
             airside::Vec2{Gate->position_m.x_m - 14.0, Gate->position_m.y_m});
-        const FVector TargetPosition = ToWorld(StandPosition, 430.0f);
+        const UStaticMesh* CurrentAircraftMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
+        const bool bUsesImportedAircraft = CurrentAircraftMesh != nullptr
+            && CurrentAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
+        const float AircraftGroundOffsetCm = bUsesImportedAircraft
+            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 2.0f : 430.0f;
+        const FVector TargetPosition = ToWorld(StandPosition, AircraftGroundOffsetCm);
         const airside::Vec2 HeadingPoint{
             StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
             StandPosition.y_m + std::sin(Aircraft.surface_heading_rad)};
@@ -908,7 +913,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         if (!bPresentationServicePosition && (!Vehicle.journey || Vehicle.observed_heading_rad))
             TargetYaw = FMath::RadiansToDegrees(FMath::Atan2(VehicleForward.Y, VehicleForward.X));
 
-        const FVector Position = ToWorld(PositionMeters, 85.0f);
+        const UStaticMesh* CurrentVehicleMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
+        const bool bUsesImportedVehicle = CurrentVehicleMesh != nullptr
+            && CurrentVehicleMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
+        const float VehicleGroundOffsetCm = bUsesImportedVehicle
+            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 2.0f : 85.0f;
+        const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
             ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, DeltaSeconds, 5.0f);
         Actor->SetActorLocation(RenderPosition);
