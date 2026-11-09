@@ -1,0 +1,23 @@
+{
+  "name": "Airport Terminal",
+  "creator": "Grab3D",
+  "source": "https://grab3d.com/models/buildings/airport-terminal/",
+  "download_url": "https://grab3d.com/dl/airport-terminal/airport-terminal.glb",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "download_method": "Direct public GLB download, no account",
+  "downloaded_utc_date": "2026-11-09",
+  "format": "GLB with embedded materials and textures",
+  "source_file": "tools/goal53/assets/grab3d-airport-terminal/airport-terminal.glb",
+  "bytes": 982692,
+  "sha256": "56F6CC1B1500A4FA8F4ADECD78DBA81B6A9C2B245AA958267726E2BC5EDDB025",
+  "publisher_specs": {
+    "triangles": 11268,
+    "dimensions_m": [39.9, 33.18, 27.2],
+    "textures": "2K base color, roughness, metallic, normal"
+  },
+  "review_render": "evidence/goal53/candidates/grab3d-airport-terminal-review.png",
+  "review_render_sha256": "46CFB5337A063A498CED7BD43BF17AB8797EE61A490165FA030705B9404E6BD6",
+  "assessment": "Contains a glass-front regional terminal, control tower and jet bridge. The source explicitly classifies it as lightweight stylized, and the isolated render confirms a cozy/cartoon style that conflicts with the existing airfield assets and original production-quality visual direction. It was acquired and reviewed but not imported into Unreal or integrated.",
+  "integrated": false
+}
