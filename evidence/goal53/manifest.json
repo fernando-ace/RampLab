@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "2788799c957cb04c3ea4e6e36e2d2213999b4e60",
+  "latest_packaged_evaluation_commit": "2b6b6541e1f92dc8982760885825394b909dc9e9",
   "latest_asset_search": "evidence/goal53/public-asset-search-continuation.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/flightgear-vehicle-candidates.json",
@@ -30,7 +30,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "HUMAN_ASSET_ACTION_REQUIRED",
-    "reason": "The Cesium plugin and aircraft static import blockers are resolved. Ten Asphalt 01 packaged views from 2788799 were reviewed; FPS samples were 53.8-66.0 with zero frames over 500 ms, but the pavement remains visibly streaked and the aircraft/GSE/environment visual gates still fail. Expanded direct-download CC0 review of the airport support compound, baggage tug/cart, and fuel bowser confirms stylized low-detail assets; FlightGear GPL-2.0 candidates are older pushback vehicles or a coarse rescue truck. No candidate supplies production-quality baggage tractor/cart fleet detail. See evidence/goal53/public-asset-search-continuation.json.",
+    "reason": "Fresh packaged overview and GSE captures after the GSE import-axis fix remain below the original visual bar. Additional direct-license review found no production-quality, no-account baggage tractor plus coupled-cart set: downloaded CC0 models are stylized low-detail; the newly surfaced CC0 tractor is an OpenSCAD STL print model with no cart set; the free Booth set declares low detail and requires terms acceptance; the complete detailed PBR/LOD fleet is paid and excluded. Existing public assets cover aircraft, tug, service trucks, buildings, props and materials, but do not meet the active baggage-GSE close-view and coherent airport presentation gates. See public-asset-search-continuation.json and the latest packaged images.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -1154,5 +1154,7 @@
     "imported_meshes": 17,
     "aircraft_static_mesh": true
   },
-  "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9"
+  "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
+  "minimum_human_action": "Provide or make available in this worktree a production-quality game-ready baggage tractor and coupled luggage-cart set with source license and attribution terms permitting use and redistribution in this project. No particular store is required.",
+  "resume": "Goal 53 can resume immediately in this same worktree once the licensed asset set is available; screenshot quality and the remaining packaged acceptance gate must still pass."
 }
