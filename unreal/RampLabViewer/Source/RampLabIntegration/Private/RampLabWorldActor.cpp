@@ -116,12 +116,14 @@ ARampLabWorldActor::ARampLabWorldActor()
     ConeMesh = Cone.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     SphereMesh = Sphere.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/RampLab/Aircraft/SM_GenericRegionalJet.SM_GenericRegionalJet"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner.SM_CC0NarrowBodyAirliner"));
     RegionalAircraftMesh = RegionalJet.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/RampLab/Vehicles/SM_FuelServiceTruck.SM_FuelServiceTruck"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_CC0FuelBowser.SM_CC0FuelBowser"));
     FuelServiceVehicleMesh = FuelTruck.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/RampLab/Vehicles/SM_BaggageTractor.SM_BaggageTractor"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_CC0BaggageCart.SM_CC0BaggageCart"));
+    BaggageCartMesh = BaggageCart.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -375,8 +377,10 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
             bHasRegionalModel ? RegionalAircraftMesh.Get() : SphereMesh.Get());
         Actor->SetActorScale3D(bHasRegionalModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
+        if (bHasRegionalModel && RegionalAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+            Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        if (bHasRegionalModel) {
+        if (bHasRegionalModel && RegionalAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
             const auto& Slots = RegionalAircraftMesh->GetStaticMaterials();
             for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
                 const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
@@ -464,18 +468,22 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), bHasDedicatedMesh ? DedicatedMesh : CubeMesh.Get());
         Actor->SetActorScale3D(bHasDedicatedMesh ? FVector::OneVector
             : (bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f)));
+        if (bHasDedicatedMesh && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+            Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         if (bHasDedicatedMesh) {
-            const auto& Slots = DedicatedMesh->GetStaticMaterials();
-            for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
-                const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
-                UMaterialInterface* SlotMaterial = bFuel ? FuelMaterial.Get() : BaggageMaterial.Get();
-                if (SlotName.Contains(TEXT("Glass"))) SlotMaterial = AircraftGlassMaterial.Get();
-                else if (SlotName.Contains(TEXT("Rubber"))) SlotMaterial = AircraftGearMaterial.Get();
-                else if (SlotName.Contains(TEXT("Metal")) || SlotName.Contains(TEXT("Aluminum"))) SlotMaterial = AircraftEngineMaterial.Get();
-                else if (SlotName.Contains(TEXT("Tank"))) SlotMaterial = AircraftEngineMaterial.Get();
-                else if (SlotName.Contains(TEXT("Safety")) || SlotName.Contains(TEXT("Luggage"))) SlotMaterial = FuelMaterial.Get();
-                Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
+            if (DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
+                const auto& Slots = DedicatedMesh->GetStaticMaterials();
+                for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
+                    const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
+                    UMaterialInterface* SlotMaterial = bFuel ? FuelMaterial.Get() : BaggageMaterial.Get();
+                    if (SlotName.Contains(TEXT("Glass"))) SlotMaterial = AircraftGlassMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Rubber"))) SlotMaterial = AircraftGearMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Metal")) || SlotName.Contains(TEXT("Aluminum"))) SlotMaterial = AircraftEngineMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Tank"))) SlotMaterial = AircraftEngineMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Safety")) || SlotName.Contains(TEXT("Luggage"))) SlotMaterial = FuelMaterial.Get();
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
+                }
             }
         } else {
             Actor->GetStaticMeshComponent()->SetMaterial(0, bFuel ? FuelMaterial : BaggageMaterial);
@@ -505,6 +513,16 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 AddVehiclePart(TEXT("FuelTankSafetyBandR"), CubeMesh.Get(), FVector(3.3f, 0.08f, 0.18f), FLinearColor(0.98f, 0.58f, 0.045f));
             }
             VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
+        }
+        if (!bFuel && BaggageCartMesh != nullptr) {
+            TArray<AStaticMeshActor*> Carts;
+            for (int32 CartIndex = 0; CartIndex < 3; ++CartIndex) {
+                auto* Cart = CreateMirrorActor(TEXT("BaggageCart"), Vehicle.id.value(), BaggageCartMesh);
+                Cart->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Cart->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+                Carts.Add(Cart);
+            }
+            VehicleCartActors.Add(Vehicle.id.value(), MoveTemp(Carts));
         }
         VehicleActors.Add(Vehicle.id.value(), Actor);
 
@@ -537,6 +555,7 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleAccessoryActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
+    for (auto& Pair : VehicleCartActors) for (auto& Cart : Pair.Value) if (Cart) Cart->Destroy();
     for (auto& Pair : VehicleServiceHoseActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : FleetVehicleLabels) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : FleetVehicleActors) if (Pair.Value) Pair.Value->Destroy();
@@ -555,6 +574,7 @@ void ARampLabWorldActor::ClearTopology()
     VehicleActors.Empty();
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
+    VehicleCartActors.Empty();
     VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
@@ -795,7 +815,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         }
         // Operational state belongs in labels and the debug view. Keep the
         // presentation aircraft livery stable as the simulator state changes.
-        Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        if (Actor->GetStaticMeshComponent()->GetStaticMesh() == nullptr
+            || Actor->GetStaticMeshComponent()->GetStaticMesh()->GetPathName().StartsWith(TEXT("/Game/RampLab/")))
+            Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         for (int32 PartIndex = 0; PartIndex < Details.Num(); ++PartIndex) {
             if (!Details[PartIndex]) continue;
@@ -894,6 +916,15 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         if (TargetYaw) {
             Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), DeltaSeconds, 5.0f);
             Actor->SetActorRotation(Smooth);
+        }
+        if (TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
+            for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
+                AStaticMeshActor* Cart = (*Carts)[CartIndex];
+                if (Cart == nullptr) continue;
+                Cart->SetActorLocation(RenderPosition + Smooth.RotateVector(
+                    FVector(-360.0f - CartIndex * 300.0f, 0.0f, 8.0f)));
+                Cart->SetActorRotation(Smooth);
+            }
         }
         if (Detail != nullptr) {
             const bool bFuelVehicle = Vehicle.type == airside::ServiceType::Fueling;
@@ -1104,9 +1135,12 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     const auto* Subsystem = GetGameInstance() == nullptr ? nullptr : GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     if (Subsystem != nullptr && AppliedCameraPreset != Subsystem->GetCameraPreset()) ApplyCameraPreset(Subsystem->GetCameraPreset());
 
-    if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft") || AppliedCameraPreset == TEXT("Follow Vehicle"))) {
+    if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
+        || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Cinematic")
+        || AppliedCameraPreset == TEXT("Ramp Level"))) {
         const auto* Snapshot = Subsystem->GetSnapshot();
-        if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Aircraft")) {
+        if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
+            || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("Ramp Level"))) {
             auto Aircraft = std::ranges::find(Snapshot->aircraft, Subsystem->GetSelectedEntityId(),
                 [](const auto& Item) { return Item.id.value(); });
             if (Aircraft == Snapshot->aircraft.end() || Aircraft->state == airside::AircraftState::Scheduled
@@ -1117,7 +1151,11 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             if (Aircraft != Snapshot->aircraft.end()) {
                 const auto Gate = std::ranges::find(Snapshot->gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
                 const auto Position = Aircraft->surface_position_m.value_or(Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
-                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, 180.0f), DeltaSeconds, 3.0f);
+                const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
+                const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
+                const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : 180.0f);
+                const float FollowSpeed = bCinematic || bRampLevel ? 2.0f : 3.0f;
+                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, FocusHeightCm), DeltaSeconds, FollowSpeed);
             }
         } else if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Vehicle")) {
             auto Vehicle = Snapshot->vehicles.end();
@@ -1206,7 +1244,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
-        CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 118000.0f; CameraYaw = -36.0f; CameraPitch = -47.0f;
+        CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 102000.0f; CameraYaw = -36.0f; CameraPitch = -47.0f;
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
@@ -1259,9 +1297,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         }
         CameraDistance = 28000.0f; CameraYaw = 58.0f; CameraPitch = -35.0f;
     } else if (bDemoAirport && Preset == TEXT("Apron")) {
-        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 16000.0f; CameraYaw = -35.0f; CameraPitch = -14.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 10500.0f; CameraYaw = -42.0f; CameraPitch = -19.0f;
     } else if (bDemoAirport && (Preset == TEXT("Ramp") || Preset == TEXT("Ramp Level"))) {
-        CameraFocus = ToWorld({300.0, 270.0}, 350.0f); CameraDistance = 35000.0f; CameraYaw = -22.0f; CameraPitch = -53.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 250.0f); CameraDistance = 5200.0f; CameraYaw = -30.0f; CameraPitch = -6.0f;
     } else if (bDemoAirport && Preset == TEXT("Operations")) {
         CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
     } else if (bDemoAirport && Preset == TEXT("Hold Short")) {
@@ -1278,9 +1316,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         }
         CameraDistance = 2500.0f; CameraYaw = 0.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
-        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 7800.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 5600.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
-        CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 154000.0f; CameraYaw = -90.0f; CameraPitch = -76.0f;
+        CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 82000.0f; CameraYaw = -90.0f; CameraPitch = -40.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {
         CameraFocus = ToWorld({-200.0, 270.0}, 0.0f); CameraDistance = 26000.0f; CameraYaw = -30.0f; CameraPitch = -42.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A1")) {

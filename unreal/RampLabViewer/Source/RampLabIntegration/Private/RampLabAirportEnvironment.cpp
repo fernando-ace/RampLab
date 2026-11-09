@@ -132,9 +132,27 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
         TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
     DemoAirportTerrainMesh = DemoTerrain.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTrain(
-        TEXT("/Game/RampLab/Vehicles/SM_BaggageTractor.SM_BaggageTractor"));
-    ParkedBaggageTrainMesh = BaggageTrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Hangar(
+        TEXT("/Game/Goal53/Environment/SM_CC0AircraftHangar.SM_CC0AircraftHangar"));
+    Cc0AircraftHangarMesh = Cc0Hangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
+        TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
+    Cc0AirportTerminalMesh = Cc0Terminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Fence(
+        TEXT("/Game/Goal53/Environment/SM_CC0FenceBay.SM_CC0FenceBay"));
+    Cc0FenceBayMesh = Cc0Fence.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Gpu(
+        TEXT("/Game/Goal53/GSE/SM_CC0GroundPowerUnit.SM_CC0GroundPowerUnit"));
+    Cc0GroundPowerUnitMesh = Cc0Gpu.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BaggageTug(
+        TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
+    Cc0BaggageTugMesh = Cc0BaggageTug.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BaggageCart(
+        TEXT("/Game/Goal53/GSE/SM_CC0BaggageCart.SM_CC0BaggageCart"));
+    Cc0BaggageCartMesh = Cc0BaggageCart.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
+        TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
+    Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
@@ -727,71 +745,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
-                // Break the broad concrete apron into restrained, irregularly
-                // tinted expansion panels. The layout is derived from the apron
-                // region bounds, uses four instanced batches, and has no physics
-                // representation or simulator-facing meaning.
-                const FLinearColor ApronPanelColors[] = {
-                    FLinearColor(0.168f, 0.175f, 0.165f), FLinearColor(0.178f, 0.183f, 0.171f),
-                    FLinearColor(0.188f, 0.192f, 0.180f), FLinearColor(0.196f, 0.199f, 0.185f)};
-                UInstancedStaticMeshComponent* ApronPanelBatches[UE_ARRAY_COUNT(ApronPanelColors)]{};
-                for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(ApronPanelColors); ++Variant) {
-                    ApronPanelBatches[Variant] = NewObject<UInstancedStaticMeshComponent>(
-                        this, *FString::Printf(TEXT("DemoApronPanelBatch_%d"), Variant));
-                    ApronPanelBatches[Variant]->SetupAttachment(SceneRoot);
-                    ApronPanelBatches[Variant]->SetStaticMesh(CubeMesh);
-                    ApronPanelBatches[Variant]->SetMobility(EComponentMobility::Static);
-                    ApronPanelBatches[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    // Flush apron panels receive aircraft shadows but do not need
-                    // to submit thousands of redundant panel silhouettes to shadow maps.
-                    ApronPanelBatches[Variant]->SetCastShadow(false);
-                    const FLinearColor PanelColor = ApronPanelColors[Variant];
-                    const FLinearColor PanelTint(PanelColor.R / 0.256f, PanelColor.G / 0.256f,
-                        PanelColor.B / 0.256f, 1.0f);
-                    ApronPanelBatches[Variant]->SetMaterial(0, CreatePavementMaterial(
-                        ConcreteTexture, PanelTint, PanelColor, 0.84f, 1.0f));
-                    ApronPanelBatches[Variant]->RegisterComponent();
-                }
-                int32 ApronPanelCount = 0;
-                const double ApronPanelPitchXMeters = 8.0;
-                const double ApronPanelPitchYMeters = 6.0;
-                const double ApronJointWidthMeters = 0.02;
-                for (const auto& Region : Design.regions) {
-                    if (Region.kind != "apron" || Region.footprint.size() < 3) continue;
-                    double MinX = Region.footprint.front().x_m, MaxX = MinX;
-                    double MinY = Region.footprint.front().y_m, MaxY = MinY;
-                    for (const auto& Point : Region.footprint) {
-                        MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
-                        MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
-                    }
-                    const int32 CountY = FMath::CeilToInt((MaxY - MinY) / ApronPanelPitchYMeters);
-                    for (int32 PanelY = 0; PanelY < CountY; ++PanelY) {
-                        const double Y0 = MinY + PanelY * ApronPanelPitchYMeters;
-                        const double Height = FMath::Min(ApronPanelPitchYMeters, MaxY - Y0);
-                        const double RowOffset = (PanelY % 2 == 0) ? 0.0 : ApronPanelPitchXMeters * 0.5;
-                        const int32 CountX = FMath::CeilToInt((MaxX - MinX - RowOffset) / ApronPanelPitchXMeters);
-                        for (int32 PanelX = 0; PanelX < CountX; ++PanelX) {
-                            const double X0 = MinX + RowOffset + PanelX * ApronPanelPitchXMeters;
-                            const double Width = FMath::Min(ApronPanelPitchXMeters, MaxX - X0);
-                            if (Width <= 0.0 || Height <= 0.0) continue;
-                            const airside::Point2d Center{X0 + Width * 0.5, Y0 + Height * 0.5};
-                            if (!IsOnDesignSurface(Center)) continue;
-                            uint32 Pattern = static_cast<uint32>(PanelX) * 0x8da6b343u
-                                + static_cast<uint32>(PanelY) * 0xd8163841u;
-                            Pattern = (Pattern ^ (Pattern >> 13)) * 0x85ebca6bu;
-                            Pattern ^= Pattern >> 16;
-                            const int32 Variant = static_cast<int32>((Pattern >> 28) % UE_ARRAY_COUNT(ApronPanelColors));
-                            const double Z = 19.0 + FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
-                            const FTransform Instance(FRotator::ZeroRotator,
-                                FVector(Center.x_m * 100.0, -Center.y_m * 100.0, Z),
-                                FVector(FMath::Max(0.1, Width - ApronJointWidthMeters),
-                                    FMath::Max(0.1, Height - ApronJointWidthMeters), 0.06));
-                            ApronPanelBatches[Variant]->AddInstance(Instance);
-                            ++ApronPanelCount;
-                        }
-                    }
-                }
-
                 auto CreateLightBatch = [this](const FName Name, const FLinearColor Color) {
                     auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
                     Batch->SetupAttachment(SceneRoot);
@@ -1078,46 +1031,52 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         return FVector2D(MaxX - MinX, MaxY - MinY);
                     }();
                     const FVector Location(Center.X * 100.0, -Center.Y * 100.0, 500.0);
-                    if (Area.kind == "gse_depot" && ParkedBaggageTrainMesh != nullptr) {
+                    if (Area.kind == "gse_depot" && Cc0BaggageTugMesh != nullptr
+                        && Cc0BaggageCartMesh != nullptr && Cc0GroundPowerUnitMesh != nullptr) {
                         // These project-owned tractor-and-dolly models are parked
                         // inside the simulator-authored depot footprint. They are
                         // static scenery only and never enter the entity roster.
-                        auto* ParkedTrains = NewObject<UInstancedStaticMeshComponent>(
-                            this, TEXT("DemoParkedBaggageTrains"));
-                        ParkedTrains->SetupAttachment(SceneRoot);
-                        ParkedTrains->SetStaticMesh(ParkedBaggageTrainMesh);
-                        ParkedTrains->SetMobility(EComponentMobility::Static);
-                        ParkedTrains->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                        const auto ParkedBody = CreateMaterial(FLinearColor(0.035f, 0.18f, 0.29f));
-                        const auto ParkedGlass = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
-                        const auto ParkedRubber = CreateMaterial(FLinearColor(0.012f, 0.015f, 0.018f));
-                        const auto ParkedMetal = CreateMaterial(FLinearColor(0.17f, 0.21f, 0.22f));
-                        const auto ParkedLuggage = CreateMaterial(FLinearColor(0.88f, 0.35f, 0.025f));
-                        const auto ParkedSafety = CreateMaterial(FLinearColor(0.95f, 0.65f, 0.06f));
-                        const auto& TrainSlots = ParkedBaggageTrainMesh->GetStaticMaterials();
-                        for (int32 MaterialIndex = 0; MaterialIndex < TrainSlots.Num(); ++MaterialIndex) {
-                            const FString SlotName = TrainSlots[MaterialIndex].MaterialSlotName.ToString();
-                            UMaterialInstanceDynamic* SlotMaterial = SlotName.Contains(TEXT("Glass")) ? ParkedGlass
-                                : SlotName.Contains(TEXT("Rubber")) ? ParkedRubber
-                                : SlotName.Contains(TEXT("Metal")) ? ParkedMetal
-                                : SlotName.Contains(TEXT("Luggage")) ? ParkedLuggage
-                                : SlotName.Contains(TEXT("Safety")) ? ParkedSafety : ParkedBody;
-                            ParkedTrains->SetMaterial(MaterialIndex, SlotMaterial);
-                        }
-                        ParkedTrains->RegisterComponent();
                         double DepotMinY = Area.footprint.front().y_m;
-                        for (const auto& Point : Area.footprint)
-                            DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                        for (const auto& Point : Area.footprint) DepotMinY = FMath::Min(DepotMinY, Point.y_m);
                         for (const double OffsetX : {-11.0, 11.0}) {
-                            ParkedTrains->AddInstance(FTransform(FRotator::ZeroRotator,
-                                ToLocal({Center.X + OffsetX, DepotMinY + 8.0}, 85.0), FVector::OneVector));
+                            const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
+                            const FVector TractorLocation = ToLocal(TractorPosition, 92.0);
+                            AddStaticAsset(TEXT("DemoCC0ParkedBaggageTug"), Cc0BaggageTugMesh,
+                                TractorLocation, FVector::OneVector, -90.0f);
+                            for (int32 Cart = 0; Cart < 3; ++Cart) {
+                                AddStaticAsset(TEXT("DemoCC0ParkedBaggageCart"), Cc0BaggageCartMesh,
+                                    ToLocal({TractorPosition.x_m, TractorPosition.y_m + 4.1 + Cart * 4.0}, 90.0),
+                                    FVector::OneVector);
+                            }
                         }
-                        StaticGeometry.Add(ParkedTrains);
+                        for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
+                            AddStaticAsset(TEXT("DemoCC0ParkedGroundPowerUnit"), Cc0GroundPowerUnitMesh,
+                                ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
+                                FVector::OneVector);
+                        }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: parked_baggage_trains=%d area=%s static=true collision=false"),
-                            ParkedTrains->GetInstanceCount(), *Id);
+                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 area=%s static=true collision=false"),
+                            *Id);
                     }
                     if (Area.kind == "fuel_staging") {
+                        if (Cc0BulkFuelStoreMesh != nullptr) {
+                            const double FuelFarmCenterY = Center.Y + 12.0;
+                            for (int32 Store = 0; Store < 3; ++Store)
+                                AddStaticAsset(TEXT("DemoCC0BulkFuelStore"), Cc0BulkFuelStoreMesh,
+                                    FVector((Center.X + (Store - 1) * 15.0) * 100.0,
+                                        -FuelFarmCenterY * 100.0, 120.0), FVector::OneVector);
+                            const FVector2D BermCenter(Center.X, FuelFarmCenterY);
+                            AddBox(TEXT("DemoFuelFarmBermWest"),
+                                FVector((BermCenter.X - 25.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                                FVector(0.6, 22.0, 0.7), 0.0f, Apron, false);
+                            AddBox(TEXT("DemoFuelFarmBermEast"),
+                                FVector((BermCenter.X + 25.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                                FVector(0.6, 22.0, 0.7), 0.0f, Apron, false);
+                            AddBox(TEXT("DemoFuelFarmBermNorth"),
+                                FVector(BermCenter.X * 100.0, -(BermCenter.Y + 11.0) * 100.0, 51.0),
+                                FVector(50.0, 0.6, 0.7), 0.0f, Apron, false);
+                            continue;
+                        }
                         // The simulator-authored FUEL_STAGING footprint anchors
                         // visual-only storage tanks; these are not simulator entities.
                         auto* FuelTankShells = NewObject<UInstancedStaticMeshComponent>(
@@ -1196,7 +1155,21 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             ? HangarFacade : Building;
                     AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
                         StructureSurface);
+                    if (Area.kind == "terminal_apron" && Cc0AirportTerminalMesh != nullptr) {
+                        // The terminal model is centered at its pivot and its
+                        // apron-facing glazing is oriented toward local +Y.
+                        AddStaticAsset(TEXT("DemoCC0AirportTerminal"), Cc0AirportTerminalMesh,
+                            Location + FVector(0.0, 0.0, 1255.0), FVector(0.68, 0.68, 0.68));
+                        continue;
+                    }
                     if (Area.kind == "maintenance_overflow") {
+                        if (Cc0AircraftHangarMesh != nullptr) {
+                            // Imported hangar pivot is centered; lift it by half
+                            // its 25 m height to sit on the simulator-derived pad.
+                            AddStaticAsset(TEXT("DemoCC0AircraftHangar"), Cc0AircraftHangarMesh,
+                                Location + FVector(0.0, 0.0, 1250.0), FVector::OneVector);
+                            continue;
+                        }
                         // The simulator's maintenance support footprint anchors a
                         // static gabled hangar. Its roof is purely visual and adds
                         // no operational or collision semantics.
@@ -1345,11 +1318,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s apron_panels=%d fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
-                    ApronPanelCount, FencePosts->GetInstanceCount(),
+                    FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
                     FuelStorageTankCount, ParkingStallCount, ParkingCarCount,
                     RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount);
@@ -1611,6 +1584,24 @@ void ARampLabAirportEnvironment::AddRotatedBox(
     Mesh->SetWorldScale3D(SizeMeters / 1.0);
     Mesh->SetMaterial(0, Material);
     Mesh->SetCastShadow(bCastShadow);
+    Mesh->RegisterComponent();
+    StaticGeometry.Add(Mesh);
+}
+
+void ARampLabAirportEnvironment::AddStaticAsset(
+    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale, float YawDegrees)
+{
+    if (Asset == nullptr) return;
+    const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
+    const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
+    auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
+    Mesh->SetupAttachment(SceneRoot);
+    Mesh->SetStaticMesh(Asset);
+    Mesh->SetMobility(EComponentMobility::Static);
+    Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
+    Mesh->SetWorldRotation(FRotator(0.0f, YawDegrees, 0.0f));
+    Mesh->SetWorldScale3D(Scale);
     Mesh->RegisterComponent();
     StaticGeometry.Add(Mesh);
 }

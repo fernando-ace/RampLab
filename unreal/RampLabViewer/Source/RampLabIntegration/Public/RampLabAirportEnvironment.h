@@ -46,6 +46,8 @@ private:
         UMaterialInstanceDynamic* Material, bool bCastShadow = true);
     void AddRotatedBox(const FString& Name, FVector LocationCm, FVector SizeMeters, FRotator Rotation,
         UMaterialInstanceDynamic* Material, bool bCastShadow = true);
+    void AddStaticAsset(const FString& Name, UStaticMesh* Mesh, FVector LocationCm,
+        FVector Scale, float YawDegrees = 0.0f);
     UMaterialInstanceDynamic* CreateMaterial(FLinearColor Color);
 
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
@@ -55,7 +57,13 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BroadleafTreeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> DemoAirportTerrainMesh;
-    UPROPERTY() TObjectPtr<UStaticMesh> ParkedBaggageTrainMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0AircraftHangarMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0AirportTerminalMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0FenceBayMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0GroundPowerUnitMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0BaggageTugMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0BaggageCartMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0BulkFuelStoreMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> DemoTerrainMaterial;

@@ -1,0 +1,42 @@
+{
+  "assets": [
+    {
+      "source": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-cart-d2d6b9bd",
+      "triangles": 948,
+      "local_file": "tools/goal53/assets/baggage-gse-cc0/baggage-cart-stylized-cc0.glb",
+      "creator": "3D Assets",
+      "ai_used": true,
+      "download_url": "https://cdn.3dassets.dev/assets/26059/v1/model.glb",
+      "bytes": 39352,
+      "design_note": "Explicitly stylized eight-colour management-simulation pack; imported as a candidate, not accepted at Goal 53 visual gate",
+      "sha256": "B274BAAA13D23A1F79C58DC6E041CFD2FC97E88F772684F1E91710626D4CFE2B",
+      "attribution_required": false,
+      "license": "CC0 1.0 Universal",
+      "name": "Baggage Cart",
+      "dimensions_m": [
+        2.5,
+        2.02,
+        3.07
+      ]
+    },
+    {
+      "source": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "triangles": 1016,
+      "local_file": "tools/goal53/assets/baggage-gse-cc0/baggage-tug-stylized-cc0.glb",
+      "creator": "3D Assets",
+      "ai_used": true,
+      "download_url": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "bytes": 47508,
+      "design_note": "Explicitly stylized eight-colour management-simulation pack; imported as a candidate, not accepted at Goal 53 visual gate",
+      "sha256": "24B5047B9B12929F91863B28BC8262B850B34381CE56179C5988AA7D7A98F230",
+      "attribution_required": false,
+      "license": "CC0 1.0 Universal",
+      "name": "Airport Baggage Tug",
+      "dimensions_m": [
+        1.76,
+        2.36,
+        3.14
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+"""Capture the ten Goal 53 presentation views from the packaged Unreal game."""
+from __future__ import annotations
+import hashlib, json, os, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT_IMAGES = ROOT / "evidence" / "goal53" / "after"
+OUTPUT_LOGS = ROOT / "evidence" / "goal53" / "runtime"
+GAME = Path(os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE", ""))
+LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
+VIEWS = [
+    ("airport-overview", "Airport Overview", 8.0, False),
+    ("apron-operation", "Apron", 7.0, False),
+    ("active-aircraft-service", "Follow Vehicle", 5.7, False),
+    ("taxi-operation", "Follow Aircraft", 8.0, False),
+    ("runway-environment", "Runway", 9.0, False),
+    ("low-angle-aircraft", "Ramp Level", 6.5, False),
+    ("gse-focused", "Equipment Yard", 6.5, False),
+    ("cinematic-hero", "Cinematic", 6.5, False),
+    ("debug-mode-proof", "Cinematic", 8.0, True),
+    ("presentation-mode-proof", "Cinematic", 8.0, False),
+]
+def sha(path: Path) -> str:
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''): digest.update(block)
+    return digest.hexdigest().upper()
+def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
+    view_id,camera,delay,debug=view
+    image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
+    log=OUTPUT_LOGS/f"{LABEL}-{view_id}.log"
+    if image.exists() or log.exists(): raise FileExistsError(f"Refusing to overwrite capture evidence for {view_id}")
+    OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
+    cmd=(f'"{GAME}" -windowed -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
+         f'-RampLabPlaybackSpeed=10 -abslog="{log}" -RampLabScreenshot="{image}" '
+         f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
+         f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
+         f'{" -RampLabDebug" if debug else ""}')
+    proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
+    try:
+        deadline=time.monotonic()+max(600,delay+150)
+        while time.monotonic()<deadline:
+            if proc.poll() is not None: raise RuntimeError(f"Packaged game exited {proc.returncode} before {view_id}")
+            log_tail=log.read_text(errors='replace')[-65536:] if log.exists() else ""
+            if image.is_file() and "Requested Goal 52 reference screenshot:" in log_tail: break
+            time.sleep(0.25)
+        else: raise TimeoutError(f"Timed out waiting for packaged screenshot {view_id}")
+        time.sleep(5)
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            try: proc.wait(timeout=10)
+            except subprocess.TimeoutExpired: proc.kill(); proc.wait(timeout=10)
+    log_text=log.read_text(errors='replace')
+    applied=[line for line in log_text.splitlines() if "Camera preset applied: name='" in line]
+    if not applied or f"name='{camera}'" not in applied[-1]: raise RuntimeError(f"Wrong camera applied for {view_id}")
+    if not image.is_file() or image.stat().st_size<10000: raise RuntimeError(f"Invalid screenshot for {view_id}")
+    perf=[]; stalls=[]
+    for line in log_text.splitlines():
+        if 'approximate_fps=' in line:
+            try: perf.append(float(line.split('approximate_fps=',1)[1].split()[0]))
+            except ValueError: pass
+        if 'frames_over_500ms=' in line:
+            try: stalls.append(int(line.split('frames_over_500ms=',1)[1].split()[0]))
+            except ValueError: pass
+    return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
+        "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
+        "runtime_log":str(log.relative_to(ROOT)).replace('\\','/'),"runtime_log_sha256":sha(log),
+        "simulation_state_captured":"Goal 52 screenshot state:" in log_text,
+        "fps_samples_observed":perf,"frames_over_500ms_samples":stalls}
+def main()->None:
+    if not GAME.is_file(): raise FileNotFoundError("Set RAMPLAB_CAPTURE_EXECUTABLE to the packaged RampLabViewer.exe")
+    requested=set(sys.argv[1:]); selected=[v for v in VIEWS if not requested or v[0] in requested]
+    results=[]
+    for view in selected:
+        result=capture(view); results.append(result); print(json.dumps(result),flush=True)
+    existing=[]
+    manifest=OUTPUT_LOGS/'goal53-packaged-runtime.json'
+    if manifest.exists(): existing=json.loads(manifest.read_text()).get('views',[])
+    by_id={item['id']:item for item in existing}
+    by_id.update({item['id']:item for item in results})
+    document={"source_commit":subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        "runtime":"packaged Win64 Development game","resolution":"1920x1200",
+        "packaged_executable":str(GAME.resolve()),"views":[by_id[key] for key in [v[0] for v in VIEWS] if key in by_id]}
+    manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')
+if __name__=='__main__': main()
