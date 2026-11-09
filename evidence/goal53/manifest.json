@@ -474,11 +474,63 @@
       "classification": "LICENSE_UNKNOWN",
       "license_and_price": "Current price and selectable license not visible in this audit.",
       "human_action": "Lower-priority alternative; inspect source quality and license; Unity-focused delivery and AI-assisted disclosure make the RollingCat package a stronger GSE candidate."
+    },
+    {
+      "name": "Narrow Body Twinjet Airliner (Aircraft Fleet and Airfield pack)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/narrow-body-twinjet-airliner-aircraft-fleet-and-airfield",
+      "download_url": "https://cdn.3dassets.dev/assets/32591/v1/model.glb",
+      "categories": ["production narrow-body aircraft"],
+      "formats": ["GLB; Unreal Engine 5 importable"],
+      "listing_claims": ["68,780 triangles", "34.561 m fuselage length", "CC0 1.0 Universal"],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes, all pack files report AI-generated with Claude Opus 5",
+      "classification": "USABLE_WITH_MODIFICATION",
+      "license_and_price": "CC0 1.0 Universal; direct download does not require marketplace login or license acceptance.",
+      "human_action": "None for access. UE import and material/livery fit remain unverified in the project; preview does not prove the visual gate.",
+      "local_source": "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
+      "sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
+      "observed_visual_assessment": "Preview shows shaped fuselage, cockpit glazing, engines and landing gear with a very light default livery. Do not use the full pack scene: its previews are bright, low-detail and grid-heavy."
+    },
+    {
+      "name": "Airport Terminal and Ground Operations",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
+      "categories": ["GSE", "airport buildings", "terminal props", "surface markings"],
+      "formats": ["62 GLB models; Unreal Engine 5 importable"],
+      "listing_claims": ["CC0 1.0 Universal", "108,576 triangles across pack", "baggage tug, fuel bowser, carts, hangar, crew building, tower, fencing and apron tiles"],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes, all 62 files report AI-generated with Claude Fable 5.1",
+      "classification": "UNUSABLE",
+      "license_and_price": "CC0 1.0 Universal; direct download does not require marketplace login or license acceptance.",
+      "human_action": "None for access. Rejected for Goal 53 after visual preview: bright eight-colour low-detail management-simulation style and scored 8 m apron grid do not meet the presentation-quality target."
+    },
+    {
+      "name": "ThreeDee Airport Asset Pack",
+      "creator": "OrangeWhip",
+      "url": "https://www.fab.com/listings/a7db39b2-55ae-4698-a73e-165a4f651ca3",
+      "categories": ["baggage and ground-support equipment", "airport props", "background terminal and aircraft"],
+      "formats": ["Unreal Engine"],
+      "listing_claims": ["focuses on ground-handling assets for VR and first-person views", "listing warns terminal and aircraft are low-detail backdrop assets"],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "No",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab shows Buy now/Add to cart and a license selector; current price and available terms were not visible.",
+      "human_action": "Human must inspect gallery, terms and project fit, then claim/download through Fab if selected. Promising GSE candidate only; do not rely on its background terminal/aircraft."
     }
   ],
   "fab_license_reference": {
     "url": "https://www.fab.com/eula?lang=en",
     "note": "Official Fab Standard License summary permits modification/incorporation and project distribution with the asset included, prohibits standalone redistribution, and says credit is not required under that license. This does not prove a particular listing is currently licensed under that option; human must confirm selected terms."
+  },
+  "asset_import_probe": {
+    "status": "NOT_INTEGRATED",
+    "engine": "Unreal Engine 5.8.3",
+    "target_project_import": "STOPPED_BEFORE_PYTHON: clean Goal53 worktree cannot load project-required CesiumForUnreal plugin",
+    "isolated_import": "GLB parsed in temporary no-Cesium project; default Interchange created a SkeletalMesh hierarchy and animation assets rather than the single UStaticMesh used by the current RampLab actor",
+    "static_mesh_options_attempted": "InterchangeGenericAssetsPipeline static-mesh settings passed through AssetImportTask; importer continued producing SkeletalMesh outputs",
+    "visual_gate": "NOT_ASSESSED_IN_RUNTIME",
+    "next_step": "Determine supported static-mesh or scene import workflow, or use a human-selected FBX/native Unreal aircraft source. Do not wire the skeletal hierarchy as a static actor."
   },
   "before_images": [
     {
@@ -558,7 +610,7 @@
   },
   "human_action_required": {
     "required_categories": [
-      "production aircraft",
+      "production aircraft imported and visually proven in the packaged runtime",
       "recognizable GSE fleet for existing active baggage/fuel service classes",
       "coherent modular airport terminal/FBO and environmental prop/foliage set"
     ],
