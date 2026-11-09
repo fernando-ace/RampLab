@@ -1,0 +1,74 @@
+{
+  "reviewed_utc_date": "2026-11-09",
+  "scope": [
+    "production-quality airport ground support equipment",
+    "baggage tractors and carts",
+    "tug/service vehicles",
+    "airport environment and materials",
+    "anonymous public download and reuse rights"
+  ],
+  "findings": [
+    {
+      "name": "Pushback",
+      "creator": "terran4627",
+      "source": "https://sketchfab.com/3d-models/pushback-e15e6f76f18e4b02b7009df0fb018fc8",
+      "license": "CC BY (as listed on the model page)",
+      "quality_evidence": "11,200 triangles; listing describes good detail and an included interior",
+      "access_evidence": "Sketchfab's official Download API documentation says model downloads require an authenticated account",
+      "disposition": "Strong public candidate on license and apparent detail, but not anonymously downloadable. Not acquired because this task disallows user-account interaction and no direct creator-hosted copy was found in the public search."
+    },
+    {
+      "name": "Airport Ground Support Vehicles Vol. 1: Baggage Tractor, Carts, Fuel, De-icing",
+      "creator": "RollingCat 3D",
+      "source": "https://www.fab.com/listings/3a1f0950-aba6-45d7-a2f6-3ffc32213224",
+      "license": "Fab license selector; exact terms and price are not exposed in the public listing text",
+      "quality_evidence": "Nine real-scale game-ready assets; 23,700-triangle tractor, 24,344/28,332-triangle carts, 333,248 triangles total, three LODs per asset, 2K PBR maps, separate pivots and compatible tow sockets",
+      "disposition": "Best quality and category coverage found. Marketplace fallback only; not acquired because license/price selection and account or marketplace acceptance are outside this task's authorization."
+    },
+    {
+      "name": "Ground Power Unit",
+      "creator": "Polyfork",
+      "source": "https://polyfork.dev/asset/ground-power-unit-326361",
+      "license": "Commercial use permitted; mesh files CC BY 4.0 when redistributed",
+      "quality_evidence": "2,128 triangles, one palette material, flat-shaded shared low-poly kit, articulated wheel nodes",
+      "disposition": "Direct public download and clear license, but the site's stated low-poly kit direction is below the current close-view presentation gate. Useful for background scale only."
+    },
+    {
+      "name": "Baggage Tug (Airport Terminal and Ground Operations)",
+      "creator": "3DAssets.dev",
+      "source": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "download_url": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "license": "CC0 1.0 Universal",
+      "quality_evidence": "1,016 triangles, five materials, stylized eight-colour pack",
+      "disposition": "Directly downloadable and permissive, but already reviewed in this worktree; low triangle count and stylized visual direction do not meet the GSE close-view bar."
+    },
+    {
+      "name": "Tug model gallery",
+      "creator": "Meshy gallery contributors",
+      "source": "https://www.meshy.ai/tags/tug",
+      "license": "Gallery pre-made assets are claimed CC0 on the listing; terms for individually selected models still require verification",
+      "access_evidence": "The gallery states account creation is required for model downloads",
+      "disposition": "Not acquired; no anonymous public download and no individually verified asset/quality."
+    },
+    {
+      "name": "Airport Ground Support Equipment Collection",
+      "source": "https://www.cgtrader.com/3d-model-packs/airport-ground-support-equipment-collection",
+      "license": "Royalty Free marketplace license",
+      "price_evidence": "Pack listing shows US$209",
+      "disposition": "High-detail PBR equipment, but paid marketplace asset; excluded."
+    },
+    {
+      "name": "Airport Ground Support Vehicles and Equipment Pack",
+      "source": "https://www.cgtrader.com/3d-models/vehicle/industrial-vehicle/airport-ground-support-vehicles-and-equipment-pack",
+      "license": "Royalty Free marketplace license",
+      "price_evidence": "Listing shows a paid one-time purchase",
+      "quality_evidence": "Coordinated twelve-asset set, but explicitly stylized/low-poly, with opaque stylized windows",
+      "disposition": "Excluded as paid and below the requested production close-view bar."
+    }
+  ],
+  "other_categories": {
+    "hangars_terminal_props_fencing_lighting_signage": "This worktree already contains directly downloadable permissive CC0 architectural/environment and airport-prop assets, including Innerscene hangar, 3DAssets.dev airport structures/signs/lights/fence, Poly Haven dressing, and public Grab3D terminal candidate. The Grab3D terminal was reviewed and withheld from integration because its cozy/cartoon style conflicts with the chosen realistic presentation direction.",
+    "pavement_materials": "This worktree already contains CC0/PBR pavement and environment resources from Poly Haven and project-owned surface-material iterations. Remaining quality gap is their integration/readability in the runtime composition rather than lack of a legally usable material source."
+  },
+  "conclusion": "The user-authorized anonymous public search found usable permissive background/environment assets and low-poly GSE. It also found one promising CC-BY tug whose host gates download behind account authentication, and one complete production-quality GSE set behind Fab marketplace license/price selection. No unauthenticated, clearly permissive, game-ready complete GSE set meeting the close-view visual gate was found. The earlier Cesium plugin and aircraft mesh import blockers are documented as resolved in the existing Goal 53 evidence; neither substitutes for the missing GSE art."
+}
