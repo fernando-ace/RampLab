@@ -31,7 +31,7 @@ def png_dimensions(path: Path) -> tuple[int,int]:
     if len(header) != 24 or header[:8] != b'\x89PNG\r\n\x1a\n':
         raise ValueError(f"Invalid PNG header: {path}")
     return int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')
-def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
+def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,object]:
     view_id,camera,delay,debug=view
     image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
     log=OUTPUT_LOGS/f"{LABEL}-{view_id}.log"
@@ -71,6 +71,7 @@ def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
             try: stalls.append(int(line.split('frames_over_500ms=',1)[1].split()[0]))
             except ValueError: pass
     return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
+        "source_commit":source_commit,
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
         "resolution":f"{width}x{height}",
         "runtime_log":str(log.relative_to(ROOT)).replace('\\','/'),"runtime_log_sha256":sha(log),
@@ -78,16 +79,17 @@ def capture(view: tuple[str,str,float,bool]) -> dict[str,object]:
         "fps_samples_observed":perf,"frames_over_500ms_samples":stalls}
 def main()->None:
     if not GAME.is_file(): raise FileNotFoundError("Set RAMPLAB_CAPTURE_EXECUTABLE to the packaged RampLabViewer.exe")
+    source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     requested=set(sys.argv[1:]); selected=[v for v in VIEWS if not requested or v[0] in requested]
     results=[]
     for view in selected:
-        result=capture(view); results.append(result); print(json.dumps(result),flush=True)
+        result=capture(view,source_commit); results.append(result); print(json.dumps(result),flush=True)
     existing=[]
     manifest=OUTPUT_LOGS/'goal53-packaged-runtime.json'
     if manifest.exists(): existing=json.loads(manifest.read_text()).get('views',[])
     by_id={item['id']:item for item in existing}
     by_id.update({item['id']:item for item in results})
-    document={"source_commit":subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+    document={"source_commit":source_commit,
         "runtime":"packaged Win64 Development game",
         "requested_resolution":"1920x1200",
         "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
