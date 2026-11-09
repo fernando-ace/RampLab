@@ -42,29 +42,34 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
     view_id,camera,delay,debug=view
     image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
     log=OUTPUT_LOGS/f"{LABEL}-{view_id}.log"
-    if image.exists() or log.exists(): raise FileExistsError(f"Refusing to overwrite capture evidence for {view_id}")
-    OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
-    cmd=(f'"{GAME}" -windowed -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
-         f'-RampLabPlaybackSpeed=10 -abslog="{log}" -RampLabScreenshot="{image}" '
-         f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
-         f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
-         f'{" -RampLabDebug" if debug else ""}')
-    proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
-    try:
-        deadline=time.monotonic()+max(600,delay+150)
-        while time.monotonic()<deadline:
-            if proc.poll() is not None: raise RuntimeError(f"Packaged game exited {proc.returncode} before {view_id}")
-            log_tail=log.read_text(errors='replace')[-65536:] if log.exists() else ""
-            if image.is_file() and "Requested Goal 52 reference screenshot:" in log_tail: break
-            time.sleep(0.25)
-        else: raise TimeoutError(f"Timed out waiting for packaged screenshot {view_id}")
-        time.sleep(5)
-    finally:
-        if proc.poll() is None:
-            proc.terminate()
-            try: proc.wait(timeout=10)
-            except subprocess.TimeoutExpired: proc.kill(); proc.wait(timeout=10)
+    reuse_existing=image.is_file() and log.is_file()
+    if (image.exists() or log.exists()) and not reuse_existing:
+        raise FileExistsError(f"Incomplete existing capture evidence for {view_id}; refusing to overwrite")
+    if not reuse_existing:
+        OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
+        cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
+             f'-RampLabPlaybackSpeed=10 -abslog="{log}" -RampLabScreenshot="{image}" '
+             f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
+             f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
+             f'{" -RampLabDebug" if debug else ""}')
+        proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
+        try:
+            deadline=time.monotonic()+max(600,delay+150)
+            while time.monotonic()<deadline:
+                if proc.poll() is not None: raise RuntimeError(f"Packaged game exited {proc.returncode} before {view_id}")
+                log_tail=log.read_text(errors='replace')[-65536:] if log.exists() else ""
+                if image.is_file() and "Requested Goal 52 reference screenshot:" in log_tail: break
+                time.sleep(0.25)
+            else: raise TimeoutError(f"Timed out waiting for packaged screenshot {view_id}")
+            time.sleep(5)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try: proc.wait(timeout=10)
+                except subprocess.TimeoutExpired: proc.kill(); proc.wait(timeout=10)
     log_text=log.read_text(errors='replace')
+    if reuse_existing and (str(image) not in log_text or str(log) not in log_text):
+        raise RuntimeError(f"Existing evidence paths do not match {view_id}")
     applied=[line for line in log_text.splitlines() if "Camera preset applied: name='" in line]
     if not applied or f"name='{camera}'" not in applied[-1]: raise RuntimeError(f"Wrong camera applied for {view_id}")
     if not image.is_file() or image.stat().st_size<10000: raise RuntimeError(f"Invalid screenshot for {view_id}")
