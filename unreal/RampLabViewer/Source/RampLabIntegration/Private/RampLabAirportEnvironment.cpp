@@ -334,10 +334,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
         Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
-        // The CC0 Asphalt 02 source tile covers about 2.1 m. Map it near its
-        // authored physical scale; the previous 10 m tile mapping enlarged
-        // aggregate and cracks enough to read as gravel in apron views.
-        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
+        // Procedural airport footprints use unit-cube UVs. Map pavement from
+        // world position to avoid stretching a single texel set over each
+        // large runway/apron footprint.
+        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.001f);
         return Material;
     };
     auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),
