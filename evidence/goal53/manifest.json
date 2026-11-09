@@ -380,6 +380,100 @@
       "classification": "LICENSE_UNKNOWN",
       "license_and_price": "Listing identifies CC Attribution; creator/source credit is required. Sketchfab says downloads require an authenticated account.",
       "human_action": "Free alternative to inspect; no published LOD/game-budget/PBR evidence was found, so do not accept as production-ready without preview and optimization review."
+    },
+    {
+      "name": "Commercial Long-Range Aircraft",
+      "creator": "attben",
+      "url": "https://www.fab.com/listings/c7c90f53-50b8-4df2-8d29-9a45daf3be4e",
+      "categories": [
+        "commercial airliner"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "PBR materials",
+        "rigged and animated",
+        "animation blueprint",
+        "three tintable fictitious liveries",
+        "no interior"
+      ],
+      "published_rating": "4.6/5 from 35 ratings",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free and offers Add to Library; current account terms and claim/download still require human review.",
+      "human_action": "Preview at existing 31.8 m simulator scale; human must add to library/download and inspect available license terms before use."
+    },
+    {
+      "name": "temperate Vegetation: Foliage Collection",
+      "creator": "Project Nature",
+      "url": "https://www.fab.com/listings/6a5ae8db-d80f-4b23-b276-87da390cfe56",
+      "categories": [
+        "temperate foliage",
+        "grasses",
+        "ground plants",
+        "flowers",
+        "landscape material"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "277 foliage clusters"
+      ],
+      "published_rating": "4.6/5 from 70 ratings",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free and offers Add to Library; account-specific terms and download require human review.",
+      "human_action": "Inspect species/style and runtime performance; human must claim and download if selected."
+    },
+    {
+      "name": "Fennebuth Material Pack 1",
+      "creator": "Fennebuth",
+      "url": "https://www.fab.com/listings/8965ae39-e070-42cf-82b0-f7dd4d82dcda",
+      "categories": [
+        "asphalt materials",
+        "concrete materials"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "tileable 2K/4K maps",
+        "normal, ORM and height maps"
+      ],
+      "published_rating": "Not recorded in this audit",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free; account-specific terms and download require human review.",
+      "human_action": "Inspect maps and license; cannot by itself remove the apron slab grid or supply environment geometry."
+    },
+    {
+      "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
+      "creator": "Rikhi Studio",
+      "url": "https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918",
+      "categories": [
+        "airport GSE",
+        "vehicles",
+        "airport props"
+      ],
+      "formats": [
+        "Unity",
+        "FBX",
+        "Blender"
+      ],
+      "listing_claims": [
+        "30 vehicles and props",
+        "includes tractor, carts and fuel equipment"
+      ],
+      "published_rating": "Not recorded in this audit",
+      "listing_ai_flag": "Yes",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Current price and selectable license not visible in this audit.",
+      "human_action": "Lower-priority alternative; inspect source quality and license; Unity-focused delivery and AI-assisted disclosure make the RollingCat package a stronger GSE candidate."
     }
   ],
   "fab_license_reference": {
