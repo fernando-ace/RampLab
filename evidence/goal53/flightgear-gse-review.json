@@ -46,15 +46,16 @@
         114.685,
         178.35
       ],
-      "runtime_capture": "evidence/goal53/after/goal53-gpl2-upright-final2-gse-focused.png",
-      "runtime_capture_sha256": "F3158E151C07909B1F9E583C26D10FC814074515EC341628DF74C9EDAB724679",
+      "runtime_capture": "evidence/goal53/after/goal53-gpl2-9f9ba9b-gse-focused.png",
+      "runtime_capture_sha256": "542B79D756916711886234F03A7A7444C100F93E7F086F984765BA519741131C",
       "runtime_capture_resolution": "1280x800",
-      "fps_sample": 53.5,
+      "fps_sample": 52.6,
       "frames_over_500ms": 0,
       "authority": "static visual-only placement in synthetic GSE depot; no simulator entity created",
-      "runtime_log": "evidence/goal53/runtime/goal53-gpl2-upright-final2-gse-focused.log",
-      "runtime_log_sha256": "AC4A3B743D513681FD94B21C69403E5DCA961A18E7C821FA8A46B93649A697DB",
-      "runtime_log_normalization": "Trailing whitespace removed from captured log before hashing."
+      "runtime_log": "evidence/goal53/runtime/goal53-gpl2-9f9ba9b-gse-focused.log",
+      "runtime_log_sha256": "0990A14A8E3504AEF00BD8B3B26B62EF5FDF2B2291F75796FC752187F8492455",
+      "runtime_log_normalization": "Trailing whitespace removed from captured log before hashing.",
+      "runtime_source_commit": "9f9ba9b"
     }
   },
   "comparison": {
