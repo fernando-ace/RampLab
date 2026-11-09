@@ -122,9 +122,9 @@ ARampLabWorldActor::ARampLabWorldActor()
     AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0AirportOpsBaggageTug.SM_CC0AirportOpsBaggageTug"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_CC0BaggageCart.SM_CC0BaggageCart"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_CC0AirportOpsBaggageCart.SM_CC0AirportOpsBaggageCart"));
     BaggageCartMesh = BaggageCart.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;

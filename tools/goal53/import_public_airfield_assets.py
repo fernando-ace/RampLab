@@ -29,6 +29,8 @@ items=[
  ('perimeter-fence-bay','SM_CC0FenceBay','/Game/Goal53/Environment'),
  ('runway-hold-short-sign','SM_CC0HoldShortSign','/Game/Goal53/Environment'),
  ('t-hangar-row','SM_CC0THangarRow','/Game/Goal53/Environment'),
+ ('airport-ops-baggage-tug','SM_CC0AirportOpsBaggageTug','/Game/Goal53/GSE'),
+ ('airport-ops-baggage-cart','SM_CC0AirportOpsBaggageCart','/Game/Goal53/GSE'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()
 asset_filter=[]

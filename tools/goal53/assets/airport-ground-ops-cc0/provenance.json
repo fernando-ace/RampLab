@@ -1,0 +1,31 @@
+{
+  "assets": [
+    {
+      "assetId": "26062",
+      "sourceModelUrl": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "sha256": "24B5047B9B12929F91863B28BC8262B850B34381CE56179C5988AA7D7A98F230",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceAssetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "title": "Baggage Tug (Airport Terminal and Ground Operations)",
+      "license": "CC0 1.0 Universal",
+      "modelFile": "baggage-tug.glb",
+      "dimensions": "Ramp baggage tractor: a low ballasted chassis with an amber bonnet and dash, an open operator station with a seat and named steering wheel, a four post canopy with a beacon, working lights and a rear tow hitch on named road wheels. Original generic design with no operator identity, insignia, lettering or livery. Dimensions 1.76 x 2.36 x 3.14 m (X x Y x Z). Origin at the footprint centre on the ground, driving toward +Z. Wheels and steering wheel are named nodes. Metres, +Y up, +Z front. Named pivot nodes: steering-wheel at [0.000, 1.500, 0.230]; wheel-front-right at [0.720, 0.360, 0.970]; wheel-front-right-steel at [0.720, 0.360, 0.970]; wheel-front-left at [-0.720, 0.360, 0.970]; wheel-front-left-steel at [-0.720, 0.360, 0.970]; wheel-rear-right at [0.720, 0.360, -0.830]; wheel-rear-right-steel at [0.720, 0.360, -0.830]; wheel-rear-left at [-0.720, 0.360, -0.830]; wheel-rear-left-steel at [-0.720, 0.360, -0.830]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: steer and wheel-roll. No skinning. No collision or navigation data."
+    },
+    {
+      "assetId": "26059",
+      "sourceModelUrl": "https://cdn.3dassets.dev/assets/26059/v1/model.glb",
+      "sha256": "B274BAAA13D23A1F79C58DC6E041CFD2FC97E88F772684F1E91710626D4CFE2B",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceAssetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-cart-d2d6b9bd",
+      "title": "Baggage Cart (Airport Terminal and Ground Operations)",
+      "license": "CC0 1.0 Universal",
+      "modelFile": "baggage-cart.glb",
+      "dimensions": "Curtain-sided baggage cart: a low deck on four road wheels with a steered front turntable, corner posts carrying side and end panels, a flat roof with a rain lip and a named drawbar with a coupling eye. Carts couple nose to tail behind a baggage tug to form a train. Dimensions 2.50 x 2.02 x 3.07 m (X x Y x Z). Origin at the footprint centre on the ground, the drawbar toward +Z. Wheels and drawbar are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-rear-right at [1.060, 0.320, -1.215]; wheel-rear-right-steel at [1.060, 0.320, -1.215]; wheel-rear-left at [-1.060, 0.320, -1.215]; wheel-rear-left-steel at [-1.060, 0.320, -1.215]; wheel-front-right at [1.060, 0.320, 0.505]; wheel-front-right-steel at [1.060, 0.320, 0.505]; wheel-front-left at [-1.060, 0.320, 0.505]; wheel-front-left-steel at [-1.060, 0.320, 0.505]; drawbar at [0.000, 0.340, 0.505]; drawbar-charcoal at [0.000, 0.340, 0.505]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll and tilt. No skinning. No collision or navigation data."
+    }
+  ],
+  "aiDisclosure": "The source pack identifies its assets as AI-generated with Claude Fable 5.1.",
+  "packManifestUrl": "https://3dassets.dev/api/v1/packs/airport-terminal-and-ground-operations",
+  "packLicense": "CC0 1.0 Universal",
+  "packUrl": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
+  "contributor": "3D Assets / 3dassets.dev"
+}
