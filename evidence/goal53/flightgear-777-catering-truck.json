@@ -10,7 +10,7 @@
   "assessment": "ACQUIRED_AND_INTEGRATED_AS_STATIC_NON_OPERATIONAL_GSE_DRESSING",
   "geometry": {
     "texture_assignments": "XML material-animation entries preserved by converter",
-    "coordinate_conversion": "AC3D extraction to GLB, Blender glTF reimport to apply axis metadata, centered footprint origin at ground level, textured FBX export",
+    "coordinate_conversion": "AC3D extraction to GLB, Blender glTF reimport to apply source metadata, ground-centered origin, then Unreal-compatible FBX export (-Z forward, Y up); no runtime flip is applied",
     "material_slots": 5,
     "triangles": 13324,
     "unreal_full_dimensions_m": [
@@ -22,7 +22,8 @@
       3.369,
       9.982,
       4.815
-    ]
+    ],
+    "unreal_asset_sha256": "C80AAF607248215A7D7AF8F70C734FEE35ECE5FA572F15C591664AB563552891"
   },
   "visual_review": "evidence/goal53/asset-research-review/flightgear-777-catering-truck.png",
   "source_files": [
@@ -56,7 +57,7 @@
     },
     {
       "path": "Intermediate/goal53-static-fbx/flightgear-gpl2-catering-truck.fbx",
-      "sha256": "A5FEF1FAC018559723ACB04C21778690A3E1ABF7C0DB2664EF0D43686951EE0F"
+      "sha256": "A1C104E68761166A9865AEE144E68CDDD4D0FA6F6A402B3DFF87F74AE5B568A6"
     }
   ],
   "runtime_use": "parked inside simulator-authored GSE depot footprint; no collision; no simulator roster, service state, transform, route, or event changes",

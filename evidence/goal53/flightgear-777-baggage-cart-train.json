@@ -8,15 +8,16 @@
   "selection": "Seven baggage trailer objects named bagagge* extracted from the animated airport service scene; tractor and unrelated objects excluded",
   "conversion": {
     "tool": "tools/goal53/convert_ac3d_candidate.py",
-    "method": "AC3D extraction and XML material texture assignments exported to GLB, reimported through Blender 5.2.3 glTF importer to apply source axis metadata, centered at footprint/ground-level pivot, then exported as textured static FBX",
+    "method": "AC3D extraction and XML material texture assignments exported to GLB, reimported through Blender 5.2.3 glTF importer, centered at footprint/ground-level pivot, then exported as Unreal-compatible FBX (-Z forward, Y up); no runtime flip is applied",
     "triangles": 9736,
     "unreal_import_slots": 4,
+    "unreal_asset_sha256": "A976523542C29899B1AEC99689FC813D8AC983801BF0129B59D8EE069D2D6AB3",
     "unreal_dimensions_m": [
       27.044,
       2.043,
       1.768
     ],
-    "fbx_sha256": "C97688067D6255FCAB4BF2A87D4185A8A1D1EC3A100311710D58D2123F246D38"
+    "fbx_sha256": "35B8E7506BEB13E998E95C93B4027A05F62F511E16A0A40F122F475057A84DDD"
   },
   "review_render": "evidence/goal53/asset-research-review/flightgear-777-baggage-cart-train.png",
   "assessment": "USABLE_WITH_MODIFICATION: static, non-colliding seven-cart airport dressing; improves cart representation but does not provide a production-quality baggage tractor or satisfy overall visual gate",

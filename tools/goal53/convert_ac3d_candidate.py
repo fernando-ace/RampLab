@@ -184,8 +184,10 @@ if output.suffix.lower() == ".fbx":
         global_scale=1.0,
         apply_unit_scale=True,
         apply_scale_options="FBX_SCALE_ALL",
-        axis_forward="-Y",
-        axis_up="Z",
+        # Export in the FBX orientation expected by Unreal. The old Z-up/Y-forward
+        # pair left the AC3D-derived trucks on their sides after UE import.
+        axis_forward="-Z",
+        axis_up="Y",
         mesh_smooth_type="FACE",
         use_tspace=True,
         add_leaf_bones=False,

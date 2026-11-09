@@ -7,6 +7,6 @@
 - Contributors: see the retained upstream `AUTHORS` file.
 - Whitespace normalization: trailing whitespace and excess final blank lines were removed from `AUTHORS` and `cargo_ramp_1.xml` only; original and normalized hashes are recorded in the provenance JSON.
 - Selection: baggage-trailer objects named `bagagge*` extracted from the full animated service assembly; tractor and unrelated cargo-ramp objects are excluded.
-- Conversion: AC3D extraction exported to GLB, reimported through Blender's glTF importer to apply the source axis metadata, centered at the ground-level footprint, then exported as a textured static FBX; texture assignments follow the upstream `cargo_ramp_1.xml` material animations. Source geometry and texture pixels are retained. Unreal's packaged orientation still needs visual verification.
+- Conversion: AC3D extraction exported to GLB, reimported through Blender's glTF importer, centered at the ground-level footprint, then exported as a textured static FBX using Unreal's `-Z` forward / `Y` up convention; texture assignments follow the upstream `cargo_ramp_1.xml` material animations. Source geometry and texture pixels are retained. The viewer no longer applies a 180-degree flip.
 - Use: parked, non-colliding viewer scenery only. The simulator remains authoritative for actual baggage service state, entities, positions, routes, and events.
 - Limitations: this is a seven-cart baggage dolly train, not a complete tractor-and-train set. The matching upstream tractor is visibly low-detail, so it is not included in this asset.

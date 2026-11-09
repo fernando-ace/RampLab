@@ -1083,13 +1083,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (Gpl2CateringTruckMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,
-                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}, 453.5), FVector::OneVector,
-                                0.0f, 0.0f, 180.0f);
+                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}, 453.5), FVector::OneVector);
                         }
                         if (Gpl2BaggageCartTrainMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
-                                ToLocal({Center.X, DepotMinY + 44.0}, 148.8), FVector::OneVector,
-                                0.0f, 180.0f, 0.0f);
+                                ToLocal({Center.X, DepotMinY + 44.0}, 148.8), FVector::OneVector);
                         }
                         UE_LOG(LogRampLab, Display,
                             TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s static=true collision=false"),
