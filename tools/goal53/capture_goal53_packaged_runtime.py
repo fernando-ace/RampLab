@@ -17,6 +17,7 @@ VIEWS = [
     ("low-angle-aircraft", "Ramp Level", 6.5, False),
     ("gse-focused", "Equipment Yard", 6.5, False),
     ("gse-fuel-truck-active", "Follow Vehicle", 5.7, False),
+    ("gse-fuel-truck-follow-side", "Follow Vehicle", 5.7, False),
     ("cinematic-hero", "Cinematic", 6.5, False),
     ("debug-mode-proof", "Cinematic", 8.0, True),
     ("presentation-mode-proof", "Cinematic", 8.0, False),
