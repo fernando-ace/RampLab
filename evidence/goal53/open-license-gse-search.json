@@ -1,0 +1,66 @@
+{
+  "queried_utc_date": "2026-11-09",
+  "scope": ["airport baggage tractor", "airport tug", "airport GSE", "open license 3D model"],
+  "candidates": [
+    {
+      "name": "Airport Tug",
+      "url": "https://sketchfab.com/3d-models/airport-tug-d6cda242978a4bf5882f5c859d1b1e4a",
+      "license": "CC BY-NC-SA",
+      "triangles": 246600,
+      "decision": "Rejected: non-commercial license does not permit project use."
+    },
+    {
+      "name": "Airport Towing Tug",
+      "url": "https://sketchfab.com/3d-models/airport-towing-tug-08390f7b321b4f49b74c2fdd2c37728f",
+      "license": "No permissive license confirmed; page is marked NoAI",
+      "triangles": 110400,
+      "decision": "Not acquired: download rights were not established, and geometry is described as low-poly."
+    },
+    {
+      "name": "TLD JET-16 Airport Tractor chassis",
+      "url": "https://github.com/StingrayCZ/Airport-Ground-Support-Vehicle",
+      "license": "No license file or explicit reuse grant found",
+      "decision": "Not acquired: public repository is not a reuse license; model is a weldment chassis, not a finished production vehicle."
+    },
+    {
+      "name": "Airport baggage towing tractor",
+      "url": "https://www.cadnav.com/3d-models/model-31643.html",
+      "license": "Non-commercial",
+      "triangles": 3335,
+      "decision": "Rejected: non-commercial license."
+    },
+    {
+      "name": "Airport Baggage Tractor",
+      "url": "https://open3dmodel.com/3d-models/airport-baggage-tractor_12251.html",
+      "license": "Personal use or education",
+      "triangles": 9900,
+      "decision": "Rejected: license does not permit the project's intended use."
+    },
+    {
+      "name": "RC Aircraft Tug 1/20 Scale",
+      "url": "https://www.3dgo.app/models/thingiverse/7410721",
+      "license": "CC BY-SA according to listing",
+      "decision": "Not suitable: printable body shell for an RC-car conversion, not a game-ready vehicle asset; no PBR or game import package established."
+    },
+    {
+      "name": "Baggage Tractor (transport luggage at the Airport)",
+      "url": "https://3dgo.app/models/makerworld/3037137",
+      "license": "CC0 according to listing",
+      "decision": "Not integrated: listing describes an OpenSCAD-generated STL for 3D printing, with no game-ready mesh, materials or PBR evidence; original MakerWorld download was not accessed."
+    },
+    {
+      "name": "Pushback tractor",
+      "url": "https://1designtool.com/3d/models/airport-terminal-pushback-tractor",
+      "license": "Commercial use allowed; standalone or model-pack redistribution prohibited by publisher terms",
+      "triangles": 1300,
+      "decision": "Rejected: low-poly style and insufficient mesh detail for the runtime close-view gate."
+    },
+    {
+      "name": "Lowpoly Airport Baggage Tractor",
+      "url": "https://superhivemarket.com/products/lowpoly-airport-baggage-tractor",
+      "license": "Marketplace Creative Commons listing; asset costs $7",
+      "decision": "Not acquired: purchase prohibited by task; low-poly listing is not a free public source."
+    }
+  ],
+  "result": "No publicly downloadable, clearly permissive, game-ready airport GSE asset in this search met the production close-view requirement without account-gated or marketplace acquisition."
+}
