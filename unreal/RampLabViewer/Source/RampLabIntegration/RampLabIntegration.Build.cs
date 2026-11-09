@@ -32,6 +32,9 @@ public class RampLabIntegration : ModuleRules
             "$(TargetOutputDir)/Scenarios/baseline.yaml",
             Path.Combine(RepositoryRoot, "scenarios", "baseline.yaml"));
         RuntimeDependencies.Add(
+            "$(TargetOutputDir)/Scenarios/ramplab_demo_airport.yaml",
+            Path.Combine(RepositoryRoot, "scenarios", "ramplab_demo_airport.yaml"));
+        RuntimeDependencies.Add(
             "$(TargetOutputDir)/Scenarios/high_capacity.yaml",
             Path.Combine(RepositoryRoot, "scenarios", "high_capacity.yaml"));
         RuntimeDependencies.Add(
