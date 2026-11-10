@@ -1085,7 +1085,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (Gpl2GoldhofertPushbackMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
-                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, 78.0), FVector::OneVector, 90.0f, 180.0f);
+                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, 78.0), FVector::OneVector, 90.0f);
                         }
                         if (Gpl2CateringTruckMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,
