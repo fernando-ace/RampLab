@@ -1093,7 +1093,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (Gpl2BaggageCartTrainMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
-                                ToLocal({Center.X, DepotMinY + 44.0}, 148.8), FVector::OneVector);
+                                ToLocal({Center.X, DepotMinY + 44.0}), FVector::OneVector);
                         }
                         UE_LOG(LogRampLab, Display,
                             TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s static=true collision=false"),
