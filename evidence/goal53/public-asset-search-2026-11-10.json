@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-10",
+  "purpose": "Reopen public GSE sourcing before deciding whether human asset installation is required",
+  "constraints": [
+    "No account login or account creation",
+    "No purchase, credit use, or marketplace license selection",
+    "Require a clear license and a quality level suitable for close packaged-runtime views"
+  ],
+  "candidates": [
+    {
+      "name": "Meshy pre-made Airport gallery",
+      "url": "https://www.meshy.ai/tags/airport",
+      "license_claim": "The gallery FAQ says pre-made gallery assets are CC0; assets generated on a free plan are CC BY 4.0",
+      "relevant_listings": [
+        "Airport Tug at Frankfurt",
+        "Airport Tug",
+        "Airport Tug Vehicle",
+        "Luggage Hand Cart 01",
+        "Luggage Hand Cart 02"
+      ],
+      "access": "The page says an account is needed to download FBX, OBJ, and STL files",
+      "disposition": "Not acquired; account creation is excluded. Catalog-wide license claim and names do not establish the quality or completeness of a realistic baggage tractor with coupled cart train."
+    },
+    {
+      "name": "AIPRINTGEN Airport Baggage Tug",
+      "url": "https://aiprintgen.com/3d-models/realistic-airport-baggage-tug-3d-model-03f628",
+      "license_claim": "The model page describes broad commercial use but lists usage terms as not verified; the service agreement grants rights to a user's own results, not clearly to this public model as a redistributable project asset",
+      "access": "The page offers a free optimized model; the agreement says most functionality requires registration. Full quality requires registration and one credit.",
+      "disposition": "Not acquired; no verified redistributable license for this specific model, registration gate, and full-quality credit requirement prevent use under the task constraints."
+    },
+    {
+      "name": "Sketchfab Airport Tug and pushback references",
+      "urls": [
+        "https://sketchfab.com/3d-models/airport-tug-d6cda242978a4bf5882f5c859d1b1e4a",
+        "https://sketchfab.com/3d-models/pushback-e15e6f76f18e4b02b7009df0fb018fc8"
+      ],
+      "license_claims": [
+        "Airport Tug: CC BY-NC-SA; excluded from commercial project use",
+        "pushback: CC BY per public search result; page/download availability not independently verified"
+      ],
+      "disposition": "Airport Tug excluded because its license prohibits commercial use. Pushback could be a useful service-vehicle candidate if a directly accessible download and complete attribution are verified; it does not itself supply the missing baggage tractor/cart train."
+    },
+    {
+      "name": "Open3dModel airport equipment index",
+      "url": "https://open3dmodel.com/3d-models/airport-equipment",
+      "license_claim": "Index page does not establish per-model licenses",
+      "disposition": "Not acquired; individual asset rights are not clear from the catalog page."
+    }
+  ],
+  "existing_direct_downloads_rechecked": {
+    "3DAssets.dev Airport Terminal and Ground Operations": "CC0, direct public GLB downloads; packaged close-view review still shows stylized toy-like baggage tug/cart forms",
+    "FlightGear FGDATA": "GPL source assets directly acquired; cart train is available but no suitable matching baggage tractor was found in the examined candidates",
+    "Poly Haven and Innerscene": "CC0 pavement, environment, terminal, and hangar assets already acquired; they do not address the baggage GSE close-view gap"
+  },
+  "result": "This pass did not find a new asset that is both directly downloadable without an account and suitable to close the production-quality baggage tractor plus cart-train gap. Continue the asset-first goal with the direct-download sources and image-driven implementation work; do not mark complete."
+}
