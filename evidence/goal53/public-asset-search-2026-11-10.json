@@ -8,6 +8,24 @@
   ],
   "candidates": [
     {
+      "name": "Airfield — Small Airport Kit: Pushback Tug and Baggage Cart Train",
+      "source": "https://threejsassets.com/packs/airfield",
+      "pushback_tug": {
+        "source_url": "https://threejsassets.com/assets/pushback-tug",
+        "triangles": 15990,
+        "license": "Free Commercial License",
+        "download": "The asset page requires sign-in to download"
+      },
+      "baggage_cart_train": {
+        "source_url": "https://threejsassets.com/assets/baggage-cart-train",
+        "triangles": 21960,
+        "license": "Pack Commercial License",
+        "download": "Only included in the $49 Airfield pack; not sold individually"
+      },
+      "quality_notes": "The published model specs suggest substantially more geometry and scene detail than the currently integrated CC0 tug/cart models, but both are authored in a stylized low-poly scale.",
+      "disposition": "Strong fallback candidate, not acquired because download requires account interaction and the matching baggage train requires purchase. Do not treat catalog preview/specifications as packaged-runtime acceptance evidence."
+    },
+    {
       "name": "TLD JET-16 Airport Tractor CAD repository",
       "url": "https://github.com/StingrayCZ/Airport-Ground-Support-Vehicle",
       "license_claim": "No license file or redistribution grant is present in the public repository contents",
