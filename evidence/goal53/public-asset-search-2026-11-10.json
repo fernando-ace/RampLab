@@ -8,6 +8,20 @@
   ],
   "candidates": [
     {
+      "name": "TLD JET-16 Airport Tractor CAD repository",
+      "url": "https://github.com/StingrayCZ/Airport-Ground-Support-Vehicle",
+      "license_claim": "No license file or redistribution grant is present in the public repository contents",
+      "repository_contents": "README.md and Photo directory; no downloadable CAD or game model file was present",
+      "description": "The README describes a weldment chassis design for a prototype airport tractor, not a finished vehicle asset",
+      "disposition": "Not usable as a project asset because the model file is absent and the license is unknown."
+    },
+    {
+      "name": "Open3dModel Airport Baggage Tractor listing",
+      "url": "https://open3dmodel.com/3d-models/airport-baggage-tractor_12251.html",
+      "license_claim": "The catalog search result identifies personal-use or educational-use terms",
+      "disposition": "Excluded because the stated license does not establish permission for this project use."
+    },
+    {
       "name": "Baggage Tractor (transport luggage at the Airport)",
       "url": "https://3dgo.app/models/makerworld/3037137",
       "source_platform": "MakerWorld",
