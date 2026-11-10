@@ -1,0 +1,25 @@
+{
+  "asset": "FlightGear GroundServices follow-me van",
+  "source_repository": "https://github.com/thomass171/GroundServices",
+  "source_revision": "3c217f2d163e2921a999dbc5a6f8e2d2984690f7",
+  "source_path": "Models/GroundServices/Followme/followme.ac and referenced image files",
+  "license": "GNU GPL version 3; the full repository license is retained beside the source",
+  "access": "Public raw GitHub downloads; no account, marketplace, purchase, or terms flow",
+  "upstream_credits": "CREDITS thanks all FlightGear project contributors but does not identify the follow-me model author individually",
+  "disposition": "REJECTED_FOR_PRODUCTION_VISUALS",
+  "assessment": "The follow-me van is a plausible airport service vehicle category, but the converted appearance has a high-contrast checkerboard exterior and a detached oversized mesh. Materials and overall presentation do not meet the Goal 53 close-view bar. It was not integrated.",
+  "review_image": "evidence/goal53/asset-research-review/flightgear-gpl3-followme-review.png",
+  "review_image_sha256": "AD2AD8E07FE5299B1E1B457DEC2A9CD35E2964E4311107E9395586D79200829E",
+  "converted_review_glb": "tools/goal53/assets/flightgear-gpl3-followme-review/followme-review.glb",
+  "converted_review_glb_sha256": "712901A531B9B75072F1E942BC75A1B08AA80ECEF00BAF99D09CD73BBDEA990B",
+  "source_file_hashes": {
+    "CREDITS": "9466545ADA89C18D26FA98B78BB03197353808E8DCC61CBBD244B0D8D8B0AFE9",
+    "followme.ac": "224BB80F04C94C12353AB8E412C8F5A0AC68A598102AAF4FEDB3292C27BDCBC1",
+    "followmeinterior.png": "CF623E277AEBC0929D4C4845EBF345972319A82267D22A1A377C9AB3DC9247CD",
+    "followmeoutside.png": "244E6AE63779BDBFB0F8B68893E78DC72A79382FBB6FB74C35BF90E6B1D23882",
+    "followmewheel.png": "8633BA751D7137487661E9B7A2F07173599E0DD2BC7F15857270694D3E028F5E",
+    "LICENSE": "589ED823E9A84C56FEB95AC58E7CF384626B9CBF4FDA2A907BC36E103DE1BAD2",
+    "Messages/blanco.png": "4A87F4FC885CD9AB4249E4946F30E81F926497F0597BBD0AC12A743632514F2F"
+  },
+  "review_tool": "Blender 5.2.3; tools/goal53/convert_ac3d_candidate.py and tools/goal53/review_flightgear_followme.py"
+}

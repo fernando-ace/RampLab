@@ -1,0 +1,27 @@
+{
+  "experiment": "Full packaged reference-view suite with reduced internal render resolution",
+  "date": "2026-11-09",
+  "package_source_commit": "a2386a101686b83b5cd855cdad56df95e7b85372",
+  "capture_tool_commit": "e563de41cf300e0814ee6acbd21a1708ef7b88be",
+  "output_resolution": "1920x1200",
+  "internal_screen_percentage": 55,
+  "console_variables": [
+    "r.VSync 0",
+    "r.ScreenPercentage 55",
+    "r.TemporalAA.Upsampling 1",
+    "t.MaxFPS 120"
+  ],
+  "capture_label": "goal53-e563de4-screen55full",
+  "manifest": "evidence/goal53/runtime/goal53-packaged-runtime.json",
+  "views": 12,
+  "fps_sample_range": [36.0, 50.5],
+  "views_with_every_sample_at_or_above_45_fps": [
+    "airport-overview",
+    "apron-operation",
+    "active-aircraft-service",
+    "gse-fuel-truck-active"
+  ],
+  "simulator_state_captured_for_every_view": true,
+  "maximum_observed_frames_over_500ms": 0,
+  "assessment": "Performance gate failed: most views remain below 45 FPS even at 55% internal resolution. Visual gate also failed: direct review of overview, GSE, and cinematic images shows the same sparse composition, flat apron, low-detail GSE, and weak aircraft presentation; this reduced-scale experiment is not acceptance evidence."
+}

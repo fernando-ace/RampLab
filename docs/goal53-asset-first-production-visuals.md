@@ -2,6 +2,14 @@
 
 **Current status: ACTIVE — continue asset-first search and runtime iteration.** The latest permissive public-source review has produced useful airport assets, including an integrated CC0 baggage set; it has not yet established that human asset installation is unavoidable. Cesium and aircraft-import blockers are resolved locally without account interaction. The latest packaged visual and FPS gates remain failed, so Goal 53 is not complete. Candidate dispositions are in `evidence/goal53/public-asset-search-2026-11-09-round2.json` and `evidence/goal53/public-asset-search-2026-11-09-continuation.json`.
 
+### Resumed review — public FlightGear follow-me vehicle and 55% packaged suite — 2026-11-09
+
+The public `thomass171/GroundServices` repository (GPL-3.0) also contains a follow-me van. It was downloaded from the pinned public source without an account or terms flow, converted with Blender for inspection, and retained with source, license, credits, hashes, and render evidence. The exterior appears checkerboard-patterned and the converted scene includes a detached oversized mesh, so the asset was rejected and not integrated. Detailed provenance is in `evidence/goal53/flightgear-gpl3-followme-review.json`.
+
+The packaged 12-view suite was also captured at 1920×1200 with 55% internal screen percentage, VSync disabled, and TAA upsampling enabled. Every view recorded live simulator state and zero sampled frames over 500 ms, but the rates ranged from 36.0 to 50.5 FPS and only four views kept every sample at or above 45 FPS. The overview, GSE, and cinematic shots still fail visual review. This is a performance experiment, not acceptance evidence; per-view records are in `evidence/goal53/runtime/goal53-screen55full-evaluation.json` and the packaged runtime manifest.
+
+The goal remains active. The available public sources cover useful categories, but reviewed assets still do not make the captured scene meet the visual bar; the 45 FPS gate also remains open. Do not treat the earlier provisional human-action text below as the current disposition while this investigation continues.
+
 ### Reopened packaged-runtime review — AMVLab A320 and full-resolution suite — 2026-11-09
 
 The AMVLab logo-free A320 body (CC BY 4.0) with CC0 landing gear is converted to a static FBX, imported with its own texture material, and selected deterministically by the viewer for even aircraft IDs. This does not alter simulator authority. CesiumForUnreal 2.29.1 remains available locally from an existing installation; neither it nor the original CC0 Interchange skeletal hierarchy requires a human install or account interaction.
