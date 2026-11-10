@@ -13,6 +13,7 @@ GAME_REQUEST = Path(os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE", ""))
 GAME_BINARY = GAME_REQUEST.parent / GAME_REQUEST.stem / "Binaries" / "Win64" / GAME_REQUEST.name
 GAME = GAME_BINARY if GAME_BINARY.is_file() else GAME_REQUEST
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
+CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False),
     ("apron-operation", "Apron", 7.0, False),
@@ -47,11 +48,13 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
         raise FileExistsError(f"Incomplete existing capture evidence for {view_id}; refusing to overwrite")
     if not reuse_existing:
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
+        cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
              f'-RampLabPlaybackSpeed=10 -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
-             f'{" -RampLabDebug" if debug else ""}')
+             f'{" -RampLabDebug" if debug else ""}'
+             f'{cvar_arg}')
         proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
         try:
             deadline=time.monotonic()+max(600,delay+150)
