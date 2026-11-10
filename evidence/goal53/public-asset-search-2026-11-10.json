@@ -8,6 +8,16 @@
   ],
   "candidates": [
     {
+      "name": "Baggage Tractor (transport luggage at the Airport)",
+      "url": "https://3dgo.app/models/makerworld/3037137",
+      "source_platform": "MakerWorld",
+      "license_claim": "CC0, as reported by the public listing",
+      "format_and_origin": "STL generated from OpenSCAD for 3D printing",
+      "public_preview_assessment": "The preview shows a simplified single-piece print model with integrated wheels, sparse cab detail, no separate materials, and no visible cart train; unsuitable for close real-time vehicle presentation.",
+      "access": "The aggregator listing is visible, but its download page is protected by an automated challenge and the original MakerWorld page was unavailable to the review client. No challenge or account flow was bypassed.",
+      "disposition": "Excluded on quality and acquisition-route grounds; the CC0 claim does not make this print-oriented shell a game-ready production asset."
+    },
+    {
       "name": "Meshy pre-made Airport gallery",
       "url": "https://www.meshy.ai/tags/airport",
       "license_claim": "The gallery FAQ says pre-made gallery assets are CC0; assets generated on a free plan are CC BY 4.0",
