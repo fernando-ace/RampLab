@@ -1,0 +1,47 @@
+{
+ "slug": "airport-terminal",
+ "triangles": 11268,
+ "texture_px": 2048,
+ "triangles_light": null,
+ "texture_px_light": null,
+ "files": {
+  "glb": {
+   "name": "airport-terminal.glb",
+   "bytes": 982692
+  },
+  "blend": {
+   "name": "airport-terminal.blend",
+   "bytes": 751557
+  },
+  "fbx": {
+   "name": "airport-terminal.fbx",
+   "bytes": 1410188
+  },
+  "obj": {
+   "name": "airport-terminal-obj.zip",
+   "bytes": 727195
+  },
+  "usdz": {
+   "name": "airport-terminal.usdz",
+   "bytes": 1389936
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "39.900 x 33.179 x 27.200",
+  "triangles": 11268,
+  "textures": "PBR 2048px: base color, roughness, metallic, normal (baked)",
+  "generator": "Created by grab3d",
+  "created": "2026-10-25",
+  "real_size": "compact airport terminal, hall 32 x 14 m (10.7 m roof crown) with curbside canopy, 27.2 m control tower with glass cab, 11 m jet bridge on the apron side; approx. 39.9 x 33.2 m incl. curb and apron",
+  "notes": "exterior only (closed building, opaque glazing, no interior); landside faces -Y, apron and jet bridge on +Y; aeroplane pictograms instead of lettering, no brand, no airline livery; no movable parts",
+  "set": "Cozy Buildings Kit"
+ },
+ "origin": {
+  "method": "procedural",
+  "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+  "ai_content": false,
+  "ai_assisted_code": true
+ }
+}

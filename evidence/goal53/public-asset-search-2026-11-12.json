@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-12",
+  "scope": "publicly downloadable permissive airport assets for RampLab Goal 53",
+  "status": "HUMAN_ASSET_ACTION_REQUIRED after focused public-asset evaluation",
+  "candidates": [
+    {
+      "name": "Grab3D Airport Terminal",
+      "source_page": "https://grab3d.com/models/buildings/airport-terminal/",
+      "download_url": "https://grab3d.com/dl/airport-terminal/airport-terminal.glb",
+      "license": "CC0 1.0 Universal",
+      "retrieval": "Direct public download, no account interaction, 2026-11-12",
+      "local_file": "tools/goal53/assets/grab3d-airport-cc0/airport-terminal.glb",
+      "sha256": "56F6CC1B1500A4FA8F4ADECD78DBA81B6A9C2B245AA958267726E2BC5EDDB025",
+      "reported_triangles": 11268,
+      "reported_texture": "2K PBR",
+      "reported_dimensions_m": [39.9, 33.18, 27.2],
+      "reported_style": "lightweight stylized",
+      "disposition": "REJECTED_FOR_SCENE_INTEGRATION",
+      "reason": "The public metadata explicitly says lightweight/stylized; a single terminal plus 27 m tower and jet bridge is a poor fit for the fictional small FBO, and does not close the baggage tractor/cart-train gap. Package LICENSE.txt and manifest.json are preserved beside the model."
+    },
+    {
+      "name": "3DAssets.dev Aircraft Fleet and Airfield aircraft tug",
+      "source_page": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-aircraft-tug-2c52813e",
+      "pack_page": "https://3dassets.dev/packs/aircraft-fleet-and-airfield",
+      "license": "CC0 1.0 Universal",
+      "retrieval": "Direct public GLB, no account interaction; previously acquired into review-only folder",
+      "local_file": "tools/goal53/assets/3dassets-aircraft-fleet-and-airfield-review/aircraft-tug.glb",
+      "sha256": "5CEF344B921C6FC2CFA8E206AB7644C8E85C4C1BC7ABE667EE93AD89C4CC95AC",
+      "review": "evidence/goal53/asset-research-review/aircraft-tug-close.png",
+      "reported_triangles": 3898,
+      "reviewed_dimensions_m": [1.772, 5.51, 2.272],
+      "disposition": "REJECTED_FOR_CLOSE_VIEW_GSE",
+      "reason": "Focused review shows a rectangular, minimally formed tug body and simple geometry. It remains recognizably a toy/stylized asset at apron camera distance, so the 3,898 triangle count does not translate to the required production visual quality."
+    },
+    {
+      "name": "1DesignTool baggage tug and pushback tractor",
+      "source_pages": [
+        "https://1designtool.com/3d/models/airport-terminal-baggage-tug",
+        "https://1designtool.com/3d/models/airport-terminal-pushback-tractor"
+      ],
+      "license": "1DesignTool custom license; game/commercial compiled use permitted, source/model-pack redistribution prohibited",
+      "retrieval": "Direct public GLBs, no account interaction; previously acquired into review-only folder",
+      "disposition": "REJECTED_FOR_CLOSE_VIEW_GSE",
+      "reason": "At 1,268 and 1,300 triangles respectively, the included models are clearly low-poly; the separate trolley is a passenger luggage trolley rather than a coupled aircraft baggage cart train."
+    },
+    {
+      "name": "3dstl.io Pushbag tug",
+      "source_page": "https://www.3dstl.io/printable-detail/Pushbag-tug-hejHdo",
+      "license_claim_on_listing": "Creative Commons Attribution; version unspecified",
+      "retrieval": "Public page and ordinary download workflow; no sign-in or terms acceptance. ZIP contains only source STL; page-listed converted GLB was not delivered.",
+      "local_file": "tools/goal53/assets/3dstl-pushbag-tug-cc-by-review/Pushbag tug-3DPEA/pushbacktug.stl",
+      "sha256_zip": "626D75C52D0D644C50076F0B96C252EDAE4B1193468110C063414D1B1D62A2D3",
+      "sha256_stl": "1E584F1C78C5E4288BB247C0CC07B00598083125704A8C0062813813B7953619",
+      "review": "evidence/goal53/asset-research-review/3dstl-pushbag-tug.png",
+      "measured_triangles": 854,
+      "measured_bounds_source_units": [7.0, 4.0, 15.2],
+      "disposition": "REJECTED_FOR_GAME_READY_GSE",
+      "reason": "The print-oriented STL is a single untextured mesh with only 854 triangles; focused render reads as a broad featureless block. The displayed listing CC-BY version is unspecified. It is not a credible airport tug at runtime distance and does not include baggage carts."
+    },
+    {
+      "name": "Existing Innerscene CC0 terminal, hangar, and tower",
+      "source_pages": [
+        "https://www.innerscene.com/tools/library/3d-parts/airport-terminal-dac2ab00",
+        "https://www.innerscene.com/tools/library/3d-parts/aircraft-hangar-67cccf91",
+        "https://www.innerscene.com/tools/library/3d-parts/control-tower-3f20dcaf"
+      ],
+      "license": "CC0 1.0 Universal",
+      "disposition": "ALREADY_ACQUIRED_AND_REVIEWED",
+      "reason": "These provide architectural coverage but the packaged scene evidence remains sparse and the façades/materials do not supply the required high-quality coherent small-FBO presentation."
+    }
+  ],
+  "search_disposition": {
+    "covered_categories": ["aircraft", "terminal/FBO", "hangars", "control tower", "fencing", "pavement", "fuel/service equipment", "pushback tug", "stylized baggage tug/cart", "airport props", "lights/signage", "environment dressing"],
+    "remaining_visual_asset_gap": "A production-quality, game-ready airport baggage tractor with a correctly coupled baggage-cart train and a compatible high-quality service-vehicle set. Existing terminal/hangar, pavement, fence, lights, signs, and props cover these categories as legal starter assets but do not presently make the packaged composition meet the visual gate.",
+    "cesium_blocker": "Resolved locally: project-compatible CesiumForUnreal 2.29.1 is present in this worktree from a pre-existing local installation; no account interaction or unrelated environment changes.",
+    "cc0_aircraft_import": "Resolved: Interchange skeletal hierarchy was converted/extracted to a static FBX and accommodated by the viewer-side static mesh adapter. Simulator identity/transforms remain authoritative.",
+    "goal_completion": "HUMAN_ASSET_ACTION_REQUIRED for the baggage tractor/cart-train and compatible service-vehicle quality gate. Goal 53 remains incomplete; packaged screenshots are below visual acceptance, the 45 FPS floor is open, and final multi-view capture remains outstanding."
+  }
+}
