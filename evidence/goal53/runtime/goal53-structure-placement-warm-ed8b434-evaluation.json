@@ -1,0 +1,24 @@
+{
+  "id": "airport-overview",
+  "camera": "Airport Overview",
+  "mode": "presentation",
+  "source_commit": "ed8b434d0907ccfab57606ca5834c9241cdc678b+working-tree-environment-fix",
+  "image": "evidence/goal53/after/goal53-structure-placement-warm-ed8b434-airport-overview.png",
+  "image_sha256": "2A0E9F2E78683A53D2E6A8CDC6A6727A1A840737A1863313BF0B5A298C8D85C8",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-structure-placement-warm-ed8b434-airport-overview.log",
+  "runtime_log_sha256": "DD6BF82FC8EC26A0CFA479D5C6E0CC3BC94E892CE8B633628131F3BBC4EC9BE3",
+  "simulation_state_captured": true,
+  "fps_samples_observed": [
+    46.6,
+    47.6,
+    47.9,
+    47.5
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

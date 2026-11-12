@@ -1194,24 +1194,35 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     // convert all proportional position offsets before adding them.
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
+                    const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
+                        && Cc0AirportTerminalMesh != nullptr;
+                    const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
+                        && Cc0AircraftHangarMesh != nullptr;
                     UMaterialInstanceDynamic* StructureSurface =
                         Area.kind == "maintenance_overflow" || Area.kind == "gse_depot"
                             ? HangarFacade : Building;
-                    AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
-                        StructureSurface);
+                    // A real imported structure replaces the old box proxy. Keeping
+                    // both put the detailed mesh on top of a second building-sized
+                    // slab, obscuring its lower facade and lifting it off the pad.
+                    if (!bUsesTerminalAsset && !bUsesHangarAsset)
+                        AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
+                            StructureSurface);
                     if (Area.kind == "terminal_apron" && Cc0AirportTerminalMesh != nullptr) {
-                        // The terminal model is centered at its pivot and its
-                        // apron-facing glazing is oriented toward local +Y.
+                        // The terminal model is centered at its pivot. Location
+                        // already carries half the proxy-box height (5 m), so add
+                        // only the remaining 7.55 m needed to put its 25.1 m body
+                        // on the support pad. Its apron-facing glazing points +Y.
                         AddStaticAsset(TEXT("DemoCC0AirportTerminal"), Cc0AirportTerminalMesh,
-                            Location + FVector(0.0, 0.0, 1255.0), FVector(0.68, 0.68, 0.68));
+                            Location + FVector(0.0, 0.0, 755.0), FVector(0.68, 0.68, 0.68));
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
                         if (Cc0AircraftHangarMesh != nullptr) {
-                            // Imported hangar pivot is centered; lift it by half
-                            // its 25 m height to sit on the simulator-derived pad.
+                            // The imported hangar is centered at its pivot and 25 m
+                            // tall. Account for Location's existing 5 m proxy-center
+                            // offset so its base sits on the simulator-derived pad.
                             AddStaticAsset(TEXT("DemoCC0AircraftHangar"), Cc0AircraftHangarMesh,
-                                Location + FVector(0.0, 0.0, 1250.0), FVector::OneVector);
+                                Location + FVector(0.0, 0.0, 750.0), FVector::OneVector);
                             continue;
                         }
                         // The simulator's maintenance support footprint anchors a
