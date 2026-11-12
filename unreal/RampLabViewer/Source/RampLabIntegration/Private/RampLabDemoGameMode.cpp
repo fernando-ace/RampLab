@@ -51,14 +51,12 @@ void ARampLabDemoGameMode::BeginPlay()
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
         if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
             && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
-            // Keep the synthetic presentation capture at full output resolution
-            // while using a modestly reduced internal render scale. The viewer's
-            // airport-wide scene is fill-rate sensitive, and 85% preserves the
-            // visible material/marking detail at 1280x800 while clearing the
-            // reference-capture frame-rate target on the development machine.
+            // Keep the 1920x1200 presentation output while reducing internal pixel cost
+            // for the full-airport camera. Temporal upscaling reconstructs the final
+            // output; packaged captures determine whether the detail remains acceptable.
             if (auto* ScreenPercentage = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) {
-                ScreenPercentage->Set(85.0f, ECVF_SetByCode);
-                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=85 output_resolution_preserved=true"));
+                ScreenPercentage->Set(60.0f, ECVF_SetByCode);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=60 output_resolution_preserved=true"));
             }
             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
                 auto* Fog = Haze->GetComponent();
