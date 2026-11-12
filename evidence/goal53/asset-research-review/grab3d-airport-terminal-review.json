@@ -1,0 +1,13 @@
+{
+  "source": "https://grab3d.com/models/buildings/airport-terminal/",
+  "license": "CC0 1.0",
+  "dimensions_m": [
+    39.9,
+    33.179,
+    27.2
+  ],
+  "triangles": 11268,
+  "mesh_objects": 3,
+  "material_count": 13,
+  "sha256": "56F6CC1B1500A4FA8F4ADECD78DBA81B6A9C2B245AA958267726E2BC5EDDB025"
+}
