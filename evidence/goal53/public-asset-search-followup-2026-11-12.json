@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-12",
+  "scope": "incremental public asset evaluation for Goal 53",
+  "candidates": [
+    {
+      "name": "Battle Royale Town and Airfield CC0 pack",
+      "source": "https://3dassets.dev/packs/battle-royale-town-and-airfield",
+      "license": "CC0 1.0 Universal",
+      "access": "Public CDN; no account or marketplace flow",
+      "review_evidence": "evidence/goal53/asset-research-review/battle-royale-airfield-asset-sheet.png and battle-royale-airfield-asset-review.json",
+      "disposition": "REVIEWED_NOT_INTEGRATED",
+      "reason": "Contains a 3,244-triangle tug, modular hangar, tower, fence, runway/taxiway slabs, signs, lights, cones, and a 3,896-triangle fuel bowser. The focused tug render has a simplified toy-like body; the pack uses a military/abandoned-town palette and battle-royale dressing. Its assets are permissive but do not fit the synthetic civilian FBO presentation or close the production GSE quality gap."
+    },
+    {
+      "name": "Aviation Hangar Pack — Hangar + Light Aircraft",
+      "source": "https://greanapple.itch.io/aviation-hangar-pack",
+      "license": "Listing says personal and commercial project use; no CC0/CC-BY or clear redistribution grant shown",
+      "access": "Listed as name-your-price on itch.io; no download or account interaction",
+      "disposition": "EXCLUDED_LICENSE_CLARITY_AND_MARKETPLACE_CONSTRAINT",
+      "reason": "Promising photoreal corrugated hangar, modular asphalt, PBR textures, and LODs, but the public listing does not specify a clear permissive license or rights to redistribute the source assets in this project. The user prohibited purchase and accepting marketplace licenses, so the pack was not acquired."
+    }
+  ],
+  "result": "No newly reviewed source qualifies as both clearly redistributable under the user's requested license class and suitable for the production-quality active GSE gap. Existing permissive terminal, hangar, pavement, fence, signage, props, and vehicle candidates remain documented in the preceding manifests."
+}
