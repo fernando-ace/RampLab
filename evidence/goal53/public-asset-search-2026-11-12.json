@@ -13,7 +13,11 @@
       "sha256": "56F6CC1B1500A4FA8F4ADECD78DBA81B6A9C2B245AA958267726E2BC5EDDB025",
       "reported_triangles": 11268,
       "reported_texture": "2K PBR",
-      "reported_dimensions_m": [39.9, 33.18, 27.2],
+      "reported_dimensions_m": [
+        39.9,
+        33.18,
+        27.2
+      ],
       "reported_style": "lightweight stylized",
       "disposition": "REJECTED_FOR_SCENE_INTEGRATION",
       "reason": "The public metadata explicitly says lightweight/stylized; a single terminal plus 27 m tower and jet bridge is a poor fit for the fictional small FBO, and does not close the baggage tractor/cart-train gap. Package LICENSE.txt and manifest.json are preserved beside the model."
@@ -28,7 +32,11 @@
       "sha256": "5CEF344B921C6FC2CFA8E206AB7644C8E85C4C1BC7ABE667EE93AD89C4CC95AC",
       "review": "evidence/goal53/asset-research-review/aircraft-tug-close.png",
       "reported_triangles": 3898,
-      "reviewed_dimensions_m": [1.772, 5.51, 2.272],
+      "reviewed_dimensions_m": [
+        1.772,
+        5.51,
+        2.272
+      ],
       "disposition": "REJECTED_FOR_CLOSE_VIEW_GSE",
       "reason": "Focused review shows a rectangular, minimally formed tug body and simple geometry. It remains recognizably a toy/stylized asset at apron camera distance, so the 3,898 triangle count does not translate to the required production visual quality."
     },
@@ -53,7 +61,11 @@
       "sha256_stl": "1E584F1C78C5E4288BB247C0CC07B00598083125704A8C0062813813B7953619",
       "review": "evidence/goal53/asset-research-review/3dstl-pushbag-tug.png",
       "measured_triangles": 854,
-      "measured_bounds_source_units": [7.0, 4.0, 15.2],
+      "measured_bounds_source_units": [
+        7.0,
+        4.0,
+        15.2
+      ],
       "disposition": "REJECTED_FOR_GAME_READY_GSE",
       "reason": "The print-oriented STL is a single untextured mesh with only 854 triangles; focused render reads as a broad featureless block. The displayed listing CC-BY version is unspecified. It is not a credible airport tug at runtime distance and does not include baggage carts."
     },
@@ -67,10 +79,35 @@
       "license": "CC0 1.0 Universal",
       "disposition": "ALREADY_ACQUIRED_AND_REVIEWED",
       "reason": "These provide architectural coverage but the packaged scene evidence remains sparse and the façades/materials do not supply the required high-quality coherent small-FBO presentation."
+    },
+    {
+      "name": "AIPRINTGEN Airport Baggage Tug",
+      "source_page": "https://aiprintgen.com/3d-models/realistic-airport-baggage-tug-3d-model-03f628",
+      "user_agreement": "https://aiprintgen.com/user-agreement",
+      "license": "No asset license or third-party-use grant identified",
+      "retrieval": "No download or account interaction; full-quality GLB requires registration and 1 credit, while free optimized GLB is about 1.2 MB",
+      "reported_full_file": "40.2 MB GLB",
+      "reported_free_file": "~1.2 MB optimized GLB",
+      "mesh_specs": "Unverified on asset page",
+      "disposition": "EXCLUDED_LICENSE_AND_ACCESS",
+      "reason": "The published user agreement governs rights in a users own Results; it does not provide a clear permission grant for shipping another contributors public model. Free optimized usage terms and mesh specs are unverified; detailed file requires registration and a credit. No account or terms acceptance occurred."
     }
   ],
   "search_disposition": {
-    "covered_categories": ["aircraft", "terminal/FBO", "hangars", "control tower", "fencing", "pavement", "fuel/service equipment", "pushback tug", "stylized baggage tug/cart", "airport props", "lights/signage", "environment dressing"],
+    "covered_categories": [
+      "aircraft",
+      "terminal/FBO",
+      "hangars",
+      "control tower",
+      "fencing",
+      "pavement",
+      "fuel/service equipment",
+      "pushback tug",
+      "stylized baggage tug/cart",
+      "airport props",
+      "lights/signage",
+      "environment dressing"
+    ],
     "remaining_visual_asset_gap": "A production-quality, game-ready airport baggage tractor with a correctly coupled baggage-cart train and a compatible high-quality service-vehicle set. Existing terminal/hangar, pavement, fence, lights, signs, and props cover these categories as legal starter assets but do not presently make the packaged composition meet the visual gate.",
     "cesium_blocker": "Resolved locally: project-compatible CesiumForUnreal 2.29.1 is present in this worktree from a pre-existing local installation; no account interaction or unrelated environment changes.",
     "cc0_aircraft_import": "Resolved: Interchange skeletal hierarchy was converted/extracted to a static FBX and accommodated by the viewer-side static mesh adapter. Simulator identity/transforms remain authoritative.",
