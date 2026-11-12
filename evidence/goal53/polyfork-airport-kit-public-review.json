@@ -1,0 +1,302 @@
+{
+  "retrieved_utc": "2026-11-12",
+  "source": "https://polyfork.dev/kit/airport-43b137",
+  "kit_id": "airport-43b137",
+  "status": "filling-up",
+  "published_parts": 31,
+  "planned_parts": 101,
+  "coming_parts": 70,
+  "license": "CC BY 4.0 for redistributed GLB mesh with attribution; commercial use stated by publisher",
+  "catalog_parts": [
+    {
+      "name": "Rotating Airport Beacon",
+      "id": "rotating-airport-beacon-e1ea5a",
+      "category": "prop",
+      "triangles": 756,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/rotating-airport-beacon-e1ea5a.glb",
+      "hd_triangles": 2626
+    },
+    {
+      "name": "Approach Lighting Bar",
+      "id": "approach-lighting-bar-6bb554",
+      "category": "prop",
+      "triangles": 714,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/approach-lighting-bar-6bb554.glb",
+      "hd_triangles": 1754
+    },
+    {
+      "name": "Apron Tile",
+      "id": "apron-tile-8670c1",
+      "category": "prop",
+      "triangles": 478,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/apron-tile-8670c1.glb",
+      "hd_triangles": 962
+    },
+    {
+      "name": "Lifting Barrier Arm",
+      "id": "lifting-barrier-arm-64a343",
+      "category": "prop",
+      "triangles": 658,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/lifting-barrier-arm-64a343.glb",
+      "hd_triangles": 1724
+    },
+    {
+      "name": "Business Jet",
+      "id": "business-jet-684611",
+      "category": "vehicle",
+      "triangles": 4493,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/business-jet-684611.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Cargo Freighter",
+      "id": "cargo-freighter-b4377e",
+      "category": "vehicle",
+      "triangles": 5151,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/cargo-freighter-b4377e.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Container Dolly",
+      "id": "container-dolly-0e4b32",
+      "category": "vehicle",
+      "triangles": 2510,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/container-dolly-0e4b32.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Control Tower",
+      "id": "control-tower-c95a65",
+      "category": "building",
+      "triangles": 1752,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/control-tower-c95a65.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Runway Distance Remaining Board",
+      "id": "runway-distance-remaining-board-9681aa",
+      "category": "prop",
+      "triangles": 486,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/runway-distance-remaining-board-9681aa.glb",
+      "hd_triangles": 1492
+    },
+    {
+      "name": "Spare Engine on Transport Stand",
+      "id": "spare-engine-on-transport-db14e5",
+      "category": "prop",
+      "triangles": 966,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/spare-engine-on-transport-db14e5.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Flight Attendant",
+      "id": "flight-attendant-befaf4",
+      "category": "character",
+      "triangles": 4679,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/flight-attendant-befaf4.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Fuel Farm Tank",
+      "id": "fuel-farm-tank-ed67f0",
+      "category": "building",
+      "triangles": 1762,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/fuel-farm-tank-ed67f0.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Ground Power Unit",
+      "id": "ground-power-unit-326361",
+      "category": "vehicle",
+      "triangles": 2128,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/ground-power-unit-326361.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Helicopter",
+      "id": "helicopter-9d1986",
+      "category": "vehicle",
+      "triangles": 4429,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/helicopter-9d1986.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Narrow-Body Airliner",
+      "id": "narrow-body-airliner-619183",
+      "category": "vehicle",
+      "triangles": 5885,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/narrow-body-airliner-619183.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "PAPI Unit",
+      "id": "papi-unit-adc7c4",
+      "category": "prop",
+      "triangles": 826,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/papi-unit-adc7c4.glb",
+      "hd_triangles": 1996
+    },
+    {
+      "name": "Passport Control Booth",
+      "id": "passport-control-booth-7724c6",
+      "category": "prop",
+      "triangles": 692,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/passport-control-booth-7724c6.glb",
+      "hd_triangles": 1396
+    },
+    {
+      "name": "Queue Barrier Stanchion Run",
+      "id": "queue-barrier-stanchion-run-1836c8",
+      "category": "prop",
+      "triangles": 476,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/queue-barrier-stanchion-run-1836c8.glb",
+      "hd_triangles": 1068
+    },
+    {
+      "name": "Regional Turboprop",
+      "id": "regional-turboprop-097f26",
+      "category": "vehicle",
+      "triangles": 4788,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/regional-turboprop-097f26.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Runway Guard Light",
+      "id": "runway-guard-light-5a6541",
+      "category": "prop",
+      "triangles": 588,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/runway-guard-light-5a6541.glb",
+      "hd_triangles": 1446
+    },
+    {
+      "name": "Self Check-In Kiosk",
+      "id": "self-check-in-kiosk-3fe1c1",
+      "category": "prop",
+      "triangles": 522,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/self-check-in-kiosk-3fe1c1.glb",
+      "hd_triangles": 822
+    },
+    {
+      "name": "Single-Engine Light Aircraft",
+      "id": "single-engine-light-aircraft-24478f",
+      "category": "vehicle",
+      "triangles": 3753,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/single-engine-light-aircraft-24478f.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Taxi Rank Sign",
+      "id": "taxi-rank-sign-f5f39d",
+      "category": "prop",
+      "triangles": 418,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/taxi-rank-sign-f5f39d.glb",
+      "hd_triangles": 1014
+    },
+    {
+      "name": "Taxiway Tile",
+      "id": "taxiway-tile-d27d0c",
+      "category": "prop",
+      "triangles": 156,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/taxiway-tile-d27d0c.glb",
+      "hd_triangles": 475
+    },
+    {
+      "name": "Twin-Engine Piston Light Aircraft",
+      "id": "twin-engine-piston-light-f417c7",
+      "category": "vehicle",
+      "triangles": 3639,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/twin-engine-piston-light-f417c7.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "VOR Navigation Beacon",
+      "id": "vor-navigation-beacon-9b32ff",
+      "category": "prop",
+      "triangles": 840,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/vor-navigation-beacon-9b32ff.glb",
+      "hd_triangles": 2348
+    },
+    {
+      "name": "Walk-Through Security Arch",
+      "id": "walk-through-security-arch-5c2a43",
+      "category": "prop",
+      "triangles": 564,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/walk-through-security-arch-5c2a43.glb",
+      "hd_triangles": 1288
+    },
+    {
+      "name": "Wheeled Fire Extinguisher",
+      "id": "wheeled-fire-extinguisher-4bde8b",
+      "category": "prop",
+      "triangles": 932,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/wheeled-fire-extinguisher-4bde8b.glb",
+      "hd_triangles": 3448
+    },
+    {
+      "name": "Widebody Airliner",
+      "id": "widebody-airliner-ae0a5a",
+      "category": "vehicle",
+      "triangles": 7483,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/widebody-airliner-ae0a5a.glb",
+      "hd_triangles": null
+    },
+    {
+      "name": "Windsock",
+      "id": "windsock-d5df79",
+      "category": "prop",
+      "triangles": 744,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/windsock-d5df79.glb",
+      "hd_triangles": 2636
+    },
+    {
+      "name": "X-Ray Baggage Conveyor",
+      "id": "x-ray-baggage-conveyor-b3d1cc",
+      "category": "prop",
+      "triangles": 678,
+      "free": true,
+      "download": "https://polyfork.dev/cdn/x-ray-baggage-conveyor-b3d1cc.glb",
+      "hd_triangles": 1924
+    }
+  ],
+  "category_coverage": {
+    "baggage_tractor": "none in current 31 published assets",
+    "aircraft_tug": "none in current 31 published assets",
+    "baggage_cart_train": "none; one container dolly candidate",
+    "terminal": "none",
+    "hangar": "none",
+    "airport_props": "several low-poly individual props",
+    "airport_surface": "apron/taxiway tiles, low-poly"
+  },
+  "evaluation": "The catalog is a useful permissive source for supporting props, but its available parts omit the required baggage tractor and coherent aircraft service fleet; the container dolly render is simple and flat-bed, not a covered baggage cart train. Its published HD editions require a paid plan. Not enough to close the Goal 53 production-quality gap.",
+  "review": "Container Dolly independently downloaded and rendered in Blender; evidence and SHA-256 in polyfork-container-dolly-review.json."
+}

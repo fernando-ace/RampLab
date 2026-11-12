@@ -1,0 +1,15 @@
+{
+  "source": "https://polyfork.dev/asset/container-dolly-0e4b32",
+  "download_url": "https://polyfork.dev/cdn/container-dolly-0e4b32.glb",
+  "license": "CC BY 4.0",
+  "attribution": "Container Dolly by Polyfork, https://polyfork.dev/asset/container-dolly-0e4b32, CC BY 4.0",
+  "dimensions_m": [
+    1.62,
+    3.165,
+    0.85
+  ],
+  "triangles": 2510,
+  "mesh_objects": 5,
+  "sha256": "1E0717E284EF59BEC152AEF6CB24ABC43D7144D974EEA418AC3EC24E420AC8CA",
+  "disposition": "REVIEWED_NOT_INTEGRATED: a flat-bed ULD dolly with side guides, not a baggage cart train; modest low-poly detail would not address the close GSE quality gap."
+}
