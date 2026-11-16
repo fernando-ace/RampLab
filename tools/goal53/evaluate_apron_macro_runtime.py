@@ -3,12 +3,12 @@ import hashlib
 import json
 import re
 import struct
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "evidence/goal53/runtime"
 LABEL = "goal53-apron-macro"
+BUILD_SOURCE_COMMIT = "f6c9a6c45f9866d2185d0cc91135ab5a8f721fd5"
 PACKAGE = ROOT / "unreal/RampLabViewer/Intermediate/goal53-apron-macro-package/Windows/RampLabViewer.exe"
 BUILD_LOG = RUNTIME / f"{LABEL}-package.log"
 CTEST_LOG = RUNTIME / f"{LABEL}-simulator-ctest.log"
@@ -60,9 +60,8 @@ for view_id, camera in EXPECTED:
 
 fps_values = [value for view in views for value in view["fps_samples_observed"]]
 stalls = [value for view in views for value in view["frames_over_500ms_samples"]]
-head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 index = {
-    "source_commit": head, "runtime": "Packaged Win64 Development game",
+    "source_commit": BUILD_SOURCE_COMMIT, "runtime": "Packaged Win64 Development game",
     "package": PACKAGE.relative_to(ROOT).as_posix(), "package_sha256": sha(PACKAGE),
     "package_build_log": BUILD_LOG.relative_to(ROOT).as_posix(),
     "simulator_ctest_log": CTEST_LOG.relative_to(ROOT).as_posix(),
@@ -75,7 +74,7 @@ index_path = RUNTIME / f"{LABEL}-capture-index.json"
 index_path.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
 evaluation = {
     "status": "FULL_REFERENCE_SUITE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
-    "source_commit": head, "capture_index": index_path.relative_to(ROOT).as_posix(),
+    "source_commit": BUILD_SOURCE_COMMIT, "capture_index": index_path.relative_to(ROOT).as_posix(),
     "simulator_authority_preserved": True, "simulator_sources_changed": False,
     "scenario_changed": False, "kauo_status": "DATA_BLOCKED", "zero_spend": True,
     "summary": {

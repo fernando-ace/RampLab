@@ -4,6 +4,8 @@
   "package": "unreal/RampLabViewer/Intermediate/goal53-apron-macro-package/Windows/RampLabViewer.exe",
   "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
   "package_build_log": "evidence/goal53/runtime/goal53-apron-macro-package.log",
+  "simulator_ctest_log": "evidence/goal53/runtime/goal53-apron-macro-simulator-ctest.log",
+  "simulator_ctest_result": "232/232 passed",
   "working_tree_build_note": "Package includes the 55% CC0 concrete albedo blend and 104 m original macro map plus pre-existing local camera, engine-config, and runtime-config edits. Simulator and scenario sources are unchanged.",
   "material": {
     "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
