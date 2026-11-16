@@ -192,7 +192,8 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
         TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
     HangarFacadeMaterial = HangarFacade.Object;
-    static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(TEXT("/Game/RampLab/Textures/T_AirportConcrete.T_AirportConcrete"));
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
+        TEXT("/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete/T_RampLabConcreteAlbedo.T_RampLabConcreteAlbedo"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
@@ -371,7 +372,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
         if (bUsesWorldProjectedColor) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), Texture == ConcreteTexture ? 0.45f : 0.28f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), Texture == ConcreteTexture ? 0.80f : 0.28f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.

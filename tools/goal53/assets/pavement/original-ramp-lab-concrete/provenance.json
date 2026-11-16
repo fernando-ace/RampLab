@@ -1,0 +1,15 @@
+{
+  "asset": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
+  "generator": "tools/goal53/generate_concrete_albedo.py",
+  "license": "Original RampLab project-owned procedural image; no third-party source pixels.",
+  "method": "Seamless periodic multi-scale value noise with restrained fine aggregate; standard-library only.",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "seed": 53016,
+  "bytes": 873066,
+  "sha256": "E52CAEF5BE17B3B0ECA9F6C8B3EAD6D1E5BFA2773AB741EB2818E4BB4AAC8D7E",
+  "tileable": true,
+  "directional_grain": false
+}

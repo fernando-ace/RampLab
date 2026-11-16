@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "working-tree based on 27a2645f85187a2657c1202fa16766e2c57d9e8e",
+  "latest_packaged_evaluation_commit": "working-tree based on 26a22ea4f0662376ad557b3031e693d328d24bbf",
   "latest_asset_search": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "Original project-owned GSE geometry is generated and integrated, with three-level static-mesh LODs, and current Unreal package/runtime evaluation is available without human asset installation. The original visual bar remains unmet: GSE remains visibly stylized, the airport overview is sparse, aircraft/service composition is weak, and close-view concrete grain is too directional. Warmed overview FPS remains below 45. Goal 53 stays active while locally generated geometry, environment dressing, materials, composition and performance are iterated.",
+    "reason": "Original project-owned GSE geometry is generated and integrated, with three-level static-mesh LODs, and current Unreal package/runtime evaluation is available without human asset installation. The original visual bar remains unmet: GSE remains visibly stylized, the airport overview is sparse, aircraft/service composition is weak, and close-view concrete grain is too directional. Warmed overview FPS remains below 45. Goal 53 stays active while locally generated geometry, environment dressing, materials, composition and performance are iterated. Latest generated project-owned seamless concrete import reduces the directional source grain but remains streaky at close range; the packaged airport overview stays sparse and the latest warmed FPS samples (36.9-41.2) remain below 45.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-projected-concrete-evaluation.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-procedural-concrete-evaluation.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -1151,5 +1151,12 @@
   },
   "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
   "minimum_human_action": null,
-  "resume": "Goal 53 can resume immediately in this same worktree once the licensed asset set is available; screenshot quality and the remaining packaged acceptance gate must still pass."
+  "resume": "Goal 53 can resume immediately in this same worktree once the licensed asset set is available; screenshot quality and the remaining packaged acceptance gate must still pass.",
+  "procedural_concrete": {
+    "source": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
+    "provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
+    "license": "Original project-owned procedural image",
+    "sha256": "E52CAEF5BE17B3B0ECA9F6C8B3EAD6D1E5BFA2773AB741EB2818E4BB4AAC8D7E",
+    "runtime_status": "Imported and used by packaged synthetic apron; visual gate still fails"
+  }
 }
