@@ -66,6 +66,12 @@ Four packaged 1920 × 1200 views captured live simulator state and zero sampled 
 | Full 12-view acceptance suite | NOT RUN for this iteration | Prior full-suite results remain in force |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
 
+### Supplementary mature-state airport overview — 2026-11-16
+
+To check whether normal simulator activity improves the wide composition, the packaged macro-material build was captured again with the unchanged `Airport Overview` camera at 20× playback and the same 24-second delay used by the taxi reference view. The screenshot log records simulation second 510: AX101, AR401, and AR502 are outside `Scheduled`; the other two aircraft remain scheduled. No entities or movement were added by the viewer. The 1920×1200 image and package/log/image hashes are indexed in `evidence/goal53/runtime/goal53-apron-macro-mature-overview.json`; the repeatable capture is `tools/goal53/capture_mature_airport_overview.py`.
+
+The three aircraft states do not materially improve the airport-wide composition: at overview scale the aircraft remain too small to read, while large disconnected pavement and grass regions dominate. This additional image therefore fails the visual gate and does not replace any of the required 12 views. Its three warmed telemetry samples range from 46.8 to 48.2 FPS with zero sampled frames over 500 ms. The full reference-suite result remains 41.9–49.0 FPS and still fails the all-samples ≥45 FPS criterion. The package includes the already recorded working-tree material and local viewer/config state; simulator and scenario sources remain unchanged. Goal 53 remains active and incomplete; no human asset action is required, and KAUO remains `DATA_BLOCKED`.
+
 ### Continuation — fuel-hose pavement-height correction — 2026-11-16
 
 The earlier active-service package showed a fuel hose whose low-point clamp was calculated from the truck actor origin, leaving the hose suspended above the apron. The viewer now derives the pavement-relative hose height from the tracked fuel truck mesh bounds and samples a 12-segment cubic curve between the simulator-mapped vehicle and aircraft coupling points. It uses a dedicated hose material. This is presentation-only and reads the same active service task and actor transforms; no simulator decisions, state, or authority changed.
