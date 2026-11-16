@@ -1332,18 +1332,20 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
+                        if (Cc0AircraftHangarMesh != nullptr) {
+                            // The imported Innerscene CC0 hangar is 75 x 62 m and
+                            // centered at Z=12.5 m. The support-area proxy center is
+                            // already 5 m above the pavement, so this 7.5 m offset
+                            // places the mesh bottom on the pad without changing
+                            // simulator geometry or adding collision.
+                            AddStaticAsset(TEXT("DemoCC0AircraftHangar"), Cc0AircraftHangarMesh,
+                                Location + FVector(0.0, 0.0, 750.0), FVector::OneVector);
+                            continue;
+                        }
                         if (OriginalMaintenanceHangarMesh != nullptr) {
                             const double GroundOffsetCm = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z;
                             AddStaticAsset(TEXT("DemoOriginalMaintenanceHangar"), OriginalMaintenanceHangarMesh,
                                 FVector(Location.X, Location.Y, GroundOffsetCm), FVector::OneVector);
-                            continue;
-                        }
-                        if (Cc0AircraftHangarMesh != nullptr) {
-                            // The imported hangar is centered at its pivot and 25 m
-                            // tall. Account for Location's existing 5 m proxy-center
-                            // offset so its base sits on the simulator-derived pad.
-                            AddStaticAsset(TEXT("DemoCC0AircraftHangar"), Cc0AircraftHangarMesh,
-                                Location + FVector(0.0, 0.0, 750.0), FVector::OneVector);
                             continue;
                         }
                         // The simulator's maintenance support footprint anchors a

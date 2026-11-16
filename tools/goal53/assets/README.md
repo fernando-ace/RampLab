@@ -16,6 +16,12 @@
 - Blender inspection: 18 mesh objects; observed full-model bounds match the published dimensions.
 - SHA-256: B30A9C4499AF68E317A79D390E5D3747AA76E318D2389E0076416B2530CE7D80
 - The candidate preview is `evidence/goal53/candidates/innerscene-terminal-preview.png`; it is a Blender render, not target-project or runtime evidence. This candidate does not include the wider airport prop/foliage environment and has not been integrated into RampLabViewer.
+- Asset: Aircraft hangar, Innerscene 3D Parts Library.
+- Source listing: https://www.innerscene.com/tools/library/3d-parts/aircraft-hangar-67cccf91
+- Source download: `tools/goal53/assets/aircraft-hangar-innerscene-cc0.glb`.
+- License: the Innerscene listing identifies the original model as CC0; library terms identify contributed library parts as CC0. No attribution or account action is required.
+- Publisher dimensions: 75.0 × 62.2 m plan, 25.0 m high; hangar doors face source -Y. The 2,524-triangle GLB contains 17 mesh objects, 18 material slots and 2K texture images. SHA-256: `60DCE95A0BDBDC3AE047468A34721E146C63E990C6CE2847AD3B26AEFBAE0CA4`.
+- The static mesh is already imported as `/Game/Goal53/Environment/SM_CC0AircraftHangar`. Its centered 12.5 m pivot fits the synthetic 100 × 70 m maintenance support pad using the existing adapter. It is preferred over the simpler RampLab-authored hangar for synthetic scenery; the original remains an automatic fallback. Neither asset is used to represent KAUO.
 - Asset: Aviation Fuel Bowser, Aircraft Fleet and Airfield pack, 3DAssets.dev.
 - Direct model: https://cdn.3dassets.dev/assets/32825/v1/model.glb
 - Source listing: https://3dassets.dev/assets/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8

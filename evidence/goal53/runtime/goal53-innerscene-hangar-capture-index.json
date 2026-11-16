@@ -1,0 +1,298 @@
+{
+  "source_commit": "767cfcb",
+  "working_tree_build_note": "Package includes the viewer-side preference for the already imported Innerscene CC0 hangar on the synthetic maintenance pad. Existing local camera/config edits were present in the build; they are protected and not part of this commit. Simulator and scenario sources are unchanged.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-innerscene-hangar-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-innerscene-hangar-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366523904,
+      "sha256": "E249D63706066D327C30033D9D3928AF96B633636F8273EE401C26A9DB60C174"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-innerscene-hangar-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "EC39DDB47175FCEA460424782CA008092F4CFE05EE3733218DC18B4004941BD8"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-innerscene-hangar-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 183318064,
+      "sha256": "D447F4EF5214065A50C47A0BFC5E1396492B922898B02EFBEBA020924646961B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-innerscene-hangar-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 176752,
+      "sha256": "DA2A132D9C59E9404661F1BCF1044B0B29C6AEAF3742EC852414E495A37A3DA6"
+    }
+  ],
+  "build_log": "evidence/goal53/runtime/goal53-innerscene-hangar-package.log",
+  "asset": {
+    "unreal_path": "/Game/Goal53/Environment/SM_CC0AircraftHangar",
+    "source": "tools/goal53/assets/aircraft-hangar-innerscene-cc0.glb",
+    "source_sha256": "60DCE95A0BDBDC3AE047468A34721E146C63E990C6CE2847AD3B26AEFBAE0CA4",
+    "license": "CC0 1.0; no attribution required"
+  },
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_sample_count": 16,
+    "fps_min": 44.4,
+    "fps_max": 52.6,
+    "all_reference_samples_at_least_45_fps": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "three_portfolio_views_passed": false,
+    "airport_wide_visual_gate_passed": false,
+    "observations": [
+      "the CC0 maintenance hangar adds a detailed curved roof and industrial door silhouette at the far field edge",
+      "the airport overview remains dominated by disconnected pale apron areas and sparse context",
+      "the Equipment Yard view remains dominated by a dark blank depot wall, empty paving, and simplified GSE",
+      "the cinematic aircraft view still has excessive empty pavement and sparse airport dressing"
+    ],
+    "awaiting_direct_packaged_review": false
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-airport-overview.png",
+      "image_sha256": "FF8D8B398F43DCD0AA84ECB964C61C09DA2366AFAE1B32F59C9AF90D1BBA7489",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-airport-overview.log",
+      "runtime_log_sha256": "3BCA7C43B31C184D129C2E5D2797AE3754BE89A08B4FBC0FE9FB6E78F1B2B63D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.4,
+        48.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-apron-operation.png",
+      "image_sha256": "68C8177A764CB6BA86B7AC559B530E198A930B0A88468E239FEA4997DA2B2114",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-apron-operation.log",
+      "runtime_log_sha256": "EFD88C4C54B5092AF3A1E63F5CD5347DCBEFE43673C77383C71A689D59949804",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-active-aircraft-service.png",
+      "image_sha256": "6322CDFF50311999605A9E2AE0AD0F0D8CC5A600E1855A40CE62180882BD9639",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-active-aircraft-service.log",
+      "runtime_log_sha256": "B2A1A18F3F26769C5C22488D5862B808F20D124E667C4F902AB85F79238E1B9D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-taxi-operation.png",
+      "image_sha256": "0FA543B8F857A50127A8BF8F380E04986AEEEC5630DE6F519B236B5AA2504B66",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-taxi-operation.log",
+      "runtime_log_sha256": "E1D735032D746E739518AAC5A2ED541CAB54FACDE352B0F67A42C63A877F4B5E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.9,
+        50.1,
+        50.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-runway-environment.png",
+      "image_sha256": "28DC29092D61E49ADD22E81A336809F414636634433168A25AB84B65F32566BF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-runway-environment.log",
+      "runtime_log_sha256": "BF947A78E283AFB760A0C23198AFF1B17BE0AD1CE9D67AC6ABD3C25AEDF1BAC7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.6,
+        50.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-low-angle-aircraft.png",
+      "image_sha256": "0BF529EC7C5CC1AD4996E23CBC742B3DA576ECC24BF72EAE2B22B2EF1B53F74C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-low-angle-aircraft.log",
+      "runtime_log_sha256": "D7B6C9A4D342DDC6A1787DF4E63628B52384F748BDCEDB1317C5D2390B57E976",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-gse-focused.png",
+      "image_sha256": "7014E9639E2310BF8740816D8D7F8974E8BFAAB70362DE92AFF37299905043F9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-gse-focused.log",
+      "runtime_log_sha256": "C64E91A4F5AD80AC3369F735D3B32486AFE5249B2B66E3BBE2A911BF7D0B7655",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-gse-fuel-truck-active.png",
+      "image_sha256": "848852634523F07F71B24F183EC86942E10DC44298E06661FB284A1BE6C78A55",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "9237BA75D6836C0CE086158887995A9AEE661DE3E8228857B521EA08EAAC77B0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-gse-fuel-truck-follow-side.png",
+      "image_sha256": "05764A15150D42E182FD3208A295D2C1C077F0B0AD2F12AAC13200501483C279",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "8C902409EC14158B4D0C423959D3C35C708E99DC5C1B856A10E4545F89CF6C79",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-cinematic-hero.png",
+      "image_sha256": "2614224E68146C4A2D40579F2FEE55BF4042203F3300EFBEA93614918F02B626",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-cinematic-hero.log",
+      "runtime_log_sha256": "C2AA6FD968F3141CB5B73EF43EA44DC4E96EE2D24AD14120083910A8E864C486",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-debug-mode-proof.png",
+      "image_sha256": "C3669DFEE9BCFF23EC1CEF752E06B93586767644AED9726F3F419038D8DCCCB0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-debug-mode-proof.log",
+      "runtime_log_sha256": "FA1143085F7F84E2AA8D0F14FF50A8F85E851E1B146D9BE138A8D9AC2002CD21",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "767cfcb",
+      "image": "evidence/goal53/after/goal53-innerscene-hangar-presentation-mode-proof.png",
+      "image_sha256": "0540940C82A00FDFE0935C5778C5BE2C5AFB30FDDBECC7A58950347D58565C11",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-innerscene-hangar-presentation-mode-proof.log",
+      "runtime_log_sha256": "41B8AD9D6F06FF668E01249C831668E7D4B09687D9DA43F5E1EFE66731A1BC01",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

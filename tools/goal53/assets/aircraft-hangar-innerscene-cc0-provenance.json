@@ -1,0 +1,30 @@
+{
+  "asset": "Aircraft hangar",
+  "publisher": "Innerscene 3D Parts Library",
+  "source_page": "https://www.innerscene.com/tools/library/3d-parts/aircraft-hangar-67cccf91",
+  "library_terms": "https://www.innerscene.com/tools/library/terms",
+  "source_file": "tools/goal53/assets/aircraft-hangar-innerscene-cc0.glb",
+  "source_sha256": "60DCE95A0BDBDC3AE047468A34721E146C63E990C6CE2847AD3B26AEFBAE0CA4",
+  "license": "CC0 1.0 Universal",
+  "attribution_required": false,
+  "account_required": false,
+  "publisher_description": "Generic narrow-body maintenance hangar; source doors face -Y.",
+  "publisher_dimensions_m": {
+    "width": 75.0,
+    "depth": 62.2,
+    "height": 25.0
+  },
+  "blender_5_2_3_inspection": {
+    "mesh_objects": 17,
+    "triangles": 2524,
+    "material_slots": 18,
+    "embedded_2k_images": 23,
+    "observed_dimensions_m_including_origin_helper": [75.04, 62.24, 26.0]
+  },
+  "unreal_import": {
+    "static_mesh": "/Game/Goal53/Environment/SM_CC0AircraftHangar",
+    "bounds_origin_cm": [452.0, 50.0, 1250.0],
+    "bounds_extent_cm": [3752.0, 3112.0, 1250.0]
+  },
+  "integration": "Viewer-side static scenery on the synthetic Demo Airport maintenance support pad. Non-colliding; does not represent KAUO or participate in simulator decisions."
+}

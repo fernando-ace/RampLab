@@ -649,3 +649,23 @@ Direct inspection of the refined package shows the PBR response is more coherent
 | Simulator authority and KAUO boundary | PASS | Viewer-only asset/material work; KAUO stays `DATA_BLOCKED` |
 | Zero-spend requirement | PASS | Project-owned generated maps; no purchase, trial, paid service, or account interaction |
 | Goal 53 complete | NO | Original visual and runtime gates remain open |
+
+### Continuation — Innerscene CC0 hangar in packaged synthetic airport — 2026-11-16
+
+The repository already contained an independently acquired Innerscene hangar static mesh, but the viewer preferred the simpler original procedural hangar. I verified the source listing and library terms, then preferred `/Game/Goal53/Environment/SM_CC0AircraftHangar` on the synthetic Demo Airport maintenance pad while retaining the project-owned mesh as fallback. The source identifies this generic hangar as CC0 and measures it at 75.0 × 62.2 m on plan and 25.0 m tall. Local Blender inspection found 2,524 triangles, 18 material slots, and embedded 2K maps; the Unreal asset bounds are 75.04 × 62.24 × 25.0 m and fit the existing 100 × 70 m pad at unit scale. The exact source hash, license and engine bounds are in `tools/goal53/assets/aircraft-hangar-innerscene-cc0-provenance.json`.
+
+The viewer-side selection change compiled for both Editor and Game. BuildCookRun produced a fresh Win64 Development package, and the unchanged 12-view camera/mode suite ran from that packaged executable at 1920 × 1200 with live simulator state. The 16 FPS samples range from 44.4 to 52.6 and all sampled >500 ms counts are zero; the 45 FPS gate still fails. KAUO remains `DATA_BLOCKED`, and no simulator or scenario code changed.
+
+Direct review of the overview and cinematic packaged views confirms the new hangar adds a readable curved roof and industrial door silhouette. The gain is limited at airport scale. The wide view remains dominated by disconnected pale apron areas and sparse context; the Equipment Yard still shows a blank dark depot facade, open pavement, and simplified GSE; the aircraft hero still leaves too much empty pavement for a portfolio image. This CC0 integration does not pass the original visual bar or excuse further iteration. No purchase, marketplace terms, account login, paid service, or other spend occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 source and engine asset provenance verified | PASS | Hangar provenance manifest; Innerscene listing and terms |
+| Viewer selects detailed hangar for synthetic maintenance area | PASS | `RampLabAirportEnvironment.cpp`; packaged overview |
+| Editor and Game targets compile; Win64 package succeeds | PASS | Editor/Game build logs and BuildCookRun log |
+| Same 12 packaged views, live state, 1920 × 1200 | PASS for evidence acquisition | `goal53-innerscene-hangar-capture-index.json` and 12 screenshot/log pairs |
+| Sampled frames over 500 ms | PASS | Zero across all 12 views |
+| 45 FPS reference requirement | FAIL | 16 samples; minimum 44.4 FPS |
+| Airport, GSE, and portfolio visual gates | FAIL | Direct review of overview, Equipment Yard, and cinematic package images |
+| Simulator authority and KAUO boundary | PASS | Static synthetic viewer scenery only; KAUO remains `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original acceptance gates remain open |
