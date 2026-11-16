@@ -1,6 +1,28 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: HUMAN_ASSET_ACTION_REQUIRED for the asset-first GSE quality gate; Goal 53 remains incomplete.** The 2026-11-12 public search and focused asset reviews found no legally acquirable, no-account baggage tractor/cart-train set that meets the close-view quality bar. The package already contains usable licensed aircraft, terminal/hangar, fence, pavement, props, and low-detail GSE, but its packaged views remain below the visual gate and the 45 FPS threshold remains open. CesiumForUnreal and the CC0 aircraft import path are resolved locally. This final asset-gate reassessment supersedes the earlier provisional disposition; full findings are in `evidence/goal53/public-asset-search-2026-11-12.json`.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Original project-owned GSE geometry has been generated and imported, and its static meshes now use reproducible three-level Blender FBX LOD groups. A full-resolution packaged runtime capture with the new projected-concrete apron material still fails the original visual quality bar: the equipment remains visibly stylized/boxy, the synthetic airport overview is sparse, concrete grain is too directional at close range, and aircraft/service composition is weak. In the 30-second warmed overview capture, FPS samples were 40.5–43.0 (below 45), with zero observed >500 ms frames. The full 12-view package suite captured simulator state in every view and zero >500 ms frames, but most view samples remained under 45 FPS. CesiumForUnreal and the CC0 aircraft static import route remain available locally. Current runtime evidence is indexed in `evidence/goal53/runtime/goal53-projected-concrete-evaluation.json`. Goal 53 is not complete.
+
+### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
+
+The prior external asset blocker is no longer appropriate: the Goal 53 task generated original RampLab-owned baggage tractor, baggage trailer, belt loader, and pushback tractor geometry from the procedural Blender source. `tools/goal53/prepare_original_gse_lods.py` now derives three static-mesh LODs per asset; the importer uses Unreal's FBX static-mesh LOD route. The import log confirms all four meshes contain three LODs. Unreal Editor and Game builds and the Win64 Development package succeeded. This is a reproducible asset-performance improvement, not proof that the models meet the production visual bar. The Equipment Yard capture still shows blocky proportions and simple surface treatment.
+
+The airport environment now applies the project-owned concrete albedo through the existing world-projected pavement material, avoiding the severe apron UV stretch from the first concrete experiment. The close apron still shows overly linear grain and the overview exposes sparse synthetic dressing, weak aircraft detail, and equipment obscured at the service stand. The current package produced all 12 original camera/mode views at 1920×1200 with `r.ScreenPercentage=60`; every log records live simulation state and zero sampled frames over 500 ms. Per-view samples range from 39.6 to 45.7 FPS. The separate 30-second warmed overview measured 40.5, 41.8, 42.6, and 43.0 FPS, so the 45 FPS reference requirement fails. This screen-percentage setting is retained as an evaluation capture setting only; no acceptance threshold was changed.
+
+Simulator regression is unchanged and passes: serial CTest reports 232/232 tests passed, including deterministic canonical Demo Airport and surface-traffic checks. No simulator sources, scenarios, or KAUO geometry were changed; KAUO remains `DATA_BLOCKED`. The locally available CesiumForUnreal 2.29.1 plugin and static conversion/adapter for the CC0 aircraft remain as previously documented. The new package and evidence still do not pass the original Goal 52/53 visual gate. The report and machine-readable manifest now reflect active work rather than requesting a human asset handoff.
+
+| Acceptance area | Current result | Evidence |
+|---|---|---|
+| Simulator remains authoritative; scenario and KAUO unchanged | PASS | Serial CTest log; no simulator/scenario edits; KAUO `DATA_BLOCKED` |
+| Original GSE generated, imported, and LODs verified | PASS for pipeline; visual quality partial | `tools/goal53/assets/original-gse/`, `goal53-original-gse-lod-import-2.log` |
+| Cesium dependency and CC0 aircraft static route available | PASS locally | Existing plugin and prior conversion/import records |
+| Unreal Editor/Game build and packaged Win64 runtime | PASS | projected-concrete build/package logs |
+| Full 12-view packaged capture with live state | PASS for evidence acquisition | `goal53-projected-concrete-evaluation.json` |
+| No sampled >500 ms stalls | PASS in captured views | Per-view runtime logs |
+| 45 FPS reference performance | FAIL | Warm overview maximum 43.0 FPS; several per-view samples lower |
+| Airport-wide production visual bar | FAIL | Overview and runway views remain sparse and simplified |
+| Aircraft, active GSE, and service composition | FAIL / partial | Equipment Yard and service views; model detail and visibility remain weak |
+| Concrete close-view material quality | FAIL / partial | Apron capture removes UV stretching but shows directional grain |
+| Goal complete | NO | Visual and warmed FPS gates remain open |
 
 ### Continuation — public GSE catalog access review — 2026-11-10
 
@@ -226,7 +248,7 @@ The final direct-download search rechecked the public permissive candidate pool 
 
 Public sources already acquired in this worktree cover the aircraft, one pushback tug, fuel and catering trucks, cart-train dressing, terminal/hangar, fencing/barriers, props, and pavement/environment materials. The latest packaged evidence and candidate review show that patching together these sources still cannot reasonably meet the original production-quality active baggage-tractor/cart and coherent airport presentation bar. No adequate, clearly permissive, no-account baggage tractor plus coupled cart-train asset set was found. This is a capability gap rather than a Cesium or importer blocker.
 
-**Disposition: `HUMAN_ASSET_ACTION_REQUIRED`.** Minimum action: place an already-owned or independently obtained, project-redistributable, game-ready source set in `tools/goal53/assets/human-supplied/` with (1) a production-quality baggage tractor and coupled cart train, and (2) a coherent high-detail terminal/FBO apron setting with environment dressing and pavement materials. Include the original license text and required attribution. No particular store is required, and no terms need to be accepted by Codex. Goal 53 can resume immediately in this same worktree once those files and license evidence are available; the packaged screenshot and performance gates remain outstanding. No purchase, login, marketplace license selection, terms acceptance, push, or merge occurred. Simulator authority and scenario files remain unchanged; KAUO remains `DATA_BLOCKED`.
+**Historical disposition at 2026-11-09 (superseded 2026-11-16): `HUMAN_ASSET_ACTION_REQUIRED`.** This earlier assessment recommended a project-redistributable baggage tractor/cart train and coherent airport environment. The later procedural GSE pipeline removed the need for a human handoff; Goal 53 remains active because visual and performance gates still fail. The historical review did not involve purchase, login, marketplace license selection, or terms acceptance.
 
 
 ### Public airport props integrated — 2026-11-09

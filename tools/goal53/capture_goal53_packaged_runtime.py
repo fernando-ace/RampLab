@@ -14,6 +14,7 @@ GAME_BINARY = GAME_REQUEST.parent / GAME_REQUEST.stem / "Binaries" / "Win64" / G
 GAME = GAME_BINARY if GAME_BINARY.is_file() else GAME_REQUEST
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
 CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
+POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False),
     ("apron-operation", "Apron", 7.0, False),
@@ -64,7 +65,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
                 if image.is_file() and "Requested Goal 52 reference screenshot:" in log_tail: break
                 time.sleep(0.25)
             else: raise TimeoutError(f"Timed out waiting for packaged screenshot {view_id}")
-            time.sleep(5)
+            time.sleep(POST_CAPTURE_WAIT_SECONDS)
         finally:
             if proc.poll() is None:
                 proc.terminate()
