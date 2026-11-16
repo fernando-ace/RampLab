@@ -1,6 +1,21 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. Later packaged spotchecks reduce slab-scale concrete repetition and tree instances by 75%; four tree-budget views range from 39.9–45.0 FPS and the 30-second warmed overview reaches 43.4 FPS. These are not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Evidence is in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json`, `goal53-concrete-projection-00012-contrast-evaluation.json`, and `goal53-grove-budget-450-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view baseline records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. Recent packaged spotchecks reduce slab-scale concrete repetition and tree instances by 75%; the new three-LOD tree package records a 30-second warmed overview at 43.9–44.4 FPS, still below target. These are not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+
+### Continuation — distance-based broadleaf LOD import and packaged review — 2026-11-16
+
+The 437 placed synthetic airport trees previously reused one 6,306-face static mesh at every distance. I exported the same mesh at 6,306, 3,144 and 1,198 faces, preserving the LOD0 source geometry, source origin, bounds and two material slots. The reproducible Blender export is `tools/goal53/prepare_broadleaf_tree_lods.py`; the Unreal FBX static-mesh import is `tools/goal53/import_broadleaf_tree_lods.py`. The import log confirms three LODs at `/Game/RampLab/Environment/SM_BroadleafTreeLOD`. The packaged Win64 Development build succeeded with this mesh; no simulator, scenario or placement logic changed.
+
+Four packaged 1920 × 1200 views captured live simulator state and zero sampled frames over 500 ms. Spotcheck FPS was 38.7–42.1. A separate 30-second warmed Airport Overview sample recorded 43.9–44.4 FPS, still below the unchanged 45 FPS floor. This is a checked asset LOD pipeline, not a claimed performance pass: the measured run does not establish improvement over the prior noisy single-LOD samples. The captured overview’s tree silhouettes remain consistent at distance; airport composition and GSE service quality still fail. Hashes and the complete gate output are recorded by `tools/goal53/evaluate_broadleaf_tree_lod_runtime.py` in `evidence/goal53/runtime/goal53-tree-lod-450-multilod-evaluation.json`. The full 12-view gate was not rerun. No spend or account interaction occurred, and KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Three-LOD FBX generation and Unreal static-mesh import | PASS | Generator, source manifest, import log and packaged build |
+| Packaged 1920 × 1200 views with live state and zero sampled >500 ms frames | PASS for four-view spotcheck | Evaluation JSON and image/log hashes |
+| 45 FPS requirement | FAIL | Warmed overview 43.9–44.4 FPS; spotchecks 38.7–42.1 FPS |
+| Airport-wide production visual bar | FAIL | Sparse overview and disconnected apron/landside composition remain |
+| Full 12-view acceptance suite | NOT RUN for this iteration | Prior full-suite results remain in force |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
 
 ### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
 

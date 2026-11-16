@@ -1,0 +1,169 @@
+{
+  "status": "THREE_LOD_IMPORT_AND_CAPTURE_PASS_FPS_AND_VISUAL_GATES_STILL_FAIL",
+  "source_commit": "0089646ef278ed99bbba91830f76390545251931",
+  "working_tree_source_sha256": "B08A509FDCA099D4AC303E2A26EDF02558B55E29E8FA344850FE4C05543D16D6",
+  "runtime": "packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-tree-lod-450-multilod-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_build_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-package.log",
+  "import_log": "evidence/goal53/runtime/goal53-broadleaf-lods-import-retry.log",
+  "asset_source_manifest": {
+    "generator": "tools/goal53/prepare_broadleaf_tree_lods.py",
+    "source": "tools/goal52/assets/SM_BroadleafTreeLOD.fbx",
+    "source_sha256": "3F44194D1DE71C8645F31479CEC4030CB036E59325C10EF1A23C444F30F8258D",
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "asset_name": "SM_BroadleafTreeLOD",
+    "file": "tools/goal53/assets/SM_BroadleafTree_LODs.fbx",
+    "bytes": 411212,
+    "sha256": "D1C1F751C0AC01CC5D88F1EE6EC86D0A65B4750B5E4A0D7B10EE1876382FDE8B",
+    "lods": [
+      {
+        "lod": 0,
+        "faces": 6306,
+        "vertices": 6368
+      },
+      {
+        "lod": 1,
+        "target_face_ratio": 0.3,
+        "faces": 3144,
+        "vertices": 1932
+      },
+      {
+        "lod": 2,
+        "target_face_ratio": 0.1,
+        "faces": 1198,
+        "vertices": 665
+      }
+    ],
+    "pivot": "source origin (0,0,0)"
+  },
+  "captured_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-tree-lod-450-multilod-airport-overview.png",
+      "image_sha256": "EEAC900D9042B2D026E56080916FB398CCCD9C682FC395D78C7EE6F691EC04DE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-airport-overview.log",
+      "runtime_log_sha256": "5FBA418D67156C314CEE9C6568308C675759C3BC722D3BC4911480FD3F2E7014",
+      "simulation_state_captured": true,
+      "tree_mesh": "SM_BroadleafTreeLOD",
+      "tree_instances": 437,
+      "fps_samples_observed": [
+        40.4,
+        40.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-tree-lod-450-multilod-apron-operation.png",
+      "image_sha256": "D5059CCC54AAB3700C509BB3FF38D577C5D87DB449AEFDA9038E49A4519F042B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-apron-operation.log",
+      "runtime_log_sha256": "8360D67ACDB7D780D9EED68F86A60379F55806591279A7A2446C79D9E0EB8CA6",
+      "simulation_state_captured": true,
+      "tree_mesh": "SM_BroadleafTreeLOD",
+      "tree_instances": 437,
+      "fps_samples_observed": [
+        38.7,
+        41.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "image": "evidence/goal53/after/goal53-tree-lod-450-multilod-active-aircraft-service.png",
+      "image_sha256": "E2CCF8CFAD45BE6FCE7B701C3320CB33817FF502AFCDB455DF8074581D123B85",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-active-aircraft-service.log",
+      "runtime_log_sha256": "A4DC442833A9FB2A17DA9C2AD4196AB1009A98C610DE72CC411C8B11136EE427",
+      "simulation_state_captured": true,
+      "tree_mesh": "SM_BroadleafTreeLOD",
+      "tree_instances": 437,
+      "fps_samples_observed": [
+        42.1,
+        41.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "image": "evidence/goal53/after/goal53-tree-lod-450-multilod-gse-focused.png",
+      "image_sha256": "C8B4A6CA5C11F9F6079019DF1942475F3A639F34C5B967B1385F7DAEC5BB817A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-gse-focused.log",
+      "runtime_log_sha256": "B65B657CE9C31B655FF937D38A26AC69F44D3EFEF01329FEB1A4E8CC1EEB992D",
+      "simulation_state_captured": true,
+      "tree_mesh": "SM_BroadleafTreeLOD",
+      "tree_instances": 437,
+      "fps_samples_observed": [
+        41.6,
+        41.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_30_second_overview": {
+    "id": "airport-overview",
+    "camera": "Airport Overview",
+    "image": "evidence/goal53/after/goal53-tree-lod-450-multilod-warmed30-airport-overview.png",
+    "image_sha256": "0A16035B6DF659FCD2198D56F644B66938596406029E9EBC505B26D386BBE605",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tree-lod-450-multilod-warmed30-airport-overview.log",
+    "runtime_log_sha256": "07F70E641A121EF2FDF6ACA71A5467FE54F089F40C6CCB67DEACD9B55BF0B1FB",
+    "simulation_state_captured": true,
+    "tree_mesh": "SM_BroadleafTreeLOD",
+    "tree_instances": 437,
+    "fps_samples_observed": [
+      44.4,
+      44.0,
+      44.3,
+      44.1,
+      43.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "summary": {
+    "targeted_capture_count": 4,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "spotcheck_fps_min": 38.7,
+    "spotcheck_fps_max": 42.1,
+    "warmed_30s_fps_min": 43.9,
+    "warmed_30s_fps_max": 44.4,
+    "all_reference_samples_at_least_45_fps": false,
+    "simulator_sources_changed": false,
+    "scenario_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "goal_complete": false
+  },
+  "visual_review": {
+    "near_lod_0_geometry_and_material_slots_preserved": true,
+    "airport_overview_composition_passed": false,
+    "gse_aircraft_service_composition_passed": false,
+    "assessment": "LOD silhouettes are visually consistent at overview scale; this is a performance optimization, not a production visual pass."
+  }
+}

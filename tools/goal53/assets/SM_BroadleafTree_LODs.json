@@ -1,0 +1,30 @@
+{
+  "generator": "tools/goal53/prepare_broadleaf_tree_lods.py",
+  "source": "tools/goal52/assets/SM_BroadleafTreeLOD.fbx",
+  "source_sha256": "3F44194D1DE71C8645F31479CEC4030CB036E59325C10EF1A23C444F30F8258D",
+  "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+  "asset_name": "SM_BroadleafTreeLOD",
+  "file": "tools/goal53/assets/SM_BroadleafTree_LODs.fbx",
+  "bytes": 411212,
+  "sha256": "D1C1F751C0AC01CC5D88F1EE6EC86D0A65B4750B5E4A0D7B10EE1876382FDE8B",
+  "lods": [
+    {
+      "lod": 0,
+      "faces": 6306,
+      "vertices": 6368
+    },
+    {
+      "lod": 1,
+      "target_face_ratio": 0.3,
+      "faces": 3144,
+      "vertices": 1932
+    },
+    {
+      "lod": 2,
+      "target_face_ratio": 0.1,
+      "faces": 1198,
+      "vertices": 665
+    }
+  ],
+  "pivot": "source origin (0,0,0)"
+}

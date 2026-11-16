@@ -130,7 +130,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
         TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
-    BroadleafTreeMesh = BroadleafTree.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTreeLod(
+        TEXT("/Game/RampLab/Environment/SM_BroadleafTreeLOD.SM_BroadleafTreeLOD"));
+    BroadleafTreeMesh = BroadleafTreeLod.Succeeded() ? BroadleafTreeLod.Object : BroadleafTree.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
         TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
     DemoAirportTerrainMesh = DemoTerrain.Object;
