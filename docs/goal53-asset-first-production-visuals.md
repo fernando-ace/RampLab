@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Original project-owned GSE geometry has been generated and imported, and its static meshes now use reproducible three-level Blender FBX LOD groups. The latest packaged material iteration uses an original, seamless generated concrete albedo. It reduces some of the previous high-contrast grain but still looks directional in the close apron view. The airport overview remains sparse, and vehicle/aircraft forms and service composition remain below the original visual bar. The latest 30-second warmed overview samples were 36.9–41.2 FPS, below the unchanged 45 FPS requirement; captured views reported zero >500 ms stalls. The immediately preceding full 12-view packaged suite had live simulator state in every view and also failed the visual/performance gates. CesiumForUnreal and the CC0 aircraft static import route remain available locally. Latest evidence is indexed in `evidence/goal53/runtime/goal53-procedural-concrete-evaluation.json`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Original project-owned GSE geometry has been regenerated with a tapered hood, formed wheel arches, sloped glazing, and a shaped canopy, imported as static meshes with three LODs, and packaged successfully. In the latest actual packaged-runtime capture, the GSE still reads as small and toy-like in the large yard; the airport overview remains sparse, and aircraft/service composition remains below the original visual bar. The latest 30-second warmed overview samples were 39.5–42.0 FPS, below the unchanged 45 FPS requirement; captured views reported zero >500 ms stalls. These targeted captures are not a replacement for the required full 12-view package suite. CesiumForUnreal and the CC0 aircraft static import route remain available locally. Latest evidence is indexed in `evidence/goal53/runtime/goal53-gse-formed-cab-evaluation.json`. Goal 53 is not complete.
 
 ### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
 
@@ -23,6 +23,12 @@ Simulator regression is unchanged and passes: serial CTest reports 232/232 tests
 | Aircraft, active GSE, and service composition | FAIL / partial | Equipment Yard and service views; model detail and visibility remain weak |
 | Concrete close-view material quality | FAIL / partial | Apron capture removes UV stretching but shows directional grain |
 | Goal complete | NO | Visual and warmed FPS gates remain open |
+
+### Continuation — formed-cab original GSE refinement — 2026-11-16
+
+The procedural source was refined with a tapered engine hood, pressed side panels, rolled wheel arches, sloped side glazing, and a rounded canopy. Blender 5.2.3 exported the four original static GSE meshes and three LODs per mesh; Unreal reimport verified three LODs on the baggage and pushback tractors, and the Win64 Development package succeeded. This iteration changes geometry and proportions rather than introducing third-party models or simulator-side behavior. Its asset provenance remains original RampLab-authored geometry/material definitions, with non-redistributed dimensional references documented in `tools/goal53/assets/original-gse/provenance.json`.
+
+The actual packaged Equipment Yard capture still shows small, toy-like equipment in an oversized empty apron, and detached-looking distant equipment remains visible. The overview also remains sparse. The warmed 30-second overview sampled 41.5, 41.8, 42.0, and 39.5 FPS: below the unchanged 45 FPS requirement. All five targeted captures include live simulator state and sampled zero frames over 500 ms; these are iterative captures and do not meet the full 12-view final evidence requirement. Details, hashes, and logs are in `evidence/goal53/runtime/goal53-gse-formed-cab-evaluation.json`. Simulator authority and KAUO `DATA_BLOCKED` were preserved. The visual and performance gates fail; Goal 53 remains active.
 
 ### Continuation — generated concrete albedo and packaged recheck — 2026-11-16
 

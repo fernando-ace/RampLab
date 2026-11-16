@@ -74,6 +74,50 @@ def box(name, loc, dims, mat, bevel=.025):
     return finish(obj, name, mat, min(bevel, min(dims) * .22) if bevel else 0)
 
 
+def profile_prism(name, outline, center_y, depth, mat, bevel=.02):
+    """Extrude an authored X/Z body profile across Y for a formed vehicle panel."""
+    count = len(outline)
+    half = depth * .5
+    vertices = [(x, center_y-half, z) for x, z in outline]
+    vertices += [(x, center_y+half, z) for x, z in outline]
+    faces = [tuple(range(count)), tuple(range(count, count*2))[::-1]]
+    for i in range(count):
+        nxt = (i + 1) % count
+        faces.append((i, nxt, count+nxt, count+i))
+    mesh = bpy.data.meshes.new(name + "_Shell")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.validate(clean_customdata=True)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return finish(obj, name, mat, bevel)
+
+
+def wheel_arch(name, x, y, z, radius, depth, mat):
+    """Model a pressed semicircular wheel arch with a rolled outer lip."""
+    steps = 24
+    inner, outer = radius + .025, radius + .10
+    y0, y1 = y - depth*.5, y + depth*.5
+    vertices = []
+    for i in range(steps+1):
+        angle = -math.pi*.5 + math.pi*i/steps
+        for radial, yy in ((inner,y0),(outer,y0),(inner,y1),(outer,y1)):
+            vertices.append((x+math.sin(angle)*radial, yy,
+                             z+math.cos(angle)*radial))
+    faces = []
+    for i in range(steps):
+        a, b = i*4, (i+1)*4
+        faces.extend(((a,b,b+1,a+1),(a+2,a+3,b+3,b+2),
+                      (a,a+2,b+2,b),(a+1,b+1,b+3,a+3)))
+    mesh = bpy.data.meshes.new(name + "_FormedMesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.validate(clean_customdata=True)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return finish(obj, name, mat, .012)
+
+
 def cyl(name, loc, radius, depth, mat, axis="Z", verts=32, bevel=.008):
     bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth, location=loc)
     obj = bpy.context.object
@@ -152,22 +196,30 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
 def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
     made=[]
     add=lambda obj: made.append(obj) or obj
-    # Low center of gravity, pressed frame, cast fenders and two-piece clamshell hood.
+    # Low center of gravity, pressed frame and a tapered formed hood shell.
     add(box("Ladder chassis", (-.10,0,.49),(2.55,.91,.20),M["darkmetal"],.055))
-    add(box("Battery and powertrain cover", (.48,0,.79),(1.12,.89,.49),M[color],.095))
-    add(box("Rear counterweight", (-.93,0,.72),(.54,.96,.42),M["paint_dark"],.065))
-    add(box("Front fascia", (1.055,0,.70),(.09,.76,.42),M["darkmetal"],.025))
-    # Hood top, side seams and large louvered cooling intake.
-    add(box("Hood crown", (.49,0,1.055),(.94,.84,.105),M[color],.045))
+    add(profile_prism("Tapered engine hood",[
+        (-.22,.58),(-.17,.84),(-.05,1.04),(.18,1.105),
+        (.76,1.105),(1.01,1.025),(1.16,.82),(1.14,.58)],
+        0,.88,M[color],.035))
+    add(profile_prism("Cast rear counterweight",[
+        (-1.23,.56),(-1.20,.88),(-1.08,.99),(-.72,.99),
+        (-.62,.85),(-.62,.57)],0,.96,M["paint_dark"],.035))
+    add(box("Recessed radiator grille surround",(1.145,0,.755),(.045,.64,.265),M["darkmetal"],.025))
+    # Broad cooling grille with separated horizontal steel louvres.
+    for i in range(6):
+        add(box("Radiator horizontal louvre",(1.171,0,.66+i*.038),(.025,.52,.014),M["metal"],.006))
     for side in (-1,1):
         y=side*.455
-        add(box("Hood side service panel",(.42,y,.84),(.76,.025,.29),M["paint_dark"],.015))
-        add(box("Hood upper highlight",(.47,side*.47,1.00),(.50,.012,.018),M["white"],.004))
-        for i in range(9):
-            add(box("Cooling grille vertical vane",(1.112,y*.90,.68+i*.004),(.014,.34,.014),M["metal"],.004))
-        # Fender arch lips over the front and rear wheel wells.
+        add(profile_prism("Stamped hood service panel",[
+            (-.06,.70),(-.02,.94),(.18,1.025),(.72,1.025),
+            (.91,.94),(1.02,.75),(.98,.69)],side*.455,.022,M["paint_dark"],.012))
+        add(box("Hood pin",(.05,side*.475,.965),(.035,.018,.035),M["metal"],.01))
+        add(box("Hood reflective stripe",(.47,side*.47,1.075),(.38,.014,.018),M["white"],.007))
+        # Pressed wheel arches follow the tire radius instead of a flat cap.
         for x in (-.82,.77):
-            add(box("Wheel arch crown",(x,side*.52,.77),(.71,.055,.075),M[color],.025))
+            radius = .34 if x < 0 else .36
+            wheel_arch("Rolled wheel arch",x,side*.525,.40,radius,.065,M[color])
             add(box("Front and rear marker",(x+(.31 if x>0 else -.31),side*.56,.77),(.10,.018,.035),M["light"],.009))
     # Work wheels, axle housings and visible steering links.
     for x,z,r,w in ((.77,.40,.36,.20),(-.82,.40,.34,.24)):
@@ -181,6 +233,11 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
         for i in range(7): add(box("Step grip",(-.30+i*.085,side*.62,.474),(.025,.16,.012),M["darkmetal"],.003))
         beam("Cab grab handle",(-.42,side*.59,.98),(-.38,side*.59,1.30),.018,M["metal"])
         beam("Grab handle return",(-.38,side*.59,1.30),(-.14,side*.59,1.30),.018,M["metal"])
+        # Lower cab door closes the open side and carries a recessed pull handle.
+        add(box("Cab lower door shell",(-.48,side*.438,1.105),(.49,.048,.33),M[color],.035))
+        add(box("Cab door kick panel",(-.48,side*.465,.99),(.34,.012,.055),M["paint_dark"],.008))
+        add(box("Cab door pull handle",(-.26,side*.468,1.19),(.09,.014,.025),M["darkmetal"],.008))
+        beam("Cab door trailing seam",(-.76,side*.466,.97),(-.76,side*.466,1.34),.008,M["darkmetal"])
     # Open operator station and overhead protective canopy, with framed glazed windscreen.
     add(box("Operator floor pan",(-.46,0,.82),(.88,.82,.12),M["darkmetal"],.025))
     add(box("Seat pedestal",(-.48,0,.99),(.24,.28,.25),M["metal"],.025))
@@ -191,10 +248,14 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
     # Front and side glazing with dark seals; operator cabin intentionally open-sided.
     add(box("Front laminated windscreen",(.01,0,1.39),(.045,.78,.52),M["glass"],.012))
     for side in (-1,1):
-        add(box("Side quarter glass",(-.48,side*.405,1.40),(.52,.035,.42),M["glass"],.02))
+        add(profile_prism("Sloped cab side glazing",[
+            (-.77,1.255),(-.72,1.615),(-.27,1.635),(-.18,1.255)],
+            side*.412,.035,M["glass"],.012))
         beam("Window upright",(-.78,side*.43,1.19),(-.78,side*.43,1.68),.026,M["metal"])
         beam("Canopy post",(-.19,side*.43,1.19),(-.19,side*.43,1.72),.035,M["metal"])
-    add(box("Operator canopy roof",(-.48,0,1.73),(.87,1.00,.11),M[color],.045))
+    add(profile_prism("Rounded operator canopy",[
+        (-.94,1.69),(-.90,1.765),(-.82,1.815),(-.20,1.815),
+        (-.10,1.77),(-.05,1.69)],0,1.02,M[color],.022))
     # Lamps, mirror arms, safety beacon, exhaust, hitch and receiver.
     for side in (-1,1):
         y=side*.35

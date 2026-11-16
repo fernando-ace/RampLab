@@ -1,0 +1,26 @@
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx'
+export finished in 0.0543 sec.
+Warning: Mesh 'SM_RampLabBaggageTractor_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+Warning: Mesh 'SM_RampLabBaggageTractor_Geometry.002' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+Warning: Mesh 'SM_RampLabBaggageTractor_Geometry.003' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx'
+export finished in 0.0448 sec.
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx'
+export finished in 0.0217 sec.
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx'
+export finished in 0.1355 sec.
+Warning: Mesh 'SM_RampLabPushbackTractor_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+Warning: Mesh 'SM_RampLabPushbackTractor_Geometry.002' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+Warning: Mesh 'SM_RampLabPushbackTractor_Geometry.003' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+GOAL53_ORIGINAL_GSE_LOD_FBX_EXPORTED [{"asset": "SM_RampLabBaggageTractor", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx", "bytes": 404508, "sha256": "f00a1752ccf925e855d65d10426fc0db39aafecdebb0e7a20b759dd38afa371c", "lods": [{"lod": 0, "polygons": 6063, "vertices": 5952}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 2297, "vertices": 1986}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 656, "vertices": 703}]}, {"asset": "SM_RampLabBaggageTrailer", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx", "bytes": 482988, "sha256": "257873fa2a9b75e506165a54c02716664deebcbd3afae6ce7ffdc0bb6cfba6f8", "lods": [{"lod": 0, "polygons": 3528, "vertices": 3456}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 1249, "vertices": 1154}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 390, "vertices": 410}]}, {"asset": "SM_RampLabBeltLoader", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx", "bytes": 171420, "sha256": "ea171d80135db5d13d7b3ba6bfdede8aebe7f72fd8de339188f3123771f882e8", "lods": [{"lod": 0, "polygons": 1078, "vertices": 1056}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 430, "vertices": 352}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 113, "vertices": 125}]}, {"asset": "SM_RampLabPushbackTractor", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx", "bytes": 404508, "sha256": "fd04e2d296677ef86338744871ded9989d797c55a984ac282702189022ea83ca", "lods": [{"lod": 0, "polygons": 6063, "vertices": 5952}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 2289, "vertices": 1986}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 657, "vertices": 703}]}]
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

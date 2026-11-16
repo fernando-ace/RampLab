@@ -5,33 +5,33 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
-      "bytes": 904220,
-      "sha256": "d0fa984d026ff28652448ff0b54ec728dfa78d70031945cb0b3b3b5d91e2dcf7",
+      "bytes": 404508,
+      "sha256": "f00a1752ccf925e855d65d10426fc0db39aafecdebb0e7a20b759dd38afa371c",
       "lods": [
         {
           "lod": 0,
-          "polygons": 6762,
-          "vertices": 6624
+          "polygons": 6063,
+          "vertices": 5952
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 2525,
-          "vertices": 2213
+          "polygons": 2297,
+          "vertices": 1986
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 736,
-          "vertices": 786
+          "polygons": 656,
+          "vertices": 703
         }
       ]
     },
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx",
-      "bytes": 482860,
-      "sha256": "49ae68461e5769814dd50f7ca37bd53d5e5d567c22b36ecaf1a09db636c8a1e7",
+      "bytes": 482988,
+      "sha256": "257873fa2a9b75e506165a54c02716664deebcbd3afae6ce7ffdc0bb6cfba6f8",
       "lods": [
         {
           "lod": 0,
@@ -55,8 +55,8 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx",
-      "bytes": 171500,
-      "sha256": "a5f49efeeefcd2c18d799ee29b5ad6024fb6545010fd243b1ff2fdc93406ddec",
+      "bytes": 171420,
+      "sha256": "ea171d80135db5d13d7b3ba6bfdede8aebe7f72fd8de339188f3123771f882e8",
       "lods": [
         {
           "lod": 0,
@@ -80,25 +80,25 @@
     {
       "asset": "SM_RampLabPushbackTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx",
-      "bytes": 901644,
-      "sha256": "e22382d0dd82e8831cea75e4ff9173693d8838a22e4632dd6d086cbac6a3aae0",
+      "bytes": 404508,
+      "sha256": "fd04e2d296677ef86338744871ded9989d797c55a984ac282702189022ea83ca",
       "lods": [
         {
           "lod": 0,
-          "polygons": 6762,
-          "vertices": 6624
+          "polygons": 6063,
+          "vertices": 5952
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 2530,
-          "vertices": 2213
+          "polygons": 2289,
+          "vertices": 1986
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 739,
-          "vertices": 786
+          "polygons": 657,
+          "vertices": 703
         }
       ]
     }
