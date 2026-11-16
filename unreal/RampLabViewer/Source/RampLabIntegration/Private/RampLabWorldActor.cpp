@@ -152,6 +152,7 @@ void ARampLabWorldActor::BeginPlay()
     AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
     FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
+    FuelHoseMaterial = CreateMaterial(FLinearColor(0.070f, 0.063f, 0.048f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
     bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
@@ -994,10 +995,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         AStaticMeshActor* ServiceAircraftActor = bHasActiveFuelTask
             ? AircraftActors.FindRef(ServiceAircraft->id.value()).Get() : nullptr;
         if (ServiceAircraftActor != nullptr) {
-            const bool bCreatingHoseSegments = HoseSegments.Num() < 3;
-            while (HoseSegments.Num() < 3) {
+            constexpr int32 HoseSegmentCount = 12;
+            const bool bCreatingHoseSegments = HoseSegments.Num() < HoseSegmentCount;
+            while (HoseSegments.Num() < HoseSegmentCount) {
                 AStaticMeshActor* Segment = CreateMirrorActor(TEXT("FuelHose"), Vehicle.id.value(), CylinderMesh);
-                Segment->GetStaticMeshComponent()->SetMaterial(0, AircraftGearMaterial);
+                Segment->GetStaticMeshComponent()->SetMaterial(0, FuelHoseMaterial);
                 HoseSegments.Add(Segment);
             }
             if (bCreatingHoseSegments) {
@@ -1013,11 +1015,25 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             const FVector TruckHoseLow = RenderPosition + Smooth.RotateVector(FVector(90.0f, -145.0f, 72.0f));
             const FVector AircraftCoupling = AircraftTransform.TransformPosition(
                 FVector(-80.0f, AircraftSide * 620.0f, -155.0f));
-            FVector Midpoint = (TruckHoseLow + AircraftCoupling) * 0.5f;
-            Midpoint.Z = FMath::Max(FMath::Min(TruckHoseLow.Z, AircraftCoupling.Z) - 12.0f, Position.Z + 45.0f);
-            const FVector HosePoints[] = {TruckCoupling, TruckHoseLow, Midpoint, AircraftCoupling};
+            const FVector Span = AircraftCoupling - TruckHoseLow;
+            FVector ControlTowardAircraft = AircraftCoupling - Span.GetSafeNormal() * 180.0f;
+            FVector ControlTowardGround = TruckHoseLow;
+            const float HoseSurfaceZ = RenderPosition.Z + CurrentVehicleMesh->GetBoundingBox().Min.Z + 12.0f;
+            ControlTowardGround.Z = HoseSurfaceZ;
+            ControlTowardAircraft.Z = HoseSurfaceZ;
+            FVector HosePoints[HoseSegmentCount + 1];
+            for (int32 PointIndex = 0; PointIndex <= HoseSegmentCount; ++PointIndex) {
+                const float T = static_cast<float>(PointIndex) / HoseSegmentCount;
+                const float OneMinusT = 1.0f - T;
+                HosePoints[PointIndex] =
+                    TruckCoupling * (OneMinusT * OneMinusT * OneMinusT)
+                    + ControlTowardGround * (3.0f * OneMinusT * OneMinusT * T)
+                    + ControlTowardAircraft * (3.0f * OneMinusT * T * T)
+                    + AircraftCoupling * (T * T * T);
+                HosePoints[PointIndex].Z = FMath::Max(HosePoints[PointIndex].Z, HoseSurfaceZ);
+            }
 
-            for (int32 SegmentIndex = 0; SegmentIndex < HoseSegments.Num(); ++SegmentIndex) {
+            for (int32 SegmentIndex = 0; SegmentIndex < HoseSegmentCount; ++SegmentIndex) {
                 AStaticMeshActor* Segment = HoseSegments[SegmentIndex];
                 if (Segment == nullptr) continue;
                 const FVector Delta = HosePoints[SegmentIndex + 1] - HosePoints[SegmentIndex];
@@ -1026,7 +1042,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 Segment->SetActorLocation((HosePoints[SegmentIndex] + HosePoints[SegmentIndex + 1]) * 0.5f);
                 Segment->SetActorRotation(Length > KINDA_SMALL_NUMBER
                     ? FRotationMatrix::MakeFromZ(Delta / Length).Rotator() : FRotator::ZeroRotator);
-                Segment->SetActorScale3D(FVector(0.075f, 0.075f, Length / 100.0f));
+                Segment->SetActorScale3D(FVector(0.065f, 0.065f, Length / 100.0f));
             }
         } else {
             for (AStaticMeshActor* Segment : HoseSegments)

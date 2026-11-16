@@ -17,6 +17,14 @@ Four packaged 1920 × 1200 views captured live simulator state and zero sampled 
 | Full 12-view acceptance suite | NOT RUN for this iteration | Prior full-suite results remain in force |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
 
+### Continuation — fuel-hose pavement-height correction — 2026-11-16
+
+The earlier active-service package showed a fuel hose whose low-point clamp was calculated from the truck actor origin, leaving the hose suspended above the apron. The viewer now derives the pavement-relative hose height from the tracked fuel truck mesh bounds and samples a 12-segment cubic curve between the simulator-mapped vehicle and aircraft coupling points. It uses a dedicated hose material. This is presentation-only and reads the same active service task and actor transforms; no simulator decisions, state, or authority changed.
+
+Both Win64 Development targets compiled and a fresh packaged runtime completed successfully. The 1920×1200 `Follow Vehicle` capture includes live simulation state and active fueling; two FPS samples were 40.3 and 40.6, with zero sampled frames over 500 ms. See `evidence/goal53/after/goal53-fuel-hose-groundfix-20261116-active-aircraft-service.png`, its runtime log, and the package build log.
+
+Direct screenshot review confirms the hose reaches the ground-relative apron plane, but its thin dark silhouette remains visually ambiguous at this camera distance. The aircraft is partly cropped, the pale apron footprint dominates the frame, and airport dressing remains sparse. This targeted service visual still fails the original presentation bar, and the measured FPS remains below 45. The run is not a full 12-view or performance-gate pass. Goal 53 remains incomplete; KAUO remains `DATA_BLOCKED`.
+
 ### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
 
 The previous apron material still repeated on an obvious slab-sized grid. I retained the existing project-owned seamless concrete albedo and tested it in the actual packaged Win64 Development runtime with a larger world-projection period (`WorldUvPerCentimeter=0.00012`) and moderate texture contrast (`0.55`). In the 1920 × 1200 Airport Overview and Apron views, the obvious slab-scale repeat is reduced while some broad surface variation remains. The apron is still visually simple; this is a targeted material improvement, not a production-quality surface pass or a complete airport review.
