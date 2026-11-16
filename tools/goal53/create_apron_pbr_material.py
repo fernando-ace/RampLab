@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import unreal
+from pathlib import Path
 
 MATERIAL_PATH = "/Game/Goal53/Materials/M_RampLabApronConcretePBR"
 TEXTURE_ROOT = "/Game/Goal53/Materials/Pavement/concrete_floor_01"
@@ -10,6 +11,21 @@ TEXTURE_FILES = {
     "SurfaceNormal": ("concrete_floor_01_nor_gl_2k", unreal.MaterialProperty.MP_NORMAL),
     "SurfaceRoughnessTexture": ("concrete_floor_01_rough_2k", unreal.MaterialProperty.MP_ROUGHNESS),
 }
+macro_source = Path(__file__).resolve().parents[2] / "tools/goal53/assets/pavement/apron_macro/apron_macro_variation.png"
+macro_task = unreal.AssetImportTask()
+macro_task.set_editor_property("filename", str(macro_source))
+macro_task.set_editor_property("destination_path", "/Game/Goal53/Materials/Pavement/apron_macro")
+macro_task.set_editor_property("destination_name", "T_ApronMacroVariation")
+macro_task.set_editor_property("automated", True)
+macro_task.set_editor_property("replace_existing", True)
+macro_task.set_editor_property("save", True)
+unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([macro_task])
+macro_texture = unreal.EditorAssetLibrary.load_asset(
+    "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation")
+if not macro_texture:
+    raise RuntimeError(f"Could not import project-authored apron macro texture: {macro_source}")
+macro_texture.set_editor_property("srgb", False)
+unreal.EditorAssetLibrary.save_asset("/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation", only_if_is_dirty=False)
 textures = {}
 for parameter, (name, _) in TEXTURE_FILES.items():
     texture = unreal.EditorAssetLibrary.load_asset(f"{TEXTURE_ROOT}/{name}")
@@ -53,7 +69,34 @@ blend = expression(unreal.MaterialExpressionLinearInterpolate, -220, 0)
 unreal.MaterialEditingLibrary.connect_material_expressions(flat, "", blend, "A")
 unreal.MaterialEditingLibrary.connect_material_expressions(color, "", blend, "B")
 unreal.MaterialEditingLibrary.connect_material_expressions(strength, "", blend, "Alpha")
-unreal.MaterialEditingLibrary.connect_material_property(blend, "", unreal.MaterialProperty.MP_BASE_COLOR)
+macro_uv_scale = expression(unreal.MaterialExpressionConstant, -1000, 320)
+macro_uv_scale.set_editor_property("r", 0.02)
+macro_uv = expression(unreal.MaterialExpressionMultiply, -760, 340)
+unreal.MaterialEditingLibrary.connect_material_expressions(uv, "", macro_uv, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_uv_scale, "", macro_uv, "B")
+macro = expression(unreal.MaterialExpressionTextureSampleParameter2D, -500, 700)
+macro.set_editor_property("parameter_name", "ApronMacroVariation")
+macro.set_editor_property("texture", macro_texture)
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_uv, "", macro, "Coordinates")
+macro_center = expression(unreal.MaterialExpressionConstant, -260, 700)
+macro_center.set_editor_property("r", 0.5)
+macro_delta = expression(unreal.MaterialExpressionSubtract, -40, 620)
+unreal.MaterialEditingLibrary.connect_material_expressions(macro, "R", macro_delta, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_center, "", macro_delta, "B")
+macro_amplitude = expression(unreal.MaterialExpressionConstant, -40, 820)
+macro_amplitude.set_editor_property("r", 0.30)
+macro_scaled = expression(unreal.MaterialExpressionMultiply, 180, 650)
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_delta, "", macro_scaled, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_amplitude, "", macro_scaled, "B")
+macro_one = expression(unreal.MaterialExpressionConstant, 180, 840)
+macro_one.set_editor_property("r", 1.0)
+macro_multiplier = expression(unreal.MaterialExpressionAdd, 400, 660)
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_scaled, "", macro_multiplier, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_one, "", macro_multiplier, "B")
+macro_color = expression(unreal.MaterialExpressionMultiply, 620, 0)
+unreal.MaterialEditingLibrary.connect_material_expressions(blend, "", macro_color, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(macro_multiplier, "", macro_color, "B")
+unreal.MaterialEditingLibrary.connect_material_property(macro_color, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
 normal = expression(unreal.MaterialExpressionTextureSampleParameter2D, -760, 650)
 normal.set_editor_property("parameter_name", "SurfaceNormal")
@@ -71,4 +114,6 @@ if not unreal.EditorAssetLibrary.save_asset(MATERIAL_PATH, only_if_is_dirty=Fals
     raise RuntimeError(f"Could not save apron material: {MATERIAL_PATH}")
 unreal.log("GOAL53_APRON_PBR_READY " + str({
     "material": MATERIAL_PATH, "license": "CC0 1.0 Universal", "texture_scale_m": 2.0,
-    "channels": ["base_color", "tangent_space_normal", "roughness"]}))
+    "macro_variation": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
+    "macro_texture_scale_m": 104.0,
+    "channels": ["base_color", "tangent_space_normal", "roughness", "macro base-color modulation"]}))
