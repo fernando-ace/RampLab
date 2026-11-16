@@ -78,6 +78,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BulkFuelStoreMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInterface> ApronConcreteMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AsphaltColorMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> DemoTerrainMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> HangarFacadeMaterial;

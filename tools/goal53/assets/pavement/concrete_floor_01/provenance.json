@@ -1,0 +1,34 @@
+{
+  "asset": "Concrete Floor 01",
+  "publisher": "Poly Haven",
+  "source_url": "https://polyhaven.com/a/concrete_floor_01",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "publisher_reported_physical_width_m": 2.0,
+  "files": [
+    {
+      "path": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_diff_2k.jpg",
+      "bytes": 2967720,
+      "sha256": "CA24C52DABAE67EF49093F91D8F9B9E5328A3B9FCB1327742FF6181EE542E017"
+    },
+    {
+      "path": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_nor_gl_2k.exr",
+      "bytes": 7786531,
+      "sha256": "F23B30A7B234DCC6A9CF9FAA3C994FB1B13317EB87DD7C8C121A97342C960BF3"
+    },
+    {
+      "path": "tools/goal53/assets/pavement/concrete_floor_01/concrete_floor_01_rough_2k.jpg",
+      "bytes": 1488360,
+      "sha256": "E66FA941D6DAA33BA334C853BF126C85F1D77E7B72778073237E4EF8C7C97774"
+    }
+  ],
+  "imported_assets": [
+    "/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_diff_2k",
+    "/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_nor_gl_2k",
+    "/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_rough_2k"
+  ],
+  "material_generator": "tools/goal53/create_apron_pbr_material.py",
+  "material_asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
+  "usage": "Synthetic Demo Airport apron surface only; simulator geometry and routing are unchanged."
+}

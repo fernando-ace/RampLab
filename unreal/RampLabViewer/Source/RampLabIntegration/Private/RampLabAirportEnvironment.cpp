@@ -194,6 +194,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     BaseMaterial = BasicMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
     PavementMaterial = SurfaceMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ApronConcrete(
+        TEXT("/Game/Goal53/Materials/M_RampLabApronConcretePBR.M_RampLabApronConcretePBR"));
+    ApronConcreteMaterial = ApronConcrete.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AsphaltSurface(
         TEXT("/Game/RampLab/Materials/M_AirportAsphaltColorProjected.M_AirportAsphaltColorProjected"));
     AsphaltColorMaterial = AsphaltSurface.Object;
@@ -203,7 +206,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
         TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
     HangarFacadeMaterial = HangarFacade.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
-        TEXT("/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete/T_RampLabConcreteAlbedo.T_RampLabConcreteAlbedo"));
+        TEXT("/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_diff_2k.concrete_floor_01_diff_2k"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
@@ -370,10 +373,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // out against darker aerial imagery.
     auto CreatePavementMaterial = [this](UTexture2D* Texture, FLinearColor Tint,
         FLinearColor FallbackColor, float Roughness, float Brightness) -> UMaterialInstanceDynamic* {
-        const bool bUsesWorldProjectedColor = (Texture == AsphaltTexture || Texture == ConcreteTexture)
+        const bool bUsesWorldProjectedColor = Texture == AsphaltTexture
             && AsphaltColorMaterial != nullptr;
-        UMaterialInterface* ParentMaterial = bUsesWorldProjectedColor
-            ? AsphaltColorMaterial.Get() : PavementMaterial.Get();
+        UMaterialInterface* ParentMaterial = Texture == ConcreteTexture && ApronConcreteMaterial != nullptr
+            ? ApronConcreteMaterial.Get()
+            : (bUsesWorldProjectedColor ? AsphaltColorMaterial.Get() : PavementMaterial.Get());
         if (ParentMaterial == nullptr || Texture == nullptr) return CreateMaterial(FallbackColor);
         auto* Material = UMaterialInstanceDynamic::Create(ParentMaterial, this);
         Material->SetTextureParameterValue(TEXT("SurfaceTexture"), Texture);
@@ -382,11 +386,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
         if (bUsesWorldProjectedColor) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), Texture == ConcreteTexture ? 0.55f : 0.28f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
+        } else if (Texture == ConcreteTexture) {
+            Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
-        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.00012f : 0.0048f;
+        const float WorldProjectionScale = 0.0048f;
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
         return Material;
     };
@@ -394,10 +401,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
     auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
-    // Synthetic apron slabs are concrete; the dedicated project-owned concrete
-    // map was previously loaded but never assigned to a surface.
-    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.96f, 0.98f, 0.94f),
-        FLinearColor(0.18f, 0.185f, 0.17f), 0.84f, 1.0f);
+    // Synthetic apron surfaces use Poly Haven's CC0 concrete albedo, normal,
+    // and roughness maps at their authored two-meter material scale.
+    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(1.08f, 1.08f, 1.12f),
+        FLinearColor(0.43f, 0.44f, 0.45f), 0.92f, 1.0f);
     const FLinearColor TerrainFlatColors[] = {
         FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
         FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),

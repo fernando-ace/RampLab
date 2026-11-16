@@ -3,6 +3,23 @@
 **Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and now a CC0 regional turboprop variant in the packaged synthetic Demo Airport. The latest full 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. FPS samples are 38.2–42.8, below the unchanged 45 FPS requirement. Direct screenshot review still finds sparse composition, disconnected pavement, repeated generic aircraft, and simplified GSE. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
+### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
+
+The prior apron treatment made a conspicuous tiled noise pattern. I added a reproducible Unreal material generator for Poly Haven's Concrete Floor 01, whose publisher documents CC0 1.0 and a 2 m texture width. The material uses its diffuse, OpenGL normal, and roughness maps at the authored physical scale. Source files and hashes are recorded in `tools/goal53/assets/pavement/concrete_floor_01/provenance.json`; the material asset is `/Game/Goal53/Materials/M_RampLabApronConcretePBR`. Only synthetic Demo Airport apron surfaces use this material; simulator geometry, dimensions, and routing remain unchanged.
+
+The Editor and Game targets built and the Win64 Development package succeeded. Two actual packaged captures (Airport Overview and Apron) are 1920×1200 and contain live simulator state. Direct inspection finds the prior conspicuous repeating tile pattern is no longer apparent. The apron still looks pale and smooth at these camera distances, with insufficient visible macro variation and wear. The material gate remains incomplete. Two FPS observations were 42.7 and 48.8; the overview sample is below 45 FPS, so this is not a performance pass. No sampled frames exceeded 500 ms. See `tools/goal53/evaluate_apron_pbr_spotcheck.py`, the adjacent evaluation/index, and the `goal53-apron-pbr-20261116` screenshot/log files.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 PBR material with source provenance | PASS | Material generator, imported asset, and provenance JSON |
+| Visible repeated apron tile pattern | IMPROVED, spotcheck only | Two packaged views inspected; previous conspicuous pattern not visible |
+| Macro/micro material variation and wear | FAIL | Apron remains pale and smooth at the inspected camera distances |
+| Packaged 1920×1200 live-state spotcheck | PASS for two views | Evaluation JSON and image/log hashes |
+| 45 FPS requirement | FAIL | Spotcheck range 42.7–48.8 FPS; overview below 45 |
+| Airport-wide visual and portfolio gates | FAIL | Overview remains sparse; prior full 12-view evaluation still fails |
+| KAUO state and simulator authority | PRESERVED | `DATA_BLOCKED`; no simulator/scenario files changed |
+| Goal 53 complete | NO | Full visual and performance gates remain open |
+
 ### Continuation — CC0 regional turboprop integration and full packaged review — 2026-11-16
 
 A CC0 regional turboprop from 3DAssets.dev was added as a viewer-only fleet variant. The 3DAssets.dev listing declares CC0 1.0, no attribution requirement, and AI generation; the downloaded source GLB is retained with SHA-256 `467237DE973CEC4862DCFE5DDC07A645E25B1A26D485CF7C6A8FBDE29D642F16`. Its source listing, dimensions, publisher-reported geometry, Blender review, licensing, and conversion details are documented in `tools/goal53/assets/3dassets-aircraft-fleet-and-airfield-review/REGIONAL_TURBOPROP.md` and the adjacent provenance JSON. The reproducible Blender script flattens the animated hierarchy into a static FBX and generates two reduced LODs; the FBX imports through Unreal's static-mesh FBX route as `/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner` with 10 materials. This resolves the GLB skeletal-hierarchy mismatch for this aircraft representation.
