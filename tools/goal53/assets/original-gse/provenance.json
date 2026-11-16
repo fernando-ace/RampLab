@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "9a786346955735d7bcbda804b17651180cde1b163244cba0b4e00b7281acbc25",
+  "generator_sha256": "0b03b5b9090c5dbf1eb0f212bf71b1854b487ff932dadc8882427039c58e9c56",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -25,32 +25,32 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 257468,
-      "sha256": "6db2af24cf0eb920c42a9c1205b5da1930f5278348fccc1fa137ff48af5327a1",
+      "bytes": 297484,
+      "sha256": "a890568efa51907e951fae734f6d240c1efdfb3877991e324fa15ae3faa20133",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "SM_RampLabBaggageTrailer.fbx",
-      "bytes": 314044,
-      "sha256": "d2d21689943a5d9fb10262153ea14b722b521794b330541bb78d7d21e72bcd8c",
+      "bytes": 356252,
+      "sha256": "44662b821163004b99f4030d499b5a45270e53709dfe863b6a81f29ae5d0456f",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "SM_RampLabBeltLoader.fbx",
-      "bytes": 110476,
-      "sha256": "8f6b23db0d4a0c33e49aaaa0e4ccf818199f4f200f346e215a77d5e4db7c6516",
+      "bytes": 121180,
+      "sha256": "611da62ad4bbc6fec25b7e0b1e766a1bfb8820eae35bfb9aea4a8b98c657ef5e",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabPushbackTractor",
       "file": "SM_RampLabPushbackTractor.fbx",
-      "bytes": 259900,
-      "sha256": "fc661e8939382ac868b2ba99ce7df789ce757f392921f0f14498590086fd3358",
+      "bytes": 299964,
+      "sha256": "e71459f079d9902a705010ab320726c36464a1306978ace6d08e223c0915be55",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     }

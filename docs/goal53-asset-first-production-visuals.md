@@ -628,4 +628,24 @@ Both Win64 Development Editor and Game targets compiled, and a fresh packaged bu
 
 The unchanged 12-view Goal 53 camera suite was captured from the packaged Win64 Development runtime after the V4 CC0 sparse-grass material integration. All 12 screenshots are 1920×1200 and each log records live simulator state. The package executable and PAK/UCAS/UTOC hashes, per-image and per-log hashes, view configuration, and aggregate measurements are recorded in `evidence/goal53/runtime/goal53-sparse-grass-pbr-full-capture-index.json`; `tools/goal53/capture_sparse_grass_pbr_full_suite.py` reproduces this capture using the existing camera definitions.
 
-The 17 FPS samples range from 38.3 to 49.4, so the original all-samples-at-least-45-FPS requirement fails. No sampled frame exceeded 500 ms. Direct inspection of the packaged airport overview confirms the broad disconnected pale apron, sparse terminal/hangar context, and small aircraft still dominate; the equipment-yard close-up shows the baggage tractor and trailers but their forms and materials remain below the production-quality close-view bar. The CC0 grass PBR changes the field surface only and does not satisfy the visual gate. The full suite therefore confirms the goal remains incomplete; this is evidence collection, not a changed acceptance threshold. Simulator authority and scenario sources are unchanged, KAUO remains `DATA_BLOCKED`, and this work incurred no spend.
+
+### Continuation — original GSE UV and PBR surface pipeline — 2026-11-16
+
+The project-owned baggage tractor, baggage trailers, belt loader, and pushback tractor now have a reproducible textured surface pipeline in addition to their original geometry and three static-mesh LODs. `generate_original_gse.py` smart-unwraps the exported meshes; `generate_original_gse_pbr.py` creates deterministic 1024 × 1024 albedo, tangent-space normal, and roughness maps; and `import_original_gse_pbr.py` creates a reusable Unreal surface material and slot-preserving instances. `reimport_original_gse_pbr_maps.py` updates the maps in place. All source maps are generated in-repository; they carry no third-party asset license requirement or cost. Hashes and generation details are recorded in `tools/goal53/assets/original-gse/pbr/provenance.json`.
+
+The first packaged iteration made the procedural normal detail too strong and produced patchy highlights. That iteration is retained in the evidence; the normal strength was reduced by 10× and the maps were reimported before the refined package was built. The refined Unreal material import log maps the generated material across the four original meshes. The refined Win64 Development package completed successfully, and the unchanged 12-view camera/mode suite was captured from that packaged runtime at 1920 × 1200 with live simulator state. The capture index records 15 FPS samples from 42.1 to 51.3, zero sampled frames over 500 ms, and KAUO as `DATA_BLOCKED`. The minimum remains below the unchanged 45 FPS requirement.
+
+Direct inspection of the refined package shows the PBR response is more coherent and the excessive patchy highlights are gone. The original visual gate still fails: the overview has large disconnected pale apron areas and sparse airport context; the Equipment Yard view is dominated by a dark blank depot wall and empty ground, and the original GSE silhouettes still read as simplified procedural vehicles. The low-angle view has a recognizable livery aircraft but exposes substantial empty pavement and sparse background context. This material pass is a verified improvement to original project-owned GSE, not a production-quality acceptance claim.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible original GSE UV and PBR texture generation | PASS | `tools/goal53/generate_original_gse.py`; `generate_original_gse_pbr.py`; PBR provenance manifest |
+| Unreal material import for tractor, trailer, belt loader, and pushback tractor | PASS | `import_original_gse_pbr.py`; refined material import log |
+| Refined Win64 packaged runtime and 12 unchanged views | PASS for evidence acquisition | Refined package log and full capture index |
+| 1920 × 1200 views with live simulator state | PASS | All 12 capture records |
+| Sampled frames over 500 ms | PASS | Zero across the 12 records |
+| 45 FPS reference requirement | FAIL | Samples 42.1–51.3 FPS; three views are below 45 |
+| Airport-wide and close-view production visual gates | FAIL | Refined overview, Equipment Yard, and low-angle packaged screenshots |
+| Simulator authority and KAUO boundary | PASS | Viewer-only asset/material work; KAUO stays `DATA_BLOCKED` |
+| Zero-spend requirement | PASS | Project-owned generated maps; no purchase, trial, paid service, or account interaction |
+| Goal 53 complete | NO | Original visual and runtime gates remain open |

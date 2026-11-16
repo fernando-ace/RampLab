@@ -180,6 +180,16 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     root = bpy.context.object
     root.name = name
     root.data.name = name + "_Geometry"
+    # The custom formed panels and extruded profiles do not all inherit Blender
+    # primitive UVs. A coherent smart unwrap keeps every original GSE surface
+    # compatible with the project-owned PBR detail maps and Unreal FBX import.
+    if root.data.uv_layers.active is None:
+        root.data.uv_layers.new(name="GSE_SurfaceUV")
+    bpy.context.view_layer.objects.active = root
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(island_margin=0.018)
+    bpy.ops.object.mode_set(mode="OBJECT")
     if scale != (1.0, 1.0, 1.0):
         root.dimensions = tuple(root.dimensions[i] * scale[i] for i in range(3))
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)

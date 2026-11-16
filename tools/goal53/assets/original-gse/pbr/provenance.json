@@ -1,0 +1,31 @@
+{
+  "generator": "tools/goal53/generate_original_gse_pbr.py",
+  "rights": "Original deterministic procedural texture maps created for RampLab; no source imagery or third-party texture data.",
+  "resolution": "1024x1024",
+  "tileable": true,
+  "map_intent": {
+    "albedo": "near-neutral micro-variation multiplied by each authored component color",
+    "normal": "subtle orange-peel and woven micro-relief",
+    "roughness": "subtle neutral variation multiplied by authored component roughness"
+  },
+  "maps": [
+    {
+      "name": "T_GSE_MicroAlbedo",
+      "path": "tools/goal53/assets/original-gse/pbr/T_GSE_MicroAlbedo.png",
+      "bytes": 438761,
+      "sha256": "184A33F66FED82438A44492ABE42071F2CEC00315A88017F09951B1E3E4B1AA8"
+    },
+    {
+      "name": "T_GSE_MicroNormal",
+      "path": "tools/goal53/assets/original-gse/pbr/T_GSE_MicroNormal.png",
+      "bytes": 779323,
+      "sha256": "A94FD16304A20331629F69DE985BC65847EE188217FD644DC437738C24554FC9"
+    },
+    {
+      "name": "T_GSE_MicroRoughness",
+      "path": "tools/goal53/assets/original-gse/pbr/T_GSE_MicroRoughness.png",
+      "bytes": 755621,
+      "sha256": "61DB36133E50364DA295A23D9C4F2147CDAEB92A9CCD3DD2245550CDDD66CCC6"
+    }
+  ]
+}
