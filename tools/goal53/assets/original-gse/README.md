@@ -1,0 +1,32 @@
+# Original RampLab GSE set
+
+These four static meshes are generated from source by `tools/goal53/generate_original_gse.py` with Blender 5.2.3. The models use a shared amber/graphite airport equipment finish and contain no third-party geometry, photos, textures, logos, or trademarked details. The meshes and materials are original project-authored work; the reference links below informed broad proportions and equipment arrangement only.
+
+## Contents
+
+- `SM_RampLabBaggageTractor.fbx`: simulator-driven tractor; +X is the towing direction.
+- `SM_RampLabBaggageTrailer.fbx`: enclosed, luggage-loaded trailer; +X is the drawbar direction. Three copies are placed by the existing viewer adapter.
+- `SM_RampLabBeltLoader.fbx`: static scenery equipment with chassis, scissor lift, belt, rollers and safety rails.
+- `SM_RampLabPushbackTractor.fbx`: static heavier tractor variant.
+- `provenance.json`: Blender version, upstream reference purpose, byte lengths and SHA-256 values.
+- `original-gse-preview.png`: Blender-only composition preview; not packaged-runtime acceptance evidence.
+
+## Provenance and rights
+
+The geometry is procedural and created for RampLab. No marketplace or account-gated asset was used. There is no external asset license or attribution obligation. The exact project distribution license follows RampLab's project terms.
+
+Non-redistributed references consulted for proportions and construction cues:
+
+- [ACRP Report 25, Airport Passenger Terminal Planning and Design](https://crp.trb.org/acrpwebresource2/wp-content/themes/acrp-child/documents/005/original/acrp_rpt_025v1.pdf), published planning dimensions and line drawings.
+- [SPS BW-06 baggage cart datasheet](https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf), cart proportions, tow-bar and reflector details.
+- [AES-GSE TLD NBL belt loader](https://www.aes-gse.com/our-services/gse-fleet/nbl-11/), belt-loader arrangement.
+
+## Rebuild and import
+
+Run Blender 5.2.3 with:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --python tools/goal53/generate_original_gse.py
+```
+
+The generated FBXs are imported by `tools/goal53/import_public_airfield_assets.py` to `/Game/Goal53/GSE` as static meshes. For a preview-only rerender from existing exports, set `GOAL53_REUSE_ORIGINAL_GSE=1` before running the same command. Do not use the preview as runtime evidence.

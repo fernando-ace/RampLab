@@ -122,9 +122,9 @@ ARampLabWorldActor::ARampLabWorldActor()
     AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_CC0AirportOpsBaggageTug.SM_CC0AirportOpsBaggageTug"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_CC0AirportOpsBaggageCart.SM_CC0AirportOpsBaggageCart"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     BaggageCartMesh = BaggageCart.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
@@ -924,8 +924,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const UStaticMesh* CurrentVehicleMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
         const bool bUsesImportedVehicle = CurrentVehicleMesh != nullptr
             && CurrentVehicleMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
-        const float VehicleGroundOffsetCm = bUsesImportedVehicle
-            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f;
+        const bool bOriginalRampLabTractor = CurrentVehicleMesh != nullptr
+            && CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor"));
+        const float VehicleGroundOffsetCm = bOriginalRampLabTractor
+            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
+            : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
         const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
             ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, DeltaSeconds, 5.0f);
@@ -940,7 +943,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
                 Cart->SetActorLocation(RenderPosition + Smooth.RotateVector(
-                    FVector(-360.0f - CartIndex * 300.0f, 0.0f, 2.0f)));
+                    FVector(-360.0f - CartIndex * 400.0f, 0.0f,
+                        -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f)));
                 Cart->SetActorRotation(Smooth);
             }
         }

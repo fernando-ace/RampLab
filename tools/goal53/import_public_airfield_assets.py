@@ -31,6 +31,10 @@ items=[
  ('t-hangar-row','SM_CC0THangarRow','/Game/Goal53/Environment'),
  ('airport-ops-baggage-tug','SM_CC0AirportOpsBaggageTug','/Game/Goal53/GSE'),
  ('airport-ops-baggage-cart','SM_CC0AirportOpsBaggageCart','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTractor','SM_RampLabBaggageTractor','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTrailer','SM_RampLabBaggageTrailer','/Game/Goal53/GSE'),
+ ('SM_RampLabBeltLoader','SM_RampLabBeltLoader','/Game/Goal53/GSE'),
+ ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()
 asset_filter=[]
@@ -40,7 +44,9 @@ if '-Goal53Assets=' in command_line:
 if not items: raise RuntimeError('No Goal53 FBX assets matched the requested filter')
 results=[]
 for source_name,asset_name,dest in items:
- source=fbx/(source_name+'.fbx')
+ original_gse=root/'tools/goal53/assets/original-gse'
+ source=(original_gse/(source_name+'.fbx') if source_name.startswith('SM_RampLab')
+         else fbx/(source_name+'.fbx'))
  if not source.is_file(): raise FileNotFoundError(str(source))
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)

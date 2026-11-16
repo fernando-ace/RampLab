@@ -159,6 +159,18 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2BaggageCartTrain(
         TEXT("/Game/Goal53/GSE/SM_GPL2BaggageCartTrain.SM_GPL2BaggageCartTrain"));
     Gpl2BaggageCartTrainMesh = Gpl2BaggageCartTrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
+    RampLabBaggageTractorMesh = RampLabBaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailer(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
+    RampLabBaggageTrailerMesh = RampLabBaggageTrailer.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBeltLoader(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBeltLoader.SM_RampLabBeltLoader"));
+    RampLabBeltLoaderMesh = RampLabBeltLoader.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabPushbackTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabPushbackTractor.SM_RampLabPushbackTractor"));
+    RampLabPushbackTractorMesh = RampLabPushbackTractor.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
@@ -1060,22 +1072,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         return FVector2D(MaxX - MinX, MaxY - MinY);
                     }();
                     const FVector Location(Center.X * 100.0, -Center.Y * 100.0, 500.0);
-                    if (Area.kind == "gse_depot" && Cc0BaggageTugMesh != nullptr
-                        && Cc0BaggageCartMesh != nullptr && Cc0GroundPowerUnitMesh != nullptr) {
+                    if (Area.kind == "gse_depot" && RampLabBaggageTractorMesh != nullptr
+                        && RampLabBaggageTrailerMesh != nullptr && Cc0GroundPowerUnitMesh != nullptr) {
                         // These project-owned tractor-and-dolly models are parked
                         // inside the simulator-authored depot footprint. They are
                         // static scenery only and never enter the entity roster.
                         double DepotMinY = Area.footprint.front().y_m;
                         for (const auto& Point : Area.footprint) DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                        const auto GroundedZ = [](UStaticMesh* Mesh) {
+                            return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
+                        };
                         for (const double OffsetX : {-11.0, 11.0}) {
                             const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
-                            const FVector TractorLocation = ToLocal(TractorPosition, 92.0);
-                            AddStaticAsset(TEXT("DemoCC0ParkedBaggageTug"), Cc0BaggageTugMesh,
-                                TractorLocation, FVector::OneVector, -90.0f);
+                            AddStaticAsset(TEXT("DemoRampLabParkedBaggageTractor"), RampLabBaggageTractorMesh,
+                                ToLocal(TractorPosition, GroundedZ(RampLabBaggageTractorMesh)),
+                                FVector::OneVector, -90.0f);
                             for (int32 Cart = 0; Cart < 3; ++Cart) {
-                                AddStaticAsset(TEXT("DemoCC0ParkedBaggageCart"), Cc0BaggageCartMesh,
-                                    ToLocal({TractorPosition.x_m, TractorPosition.y_m + 4.1 + Cart * 4.0}, 90.0),
-                                    FVector::OneVector);
+                                AddStaticAsset(TEXT("DemoRampLabParkedBaggageTrailer"), RampLabBaggageTrailerMesh,
+                                    ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.25 + Cart * 4.0},
+                                        GroundedZ(RampLabBaggageTrailerMesh)),
+                                    FVector::OneVector, -90.0f);
                             }
                         }
                         for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
@@ -1083,9 +1099,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
                                 FVector::OneVector);
                         }
-                        if (Gpl2GoldhofertPushbackMesh != nullptr) {
-                            AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
-                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, 78.0), FVector::OneVector, 90.0f);
+                        if (RampLabPushbackTractorMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoRampLabParkedPushbackTractor"), RampLabPushbackTractorMesh,
+                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, GroundedZ(RampLabPushbackTractorMesh)),
+                                FVector::OneVector, 90.0f);
+                        }
+                        if (RampLabBeltLoaderMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoRampLabParkedBeltLoader"), RampLabBeltLoaderMesh,
+                                ToLocal({Center.X - 29.0, DepotMinY + 14.0}, GroundedZ(RampLabBeltLoaderMesh)),
+                                FVector::OneVector, -90.0f);
                         }
                         if (Gpl2CateringTruckMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,

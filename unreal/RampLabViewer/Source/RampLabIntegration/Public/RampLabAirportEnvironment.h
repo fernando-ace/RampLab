@@ -68,6 +68,10 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> Gpl2GoldhofertPushbackMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Gpl2CateringTruckMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Gpl2BaggageCartTrainMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTractorMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTrailerMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> RampLabBeltLoaderMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> RampLabPushbackTractorMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BulkFuelStoreMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;
