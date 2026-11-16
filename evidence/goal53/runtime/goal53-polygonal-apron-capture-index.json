@@ -1,0 +1,228 @@
+{
+  "source_commit": "01e534b",
+  "runtime": "packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "packaged_executable": "unreal/RampLabViewer/Intermediate/goal53-polygonal-apron-material-package/Windows/RampLabViewer.exe",
+  "build_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-package.log",
+  "capture_note": "Actual packaged Win64 Development runtime with live simulator state. Package includes the preserved pre-existing local engine-config and camera-preset edits; those edits are excluded from this asset commit. Scenery remains viewer-side.",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-airport-overview.png",
+      "image_sha256": "05E8B27E6F067AE974BF856D79EAB6F48FAA0E9404112B7DFAEF5207D85D9B11",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-airport-overview.log",
+      "runtime_log_sha256": "E6F088D91741DB97885874BB8368B1BC8306EA0639F3EAB05738D4192866E014",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        36.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-apron-operation.png",
+      "image_sha256": "9A8D033B728634459273E99A2D50C73EFE9018DA9AB64E1DFC16B2FD568B5584",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-apron-operation.log",
+      "runtime_log_sha256": "2C652B79A82C8B5E7BEF7B63150B854E1296D0747026292C910A79B5EACBA3AD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-active-aircraft-service.png",
+      "image_sha256": "D2A7E2BC58F7E865029990E56FED2F7B31C3D803DF7E1F122F4489C73349951B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-active-aircraft-service.log",
+      "runtime_log_sha256": "CD3630DC8AC6F591CE2F19911BB531AC00F22EF312F2A7EF38F4E47E1AC4920B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-taxi-operation.png",
+      "image_sha256": "4BE5423AAB7086968A8465E0F997E980EE28E7D76223AD51BB72B4E1351DBAA2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-taxi-operation.log",
+      "runtime_log_sha256": "50BC0FCE6429C26E91FCD496455AB55C0EC61E64DEB4210E2ED729641C950A7E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-runway-environment.png",
+      "image_sha256": "CB4E2D6C6FFF9EAC8FDD9B206F9B294C8E6645EC2A05CF28BD6B8A1595E02A72",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-runway-environment.log",
+      "runtime_log_sha256": "8F6731191DA092336B98E48920AD5D0ACCB56416D08EDB1EA29E50C735D90BD0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.0,
+        36.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-low-angle-aircraft.png",
+      "image_sha256": "2ED21BBB4731AF893F8D510AD79AAD34A65A77268C4EB20B5CC96414B157203C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-low-angle-aircraft.log",
+      "runtime_log_sha256": "6E785161A5672DCB9FE38977CC3314E134FDD842B2030E478DF9C339EB23A384",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        32.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-gse-focused.png",
+      "image_sha256": "77E7A30258208A27AFD7C48E8C9CE03FB79DD9B5B0FF52083422A9D6C81A0FB3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-gse-focused.log",
+      "runtime_log_sha256": "ED82285B7D4D9607B5EEEC38EA30E929A0D6F9CDE52F314337B77219B06DCB40",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-gse-fuel-truck-active.png",
+      "image_sha256": "BC10E45FD4741E5CC34CE9B6FEE0A8469501A48362FF4138612BF01D876BBA26",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "5599F367DE910AAFDED29B047DE13632A87A9EC999DF29DA456AF31E33FE647F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-gse-fuel-truck-follow-side.png",
+      "image_sha256": "632149B15E1DED833C1BFB5B2CE11748000E3EA280A9721AA74CB43C4716FC6F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "1DAE0D7F79F99F93C1B06685CAD95078C65318842484AA7B2247C9378EFD59D4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-cinematic-hero.png",
+      "image_sha256": "B94BD6A59154C73FD8CBF947946282DC077C543AA45079BCA9D793FE81D93A66",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-cinematic-hero.log",
+      "runtime_log_sha256": "5AE4C2E589EFBF2B807602725418B64EE90D609736BE09A5490AF9637B4565E6",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-debug-mode-proof.png",
+      "image_sha256": "808E30E6F0722E5D1701C45DB86F1AA97F0EA2A5307C7AD588CECA897F7B329F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-debug-mode-proof.log",
+      "runtime_log_sha256": "8B383BEDB6357C7929D5C7A53050E5D99E75A9F01CA74C2734883E3BBE1500EF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "source_commit": "01e534b",
+      "image": "evidence/goal53/after/goal53-polygonal-apron-material-20261116-presentation-mode-proof.png",
+      "image_sha256": "C6E99445E123D09738863895351EC083DC794B8A767275A9156D75CF74576B33",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-polygonal-apron-material-20261116-presentation-mode-proof.log",
+      "runtime_log_sha256": "F4F4D6643D87A7A84E7384EA5D4E95AA5B6BBDE44A00CF4FD277D217095FDD94",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}
