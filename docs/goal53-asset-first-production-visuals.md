@@ -25,6 +25,12 @@ Both Win64 Development targets compiled and a fresh packaged runtime completed s
 
 Direct screenshot review confirms the hose reaches the ground-relative apron plane, but its thin dark silhouette remains visually ambiguous at this camera distance. The aircraft is partly cropped, the pale apron footprint dominates the frame, and airport dressing remains sparse. This targeted service visual still fails the original presentation bar, and the measured FPS remains below 45. The run is not a full 12-view or performance-gate pass. Goal 53 remains incomplete; KAUO remains `DATA_BLOCKED`.
 
+### Continuation — active-service camera framing check — 2026-11-16
+
+The active-service package placed the full aircraft outside the 72 m Follow Vehicle frame. Increasing only the synthetic Demo Airport Follow Vehicle distance to 105 m preserves the simulator-derived service focus and the existing overview camera. Both Editor and Game targets compiled, and a fresh package completed successfully. The actual packaged 1920×1200 capture now frames the aircraft and fueling truck together with live service state. Its FPS samples were 40.6 and 41.0 with zero sampled frames over 500 ms.
+
+This resolves the crop in this one service composition, but the airliner remains visually generic, the hose is difficult to read at this view, and the synthetic background and apron remain sparse/flat. The sample still misses the 45 FPS requirement and is only one view; Goal 53 remains incomplete. Screenshot, runtime/build logs, and camera change are recorded under the `goal53-followvehicle-framing-20261116` prefix. The airport overview remains under the protected pre-existing camera edit.
+
 ### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
 
 The previous apron material still repeated on an obvious slab-sized grid. I retained the existing project-owned seamless concrete albedo and tested it in the actual packaged Win64 Development runtime with a larger world-projection period (`WorldUvPerCentimeter=0.00012`) and moderate texture contrast (`0.55`). In the 1920 × 1200 Airport Overview and Apron views, the obvious slab-scale repeat is reduced while some broad surface variation remains. The apron is still visually simple; this is a targeted material improvement, not a production-quality surface pass or a complete airport review.
