@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. A later packaged two-view concrete-material spotcheck reduced the slab-scale repeat, with samples of 35.4–37.1 FPS; it is not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Evidence is in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json` and `goal53-concrete-projection-00012-contrast-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. Later packaged spotchecks reduce slab-scale concrete repetition and tree instances by 75%; four tree-budget views range from 39.9–45.0 FPS and the 30-second warmed overview reaches 43.4 FPS. These are not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Evidence is in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json`, `goal53-concrete-projection-00012-contrast-evaluation.json`, and `goal53-grove-budget-450-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 ### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
 
@@ -15,6 +15,24 @@ The fresh Editor/Game package succeeded. Both captures include live simulator st
 | 45 FPS minimum | FAIL | Spotcheck samples 35.4–37.1 FPS |
 | Airport-wide production visual gate | NOT EVALUATED by this spotcheck; prior full-suite failure remains | Full 12-view polygonal-apron evaluation |
 | Goal 53 complete | NO | Visual and performance gates remain open |
+
+### Continuation — sparse synthetic tree budget and packaged performance comparison — 2026-11-16
+
+The packaged airport overview showed 1,746 placed trees from the 1,800-instance placement candidate, arranged as four repeated broadleaf groves. The large, repeated crown shapes crowded views while the airport still read as an empty grass field. I reduced the deterministic candidate budget to 450, producing 437 placed instances after the existing simulator-surface and support-area exclusion filters. Tree meshes remain static, instanced, and non-colliding. The synthetic airport definition, operational surfaces, scenario, and simulator were not changed.
+
+The fresh Editor/Game Win64 Development package succeeded. Four actual 1920 × 1200 packaged views include live simulation state and zero sampled frames over 500 ms. Their single samples rose against the matching prior package captures: Overview 36.1→39.9, Apron 40.2→44.8, Follow Vehicle 37.5→43.5, and Equipment Yard 37.9→45.0 FPS. A separate 30-second warmed Overview sample set is 41.7–43.4 FPS, still below the unchanged 45 FPS requirement. Three other required views were not captured in this spotcheck, so this cannot establish the full-suite performance gate. The trees are less crowded, but their repeated stylized silhouettes remain; the airport-wide visual gate still fails.
+
+The reproducible package/hash/metrics check is `tools/goal53/evaluate_grove_budget_runtime.py`; its output and five-view hash index are `evidence/goal53/runtime/goal53-grove-budget-450-evaluation.json` and `goal53-grove-budget-450-capture-index.json`. The build log is `goal53-grove-budget-450-package.log`. Package evidence includes preserved local camera and engine-config changes, which are not included in this tree-budget commit. No cost, account, license, or marketplace interactions occurred; CesiumForUnreal remains locally available and KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Deterministic synthetic tree placement reduced | PASS for targeted environment change | Runtime reports 437 placed trees vs. 1,746 baseline |
+| Actual packaged views, live state, 1920 × 1200 | PASS for four-view spotcheck | Capture index and view logs |
+| Sampled frames over 500 ms | PASS for captured views | All four view logs and warmed log |
+| 45 FPS reference requirement | FAIL | Warmed Overview tops out at 43.4 FPS; focused view samples include 39.9 and 43.5 |
+| Complete 12-view package gate | NOT EVALUATED in this spotcheck | Prior full-suite evaluation remains in force |
+| Airport-wide production visual gate | FAIL | Repeated stylized crowns, broad empty grass and disconnected apron areas remain |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
 
 ### Continuation — render simulator footprints with front-face winding — 2026-11-16
 

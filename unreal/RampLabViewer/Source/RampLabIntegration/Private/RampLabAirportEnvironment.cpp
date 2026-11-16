@@ -681,7 +681,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     {-820.0, -570.0}, {820.0, -570.0},
                     {-820.0, 570.0}, {820.0, 570.0}
                 };
-                for (uint32 TreeIndex = 0; TreeIndex < 1800; ++TreeIndex) {
+                for (uint32 TreeIndex = 0; TreeIndex < 450; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;

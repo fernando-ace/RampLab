@@ -1,0 +1,49 @@
+{
+  "status": "FOCUSED_RUNTIME_IMPROVEMENT_GATES_STILL_FAIL",
+  "source_commit": "1e2b1c2f712bb350cd014c4561a480500fb1e71d",
+  "capture_index": "evidence/goal53/runtime/goal53-grove-budget-450-capture-index.json",
+  "paired_baseline_fps": {
+    "airport-overview": {
+      "baseline": 36.1,
+      "tree_budget_450": [
+        39.9
+      ]
+    },
+    "apron-operation": {
+      "baseline": 40.2,
+      "tree_budget_450": [
+        44.8
+      ]
+    },
+    "active-aircraft-service": {
+      "baseline": 37.5,
+      "tree_budget_450": [
+        43.5
+      ]
+    },
+    "gse-focused": {
+      "baseline": 37.9,
+      "tree_budget_450": [
+        45.0
+      ]
+    }
+  },
+  "summary": {
+    "captured_required_views": 4,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "focused_fps_min": 39.9,
+    "focused_fps_max": 45.0,
+    "warmed_30s_fps_min": 41.7,
+    "warmed_30s_fps_max": 43.4,
+    "all_reference_samples_at_least_45_fps": false,
+    "tree_instance_reduction_percent": 75.0
+  },
+  "visual_review": {
+    "airport_tree_density_reduced": true,
+    "repeated_tree_canopy_silhouettes_remain": true,
+    "airport_wide_visual_gate_passed": false,
+    "goal_complete": false
+  }
+}
