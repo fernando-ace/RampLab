@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The original RampLab GSE pipeline now includes a project-owned, three-LOD baggage/pushback vehicle family, and a custom arched maintenance hangar with a glazed FBO wing has been generated, imported, and placed as static dressing on the simulator-authored maintenance footprint. The current packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but its FPS range is 25.1–42.4, below the unchanged 45 FPS requirement. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-original-hangar-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project now includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, and a packaged-runtime improvement displaying the documented CC-BY A320 livery consistently at the synthetic Demo Airport. The latest packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but its FPS range is 33.7–40.6, below the unchanged 45 FPS requirement. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-aircraft-livery-20261116-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 ### Continuation — original barrel-vault hangar and packaged audit — 2026-11-16
 
@@ -433,3 +433,21 @@ Together with the freshly reviewed Grab3D CC0 terminal and the previously acquir
 ### Continuation — public Grab3D catalog-wide search — 2026-11-12
 
 Rather than stopping at previously known listings, I queried Grab3D's public keyless CC0 model API, which its developer page documents as a static index of every published model. Of 2,422 entries, the airport/baggage/luggage metadata query returned 23 matches and zero high-detail-tier matches; airport entries were labeled lightweight/stylized. The apparent 9,288-triangle Luggage Cart is actually a cozy railway porter trolley carrying assorted suitcases and a crate, not an airport baggage tractor cart. Full query results and tags are preserved in `evidence/goal53/grab3d-cc0-airport-catalog-review.json`; this broad index check did not reveal a source that would change the asset assessment. Goal 53 remains incomplete and its screenshot gate still fails.
+
+### Continuation — consistent CC-BY aircraft livery in packaged Demo Airport — 2026-11-16
+
+The AMVLab A320 CC-BY 4.0 static mesh already in the project was imported and available, but the synthetic Demo Airport has no aircraft-model field. The viewer had alternated between this textured aircraft and a regional model, then applied its plain-white fallback material to both, making the aircraft look unpainted. The synthetic viewer now selects the documented A320 variant consistently; KAUO selection and all simulator state remain unchanged. This is a viewer-side mapping only.
+
+The Win64 Development target compiled and a fresh package completed successfully. The full 12-view packaged suite is indexed at `evidence/goal53/runtime/goal53-aircraft-livery-20261116-capture-index.json`; its evaluation and source are `goal53-aircraft-livery-20261116-evaluation.json` and `tools/goal53/evaluate_aircraft_livery_runtime.py`. All views are 1920×1200, include live simulation state, and report zero sampled frames over 500 ms. FPS samples range from 33.7 to 40.6, below the unchanged 45 FPS requirement.
+
+The improved blue-and-white aircraft finish is visible in the packaged low-angle view. Review of the overview and apron/GSE views still finds sparse airport dressing, broken-up pavement areas, low-detail service equipment, and rough aircraft/service alignment. Aircraft finish improves, but the airport-wide and close-view production bars remain failed. The capture includes pre-existing local camera and configuration edits in its build state; the scoped livery commit does not include those edits. No simulator authority, scenario, or KAUO data changed. CesiumForUnreal remains available locally, and no spend or account interactions occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Synthetic Demo Airport displays the acquired livery in packaged runtime | PASS for the targeted improvement | `goal53-aircraft-livery-20261116-low-angle-aircraft.png` |
+| Full packaged suite and hash verification | PASS for evidence acquisition | Capture index, evaluation, evaluator source |
+| Live simulation and 1920×1200 output in every view | PASS | All 12 capture records |
+| Sampled frames over 500 ms | PASS | Zero across all capture records |
+| 45 FPS reference performance | FAIL | Packaged samples 33.7–40.6 FPS |
+| Airport-wide and GSE production visual bar | FAIL | Overview, active-service, and Equipment Yard captures |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
