@@ -1,0 +1,55 @@
+{
+  "source_commit": "677ffaf",
+  "working_tree_build_note": "Viewer terrain blend changed to 0.65; package also includes previously recorded local camera/config state. Simulator and scenario sources are unchanged.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-terrain-detail65-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "build_log": "evidence/goal53/runtime/goal53-terrain-detail65-package.log",
+  "material_change": {
+    "asset": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV3",
+    "parameter": "FieldDetailStrength",
+    "previous": 0.45,
+    "current": 0.65,
+    "texture_scale_unchanged": 0.00018
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "677ffaf",
+      "image": "evidence/goal53/after/goal53-terrain-detail65-airport-overview.png",
+      "image_sha256": "B7C1628D69F9648873FE67FCE132E09D46A071D87B7811B7941BA23F14B2F3F9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terrain-detail65-airport-overview.log",
+      "runtime_log_sha256": "58EE34BC07DC5604661AE65C1F3F22EF559A2BDEC12185597A14911C0A5622F5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "677ffaf",
+      "image": "evidence/goal53/after/goal53-terrain-detail65-apron-operation.png",
+      "image_sha256": "6415BAD5CDCE0F2A96C6E86C061900CD7A363EA865FDD65783538A0AF9D8A9E2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terrain-detail65-apron-operation.log",
+      "runtime_log_sha256": "D89A0189A1EB11408FD0EB26CC53A8383EA7D473353C562BC2E74036FA22A4DC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

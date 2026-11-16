@@ -611,3 +611,9 @@ The improved blue-and-white aircraft finish is visible in the packaged low-angle
 | 45 FPS reference performance | FAIL | Packaged samples 33.7–40.6 FPS |
 | Airport-wide and GSE production visual bar | FAIL | Overview, active-service, and Equipment Yard captures |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Synthetic field-texture blend experiment — 2026-11-16
+
+A controlled terrain material experiment increased the existing project-authored grass texture blend from 0.45 to 0.65 while leaving its 55.6 m world-projection scale and terrain geometry unchanged. Both Unreal Editor and Game targets compiled, and BuildCookRun completed successfully for a fresh Win64 Development package. The two packaged 1920×1200 captures include live simulator state. The overview sampled 40.7 FPS and the apron view 45.1 FPS; both reported zero sampled frames over 500 ms. Evidence and hashes are in `evidence/goal53/runtime/goal53-terrain-detail65-capture-index.json` and the adjacent build/capture logs.
+
+Direct visual comparison against the 0.45 macro-package views showed no clear terrain-detail gain: the near field still reads as a uniform green plane and the airport overview is still dominated by disconnected pavement and open ground. The 0.65 parameter experiment is rejected and the source parameter values have been restored to 0.45. Goal 53 remains incomplete. The next terrain iteration needs to change the broad material response or add appropriate licensed surface content; changing blend strength alone is insufficient. This spotcheck does not replace the full 12-view package gate.
