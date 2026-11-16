@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "c1faeec2c37061cf608387545e2814500209283788f1b66a5d915c37c4532cdd",
+  "generator_sha256": "9a786346955735d7bcbda804b17651180cde1b163244cba0b4e00b7281acbc25",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -25,16 +25,16 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 257436,
-      "sha256": "74da5e12e08120b2b1cce7655862aa90f7117242b7704a58c0a8de4e51072860",
+      "bytes": 257468,
+      "sha256": "6db2af24cf0eb920c42a9c1205b5da1930f5278348fccc1fa137ff48af5327a1",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "SM_RampLabBaggageTrailer.fbx",
-      "bytes": 314156,
-      "sha256": "60def31b742f49025719e9de5ad7ee439f12580e342d0b2875cc928f47066552",
+      "bytes": 314044,
+      "sha256": "d2d21689943a5d9fb10262153ea14b722b521794b330541bb78d7d21e72bcd8c",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
@@ -42,15 +42,15 @@
       "asset": "SM_RampLabBeltLoader",
       "file": "SM_RampLabBeltLoader.fbx",
       "bytes": 110476,
-      "sha256": "8df355cb53ec00000bfe28443b16c9b0a9465eee4a4b7c7f7d3d22482fce20b1",
+      "sha256": "8f6b23db0d4a0c33e49aaaa0e4ccf818199f4f200f346e215a77d5e4db7c6516",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabPushbackTractor",
       "file": "SM_RampLabPushbackTractor.fbx",
-      "bytes": 257164,
-      "sha256": "85217b26357c26de0b1c982e7c09af295b8b9ce228ac082baf34e515f008b237",
+      "bytes": 259900,
+      "sha256": "fc661e8939382ac868b2ba99ce7df789ce757f392921f0f14498590086fd3358",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     }

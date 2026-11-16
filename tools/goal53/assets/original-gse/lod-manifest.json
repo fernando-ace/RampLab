@@ -5,8 +5,8 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
-      "bytes": 404508,
-      "sha256": "f00a1752ccf925e855d65d10426fc0db39aafecdebb0e7a20b759dd38afa371c",
+      "bytes": 404524,
+      "sha256": "a0ce0e26d6baf96c21c7c8c309fb8201649a96464dd6250ec5804e126aad9b7a",
       "lods": [
         {
           "lod": 0,
@@ -30,8 +30,8 @@
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx",
-      "bytes": 482988,
-      "sha256": "257873fa2a9b75e506165a54c02716664deebcbd3afae6ce7ffdc0bb6cfba6f8",
+      "bytes": 482860,
+      "sha256": "69dbd639e037e269c21106104496c18d02a8567cfff2575b36b348a60bd5846c",
       "lods": [
         {
           "lod": 0,
@@ -55,8 +55,8 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx",
-      "bytes": 171420,
-      "sha256": "ea171d80135db5d13d7b3ba6bfdede8aebe7f72fd8de339188f3123771f882e8",
+      "bytes": 171436,
+      "sha256": "6158d790073fabc03e012e8ceb7bed4fec28d3e01f465e3e37befbcac0d854a7",
       "lods": [
         {
           "lod": 0,
@@ -80,8 +80,8 @@
     {
       "asset": "SM_RampLabPushbackTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx",
-      "bytes": 404508,
-      "sha256": "fd04e2d296677ef86338744871ded9989d797c55a984ac282702189022ea83ca",
+      "bytes": 407372,
+      "sha256": "373b8b57a5a3edd911b59601d972aa4476a3f0d257a694989056afa98028cc8c",
       "lods": [
         {
           "lod": 0,
@@ -91,13 +91,13 @@
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 2289,
+          "polygons": 2304,
           "vertices": 1986
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 657,
+          "polygons": 655,
           "vertices": 703
         }
       ]

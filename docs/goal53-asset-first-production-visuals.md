@@ -24,6 +24,27 @@ The Editor and Game targets both built, the Win64 package succeeded, and the fin
 
 ### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
 
+### Continuation — repair original pushback tug assembly — 2026-11-16
+
+The packaged Equipment Yard view exposed a detached, fragmented dark pushback vehicle. The root cause was scaling each tractor part independently before joining the pushback variant; rotated components such as the axles and drawbars shifted away from the chassis. The Blender generator now builds the shared tractor geometry at authored scale and applies the 1.52× pushback variant scale only after joining it into one mesh. All four project-owned GSE meshes and their LODs were regenerated and reimported through the FBX static-mesh route, then rebuilt and repackaged.
+
+The latest packaged 12-view suite is indexed in `goal53-pushback-final-capture-index.json`. Every view is 1920 × 1200, records live simulator state, and reports zero sampled frames over 500 ms. FPS samples range from 32.3 to 42.7, so the unchanged 45 FPS gate remains failed. The close-up confirms the dark pushback tug is assembled again, while the baggage tractor, luggage carts, and broader GSE appearance remain too simplified for the Goal 53 production bar. The airport overview still has extensive empty apron and isolated pavement slabs; no visual gate passes from this repair alone.
+
+The deterministic simulator, scenario, and KAUO model were not modified. GSE remains static depot dressing unless mapped from an authoritative simulator entity; no Unreal-side movement authority was added. The full outcome is in `goal53-pushback-final-evaluation.json`. Zero spend; Cesium remains locally available; KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Pushback tug geometry assembly repaired in source | PASS | `generate_original_gse.py`; generator preview |
+| Four original GSE meshes regenerated, three LODs each, imported as static meshes | PASS | `lod-manifest.json`; import log |
+| Pushback tug no longer fragmented in packaged runtime | PASS | `goal53-pushback-final-20261116-gse-focused.png` |
+| Full baseline 12-view packaged suite | PASS for evidence acquisition | `goal53-pushback-final-capture-index.json` |
+| Sampled >500 ms stalls | PASS | All 12 packaged logs record zero |
+| 45 FPS reference requirement | FAIL | Packaged sample range 32.3–42.7 FPS |
+| Production GSE and airport-wide visual bar | FAIL | GSE close-up and airport overview remain below bar |
+| Goal complete | NO | Original visual and performance gates remain open |
+
+### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
+
 ### Continuation — original FBO terminal and packaged review — 2026-11-16
 
 Added a wholly RampLab-authored 82 m FBO terminal, generated from Blender Python and exported through the FBX static-mesh path with three LODs. The design includes a full-height curtain wall and mullions, deep arrival canopy and timber sunshade, projecting lounge wing, service door and louver details, rooftop plant, cladding joints, drainage, foundations, sign, bollards, and planters. It uses ten project-authored material definitions; no mesh, texture, logo, or drawing was copied. The source and LOD FBXs, generator/import scripts, preview, hashes, and provenance are in `tools/goal53/assets/original-structures/`. Unreal reports three LODs, ten material slots, and 84 × 32.5 × 10.5 m bounds.

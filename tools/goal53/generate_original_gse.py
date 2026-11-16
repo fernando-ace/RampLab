@@ -389,8 +389,12 @@ elif os.environ.get("GOAL53_REUSE_ORIGINAL_GSE") != "1":
     loader=build_loader()
     merge_export("SM_RampLabBeltLoader",loader,OUT/"SM_RampLabBeltLoader.fbx")
     # The pushback variant is heavier and taller, with its own fleet color.
-    tractor_objects=build_tractor("SM_RampLabPushbackTractor",scale=1.52,color="paint_dark")
-    merge_export("SM_RampLabPushbackTractor",tractor_objects,OUT/"SM_RampLabPushbackTractor.fbx")
+    # Scale the assembled vehicle as one mesh. Scaling independent components
+    # before joining displaced rotated details such as axles, mirror arms, and
+    # drawbars away from the chassis in the exported pushback variant.
+    tractor_objects=build_tractor("SM_RampLabPushbackTractor",scale=1.0,color="paint_dark")
+    merge_export("SM_RampLabPushbackTractor",tractor_objects,OUT/"SM_RampLabPushbackTractor.fbx",
+                 scale=(1.52,1.52,1.52))
 else:
     expected=("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
               "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")
