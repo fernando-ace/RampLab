@@ -1,6 +1,26 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Original project-owned GSE geometry has been regenerated with a tapered hood, formed wheel arches, sloped glazing, and a shaped canopy, imported as static meshes with three LODs, and packaged successfully. In the latest actual packaged-runtime capture, the GSE still reads as small and toy-like in the large yard; the airport overview remains sparse, and aircraft/service composition remains below the original visual bar. The latest 30-second warmed overview samples were 39.5–42.0 FPS, below the unchanged 45 FPS requirement; captured views reported zero >500 ms stalls. These targeted captures are not a replacement for the required full 12-view package suite. CesiumForUnreal and the CC0 aircraft static import route remain available locally. Latest evidence is indexed in `evidence/goal53/runtime/goal53-gse-formed-cab-evaluation.json`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The original RampLab GSE pipeline now includes a project-owned, three-LOD baggage/pushback vehicle family, and a custom arched maintenance hangar with a glazed FBO wing has been generated, imported, and placed as static dressing on the simulator-authored maintenance footprint. The current packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but its FPS range is 25.1–42.4, below the unchanged 45 FPS requirement. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-original-hangar-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+
+### Continuation — original barrel-vault hangar and packaged audit — 2026-11-16
+
+The simulator-authored `MAINTENANCE` support footprint now receives an original RampLab hangar instead of the prior simple maintenance building. The Blender source creates the 66 × 46 m arched hangar shell, portal ribs, segmented insulated door, enclosed rear gable, roof daylight strips, standing-seam cladding, gutters, and attached glazed FBO office wing. It uses project-authored geometry and materials; public airport planning literature and manufacturer photographs informed proportions only. The FBX imports as a static Unreal mesh with 10 material slots and three LODs (33,200 / 19,479 / 12,099 polygons) at approximately 61 × 68 × 32 m bounds. The viewer uses it only as non-colliding, static scenery, aligned to the existing simulator footprint; it adds no operational or movement authority.
+
+The first packaged Hangar close-up exposed an open rear gable and an oversized two-tone roof band. Both were corrected in source, reimported, and packaged again. The final packaged Hangar diagnostic confirms the end wall is closed and the skylights are narrow roof strips. That close-up is a pipeline check, not a substitute for the wider airport gate. The actual 12-view package set is 1920 × 1200; all views contain live simulator state and record zero sampled >500 ms stalls. Its samples range from 25.1 to 42.4 FPS, so the 45 FPS requirement fails. The overview still shows mostly empty apron and repeated trees; the hangar remains small in airport context, and the aircraft/GSE views remain visibly below the requested visual quality.
+
+The Editor and Game targets both built, the Win64 package succeeded, and the final 12-view capture hashes were checked by `tools/goal53/evaluate_original_hangar_runtime.py`. The viewer environment C++ changed, but simulator sources and scenario YAML did not; the prior 232/232 simulator CTest result remains applicable. CesiumForUnreal remains locally available. No purchases, marketplace terms, or account interaction occurred. KAUO remains `DATA_BLOCKED`.
+
+| Current acceptance area | Result | Evidence |
+|---|---|---|
+| Original hangar generated, imported, and LODs verified | PASS for pipeline | `tools/goal53/assets/original-structures/`, import log, provenance manifest |
+| Viewer uses hangar only as static scenery on existing support footprint | PASS | `RampLabAirportEnvironment.cpp`; packaged Hangar capture |
+| Full 12-view packaged capture with live simulator state | PASS for evidence acquisition | `goal53-original-hangar-evaluation.json` |
+| No sampled >500 ms stalls | PASS | All 12 per-view logs |
+| 45 FPS reference performance | FAIL | Captured range 25.1–42.4 FPS |
+| Airport-wide production visual bar | FAIL | Overview still sparse; hangar small in airport context |
+| Aircraft/GSE/service composition | FAIL | Apron, active-service, and Equipment Yard captures |
+| Human asset action required | NO | Original project-owned hangar/GSE pipeline is available |
+| Goal complete | NO | Visual and performance gates remain open |
 
 ### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
 

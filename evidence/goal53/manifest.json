@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "working-tree based on ac6feba00d20f003635269026c68e1727c88e1cc",
+  "latest_packaged_evaluation_commit": "packaged working tree based on fb5865050bfdf5aa6ad8e0eccf7c7b6364f81b68; hangar integration was uncommitted at capture time",
   "latest_asset_search": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "Original project-owned GSE geometry is generated and integrated, with three-level static-mesh LODs, and current Unreal package/runtime evaluation is available without human asset installation. The original visual bar remains unmet: GSE remains visibly stylized, the airport overview is sparse, aircraft/service composition is weak, and close-view concrete grain is too directional. Warmed overview FPS remains below 45. Goal 53 stays active while locally generated geometry, environment dressing, materials, composition and performance are iterated. Latest generated project-owned seamless concrete import reduces the directional source grain but remains streaky at close range; the packaged airport overview stays sparse and the latest warmed FPS samples (36.9-41.2) remain below 45. Latest project-owned baggage tractor exports add a tapered formed hood, rounded wheel arches, sloped side glass and a shaped canopy, and import with three LODs; the packaged Equipment Yard image remains stylized/boxy. The 30-second warmed overview is still below 45 FPS at 39.5-42.0.",
+    "reason": "The project-owned original GSE pipeline and custom three-LOD hangar are generated, imported, and available in a packaged runtime without human asset installation. The 12-view packaged suite contains live simulator state and no sampled frames over 500 ms, but sampled FPS is 25.1-42.4, below the unchanged 45 FPS requirement. The airport overview remains mostly empty apron and repeated trees, while aircraft and GSE remain below the production visual bar. Continue airport-wide authored dressing, aircraft/GSE presentation, materials, and performance iteration.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-gse-formed-cab-evaluation.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-original-hangar-evaluation.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -1164,5 +1164,19 @@
     "source_sha256": "74DA5E12E08120B2B1CCE7655862AA90F7117242B7704A58C0A8DE4E51072860",
     "imported_lods": 3,
     "runtime_assessment": "silhouette improved, production-quality visual gate still fails"
+  },
+  "original_hangar_refinement": {
+    "asset": "SM_RampLabMaintenanceHangar",
+    "generator": "tools/goal53/generate_original_hangar.py",
+    "lod_generator": "tools/goal53/prepare_original_hangar_lods.py",
+    "import_script": "tools/goal53/import_original_hangar.py",
+    "source_fbx": "tools/goal53/assets/original-structures/SM_RampLabMaintenanceHangar.fbx",
+    "license": "Original project-authored geometry/materials; no copied meshes, textures, logos, or drawings.",
+    "lods": 3,
+    "material_slots": 10,
+    "package": "unreal/RampLabViewer/Intermediate/goal53-original-hangar-closed-gable-package/Windows/RampLabViewer.exe",
+    "evaluation": "evidence/goal53/runtime/goal53-original-hangar-evaluation.json",
+    "visual_gate": "FAIL",
+    "performance_gate": "FAIL"
   }
 }

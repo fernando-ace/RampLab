@@ -135,6 +135,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Hangar(
         TEXT("/Game/Goal53/Environment/SM_CC0AircraftHangar.SM_CC0AircraftHangar"));
     Cc0AircraftHangarMesh = Cc0Hangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
+        TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
+    OriginalMaintenanceHangarMesh = OriginalHangar.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
         TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
     Cc0AirportTerminalMesh = Cc0Terminal.Object;
@@ -1223,7 +1226,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
                         && Cc0AirportTerminalMesh != nullptr;
                     const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
-                        && Cc0AircraftHangarMesh != nullptr;
+                        && (OriginalMaintenanceHangarMesh != nullptr || Cc0AircraftHangarMesh != nullptr);
                     UMaterialInstanceDynamic* StructureSurface =
                         Area.kind == "maintenance_overflow" || Area.kind == "gse_depot"
                             ? HangarFacade : Building;
@@ -1243,6 +1246,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
+                        if (OriginalMaintenanceHangarMesh != nullptr) {
+                            const double GroundOffsetCm = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(TEXT("DemoOriginalMaintenanceHangar"), OriginalMaintenanceHangarMesh,
+                                FVector(Location.X, Location.Y, GroundOffsetCm), FVector::OneVector);
+                            continue;
+                        }
                         if (Cc0AircraftHangarMesh != nullptr) {
                             // The imported hangar is centered at its pivot and 25 m
                             // tall. Account for Location's existing 5 m proxy-center

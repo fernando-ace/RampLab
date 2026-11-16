@@ -1,0 +1,8 @@
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabMaintenanceHangar.fbx'
+export finished in 0.0831 sec.
+GOAL53_ORIGINAL_HANGAR_LODS_EXPORTED {"generator": "tools/goal53/prepare_original_hangar_lods.py", "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled", "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabMaintenanceHangar.fbx", "bytes": 1934620, "sha256": "084e9eddc1a3364fdbb17ac9bacbbb0fdc961a62390189062acc4f0154a20999", "lods": [{"lod": 0, "polygons": 30716, "vertices": 32109}, {"lod": 1, "target_triangle_ratio": 0.55, "polygons": 17829, "vertices": 17946}, {"lod": 2, "target_triangle_ratio": 0.25, "polygons": 11393, "vertices": 8652}]}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
