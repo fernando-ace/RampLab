@@ -380,11 +380,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
         if (bUsesWorldProjectedColor) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), Texture == ConcreteTexture ? 0.80f : 0.28f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), Texture == ConcreteTexture ? 0.55f : 0.28f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
-        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0048f);
+        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.00012f : 0.0048f;
+        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
         return Material;
     };
     auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),

@@ -1,6 +1,20 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and now-rendering simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is only 32.8–40.2, below the unchanged 45 FPS requirement. The overview remains sparse, pavement repetition is visible, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. A later packaged two-view concrete-material spotcheck reduced the slab-scale repeat, with samples of 35.4–37.1 FPS; it is not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Evidence is in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json` and `goal53-concrete-projection-00012-contrast-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+
+### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
+
+The previous apron material still repeated on an obvious slab-sized grid. I retained the existing project-owned seamless concrete albedo and tested it in the actual packaged Win64 Development runtime with a larger world-projection period (`WorldUvPerCentimeter=0.00012`) and moderate texture contrast (`0.55`). In the 1920 × 1200 Airport Overview and Apron views, the obvious slab-scale repeat is reduced while some broad surface variation remains. The apron is still visually simple; this is a targeted material improvement, not a production-quality surface pass or a complete airport review.
+
+The fresh Editor/Game package succeeded. Both captures include live simulator state and zero sampled frames over 500 ms, but the observed samples (35.4–37.1 FPS) remain below the unchanged 45 FPS target. The reproducible hash and gate check is `tools/goal53/evaluate_concrete_projection_spotcheck.py`; its output is `evidence/goal53/runtime/goal53-concrete-projection-00012-contrast-evaluation.json`, with image/log hashes in the adjacent capture index. Screenshots and raw logs use the `goal53-concrete-projection-00012-contrast-` prefix. The package included the pre-existing local camera and engine-config edits; neither is part of the material commit. Simulator authority, scenario data, and KAUO's `DATA_BLOCKED` status remain unchanged. No purchase, login, marketplace terms, or paid service was used.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Packaged concrete material spotcheck | PASS for targeted texture-repeat reduction | Two actual packaged-runtime views and evaluator |
+| Live state, 1920 × 1200, no sampled >500 ms frames | PASS for both spotcheck views | Capture index and per-view logs |
+| 45 FPS minimum | FAIL | Spotcheck samples 35.4–37.1 FPS |
+| Airport-wide production visual gate | NOT EVALUATED by this spotcheck; prior full-suite failure remains | Full 12-view polygonal-apron evaluation |
+| Goal 53 complete | NO | Visual and performance gates remain open |
 
 ### Continuation — render simulator footprints with front-face winding — 2026-11-16
 

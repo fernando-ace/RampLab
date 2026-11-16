@@ -1,0 +1,49 @@
+{
+  "source_commit": "a40e82ba7ce298617872b6c8afc724e8e6564d4f",
+  "runtime": "packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package_build_log": "evidence/goal53/runtime/goal53-concrete-projection-00012-contrast-package.log",
+  "package_build_log_sha256": "053DC4FC557EE10EC0CBAF312D480A805210295B36478D37E6953A06342726C9",
+  "material": {
+    "concrete_texture": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
+    "license": "Original RampLab project-owned procedural image",
+    "world_uv_per_centimeter": 0.00012,
+    "surface_texture_strength": 0.55
+  },
+  "working_tree_note": "Package includes this material edit and pre-existing local camera/config edits; those local edits are not included in the material commit.",
+  "log_normalization": "Packaged build and runtime logs are normalized by removing trailing line whitespace and using UTF-8 LF; log content is otherwise preserved.",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-concrete-projection-00012-contrast-airport-overview.png",
+      "image_sha256": "ED7F0484DFDD8438C775DB0F90A4A749B127AF9BDBE46DFBB98AB0EE06E68249",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-concrete-projection-00012-contrast-airport-overview.log",
+      "runtime_log_sha256": "A711FF9435C2E9EE7F1042748C133D86724E7AC32B8F9FD5FF5A8E36B6B34893",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-concrete-projection-00012-contrast-apron-operation.png",
+      "image_sha256": "F0AC5EE63A0A25E34F3856C11ED745B7322B188A61B11CBB0485516161AE6DC4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-concrete-projection-00012-contrast-apron-operation.log",
+      "runtime_log_sha256": "608415D71E70E11F4BE18A3D360422D56A896E800F806A36B1C56023ECD11EAF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        35.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}
