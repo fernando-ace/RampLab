@@ -1,0 +1,26 @@
+{
+  "material_source": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV3",
+  "material": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV4",
+  "maps": [
+    {
+      "name": "sparse_grass_diff_2k",
+      "source_sha256": "3B655DE96161164BF2324E136B3409AD8417C9F94750BC008E9C93EE507C2FAC",
+      "asset": "/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_diff_2k",
+      "bytes": 3733797
+    },
+    {
+      "name": "sparse_grass_nor_gl_2k",
+      "source_sha256": "5539A5913653A106A4E8A699A1D288F0B41907775B5FB36156EF5BE2E937718B",
+      "asset": "/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_nor_gl_2k",
+      "bytes": 5892473
+    },
+    {
+      "name": "sparse_grass_rough_2k",
+      "source_sha256": "B023F187999956449B5F25DF19F4EAAE1C891F474E0A599B23D986118FE706D7",
+      "asset": "/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_rough_2k",
+      "bytes": 1729786
+    }
+  ],
+  "normal_world_uv_per_centimeter": 0.005,
+  "roughness_world_uv_per_centimeter": 0.005
+}
