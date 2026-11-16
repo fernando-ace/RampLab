@@ -8,6 +8,7 @@ These four static meshes are generated from source by `tools/goal53/generate_ori
 - `SM_RampLabBaggageTrailer.fbx`: enclosed, luggage-loaded trailer; +X is the drawbar direction. Three copies are placed by the existing viewer adapter.
 - `SM_RampLabBeltLoader.fbx`: static scenery equipment with chassis, scissor lift, belt, rollers and safety rails.
 - `SM_RampLabPushbackTractor.fbx`: static heavier tractor variant.
+- `lods/`: reproducible FBX LOD groups derived from the generated source meshes. The FBXs use Unreal's `LOD0_<Name>` convention and contain LOD0/1/2 at decimation ratios 1.0/0.32/0.10; `lod-manifest.json` records polygon counts and hashes.
 - `provenance.json`: Blender version, upstream reference purpose, byte lengths and SHA-256 values.
 - `original-gse-preview.png`: Blender-only composition preview; not packaged-runtime acceptance evidence.
 
@@ -29,4 +30,10 @@ Run Blender 5.2.3 with:
 & 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --python tools/goal53/generate_original_gse.py
 ```
 
-The generated FBXs are imported by `tools/goal53/import_public_airfield_assets.py` to `/Game/Goal53/GSE` as static meshes. For a preview-only rerender from existing exports, set `GOAL53_REUSE_ORIGINAL_GSE=1` before running the same command. Do not use the preview as runtime evidence.
+The generated FBXs are imported by `tools/goal53/import_public_airfield_assets.py` to `/Game/Goal53/GSE` as static meshes. Generate their LOD groups with:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --python tools/goal53/prepare_original_gse_lods.py
+```
+
+The importer enables `Import Mesh LODs` when those LOD FBXs exist. For a preview-only rerender from existing exports, set `GOAL53_REUSE_ORIGINAL_GSE=1` before running the generator. Do not use the preview as runtime evidence.

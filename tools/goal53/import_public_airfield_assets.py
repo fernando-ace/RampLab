@@ -1,7 +1,6 @@
 import unreal
 from pathlib import Path
 import json
-import sys
 root=Path(unreal.Paths.project_dir()).resolve().parents[1]
 fbx=root/'Intermediate/goal53-static-fbx'
 items=[
@@ -45,8 +44,9 @@ if not items: raise RuntimeError('No Goal53 FBX assets matched the requested fil
 results=[]
 for source_name,asset_name,dest in items:
  original_gse=root/'tools/goal53/assets/original-gse'
- source=(original_gse/(source_name+'.fbx') if source_name.startswith('SM_RampLab')
-         else fbx/(source_name+'.fbx'))
+ is_original_gse=source_name.startswith('SM_RampLab')
+ lod_source=original_gse/'lods'/(source_name+'.fbx')
+ source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
  if not source.is_file(): raise FileNotFoundError(str(source))
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
@@ -58,6 +58,8 @@ for source_name,asset_name,dest in items:
  mesh_data.set_editor_property('combine_meshes',True)
  mesh_data.set_editor_property('auto_generate_collision',False)
  mesh_data.set_editor_property('generate_lightmap_u_vs',True)
+ if is_original_gse:
+  mesh_data.set_editor_property('import_mesh_lods',lod_source.is_file())
  task=unreal.AssetImportTask()
  task.set_editor_property('filename',str(source))
  task.set_editor_property('destination_path',dest)
@@ -106,7 +108,8 @@ for source_name,asset_name,dest in items:
   unreal.log('GOAL53_AMV_A320_LIVERY_BOUND '+json.dumps({'mesh':asset_path,'material':material_path,'texture':texture_dest+'/T_AmvlabA320NoLogo'}))
  bounds=mesh.get_bounds()
  mats=mesh.get_editor_property('static_materials')
- results.append({'asset':asset_path,'slots':len(mats),'extent_cm':str(bounds.box_extent),'source_bytes':source.stat().st_size})
+ lod_count=mesh.get_num_lods()
+ results.append({'asset':asset_path,'slots':len(mats),'extent_cm':str(bounds.box_extent),'source_bytes':source.stat().st_size,'lod_count':lod_count})
  unreal.log('GOAL53_ASSET_IMPORTED '+json.dumps(results[-1]))
 if not asset_filter:
  # Import CC0 pavement maps. Normal and scalar maps are marked linear and assigned suitable compression.

@@ -1,0 +1,106 @@
+{
+  "generator": "tools/goal53/prepare_original_gse_lods.py",
+  "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+  "lods": [
+    {
+      "asset": "SM_RampLabBaggageTractor",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
+      "bytes": 904220,
+      "sha256": "d0fa984d026ff28652448ff0b54ec728dfa78d70031945cb0b3b3b5d91e2dcf7",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 6762,
+          "vertices": 6624
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 2525,
+          "vertices": 2213
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 736,
+          "vertices": 786
+        }
+      ]
+    },
+    {
+      "asset": "SM_RampLabBaggageTrailer",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx",
+      "bytes": 482860,
+      "sha256": "49ae68461e5769814dd50f7ca37bd53d5e5d567c22b36ecaf1a09db636c8a1e7",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 3528,
+          "vertices": 3456
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 1249,
+          "vertices": 1154
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 390,
+          "vertices": 410
+        }
+      ]
+    },
+    {
+      "asset": "SM_RampLabBeltLoader",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx",
+      "bytes": 171500,
+      "sha256": "a5f49efeeefcd2c18d799ee29b5ad6024fb6545010fd243b1ff2fdc93406ddec",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 1078,
+          "vertices": 1056
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 430,
+          "vertices": 352
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 113,
+          "vertices": 125
+        }
+      ]
+    },
+    {
+      "asset": "SM_RampLabPushbackTractor",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx",
+      "bytes": 901644,
+      "sha256": "e22382d0dd82e8831cea75e4ff9173693d8838a22e4632dd6d086cbac6a3aae0",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 6762,
+          "vertices": 6624
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 2530,
+          "vertices": 2213
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 739,
+          "vertices": 786
+        }
+      ]
+    }
+  ]
+}
