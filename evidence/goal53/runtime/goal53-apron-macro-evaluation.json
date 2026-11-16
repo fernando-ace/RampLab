@@ -1,6 +1,6 @@
 {
   "status": "FULL_REFERENCE_SUITE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
-  "source_commit": "f6c9a6c45f9866d2185d0cc91135ab5a8f721fd5",
+  "source_commit": "4b6e11b915686c344a2fbacb4e7f51db08869589",
   "capture_index": "evidence/goal53/runtime/goal53-apron-macro-capture-index.json",
   "simulator_authority_preserved": true,
   "simulator_sources_changed": false,
@@ -30,6 +30,7 @@
     "human_asset_action_required": false
   },
   "acceptance": {
+    "simulator_regression_232_passed": true,
     "original_macro_texture_generated_and_imported": true,
     "45_fps_requirement_passed": false,
     "airport_wide_production_visual_bar_passed": false,
