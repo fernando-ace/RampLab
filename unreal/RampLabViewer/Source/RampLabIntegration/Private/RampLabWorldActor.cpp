@@ -375,9 +375,12 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
 
     for (const auto& Aircraft : Snapshot.aircraft) {
         if (AircraftActors.Contains(Aircraft.id.value())) continue;
-        // Deterministic, viewer-only livery variety for otherwise repeated narrow-body airframes.
+        // The synthetic Demo Airport snapshot carries no aircraft-model field.
+        // Use one consistent narrow-body livery there instead of overriding
+        // alternating imported meshes with the viewer's plain white fallback.
+        // KAUO retains its existing model selection.
         const bool bUseAmvlabVariant = AmvlabA320WithCc0GearMesh != nullptr
-            && (Aircraft.id.value() % 2U == 0U);
+            && (bDemoAirport || Aircraft.id.value() % 2U == 0U);
         const bool bHasRegionalModel = RegionalAircraftMesh != nullptr || bUseAmvlabVariant;
         UStaticMesh* SelectedAircraftMesh = bUseAmvlabVariant
             ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
