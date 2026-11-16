@@ -1,0 +1,50 @@
+{
+  "asset": "SM_RampLabFboTerminal",
+  "generator": "tools/goal53/generate_original_terminal.py",
+  "file": "SM_RampLabFboTerminal.fbx",
+  "bytes": 371804,
+  "sha256": "ed71a2b13eae23aafd2291f0daf536313263be19287d9ce4878d46697a4afbf4",
+  "blender_version": "5.2.3 LTS",
+  "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
+  "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
+  "dimensions": "82 m facade length x 27 m depth including canopy x 12 m height",
+  "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
+  "lod_pipeline": {
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
+    "bytes": 766348,
+    "sha256": "fda70a99d5faa4f482b990ab8891fac3f9f538e4e326d146998ce87b7eeca9d2",
+    "lods": [
+      {
+        "lod": 0,
+        "polygons": 10193,
+        "vertices": 11228
+      },
+      {
+        "lod": 1,
+        "target_triangle_ratio": 0.55,
+        "polygons": 7109,
+        "vertices": 6468
+      },
+      {
+        "lod": 2,
+        "target_triangle_ratio": 0.25,
+        "polygons": 3111,
+        "vertices": 3418
+      }
+    ]
+  },
+  "preview": "original-terminal-preview.png",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
+    "source": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
+    "source_sha256": "fda70a99d5faa4f482b990ab8891fac3f9f538e4e326d146998ce87b7eeca9d2",
+    "lod_count": 3,
+    "material_slots": 10,
+    "bounds_extent_cm": [
+      4200.0,
+      1625.0,
+      524.999982158195
+    ]
+  }
+}

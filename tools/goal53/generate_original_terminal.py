@@ -1,0 +1,313 @@
+"""Generate an original RampLab FBO terminal and three FBX mesh LODs.
+
+Dimensions are metres; +X follows the terminal facade, +Y faces the apron,
+and +Z is up. The model is wholly project-authored.
+"""
+
+from pathlib import Path
+import hashlib
+import json
+import math
+
+import bpy
+from mathutils import Vector
+
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "tools/goal53/assets/original-structures"
+LOD_DIR = OUT / "lods"
+OUT.mkdir(parents=True, exist_ok=True)
+LOD_DIR.mkdir(parents=True, exist_ok=True)
+NAME = "SM_RampLabFboTerminal"
+SOURCE = OUT / f"{NAME}.fbx"
+LOD_SOURCE = LOD_DIR / f"{NAME}.fbx"
+
+
+def mat(name, color, metallic=0.0, roughness=0.5):
+    value = bpy.data.materials.new(name)
+    value.diffuse_color = (*color, 1.0)
+    value.use_nodes = True
+    shader = value.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = (*color, 1.0)
+    shader.inputs["Metallic"].default_value = metallic
+    shader.inputs["Roughness"].default_value = roughness
+    return value
+
+
+M = {
+    "wall": mat("FBO | warm mineral composite cladding", (0.55, 0.52, 0.45), 0.12, 0.48),
+    "metal": mat("FBO | graphite anodized aluminium", (0.12, 0.16, 0.17), 0.72, 0.31),
+    "roof": mat("FBO | light grey standing-seam roof", (0.62, 0.66, 0.64), 0.67, 0.32),
+    "glass": mat("FBO | blue-grey insulated curtain wall", (0.045, 0.16, 0.19), 0.52, 0.18),
+    "glass_light": mat("FBO | reflective upper clerestory", (0.14, 0.28, 0.29), 0.44, 0.22),
+    "stone": mat("FBO | honed dark stone base", (0.19, 0.23, 0.23), 0.05, 0.78),
+    "wood": mat("FBO | cedar sunshade slats", (0.36, 0.19, 0.085), 0.03, 0.59),
+    "sign": mat("FBO | deep green sign enamel", (0.035, 0.09, 0.08), 0.30, 0.34),
+    "letter": mat("FBO | ivory sign lettering", (0.89, 0.84, 0.68), 0.12, 0.36),
+    "concrete": mat("FBO | reinforced foundation", (0.29, 0.31, 0.30), 0.02, 0.82),
+    "safety": mat("FBO | amber safety marker", (0.92, 0.46, 0.045), 0.13, 0.36),
+}
+
+
+def finish(obj, name, material=None, radius=0.0):
+    obj.name = name
+    if material:
+        obj.data.materials.append(material)
+    if radius and obj.type == "MESH":
+        bevel = obj.modifiers.new("Small architectural edge bevel", "BEVEL")
+        bevel.width = radius
+        bevel.segments = 2
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=bevel.name)
+        normal = obj.modifiers.new("Weighted facade normals", "WEIGHTED_NORMAL")
+        bpy.ops.object.modifier_apply(modifier=normal.name)
+    return obj
+
+
+def box(name, location, dims, material, radius=0.04):
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=location)
+    obj = bpy.context.object
+    obj.dimensions = dims
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return finish(obj, name, material, min(radius, min(dims) * 0.15) if radius else 0.0)
+
+
+def cylinder(name, location, radius, depth, material, vertices=20):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=location)
+    return finish(bpy.context.object, name, material)
+
+
+def add_text(name, body, location, size, material):
+    data = bpy.data.curves.new(name, "FONT")
+    data.body = body
+    data.align_x = "CENTER"
+    data.align_y = "CENTER"
+    data.size = size
+    data.extrude = 0.018
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.collection.objects.link(obj)
+    obj.location = location
+    # Blender text faces local +Z. The apron facade faces +Y, so rotate
+    # the lettering toward +Y (the previous sign read backwards from apron).
+    obj.rotation_euler[0] = -math.pi * 0.5
+    data.materials.append(material)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    obj = bpy.context.object
+    # Blender's converted font faces away from the apron in the exported
+    # axis convention. Mirror the glyph geometry once so both preview and
+    # Unreal's one-sided material show normally readable copy.
+    obj.scale.x = -1.0
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return obj
+
+
+def build_terminal():
+    made = []
+    add = lambda obj: made.append(obj) or obj
+    length, depth, wall_h = 82.0, 25.0, 8.2
+    apron_y = depth * 0.5
+
+    add(box("Raised continuous foundation and lobby plinth", (0, 0, 0.35),
+            (length + 0.8, depth + 0.8, 0.7), M["concrete"], 0.12))
+    add(box("Honed stone base course", (0, 0, 1.15), (length, depth, 1.0), M["stone"], 0.09))
+    add(box("Upper mineral-clad terminal volume", (0, 0, 5.25),
+            (length, depth, wall_h - 2.0), M["wall"], 0.08))
+    add(box("Deep roof overhang", (0, 0, wall_h), (length + 2.0, depth + 2.0, 0.42), M["metal"], 0.11))
+    add(box("Roof membrane and parapet cap", (0, 0, wall_h + 0.36),
+            (length + 1.0, depth + 1.0, 0.36), M["roof"], 0.08))
+
+    # The apron facade is a full-height lobby curtain wall set between broad
+    # mineral-clad end piers, with separate glass bays and three transoms.
+    glass_x0, glass_x1 = -30.0, 30.0
+    add(box("Apron-facing curtain-wall glazing", ((glass_x0 + glass_x1) * 0.5,
+            apron_y + 0.12, 4.65), (glass_x1 - glass_x0, 0.18, 6.7), M["glass"], 0.025))
+    for index in range(25):
+        x = glass_x0 + index * (glass_x1 - glass_x0) / 24
+        add(box("Curtain-wall vertical mullion", (x, apron_y + 0.26, 4.65),
+                (0.13, 0.20, 6.8), M["metal"], 0.025))
+    for z in (1.45, 2.15, 5.05, 7.7):
+        add(box("Curtain-wall transom rail", (0, apron_y + 0.27, z),
+                (60.2, 0.20, 0.14), M["metal"], 0.025))
+
+    # Recessed lobby entry and a deep supported canopy with cedar sunshades.
+    add(box("Recessed double entrance doors", (-5.0, apron_y + 0.28, 2.55),
+            (5.6, 0.28, 3.8), M["glass_light"], 0.04))
+    for x in (-8.0, -5.0, -2.0):
+        add(box("Entrance door stile", (x, apron_y + 0.47, 2.55),
+                (0.12, 0.16, 3.85), M["metal"], 0.025))
+    canopy_y = apron_y + 3.0
+    add(box("Floating timber-and-metal arrival canopy", (-5.0, canopy_y, 7.25),
+            (26.0, 5.5, 0.48), M["metal"], 0.12))
+    for i in range(38):
+        x = -18.0 + i * 0.70
+        add(box("Cedar canopy sunshade blade", (x, apron_y + 1.4, 7.57),
+                (0.11, 2.55, 0.16), M["wood"], 0.025))
+    for x in (-15.5, 5.5):
+        add(box("Canopy structural post", (x, canopy_y + 1.5, 3.8),
+                (0.28, 0.28, 7.1), M["metal"], 0.05))
+
+    # A projecting two-storey FBO lobby lounge creates a clear entry silhouette.
+    wing_x, wing_y = -31.0, 14.0
+    add(box("Lounge wing projecting volume", (wing_x, wing_y, 7.4),
+            (19.0, 9.0, 5.2), M["wall"], 0.11))
+    add(box("Lounge wing panoramic glazing", (wing_x, wing_y + 4.55, 7.4),
+            (16.5, 0.18, 4.1), M["glass_light"], 0.025))
+    for x in (wing_x - 8.0, wing_x - 4.0, wing_x, wing_x + 4.0, wing_x + 8.0):
+        add(box("Lounge wing vertical window frame", (x, wing_y + 4.72, 7.4),
+                (0.13, 0.22, 4.2), M["metal"], 0.02))
+    add(box("Lounge wing roof terrace parapet", (wing_x, wing_y, 10.3),
+            (20.0, 10.0, 0.36), M["roof"], 0.06))
+
+    # Service wing: a high equipment door and horizontal ventilation louvers.
+    for x in (34.0, 37.0):
+        add(box("Service loading door jamb", (x, apron_y + 0.22, 3.2),
+                (0.40, 0.44, 6.0), M["metal"], 0.04))
+    add(box("Service loading door", (35.5, apron_y + 0.25, 3.0),
+            (2.7, 0.20, 5.3), M["stone"], 0.04))
+    for z in (1.2, 1.65, 2.1, 2.55, 3.0, 3.45, 3.9, 4.35, 4.8):
+        add(box("Service door horizontal rib", (35.5, apron_y + 0.38, z),
+                (2.45, 0.08, 0.055), M["roof"], 0.012))
+    for i in range(12):
+        x = 16.0 + i * 1.3
+        add(box("High-level facade ventilation louver", (x, apron_y + 0.18, 7.6),
+                (0.92, 0.18, 0.16), M["metal"], 0.025))
+
+    # Repeated but restrained facade joints, roof drainage, and rooftop plant.
+    for i in range(21):
+        x = -40.0 + i * 4.0
+        add(box("Upper cladding expansion joint", (x, apron_y + 0.075, 5.3),
+                (0.045, 0.09, 3.8), M["stone"], 0.01))
+    for x in (-39.0, -20.0, 20.0, 39.0):
+        add(box("Facade rainwater downpipe", (x, apron_y + 0.42, 4.5),
+                (0.12, 0.15, 7.3), M["metal"], 0.025))
+    for x in (-29.0, -16.0, 18.0, 30.0):
+        add(box("Roof HVAC acoustic enclosure", (x, -4.0, 9.45),
+                (5.4, 4.2, 1.45), M["metal"], 0.10))
+        for side in (-1, 1):
+            add(box("Rooftop plant intake grille", (x, -4.0 + side * 2.13, 9.46),
+                    (4.6, 0.10, 1.0), M["roof"], 0.025))
+
+    # Entry sign is original project copy, not a third-party mark.
+    add(box("FBO signboard", (-5.0, apron_y + 0.34, 9.45),
+            (18.0, 0.34, 2.1), M["sign"], 0.11))
+    add(add_text("RAMP LAB FLIGHT CENTER facade lettering", "RAMP LAB  |  FLIGHT CENTER",
+                 (-5.0, apron_y + 0.57, 9.45), 0.94, M["letter"]))
+
+    # Apron-side wheel guards, bollards, and low landscape planters are static.
+    for x in (-17.0, -13.0, 3.0, 7.0):
+        cylinder("Entry safety bollard", (x, apron_y + 0.9, 0.68), 0.13, 1.36, M["safety"], 16)
+    for x in (-39.0, 39.0):
+        add(box("Facade end planter", (x, apron_y + 1.0, 0.48),
+                (3.0, 1.0, 0.9), M["stone"], 0.16))
+
+    return made
+
+
+def merge(objects):
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in objects:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
+    bpy.ops.object.join()
+    root = bpy.context.object
+    root.name = NAME
+    root.data.name = NAME + "_Geometry"
+    for polygon in root.data.polygons:
+        polygon.use_smooth = len(polygon.vertices) <= 4
+    return root
+
+
+def export_mesh(path, objects):
+    for obj in objects:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
+    bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, object_types={"MESH"},
+        apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
+        mesh_smooth_type="FACE", use_tspace=False, add_leaf_bones=False, path_mode="AUTO",
+        embed_textures=False)
+
+
+def make_lods(base):
+    base.name = f"LOD0_{NAME}"
+    lods = [base]
+    counts = [{"lod": 0, "polygons": len(base.data.polygons), "vertices": len(base.data.vertices)}]
+    for index, ratio in ((1, 0.55), (2, 0.25)):
+        lod = base.copy()
+        lod.data = base.data.copy()
+        lod.name = f"LOD{index}_{NAME}"
+        base.users_collection[0].objects.link(lod)
+        bpy.context.view_layer.objects.active = lod
+        lod.select_set(True)
+        modifier = lod.modifiers.new(f"LOD{index} quadric reduction", "DECIMATE")
+        modifier.decimate_type = "COLLAPSE"
+        modifier.ratio = ratio
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        counts.append({"lod": index, "target_triangle_ratio": ratio,
+                       "polygons": len(lod.data.polygons), "vertices": len(lod.data.vertices)})
+        lods.append(lod)
+        bpy.ops.object.select_all(action="DESELECT")
+    for lod in lods:
+        lod.select_set(True)
+    bpy.context.view_layer.objects.active = base
+    export_mesh(LOD_SOURCE, lods)
+    return counts
+
+
+def render_preview(objects):
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.filepath = str(OUT / "original-terminal-preview.png")
+    scene.world.color = (0.34, 0.36, 0.38)
+    scene.world.use_nodes = True
+    scene.world.node_tree.nodes.get("Background").inputs["Color"].default_value = (0.34, 0.36, 0.38, 1.0)
+    scene.world.node_tree.nodes.get("Background").inputs["Strength"].default_value = 0.65
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    bpy.ops.object.camera_add(location=(105.0, 135.0, 68.0))
+    camera = bpy.context.object
+    camera.data.lens = 55
+    camera.rotation_euler = (Vector((0, 2.0, 5.0)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = camera
+    for location, power, size in (((25, 70, 85), 32000, 50), ((-70, -35, 60), 22000, 40), ((15, -80, 45), 16000, 30)):
+        bpy.ops.object.light_add(type="AREA", location=location)
+        light = bpy.context.object
+        light.data.energy, light.data.shape, light.data.size = power, "DISK", size
+        light.rotation_euler = (-light.location).to_track_quat("-Z", "Y").to_euler()
+    bpy.ops.render.render(write_still=True)
+
+
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.delete(use_global=False)
+objects = build_terminal()
+base = merge(objects)
+export_mesh(SOURCE, [base])
+lod_counts = make_lods(base)
+render_preview(objects)
+manifest = {
+    "asset": NAME,
+    "generator": "tools/goal53/generate_original_terminal.py",
+    "file": SOURCE.name,
+    "bytes": SOURCE.stat().st_size,
+    "sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+    "blender_version": bpy.app.version_string,
+    "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
+    "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
+    "dimensions": "82 m facade length x 27 m depth including canopy x 12 m height",
+    "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
+    "lod_pipeline": {
+        "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+        "file": str(LOD_SOURCE.relative_to(ROOT)),
+        "bytes": LOD_SOURCE.stat().st_size,
+        "sha256": hashlib.sha256(LOD_SOURCE.read_bytes()).hexdigest(),
+        "lods": lod_counts,
+    },
+    "preview": "original-terminal-preview.png",
+}
+(OUT / "terminal-provenance.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+print("GOAL53_ORIGINAL_TERMINAL_EXPORTED", json.dumps(manifest))

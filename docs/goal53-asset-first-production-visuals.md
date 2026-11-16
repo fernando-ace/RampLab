@@ -24,6 +24,27 @@ The Editor and Game targets both built, the Win64 package succeeded, and the fin
 
 ### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
 
+### Continuation — original FBO terminal and packaged review — 2026-11-16
+
+Added a wholly RampLab-authored 82 m FBO terminal, generated from Blender Python and exported through the FBX static-mesh path with three LODs. The design includes a full-height curtain wall and mullions, deep arrival canopy and timber sunshade, projecting lounge wing, service door and louver details, rooftop plant, cladding joints, drainage, foundations, sign, bollards, and planters. It uses ten project-authored material definitions; no mesh, texture, logo, or drawing was copied. The source and LOD FBXs, generator/import scripts, preview, hashes, and provenance are in `tools/goal53/assets/original-structures/`. Unreal reports three LODs, ten material slots, and 84 × 32.5 × 10.5 m bounds.
+
+The viewer prefers this mesh for the existing synthetic `terminal_apron` support area, with the existing public terminal as a fallback. It remains static, non-colliding scenery; placement is derived from the simulator support-area bounds, and no simulator authority or KAUO geometry changed. A new Win64 Editor/Game build and package succeeded. The actual packaged-runtime 12-view suite is indexed in `goal53-original-terminal-capture-index.json`; all images are 1920 × 1200 with captured live simulator state and zero sampled frames over 500 ms. FPS samples range from 35.8 to 41.9, below the unchanged 45 FPS gate.
+
+The terminal is visible in the packaged airport overview, but the wide view still contains large disconnected pavement slabs and empty apron areas. The aircraft and service-equipment composition remain below the required close-view quality. The original visual bar and performance gate therefore remain failed; this milestone is an autonomous asset and import improvement, not Goal 53 completion. The pre-existing dirty camera/config edits remain unstaged. No purchases, paid services, marketplace terms, or account interaction occurred; KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original terminal generator and FBX/LOD pipeline | PASS | `generate_original_terminal.py`; `terminal-provenance.json` |
+| Unreal static import with three LODs and ten material slots | PASS | `import_original_terminal.py`; import log |
+| Viewer placement on synthetic simulator support footprint | PASS for static scenery | `RampLabAirportEnvironment.cpp`; packaged runtime |
+| Packaged 12-view suite, live sim state, 1920 × 1200 | PASS for evidence acquisition | `goal53-original-terminal-capture-index.json` |
+| Sampled >500 ms stalls | PASS | All 12 packaged logs record zero |
+| 45 FPS reference requirement | FAIL | Packaged sample range 35.8–41.9 FPS |
+| Airport-wide production visual bar | FAIL | Isolated slabs, empty apron, sparse airport dressing |
+| Goal 53 complete | NO | Original visual and runtime gates remain open |
+
+### Continuation — original GSE LODs and projected apron concrete — 2026-11-16
+
 The prior external asset blocker is no longer appropriate: the Goal 53 task generated original RampLab-owned baggage tractor, baggage trailer, belt loader, and pushback tractor geometry from the procedural Blender source. `tools/goal53/prepare_original_gse_lods.py` now derives three static-mesh LODs per asset; the importer uses Unreal's FBX static-mesh LOD route. The import log confirms all four meshes contain three LODs. Unreal Editor and Game builds and the Win64 Development package succeeded. This is a reproducible asset-performance improvement, not proof that the models meet the production visual bar. The Equipment Yard capture still shows blocky proportions and simple surface treatment.
 
 The airport environment now applies the project-owned concrete albedo through the existing world-projected pavement material, avoiding the severe apron UV stretch from the first concrete experiment. The close apron still shows overly linear grain and the overview exposes sparse synthetic dressing, weak aircraft detail, and equipment obscured at the service stand. The current package produced all 12 original camera/mode views at 1920×1200 with `r.ScreenPercentage=60`; every log records live simulation state and zero sampled frames over 500 ms. Per-view samples range from 39.6 to 45.7 FPS. The separate 30-second warmed overview measured 40.5, 41.8, 42.6, and 43.0 FPS, so the 45 FPS reference requirement fails. This screen-percentage setting is retained as an evaluation capture setting only; no acceptance threshold was changed.

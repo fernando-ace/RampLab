@@ -138,6 +138,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
         TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
     OriginalMaintenanceHangarMesh = OriginalHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalTerminal(
+        TEXT("/Game/Goal53/Environment/SM_RampLabFboTerminal.SM_RampLabFboTerminal"));
+    OriginalFboTerminalMesh = OriginalTerminal.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
         TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
     Cc0AirportTerminalMesh = Cc0Terminal.Object;
@@ -1224,7 +1227,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
                     const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
-                        && Cc0AirportTerminalMesh != nullptr;
+                        && (OriginalFboTerminalMesh != nullptr || Cc0AirportTerminalMesh != nullptr);
                     const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
                         && (OriginalMaintenanceHangarMesh != nullptr || Cc0AircraftHangarMesh != nullptr);
                     UMaterialInstanceDynamic* StructureSurface =
@@ -1236,13 +1239,25 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     if (!bUsesTerminalAsset && !bUsesHangarAsset)
                         AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
                             StructureSurface);
-                    if (Area.kind == "terminal_apron" && Cc0AirportTerminalMesh != nullptr) {
-                        // The terminal model is centered at its pivot. Location
-                        // already carries half the proxy-box height (5 m), so add
-                        // only the remaining 7.55 m needed to put its 25.1 m body
-                        // on the support pad. Its apron-facing glazing points +Y.
-                        AddStaticAsset(TEXT("DemoCC0AirportTerminal"), Cc0AirportTerminalMesh,
-                            Location + FVector(0.0, 0.0, 755.0), FVector(0.68, 0.68, 0.68));
+                    if (Area.kind == "terminal_apron" && bUsesTerminalAsset) {
+                        // Prefer the original project-authored FBO terminal. Its
+                        // pivot is on the foundation, and its apron facade points
+                        // +Y. Derive a uniform fit from the simulator's support pad.
+                        const double TerminalScale = OriginalFboTerminalMesh != nullptr
+                            ? FMath::Min((Bounds.X * 0.72) / 82.0, (Bounds.Y * 0.30) / 27.0)
+                            : 0.68;
+                        UStaticMesh* TerminalMesh = OriginalFboTerminalMesh != nullptr
+                            ? OriginalFboTerminalMesh : Cc0AirportTerminalMesh;
+                        AddStaticAsset(OriginalFboTerminalMesh != nullptr
+                                ? TEXT("DemoRampLabFboTerminal") : TEXT("DemoCC0AirportTerminal"),
+                            TerminalMesh, Location - FVector(0.0, 0.0, 500.0),
+                            FVector(TerminalScale));
+                        // Keep the existing non-colliding CC-BY tower visible
+                        // after replacing the previous branch's early continue.
+                        const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, -500.0);
+                        if (CcByControlTowerMesh != nullptr)
+                            AddStaticAsset(TEXT("DemoCCBYControlTower"), CcByControlTowerMesh,
+                                TowerBase, FVector(0.70, 0.70, 0.70));
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
