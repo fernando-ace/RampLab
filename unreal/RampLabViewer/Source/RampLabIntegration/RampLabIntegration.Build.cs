@@ -13,6 +13,7 @@ public class RampLabIntegration : ModuleRules
             "Core", "CoreUObject", "Engine", "CesiumRuntime", "InputCore", "Slate", "SlateCore",
             "Sockets", "Networking", "Json"
         });
+        PrivateDependencyModuleNames.Add("ProceduralMeshComponent");
 
         string RepositoryRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "..", ".."));
         string CoreBuild = Path.Combine(RepositoryRoot, "build-unreal-core-v143");

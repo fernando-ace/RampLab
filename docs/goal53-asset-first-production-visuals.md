@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project now includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, and a packaged-runtime improvement displaying the documented CC-BY A320 livery consistently at the synthetic Demo Airport. The latest packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but its FPS range is 33.7–40.6, below the unchanged 45 FPS requirement. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-aircraft-livery-20261116-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes a project-owned, three-LOD GSE family, original terminal and hangar dressing, a documented CC-BY A320 livery, and now-rendering simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest packaged 12-view suite records live simulator state in every view and zero sampled >500 ms stalls, but FPS is only 32.8–40.2, below the unchanged 45 FPS requirement. The overview remains sparse, pavement repetition is visible, and aircraft/GSE composition remains below the original visual bar. Current hashed evidence and pass/fail results are in `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json`. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+
+### Continuation — render simulator footprints with front-face winding — 2026-11-16
+
+The packaged overview showed that the apron and support-area surfaces were absent because Unreal's rasterizer culled the generated triangles. Runtime instrumentation confirmed each simulator-derived footprint produced one section with two triangles, the expected world bounds, and an assigned material. A packaged diagnostic using a flat red material remained invisible until the triangle indices were reversed; the red diagnostic then displayed the exact polygon extents. The production change now uses this verified winding with the assigned asphalt/concrete materials. It keeps the scenario-authored vertices and support areas, adds no collision, and does not alter simulator or scenario code.
+
+The actual packaged Win64 12-view suite is 1920 × 1200, has live simulator state in all views, and records zero sampled frames over 500 ms. Sampled FPS ranges from 32.8 to 40.2, failing the unchanged minimum of 45. The overview and apron captures confirm continuous pavement polygons now render, but the repeated texture pattern remains prominent, broad grass gaps still make the airport feel sparse, and the GSE and low-angle aircraft views remain below the requested production bar. The package includes preserved pre-existing local engine-config and camera-preset edits; those unrelated edits are excluded from this asset commit. Do not treat this pavement correction as passing the airport-wide visual gate.
+
+The Editor and Game targets built and the package succeeded. The reproducible hash/evidence check is `tools/goal53/evaluate_polygonal_apron_runtime.py`; its result is `evidence/goal53/runtime/goal53-polygonal-apron-evaluation.json`, with view hashes in `goal53-polygonal-apron-capture-index.json`. The package build log is `goal53-polygonal-apron-material-package.log`. CesiumForUnreal remains available locally; no marketplace/account interaction or spend occurred. Simulator authority, deterministic simulation code, and KAUO's `DATA_BLOCKED` status are unchanged. Goal 53 remains incomplete.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Polygonal simulator surfaces display in actual package | PASS | 12-view package; airport overview and apron operation |
+| Packaged evidence integrity and live state | PASS | `goal53-polygonal-apron-capture-index.json`; evaluator |
+| No sampled frames over 500 ms | PASS | All 12 packaged runtime logs |
+| 45 FPS reference requirement | FAIL | 32.8–40.2 FPS |
+| Continuous, non-repeating high-quality airport surface | FAIL | Repeated pavement texture and grass gaps remain |
+| Airport-wide production visual gate | FAIL | Sparse overview; stylized GSE and imperfect aircraft/service views |
+| Simulator authority and KAUO boundary | PASS | No simulator/scenario edits; KAUO remains `DATA_BLOCKED` |
+| Goal complete | NO | Visual and performance gates remain open |
 
 ### Continuation — original barrel-vault hangar and packaged audit — 2026-11-16
 

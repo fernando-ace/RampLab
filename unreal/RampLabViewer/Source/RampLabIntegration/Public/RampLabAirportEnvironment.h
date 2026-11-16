@@ -10,6 +10,7 @@ class ACesiumGeoreference;
 class UCesiumIonServer;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
+class UPrimitiveComponent;
 class USceneComponent;
 class UStaticMesh;
 class UTexture2D;
@@ -86,7 +87,7 @@ private:
     UPROPERTY() TObjectPtr<ACesiumGeoreference> Georeference;
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;
     UPROPERTY() TObjectPtr<ACesium3DTileset> Terrain;
-    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> StaticGeometry;
+    UPROPERTY() TArray<TObjectPtr<UPrimitiveComponent>> StaticGeometry;
     UPROPERTY() TArray<TObjectPtr<UTextRenderComponent>> AirportMarkings;
     bool bCesiumConnected{false};
     FString CesiumStatus{TEXT("Not initialized")};

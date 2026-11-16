@@ -12,12 +12,14 @@
 #include "Components/StaticMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
+#include "ProceduralMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
+#include "GeomTools.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "TimerManager.h"
@@ -491,16 +493,50 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 };
                 auto AddFootprint = [this](const FString& Name, const std::vector<airside::Point2d>& Points,
                     UMaterialInstanceDynamic* Material, double ZCm = 12.0) -> FVector2D {
-                    if (Points.empty()) return FVector2D::ZeroVector;
+                    if (Points.size() < 3 || Material == nullptr) return FVector2D::ZeroVector;
                     double MinX = Points.front().x_m, MaxX = MinX, MinY = Points.front().y_m, MaxY = MinY;
+                    TArray<FVector2D> Polygon;
+                    Polygon.Reserve(static_cast<int32>(Points.size()));
                     for (const auto& Point : Points) {
                         MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
                         MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                        Polygon.Emplace(Point.x_m * 100.0, -Point.y_m * 100.0);
                     }
-                    const FVector Center((MinX + MaxX) * 50.0, -(MinY + MaxY) * 50.0, ZCm);
-                    // Ground surfaces still receive shadows from aircraft/GSE;
-                    // casting shadows from their own flat footprints is redundant.
-                    AddBox(Name, Center, FVector(MaxX - MinX, MaxY - MinY, 0.24), 0.0f, Material, false);
+                    const FVector2D Center((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
+                    TArray<FVector2D> WoundPolygon;
+                    FGeomTools2D::CorrectPolygonWinding(WoundPolygon, Polygon, false);
+                    TArray<FVector2D> Triangulated;
+                    const bool bTriangulated = FGeomTools2D::TriangulatePoly(Triangulated, WoundPolygon);
+                    if (!bTriangulated || Triangulated.Num() < 3 || Triangulated.Num() % 3 != 0) {
+                        UE_LOG(LogRampLab, Warning, TEXT("Footprint triangulation failed: %s vertices=%d"), *Name, WoundPolygon.Num());
+                        return Center;
+                    }
+                    const double SurfaceZ = ZCm + FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                    TArray<FVector> Vertices;
+                    TArray<int32> Triangles;
+                    TArray<FVector> Normals;
+                    TArray<FVector2D> UVs;
+                    TArray<FLinearColor> Colors;
+                    for (const FVector2D& Point : Triangulated) {
+                        const int32 VertexIndex = Vertices.Num();
+                        Vertices.Emplace(Point.X, Point.Y, SurfaceZ);
+                        Triangles.Add(VertexIndex);
+                        Normals.Emplace(0.0, 0.0, 1.0);
+                        UVs.Emplace(Point.X * 0.0048, Point.Y * 0.0048);
+                        Colors.Emplace(FLinearColor::White);
+                    }
+                    for (int32 TriangleIndex = 0; TriangleIndex < Triangles.Num(); TriangleIndex += 3) {
+                        Swap(Triangles[TriangleIndex + 1], Triangles[TriangleIndex + 2]);
+                    }
+                    auto* Surface = NewObject<UProceduralMeshComponent>(this, *FString::Printf(TEXT("%s_Polygon"), *Name));
+                    Surface->SetupAttachment(SceneRoot);
+                    Surface->SetMobility(EComponentMobility::Static);
+                    Surface->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Surface->SetCastShadow(false);
+                    Surface->CreateMeshSection_LinearColor(0, Vertices, Triangles, Normals, UVs, Colors, {}, false);
+                    Surface->SetMaterial(0, Material);
+                    Surface->RegisterComponent();
+                    StaticGeometry.Add(Surface);
                     return FVector2D((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
                 };
 
