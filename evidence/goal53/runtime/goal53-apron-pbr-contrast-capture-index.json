@@ -1,0 +1,51 @@
+{
+  "source_commit": "b63735fdcf451bedb158d15c498337b0317cc041",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-apron-pbr-contrast-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_build_log": "evidence/goal53/runtime/goal53-apron-pbr-contrast-package.log",
+  "working_tree_build_note": "Package includes the 55% CC0 concrete albedo blend and pre-existing local camera, engine-config, and runtime-config edits. Simulator and scenario sources are unchanged.",
+  "material": {
+    "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
+    "source": "Poly Haven Concrete Floor 01",
+    "license": "CC0 1.0 Universal",
+    "albedo_blend": 0.55,
+    "physical_tile_width_m": 2
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-apron-pbr-contrast-airport-overview.png",
+      "image_sha256": "5EF695BD846AAD3A2975647ED42274C1A6D39A4F150F47D78A01BAD62DB154A9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-pbr-contrast-airport-overview.log",
+      "runtime_log_sha256": "D2003F3E3C806D1F8EA9DEEFA07B4A34FB6077CF5ED1C26AF3B4204B205BFCDD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.7,
+        46.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-apron-pbr-contrast-apron-operation.png",
+      "image_sha256": "F13E09D6253A2DDC362851BE73369D67EC49C4A38BF92E64779874F96574F441",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-pbr-contrast-apron-operation.log",
+      "runtime_log_sha256": "923589A78AF988DEC5A6B647A40E6EA517A32C6FD94239E1EB43D80ECED7DEBB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}
