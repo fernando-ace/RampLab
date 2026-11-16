@@ -85,6 +85,9 @@ private:
     UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;
     UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
     UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> SparseGrassDiffuseTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> SparseGrassNormalTexture;
+    UPROPERTY() TObjectPtr<UTexture2D> SparseGrassRoughnessTexture;
     UPROPERTY() TObjectPtr<ACesiumGeoreference> Georeference;
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;
     UPROPERTY() TObjectPtr<ACesium3DTileset> Terrain;
