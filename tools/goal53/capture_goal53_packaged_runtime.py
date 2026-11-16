@@ -16,18 +16,21 @@ LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_outpu
 CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 VIEWS = [
-    ("airport-overview", "Airport Overview", 8.0, False),
-    ("apron-operation", "Apron", 7.0, False),
-    ("active-aircraft-service", "Follow Vehicle", 5.7, False),
-    ("taxi-operation", "Follow Aircraft", 8.0, False),
-    ("runway-environment", "Runway", 9.0, False),
-    ("low-angle-aircraft", "Ramp Level", 6.5, False),
-    ("gse-focused", "Equipment Yard", 6.5, False),
-    ("gse-fuel-truck-active", "Follow Vehicle", 5.7, False),
-    ("gse-fuel-truck-follow-side", "Follow Vehicle", 5.7, False),
-    ("cinematic-hero", "Cinematic", 6.5, False),
-    ("debug-mode-proof", "Cinematic", 8.0, True),
-    ("presentation-mode-proof", "Cinematic", 8.0, False),
+    ("airport-overview", "Airport Overview", 8.0, False, 10.0),
+    ("apron-operation", "Apron", 7.0, False, 10.0),
+    ("active-aircraft-service", "Follow Vehicle", 5.7, False, 10.0),
+    # Baseline pushback/taxi is active after 400 simulation seconds. Run this
+    # evidence view at 20x for 24 seconds so its actual screenshot shows that
+    # simulator-authored motion, rather than an early parked-at-stand state.
+    ("taxi-operation", "Follow Aircraft", 24.0, False, 20.0),
+    ("runway-environment", "Runway", 9.0, False, 10.0),
+    ("low-angle-aircraft", "Ramp Level", 6.5, False, 10.0),
+    ("gse-focused", "Equipment Yard", 6.5, False, 10.0),
+    ("gse-fuel-truck-active", "Follow Vehicle", 5.7, False, 10.0),
+    ("gse-fuel-truck-follow-side", "Follow Vehicle", 5.7, False, 10.0),
+    ("cinematic-hero", "Cinematic", 6.5, False, 10.0),
+    ("debug-mode-proof", "Cinematic", 8.0, True, 10.0),
+    ("presentation-mode-proof", "Cinematic", 8.0, False, 10.0),
 ]
 def sha(path: Path) -> str:
     digest=hashlib.sha256()
@@ -41,7 +44,7 @@ def png_dimensions(path: Path) -> tuple[int,int]:
         raise ValueError(f"Invalid PNG header: {path}")
     return int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')
 def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,object]:
-    view_id,camera,delay,debug=view
+    view_id,camera,delay,debug,playback_speed=view
     image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
     log=OUTPUT_LOGS/f"{LABEL}-{view_id}.log"
     reuse_existing=image.is_file() and log.is_file()
@@ -51,7 +54,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
         cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
-             f'-RampLabPlaybackSpeed=10 -abslog="{log}" -RampLabScreenshot="{image}" '
+             f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
              f'{" -RampLabDebug" if debug else ""}'
@@ -87,6 +90,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
             try: stalls.append(int(line.split('frames_over_500ms=',1)[1].split()[0]))
             except ValueError: pass
     return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
+        "playback_speed":playback_speed,
         "source_commit":source_commit,
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
         "resolution":f"{width}x{height}",

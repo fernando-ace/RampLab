@@ -1,0 +1,44 @@
+{
+  "status": "PACKAGED_12_VIEW_CAPTURE_PASS_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "source_commit": "8dd8aeaff74bfae9acee34de3d00b9e3652d22bc",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-followvehicle-framing-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "capture_index": "evidence/goal53/runtime/goal53-followvehicle-framing-20261116-final12-capture-index.jsonl",
+  "summary": {
+    "capture_count": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "fps_sample_count": 15,
+    "fps_min": 38.0,
+    "fps_max": 44.4,
+    "all_samples_meet_45_fps": false,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "taxi_capture": {
+    "playback_speed": 20.0,
+    "screenshot_state": "510 simulation seconds; AX101 was assigned a taxi route; AR401 and AR502 were also active.",
+    "capture_log": "evidence/goal53/runtime/goal53-followvehicle-framing-20261116-final12-taxi-operation.log",
+    "image": "evidence/goal53/after/goal53-followvehicle-framing-20261116-final12-taxi-operation.png",
+    "image_sha256": "074E07840EF1716CE51C4DE818FCF3CE7EF2871C80E5574DDDCEED8EAD45C949"
+  },
+  "visual_review": {
+    "aircraft_quality": "FAIL; repeated generic airliner appearance and weak close-view gear proportions remain.",
+    "gse_quality": "FAIL; custom tractor and cart set is present, but close view still reads as simplified game equipment.",
+    "apron_and_markings": "FAIL; broad pale pavement dominates and grid/footprint boundaries remain obvious.",
+    "airport_composition": "FAIL; terminal, hangar, signs, lights, and fence exist but scene is sparse and disjoint at overview distance.",
+    "portfolio_screenshots": "FAIL; fewer than three inspected views meet the original portfolio bar.",
+    "human_asset_action_required": false
+  },
+  "cesium_for_unreal": {
+    "status": "AVAILABLE_LOCALLY",
+    "version": "2.29.1",
+    "license": "Apache-2.0"
+  },
+  "aircraft_interchange": {
+    "status": "RESOLVED_FOR_RUNTIME",
+    "route": "Blender static-FBX import with viewer-side static-mesh adapter; packaged airliner is visible."
+  },
+  "simulator_authority": "Unreal reads simulator snapshots; this iteration changed capture timing and viewer framing only. No simulator or scenario source changed."
+}

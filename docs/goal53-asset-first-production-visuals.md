@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view baseline records live simulator state in every view and zero sampled >500 ms stalls, but FPS is 32.8–40.2, below the unchanged 45 FPS requirement. Recent packaged spotchecks reduce slab-scale concrete repetition and tree instances by 75%; the new three-LOD tree package records a 30-second warmed overview at 43.9–44.4 FPS, still below target. These are not a full-suite acceptance run. The overview remains sparse, and aircraft/GSE composition remains below the original visual bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view package run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. FPS samples are 38.0–44.4, below the unchanged 45 FPS requirement. The taxi view now captures simulator-authored pushback/taxi at simulation second 510 rather than a parked aircraft. Direct screenshot review still finds sparse composition, pavement grid boundaries, repeated generic aircraft, and simplified GSE. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 ### Continuation — distance-based broadleaf LOD import and packaged review — 2026-11-16
 
@@ -30,6 +30,31 @@ Direct screenshot review confirms the hose reaches the ground-relative apron pla
 The active-service package placed the full aircraft outside the 72 m Follow Vehicle frame. Increasing only the synthetic Demo Airport Follow Vehicle distance to 105 m preserves the simulator-derived service focus and the existing overview camera. Both Editor and Game targets compiled, and a fresh package completed successfully. The actual packaged 1920×1200 capture now frames the aircraft and fueling truck together with live service state. Its FPS samples were 40.6 and 41.0 with zero sampled frames over 500 ms.
 
 This resolves the crop in this one service composition, but the airliner remains visually generic, the hose is difficult to read at this view, and the synthetic background and apron remain sparse/flat. The sample still misses the 45 FPS requirement and is only one view; Goal 53 remains incomplete. Screenshot, runtime/build logs, and camera change are recorded under the `goal53-followvehicle-framing-20261116` prefix. The airport overview remains under the protected pre-existing camera edit.
+
+### Continuation — corrected taxi-state capture and full packaged review — 2026-11-16
+
+The previous 12-view capture labeled `taxi-operation` photographed the aircraft at simulation second 95, before pushback or taxi began. The packaged capture pipeline now gives that view a reproducible 20× playback profile and a 24-second delay; all other views retain their 10× profile and original camera presets. The correction changes only when evidence is captured. It does not set aircraft or vehicle transforms, advance simulator state outside its normal clock, or add viewer-side movement.
+
+A fresh 12-view Win64 Development package capture set is recorded in `evidence/goal53/runtime/goal53-followvehicle-framing-20261116-final12-capture-index.jsonl`; aggregate measurements and gate disposition are in `goal53-followvehicle-framing-20261116-final12-evaluation.json`. The taxi screenshot/log record simulation second 510 after AX101 has received a taxi route, with AR401 and AR502 also active. The final set has 12/12 live-state captures at 1920×1200 and zero sampled frames over 500 ms. Its 15 FPS samples range from 38.0 to 44.4; none reaches the unchanged 45 FPS floor.
+
+The packaged binary was built at source commit `8dd8aea`; the build also includes the pre-existing, unstaged user overview-camera change in `RampLabWorldActor.cpp` and user `DefaultEngine.ini` changes. Those protected worktree edits were preserved and are not part of the Goal 53 commits. The package SHA-256 is recorded in the evaluation JSON.
+
+The packaged captures were reviewed directly. The overview retains large empty turf gaps and disjoint pavement; apron/runway markings and concrete still read as broad pale surfaces with visible boundaries; the low-angle aircraft has simplified gear proportions; the active airliner model repeats across stands; and the original detailed GSE is present but still reads as simplified equipment from the focused camera. The taxi view demonstrates real simulator state and motion but shows three near-identical aircraft and does not clear the quality bar. Fewer than three views meet the original portfolio bar.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Editor and packaged Game targets build | PASS | `goal53-followvehicle-framing-package.log` |
+| CesiumForUnreal available without account action | PASS | Local plugin 2.29.1, Apache-2.0, enabled in the project and built with both targets |
+| CC0 aircraft skeletal hierarchy adapted to a static runtime mesh | PASS for availability/runtime display | Blender static-FBX import plus viewer-side adapter; packaged aircraft is visible |
+| Correct simulator-authored taxi state in taxi capture | PASS | 510 s snapshot, taxi-route event, screenshot/log hashes in capture index |
+| Twelve 1920×1200 packaged views include live simulator state | PASS | Full capture index and per-view logs |
+| Frames over 500 ms | PASS for sampled frames | Zero across the 15 samples |
+| FPS floor of 45 | FAIL | 38.0–44.4 FPS; all samples must meet the unchanged floor |
+| Aircraft, GSE, pavement, airport density/composition visual bar | FAIL | Direct review of overview, apron, service, taxi, runway, low-angle, GSE, and cinematic captures |
+| Three portfolio-quality screenshots | FAIL | Fewer than three inspected views meet the original bar |
+| Simulator authority and regression baseline | PASS | No simulator/scenario edits; recorded CTest remains 232/232; KAUO `DATA_BLOCKED` |
+| Human asset action required | NO | Work continues with owned and permissively licensed assets; no purchase, login, or terms acceptance |
+| Goal 53 complete | NO | Visual and FPS gates remain open |
 
 ### Continuation — long-period concrete projection packaged spotcheck — 2026-11-16
 
