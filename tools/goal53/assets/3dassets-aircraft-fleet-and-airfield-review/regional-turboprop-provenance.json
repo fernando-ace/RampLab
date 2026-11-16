@@ -1,0 +1,45 @@
+{
+  "asset": "Regional Turboprop Airliner (Aircraft Fleet and Airfield)",
+  "publisher": "3DAssets.dev",
+  "source_pack": "Aircraft Fleet and Airfield",
+  "source_pack_url": "https://3dassets.dev/packs/aircraft-fleet-and-airfield",
+  "source_url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a",
+  "direct_download_url": "https://cdn.3dassets.dev/assets/32586/v1/model.glb",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "publisher_reported": {
+    "triangles": 76212,
+    "vertices": 156747,
+    "meshes": 32,
+    "materials": 10,
+    "textures": 0,
+    "size_m": [
+      27.161,
+      6.922,
+      26.899
+    ],
+    "animations": [
+      "door-open",
+      "door-close",
+      "prop-spin",
+      "aileron-roll",
+      "flap-tilt",
+      "elevator-tilt",
+      "rudder-steer",
+      "gear-open",
+      "gear-close",
+      "bay-open",
+      "bay-close"
+    ],
+    "ai_generated": true,
+    "ai_model": "claude-opus-5"
+  },
+  "downloaded_glb_sha256": "467237DE973CEC4862DCFE5DDC07A645E25B1A26D485CF7C6A8FBDE29D642F16",
+  "downloaded_glb_bytes": 3016632,
+  "review_image": "evidence/goal53/candidates/cc0-regional-turboprop-airliner-review.png",
+  "converter": "tools/goal53/convert_cc0_regional_turboprop_to_fbx.py",
+  "converter_output": "Intermediate/goal53-static-fbx/regional-turboprop-airliner.fbx",
+  "converter_output_sha256": "B70DC9E21D6130914F08A5E5FEECB632233B5E95C7D658FEDE93C2826DE7979A",
+  "runtime_status": "not_yet_imported"
+}
