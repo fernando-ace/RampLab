@@ -1,6 +1,26 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, and simulator-derived pavement footprints in the packaged synthetic Demo Airport. The latest full 12-view package run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. FPS samples are 38.0–44.4, below the unchanged 45 FPS requirement. The taxi view now captures simulator-authored pushback/taxi at simulation second 510 rather than a parked aircraft. Direct screenshot review still finds sparse composition, pavement grid boundaries, repeated generic aircraft, and simplified GSE. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and now a CC0 regional turboprop variant in the packaged synthetic Demo Airport. The latest full 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. FPS samples are 38.2–42.8, below the unchanged 45 FPS requirement. Direct screenshot review still finds sparse composition, disconnected pavement, repeated generic aircraft, and simplified GSE. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+
+
+### Continuation — CC0 regional turboprop integration and full packaged review — 2026-11-16
+
+A CC0 regional turboprop from 3DAssets.dev was added as a viewer-only fleet variant. The 3DAssets.dev listing declares CC0 1.0, no attribution requirement, and AI generation; the downloaded source GLB is retained with SHA-256 `467237DE973CEC4862DCFE5DDC07A645E25B1A26D485CF7C6A8FBDE29D642F16`. Its source listing, dimensions, publisher-reported geometry, Blender review, licensing, and conversion details are documented in `tools/goal53/assets/3dassets-aircraft-fleet-and-airfield-review/REGIONAL_TURBOPROP.md` and the adjacent provenance JSON. The reproducible Blender script flattens the animated hierarchy into a static FBX and generates two reduced LODs; the FBX imports through Unreal's static-mesh FBX route as `/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner` with 10 materials. This resolves the GLB skeletal-hierarchy mismatch for this aircraft representation.
+
+The viewer selects the model for stable synthetic Demo Airport aircraft id 1 (AX101). It does not introduce an aircraft-type field or movement logic: identity, position, heading, state, and movement still come from the C++ simulator snapshot. KAUO's model mapping is unchanged. The packaged Win64 Development build succeeded; its executable SHA-256 is recorded in `evidence/goal53/runtime/goal53-regional-turboprop-active-20261116-capture-index.json`. The evaluator checks all 12 actual packaged captures, image/log hashes, requested camera, live-state markers, and FPS/stall samples. All 12 are 1920×1200 with live state, and sampled frames over 500 ms are zero. The 17 FPS observations range from 38.2 to 42.8, so the 45 FPS gate still fails.
+
+Direct inspection confirms additional aircraft variety in the overview and active-service captures. The overview still has broad empty areas, disconnected apron/road segments, sparse airport structures, and repeated pavement patterns. The GSE close-up still shows simplified equipment, and fewer than three views meet the portfolio-quality bar. The airport-wide visual gate therefore remains failed. This iteration does not pass Goal 53 acceptance; no human asset action is required, no purchases or account terms were accepted, CesiumForUnreal 2.29.1 remains locally available under Apache-2.0, and KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 aircraft provenance and reproducible static FBX/LOD pipeline | PASS | Asset README, provenance JSON, converter, importer, import log |
+| Viewer-only variant in packaged overview, service, and taxi views | PASS | 12-view capture index and logs; AX101 variant marker |
+| Packaged 12-view resolution and live simulator-state capture | PASS | Evaluation JSON: 12/12 at 1920×1200 |
+| Sampled frames over 500 ms | PASS for captured samples | Evaluation JSON: zero |
+| 45 FPS requirement | FAIL | Evaluation JSON: 38.2–42.8 FPS |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Direct packaged screenshot review; evaluation JSON |
+| KAUO authority/data status | PRESERVED | Evaluation JSON: `DATA_BLOCKED`; viewer-only code path |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
 
 ### Continuation — distance-based broadleaf LOD import and packaged review — 2026-11-16
 

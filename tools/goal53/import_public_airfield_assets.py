@@ -9,6 +9,7 @@ items=[
  ('flightgear-gpl2-catering-truck','SM_GPL2CateringTruck','/Game/Goal53/GSE'),
  ('flightgear-gpl2-baggage-cart-train','SM_GPL2BaggageCartTrain','/Game/Goal53/GSE'),
  ('3dassets-narrow-body-twinjet-airliner','SM_CC0NarrowBodyAirliner','/Game/Goal53/Aircraft'),
+ ('regional-turboprop-airliner','SM_CC0RegionalTurbopropAirliner','/Game/Goal53/Aircraft'),
  ('amvlab-a320-with-cc0-gear','SM_AmvlabA320WithCC0Gear','/Game/Goal53/Aircraft'),
  ('aircraft-hangar-innerscene-cc0','SM_CC0AircraftHangar','/Game/Goal53/Environment'),
  ('innerscene-airport-terminal','SM_CC0AirportTerminal','/Game/Goal53/Environment'),
@@ -48,6 +49,7 @@ for source_name,asset_name,dest in items:
  lod_source=original_gse/'lods'/(source_name+'.fbx')
  source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
  if not source.is_file(): raise FileNotFoundError(str(source))
+ has_source_lods=is_original_gse and lod_source.is_file() or source_name=='regional-turboprop-airliner'
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
  options.set_editor_property('import_as_skeletal',False)
@@ -58,8 +60,8 @@ for source_name,asset_name,dest in items:
  mesh_data.set_editor_property('combine_meshes',True)
  mesh_data.set_editor_property('auto_generate_collision',False)
  mesh_data.set_editor_property('generate_lightmap_u_vs',True)
- if is_original_gse:
-  mesh_data.set_editor_property('import_mesh_lods',lod_source.is_file())
+ if has_source_lods:
+  mesh_data.set_editor_property('import_mesh_lods',True)
  task=unreal.AssetImportTask()
  task.set_editor_property('filename',str(source))
  task.set_editor_property('destination_path',dest)

@@ -1,0 +1,41 @@
+08:57:39 | INFO: Data are loaded, start creating Blender stuff
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_0
+08:57:39 | INFO: Blender create Mesh node aileron-right
+08:57:39 | INFO: Blender create Mesh node aileron-left
+08:57:39 | INFO: Blender create Mesh node flap-right
+08:57:39 | INFO: Blender create Mesh node flap-left
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_5
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_6
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_7
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_8
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_9
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_10
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_11
+08:57:39 | INFO: Blender create Mesh node rudder
+08:57:39 | INFO: Blender create Mesh node elevator
+08:57:39 | INFO: Blender create Mesh node prop-right
+08:57:39 | INFO: Blender create Mesh node prop-left
+08:57:39 | INFO: Blender create Mesh node gear-main-right/steel
+08:57:39 | INFO: Blender create Mesh node gear-main-right/alloy
+08:57:39 | INFO: Blender create Mesh node gear-main-right/dark
+08:57:39 | INFO: Blender create Mesh node bay-right
+08:57:39 | INFO: Blender create Mesh node gear-main-left/steel
+08:57:39 | INFO: Blender create Mesh node gear-main-left/alloy
+08:57:39 | INFO: Blender create Mesh node gear-main-left/dark
+08:57:39 | INFO: Blender create Mesh node bay-left
+08:57:39 | INFO: Blender create Mesh node gear-nose/steel
+08:57:39 | INFO: Blender create Mesh node gear-nose/alloy
+08:57:39 | INFO: Blender create Mesh node gear-nose/dark
+08:57:39 | INFO: Blender create Mesh node bay-nose
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_28
+08:57:39 | INFO: Blender create Mesh node regional-turboprop_29
+08:57:39 | INFO: Blender create Mesh node door-front
+08:57:39 | INFO: Blender create Mesh node door-rear
+08:57:39 | INFO: glTF import finished in 0.40s
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\regional-turboprop-airliner.fbx'
+export finished in 0.1652 sec.
+GOAL53_CC0_REGIONAL_TURBOPROP_FBX_EXPORTED path=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\Intermediate\goal53-static-fbx\regional-turboprop-airliner.fbx bytes=5879180 source_meshes=32 lods=[{'lod': 0, 'triangles': 76212}, {'lod': 1, 'target_triangle_ratio': 0.35, 'triangles': 26674}, {'lod': 2, 'target_triangle_ratio': 0.12, 'triangles': 9145}] materials=10 dimensions_blender_m=[27.160865783691406, 26.898822784423828, 6.922112703323364]
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

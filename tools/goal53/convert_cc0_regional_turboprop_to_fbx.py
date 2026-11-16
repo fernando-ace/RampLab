@@ -28,8 +28,31 @@ bpy.ops.object.join()
 aircraft = bpy.context.view_layer.objects.active
 aircraft.name = "SM_CC0RegionalTurbopropAirliner"
 
+lod_objects = [aircraft]
+lod_stats = [{"lod": 0, "triangles": sum(len(poly.vertices) - 2 for poly in aircraft.data.polygons)}]
+for lod_index, ratio in ((1, 0.35), (2, 0.12)):
+    lod = aircraft.copy()
+    lod.data = aircraft.data.copy()
+    lod.name = f"LOD{lod_index}_SM_CC0RegionalTurbopropAirliner"
+    aircraft.users_collection[0].objects.link(lod)
+    bpy.context.view_layer.objects.active = lod
+    lod.select_set(True)
+    modifier = lod.modifiers.new(f"LOD{lod_index} quadric reduction", "DECIMATE")
+    modifier.decimate_type = "COLLAPSE"
+    modifier.ratio = ratio
+    bpy.ops.object.modifier_apply(modifier=modifier.name)
+    lod_objects.append(lod)
+    lod_stats.append({
+        "lod": lod_index,
+        "target_triangle_ratio": ratio,
+        "triangles": sum(len(poly.vertices) - 2 for poly in lod.data.polygons),
+    })
+    bpy.ops.object.select_all(action="DESELECT")
+
 bpy.ops.object.select_all(action="DESELECT")
-aircraft.select_set(True)
+for lod in lod_objects:
+    lod.select_set(True)
+bpy.context.view_layer.objects.active = aircraft
 bpy.ops.export_scene.fbx(
     filepath=str(DESTINATION), use_selection=True, object_types={"MESH"},
     apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL",
@@ -48,6 +71,6 @@ dimensions = [
 print(
     "GOAL53_CC0_REGIONAL_TURBOPROP_FBX_EXPORTED "
     f"path={DESTINATION} bytes={DESTINATION.stat().st_size} "
-    f"source_meshes={len(meshes)} triangles={sum(len(poly.vertices)-2 for poly in aircraft.data.polygons)} "
+    f"source_meshes={len(meshes)} lods={lod_stats} "
     f"materials={len(aircraft.data.materials)} dimensions_blender_m={dimensions}"
 )

@@ -118,6 +118,8 @@ ARampLabWorldActor::ARampLabWorldActor()
     SphereMesh = Sphere.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner.SM_CC0NarrowBodyAirliner"));
     RegionalAircraftMesh = RegionalJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalTurboprop(TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner.SM_CC0RegionalTurbopropAirliner"));
+    RegionalTurbopropAircraftMesh = RegionalTurboprop.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> AmvlabA320(TEXT("/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.SM_AmvlabA320WithCC0Gear"));
     AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
@@ -380,17 +382,28 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         // Use one consistent narrow-body livery there instead of overriding
         // alternating imported meshes with the viewer's plain white fallback.
         // KAUO retains its existing model selection.
-        const bool bUseAmvlabVariant = AmvlabA320WithCc0GearMesh != nullptr
+        // Synthetic Demo Airport has no authoritative aircraft-type field.
+        // Give one stable ID a CC0 turboprop appearance as scenery variety;
+        // identity, position, heading, state, and movement still come only
+        // from the simulator snapshot.
+        const bool bUseRegionalTurboprop = bDemoAirport && RegionalTurbopropAircraftMesh != nullptr
+            && Aircraft.id.value() == 1U;
+        const bool bUseAmvlabVariant = !bUseRegionalTurboprop && AmvlabA320WithCc0GearMesh != nullptr
             && (bDemoAirport || Aircraft.id.value() % 2U == 0U);
-        const bool bHasRegionalModel = RegionalAircraftMesh != nullptr || bUseAmvlabVariant;
-        UStaticMesh* SelectedAircraftMesh = bUseAmvlabVariant
-            ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
+        UStaticMesh* SelectedAircraftMesh = bUseRegionalTurboprop
+            ? RegionalTurbopropAircraftMesh.Get()
+            : (bUseAmvlabVariant ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get());
+        const bool bHasRegionalModel = SelectedAircraftMesh != nullptr;
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
             bHasRegionalModel ? SelectedAircraftMesh : SphereMesh.Get());
         Actor->SetActorScale3D(bHasRegionalModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
         if (bHasRegionalModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
             Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        if (bUseRegionalTurboprop) {
+            UE_LOG(LogRampLab, Display, TEXT("Synthetic aircraft visual variant: id=%u flight=%s mesh=CC0RegionalTurboprop; simulator snapshot remains authoritative"),
+                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()));
+        }
         if (!bUseAmvlabVariant && bHasRegionalModel
             && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
             const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
