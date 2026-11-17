@@ -956,3 +956,22 @@ Direct review confirms the three cargo layouts now differ in the packaged Yard, 
 | Airport-wide, aircraft/GSE, and three-view visual gates | FAIL | Direct packaged image review; broad gaps and simplified fleet remain |
 | Simulator authority, zero spend, KAUO data boundary | PRESERVED | Static depot dressing only; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and performance acceptance gates remain unmet |
+
+### Continuation — simulator-mirrored baggage trailer variants — 2026-11-17
+
+The three cargo-layout trailer meshes introduced above are now selected for the three independently created baggage-cart mirror actors behind the simulator-driven baggage tractor. The actor transforms and yaw continue to be updated from the existing interpolated simulator snapshot. Mesh selection depends only on cart index; it adds no service dispatch, coupling, path, or movement authority to Unreal. Missing variant assets fall back to the existing trailer mesh. The C++ change compiled in a fresh Win64 Development package.
+
+The unchanged 12-view packaged reference suite is indexed at `evidence/goal53/runtime/goal53-moving-trailer-variants-full-capture-index.json`. It contains 12/12 1920×1200 screenshots with live simulator state. The Equipment Yard capture is at simulation second 80; its runtime log records the simulator dispatch of the BaggageUnload task to BaggageCart-1 immediately after the screenshot state marker. The packaged image shows the distinct trailer loads, but its composition and model scale still do not establish a production-quality GSE presentation. A supplementary normal-speed Follow Vehicle attempt produced an unusable, mostly empty frame due to the camera focus; it is excluded from acceptance evidence and is not used to claim service visibility.
+
+This package measured 29.2–38.5 FPS across reference views and 39.7–40.8 FPS in the warmed Overview samples, below the unchanged 45 FPS floor. All 20 sampled >500 ms frame counts were zero. Do not interpret that stall result as passing the FPS requirement. Direct review of the Overview and Equipment Yard images still finds sparse airport composition, broad unused ground, and simplified aircraft/GSE. The original Goal 52/53 visual bar and performance gate remain failed. Simulator authority, simulator regression scope, zero spend, Cesium availability, and KAUO `DATA_BLOCKED` remain unchanged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Three independently mirrored trailer actors select distinct project-owned meshes | PASS for viewer integration | `RampLabWorldActor.cpp`; packaged build |
+| Cart positions and headings remain snapshot-driven | PRESERVED | Existing simulator mirror/update path; no simulator/scenario changes |
+| Full reference suite packaged with live state | PASS for evidence acquisition | Moving-trailer-variants capture index; 12/12 views |
+| 45 FPS reference floor | FAIL | 29.2–38.5 FPS |
+| Separate warmed Overview floor | FAIL | 39.7–40.8 FPS |
+| Sampled frames over 500 ms | PASS for these samples | Zero across 20 observations |
+| Production GSE, airport-wide quality, and three-view portfolio bar | FAIL | Direct packaged Overview, Yard, and service-view review |
+| Goal 53 complete | NO | Original visual and runtime gates remain unmet |

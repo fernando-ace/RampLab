@@ -62,6 +62,9 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> FuelServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant1Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant2Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant3Mesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadOpenMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadClosedMaterial;

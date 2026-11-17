@@ -128,6 +128,15 @@ ARampLabWorldActor::ARampLabWorldActor()
     BaggageServiceVehicleMesh = BaggageTractor.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     BaggageCartMesh = BaggageCart.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1.SM_RampLabBaggageTrailer_Variant1"));
+    BaggageCartVariant1Mesh = BaggageCartVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2.SM_RampLabBaggageTrailer_Variant2"));
+    BaggageCartVariant2Mesh = BaggageCartVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.SM_RampLabBaggageTrailer_Variant3"));
+    BaggageCartVariant3Mesh = BaggageCartVariant3.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -539,10 +548,17 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             }
             VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
         }
-        if (!bFuel && BaggageCartMesh != nullptr) {
+        UStaticMesh* CartVariants[] = {
+            BaggageCartVariant1Mesh.Get(), BaggageCartVariant2Mesh.Get(), BaggageCartVariant3Mesh.Get()};
+        const bool bHasBaggageCartMesh = BaggageCartMesh != nullptr
+            || CartVariants[0] != nullptr || CartVariants[1] != nullptr || CartVariants[2] != nullptr;
+        if (!bFuel && bHasBaggageCartMesh) {
             TArray<AStaticMeshActor*> Carts;
             for (int32 CartIndex = 0; CartIndex < 3; ++CartIndex) {
-                auto* Cart = CreateMirrorActor(TEXT("BaggageCart"), Vehicle.id.value(), BaggageCartMesh);
+                UStaticMesh* CartMesh = CartVariants[CartIndex] != nullptr
+                    ? CartVariants[CartIndex] : BaggageCartMesh.Get();
+                if (CartMesh == nullptr) continue;
+                auto* Cart = CreateMirrorActor(TEXT("BaggageCart"), Vehicle.id.value(), CartMesh);
                 Cart->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                 Cart->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
                 Carts.Add(Cart);
@@ -1298,7 +1314,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
-        CameraFocus = ToWorld({0.0, 220.0}, 0.0f); CameraDistance = 102000.0f; CameraYaw = -36.0f; CameraPitch = -47.0f;
+        CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
