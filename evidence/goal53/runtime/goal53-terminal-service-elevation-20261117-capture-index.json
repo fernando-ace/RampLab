@@ -1,0 +1,77 @@
+{
+  "source_commit": "4976aaa8daccc4d302fa096ce154d67f6ddf7625",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer.exe",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366528512,
+      "sha256": "5BBEE1E1F293CA0E79FBD6F15EE769604051D116930D8D4C435C5E780D0211DA"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "7B677942A6EE3F12F341487237D782AD568BBFBEE3766F15DFE28B027524FB43"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 186796016,
+      "sha256": "25AEFFEA914CD5D768CB26E883E3D6AB12779A297223B1DAA9BE7C1765703634"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-service-elevation-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179884,
+      "sha256": "D0D6AC5A4C53FED7ADCB6DA88B34EB2BF004A39DA703C3B389F1560F9796C102"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-terminal-service-elevation-package.log",
+    "sha256": "A1E76FBD21A5E5521DA60662B0C7F23A567A35A04D6A675E004AD45B0D71A21D"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/goal53-terminal-service-elevation-20261117-airport-overview.png",
+      "image_sha256": "C0D0FAB093978EBF84FB79AAB48A98D726F67C73D0EC6C6CECDA2C1CEE974222",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-service-elevation-20261117-airport-overview.log",
+      "runtime_log_sha256": "0DC86CD45EA46E26F03092C22F9FADD3AF8B981B7EED2D4F501F7059E42DE6F5",
+      "fps_samples_observed": [
+        42.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "simulation_state_captured": true
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/goal53-terminal-service-elevation-20261117-cinematic-hero.png",
+      "image_sha256": "1F80D142F2C412EBD2F94596A171F284A40E4EF5BEB756E9E31FEDDBA131841A",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-service-elevation-20261117-cinematic-hero.log",
+      "runtime_log_sha256": "3FF346E1D246A327FF1DBB04694D8D802B41AEDD8C652E99202B8B87761E5886",
+      "fps_samples_observed": [
+        48.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "simulation_state_captured": true
+    }
+  ],
+  "summary": {
+    "targeted_visual_review_only": true,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  }
+}

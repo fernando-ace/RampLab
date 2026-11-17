@@ -2,35 +2,35 @@
   "asset": "SM_RampLabFboTerminal",
   "generator": "tools/goal53/generate_original_terminal.py",
   "file": "SM_RampLabFboTerminal.fbx",
-  "bytes": 371804,
-  "sha256": "ed71a2b13eae23aafd2291f0daf536313263be19287d9ce4878d46697a4afbf4",
+  "bytes": 576812,
+  "sha256": "87426d67707356b10ba2ff26bd5a8ec9fdf24cafccbc67e03744660b304eb101",
   "blender_version": "5.2.3 LTS",
   "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
   "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
-  "dimensions": "82 m facade length x 27 m depth including canopy x 12 m height",
+  "dimensions": "82 m facade length x 35.93 m overall depth including lounge and canopies x 10.5 m height",
   "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
   "lod_pipeline": {
     "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
     "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
-    "bytes": 766348,
-    "sha256": "fda70a99d5faa4f482b990ab8891fac3f9f538e4e326d146998ce87b7eeca9d2",
+    "bytes": 1203884,
+    "sha256": "e4b7a4654b108bf929a42d6a750706ddfe151ce57baa943111e5493868c5e7b5",
     "lods": [
       {
         "lod": 0,
-        "polygons": 10193,
-        "vertices": 11228
+        "polygons": 15863,
+        "vertices": 17108
       },
       {
         "lod": 1,
         "target_triangle_ratio": 0.55,
-        "polygons": 7109,
-        "vertices": 6468
+        "polygons": 11092,
+        "vertices": 9824
       },
       {
         "lod": 2,
         "target_triangle_ratio": 0.25,
-        "polygons": 3111,
-        "vertices": 3418
+        "polygons": 5093,
+        "vertices": 5085
       }
     ]
   },
@@ -38,12 +38,12 @@
   "unreal_import": {
     "asset": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
     "source": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
-    "source_sha256": "fda70a99d5faa4f482b990ab8891fac3f9f538e4e326d146998ce87b7eeca9d2",
+    "source_sha256": "e4b7a4654b108bf929a42d6a750706ddfe151ce57baa943111e5493868c5e7b5",
     "lod_count": 3,
-    "material_slots": 10,
+    "material_slots": 11,
     "bounds_extent_cm": [
-      4200.0,
-      1625.0,
+      4200,
+      1796.2500610351562,
       524.999982158195
     ]
   }

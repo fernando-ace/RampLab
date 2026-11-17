@@ -175,6 +175,49 @@ def build_terminal():
         add(box("High-level facade ventilation louver", (x, apron_y + 0.18, 7.6),
                 (0.92, 0.18, 0.16), M["metal"], 0.025))
 
+    # The landside/service elevation is visible from the fixed Cinematic view.
+    # Give it the same architectural care as the apron front: a continuous
+    # clerestory ribbon, articulated loading bays, weather canopies, and light.
+    rear_y = -depth * 0.5
+    add(box("Landside clerestory glazing", (0.0, rear_y - 0.12, 6.45),
+            (62.0, 0.18, 1.35), M["glass_light"], 0.025))
+    for index in range(22):
+        x = -30.0 + index * (60.0 / 21.0)
+        add(box("Landside clerestory mullion", (x, rear_y - 0.26, 6.45),
+                (0.10, 0.16, 1.42), M["metal"], 0.018))
+    for z in (5.72, 7.16):
+        add(box("Landside clerestory transom", (0.0, rear_y - 0.26, z),
+                (62.2, 0.16, 0.10), M["metal"], 0.018))
+
+    for door_index, x in enumerate((-27.0, -14.0, 12.0, 27.0)):
+        # Distinct framed sectional doors read as genuine service openings at
+        # ground level without adding operational access or collision logic.
+        add(box(f"Landside service door {door_index + 1} leaf", (x, rear_y - 0.20, 3.10),
+                (6.4, 0.18, 4.35), M["stone"], 0.035))
+        for side in (-1.0, 1.0):
+            add(box(f"Landside service door {door_index + 1} jamb", (x + side * 3.35, rear_y - 0.34, 3.12),
+                    (0.24, 0.22, 4.72), M["metal"], 0.025))
+        add(box(f"Landside service door {door_index + 1} head", (x, rear_y - 0.34, 5.50),
+                (6.94, 0.22, 0.24), M["metal"], 0.025))
+        for rib in range(8):
+            z = 1.18 + rib * 0.52
+            add(box(f"Landside sectional door {door_index + 1} rib {rib + 1}",
+                    (x, rear_y - 0.33, z), (6.15, 0.08, 0.055), M["roof"], 0.012))
+        canopy_y = rear_y - 2.35
+        add(box(f"Landside dock canopy {door_index + 1}", (x, canopy_y, 5.76),
+                (8.8, 4.15, 0.22), M["metal"], 0.06))
+        for side in (-1.0, 1.0):
+            add(box(f"Landside canopy post {door_index + 1} {int(side)}",
+                    (x + side * 3.8, canopy_y - 1.45, 2.92),
+                    (0.16, 0.16, 5.7), M["metal"], 0.025))
+        add(box(f"Landside dock light {door_index + 1}", (x, rear_y - 0.48, 5.84),
+                (0.46, 0.12, 0.12), M["safety"], 0.035))
+
+    for index in range(16):
+        x = -36.0 + index * 4.8
+        add(box("Landside rainscreen reveal", (x, rear_y - 0.075, 4.95),
+                (0.055, 0.08, 1.45), M["stone"], 0.008))
+
     # Repeated but restrained facade joints, roof drainage, and rooftop plant.
     for i in range(21):
         x = -40.0 + i * 4.0
@@ -298,7 +341,7 @@ manifest = {
     "blender_version": bpy.app.version_string,
     "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
     "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
-    "dimensions": "82 m facade length x 27 m depth including canopy x 12 m height",
+    "dimensions": "82 m facade length x 35.93 m overall depth including lounge and canopies x 10.5 m height",
     "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
     "lod_pipeline": {
         "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",

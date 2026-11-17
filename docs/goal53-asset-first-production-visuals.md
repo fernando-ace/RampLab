@@ -911,3 +911,24 @@ The packaged image shows the tire assemblies below the cart bodies and preserves
 | Airport-wide production quality and three-view portfolio | FAIL | Direct review of packaged Equipment Yard capture |
 | Simulator authority, KAUO boundary, and zero spend | PRESERVED | Presentation-only mesh change; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and full runtime gates remain open |
+
+### Continuation — detail the terminal service elevation — 2026-11-17
+
+The fixed Cinematic view exposed the service-side terminal wall as an uninterrupted dark slab. I extended the original Blender generator with a glazed clerestory, four framed sectional service doors with horizontal ribs, separate dock canopies and supports, dock lights, and rainscreen reveals. The mesh remains wholly project-authored and collisionless. Its placement still comes only from the existing synthetic terminal support area; no airport geometry, camera preset, simulator behavior, or KAUO data changed. The FBX static-mesh import succeeded with three LODs and 11 material slots. The updated generator, source and LOD FBXs, preview, import result, and dimensions are documented in `tools/goal53/assets/original-structures/terminal-provenance.json`.
+
+I built and captured the actual packaged Win64 Development runtime using the committed Airport Overview preset (`distance_cm=102000`, yaw `-36`, pitch `-47`); the pre-existing local camera edit was restored byte-for-byte after the build. Targeted Overview and Cinematic evidence is indexed at `goal53-terminal-service-elevation-20261117-capture-index.json`. The full unchanged 12-view suite is indexed at `goal53-terminal-service-elevation-full-capture-index.json`. All 12 references are 1920 × 1200 and have live simulator state. Reference FPS samples range from 38.0 to 52.0, so the strict per-sample 45 FPS gate fails; the warmed Overview samples are 47.3–48.8 and pass. All 19 sampled >500 ms counts are zero.
+
+Direct review of the packaged Cinematic capture shows the newly modeled doors, clerestory, dock canopies, and lighting in the formerly blank elevation. The fixed airport Overview remains mostly green gaps, isolated broad apron, and small facilities. This is a visible improvement to one architectural view, not a pass of the airport-wide or three-view portfolio gates. Existing aircraft and GSE visual deficiencies remain. CesiumForUnreal is already present and enabled in this checkout, and the CC0 aircraft FBX static-mesh adapter is retained; neither is a blocker to this visual change.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original terminal service elevation and reproducible three-LOD FBX pipeline | PASS | `generate_original_terminal.py`; `terminal-provenance.json` |
+| Unreal static import | PASS | Import log; three LODs, 11 material slots |
+| Fixed-view packaged captures and full 12-view evidence acquisition | PASS | Targeted and full capture indexes; live state in all references |
+| Strict 45 FPS reference gate | FAIL | 38.0–52.0 FPS across unchanged reference samples |
+| Separate warmed Overview FPS gate | PASS | 47.3–48.8 FPS |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across 12 views and warmed Overview |
+| Terminal service-side facade | IMPROVED | Actual packaged Cinematic image |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Overview still sparse; aircraft and GSE remain below the original bar |
+| Simulator authority, KAUO state, and zero spend | PRESERVED | Static synthetic scenery only; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and strict performance gates remain open |
