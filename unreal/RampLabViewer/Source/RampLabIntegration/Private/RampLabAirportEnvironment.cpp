@@ -1804,6 +1804,15 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
     Mesh->SetupAttachment(SceneRoot);
     Mesh->SetStaticMesh(Asset);
+    // The equipment-yard close view otherwise drops the project-owned tractor,
+    // cart and loader details to the 10% LOD. These meshes form one small,
+    // fixed scenery cluster; keep their source LOD in view at every camera so
+    // the operator station, tires, curtain ribs and conveyor read correctly.
+    if (Name.StartsWith(TEXT("DemoRampLabParkedBaggageTractor"))
+        || Name.StartsWith(TEXT("DemoRampLabParkedBaggageTrailer"))
+        || Name.StartsWith(TEXT("DemoRampLabParkedPushbackTractor"))
+        || Name.StartsWith(TEXT("DemoRampLabParkedBeltLoader")))
+        Mesh->SetForcedLodModel(1);
     Mesh->SetMobility(EComponentMobility::Static);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);

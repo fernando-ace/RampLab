@@ -1,0 +1,42 @@
+{
+  "base_commit": "9ee188b",
+  "working_tree_build_note": "The package includes the viewer-side forced LOD0 setting for project-owned static GSE in the equipment-yard display.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\unreal\\RampLabViewer\\Intermediate\\goal53-gse-lod0-package\\Windows\\RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "build_logs": {
+    "goal53-gse-lod0-editor-build.log": {
+      "path": "evidence/goal53/runtime/goal53-gse-lod0-editor-build.log",
+      "sha256": "A20C37901EA30C08081E5DE4C637FEFA87F5B04CD1D6F729252F1F7A856C154B"
+    },
+    "goal53-gse-lod0-game-build.log": {
+      "path": "evidence/goal53/runtime/goal53-gse-lod0-game-build.log",
+      "sha256": "88765EC421E1EDF0BFB6D6C514991ED059CDF9F6DB5896AD0DBE46F5D96DF8E3"
+    },
+    "goal53-gse-lod0-package.log": {
+      "path": "evidence/goal53/runtime/goal53-gse-lod0-package.log",
+      "sha256": "62E7115A8D26DCE9D136B75C5E2BAE16E258A30E2405E04C2242A7F97A751DD9"
+    }
+  },
+  "view": {
+    "id": "gse-focused",
+    "camera": "Equipment Yard",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "9ee188b",
+    "image": "evidence/goal53/after/goal53-gse-lod0-20261117-gse-focused.png",
+    "image_sha256": "D4F22B57E0C45956168DEBEAD51E94F581C0B8A169E708F2256A28F2C0580C7B",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-lod0-20261117-gse-focused.log",
+    "runtime_log_sha256": "F83E938AAFD84781958B830ECE01958352554633AAA0A836606D0FF13316FD2F",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      48.8
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "visual_gate_passed": false,
+  "full_suite_evaluated": false
+}

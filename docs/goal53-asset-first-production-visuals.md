@@ -686,3 +686,19 @@ The Editor and Game targets compiled and BuildCookRun produced a fresh Win64 Dev
 | Complete 12-view package gate | NOT EVALUATED in this iteration | Full-suite evidence from the previous iteration remains in force |
 | Simulator authority and KAUO boundary | PASS | Viewer-only synthetic decoration; KAUO remains `DATA_BLOCKED` |
 | Goal 53 complete | NO | Visual and performance gates remain open |
+
+### Continuation — preserve source-detail GSE in the packaged equipment-yard view — 2026-11-17
+
+The original project-owned tractor, trailer, pushback tractor, and belt-loader meshes already contain detailed LOD0 geometry, but the packaged Equipment Yard view selected their 10% LOD2 meshes. The viewer's static scenery adapter now forces LOD0 for only those fixed, project-owned equipment-yard meshes. No simulator-controlled actor, movement, or authority path changed. The Editor and Game targets compiled; BuildCookRun produced a fresh Win64 Development package; the actual packaged Equipment Yard capture is 1920 × 1200 with live simulation state. The screenshot shows loaded bags in the curtainside carts and finer body, wheel and cabin detail. Its one FPS observation was 48.8 and sampled >500 ms frames were zero. This one-view spotcheck does not establish the original warmed-view performance gate. Direct inspection still finds the equipment small in frame, dark depot wall, hard shadow, and largely empty yard; the production GSE visual gate remains failed.
+
+Full package, build and runtime hashes are in `evidence/goal53/runtime/goal53-gse-lod0-capture-index.json`; the capture and raw log use the `goal53-gse-lod0-20261117` prefix.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| LOD0 source detail rendered for static synthetic GSE | PASS | Packaged Equipment Yard screenshot |
+| Packaged 1920 × 1200 view with live state | PASS | Capture index and runtime log |
+| >500 ms frame samples | PASS | Zero in targeted capture |
+| 45 FPS warmed-view requirement | NOT EVALUATED by one-view spotcheck | Prior full-suite and warmed-view results remain in force |
+| GSE close-view production gate | FAIL | Scale and yard context remain below bar |
+| Simulator authority and KAUO boundary | PRESERVED | Fixed viewer scenery only; KAUO remains `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original full-suite visual and performance gates remain open |
