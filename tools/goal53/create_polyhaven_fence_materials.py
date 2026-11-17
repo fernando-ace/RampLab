@@ -17,6 +17,7 @@ TEXTURE_NAMES = {
     "normal": "modular_chainlink_fence_wire_nor_gl_1k",
     "arm": "modular_chainlink_fence_wire_arm_1k",
 }
+BASE_COLOR_LIFT = 1.8
 
 
 def require_asset(path):
@@ -40,7 +41,12 @@ textures = {key: require_asset(f"{TEXTURE_ROOT}/{name}")
 textures["normal"].set_editor_property(
     "compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
 textures["normal"].set_editor_property("srgb", False)
+textures["arm"].set_editor_property(
+    "compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
 textures["arm"].set_editor_property("srgb", False)
+for texture_name in (TEXTURE_NAMES["normal"], TEXTURE_NAMES["arm"]):
+    if not unreal.EditorAssetLibrary.save_asset(f"{TEXTURE_ROOT}/{texture_name}", only_if_is_dirty=False):
+        raise RuntimeError(f"Unable to save packed/non-color texture settings: {texture_name}")
 
 if unreal.EditorAssetLibrary.does_asset_exist(MATERIAL_PATH):
     if not unreal.EditorAssetLibrary.delete_asset(MATERIAL_PATH):
@@ -53,6 +59,7 @@ if material is None:
 material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
 material.set_editor_property("two_sided", True)
 material.set_editor_property("opacity_mask_clip_value", 0.08)
+material.set_editor_property("used_with_instanced_static_meshes", True)
 
 editing = unreal.MaterialEditingLibrary
 
@@ -69,8 +76,17 @@ albedo = expression(unreal.MaterialExpressionTextureSampleParameter2D, -650, 0)
 albedo.set_editor_property("parameter_name", "FenceWireAlbedo")
 albedo.set_editor_property("texture", textures["albedo"])
 editing.connect_material_expressions(uv, "", albedo, "Coordinates")
-editing.connect_material_property(albedo, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
 editing.connect_material_property(albedo, "G", unreal.MaterialProperty.MP_OPACITY_MASK)
+
+# The source's dark galvanized albedo reads nearly black under the synthetic
+# airport's neutral, low-reflection lighting. Lift only the wire base color so
+# the physical mask stays unchanged and the fence remains visible in context.
+lift = expression(unreal.MaterialExpressionConstant, -420, -80)
+lift.set_editor_property("r", BASE_COLOR_LIFT)
+boosted_albedo = expression(unreal.MaterialExpressionMultiply, -180, 0)
+editing.connect_material_expressions(albedo, "RGB", boosted_albedo, "A")
+editing.connect_material_expressions(lift, "", boosted_albedo, "B")
+editing.connect_material_property(boosted_albedo, "", unreal.MaterialProperty.MP_BASE_COLOR)
 
 normal = expression(unreal.MaterialExpressionTextureSampleParameter2D, -650, 280)
 normal.set_editor_property("parameter_name", "FenceWireNormal")
@@ -82,6 +98,7 @@ editing.connect_material_property(normal, "RGB", unreal.MaterialProperty.MP_NORM
 arm = expression(unreal.MaterialExpressionTextureSampleParameter2D, -650, 560)
 arm.set_editor_property("parameter_name", "FenceWireAO_Roughness_Metallic")
 arm.set_editor_property("texture", textures["arm"])
+arm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
 editing.connect_material_expressions(uv, "", arm, "Coordinates")
 editing.connect_material_property(arm, "G", unreal.MaterialProperty.MP_ROUGHNESS)
 editing.connect_material_property(arm, "B", unreal.MaterialProperty.MP_METALLIC)
@@ -113,10 +130,13 @@ record = {
     "license": "Poly Haven CC0 1.0",
     "wire_albedo": TEXTURE_NAMES["albedo"],
     "wire_mask_channel": "green channel of CC0 wire diffuse texture; masked blend, clip 0.08",
+    "wire_base_color_lift": BASE_COLOR_LIFT,
+    "wire_base_color_lift_rationale": "Raises the dark galvanized source albedo for legibility in the synthetic airport's low-reflection lighting; does not change opacity mask, geometry, or material roughness/metalness maps.",
     "normal": TEXTURE_NAMES["normal"],
     "arm": TEXTURE_NAMES["arm"],
     "blend_mode": "masked",
     "two_sided": True,
+    "used_with_instanced_static_meshes": True,
     "material_compile_errors": [],
 }
 manifest_path = Path(unreal.Paths.project_dir()).resolve().parents[1] / (

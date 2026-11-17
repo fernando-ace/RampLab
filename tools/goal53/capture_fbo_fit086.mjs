@@ -7,10 +7,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const packageExe = path.join(root, 'unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe');
+const packageExe = process.env.RAMPLAB_GOAL53_PACKAGE
+  ? path.resolve(root, process.env.RAMPLAB_GOAL53_PACKAGE)
+  : path.join(root, 'unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe');
 const game = path.join(path.dirname(packageExe), 'RampLabViewer/Binaries/Win64/RampLabViewer.exe');
 const fullSuite = process.argv.includes('--full');
-const label = fullSuite ? 'goal53-fbo-fit086-full-20261117' : 'goal53-fbo-fit086-20261117';
+const stem = process.env.RAMPLAB_GOAL53_CAPTURE_STEM ?? 'goal53-fbo-fit086';
+const label = fullSuite ? `${stem}-full-20261117` : `${stem}-20261117`;
 const imageDir = path.join(root, 'evidence/goal53/after');
 const logDir = path.join(root, 'evidence/goal53/runtime');
 const sha = async (file) => createHash('sha256').update(await readFile(file)).digest('hex').toUpperCase();
@@ -90,7 +93,9 @@ const warm = fullSuite ? await capture('warmed30-airport-overview', 'Airport Ove
 const gameBinary = game;
 const packageRoot = path.dirname(path.dirname(path.dirname(gameBinary)));
 const packageFiles = [packageExe, gameBinary, ...['RampLabViewer-Windows.pak', 'RampLabViewer-Windows.ucas', 'RampLabViewer-Windows.utoc'].map(name => path.join(packageRoot, 'Content/Paks', name))];
-const buildLog = path.join(logDir, 'goal53-fbo-fit086-package.log');
+const buildLog = process.env.RAMPLAB_GOAL53_BUILD_LOG
+  ? path.resolve(root, process.env.RAMPLAB_GOAL53_BUILD_LOG)
+  : path.join(logDir, 'goal53-fbo-fit086-package.log');
 const record = {
   source_commit: sourceCommit,
   working_tree_build: true,
@@ -118,8 +123,9 @@ const record = {
     kauo_status: 'DATA_BLOCKED', zero_spend: true, visual_review_required: true,
   },
 };
-const index = path.join(logDir, fullSuite ? 'goal53-fbo-fit086-full-capture-index.json'
-  : 'goal53-fbo-fit086-capture-index.json');
+const index = process.env.RAMPLAB_GOAL53_CAPTURE_INDEX
+  ? path.resolve(root, process.env.RAMPLAB_GOAL53_CAPTURE_INDEX)
+  : path.join(logDir, fullSuite ? `${stem}-full-capture-index.json` : `${stem}-capture-index.json`);
 await writeFile(index, `${JSON.stringify(record, null, 2)}\n`, 'utf8');
 console.log(JSON.stringify(record.summary, null, 2));
 console.log(index);

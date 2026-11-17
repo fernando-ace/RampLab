@@ -1,0 +1,97 @@
+{
+  "source_commit": "a4cef16a0e99cc27c18877ec013850f84b81da7f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer.exe",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366528512,
+      "sha256": "74D978754991E2B3C38A38343E4C47F0190136F155F3CCD78E31152E48FA182F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "052F561105B937B00A4B3F67BBA1DC4B4D6CC0220E1E3021A9EC4303DD6E7AEB"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 186513392,
+      "sha256": "9E112914E6A036F646563F5D7927D7F925725614A904592BAC5371695F10DC1E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179656,
+      "sha256": "7629F58CC7AC861D8DDA654555953707DD6ADECC9063EC552E83EDC1A6ABAC09"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fence-lift086-saved-package.log",
+    "sha256": "72EE80879E6AF831D002E5B35F37F2F8C2963DB37C58CD4BA7B9536A84A44623"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fence-lift086-saved-20261117-airport-overview.png",
+      "image_sha256": "7D04C08BEC6A5A8DDAE3CA52C6FEC0D113C499C098C994C94EF5416C532BBA83",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fence-lift086-saved-20261117-airport-overview.log",
+      "runtime_log_sha256": "AC537E8071414383542148C469001ABF41BA56587845B362BF0202713ED1B4A4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fence-lift086-saved-20261117-gse-focused.png",
+      "image_sha256": "C5035B55C0D2F3072FCA5A4A0F2AEF08C0E30E43EDE13009C2B6A727AC07F58C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fence-lift086-saved-20261117-gse-focused.log",
+      "runtime_log_sha256": "BDBA9A38F12094AB78C51381FEB982C4CCDC14A470A9A6FF224765A12E2947C9",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "summary": {
+    "required_views": 2,
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_samples": [
+      44.1,
+      46.8
+    ],
+    "reference_fps_min": 44.1,
+    "reference_fps_max": 46.8,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [],
+    "warmed_overview_fps_gate_passed": false,
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "visual_review_required": true
+  }
+}

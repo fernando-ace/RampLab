@@ -56,10 +56,13 @@
     "license": "Poly Haven CC0 1.0",
     "wire_albedo": "modular_chainlink_fence_wire_diff_1k",
     "wire_mask_channel": "green channel of CC0 wire diffuse texture; masked blend, clip 0.08",
+    "wire_base_color_lift": 1.8,
+    "wire_base_color_lift_rationale": "Raises the dark galvanized source albedo for legibility in the synthetic airport's low-reflection lighting; does not change opacity mask, geometry, or material roughness/metalness maps.",
     "normal": "modular_chainlink_fence_wire_nor_gl_1k",
     "arm": "modular_chainlink_fence_wire_arm_1k",
     "blend_mode": "masked",
     "two_sided": true,
+    "used_with_instanced_static_meshes": true,
     "material_compile_errors": []
   }
 }

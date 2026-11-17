@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run is `evidence/goal53/runtime/goal53-fbo-fit086-full-capture-index.json`: all views contain live simulator state at 1920×1200 and all sampled >500 ms stall counts are zero. Its 17 reference FPS samples range from 41.2–50.8, failing the unchanged 45 FPS requirement; the separate warmed overview ranges from 44.2–47.2 FPS and also fails. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. The enlarged authored FBO reads larger in the fixed overview, but does not resolve those broad deficiencies. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run is `evidence/goal53/runtime/goal53-fence-lift086-saved-full-capture-index.json`: all views contain live simulator state at 1920×1200 and all sampled >500 ms stall counts are zero. Its 15 reference FPS samples range from 37.2–52.0, failing the unchanged 45 FPS requirement; the separate warmed overview passes at 45.0–46.0 FPS. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. The enlarged authored FBO reads larger, and the corrected CC0 fence now renders transparently, but those improvements do not resolve the broad deficiencies. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -825,6 +825,24 @@ The full package suite contains all 12 unchanged 1920 × 1200 reference views wi
 | Airport-wide production visual and three-view portfolio gates | FAIL | Direct review: sparse overview, disconnected apron, dense/dark fence, weak service/taxi readability |
 | Simulator authority and KAUO state | PRESERVED | Presentation-only scale; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Continuation — correct the CC0 chain-link material cook and yard appearance — 2026-11-17
+
+The initial packaged fence still appeared as an opaque black wall. Inspection of the packaged cook identified that the fence wire material had no valid cooked shader: its packed AO/roughness/metal texture was sampled with an incompatible color sampler, its non-color compression setting was not saved, and the material was not flagged for instanced-static-mesh usage. The repeatable generator `tools/goal53/create_polyhaven_fence_materials.py` now imports and saves the packed texture as masks, uses a matching mask sampler, declares instanced-mesh usage, and lifts the dark CC0 wire albedo by 1.8 for legibility under the synthetic scene's low-reflection lighting. Opacity, mesh, roughness and metallic source data, and the 150-panel placement remain unchanged. The Unreal Python commandlet compiled the material without reported errors; the fresh Win64 package cook contains no material-fallback warning.
+
+Direct review of the actual packaged Yard capture now shows grass through the chain-link and the fence wire/posts as a visible mesh. The 12-view packaged run is indexed at `evidence/goal53/runtime/goal53-fence-lift086-saved-full-capture-index.json`; every unchanged view is 1920×1200 with live simulator state. It records zero sampled >500 ms stalls. The 15 reference FPS samples range from 37.2–52.0, failing the strict per-view 45 FPS floor. A separate warmed Overview passes at 45.0–46.0 FPS. The full package still fails the airport-wide visual and three-portfolio-view gates: wide views retain broad empty synthetic terrain and disconnected apron areas, while the aircraft and service interactions remain weak at fixed reference distances. This material correction improves the Yard view, but does not satisfy Goal 53.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 wire/post material shader valid for packaged PCD3D_SM5 and instanced mesh | PASS | Material commandlet log and cook log without fence material fallback warning |
+| Chain-link transparency and Yard legibility | IMPROVED | Actual packaged Equipment Yard screenshot |
+| Packaged 12-view live-state capture | PASS | 12/12 at 1920×1200, current full capture index |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across 12 views and warmed Overview |
+| Strict 45 FPS reference floor | FAIL | 15 samples, 37.2–52.0 FPS |
+| Separate warmed Overview floor | PASS | 45.0–46.0 FPS |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Sparse overview and disconnected apron persist; packaged service/aircraft views remain below bar |
+| Simulator authority and KAUO state | PRESERVED | No simulator/scenario changes; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and strict reference FPS gates remain open |
 
 ### Continuation — stronger project-authored apron macro variation — 2026-11-17
 
