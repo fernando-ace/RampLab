@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "goal": "RampLab Goal 53 asset-first production visual overhaul",
-  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES",
+  "status": "INCOMPLETE_VISUAL_GATE",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "packaged working tree based on fb5865050bfdf5aa6ad8e0eccf7c7b6364f81b68; hangar integration was uncommitted at capture time",
-  "latest_asset_search": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
+  "latest_packaged_evaluation_commit": "working-tree build based on 6360d28145f33f0615ced7bf8a4d01ce827ab031; follow-vehicle-only viewer adapter",
+  "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
     "source_license": "CC-BY-4.0",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The project-owned original GSE pipeline and custom three-LOD hangar are generated, imported, and available in a packaged runtime without human asset installation. The 12-view packaged suite contains live simulator state and no sampled frames over 500 ms, but sampled FPS is 25.1-42.4, below the unchanged 45 FPS requirement. The airport overview remains mostly empty apron and repeated trees, while aircraft and GSE remain below the production visual bar. Continue airport-wide authored dressing, aircraft/GSE presentation, materials, and performance iteration.",
+    "reason": "The packaged 12-view suite from the current viewer working tree passes 47.3-64.8 FPS, warmed Overview 60.4-60.9 FPS, 1920x1200 captures, and zero sampled frames over 500 ms. Serial CTest passes 232/232. Direct review still finds the overview sparse, pavement overly broad, aircraft generic, and GSE stylized; the production visual and portfolio gates fail. No human asset action is required to continue.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-original-hangar-evaluation.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -1089,27 +1089,37 @@
       "frames_over_500ms": 0
     },
     "inherited_evidence_is_not_goal53_after_proof": true,
-    "minimum_sampled_fps": 44.9,
-    "maximum_sampled_fps": 49.9,
+    "minimum_sampled_fps": 47.3,
+    "maximum_sampled_fps": 64.8,
     "frames_over_500ms": 0,
     "capture_resolution_requested": "1920x1200",
-    "capture_resolution_observed": "1280x800",
+    "capture_resolution_observed": "1920x1200",
     "goal53_packaged_runtime": "SUCCEEDED",
     "after_screenshots": [
-      "evidence/goal53/after/goal53-05c24d2-airport-overview.png",
-      "evidence/goal53/after/goal53-05c24d2-apron-operation.png",
-      "evidence/goal53/after/goal53-05c24d2-active-aircraft-service.png",
-      "evidence/goal53/after/goal53-05c24d2-taxi-operation.png",
-      "evidence/goal53/after/goal53-05c24d2-runway-environment.png",
-      "evidence/goal53/after/goal53-05c24d2-low-angle-aircraft.png",
-      "evidence/goal53/after/goal53-05c24d2-gse-focused.png",
-      "evidence/goal53/after/goal53-05c24d2-cinematic-hero.png",
-      "evidence/goal53/after/goal53-05c24d2-debug-mode-proof.png",
-      "evidence/goal53/after/goal53-05c24d2-presentation-mode-proof.png"
+      "evidence/goal53/after/goal53-follow-override-full-20261118-airport-overview.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-apron-operation.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-taxi-operation.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-runway-environment.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-low-angle-aircraft.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-focused.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-fuel-truck-active.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-fuel-truck-follow-side.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-cinematic-hero.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-debug-mode-proof.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-presentation-mode-proof.png"
     ],
     "seed50_deterministic": true,
     "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
-    "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6"
+    "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
+    "latest_full_suite_index": "evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json",
+    "latest_warmed_overview_fps": [
+      60.4,
+      60.8,
+      60.9,
+      60.8
+    ],
+    "simulator_regression": "232/232 passed serially in Release, 98.60 seconds"
   },
   "unreal_builds": {
     "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",
@@ -1151,7 +1161,7 @@
   },
   "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
   "minimum_human_action": null,
-  "resume": "Goal 53 can resume immediately in this same worktree once the licensed asset set is available; screenshot quality and the remaining packaged acceptance gate must still pass.",
+  "resume": "Goal 53 remains active in this worktree and can continue immediately; no human asset, account, or installation action is required. The visual gate and portfolio bar still need to pass.",
   "procedural_concrete": {
     "source": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
     "provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
@@ -1178,5 +1188,6 @@
     "evaluation": "evidence/goal53/runtime/goal53-original-hangar-evaluation.json",
     "visual_gate": "FAIL",
     "performance_gate": "FAIL"
-  }
+  },
+  "focused_followup_candidate_disposition": "The only new focused baggage-tug listing was rejected: explicitly low-poly 1,268 triangles and model-file redistribution restriction; no download. No human asset action is required."
 }

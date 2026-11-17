@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged suite: `evidence/goal53/runtime/goal53-belt-loader-full-capture-index.json` (12/12 baseline views, 1920×1200, live simulator state; reference FPS 45.7–62.0; warmed Overview 53.8–56.9 FPS; zero sampled frames over 500 ms). Runtime and performance gates pass for this package. The new original belt-loader model imports with three LODs and project PBR materials, but the fixed Equipment Yard view remains too sparse and distant to establish a portfolio-quality GSE shot; aircraft and the broader airport remain below the original visual bar. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest unchanged 12-view packaged suite: `evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json` (12/12 baseline views, 1920×1200, live simulator state; reference FPS 47.3–64.8; warmed Overview 60.4–60.9 FPS; zero sampled frames over 500 ms). The simulator regression is 232/232 and Editor/Game/package builds succeed. An opt-in viewer-only vehicle-ID and follow-distance override now captures the baggage tractor/train during AX101 baggage service; it preserves the default camera and simulator authority. Direct image review still fails the visual gate: the wide airport remains sparse, while the tractor and carts still read stylized at the active-service and yard distances. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -1136,6 +1136,7 @@ Direct review of the packaged Airport Overview, Equipment Yard, and Ramp Level v
 | Airport-wide production visual / three-view portfolio gates | FAIL | Direct review: sparse overview, weak aircraft and GSE |
 | Simulator authority and KAUO status | PRESERVED | No sim/scenario change; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
 ### Continuation — detailed original belt-loader mesh and packaged runtime — 2026-11-18
 
 Expanded the project-owned belt-loader source from a minimal outline into a mechanically legible static airport asset: a formed power pod, close-fitting wheel arches and hubs, paired scissor arms and stabilizers, pinned joints, hydraulic cylinders/rods/hoses, guarded belt channels, twelve raised cleats, fifteen return rollers, intake tray, work platform and rails, operator controls including an emergency stop, warning beacon, work lamps, and tow eye. No branding or third-party geometry was used. The reproducible source is in `tools/goal53/generate_original_gse.py`; `GOAL53_REBUILD_ONLY=loader` regenerates the FBX without rendering a preview. Blender 5.2.3 produced LOD0/1/2 with 7,742/2,934/840 polygons; hashes are recorded in the provenance and LOD manifests.
@@ -1153,4 +1154,27 @@ Direct review of the packaged Equipment Yard view still does not show the loader
 | Sampled frames over 500 ms | PASS for captured samples | Zero across indexed logs |
 | Airport-wide visual / GSE / three-view portfolio gates | FAIL | Yard asset remains too small at fixed view; sparse overview and weak aircraft/GSE remain |
 | Simulator authority and KAUO status | PRESERVED | No simulator/scenario changes; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+
+### Continuation — opt-in baggage-service follow view and packaged regression — 2026-11-17
+
+Added two command-line-only controls for the existing `Follow Vehicle` camera: `RampLabFollowVehicleId` selects a snapshot vehicle for viewing, and `RampLabFollowVehicleDistanceCm` optionally tightens the framing. Both default to no override, preserving the existing camera target and distance. When an explicit vehicle is selected, active service context is still derived from the simulator snapshot. No simulator command, decision, position, service state, scenario, or airport geometry is changed.
+
+A fresh Win64 Development package built with CesiumForUnreal 2.29.1 present. A 1920×1200 packaged-runtime capture at simulation second 142 records vehicle 2 during AX101 `BaggageUnload`; the tractor and all three attached trailers are in frame beside the aircraft. The image demonstrates the viewer adapter and live simulator snapshot, not production visual acceptance. The GSE still looks stylized, and the airport scene and close-up do not meet the original portfolio bar. The capture record and hashes are in `evidence/goal53/runtime/goal53-baggage-follow-close-active.json` and the adjacent runtime log.
+
+The unchanged 12-view packaged suite was rerun from this build. All 12 views are 1920×1200 and contain simulator state; reference FPS is 47.3–64.8; warmed Overview samples are 60.4, 60.8, 60.9, and 60.8 FPS; sampled frames over 500 ms are zero. Serial CTest with the Release configuration passed 232/232 in 98.60 seconds. The overview, GSE, and portfolio gates remain failed. KAUO remains `DATA_BLOCKED`; zero spend and no account interaction.
+
+One focused public tug listing was evaluated and rejected: its 1,268-triangle asset is explicitly low-poly and its library license restricts redistributing the model file alone or inside a model pack. It was not downloaded. Details are in `evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json`. The existing public-source inventory remains useful for supporting scenery, but no new external action is required to continue Goal 53.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Viewer-only snapshot vehicle target and optional follow distance | PASS | `RampLabWorldActor.cpp`; defaults preserve existing follow camera |
+| Active baggage service capture from packaged runtime at 1920×1200 | PASS for evidence | `goal53-baggage-follow-close-active.json`; AX101 `BaggageUnload`, vehicle 2 |
+| Fresh Editor/Game build and Win64 Development package | PASS | `goal53-baggage-follow-close-package.log` |
+| Unchanged 12 packaged reference views at 1920×1200 with live state | PASS | `goal53-follow-override-full-20261118-index.json` |
+| Reference/warmed FPS >=45 and no sampled >500 ms frames | PASS | 47.3–64.8 FPS; warmed 60.4–60.9; zero stalls |
+| Simulator regression | PASS | `goal53-baggage-follow-override-simulator-ctest-20261118.log`; 232/232 |
+| Airport-wide, production GSE, and three-view portfolio gates | FAIL | Direct review of packaged Overview, Equipment Yard, and active-service captures |
+| Simulator authority, zero spend, and KAUO status | PRESERVED | Viewer-only selection; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |

@@ -145,6 +145,13 @@ void ARampLabWorldActor::BeginPlay()
 {
     Super::BeginPlay();
     Placement = FRampLabAirportPlacement::Load();
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleId="), FollowVehicleIdOverride);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleDistanceCm="), FollowVehicleDistanceOverrideCm);
+    if (!FMath::IsFinite(FollowVehicleDistanceOverrideCm)
+        || FollowVehicleDistanceOverrideCm < 3500.0f
+        || FollowVehicleDistanceOverrideCm > 260000.0f) {
+        FollowVehicleDistanceOverrideCm = 0.0f;
+    }
     RoadOpenMaterial = CreateMaterial(FLinearColor(0.015f, 0.020f, 0.024f));
     RoadClosedMaterial = CreateMaterial(FLinearColor(0.36f, 0.008f, 0.004f));
     ActiveRouteMaterial = CreateMaterial(FLinearColor(0.008f, 0.18f, 0.34f));
@@ -1230,14 +1237,29 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         } else if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Vehicle")) {
             auto Vehicle = Snapshot->vehicles.end();
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
-            for (const auto& Aircraft : Snapshot->aircraft) {
-                const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
-                if (ActiveService == nullptr) continue;
-                Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveService->assigned_vehicle,
-                    [](const auto& Item) { return Item.id; });
+            if (FollowVehicleIdOverride != 0) {
+                Vehicle = std::ranges::find(Snapshot->vehicles, FollowVehicleIdOverride,
+                    [](const auto& Item) { return Item.id.value(); });
                 if (Vehicle != Snapshot->vehicles.end()) {
-                    ServiceAircraft = &Aircraft;
-                    break;
+                    for (const auto& Aircraft : Snapshot->aircraft) {
+                        const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                        if (ActiveService != nullptr && ActiveService->assigned_vehicle == Vehicle->id) {
+                            ServiceAircraft = &Aircraft;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end()) {
+                for (const auto& Aircraft : Snapshot->aircraft) {
+                    const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                    if (ActiveService == nullptr) continue;
+                    Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveService->assigned_vehicle,
+                        [](const auto& Item) { return Item.id; });
+                    if (Vehicle != Snapshot->vehicles.end()) {
+                        ServiceAircraft = &Aircraft;
+                        break;
+                    }
                 }
             }
             if (Vehicle == Snapshot->vehicles.end())
@@ -1279,8 +1301,9 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     const double Now = GetWorld()->GetTimeSeconds();
                     if (Now - LastCameraDiagnosticSeconds >= 1.0) {
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d target_override=%s active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
                             Vehicle == Snapshot->vehicles.end() ? -1 : static_cast<int32>(Vehicle->id.value()),
+                            FollowVehicleIdOverride == 0 ? TEXT("none") : *FString::FromInt(FollowVehicleIdOverride),
                             ServiceAircraft == nullptr ? TEXT("none") : UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()),
                             *VehicleWorldPosition.ToCompactString(), *CameraFocus.ToCompactString(),
                             CameraDistance, CameraYaw, CameraPitch);
@@ -1418,6 +1441,8 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
+    if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
+        CameraDistance = FollowVehicleDistanceOverrideCm;
     UE_LOG(LogRampLab, Display,
         TEXT("Camera preset applied: name='%s' focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
         *Preset, *CameraFocus.ToCompactString(), CameraDistance, CameraYaw, CameraPitch);
