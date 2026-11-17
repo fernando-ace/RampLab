@@ -736,3 +736,19 @@ The two captures measured 45.6, 45.9, and 46.5 FPS with zero sampled frames over
 | Airport-wide and three-image visual gates | FAIL | Sparse overview and unfinished airport composition persist |
 | Simulator authority and KAUO boundary | PRESERVED | Viewer material only; KAUO `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Diagnostic iteration — softer synthetic airport shadows — 2026-11-17
+
+I tested a 1.5-degree directional-light source and raised sky fill from 0.7 to 1.0 to improve visibility around the GSE depot. Both Editor and Game targets compiled, and the change was exercised in a fresh packaged Win64 Development runtime. The unchanged 12-view camera suite produced 1920×1200 captures with live simulator state; all 16 reference FPS samples were 42.9–49.5, and the separate warmed overview samples were 41.0–50.0. All sampled >500 ms frame counts were zero. Neither FPS result passes its unchanged gate.
+
+The packaged Equipment Yard is slightly brighter in shaded areas, but the hangar still produces a large hard shadow and airport composition is otherwise unchanged. The modest legibility change does not justify keeping this lighting edit. I reverted the source change; the captures and hashes are retained as a diagnostic comparison in `evidence/goal53/runtime/goal53-lighting-refine-full-20261117-capture-index.json` and adjacent files. This was not a visual acceptance pass and is not part of the current source state. The original Goal 53 visual and FPS gates remain open; KAUO stays `DATA_BLOCKED` and simulator authority is unchanged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Packaged 12-view capture and live simulator state | PASS for evidence capture | 12/12 at 1920×1200 |
+| Sampled frames over 500 ms | PASS | Zero across all 12 views and warmed overview |
+| Reference FPS ≥45 | FAIL | 16 samples, 42.9–49.5 FPS |
+| 30-second warmed overview FPS ≥45 | FAIL | Samples 41.0–50.0 FPS |
+| Production visual gate | FAIL | Only slight shadow-fill improvement; hard hangar shadow and sparse overview persist |
+| Lighting source change retained | NO | Reverted after packaged comparison |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
