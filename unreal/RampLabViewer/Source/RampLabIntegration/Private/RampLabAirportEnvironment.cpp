@@ -723,12 +723,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
-                // Distribute a restrained woodland budget among four broad,
-                // irregular groves beyond the simulator campus instead of
-                // outlining it with a visibly artificial rectangular row.
+                // Distribute a restrained woodland budget among four compact,
+                // irregular groves in non-operational grass around the airport.
                 constexpr airside::Vec2 GroveCenters[] = {
-                    {-820.0, -570.0}, {820.0, -570.0},
-                    {-820.0, 570.0}, {820.0, 570.0}
+                    {-720.0, -480.0}, {720.0, -480.0},
+                    {-720.0, 480.0}, {720.0, 480.0}
                 };
                 for (uint32 TreeIndex = 0; TreeIndex < 450; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
@@ -740,7 +739,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double RadialVariation = 1.0 + 0.13 * std::sin(3.0 * Angle)
                         + 0.07 * std::cos(5.0 * Angle);
                     const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0)
-                        * 360.0 * RadialVariation;
+                        * 260.0 * RadialVariation;
                     const auto& Grove = GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)];
                     const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
                     const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;

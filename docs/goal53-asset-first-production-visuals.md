@@ -1054,3 +1054,23 @@ The native-scale Overview, Apron, and Equipment Yard images are visibly crisper 
 | Airport-wide, GSE, and portfolio visual gates | FAIL | Direct review of native-resolution packaged Overview, Apron, and Equipment Yard |
 | Simulator authority and KAUO evidence boundary | PRESERVED | Rendering-only synthetic-scene change; KAUO remains `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance bar remains unmet |
+
+### Continuation — bring synthetic woodland into the fixed Overview — 2026-11-18
+
+The prior four tree groves were centered roughly 820 m from the airport, outside most of the unchanged Airport Overview framing. I moved the four deterministic grove centers inward to the non-operational grass around the synthetic airfield and reduced their maximum radius from 360 m to 260 m. The existing polygon tests still reject instances on simulator-authored surface and support-area footprints; the candidate budget remains 450 and no airport, route, scenario, camera, or simulator data changed. This is static, non-colliding synthetic scenery only.
+
+The fresh Win64 Development package compiled the local CesiumForUnreal dependency and launched the actual packaged runtime. The unchanged 12-view suite contains live simulator state in every 1920×1200 capture. Runtime initialization reports 424 placed trees after the same exclusions. A few crowns now enter the top of the Airport Overview, but most remain outside its useful composition; broad empty grass, disconnected pavement, and undersized airport features still dominate. This is a limited placement correction, not a visual acceptance pass.
+
+The full capture index is `evidence/goal53/runtime/goal53-tree-edge-groves-full-capture-index.json`; its screenshots and logs use the `tree-edge-groves-20261118` prefix. Reference-view samples range from 42.5 to 63.4 FPS, so the strict per-view 45 FPS requirement fails. The separate warmed Overview samples range from 59.4 to 63.2 FPS and pass; no sampled frame exceeds 500 ms. The package log is `evidence/goal53/runtime/goal53-tree-edge-groves-package.log`. No simulator source changed, so the previously recorded simulator regression remains the applicable result rather than a new run. CesiumForUnreal and the CC0 aircraft FBX static-mesh route remain locally available; KAUO remains `DATA_BLOCKED`; spend is zero.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Deterministic perimeter grove placement with unchanged surface/support exclusions | PASS | `RampLabAirportEnvironment.cpp`; runtime log records 424 instances |
+| Fresh packaged Win64 Development build with Cesium available | PASS | `goal53-tree-edge-groves-package.log` |
+| Original 12 fixed packaged views with live simulation state | PASS | `goal53-tree-edge-groves-full-capture-index.json`; 12/12 at 1920×1200 |
+| Strict reference-view FPS >=45 | FAIL | 42.5–63.4 FPS; one or more samples under 45 |
+| Warmed Overview FPS >=45 | PASS | 62.2, 63.2, 60.3, and 59.4 FPS |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across all reference and warmed samples |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Direct packaged Overview and Yard review; prior portfolio review remains below bar |
+| Simulator authority, zero spend, and KAUO evidence boundary | PRESERVED | Static synthetic scenery only; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual gate and strict reference performance gate remain open |
