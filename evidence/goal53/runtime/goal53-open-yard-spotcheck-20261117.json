@@ -1,0 +1,47 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-open-yard-package/Windows/RampLabViewer.exe",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "f145575",
+      "image": "evidence/goal53/after/goal53-open-yard-spotcheck-20261117-airport-overview.png",
+      "image_sha256": "727F26AC4EB8C7874E7BA3A62BA7D433C7C9F6A0A14627084DE25C2EDE145AEF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-open-yard-spotcheck-20261117-airport-overview.log",
+      "runtime_log_sha256": "6F2F69185DFBC16CD89B3C6E8FEC290EE72B4144256E8C8BB3E0BD0ECE18CF9A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "f145575",
+      "image": "evidence/goal53/after/goal53-open-yard-spotcheck-20261117-gse-focused.png",
+      "image_sha256": "5E8D8AEC82AC23AA21FF5EA8786FF50E892DD791C860BD4B5FD62E52DDFB83BB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-open-yard-spotcheck-20261117-gse-focused.log",
+      "runtime_log_sha256": "25E0E11581E53F313184E464D7F1050724598E1D6BCB58A31AE21356DA9B52F1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "visual_review_required": true,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true
+}

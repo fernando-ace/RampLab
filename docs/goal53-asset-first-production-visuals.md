@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 42.1–50.7, failing the unchanged 45 FPS requirement; the separate warmed overview measured 43.8–46.9 FPS and also fails. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 39.7–51.6, failing the unchanged 45 FPS requirement; the separate warmed overview now measures 46.1–47.1 FPS and passes. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -787,3 +787,22 @@ Direct review confirms that the yard still reads as a dark enclosure against a l
 | Airport-wide production visual and three-view portfolio gates | FAIL | Direct packaged review; sparse overview and dark yard remain |
 | Simulator authority and KAUO status | PRESERVED | Viewer-only static dressing; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Continuation — remove the generic building proxy from the open-air GSE depot — 2026-11-17
+
+The previous Equipment Yard capture showed a large blank wall immediately behind the parked GSE. Tracing the component creation found that after the depot-specific static equipment was placed, the generic support-area fallback also constructed a building box and roof over the same `gse_depot` pad. I now stop the support-area presentation branch after depot dressing, so this explicitly open-air yard no longer receives that unrelated wall proxy. The simulator-authored support pad, existing equipment, road opening, and non-colliding fence remain in place. No simulator/scenario files, state, dimensions, routes, or safety behavior changed.
+
+The Win64 Development package built successfully and the unchanged 12-view suite was captured live at 1920×1200. Direct comparison of the packaged Equipment Yard view shows the blanket wall is gone and the static carts, tractors, and remaining perimeter fencing are readable. The overview composition is materially unchanged, and the dark chain-link run still dominates the yard foreground; this is a focused improvement rather than a portfolio-quality pass. Evidence is indexed in `evidence/goal53/runtime/goal53-open-yard-full-capture-index.json` with the targeted overview and yard spotcheck in `goal53-open-yard-spotcheck-20261117.json`.
+
+The full reference set has 15 FPS observations from 39.7 to 51.6. The 39.7 FPS presentation-mode proof and 42.2 FPS active-service view keep the strict reference FPS gate failed. The separate warmed overview passes at 46.1–47.1 FPS. Sampled >500 ms frame counts remain zero. All 12 views contain live state. The earlier simulator regression remains 232/232; this edit only changes presentation branching.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Remove blank generic depot wall in packaged runtime | IMPROVED | Before/after Equipment Yard captures |
+| Full packaged reference capture | PASS for capture integrity | 12/12 at 1920×1200 with live state |
+| Strict 45 FPS reference floor | FAIL | 39.7–51.6 FPS; two views below 45 |
+| Separate warmed 30-second overview | PASS | 46.1–47.1 FPS |
+| Sampled >500 ms stalls | PASS for captured samples | Zero across reference and warmed samples |
+| Airport-wide visual and three-view portfolio gates | FAIL | Overview remains sparse; GSE models still too small/simple |
+| Simulator authority and KAUO status | PRESERVED | Viewer-only branch; KAUO `DATA_BLOCKED` |
+| Goal 53 complete | NO | Visual and strict reference FPS gates remain open |

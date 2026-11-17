@@ -1261,11 +1261,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FencePanelCount, PanelSpanMeters);
                         }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s static=true collision=false"),
+                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s open_air_depot=true static=true collision=false"),
                             Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             Gpl2CateringTruckMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             Gpl2BaggageCartTrainMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             *Id);
+                        // The depot is an open-air equipment staging area. Do not
+                        // add the generic support-building proxy and roof over its
+                        // footprint; that blank wall obscures the parked equipment.
+                        continue;
                     }
                     if (Area.kind == "fuel_staging") {
                         if (Cc0BulkFuelStoreMesh != nullptr) {

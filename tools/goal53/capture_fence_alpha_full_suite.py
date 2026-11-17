@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import runpy
+import subprocess
 from pathlib import Path
 
 
@@ -15,7 +16,7 @@ PACKAGE = Path(os.environ.get("RAMPLAB_GOAL53_CAPTURE_PACKAGE",
 LABEL = os.environ.get("RAMPLAB_GOAL53_CAPTURE_LABEL", "goal53-fence-alpha-full-20261117")
 INDEX = Path(os.environ.get("RAMPLAB_GOAL53_CAPTURE_INDEX",
     str(ROOT / "evidence/goal53/runtime/goal53-fence-alpha-full-capture-index.json")))
-BASE_COMMIT = "f145575"
+BASE_COMMIT = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 
 def sha(path: Path) -> str:
@@ -42,9 +43,9 @@ def main() -> None:
     samples = [value for view in [*views, warm] for value in view["fps_samples_observed"]]
     stalls = [value for view in [*views, warm] for value in view["frames_over_500ms_samples"]]
     logs = [
+        "goal53-open-yard-package.log",
         "goal53-fence-masked-material-2.log",
         "goal53-fence-material-inspection-4.log",
-        "goal53-fence-lod2-package.log",
         "goal53-fence-yard-simulator-ctest.log",
     ]
     evidence_logs = [{"path": f"evidence/goal53/runtime/{name}",
