@@ -1118,6 +1118,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 }
                 auto* StandSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
                 auto* StandSignFrame = CreateMaterial(FLinearColor(0.14f, 0.17f, 0.17f));
+                UStaticMesh* StandBaggageCartVariants[] = {
+                    RampLabBaggageTrailerMesh, RampLabBaggageTrailerVariant1Mesh,
+                    RampLabBaggageTrailerVariant2Mesh, RampLabBaggageTrailerVariant3Mesh};
+                int32 StandBaggageCartIndex = 0;
+                auto GroundedAssetZ = [](UStaticMesh* Mesh) {
+                    return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
+                };
                 for (const auto& Stand : Design.stands) {
                     for (std::size_t Index = 0; Index < Stand.footprint.size(); ++Index)
                         AddLocalSegment(FString(TEXT("DemoStandOutline_")) + UTF8_TO_TCHAR(Stand.id.c_str()), Stand.footprint[Index],
@@ -1156,6 +1163,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
+
+                    // Static baggage-cart staging props sit outside the exact
+                    // simulator stand polygon on the apron's terminal side.
+                    // They have no collision and are not simulator entities.
+                    // Vary the project-owned trailer body across the five bays
+                    // so this reads as equipment storage rather than copied
+                    // active traffic.
+                    UStaticMesh* CartMesh = StandBaggageCartVariants[
+                        static_cast<uint32>(StandBaggageCartIndex) % UE_ARRAY_COUNT(StandBaggageCartVariants)];
+                    if (CartMesh != nullptr) {
+                        const FVector CartLocation = ToLocal({Center.x_m, MaxY + 9.0}, GroundedAssetZ(CartMesh));
+                        AddStaticAsset(FString(TEXT("DemoStaticStandBaggageCart_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            CartMesh, CartLocation, FVector::OneVector);
+                        ++StandBaggageCartIndex;
+                    }
                 }
                 int32 FuelStorageTankCount = 0;
                 for (const auto& Area : Design.support_areas) {

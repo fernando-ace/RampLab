@@ -1014,3 +1014,23 @@ Visual inspection of the packaged captures still fails the original completion b
 | Airport-wide visual quality bar | FAIL | Packaged Overview, Apron, and Equipment Yard screenshots remain sparse and simplified |
 | Simulator authority, KAUO status, zero-spend policy | PRESERVED | No simulator/scenario edits; `DATA_BLOCKED`; index records zero spend |
 | Goal 53 complete | NO | Original visual completion bar remains unmet |
+
+### Continuation — synthetic stand-side baggage-cart dressing — 2026-11-18
+
+I added five static, collisionless baggage-cart props beside the five simulator-authored synthetic Demo Airport stands, cycling through the existing project-owned trailer variants. Placement is derived from each stand footprint and stays outside its boundary. These are scenery only: they do not become simulator entities, affect service or path decisions, or alter the snapshot-driven active baggage train. The change only applies in the synthetic Demo Airport context; KAUO geometry and `DATA_BLOCKED` status are unchanged.
+
+The Win64 Development package built successfully, and the unchanged 12-view packaged suite was captured at 1920×1200 with live simulation state. The standalone index is `evidence/goal53/runtime/goal53-stand-cart-dressing-full-20261118-index.json`; package log is `evidence/goal53/runtime/goal53-stand-cart-dressing-package.log`. Reference samples range from 68.1 to 103.8 FPS, warmed Overview samples are 80.1–86.1 FPS, and sampled frames over 500 ms remain zero. The accepted performance gates pass in this package.
+
+Direct review of the actual packaged Overview and Equipment Yard captures shows the original visual gate still fails. The carts are barely legible at airport scale; the Overview remains dominated by detached apron pavement and empty grass, and the Equipment Yard still shows undersized, simplified-looking equipment across a large blank pad. This is a small synthetic-scene dressing improvement, not a production-quality GSE or airport-composition pass. The new captures are not a substitute for the earlier TAA evidence; both use the original fixed cameras and acceptance thresholds. No spend or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Five synthetic stands receive static, varied project-owned trailer props | PASS for visual integration | `RampLabAirportEnvironment.cpp`; packaged Overview and Apron captures |
+| Simulator authority and KAUO geometry/state | PRESERVED | Static props only; KAUO remains `DATA_BLOCKED` |
+| Fresh packaged Win64 Development build | PASS | `goal53-stand-cart-dressing-package.log` |
+| Original 12 live-state packaged views at 1920×1200 | PASS | Standalone capture index; 12/12 |
+| Strict reference FPS >=45 | PASS | 68.1–103.8 FPS |
+| Warmed Overview FPS >=45 | PASS | 80.1, 81.0, 83.6, 86.1 FPS |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across the reference and warmed views |
+| Airport-wide and production GSE visual gates | FAIL | Direct packaged Overview, Apron, and Equipment Yard review |
+| Goal 53 complete | NO | Original visual completion gate remains unmet |
