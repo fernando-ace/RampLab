@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 16 reference FPS samples range from 42.9–52.0, failing the unchanged 45 FPS requirement; a separate 30-second warmed overview measured 47.2–48.2 FPS. Direct screenshot review still finds sparse composition, disconnected pavement, an unfinished airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 42.1–50.7, failing the unchanged 45 FPS requirement; the separate warmed overview measured 43.8–46.9 FPS and also fails. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -767,4 +767,23 @@ Both Editor and Game targets compiled, and BuildCookRun packaged each test. The 
 | Full 12-view visual gate | NOT REEVALUATED | Prior complete review remains FAIL |
 | Full reference and warmed FPS gates | NOT REEVALUATED | Prior complete suite remains FAIL; spotcheck is insufficient |
 | Simulator authority and KAUO boundary | PRESERVED | Presentation-only asset precedence/fit; KAUO `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Continuation — CC0 chain-link depot fence, masked PBR material and reduced LOD — 2026-11-17
+
+I extracted Poly Haven's Modular Chainlink Fence panel from the locally documented CC0 1.0 source and generated a reproducible three-LOD static FBX. The derived panel measures 1.914 × 0.049 × 2.37 m and has 3,054, 1,374, and 549 triangles across LOD0–LOD2. Provenance, source and FBX hashes, and per-LOD geometry hashes are in `tools/goal53/assets/environment/modular_chainlink_fence/fence-panel-provenance.json`; the Blender export, Unreal FBX importer, and masked PBR material generator are `extract_polyhaven_fence_panel.py`, `import_polyhaven_fence_panel.py`, and `create_polyhaven_fence_materials.py` under `tools/goal53`.
+
+The synthetic GSE depot uses 150 instanced static panels along its existing support-area footprint. Two 8 m openings preserve the existing service-road entrance, all instances have collision disabled, and they use forced LOD2 to limit geometry cost. The mesh uses the CC0 wire albedo as a masked opacity source and the imported CC0 post material. No simulator/scenario geometry or movement changed. A fresh packaged Win64 Development build was captured in the unchanged full 12-view suite plus a separate warmed overview. The evidence index is `evidence/goal53/runtime/goal53-fence-lod2-full-capture-index.json`; it records all 12 views at 1920×1200 with live state, 15 reference FPS observations (42.1–50.7), warmed overview samples (43.8–46.9 FPS), and zero sampled >500 ms frames. Thus the unchanged reference and warmed FPS gates both fail. The 232/232 simulator regression result is retained in `goal53-fence-yard-simulator-ctest.log`.
+
+Direct review confirms that the yard still reads as a dark enclosure against a large blank hangar wall, with a broad empty paved area; the fence does not materially improve airport-wide composition or reach the portfolio bar. This is a documented licensed dressing addition, not a visual acceptance pass. KAUO remains `DATA_BLOCKED`; no spend or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 fence provenance and reproducible three-LOD FBX | PASS | Provenance JSON and Blender generation script |
+| Unreal masked wire and post material assignment | PASS | Material generator and inspection log |
+| Packaged full 12-view capture at 1920×1200 with live state | PASS | Final capture index |
+| Sampled frames over 500 ms | PASS for captured samples | Final capture index: zero |
+| Reference and warmed FPS requirements | FAIL | 42.1–50.7 reference; 43.8–46.9 warmed |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Direct packaged review; sparse overview and dark yard remain |
+| Simulator authority and KAUO status | PRESERVED | Viewer-only static dressing; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual and performance gates remain open |

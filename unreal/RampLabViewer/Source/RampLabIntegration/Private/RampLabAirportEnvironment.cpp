@@ -154,6 +154,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Fence(
         TEXT("/Game/Goal53/Environment/SM_CC0FenceBay.SM_CC0FenceBay"));
     Cc0FenceBayMesh = Cc0Fence.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0PolyHavenFencePanel(
+        TEXT("/Game/Goal53/Environment/SM_CC0PolyHavenFencePanel.SM_CC0PolyHavenFencePanel"));
+    Cc0PolyHavenFencePanelMesh = Cc0PolyHavenFencePanel.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Gpu(
         TEXT("/Game/Goal53/GSE/SM_CC0GroundPowerUnit.SM_CC0GroundPowerUnit"));
     Cc0GroundPowerUnitMesh = Cc0Gpu.Object;
@@ -1200,6 +1203,62 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         if (Gpl2BaggageCartTrainMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
                                 ToLocal({Center.X, DepotMinY + 44.0}), FVector::OneVector);
+                        }
+                        if (Cc0PolyHavenFencePanelMesh != nullptr && Area.footprint.size() >= 4) {
+                            auto* Fence = NewObject<UInstancedStaticMeshComponent>(
+                                this, TEXT("DemoGseDepotPerimeterFence"));
+                            Fence->SetupAttachment(SceneRoot);
+                            Fence->SetStaticMesh(Cc0PolyHavenFencePanelMesh);
+                            Fence->SetForcedLodModel(3);
+                            Fence->SetMobility(EComponentMobility::Static);
+                            Fence->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                            Fence->SetCastShadow(false);
+                            Fence->RegisterComponent();
+                            StaticGeometry.Add(Fence);
+
+                            double MinX = Area.footprint.front().x_m, MaxX = MinX;
+                            double MinY = Area.footprint.front().y_m, MaxY = MinY;
+                            for (const auto& Point : Area.footprint) {
+                                MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                                MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                            }
+                            const double PanelSpanMeters = Cc0PolyHavenFencePanelMesh->GetBounds().BoxExtent.X * 0.02;
+                            const double FenceBaseZ = FRampLabAirportPlacement::Load().OperationalLayerHeightCm + 22.0;
+                            int32 FencePanelCount = 0;
+                            auto AddFenceRun = [this, Fence, PanelSpanMeters, FenceBaseZ, &FencePanelCount,
+                                &ToLocal](airside::Point2d Start, airside::Point2d End) {
+                                const double DeltaX = End.x_m - Start.x_m;
+                                const double DeltaY = End.y_m - Start.y_m;
+                                const double LengthMeters = FMath::Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
+                                if (LengthMeters <= 0.01 || PanelSpanMeters <= 0.01) return;
+                                const int32 PanelCount = FMath::Max(1,
+                                    FMath::RoundToInt(LengthMeters / PanelSpanMeters));
+                                const double InstanceSpanScale = LengthMeters / (PanelCount * PanelSpanMeters);
+                                const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(-DeltaY, DeltaX));
+                                for (int32 PanelIndex = 0; PanelIndex < PanelCount; ++PanelIndex) {
+                                    const double T = (PanelIndex + 0.5) / PanelCount;
+                                    const airside::Point2d Midpoint{
+                                        Start.x_m + DeltaX * T, Start.y_m + DeltaY * T};
+                                    Fence->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f),
+                                        ToLocal(Midpoint, FenceBaseZ), FVector(InstanceSpanScale, 1.0, 1.0)));
+                                    ++FencePanelCount;
+                                }
+                            };
+
+                            // Preserve the existing service-road entrance through both
+                            // side fences; the opening aligns with its 7 m authored width.
+                            constexpr double RoadEntranceHalfWidthMeters = 4.0;
+                            const double EntranceMinY = Center.Y - RoadEntranceHalfWidthMeters;
+                            const double EntranceMaxY = Center.Y + RoadEntranceHalfWidthMeters;
+                            AddFenceRun({MinX, MinY}, {MaxX, MinY});
+                            AddFenceRun({MinX, MaxY}, {MaxX, MaxY});
+                            AddFenceRun({MinX, MinY}, {MinX, EntranceMinY});
+                            AddFenceRun({MinX, EntranceMaxY}, {MinX, MaxY});
+                            AddFenceRun({MaxX, MinY}, {MaxX, EntranceMinY});
+                            AddFenceRun({MaxX, EntranceMaxY}, {MaxX, MaxY});
+                            UE_LOG(LogRampLab, Display,
+                                TEXT("Synthetic GSE depot CC0 fence: static_panels=%d service_road_openings=2 panel_width_m=%.2f forced_lod=2 collision=false"),
+                                FencePanelCount, PanelSpanMeters);
                         }
                         UE_LOG(LogRampLab, Display,
                             TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s static=true collision=false"),

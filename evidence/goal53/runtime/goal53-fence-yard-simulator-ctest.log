@@ -1,0 +1,469 @@
+Test project C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/build-goal53-tests
+        Start   1: EventQueueTest.ProcessesEventsChronologically
+  1/232 Test   #1: EventQueueTest.ProcessesEventsChronologically .....................................................   Passed    0.06 sec
+        Start   2: EventQueueTest.PreservesInsertionOrderForTies
+  2/232 Test   #2: EventQueueTest.PreservesInsertionOrderForTies .....................................................   Passed    0.01 sec
+        Start   3: EventQueueTest.EmptyQueueIsSafe
+  3/232 Test   #3: EventQueueTest.EmptyQueueIsSafe ...................................................................   Passed    0.01 sec
+        Start   4: EventQueueTest.EventsCanBeScheduledAfterProcessingBegins
+  4/232 Test   #4: EventQueueTest.EventsCanBeScheduledAfterProcessingBegins ..........................................   Passed    0.01 sec
+        Start   5: EventStreamTest.EmitsOrderedTypedLifecycleRecordsWithEntityIds
+  5/232 Test   #5: EventStreamTest.EmitsOrderedTypedLifecycleRecordsWithEntityIds ....................................   Passed    0.02 sec
+        Start   6: EventStreamTest.RegisteringMultipleSinksDoesNotChangeDomainResult
+  6/232 Test   #6: EventStreamTest.RegisteringMultipleSinksDoesNotChangeDomainResult .................................   Passed    0.01 sec
+        Start   7: SnapshotTest.CapturesActiveAircraftGateAndTimedMultiSegmentRoutes
+  7/232 Test   #7: SnapshotTest.CapturesActiveAircraftGateAndTimedMultiSegmentRoutes .................................   Passed    0.01 sec
+        Start   8: SnapshotTest.IsIndependentOfLaterSimulationMutationAndReflectsRoadClosure
+  8/232 Test   #8: SnapshotTest.IsIndependentOfLaterSimulationMutationAndReflectsRoadClosure .........................   Passed    0.01 sec
+        Start   9: SnapshotTest.FinalSnapshotContainsDepartedAircraftIdleVehiclesAndAvailableGates
+  9/232 Test   #9: SnapshotTest.FinalSnapshotContainsDepartedAircraftIdleVehiclesAndAvailableGates ...................   Passed    0.01 sec
+        Start  10: SnapshotTest.RepeatedSnapshotGenerationDoesNotMutateSimulation
+ 10/232 Test  #10: SnapshotTest.RepeatedSnapshotGenerationDoesNotMutateSimulation ....................................   Passed    0.01 sec
+        Start  11: VisualizationTest.ConvertsMetersWithOneCentralTransform
+ 11/232 Test  #11: VisualizationTest.ConvertsMetersWithOneCentralTransform ...........................................   Passed    0.01 sec
+        Start  12: VisualizationTest.InterpolatesAcrossCompleteMultiSegmentJourney
+ 12/232 Test  #12: VisualizationTest.InterpolatesAcrossCompleteMultiSegmentJourney ...................................   Passed    0.01 sec
+        Start  13: VisualizationTest.ClampsBeforeDepartureAndAtExactDestination
+ 13/232 Test  #13: VisualizationTest.ClampsBeforeDepartureAndAtExactDestination ......................................   Passed    0.01 sec
+        Start  14: VisualizationTest.RejectsMissingOrMalformedJourneyData
+ 14/232 Test  #14: VisualizationTest.RejectsMissingOrMalformedJourneyData ............................................   Passed    0.01 sec
+        Start  15: ScenarioLoaderTest.LoadsExternalBaselineAndDefaultSeed
+ 15/232 Test  #15: ScenarioLoaderTest.LoadsExternalBaselineAndDefaultSeed ............................................   Passed    0.02 sec
+        Start  16: ScenarioLoaderTest.AllowsOnlyCapabilitiesUsedByTheScenario
+ 16/232 Test  #16: ScenarioLoaderTest.AllowsOnlyCapabilitiesUsedByTheScenario ........................................   Passed    0.02 sec
+        Start  17: ScenarioLoaderTest.AllowsArrivalOnlyScenarioWithoutServiceVehicles
+ 17/232 Test  #17: ScenarioLoaderTest.AllowsArrivalOnlyScenarioWithoutServiceVehicles ................................   Passed    0.02 sec
+        Start  18: ScenarioLoaderTest.LoadsIntegratedArrivalTurnaroundOperation
+ 18/232 Test  #18: ScenarioLoaderTest.LoadsIntegratedArrivalTurnaroundOperation ......................................   Passed    0.02 sec
+        Start  19: ScenarioLoaderTest.LoadsExtendedGroundServiceEquipmentTypes
+ 19/232 Test  #19: ScenarioLoaderTest.LoadsExtendedGroundServiceEquipmentTypes .......................................   Passed    0.03 sec
+        Start  20: ScenarioLoaderTest.RejectsDuplicateIds
+ 20/232 Test  #20: ScenarioLoaderTest.RejectsDuplicateIds ............................................................   Passed    0.04 sec
+        Start  21: ScenarioLoaderTest.RejectsMissingReferencedNode
+ 21/232 Test  #21: ScenarioLoaderTest.RejectsMissingReferencedNode ...................................................   Passed    0.03 sec
+        Start  22: ScenarioLoaderTest.RejectsAircraftReferencingNonexistentGate
+ 22/232 Test  #22: ScenarioLoaderTest.RejectsAircraftReferencingNonexistentGate ......................................   Passed    0.03 sec
+        Start  23: ScenarioLoaderTest.RejectsInvalidEdgeAndDuration
+ 23/232 Test  #23: ScenarioLoaderTest.RejectsInvalidEdgeAndDuration ..................................................   Passed    0.04 sec
+        Start  24: ScenarioLoaderTest.RejectsInvalidVehicleSpeedAndRoadEvent
+ 24/232 Test  #24: ScenarioLoaderTest.RejectsInvalidVehicleSpeedAndRoadEvent .........................................   Passed    0.04 sec
+        Start  25: ScenarioLoaderTest.RejectsUnreachableRoutesAndInvalidTimestamps
+ 25/232 Test  #25: ScenarioLoaderTest.RejectsUnreachableRoutesAndInvalidTimestamps ...................................   Passed    0.04 sec
+        Start  26: ScenarioLoaderTest.RejectsMalformedYaml
+ 26/232 Test  #26: ScenarioLoaderTest.RejectsMalformedYaml ...........................................................   Passed    0.03 sec
+        Start  27: ScenarioLoaderTest.CommandLineSeedOverridesScenarioDefault
+ 27/232 Test  #27: ScenarioLoaderTest.CommandLineSeedOverridesScenarioDefault ........................................   Passed    0.03 sec
+        Start  28: AStarTest.FindsShortestAvailableRoute
+ 28/232 Test  #28: AStarTest.FindsShortestAvailableRoute .............................................................   Passed    0.01 sec
+        Start  29: AStarTest.DisabledEdgeCausesReroute
+ 29/232 Test  #29: AStarTest.DisabledEdgeCausesReroute ...............................................................   Passed    0.01 sec
+        Start  30: AStarTest.ReportsUnreachableDestination
+ 30/232 Test  #30: AStarTest.ReportsUnreachableDestination ...........................................................   Passed    0.01 sec
+        Start  31: AStarTest.EqualCostPathSelectionIsDeterministic
+ 31/232 Test  #31: AStarTest.EqualCostPathSelectionIsDeterministic ...................................................   Passed    0.01 sec
+        Start  32: AStarTest.OneWayEdgesCanOnlyBeTraversedFromTheirConfiguredOrigin
+ 32/232 Test  #32: AStarTest.OneWayEdgesCanOnlyBeTraversedFromTheirConfiguredOrigin ..................................   Passed    0.01 sec
+        Start  33: AStarTest.CandidateRoutesAreBoundedDeterministicAndExcludeClosedEdges
+ 33/232 Test  #33: AStarTest.CandidateRoutesAreBoundedDeterministicAndExcludeClosedEdges .............................   Passed    0.01 sec
+        Start  34: AStarTest.MovementClassFiltersEdgesAndInterpolatesTheCenterline
+ 34/232 Test  #34: AStarTest.MovementClassFiltersEdgesAndInterpolatesTheCenterline ...................................   Passed    0.01 sec
+        Start  35: AStarTest.RejectsIncompleteOrNonFiniteCenterlines
+ 35/232 Test  #35: AStarTest.RejectsIncompleteOrNonFiniteCenterlines .................................................   Passed    0.01 sec
+        Start  36: AircraftStateTest.FollowsExplicitValidTransitions
+ 36/232 Test  #36: AircraftStateTest.FollowsExplicitValidTransitions .................................................   Passed    0.01 sec
+        Start  37: AircraftStateTest.RejectsInvalidTransitionAndPrematureDeparture
+ 37/232 Test  #37: AircraftStateTest.RejectsInvalidTransitionAndPrematureDeparture ...................................   Passed    0.01 sec
+        Start  38: AircraftStateTest.BecomesReadyOnlyAfterEveryRequiredService
+ 38/232 Test  #38: AircraftStateTest.BecomesReadyOnlyAfterEveryRequiredService .......................................   Passed    0.01 sec
+        Start  39: VehicleStateTest.ExecutesAssignmentServiceAndReturnLifecycle
+ 39/232 Test  #39: VehicleStateTest.ExecutesAssignmentServiceAndReturnLifecycle ......................................   Passed    0.01 sec
+        Start  40: VehicleStateTest.RejectsStartingServiceWhileIdle
+ 40/232 Test  #40: VehicleStateTest.RejectsStartingServiceWhileIdle ..................................................   Passed    0.01 sec
+        Start  41: OperationalAgentPolicyTests.ScriptedPolicyReplansOnInvalidationAndKeepsSafeNoRouteBlocked
+ 41/232 Test  #41: OperationalAgentPolicyTests.ScriptedPolicyReplansOnInvalidationAndKeepsSafeNoRouteBlocked .........   Passed    0.02 sec
+        Start  42: OperationalAgentPolicyTests.AdaptivePolicyUsesThresholdAndCooldownBeforeCongestionReplan
+ 42/232 Test  #42: OperationalAgentPolicyTests.AdaptivePolicyUsesThresholdAndCooldownBeforeCongestionReplan ..........   Passed    0.01 sec
+        Start  43: OperationalAgentPolicyTests.AdaptivePolicyChoosesLowerScoringRouteBeforeAClosureOrBlockage
+ 43/232 Test  #43: OperationalAgentPolicyTests.AdaptivePolicyChoosesLowerScoringRouteBeforeAClosureOrBlockage ........   Passed    0.01 sec
+        Start  44: OperationalAgentPolicyTests.WaitCandidateIncludesContinuationTaxiCost
+ 44/232 Test  #44: OperationalAgentPolicyTests.WaitCandidateIncludesContinuationTaxiCost .............................   Passed    0.01 sec
+        Start  45: OperationalAgentPolicyTests.AdaptiveCandidateTieBreakUsesStableCandidateOrder
+ 45/232 Test  #45: OperationalAgentPolicyTests.AdaptiveCandidateTieBreakUsesStableCandidateOrder .....................   Passed    0.01 sec
+        Start  46: OperationalAgentPolicyTests.ClosureReplanIsImmediateAndPolicyOutputIsDeterministic
+ 46/232 Test  #46: OperationalAgentPolicyTests.ClosureReplanIsImmediateAndPolicyOutputIsDeterministic ................   Passed    0.01 sec
+        Start  47: OperationalAgentPolicyTests.ObjectiveCompletionAndDestinationChangesAreExplicit
+ 47/232 Test  #47: OperationalAgentPolicyTests.ObjectiveCompletionAndDestinationChangesAreExplicit ...................   Passed    0.01 sec
+        Start  48: OperationalAgentPolicyTests.AutonomyModeParsingIsStableAndRejectsUnknownModes
+ 48/232 Test  #48: OperationalAgentPolicyTests.AutonomyModeParsingIsStableAndRejectsUnknownModes .....................   Passed    0.01 sec
+        Start  49: OperationalAgentPolicyTests.CostAwareCounterfactualRejectsWastefulDetourAndAcceptsWorthwhileOne
+ 49/232 Test  #49: OperationalAgentPolicyTests.CostAwareCounterfactualRejectsWastefulDetourAndAcceptsWorthwhileOne ...   Passed    0.01 sec
+        Start  50: OperationalAgentPolicyTests.CostAwareWaitAgeAndPriorityCanProtectAnOlderAircraft
+ 50/232 Test  #50: OperationalAgentPolicyTests.CostAwareWaitAgeAndPriorityCanProtectAnOlderAircraft ..................   Passed    0.03 sec
+        Start  51: OperationalAgentPolicyTests.CostAwareCandidateCostCannotMakeAnInfeasibleRouteWin
+ 51/232 Test  #51: OperationalAgentPolicyTests.CostAwareCandidateCostCannotMakeAnInfeasibleRouteWin ..................   Passed    0.03 sec
+        Start  52: OperationalAgentPolicyTests.CostAwareCostCannotTradeAwayBoundedObjectiveCompletion
+ 52/232 Test  #52: OperationalAgentPolicyTests.CostAwareCostCannotTradeAwayBoundedObjectiveCompletion ................   Passed    0.01 sec
+        Start  53: OperationalAgentPolicyTests.CostAwareCompleteCostTiesKeepCandidateEnumerationOrder
+ 53/232 Test  #53: OperationalAgentPolicyTests.CostAwareCompleteCostTiesKeepCandidateEnumerationOrder ................   Passed    0.01 sec
+        Start  54: OperationalAgentPolicyTests.SyntheticDownstreamOutcomeCanOverrideLocallyCheapestRoute
+ 54/232 Test  #54: OperationalAgentPolicyTests.SyntheticDownstreamOutcomeCanOverrideLocallyCheapestRoute .............   Passed    0.01 sec
+        Start  55: OperationalAgentPolicyTests.CounterfactualRejectsUnsafeAndUsesStableOrderForExactTies
+ 55/232 Test  #55: OperationalAgentPolicyTests.CounterfactualRejectsUnsafeAndUsesStableOrderForExactTies .............   Passed    0.01 sec
+        Start  56: OperationalAgentPolicyTests.RollingHorizonPolicyPrefersAPathThatAvoidsForecastEdgeOverlap
+ 56/232 Test  #56: OperationalAgentPolicyTests.RollingHorizonPolicyPrefersAPathThatAvoidsForecastEdgeOverlap .........   Passed    0.01 sec
+        Start  57: OperationalAgentPolicyTests.RollingHorizonImmediatelyReplansAfterClosureAndKeepsSafeFallback
+ 57/232 Test  #57: OperationalAgentPolicyTests.RollingHorizonImmediatelyReplansAfterClosureAndKeepsSafeFallback ......   Passed    0.01 sec
+        Start  58: OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSystemCost
+ 58/232 Test  #58: OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSystemCost ..................   Passed    0.01 sec
+        Start  59: OperationalAgentPolicyTests.CoordinatedPolicyUsesStableCandidateOrderOnSystemCostTie
+ 59/232 Test  #59: OperationalAgentPolicyTests.CoordinatedPolicyUsesStableCandidateOrderOnSystemCostTie ..............   Passed    0.02 sec
+        Start  60: OperationalAgentPolicyTests.CoordinatedPolicyDoesNotTreatWaitAsZeroSystemCost
+ 60/232 Test  #60: OperationalAgentPolicyTests.CoordinatedPolicyDoesNotTreatWaitAsZeroSystemCost .....................   Passed    0.01 sec
+        Start  61: OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSharedSystemCost
+ 61/232 Test  #61: OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSharedSystemCost ............   Passed    0.01 sec
+        Start  62: OperationalAgentPolicyTests.CoordinatedCostDecisionAndExplanationAreStable
+ 62/232 Test  #62: OperationalAgentPolicyTests.CoordinatedCostDecisionAndExplanationAreStable ........................   Passed    0.01 sec
+        Start  63: OperationalAgentPolicyTests.CoordinatedPolicyCanTemporarilyHoldForLowerSharedCost
+ 63/232 Test  #63: OperationalAgentPolicyTests.CoordinatedPolicyCanTemporarilyHoldForLowerSharedCost .................   Passed    0.01 sec
+        Start  64: OperationalAgentPolicyTests.CoordinationPriorityUsesWaitThenObjectivePriorityThenStableId
+ 64/232 Test  #64: OperationalAgentPolicyTests.CoordinationPriorityUsesWaitThenObjectivePriorityThenStableId .........   Passed    0.01 sec
+        Start  65: ResourcePoolTest.AssignsAvailableResourceImmediately
+ 65/232 Test  #65: ResourcePoolTest.AssignsAvailableResourceImmediately ..............................................   Passed    0.01 sec
+        Start  66: ResourcePoolTest.QueuesRequestWhenResourceIsUnavailable
+ 66/232 Test  #66: ResourcePoolTest.QueuesRequestWhenResourceIsUnavailable ...........................................   Passed    0.01 sec
+        Start  67: ResourcePoolTest.AssignsOldestWaitingRequestOnRelease
+ 67/232 Test  #67: ResourcePoolTest.AssignsOldestWaitingRequestOnRelease .............................................   Passed    0.01 sec
+        Start  68: ResourcePoolTest.ReturnsResourceToAvailablePoolAfterQueueDrains
+ 68/232 Test  #68: ResourcePoolTest.ReturnsResourceToAvailablePoolAfterQueueDrains ...................................   Passed    0.01 sec
+        Start  69: ResourcePoolTest.DuplicateRequestDoesNotEnterQueueTwice
+ 69/232 Test  #69: ResourcePoolTest.DuplicateRequestDoesNotEnterQueueTwice ...........................................   Passed    0.01 sec
+        Start  70: ResourcePoolTest.DeadlinePriorityAndSimulationTimeAgingHaveStableTieBreaks
+ 70/232 Test  #70: ResourcePoolTest.DeadlinePriorityAndSimulationTimeAgingHaveStableTieBreaks ........................   Passed    0.01 sec
+        Start  71: TurnaroundTest.IndependentTasksOverlapAndDependenciesWaitForPrerequisites
+ 71/232 Test  #71: TurnaroundTest.IndependentTasksOverlapAndDependenciesWaitForPrerequisites .........................   Passed    0.22 sec
+        Start  72: TurnaroundTest.ResourceContentionCompletesAllAircraftDeterministically
+ 72/232 Test  #72: TurnaroundTest.ResourceContentionCompletesAllAircraftDeterministically ............................   Passed    1.40 sec
+        Start  73: TurnaroundTest.StaggeredFlightBankCompletesThreeIndependentAircraftSafely
+ 73/232 Test  #73: TurnaroundTest.StaggeredFlightBankCompletesThreeIndependentAircraftSafely .........................   Passed    1.81 sec
+        Start  74: TurnaroundTest.MultiAircraftTaskDurationDisruptionDelaysDeterministicallyWithoutCollisions
+ 74/232 Test  #74: TurnaroundTest.MultiAircraftTaskDurationDisruptionDelaysDeterministicallyWithoutCollisions ........   Passed    1.52 sec
+        Start  75: TurnaroundTest.FlightBankReassignsOutagedVehicleSafelyAndDeterministically
+ 75/232 Test  #75: TurnaroundTest.FlightBankReassignsOutagedVehicleSafelyAndDeterministically ........................   Passed    4.58 sec
+        Start  76: TurnaroundTest.RuntimeVehicleOutageEntersDeterministicEventStream
+ 76/232 Test  #76: TurnaroundTest.RuntimeVehicleOutageEntersDeterministicEventStream .................................   Passed   25.48 sec
+        Start  77: TurnaroundTest.RuntimeVehicleOutageRejectsUnknownVehicle
+ 77/232 Test  #77: TurnaroundTest.RuntimeVehicleOutageRejectsUnknownVehicle ..........................................   Passed    0.02 sec
+        Start  78: TurnaroundTest.DisruptionReplansAndChangesEstimatedReadyTimeWithoutReset
+ 78/232 Test  #78: TurnaroundTest.DisruptionReplansAndChangesEstimatedReadyTimeWithoutReset ..........................   Passed    0.43 sec
+        Start  79: TurnaroundTest.UnrecoverableFleetOutageFailsSafelyWithoutDeparting
+ 79/232 Test  #79: TurnaroundTest.UnrecoverableFleetOutageFailsSafelyWithoutDeparting ................................   Passed    4.73 sec
+        Start  80: TurnaroundTest.ScenarioLoaderRejectsCyclicTaskDependencies
+ 80/232 Test  #80: TurnaroundTest.ScenarioLoaderRejectsCyclicTaskDependencies ........................................   Passed    0.03 sec
+        Start  81: DemoAirportTest.LoaderKeepsFictionalGeometryAndOperationalMetadata
+ 81/232 Test  #81: DemoAirportTest.LoaderKeepsFictionalGeometryAndOperationalMetadata ................................   Passed    0.02 sec
+        Start  82: DemoAirportTest.LoadedGraphHasTypedConnectivityForAircraftAndGse
+ 82/232 Test  #82: DemoAirportTest.LoadedGraphHasTypedConnectivityForAircraftAndGse ..................................   Passed    0.03 sec
+        Start  83: DemoAirportTest.CanonicalFiveAircraftRunCompletesSafelyAndRepeatsExactly
+ 83/232 Test  #83: DemoAirportTest.CanonicalFiveAircraftRunCompletesSafelyAndRepeatsExactly ..........................   Passed   14.91 sec
+        Start  84: SurfaceTrafficTest.ControlCoordinatesPushbackTaxiContentionAndRunwayQueue
+ 84/232 Test  #84: SurfaceTrafficTest.ControlCoordinatesPushbackTaxiContentionAndRunwayQueue .........................   Passed    0.29 sec
+        Start  85: SurfaceTrafficTest.MovementEventsCarryAuthoritativePoseAndStableEntityIdentity
+ 85/232 Test  #85: SurfaceTrafficTest.MovementEventsCarryAuthoritativePoseAndStableEntityIdentity ....................   Passed    0.25 sec
+        Start  86: SurfaceTrafficTest.RoutesAroundStationaryGroundVehicleBeforeEnteringEdge
+ 86/232 Test  #86: SurfaceTrafficTest.RoutesAroundStationaryGroundVehicleBeforeEnteringEdge ..........................   Passed    0.02 sec
+        Start  87: SurfaceTrafficTest.ArrivalTurnaroundContinuesThroughPushbackAndDeparture
+ 87/232 Test  #87: SurfaceTrafficTest.ArrivalTurnaroundContinuesThroughPushbackAndDeparture ..........................   Passed    0.02 sec
+        Start  88: SurfaceTrafficTest.StationaryDepartureQueueSkipsToNextScheduledOperation
+ 88/232 Test  #88: SurfaceTrafficTest.StationaryDepartureQueueSkipsToNextScheduledOperation ..........................   Passed    0.01 sec
+        Start  89: SurfaceTrafficTest.ClosureInvalidatesRouteAndReroutesWithoutBlockingDeparture
+ 89/232 Test  #89: SurfaceTrafficTest.ClosureInvalidatesRouteAndReroutesWithoutBlockingDeparture .....................   Passed    0.54 sec
+        Start  90: SurfaceTrafficTest.AdaptiveAgentsReplanDeterministicallyAndCompleteAfterScheduledClosure
+ 90/232 Test  #90: SurfaceTrafficTest.AdaptiveAgentsReplanDeterministicallyAndCompleteAfterScheduledClosure ..........   Passed    0.52 sec
+        Start  91: SurfaceTrafficTest.CoordinatedPolicyHandlesClosureWithoutBypassingSafetyOrLosingDeterminism
+ 91/232 Test  #91: SurfaceTrafficTest.CoordinatedPolicyHandlesClosureWithoutBypassingSafetyOrLosingDeterminism .......   Passed    0.53 sec
+        Start  92: SurfaceTrafficTest.RollingHorizonPolicyProducesDeterministicSafeForecastTrace
+ 92/232 Test  #92: SurfaceTrafficTest.RollingHorizonPolicyProducesDeterministicSafeForecastTrace .....................   Passed    0.52 sec
+        Start  93: SurfaceTrafficTest.CounterfactualRolloutsAreIsolatedAndReplayDeterministically
+ 93/232 Test  #93: SurfaceTrafficTest.CounterfactualRolloutsAreIsolatedAndReplayDeterministically ....................   Passed    0.52 sec
+        Start  94: SurfaceTrafficTest.SyntheticBottleneckRolloutCanTradeTaxiDistanceForLessDownstreamWait
+ 94/232 Test  #94: SurfaceTrafficTest.SyntheticBottleneckRolloutCanTradeTaxiDistanceForLessDownstreamWait ............   Passed    0.25 sec
+        Start  95: SurfaceTrafficTest.CostAwareFixturesRejectWastefulAcceptWorthwhileAndProtectAgedWaiter
+ 95/232 Test  #95: SurfaceTrafficTest.CostAwareFixturesRejectWastefulAcceptWorthwhileAndProtectAgedWaiter ............   Passed    0.83 sec
+        Start  96: SurfaceTrafficTest.AdaptiveRouteChoiceUsesForecastCongestionAndRecordsOutcome
+ 96/232 Test  #96: SurfaceTrafficTest.AdaptiveRouteChoiceUsesForecastCongestionAndRecordsOutcome .....................   Passed    0.52 sec
+        Start  97: SurfaceTrafficTest.CoordinatedChoiceReducesTaxiTimeOnSyntheticSharedRouteContention
+ 97/232 Test  #97: SurfaceTrafficTest.CoordinatedChoiceReducesTaxiTimeOnSyntheticSharedRouteContention ...............   Passed    1.54 sec
+        Start  98: SurfaceTrafficTest.OperatorClosureIsObservedAndRecordedByAffectedAgent
+ 98/232 Test  #98: SurfaceTrafficTest.OperatorClosureIsObservedAndRecordedByAffectedAgent ............................   Passed    0.28 sec
+        Start  99: SurfaceTrafficTest.RepeatedSeedProducesIdenticalSurfaceEventsAndMetrics
+ 99/232 Test  #99: SurfaceTrafficTest.RepeatedSeedProducesIdenticalSurfaceEventsAndMetrics ...........................   Passed    0.49 sec
+        Start 100: SurfaceTrafficTest.SeedsFortyTwoThroughFortyFourMatchSerialAndParallelExperiments
+100/232 Test #100: SurfaceTrafficTest.SeedsFortyTwoThroughFortyFourMatchSerialAndParallelExperiments .................   Passed    1.01 sec
+        Start 101: SurfaceTrafficTest.MixedRunwaySeedsFortyTwoThroughFortyFourMatchSerialAndParallel
+101/232 Test #101: SurfaceTrafficTest.MixedRunwaySeedsFortyTwoThroughFortyFourMatchSerialAndParallel .................   Passed    1.18 sec
+        Start 102: SurfaceTrafficTest.IntegratedLifecycleSeedsFortyTwoThroughFortyFourMatchSerialAndParallel
+102/232 Test #102: SurfaceTrafficTest.IntegratedLifecycleSeedsFortyTwoThroughFortyFourMatchSerialAndParallel .........   Passed    3.32 sec
+        Start 103: SurfaceTrafficTest.DisconnectedDepartureHandoffSafelyFailsAtGate
+103/232 Test #103: SurfaceTrafficTest.DisconnectedDepartureHandoffSafelyFailsAtGate ..................................   Passed    0.25 sec
+        Start 104: SurfaceTrafficTest.MixedArrivalDisruptionCompletesInboundAndOutboundAircraft
+104/232 Test #104: SurfaceTrafficTest.MixedArrivalDisruptionCompletesInboundAndOutboundAircraft ......................   Passed    0.33 sec
+        Start 105: SurfaceTrafficTest.ControlMixedTrafficUsesSharedRunwayAndReleasesEveryOperation
+105/232 Test #105: SurfaceTrafficTest.ControlMixedTrafficUsesSharedRunwayAndReleasesEveryOperation ...................   Passed    0.31 sec
+        Start 106: SurfaceTrafficTest.SimultaneousArrivalRequestsUseStableAircraftIdTieBreakAndRepeatExactly
+106/232 Test #106: SurfaceTrafficTest.SimultaneousArrivalRequestsUseStableAircraftIdTieBreakAndRepeatExactly .........   Passed    0.59 sec
+        Start 107: SurfaceTrafficTest.ArrivalWithNoReachableTaxiRouteFailsSafelyWithReason
+107/232 Test #107: SurfaceTrafficTest.ArrivalWithNoReachableTaxiRouteFailsSafelyWithReason ...........................   Passed    0.29 sec
+        Start 108: SurfaceTrafficTest.CollisionDetectorsPreserveHoldAndCollisionThresholds
+108/232 Test #108: SurfaceTrafficTest.CollisionDetectorsPreserveHoldAndCollisionThresholds ...........................   Passed    0.02 sec
+        Start 109: MetricsTest.CalculatesTurnaroundDelayWaitingAndUtilization
+109/232 Test #109: MetricsTest.CalculatesTurnaroundDelayWaitingAndUtilization ........................................   Passed    0.01 sec
+        Start 110: ExperimentDefinitionTest.GeneratesStableCartesianProductAndIds
+110/232 Test #110: ExperimentDefinitionTest.GeneratesStableCartesianProductAndIds ....................................   Passed    0.01 sec
+        Start 111: ExperimentDefinitionTest.ExpandsSeedsAndReplicationsDeterministically
+111/232 Test #111: ExperimentDefinitionTest.ExpandsSeedsAndReplicationsDeterministically .............................   Passed    0.01 sec
+        Start 112: ExperimentDefinitionTest.RejectsInvalidDefinitionsAndOverrideValues
+112/232 Test #112: ExperimentDefinitionTest.RejectsInvalidDefinitionsAndOverrideValues ...............................   Passed    0.01 sec
+        Start 113: ExperimentDefinitionTest.AppliesTypedOverridesWithoutMutatingBaseScenario
+113/232 Test #113: ExperimentDefinitionTest.AppliesTypedOverridesWithoutMutatingBaseScenario .........................   Passed    0.02 sec
+        Start 114: ExperimentLoaderTest.LoadsValidatedFileSeedRangeAndTypedParameters
+114/232 Test #114: ExperimentLoaderTest.LoadsValidatedFileSeedRangeAndTypedParameters ................................   Passed    0.03 sec
+        Start 115: ExperimentLoaderTest.SupportsSingleSeedListAndReplications
+115/232 Test #115: ExperimentLoaderTest.SupportsSingleSeedListAndReplications ........................................   Passed    0.06 sec
+        Start 116: ExperimentLoaderTest.RejectsMissingScenarioInvalidWorkersAndSeedRange
+116/232 Test #116: ExperimentLoaderTest.RejectsMissingScenarioInvalidWorkersAndSeedRange .............................   Passed    0.06 sec
+        Start 117: ExperimentLoaderTest.RejectsUnknownParameterAndMalformedYaml
+117/232 Test #117: ExperimentLoaderTest.RejectsUnknownParameterAndMalformedYaml ......................................   Passed    0.04 sec
+        Start 118: ExperimentExecutorTest.ExecutesEveryRunExactlyOnceWithDeterministicOrdering
+118/232 Test #118: ExperimentExecutorTest.ExecutesEveryRunExactlyOnceWithDeterministicOrdering .......................   Passed    0.02 sec
+        Start 119: ExperimentExecutorTest.OneAndMultipleWorkersProduceIdenticalSimulationResultsRepeatedly
+119/232 Test #119: ExperimentExecutorTest.OneAndMultipleWorkersProduceIdenticalSimulationResultsRepeatedly ...........   Passed    0.02 sec
+        Start 120: ExperimentExecutorTest.BaselineAndHighCapacitySeed42MatchKnownMetrics
+120/232 Test #120: ExperimentExecutorTest.BaselineAndHighCapacitySeed42MatchKnownMetrics .............................   Passed    0.02 sec
+        Start 121: ExperimentExecutorTest.DiscardPolicyDoesNotRetainEventHistory
+121/232 Test #121: ExperimentExecutorTest.DiscardPolicyDoesNotRetainEventHistory .....................................   Passed    0.01 sec
+        Start 122: ExperimentStatisticsTest.CalculatesStablePopulationStatisticsAndNearestRankPercentiles
+122/232 Test #122: ExperimentStatisticsTest.CalculatesStablePopulationStatisticsAndNearestRankPercentiles ............   Passed    0.01 sec
+        Start 123: ExperimentStatisticsTest.MedianAveragesTwoMiddleValues
+123/232 Test #123: ExperimentStatisticsTest.MedianAveragesTwoMiddleValues ............................................   Passed    0.01 sec
+        Start 124: ExperimentStatisticsTest.RejectsEmptyInput
+124/232 Test #124: ExperimentStatisticsTest.RejectsEmptyInput ........................................................   Passed    0.01 sec
+        Start 125: ExperimentStatisticsTest.AggregatesDelayProbabilityPerCase
+125/232 Test #125: ExperimentStatisticsTest.AggregatesDelayProbabilityPerCase ........................................   Passed    0.01 sec
+        Start 126: FleetTest.ThreeVehiclesShareClockAndResolveCompetingTrafficSafely
+126/232 Test #126: FleetTest.ThreeVehiclesShareClockAndResolveCompetingTrafficSafely .................................   Passed    0.05 sec
+        Start 127: FleetTest.SameSeedProducesIdenticalFleetEventAndMetricDigest
+127/232 Test #127: FleetTest.SameSeedProducesIdenticalFleetEventAndMetricDigest ......................................   Passed    0.06 sec
+        Start 128: FleetTest.AggregateMetricsMatchVehicleResultsAndCommonCompletionHorizon
+128/232 Test #128: FleetTest.AggregateMetricsMatchVehicleResultsAndCommonCompletionHorizon ...........................   Passed    0.05 sec
+        Start 129: FleetTest.WaitForDependenciesExposeBlockerResourceAndSimulationDuration
+129/232 Test #129: FleetTest.WaitForDependenciesExposeBlockerResourceAndSimulationDuration ...........................   Passed    0.03 sec
+        Start 130: FleetTest.DifferentSeedsChangeStochasticVehicleTrajectories
+130/232 Test #130: FleetTest.DifferentSeedsChangeStochasticVehicleTrajectories .......................................   Passed    0.06 sec
+        Start 131: FleetTest.IndependentSafetyValidatorDetectsOverlappingVehicles
+131/232 Test #131: FleetTest.IndependentSafetyValidatorDetectsOverlappingVehicles ....................................   Passed    0.02 sec
+        Start 132: FleetTest.FaultedMemberRetainsPerVehicleFaultMetrics
+132/232 Test #132: FleetTest.FaultedMemberRetainsPerVehicleFaultMetrics ..............................................   Passed    0.04 sec
+        Start 133: FleetTest.VehicleIdentifiersMustBeUnique
+133/232 Test #133: FleetTest.VehicleIdentifiersMustBeUnique ..........................................................   Passed    0.02 sec
+        Start 134: FleetTest.ScenarioLoadsThreeMissionsAndConfiguredFault
+134/232 Test #134: FleetTest.ScenarioLoadsThreeMissionsAndConfiguredFault ............................................   Passed    0.03 sec
+        Start 135: FleetScenarioTest.IndependentTrafficCompletesWithoutReservations
+135/232 Test #135: FleetScenarioTest.IndependentTrafficCompletesWithoutReservations ..................................   Passed    0.04 sec
+        Start 136: FleetScenarioTest.SharedSegmentMergeWaitsThenCompletesWithoutCollision
+136/232 Test #136: FleetScenarioTest.SharedSegmentMergeWaitsThenCompletesWithoutCollision ............................   Passed    0.08 sec
+        Start 137: FleetScenarioTest.OpposingVehiclesReserveNarrowEdgeBeforeLeavingHoldingBays
+137/232 Test #137: FleetScenarioTest.OpposingVehiclesReserveNarrowEdgeBeforeLeavingHoldingBays .......................   Passed    0.06 sec
+        Start 138: FleetScenarioTest.DynamicClosureReplansBeforeVehicleCanEnterClosedEdge
+138/232 Test #138: FleetScenarioTest.DynamicClosureReplansBeforeVehicleCanEnterClosedEdge ............................   Passed    0.04 sec
+        Start 139: FleetScenarioTest.EightVehicleOpposingCorridorsCompleteWithoutCollisions
+139/232 Test #139: FleetScenarioTest.EightVehicleOpposingCorridorsCompleteWithoutCollisions ..........................   Passed    0.17 sec
+        Start 140: FleetScenarioTest.ThreeVehicleWaitForCycleTriggersPersistentRecovery
+140/232 Test #140: FleetScenarioTest.ThreeVehicleWaitForCycleTriggersPersistentRecovery ..............................   Passed    0.08 sec
+        Start 141: FleetScenarioTest.UnrecoverableCycleFailsSafelyWithoutRetryLoop
+141/232 Test #141: FleetScenarioTest.UnrecoverableCycleFailsSafelyWithoutRetryLoop ...................................   Passed    0.02 sec
+        Start 142: FleetExperimentTest.DynamicRoadChangesAreIdenticalAcrossSerialAndParallelWorkers
+142/232 Test #142: FleetExperimentTest.DynamicRoadChangesAreIdenticalAcrossSerialAndParallelWorkers ..................   Passed    0.19 sec
+        Start 143: FleetExperimentTest.ThreeVehicleDeadlockRecoveryIsIdenticalAcrossSerialAndParallelWorkers
+143/232 Test #143: FleetExperimentTest.ThreeVehicleDeadlockRecoveryIsIdenticalAcrossSerialAndParallelWorkers .........   Passed    0.09 sec
+        Start 144: FleetExperimentTest.EightVehicleCongestionIsIdenticalAcrossSerialAndParallelWorkers
+144/232 Test #144: FleetExperimentTest.EightVehicleCongestionIsIdenticalAcrossSerialAndParallelWorkers ...............   Passed    1.19 sec
+        Start 145: FleetExperimentTest.SerialAndParallelFleetResultsAreIdentical
+145/232 Test #145: FleetExperimentTest.SerialAndParallelFleetResultsAreIdentical .....................................   Passed    0.82 sec
+        Start 146: FleetExperimentTest.OpposingEdgeFleetResultsMatchSerialAndParallelExactly
+146/232 Test #146: FleetExperimentTest.OpposingEdgeFleetResultsMatchSerialAndParallelExactly .........................   Passed    0.23 sec
+        Start 147: FleetExperimentTest.DynamicDispatchMatchesSerialParallelAndIndependentRuns
+147/232 Test #147: FleetExperimentTest.DynamicDispatchMatchesSerialParallelAndIndependentRuns ........................   Passed    1.04 sec
+        Start 148: FleetRecoveryTest.RetreatUsesRecordedPathWhenControllerRoundsWaypointCorner
+148/232 Test #148: FleetRecoveryTest.RetreatUsesRecordedPathWhenControllerRoundsWaypointCorner .......................   Passed    0.02 sec
+        Start 149: FleetReservationTest.SameTimestampUsesPriorityThenVehicleId
+149/232 Test #149: FleetReservationTest.SameTimestampUsesPriorityThenVehicleId .......................................   Passed    0.01 sec
+        Start 150: FleetReservationTest.RequestsQueueAndReleaseTransfersExclusiveOwnership
+150/232 Test #150: FleetReservationTest.RequestsQueueAndReleaseTransfersExclusiveOwnership ...........................   Passed    0.01 sec
+        Start 151: FleetReservationTest.CancelledStaleWaiterDoesNotReceiveReleasedResource
+151/232 Test #151: FleetReservationTest.CancelledStaleWaiterDoesNotReceiveReleasedResource ...........................   Passed    0.01 sec
+        Start 152: FleetReservationTest.PruningStaleWaiterPreservesActiveWaiterOrdering
+152/232 Test #152: FleetReservationTest.PruningStaleWaiterPreservesActiveWaiterOrdering ..............................   Passed    0.01 sec
+        Start 153: FleetReservationTest.OlderWaiterCannotBeStarvedByLaterHighPriorityRequest
+153/232 Test #153: FleetReservationTest.OlderWaiterCannotBeStarvedByLaterHighPriorityRequest .........................   Passed    0.01 sec
+        Start 154: FleetDeadlockTest.DetectsEveryVehicleInCycleButNotVehiclesMerelyBlockedByIt
+154/232 Test #154: FleetDeadlockTest.DetectsEveryVehicleInCycleButNotVehiclesMerelyBlockedByIt .......................   Passed    0.01 sec
+        Start 155: FleetDeadlockTest.DetectsTwoAndFourVehicleCyclesInStableOrder
+155/232 Test #155: FleetDeadlockTest.DetectsTwoAndFourVehicleCyclesInStableOrder .....................................   Passed    0.01 sec
+        Start 156: FleetDeadlockTest.FailedRetreatVehicleIsIdentifiedWhenItBlocksAnotherVehicle
+156/232 Test #156: FleetDeadlockTest.FailedRetreatVehicleIsIdentifiedWhenItBlocksAnotherVehicle ......................   Passed    0.01 sec
+        Start 157: FleetDeadlockTest.LivenessThresholdExcludesIntentionalServiceWaits
+157/232 Test #157: FleetDeadlockTest.LivenessThresholdExcludesIntentionalServiceWaits ................................   Passed    0.01 sec
+        Start 158: FleetDeadlockTest.SelectsYieldVehicleByPriorityWaitThenStableId
+158/232 Test #158: FleetDeadlockTest.SelectsYieldVehicleByPriorityWaitThenStableId ...................................   Passed    0.01 sec
+        Start 159: FleetDispatcherScenarioTest.LoadsVehicleCapabilitiesAndDynamicallyReleasedServiceRequests
+159/232 Test #159: FleetDispatcherScenarioTest.LoadsVehicleCapabilitiesAndDynamicallyReleasedServiceRequests .........   Passed    0.01 sec
+        Start 160: FleetDispatcherIntegrationTest.DynamicScenarioCompletesWithoutCollisionOrLeakedReservations
+160/232 Test #160: FleetDispatcherIntegrationTest.DynamicScenarioCompletesWithoutCollisionOrLeakedReservations .......   Passed    0.20 sec
+        Start 161: FleetDispatcherIntegrationTest.AgingScenarioServesHighPriorityFirstAndPromotesOldWork
+161/232 Test #161: FleetDispatcherIntegrationTest.AgingScenarioServesHighPriorityFirstAndPromotesOldWork .............   Passed    0.04 sec
+        Start 162: FleetDispatcherIntegrationTest.UnavailableVehicleReassignsTaskAndBackupCompletesSafely
+162/232 Test #162: FleetDispatcherIntegrationTest.UnavailableVehicleReassignsTaskAndBackupCompletesSafely ............   Passed    0.08 sec
+        Start 163: FleetDispatcherIntegrationTest.DependencyUnlockedRequestUsesLiveReservationsAndCollisionChecks
+163/232 Test #163: FleetDispatcherIntegrationTest.DependencyUnlockedRequestUsesLiveReservationsAndCollisionChecks ....   Passed    0.04 sec
+        Start 164: FleetDispatcherTest.ChoosesLowestAvailableRouteCostAndUsesStableIdForExactTies
+164/232 Test #164: FleetDispatcherTest.ChoosesLowestAvailableRouteCostAndUsesStableIdForExactTies ....................   Passed    0.01 sec
+        Start 165: FleetDispatcherTest.CapabilityFilteringPrecedesDistance
+165/232 Test #165: FleetDispatcherTest.CapabilityFilteringPrecedesDistance ...........................................   Passed    0.01 sec
+        Start 166: FleetDispatcherTest.RequestsReleaseAtSimulationTimeAndAssignmentsAreDeterministic
+166/232 Test #166: FleetDispatcherTest.RequestsReleaseAtSimulationTimeAndAssignmentsAreDeterministic .................   Passed    0.02 sec
+        Start 167: FleetDispatcherTest.PrioritySelectsWorkFirstAndAgingEventuallyPromotesOldRequests
+167/232 Test #167: FleetDispatcherTest.PrioritySelectsWorkFirstAndAgingEventuallyPromotesOldRequests .................   Passed    0.02 sec
+        Start 168: FleetDispatcherTest.VehicleUnavailabilityRequeuesAndReassignsWithoutChangingProgress
+168/232 Test #168: FleetDispatcherTest.VehicleUnavailabilityRequeuesAndReassignsWithoutChangingProgress ..............   Passed    0.01 sec
+        Start 169: FleetDispatcherTest.BusyDegradedUnavailableAndRecoveringVehiclesAreNotCandidates
+169/232 Test #169: FleetDispatcherTest.BusyDegradedUnavailableAndRecoveringVehiclesAreNotCandidates ..................   Passed    0.01 sec
+        Start 170: FleetDispatcherTest.ClosedRoadMakesCandidateRouteUnavailableAndTerminalStatesAreValidated
+170/232 Test #170: FleetDispatcherTest.ClosedRoadMakesCandidateRouteUnavailableAndTerminalStatesAreValidated .........   Passed    0.02 sec
+        Start 171: FleetDispatcherTest.AcceptsDependencyUnlockedRequestsAndOnlyReplansQueuedWork
+171/232 Test #171: FleetDispatcherTest.AcceptsDependencyUnlockedRequestsAndOnlyReplansQueuedWork .....................   Passed    0.01 sec
+        Start 172: SensorClockTest.PhaseAndSequencesUseSimulationTime
+172/232 Test #172: SensorClockTest.PhaseAndSequencesUseSimulationTime ................................................   Passed    0.01 sec
+        Start 173: SensorClockTest.SeededJitterAndPacketLossRepeatExactly
+173/232 Test #173: SensorClockTest.SeededJitterAndPacketLossRepeatExactly ............................................   Passed    0.01 sec
+        Start 174: SensorClockTest.InvalidAndStaleObservationsAreExplicit
+174/232 Test #174: SensorClockTest.InvalidAndStaleObservationsAreExplicit ............................................   Passed    0.01 sec
+        Start 175: SensorRecorderTest.WritesMachineReadableRecordsAndStableDigest
+175/232 Test #175: SensorRecorderTest.WritesMachineReadableRecordsAndStableDigest ....................................   Passed    0.01 sec
+        Start 176: SimulationTest.ExposesNextEventTimeWithoutAdvancing
+176/232 Test #176: SimulationTest.ExposesNextEventTimeWithoutAdvancing ...............................................   Passed    0.01 sec
+        Start 177: SimulationTest.ResourceContentionCreatesWaitingAndDepartureDelay
+177/232 Test #177: SimulationTest.ResourceContentionCreatesWaitingAndDepartureDelay ..................................   Passed    0.01 sec
+        Start 178: SimulationTest.EveryAircraftCompletesServicesBeforeDeparture
+178/232 Test #178: SimulationTest.EveryAircraftCompletesServicesBeforeDeparture ......................................   Passed    0.01 sec
+        Start 179: SimulationTest.SameSeedProducesIdenticalDomainResults
+179/232 Test #179: SimulationTest.SameSeedProducesIdenticalDomainResults .............................................   Passed    0.01 sec
+        Start 180: SimulationTest.ExternalHighCapacityScenarioChangesContentionResults
+180/232 Test #180: SimulationTest.ExternalHighCapacityScenarioChangesContentionResults ...............................   Passed    0.01 sec
+        Start 181: SimulationTest.RoadClosureReroutesLaterVehicleDispatch
+181/232 Test #181: SimulationTest.RoadClosureReroutesLaterVehicleDispatch ............................................   Passed    0.01 sec
+        Start 182: SimulationTest.RuntimeSurfaceClosureIsOrderedAndDeterministic
+182/232 Test #182: SimulationTest.RuntimeSurfaceClosureIsOrderedAndDeterministic .....................................   Passed    0.01 sec
+        Start 183: SimulationTest.RuntimeSurfaceClosureRejectsUnknownEdges
+183/232 Test #183: SimulationTest.RuntimeSurfaceClosureRejectsUnknownEdges ...........................................   Passed    0.01 sec
+        Start 184: AutonomyTest.AStarRouteBecomesAirportLocalWaypoints
+184/232 Test #184: AutonomyTest.AStarRouteBecomesAirportLocalWaypoints ...............................................   Passed    0.01 sec
+        Start 185: AutonomyTest.SensorExtrinsicsAndCameraTimingLoadFromScenario
+185/232 Test #185: AutonomyTest.SensorExtrinsicsAndCameraTimingLoadFromScenario ......................................   Passed    0.02 sec
+        Start 186: AutonomyTest.CameraMetadataRecordingIsDeterministicAndContainsNoPixelPayload
+186/232 Test #186: AutonomyTest.CameraMetadataRecordingIsDeterministicAndContainsNoPixelPayload ......................   Passed    0.08 sec
+        Start 187: AutonomyTest.CameraMetadataLatencyUsesSimulationTime
+187/232 Test #187: AutonomyTest.CameraMetadataLatencyUsesSimulationTime ..............................................   Passed    0.02 sec
+        Start 188: AutonomyTest.IncrementalSnapshotSeparatesTruthFromSensorValues
+188/232 Test #188: AutonomyTest.IncrementalSnapshotSeparatesTruthFromSensorValues ....................................   Passed    0.02 sec
+        Start 189: AutonomyTest.ExplicitReverseCommandMovesBackwardWithBoundedVehicleMotion
+189/232 Test #189: AutonomyTest.ExplicitReverseCommandMovesBackwardWithBoundedVehicleMotion ..........................   Passed    0.01 sec
+        Start 190: AutonomyTest.SensorRatesAreIndependentAndTimestampsUseSimulationTime
+190/232 Test #190: AutonomyTest.SensorRatesAreIndependentAndTimestampsUseSimulationTime ..............................   Passed    0.02 sec
+        Start 191: AutonomyTest.RepeatedSeedRecordsIdenticalDeliveredObservationStream
+191/232 Test #191: AutonomyTest.RepeatedSeedRecordsIdenticalDeliveredObservationStream ...............................   Passed    0.02 sec
+        Start 192: AutonomyTest.SameSeedProducesIdenticalClosedLoopDigestAndState
+192/232 Test #192: AutonomyTest.SameSeedProducesIdenticalClosedLoopDigestAndState ....................................   Passed    0.03 sec
+        Start 193: AutonomyTest.DifferentSeedsChangeSensorAndTrajectoryDigest
+193/232 Test #193: AutonomyTest.DifferentSeedsChangeSensorAndTrajectoryDigest ........................................   Passed    0.03 sec
+        Start 194: AutonomyTest.LegacyLocalizationModeIsDeterministicForSeed42
+194/232 Test #194: AutonomyTest.LegacyLocalizationModeIsDeterministicForSeed42 .......................................   Passed    0.03 sec
+        Start 195: AutonomyTest.CircleLidarReportsNearestHitAndMaximumRange
+195/232 Test #195: AutonomyTest.CircleLidarReportsNearestHitAndMaximumRange ..........................................   Passed    0.02 sec
+        Start 196: AutonomyTest.LidarRotatesAndTranslatesWithVehicle
+196/232 Test #196: AutonomyTest.LidarRotatesAndTranslatesWithVehicle .................................................   Passed    0.01 sec
+        Start 197: AutonomyTest.SensorNoiseIsDeterministicAndDifferentSeedsVary
+197/232 Test #197: AutonomyTest.SensorNoiseIsDeterministicAndDifferentSeedsVary ......................................   Passed    0.02 sec
+        Start 198: AutonomyTest.VehicleEnforcesSpeedAndYawLimits
+198/232 Test #198: AutonomyTest.VehicleEnforcesSpeedAndYawLimits .....................................................   Passed    0.01 sec
+        Start 199: AutonomyTest.LidarSafetyStopsBeforePhysicalCollision
+199/232 Test #199: AutonomyTest.LidarSafetyStopsBeforePhysicalCollision ..............................................   Passed    0.01 sec
+        Start 200: AutonomyTest.IndependentCollisionSystemRecordsImpact
+200/232 Test #200: AutonomyTest.IndependentCollisionSystemRecordsImpact ..............................................   Passed    0.01 sec
+        Start 201: AutonomyTest.OptionalTrajectoryRecordingHasGroundTruthAndObservationColumns
+201/232 Test #201: AutonomyTest.OptionalTrajectoryRecordingHasGroundTruthAndObservationColumns .......................   Passed    0.03 sec
+        Start 202: StateEstimatorTest.InitializesOnlyFromGnssAndMaintainsFiniteCovariance
+202/232 Test #202: StateEstimatorTest.InitializesOnlyFromGnssAndMaintainsFiniteCovariance ............................   Passed    0.01 sec
+        Start 203: StateEstimatorTest.WheelIncrementIsIntegratedOnceAcrossVariableMeasurementIntervals
+203/232 Test #203: StateEstimatorTest.WheelIncrementIsIntegratedOnceAcrossVariableMeasurementIntervals ...............   Passed    0.01 sec
+        Start 204: StateEstimatorTest.TurningPredictionAndYawWrappingRemainBounded
+204/232 Test #204: StateEstimatorTest.TurningPredictionAndYawWrappingRemainBounded ...................................   Passed    0.01 sec
+        Start 205: StateEstimatorTest.GatesOutlyingGnssAndRejectsStaleTimestamps
+205/232 Test #205: StateEstimatorTest.GatesOutlyingGnssAndRejectsStaleTimestamps .....................................   Passed    0.01 sec
+        Start 206: StateEstimatorTest.PositionCovarianceGrowsWithoutAbsoluteFixAndContractsWhenFixReturns
+206/232 Test #206: StateEstimatorTest.PositionCovarianceGrowsWithoutAbsoluteFixAndContractsWhenFixReturns ............   Passed    0.01 sec
+        Start 207: StateEstimatorTest.RejectsMalformedConfiguration
+207/232 Test #207: StateEstimatorTest.RejectsMalformedConfiguration ..................................................   Passed    0.01 sec
+        Start 208: StateEstimatorTest.WheelHealthStartsNominalAndIgnoresOneTransientDisagreement
+208/232 Test #208: StateEstimatorTest.WheelHealthStartsNominalAndIgnoresOneTransientDisagreement .....................   Passed    0.01 sec
+        Start 209: StateEstimatorTest.SustainedWheelScaleErrorDegradesAndDownweightsThenRecovers
+209/232 Test #209: StateEstimatorTest.SustainedWheelScaleErrorDegradesAndDownweightsThenRecovers .....................   Passed    0.01 sec
+        Start 210: StateEstimatorTest.RepeatedConsistentGnssReacquiresWithBoundedCorrectionsAndSafetyHealth
+210/232 Test #210: StateEstimatorTest.RepeatedConsistentGnssReacquiresWithBoundedCorrectionsAndSafetyHealth ..........   Passed    0.01 sec
+        Start 211: StateEstimatorTest.InconsistentMovingGnssCandidatesCannotConfirmRecovery
+211/232 Test #211: StateEstimatorTest.InconsistentMovingGnssCandidatesCannotConfirmRecovery ..........................   Passed    0.01 sec
+        Start 212: StateEstimatorTest.IsolatedGnssOutlierDoesNotStartReacquisition
+212/232 Test #212: StateEstimatorTest.IsolatedGnssOutlierDoesNotStartReacquisition ...................................   Passed    0.01 sec
+        Start 213: StateEstimatorTest.RemainsUninitializedUntilPositionAndHeadingAreAvailable
+213/232 Test #213: StateEstimatorTest.RemainsUninitializedUntilPositionAndHeadingAreAvailable ........................   Passed    0.01 sec
+        Start 214: StateEstimatorTest.WheelSlipFlowsThroughOdometrySpeedAndImuDropoutUsesOdometryHeading
+214/232 Test #214: StateEstimatorTest.WheelSlipFlowsThroughOdometrySpeedAndImuDropoutUsesOdometryHeading .............   Passed    0.01 sec
+        Start 215: StateEstimatorTest.CovarianceStaysFiniteSymmetricAndNonnegativeAcrossRepeatedUpdates
+215/232 Test #215: StateEstimatorTest.CovarianceStaysFiniteSymmetricAndNonnegativeAcrossRepeatedUpdates ..............   Passed    0.01 sec
+        Start 216: StateEstimatorTest.RepeatedSameMeasurementSequenceProducesIdenticalState
+216/232 Test #216: StateEstimatorTest.RepeatedSameMeasurementSequenceProducesIdenticalState ..........................   Passed    0.01 sec
+        Start 217: AutonomyFaultTest.GnssDropoutHonorsHalfOpenSimulationIntervalAndRecordsEvents
+217/232 Test #217: AutonomyFaultTest.GnssDropoutHonorsHalfOpenSimulationIntervalAndRecordsEvents .....................   Passed    0.02 sec
+        Start 218: AutonomyFaultTest.LidarRangeLimitAndAngularMaskOnlyRemoveInformation
+218/232 Test #218: AutonomyFaultTest.LidarRangeLimitAndAngularMaskOnlyRemoveInformation ..............................   Passed    0.02 sec
+        Start 219: AutonomyFaultTest.GnssBiasIsAppliedOnceToEachNewMeasurement
+219/232 Test #219: AutonomyFaultTest.GnssBiasIsAppliedOnceToEachNewMeasurement .......................................   Passed    0.01 sec
+        Start 220: AutonomyFaultTest.AddedGnssNoiseUsesFaultSeedAndUpdatesReportedAccuracy
+220/232 Test #220: AutonomyFaultTest.AddedGnssNoiseUsesFaultSeedAndUpdatesReportedAccuracy ...........................   Passed    0.02 sec
+        Start 221: AutonomyFaultTest.ImuBiasAndWheelSlipAlterOnlyMeasurements
+221/232 Test #221: AutonomyFaultTest.ImuBiasAndWheelSlipAlterOnlyMeasurements ........................................   Passed    0.01 sec
+        Start 222: AutonomyFaultTest.PacketLossSequenceUsesDedicatedFaultSeed
+222/232 Test #222: AutonomyFaultTest.PacketLossSequenceUsesDedicatedFaultSeed ........................................   Passed    0.02 sec
+        Start 223: AutonomyFaultTest.DelayedAndBurstLossFaultsRecordDeterministicMetrics
+223/232 Test #223: AutonomyFaultTest.DelayedAndBurstLossFaultsRecordDeterministicMetrics .............................   Passed    0.01 sec
+        Start 224: AutonomyFaultTest.DelayHoldsMeasurementUntilItsSimulationDeliveryTime
+224/232 Test #224: AutonomyFaultTest.DelayHoldsMeasurementUntilItsSimulationDeliveryTime .............................   Passed    0.01 sec
+        Start 225: AutonomyFaultTest.ProlongedLidarLossTriggersControlledStopWithoutCollision
+225/232 Test #225: AutonomyFaultTest.ProlongedLidarLossTriggersControlledStopWithoutCollision ........................   Passed    0.01 sec
+        Start 226: AutonomyFaultTest.BriefGnssLossEntersDegradedModeButUsesDeadReckoning
+226/232 Test #226: AutonomyFaultTest.BriefGnssLossEntersDegradedModeButUsesDeadReckoning .............................   Passed    0.01 sec
+        Start 227: AutonomyFaultTest.LongLocalizationLossTransitionsUnsafeStopsAndRecovers
+227/232 Test #227: AutonomyFaultTest.LongLocalizationLossTransitionsUnsafeStopsAndRecovers ...........................   Passed    0.02 sec
+        Start 228: AutonomyExperimentTest.SerialAndParallelRunsHaveStableOrdinalAndIdenticalResults
+228/232 Test #228: AutonomyExperimentTest.SerialAndParallelRunsHaveStableOrdinalAndIdenticalResults ..................   Passed    0.09 sec
+        Start 229: AutonomyExperimentTest.WorkerFailurePropagatesToCaller
+229/232 Test #229: AutonomyExperimentTest.WorkerFailurePropagatesToCaller ............................................   Passed    0.02 sec
+        Start 230: AutonomyExperimentTest.Goal9DiagnosticsAreIdenticalAcrossSerialAndParallelRuns
+230/232 Test #230: AutonomyExperimentTest.Goal9DiagnosticsAreIdenticalAcrossSerialAndParallelRuns ....................   Passed    0.05 sec
+        Start 231: AutonomyFaultYamlTest.LoadsFaultSchemaAndRejectsMalformedIntervals
+231/232 Test #231: AutonomyFaultYamlTest.LoadsFaultSchemaAndRejectsMalformedIntervals ................................   Passed    0.05 sec
+        Start 232: SurfaceTrafficExportFieldsTest
+232/232 Test #232: SurfaceTrafficExportFieldsTest ....................................................................   Passed    3.63 sec
+
+100% tests passed out of 232
+
+Total Test time (real) =  81.16 sec
