@@ -1226,10 +1226,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
                                 FVector::OneVector);
                         }
-                        if (RampLabPushbackTractorMesh != nullptr) {
-                            AddStaticAsset(TEXT("DemoRampLabParkedPushbackTractor"), RampLabPushbackTractorMesh,
-                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, GroundedZ(RampLabPushbackTractorMesh)),
-                                FVector::OneVector, 90.0f);
+                        if (Gpl2GoldhofertPushbackMesh != nullptr) {
+                            // The AC3D source and its FBX conversion are Y-up.
+                            // Roll the imported static mesh so its source
+                            // height maps to Unreal Z, then ground it from the
+                            // rotated local bounds rather than the unrotated Z
+                            // extent (which is the tug's track width).
+                            const FRotator TugRotation(0.0f, 90.0f, 90.0f);
+                            const FBox TugBounds = Gpl2GoldhofertPushbackMesh->GetBoundingBox();
+                            float TugMinimumWorldZ = TNumericLimits<float>::Max();
+                            for (int32 CornerIndex = 0; CornerIndex < 8; ++CornerIndex) {
+                                const FVector Corner(
+                                    (CornerIndex & 1) ? TugBounds.Max.X : TugBounds.Min.X,
+                                    (CornerIndex & 2) ? TugBounds.Max.Y : TugBounds.Min.Y,
+                                    (CornerIndex & 4) ? TugBounds.Max.Z : TugBounds.Min.Z);
+                                TugMinimumWorldZ = FMath::Min(TugMinimumWorldZ,
+                                    TugRotation.RotateVector(Corner).Z);
+                            }
+                            AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
+                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, -TugMinimumWorldZ + 3.0f),
+                                FVector::OneVector, TugRotation.Yaw, TugRotation.Roll);
                         }
                         if (RampLabBeltLoaderMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoRampLabParkedBeltLoader"), RampLabBeltLoaderMesh,
