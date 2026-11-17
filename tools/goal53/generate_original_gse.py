@@ -118,6 +118,60 @@ def wheel_arch(name, x, y, z, radius, depth, mat):
     return finish(obj, name, mat, .012)
 
 
+def weather_curtain(name, x0, x1, z0, z1, side, ybase, mat):
+    """Build a thin, softly crowned vinyl baggage-cart curtain with real folds."""
+    nx, nz = 40, 12
+    vertices = []
+    # Two joined cloth surfaces keep the panel visible from both sides and give
+    # the hem a thin physical edge after Unreal imports the static FBX.
+    for layer in (0, 1):
+        depth = .016 if layer == 0 else -.008
+        for iz in range(nz + 1):
+            v = iz / nz
+            for ix in range(nx + 1):
+                u = ix / nx
+                x = x0 + (x1 - x0) * u
+                z = z0 + (z1 - z0) * v
+                crown = .018 * math.sin(math.pi * u) * math.sin(math.pi * v)
+                folds = .006 * math.cos(u * math.tau * 9.0) * math.sin(math.pi * v) ** 2
+                edge_sag = -.012 * math.sin(math.pi * u) * (1.0 - v) ** 3
+                vertices.append((x, side * (ybase + depth + crown + folds), z + edge_sag))
+    layer_size = (nx + 1) * (nz + 1)
+    faces = []
+    for iz in range(nz):
+        for ix in range(nx):
+            a = iz * (nx + 1) + ix
+            b = a + 1
+            d = a + nx + 1
+            c = d + 1
+            front = (a, b, c, d)
+            back = tuple(index + layer_size for index in reversed(front))
+            # The face orientation follows the outward normal on each side.
+            if side > 0:
+                front = tuple(reversed(front))
+                back = tuple(reversed(back))
+            faces.extend((front, back))
+    # Close top, bottom, and both ends so the curtain is a single manifold shell.
+    boundary = []
+    boundary.extend(range(0, nx + 1))
+    boundary.extend(iz * (nx + 1) + nx for iz in range(1, nz + 1))
+    boundary.extend(nz * (nx + 1) + ix for ix in range(nx - 1, -1, -1))
+    boundary.extend(iz * (nx + 1) for iz in range(nz - 1, 0, -1))
+    for index, current in enumerate(boundary):
+        nxt = boundary[(index + 1) % len(boundary)]
+        faces.append((current, nxt, nxt + layer_size, current + layer_size))
+    mesh = bpy.data.meshes.new(name + "_FoldedShell")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.validate(clean_customdata=True)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
 def cyl(name, loc, radius, depth, mat, axis="Z", verts=32, bevel=.008):
     bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth, location=loc)
     obj = bpy.context.object
@@ -336,9 +390,15 @@ def build_cart(index=1):
     add(box("Raised aluminium deck",(-.02,0,.49),(1.90,1.18,.055),M["metal"],.018))
     for side in (-1,1):
         y=side*.60
-        add(box("Curtain side valance",(-.05,y,.78),(1.82,.075,.57),M["curtain"],.025))
+        add(weather_curtain("Folded graphite weather curtain",-.96,.86,.495,1.065,
+                            side,.60,M["curtain"]))
         for x in (-.88,-.56,-.24,.08,.40,.72):
             add(box("Curtain retaining rib",(x,y+side*.041,.78),(.025,.018,.52),M["metal"],.006))
+        beam("Curtain upper hem rail",(-.96,y,1.065),(.86,y,1.065),.019,M["metal"])
+        beam("Curtain lower hem rail",(-.96,y,.51),(.86,y,.51),.024,M["metal"])
+        for x in (-.82,-.26,.30,.78):
+            add(box("Curtain tension strap",(x,y+side*.048,.79),(.035,.012,.46),M["darkmetal"],.009))
+            add(box("Curtain strap buckle",(x,y+side*.057,.58),(.052,.018,.045),M["metal"],.008))
         add(box("Amber reflective conspicuity tape",(-.08,y+side*.052,.57),(1.68,.015,.045),M["white"],.01))
         add(box("Rear red reflector",(-1.01,y+side*.05,.63),(.07,.018,.10),M["red"],.01))
     add(box("Front weather curtain",(.91,0,.78),(.07,1.18,.58),M["curtain"],.025))
