@@ -12,6 +12,7 @@ const packageExe = process.env.RAMPLAB_GOAL53_PACKAGE
   : path.join(root, 'unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe');
 const game = path.join(path.dirname(packageExe), 'RampLabViewer/Binaries/Win64/RampLabViewer.exe');
 const fullSuite = process.argv.includes('--full');
+const normalSpeed = process.argv.includes('--normal-speed');
 const stem = process.env.RAMPLAB_GOAL53_CAPTURE_STEM ?? 'goal53-fbo-fit086';
 const label = fullSuite ? `${stem}-full-20261117` : `${stem}-20261117`;
 const imageDir = path.join(root, 'evidence/goal53/after');
@@ -85,11 +86,17 @@ const references = fullSuite ? [
   ['airport-overview', 'Airport Overview', 8],
   ['gse-focused', 'Equipment Yard', 6.5],
 ];
+// Supplementary profile: retain each established simulator-time checkpoint,
+// but run the package at 1x to assess normal-operation performance and avoid
+// motion smear. The 1x taxi capture waits for the same late taxi state.
+const captureReferences = normalSpeed ? references.map(([id, camera, delay, playback = 10]) => [
+  id, camera, id === 'taxi-operation' ? 510 : delay * playback, 1,
+]) : references;
 const views = [];
-for (const [id, camera, delay, playback = 10] of references) {
+for (const [id, camera, delay, playback = 10] of captureReferences) {
   views.push(await capture(id, camera, delay, playback));
 }
-const warm = fullSuite ? await capture('warmed30-airport-overview', 'Airport Overview', 35, 10) : null;
+const warm = fullSuite ? await capture('warmed30-airport-overview', 'Airport Overview', 35, normalSpeed ? 1 : 10) : null;
 const gameBinary = game;
 const packageRoot = path.dirname(path.dirname(path.dirname(gameBinary)));
 const packageFiles = [packageExe, gameBinary, ...['RampLabViewer-Windows.pak', 'RampLabViewer-Windows.ucas', 'RampLabViewer-Windows.utoc'].map(name => path.join(packageRoot, 'Content/Paks', name))];
@@ -97,6 +104,7 @@ const buildLog = process.env.RAMPLAB_GOAL53_BUILD_LOG
   ? path.resolve(root, process.env.RAMPLAB_GOAL53_BUILD_LOG)
   : path.join(logDir, 'goal53-fbo-fit086-package.log');
 const record = {
+  capture_profile: normalSpeed ? 'supplementary normal-speed 1x; original views and thresholds unchanged' : 'original accelerated reference profile',
   source_commit: sourceCommit,
   working_tree_build: true,
   runtime: 'Packaged Win64 Development game',
