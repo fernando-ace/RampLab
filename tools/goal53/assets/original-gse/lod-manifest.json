@@ -5,25 +5,25 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
-      "bytes": 470140,
-      "sha256": "19e6aa856c929219c4405d63e00c1b128cbc4fb5924b4e63e9bc02c982b570a6",
+      "bytes": 1707164,
+      "sha256": "fdea4fc96bb92ebee00c84f63c17c5b2c1a745034254b379cb51646ca3c85a9c",
       "lods": [
         {
           "lod": 0,
-          "polygons": 6063,
-          "vertices": 5952
+          "polygons": 23181,
+          "vertices": 24156
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 2297,
-          "vertices": 1986
+          "polygons": 9552,
+          "vertices": 8982
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 656,
-          "vertices": 703
+          "polygons": 3133,
+          "vertices": 3304
         }
       ]
     },

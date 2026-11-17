@@ -1095,3 +1095,25 @@ Direct inspection of the packaged Equipment Yard image confirms the tug is now u
 | Airport-wide and production GSE visual gates | FAIL | Packaged Overview and Equipment Yard remain sparse; baggage tractor/trailers remain simplified |
 | Simulator authority, zero spend, KAUO boundary | PRESERVED | Static scenery only; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance gate remains unmet |
+
+### Continuation — original baggage tractor fleet-marking detail — 2026-11-18
+
+I added generic, project-owned fleet identifiers, service ventilation slats, and a reflective side marker to the procedurally generated baggage tractor. The markings carry no real company branding. The Blender source now supports a targeted `GOAL53_REBUILD_ONLY=tractor` export, and the LOD generator can rebuild a selected mesh while preserving the other manifest records. The FBX importer now rebinds the existing PBR material instances by stable source slot identity after replacement, preventing the static-mesh reimport from falling back to newly generated default materials.
+
+The tractor regenerated as a static FBX with 23,181 LOD0 polygons and three LODs, imported with world half-extents of 128.5 × 75.7 × 72.4 cm, and retained all nine project PBR material assignments. The fresh Win64 Development package built successfully. The unchanged 12-view suite captured live simulator state at 1920×1200 in every view. Reference FPS is 48.3–66.3; warmed Overview samples are 52.0, 54.6, 56.2, and 56.7 FPS; no sampled frame exceeded 500 ms. The package log, capture index, source FBXs, and Unreal mesh are retained with this change.
+
+Direct review of the packaged Equipment Yard image shows the new labels are only small close-view cues at the fixed camera distance. The Overview still has a broad, nearly empty apron/grass composition and undersized features. This iteration does not meet the original production-quality GSE or airport-wide visual gates. No simulator code or scenario changed; KAUO remains `DATA_BLOCKED`, the existing Cesium dependency remains available, and spend remains zero.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original baggage tractor model enriched and regenerated from source | PASS for asset update | `generate_original_gse.py`; source FBX and provenance |
+| LOD0/1/2 static FBX regenerated | PASS | `prepare_original_gse_lods.py`; `lod-manifest.json` |
+| Unreal static import preserves project PBR assignments | PASS | Import log shows nine stable material-instance bindings |
+| Fresh packaged Win64 Development runtime | PASS | `goal53-gse-fleet-decals-package.log` |
+| Original fixed 12-view suite, live state, 1920×1200 | PASS | `goal53-gse-fleet-decals-full-capture-index.json` |
+| Reference FPS >=45 | PASS | 48.3–66.3 FPS |
+| Warmed Overview FPS >=45 | PASS | 52.0–56.7 FPS |
+| Sampled frames over 500 ms | PASS | Zero throughout indexed suite |
+| Production GSE and airport-wide visual gates | FAIL | Equipment Yard remains distant/simplified; Overview remains sparse |
+| Simulator authority, zero spend, and KAUO boundary | PRESERVED | Static asset-only change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual gate remains open |

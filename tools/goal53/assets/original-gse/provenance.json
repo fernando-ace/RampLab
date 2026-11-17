@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "1b5a9566993f8fceca380298e992d235633b1f74e3c5b8a2e7ce3fa096c5846f",
+  "generator_sha256": "8962891041559cfb81f8aaab68ad2f1917da041ffe017d5adc5497c996f3a8f6",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -25,8 +25,8 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 297484,
-      "sha256": "1baa25df344a49f5f0fd028772859a23c5ac40e675f66697ad002a2f0c99d25a",
+      "bytes": 1074236,
+      "sha256": "406b3bc21dbd6c62b60df37c7e909d9e22d562c2f287aac3865f112516f05981",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },

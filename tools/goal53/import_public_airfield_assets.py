@@ -1,8 +1,15 @@
 import unreal
 from pathlib import Path
 import json
+import re
 root=Path(unreal.Paths.project_dir()).resolve().parents[1]
 fbx=root/'Intermediate/goal53-static-fbx'
+GSE_PBR_KEYS=(
+ 'gse_safety_amber_enamel','gse_deep_amber_panels','gse_molded_tire_rubber',
+ 'gse_smoked_laminated_glass','gse_brushed_galvanized_steel','gse_chassis_graphite',
+ 'gse_wheel_alloy','gse_led_lens','gse_tail_lamp','gse_reflective_safety_tape',
+ 'gse_seat_vinyl','trailer_graphite_weather_curtain','baggage_navy_textile',
+ 'baggage_oxblood_textile','baggage_canvas','loader_reinforced_black_belt')
 items=[
  ('flightgear-goldhofert-pushback-tug-static','SM_GPL2GoldhofertPushback','/Game/Goal53/GSE'),
  ('flightgear-gpl3-volvo-fuel-truck','SM_GPL3VolvoFuelTruck','/Game/Goal53/GSE'),
@@ -77,6 +84,27 @@ for source_name,asset_name,dest in items:
  asset_path=dest+'/'+asset_name
  mesh=unreal.EditorAssetLibrary.load_asset(asset_path)
  if not mesh: raise RuntimeError('Static mesh import failed: '+asset_path)
+ if is_original_gse:
+  # FBX replace imports can create fresh source materials and detach the
+  # project-owned PBR instances. Rebind by the stable authored slot identity.
+  slots=list(mesh.get_editor_property('static_materials'))
+  assignments=[]
+  for slot in slots:
+   source_material=slot.get_editor_property('material_interface')
+   names=[]
+   if source_material: names.append(re.sub(r"_+","_",re.sub(r"[^a-z0-9]+","_",source_material.get_name().lower())).strip("_"))
+   try: names.append(re.sub(r"_+","_",re.sub(r"[^a-z0-9]+","_",str(slot.get_editor_property('material_slot_name')).lower())).strip("_"))
+   except Exception: pass
+   key=next((candidate for candidate in GSE_PBR_KEYS if any(name.startswith(candidate) for name in names)),None)
+   if key is None: raise RuntimeError('No project PBR identity for imported GSE slot: '+str(names))
+   material=unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_'+key)
+   if not material: raise RuntimeError('Missing project GSE PBR instance: MI_'+key)
+   slot.set_editor_property('material_interface',material)
+   assignments.append({'slot':str(slot.get_editor_property('material_slot_name')),'instance':material.get_path_name()})
+  mesh.set_editor_property('static_materials',slots)
+  if not unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False):
+   raise RuntimeError('Could not save project PBR assignments: '+asset_path)
+  unreal.log('GOAL53_GSE_PBR_REBOUND '+json.dumps({'asset':asset_path,'slots':assignments}))
  if source_name=='amvlab-a320-with-cc0-gear':
   texture_source=root/'Intermediate/goal53-static-fbx/amvlab-a320-textures/UV_1KLM_random01_no_logo.png'
   texture_dest='/Game/Goal53/Aircraft'

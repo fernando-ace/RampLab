@@ -152,6 +152,27 @@ def torus(name, loc, major, minor, mat, axis="Y"):
     return finish(obj, name, mat)
 
 
+def raised_text(name, body, loc, size, mat, side):
+    """Create shallow, generic fleet lettering oriented toward a vehicle side."""
+    bpy.ops.object.text_add(location=loc)
+    obj = bpy.context.object
+    obj.name = name
+    obj.data.body = body
+    obj.data.size = size
+    obj.data.align_x = "CENTER"
+    obj.data.align_y = "CENTER"
+    obj.data.extrude = .0015
+    obj.data.bevel_depth = .0006
+    if side > 0:
+        # The far side needs a half-turn about the decal normal to keep its
+        # baseline upright while still facing outward.
+        obj.rotation_euler = (math.pi * .5, 0.0, math.pi)
+    else:
+        obj.rotation_euler[0] = math.pi * .5
+    bpy.ops.object.convert(target="MESH")
+    return finish(bpy.context.object, name, mat)
+
+
 def tire(name, x, y, z, radius, width):
     cyl(name + " | carcass", (x,y,z), radius, width, M["rubber"], "Y", 40, .014)
     torus(name + " | sidewall bead", (x, y-width*.51, z), radius*.80, radius*.055, M["rubber"])
@@ -226,6 +247,24 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
             (.91,.94),(1.02,.75),(.98,.69)],side*.455,.022,M["paint_dark"],.012))
         add(box("Hood pin",(.05,side*.475,.965),(.035,.018,.035),M["metal"],.01))
         add(box("Hood reflective stripe",(.47,side*.47,1.075),(.38,.014,.018),M["white"],.007))
+        # A small fleet badge and operational stencils break up the large
+        # enamel panels. The lettering is generic and carries no third-party
+        # identity or trade dress.
+        add(box("Hood fleet badge backing",(.48,side*.478,.815),(.76,.018,.17),M["darkmetal"],.022))
+        add(raised_text("Embossed RAMP OPS fleet stencil","RAMP OPS",
+                        (.48,side*.491,.815),.105,M["white"],side))
+        add(box("Cab fleet number backing",(-.48,side*.472,1.13),(.37,.014,.12),M["paint_dark"],.015))
+        add(raised_text("Cab fleet number stencil","04",
+                        (-.48,side*.483,1.13),.085,M["white"],side))
+        # Recessed-looking service ventilation and fastener rails add scale
+        # cues to the engine cover without changing its real-world envelope.
+        for vent in range(5):
+            add(box("Engine service vent",(.20+vent*.085,side*.481,.735),
+                    (.045,.012,.105),M["darkmetal"],.012))
+            add(box("Vent highlight",(.20+vent*.085,side*.489,.735),
+                    (.012,.008,.085),M["metal"],.004))
+        add(box("Reflective side marker lens",(.99,side*.482,.795),
+                (.075,.018,.045),M["light"],.012))
         # Pressed wheel arches follow the tire radius instead of a flat cap.
         for x in (-.82,.77):
             radius = .34 if x < 0 else .36
@@ -410,7 +449,11 @@ def create_preview(objects):
 
 
 rebuild_only=os.environ.get("GOAL53_REBUILD_ONLY", "")
-if rebuild_only == "trailer":
+if rebuild_only == "tractor":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    tractor=build_tractor()
+    merge_export("SM_RampLabBaggageTractor",tractor,OUT/"SM_RampLabBaggageTractor.fbx")
+elif rebuild_only == "trailer":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     cart=build_cart()
     # Bring the enclosed baggage cart to a realistic ~3.4 m road length while
@@ -450,7 +493,7 @@ else:
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only != "trailers":
+if rebuild_only not in ("trailers", "tractor"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -463,7 +506,7 @@ if rebuild_only != "trailers":
             review.append(obj)
     create_preview(review)
 print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only != "trailers" else "unchanged"})
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",

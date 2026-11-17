@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import hashlib
+import os
 import bpy
 import json
 
@@ -62,8 +63,19 @@ def create_lods(name):
             "lods": stats}
 
 
-results = [create_lods(name) for name in NAMES]
-(ASSET_DIR / "lod-manifest.json").write_text(json.dumps({
+requested = {name.strip() for name in os.environ.get("GOAL53_LOD_ASSETS", "").split(",") if name.strip()}
+unknown = requested.difference(NAMES)
+if unknown:
+    raise ValueError("Unknown GSE LOD asset(s): " + ", ".join(sorted(unknown)))
+selected = tuple(name for name in NAMES if not requested or name in requested)
+results = [create_lods(name) for name in selected]
+manifest_path = ASSET_DIR / "lod-manifest.json"
+if requested and manifest_path.is_file():
+    previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+    by_asset = {item["asset"]: item for item in previous["lods"]}
+    by_asset.update({item["asset"]: item for item in results})
+    results = [by_asset[name] for name in NAMES if name in by_asset]
+manifest_path.write_text(json.dumps({
     "generator": "tools/goal53/prepare_original_gse_lods.py",
     "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
     "lods": results,

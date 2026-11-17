@@ -1,0 +1,325 @@
+{
+  "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-fleet-decals-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fleet-decals-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366533120,
+      "sha256": "DCB147E28215C2AB3C83002748EC7135F67F37027567C6C7CD2C6B46DFAC33DC"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fleet-decals-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "5A23E7A1CF6F07F390E24600DD0C88AD19DCB2781B4D97BF0D8E03578EE67884"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fleet-decals-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 188389648,
+      "sha256": "AD25BF86CDBBF803ADBF13DBBF80FB214022A37917A66791DF1FC9DECE088A3C"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fleet-decals-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 181169,
+      "sha256": "85BF7D7BD6C89BB3A7A4A9AE472F73AD9E4D19FC532E49FD2AD6FB457626E4F9"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-fleet-decals-package.log",
+    "sha256": "0E9B8365F8066AB1452AF8F07922C1F54514BBB93DECD0848D695A45F4FC19EC"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 48.3,
+    "reference_fps_max": 66.3,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      52.0,
+      54.6,
+      56.2,
+      56.7
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-airport-overview.png",
+      "image_sha256": "C26C1C447AFCFF512A1606BF20E4E0AE028B5EFF9928F5B13BAA62375765A85F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-airport-overview.log",
+      "runtime_log_sha256": "0F7001C04114CF2317E8E7D258565EE8C6BD138DE92C0F36906E0DBE7633683E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-apron-operation.png",
+      "image_sha256": "59100E4143019942338F29E63DE0C3E2748D5FA8EC7AFBF04855E59B6662E50D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-apron-operation.log",
+      "runtime_log_sha256": "4527E99F4F089C697DECEE9A873F87129076CCDBADD7E310E23A8BCFCEDA2E04",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-active-aircraft-service.png",
+      "image_sha256": "90431075373D9EB171AE24EB2F561B0FF35B6BC15A86691513B606649C37BC47",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "4742EE2542A76EACEB09B8717CF336645628AAA941DDD2B57B55A2E4EA344935",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-taxi-operation.png",
+      "image_sha256": "D2CA1481B916DCD0BF4E697D5DDFF7AFD5D6B8BD42C0253D7E074E8B5616DDDE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-taxi-operation.log",
+      "runtime_log_sha256": "D1B35F6AAC75F66CFEAACA69F5503EAC1CCF9BE983CACC5462F98D3A0F3E8A18",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.1,
+        56.2,
+        57.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-runway-environment.png",
+      "image_sha256": "C216701C5FBC88D2C1DA4113819F23991C9F70C4C6F628CCB37968CA2E87046D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-runway-environment.log",
+      "runtime_log_sha256": "57FD7CF547E9CBA96FCE6D1E66BA89D385AE73C7932AE72A96BF19822E3AE68F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.0,
+        59.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-low-angle-aircraft.png",
+      "image_sha256": "61DEB359F225F9F147B456E810C5551FB4DBDA274C9FFDF466C3B6B4DD25DC47",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "EA04B2078B461A3FCEF0285D7614291A93A84ED5EB1B23AF277C60A68675EACD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-gse-focused.png",
+      "image_sha256": "92DDA79746A930983B71B58CA7FA67CD8E3A28022C870DADCCCC4565701C2D50",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-gse-focused.log",
+      "runtime_log_sha256": "26F91AA13A87AD702ECBB9DA80954220B7BB6E43EF5E416BC03C7D5302766244",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "B58D3B848429FADB548115E3056540EA442502BC0C0ECFF5490728CA1F871EBC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "2854F636BFBFDC8E0B80C402CAE2E9F75007B5EB5D9ED1AE2D27B5C2A7AE4392",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "65C7FCC426FF73DEA99DCC752FE6CCA339770FA406EA75162BD0C556BC23F089",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "5C22D0A5B368503AB8D83F9B9FAB46AC7B61ED0FFC6829840788E8F2388B286A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-cinematic-hero.png",
+      "image_sha256": "6E720C375F0C097BED2FAD50968FB4237FA66A7949F5F8E67E67572943E4932B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "DA219D5D8D935DF026A1B6283D29F6C1B760F1AE86F2227519BD66FDBF489F2C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-debug-mode-proof.png",
+      "image_sha256": "620410E478FC32C1F771BBEB3F2542FCA6EE15141A4BD96F4FFD6E45008680D5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "59ADC78B8EAB9A2C60149D7E7773F1345B71404A2888A2C62596727EDC96E51C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+      "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-presentation-mode-proof.png",
+      "image_sha256": "487DD48B261718A50DEC8A57FCEED845CE59E67CC4F2B5DB8BE4384BC71B3783",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "1FE20BB495539617AE50D605DC72F66F63E5714DEB6D8E5C5E12C4C482B1761A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "e8609a126d26a5b717e934624155103e07f9c29f",
+    "image": "evidence/goal53/after/goal53-gse-fleet-decals-20261118-warmed30-airport-overview.png",
+    "image_sha256": "F0A690B6F9E51E96DD74327646F3CC256F2B5F88C723BC918BA477BA9131B758",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-fleet-decals-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "52A89DC1595F1D9FD8742C9E606ACA5670DC6FD68EE1403C5670D4BCFF932020",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      52.0,
+      54.6,
+      56.2,
+      56.7
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "working_tree_changes": [
+    "tools/goal53/generate_original_gse.py",
+    "tools/goal53/prepare_original_gse_lods.py",
+    "tools/goal53/import_public_airfield_assets.py",
+    "tools/goal53/assets/original-gse/SM_RampLabBaggageTractor.fbx",
+    "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTractor.fbx",
+    "tools/goal53/assets/original-gse/provenance.json",
+    "tools/goal53/assets/original-gse/lod-manifest.json",
+    "unreal/RampLabViewer/Content/Goal53/GSE/SM_RampLabBaggageTractor.uasset"
+  ]
+}
