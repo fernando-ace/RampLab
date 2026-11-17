@@ -1,0 +1,35 @@
+{
+  "trace": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\evidence\\goal53\\runtime\\goal53-taa-insights-20261118-airport-overview.utrace",
+  "trace_sha256": "2CE6BB84794AC4D558FC0EA63FE553E071C0B900D67649FDD1CF419698BE262C",
+  "insights_executable": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealInsights.exe",
+  "warm_interval_seconds": [
+    15,
+    34
+  ],
+  "exports": {
+    "goal53-taa-insights-warm-20261118-threads.csv": {
+      "sha256": "842C7D084A9858783B2FB608ADC260BA533399EAF40E873F44D432168C2FA518",
+      "size_bytes": 2559
+    },
+    "goal53-taa-insights-warm-20261118-timers.csv": {
+      "sha256": "55C029F487097FDD6424BDCBE7A77EB8B0FC515570D9AA4966643234058672EF",
+      "size_bytes": 545322
+    },
+    "goal53-taa-insights-warm-20261118-cpu-warm-stats.csv": {
+      "sha256": "532F03D9D28A98B9162FD42B5C862E9E676B52E54F80C0852EED273698CDDA62",
+      "size_bytes": 39093
+    },
+    "goal53-taa-insights-warm-20261118-gpu-warm-stats.csv": {
+      "sha256": "0B18F13A72B9F26D378446CA283F58B9BE97E4A8226136C70AF7A5FC7EC91E21",
+      "size_bytes": 14256
+    },
+    "goal53-taa-insights-warm-20261118-analysis.log": {
+      "sha256": "A2DE49F0D7FCB9B4AFE2DE2EF68E5E2B230965D3E34B46E6DC579DE0D9597C36",
+      "size_bytes": 56607
+    },
+    "goal53-taa-insights-warm-20261118-exports.rsp": {
+      "sha256": "5937F9E1A5BAFA292CD3DBDEE468DF7C0F3952C43DF51D92C23590F3438F53DE",
+      "size_bytes": 908
+    }
+  }
+}

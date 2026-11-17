@@ -1,0 +1,79 @@
+Id,Name,Group
+1196447025,GPU1,GPU
+1196447026,GPU2,GPU
+1448235845,VerseSampling,Verse
+16777216,Game Frames,Frame Tracks
+16777217,Rendering Frames,Frame Tracks
+65536,GPU0-Graphics0,GPU
+65538,GPU0-Copy0,GPU
+65537,GPU0-Compute0,GPU
+2,GameThread,
+26,RHIThread,Render
+27,RenderThread 0,Render
+28,RTHeartBeat 0,Render
+65,FAsyncLoadingThread,AsyncLoading
+4,BackgroundThreadPool #0,BackgroundThreadPool
+5,BackgroundThreadPool #1,BackgroundThreadPool
+16,IOThreadPool #0,IOThreadPool
+17,IOThreadPool #1,IOThreadPool
+18,IOThreadPool #2,IOThreadPool
+19,IOThreadPool #3,IOThreadPool
+40,Background Worker #12,PSOPrecompilePool
+41,PSOPrecompilePool #0,PSOPrecompilePool
+42,PSOPrecompilePool #1,PSOPrecompilePool
+43,PSOPrecompilePool #2,PSOPrecompilePool
+6,Foreground Worker #0,Foreground Workers
+10,Foreground Worker #1,Foreground Workers
+11,Foreground Worker (Standby #0),Foreground Workers
+7,Background Worker #0,Background Workers
+25,Background Worker #1,Background Workers
+29,Background Worker #2,Background Workers
+30,Background Worker #3,Background Workers
+32,Background Worker #5,Background Workers
+33,Background Worker #6,Background Workers
+34,Background Worker #7,Background Workers
+35,Background Worker #8,Background Workers
+45,Background Worker #13,Background Workers
+46,Background Worker #14,Background Workers
+50,Background Worker #15,Background Workers
+51,Background Worker #16,Background Workers
+55,Background Worker (Standby #0),Background Workers
+71,Background Worker (Standby #1),Background Workers
+44,PSOPrecompilePool #3,Background Workers
+56,PSOPrecompilePool #9,Background Workers
+57,PSOPrecompilePool #10,Background Workers
+67,AudioMixerNullCallbackThread,
+70,AudioDeviceThread(1),
+22,WindowsRawInputThread,
+23,RHIInterruptThread,
+24,RHISubmissionThread,
+69,AudioMixerRenderThread(1),
+8,FHeartBeatThread,
+20,IoService,
+21,IoDispatcher,
+12,FMediaTicker,
+13,HttpManagerThread,
+14,OnlineAsyncTaskThreadNull DefaultInstance(1),
+15,OutputDeviceRedirector,
+39,RHIFrameFlipStatTrackingRunnable,
+64,FMessageBus.DefaultBus.Router,
+66,ScreenSaverInhibitor,
+31,Background Worker #4,
+36,Background Worker #9,
+37,Background Worker #10,
+38,Background Worker #11,
+54,Background Worker #17,
+9,FAsyncWriter_goal53-taa-insights-20261118-airport-overview,
+47,PSOPrecompilePool #4,
+48,PSOPrecompilePool #5,
+49,PSOPrecompilePool #6,
+52,PSOPrecompilePool #7,
+53,PSOPrecompilePool #8,
+58,PSOPrecompilePool #11,
+59,PSOPrecompilePool #12,
+60,PSOPrecompilePool #13,
+61,PSOPrecompilePool #14,
+62,PSOPrecompilePool #15,
+63,PSOPrecompilePool #16,
+68,WasapiServiceWatcher,
+3,Trace,

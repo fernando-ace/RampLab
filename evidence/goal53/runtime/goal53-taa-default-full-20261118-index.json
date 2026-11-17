@@ -1,0 +1,317 @@
+{
+  "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-taa-default-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-taa-default-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366531584,
+      "sha256": "AE6A748C4E17CFBDDCB20F9FE90BAC680244CA82C1AB4BCBBA5710271363282E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-taa-default-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "11AFAE6E9839F5C05450CB9C4D228417053041C13F6986214EC194B71E7DE79F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-taa-default-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 187451664,
+      "sha256": "F10AEA909C7226EC9A9C14100CBA9B131C56F9C4EEC90705141043E5D53E83BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-taa-default-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 180629,
+      "sha256": "251D2367FB4604989922C433A229A37B0271EABBC164E9A719C011FBF62BE1D7"
+    }
+  ],
+  "project_config_sha256": "87B0A94C863F4C0637F50574462F82796DA99CA5B7A8317F781831CE11C87D5D",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-taa-default-package.log",
+    "sha256": "30730AFB55A7AC33E26C5DB9D3FC28DADC8147EBB6329CEB9C9EDF525524A35D"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 62.8,
+    "reference_fps_max": 95.8,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      75.8,
+      81.1,
+      80.8,
+      82.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-airport-overview.png",
+      "image_sha256": "0EF8C0262CF11875A9318903E149200662A783F85A4774073C1090C6620A36D9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-airport-overview.log",
+      "runtime_log_sha256": "09E2C3870E7B1F47239ECCB36FAE2171B7D4011D8D71F8ED6E058952BDE34D67",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        95.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-apron-operation.png",
+      "image_sha256": "176F461E2F55270FE07F8D8D9CB05CC4629C8BDD8988C02092B79EC338C371A4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-apron-operation.log",
+      "runtime_log_sha256": "CA85FD6A945E8947026B8FB933D58D93BE286F74E4D15993AC0ECE4F89F3AE25",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        90.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-active-aircraft-service.png",
+      "image_sha256": "1EC6F46A3F5748689A6FCAA59F325FF3445DDBA378A1E5E0B781802D4C30BC0F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "E26B8AAE6BC83BE885A7971014C78CE71277108DFE29148456CBA0B3C3D8AE9D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        88.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-taxi-operation.png",
+      "image_sha256": "89634B1E7F3BF8103BEB75873879A21DDCB78F960A157F3C420B7701EB0E5F3D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-taxi-operation.log",
+      "runtime_log_sha256": "773BB64DFD2C3ED05A3B0D90A915B51E887F53CB048D980C83A8B5FFAAD27C1C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        74.4,
+        83.7,
+        85.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-runway-environment.png",
+      "image_sha256": "383498EF11185AA7E8765E9D86CC5A182ACBFBA55CEC01EF1FE3815989BE8D69",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-runway-environment.log",
+      "runtime_log_sha256": "AA97952ED7CC52BD18502753E85DDEDAEA8FF23D3B32C4D29940F72A191F7941",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.0,
+        79.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-low-angle-aircraft.png",
+      "image_sha256": "0E209813F9EF2E143DF05DA7BA62FDDF7B6F4D4702E1AE870CDD3BF4EF123EF7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "8B73911F17298FBC4AF99CBAA2F098BC3C5A4B6773BD5AA1778F56F9F4FCDD57",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        84.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-gse-focused.png",
+      "image_sha256": "D68F831ABDE155D09ABD10C1EE2CB41B88CC955DD917BA6121D03F9FB1D0F1A9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-gse-focused.log",
+      "runtime_log_sha256": "08D120D40F054D821BA83F853B0471FA46F43789F180B0914E136E3002B77CE4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        79.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "693141013DFF4B3754686A89AAF1AB9D5857EADB29C92B9D45EEB6C0BD8D9CA5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "6F95318FE86D1C0B264AD0D57E3CB2B6F45CB1D3D220AB5CA778D292A0F95D00",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        90.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "B03653D0F3AC0F0A138547618F3B48A79118D52DC49C693F9E435DCF4E5D63B8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "00E6113E91D3008C9204293FA61FE7B8F40EED149A7230AB36965B2CA91FEA2F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-cinematic-hero.png",
+      "image_sha256": "BA616EBE0DF9B1733D249E4EA073D8C7E19C96F12D1FC6341CB430BA9A5D68C9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "AF9F93BD417272FF13D9C6FF4989FC78BBB01493FA92E9DB8CEFDEF1D6C064E7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-debug-mode-proof.png",
+      "image_sha256": "FF5756B332BF81FA16FB7D51F98581FAFB9031BBDF566CB95D343C2DE3110118",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "2EAE6F6F2B769AD843CD5F53150C3501D559CD92F451AF7AC74AB7B640F3D8A4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.9,
+        65.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+      "image": "evidence/goal53/after/goal53-taa-default-full-20261118-presentation-mode-proof.png",
+      "image_sha256": "60E557A557C23ACBE71881AB911BF18F6263B1A5F7083A00DB2249E769C1A7CE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "991AC7E419B9AC1B4681EC3C81D1347D1636CE8044B07355628FA6C5D9D6FFDF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        76.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "7beebacea2087379e75805a2f8d5803b2b4ef02c",
+    "image": "evidence/goal53/after/goal53-taa-default-full-20261118-warmed30-airport-overview.png",
+    "image_sha256": "E5D8D672ED05C02E3B3CAD4C6A8A9AF42C9F133075CC77401E337B1EC955E4D0",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-taa-default-full-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "362227498F37A81F45E7ADB92982C50F1204818DB55A9B62B14928884BC60C20",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      75.8,
+      81.1,
+      80.8,
+      82.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

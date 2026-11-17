@@ -994,3 +994,23 @@ The supplemental run recorded 41.0 and 37.1 FPS and zero sampled frames over 500
 | Production visual bar | FAIL | Airport Overview, Equipment Yard, and baggage-service capture remain visibly simplified/sparse |
 | Simulator authority, zero spend, KAUO status | PRESERVED | No simulator/scenario changes; `DATA_BLOCKED`; no paid/account actions |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+
+### Continuation — packaged TAA performance qualification — 2026-11-18
+
+A fresh packaged Win64 Development build uses native-resolution TAA (`r.AntiAliasingMethod=2`) as the project default. This follows the packaged trace investigation: the prior default TSR path averaged about 25.1 ms GPU frame time (about 15.1 ms in TSR); the TAA diagnostic averaged about 10.9 ms GPU frame time, with TAA about 1.4 ms. The setting was checked in packaged Overview and Equipment Yard captures before becoming the project default. The capture profile, cameras, simulator, and scenario were not changed.
+
+The actual packaged runtime was rebuilt and all 12 fixed 1920×1200 Goal 53 views were captured with live simulator state. All 12 views measured 62.8–95.8 FPS. Four warmed Overview samples measured 75.8, 81.1, 80.8, and 82.1 FPS. No sampled frame exceeded 500 ms. The package build log and image/log hashes are recorded in the standalone capture index. KAUO remains `DATA_BLOCKED`; spend was zero. No simulator source changed in this milestone, so this does not replace the existing simulator regression evidence.
+
+Visual inspection of the packaged captures still fails the original completion bar. The airport Overview remains dominated by a broad green field and detached apron strip; the terminal silhouette, aircraft, and equipment are too small and sparse at that scale. Apron and Equipment Yard views still read as mostly empty pavement with simplified scene dressing. TAA improves performance without materially changing those visual deficiencies. The goal remains open; the visual threshold has not been reduced.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Packaged build with project-default TAA | PASS | `evidence/goal53/runtime/goal53-taa-default-package.log`; package hashes in the standalone index |
+| Original 12 packaged reference views, 1920×1200, live simulator state | PASS | `evidence/goal53/runtime/goal53-taa-default-full-20261118-index.json` |
+| Reference-view performance >=45 FPS | PASS | 12/12 views; observed range 62.8–95.8 FPS |
+| Warmed Overview >=45 FPS | PASS | Four samples; observed range 75.8–82.1 FPS |
+| No sampled frame over 500 ms | PASS | Zero across reference and warmed samples in the standalone index |
+| Airport-wide visual quality bar | FAIL | Packaged Overview, Apron, and Equipment Yard screenshots remain sparse and simplified |
+| Simulator authority, KAUO status, zero-spend policy | PRESERVED | No simulator/scenario edits; `DATA_BLOCKED`; index records zero spend |
+| Goal 53 complete | NO | Original visual completion bar remains unmet |
