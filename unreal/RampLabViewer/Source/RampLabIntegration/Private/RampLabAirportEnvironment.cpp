@@ -148,6 +148,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
         TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
     Cc0AirportTerminalMesh = Cc0Terminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0TerminalNoBridges(
+        TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminalNoBridges.SM_CC0AirportTerminalNoBridges"));
+    Cc0AirportTerminalNoBridgesMesh = Cc0TerminalNoBridges.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Fence(
         TEXT("/Game/Goal53/Environment/SM_CC0FenceBay.SM_CC0FenceBay"));
     Cc0FenceBayMesh = Cc0Fence.Object;
@@ -1298,7 +1301,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
                     const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
-                        && (OriginalFboTerminalMesh != nullptr || Cc0AirportTerminalMesh != nullptr);
+                        && (Cc0AirportTerminalNoBridgesMesh != nullptr
+                            || OriginalFboTerminalMesh != nullptr || Cc0AirportTerminalMesh != nullptr);
                     const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
                         && (OriginalMaintenanceHangarMesh != nullptr || Cc0AircraftHangarMesh != nullptr);
                     UMaterialInstanceDynamic* StructureSurface =
@@ -1314,13 +1318,25 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // Prefer the original project-authored FBO terminal. Its
                         // pivot is on the foundation, and its apron facade points
                         // +Y. Derive a uniform fit from the simulator's support pad.
-                        const double TerminalScale = OriginalFboTerminalMesh != nullptr
-                            ? FMath::Min((Bounds.X * 0.72) / 82.0, (Bounds.Y * 0.30) / 27.0)
-                            : 0.68;
-                        UStaticMesh* TerminalMesh = OriginalFboTerminalMesh != nullptr
-                            ? OriginalFboTerminalMesh : Cc0AirportTerminalMesh;
-                        AddStaticAsset(OriginalFboTerminalMesh != nullptr
-                                ? TEXT("DemoRampLabFboTerminal") : TEXT("DemoCC0AirportTerminal"),
+                        // The CC0 hall without passenger bridges fits the synthetic
+                        // terminal support area while avoiding bridges that would
+                        // imply gate stands absent from this scenario. Its source
+                        // dimensions are 128 x 79.94 m and its materials are the
+                        // already-imported CC0 PBR set. Scale it to 90% so the
+                        // whole hall fits inside the 240 x 90 m synthetic support
+                        // area rather than the narrower proxy-building estimate.
+                        UStaticMesh* TerminalMesh = Cc0AirportTerminalNoBridgesMesh != nullptr
+                            ? Cc0AirportTerminalNoBridgesMesh
+                            : OriginalFboTerminalMesh != nullptr ? OriginalFboTerminalMesh : Cc0AirportTerminalMesh;
+                        const bool bUsesDetailedCc0Hall = Cc0AirportTerminalNoBridgesMesh != nullptr;
+                        const double TerminalScale = bUsesDetailedCc0Hall
+                            ? FMath::Min((Bounds.X * 0.72) / 128.0, 0.90)
+                            : OriginalFboTerminalMesh != nullptr
+                                ? FMath::Min((Bounds.X * 0.72) / 82.0, (Bounds.Y * 0.30) / 27.0)
+                                : 0.68;
+                        AddStaticAsset(bUsesDetailedCc0Hall ? TEXT("DemoCC0AirportTerminalNoBridges")
+                                : OriginalFboTerminalMesh != nullptr
+                                    ? TEXT("DemoRampLabFboTerminal") : TEXT("DemoCC0AirportTerminal"),
                             TerminalMesh, Location - FVector(0.0, 0.0, 500.0),
                             FVector(TerminalScale));
                         // Keep the existing non-colliding CC-BY tower visible

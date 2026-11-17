@@ -62,6 +62,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalFboTerminalMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0AircraftHangarMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0AirportTerminalMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0AirportTerminalNoBridgesMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0FenceBayMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0GroundPowerUnitMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> CcByControlTowerMesh;

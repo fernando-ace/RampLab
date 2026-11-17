@@ -669,3 +669,20 @@ Direct review of the overview and cinematic packaged views confirms the new hang
 | Airport, GSE, and portfolio visual gates | FAIL | Direct review of overview, Equipment Yard, and cinematic package images |
 | Simulator authority and KAUO boundary | PASS | Static synthetic viewer scenery only; KAUO remains `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original acceptance gates remain open |
+
+### Continuation — bridge-free CC0 terminal hall in packaged synthetic airport — 2026-11-17
+
+The existing Innerscene CC0 airport terminal included three passenger bridges, but the synthetic terminal support area has no adjacent stands. I added a deterministic Blender FBX conversion that removes only the two bridge mesh objects and retains the glazed terminal hall. The Unreal importer maps its 20 material slots to the PBR materials already imported from the source GLB. The variant is static, non-operational scenery, appears only in the synthetic Demo Airport, and fits the authored 240 × 90 m support area at 0.9 scale. Source and export hashes, license, removed object names, material map, and bounds are recorded in `tools/goal53/assets/innerscene-terminal-no-bridges-provenance.json`.
+
+The Editor and Game targets compiled and BuildCookRun produced a fresh Win64 Development package. The 0.9-scale packaged Airport Overview capture is 1920 × 1200 with live simulator state, 41.3 FPS, and zero sampled frames over 500 ms. Direct review finds a more legible detailed hall, while the airport still shows sparse context, isolated apron slabs, and a low-detail aircraft/GSE presentation. The visual gate fails and the 45 FPS gate fails. A two-view targeted capture at the initial 0.337 fit scale is retained for comparison in `goal53-terminal-hall-capture-index.json`; the final 0.9-scale view is in `goal53-terminal-scale90-capture-index.json`. The final evidence index marks the full 12-view gate as unevaluated, so it does not override the previous complete full-suite results.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible bridge-free CC0 terminal conversion and static import | PASS | Blender conversion/import scripts, provenance manifest, Unreal asset |
+| Packaged terminal selection and geometry fit | PASS | Viewer adapter, successful package, 0.9-scale overview |
+| Target capture resolution and live state | PASS | Targeted overview is 1920 × 1200 and includes live state |
+| 45 FPS requirement | FAIL | Targeted overview: 41.3 FPS |
+| Airport-wide visual and portfolio gates | FAIL | Direct packaged overview review |
+| Complete 12-view package gate | NOT EVALUATED in this iteration | Full-suite evidence from the previous iteration remains in force |
+| Simulator authority and KAUO boundary | PASS | Viewer-only synthetic decoration; KAUO remains `DATA_BLOCKED` |
+| Goal 53 complete | NO | Visual and performance gates remain open |

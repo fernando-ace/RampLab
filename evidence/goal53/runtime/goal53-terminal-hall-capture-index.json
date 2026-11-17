@@ -1,0 +1,70 @@
+{
+  "source_commit": "91decec",
+  "runtime": "Packaged Win64 Development game",
+  "asset": "/Game/Goal53/Environment/SM_CC0AirportTerminalNoBridges",
+  "package": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\unreal\\RampLabViewer\\Intermediate\\goal53-terminal-variant-package\\Windows\\RampLabViewer.exe",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "91decec",
+      "image": "evidence/goal53/after/goal53-terminal-hall-20261117-airport-overview.png",
+      "image_sha256": "69326162EED1FD315CF9AAC8CD0654229CB684EAC559C30E132A5516BA8B5D50",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-hall-20261117-airport-overview.log",
+      "runtime_log_sha256": "CD3A056E76176D120988DD0D3D017DB21EAF1C17429F9E902624A8BBE2E205DC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "91decec",
+      "image": "evidence/goal53/after/goal53-terminal-hall-20261117-apron-operation.png",
+      "image_sha256": "DF3B1BD5DE79FE04E245D3B255D9BAEEB355B58282FA90C56F91921C959DABB8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-hall-20261117-apron-operation.log",
+      "runtime_log_sha256": "90C36FE24FD61F42871DEC4BA4732263268EE692775DD23BAAAC7FD6D8576216",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "summary": {
+    "all_1920x1200": true,
+    "live_state": true,
+    "fps_samples": [
+      44.5,
+      47.9
+    ],
+    "zero_over_500ms": true,
+    "airport_visual_gate_passed": false,
+    "full_original_gate_evaluated": false
+  },
+  "base_commit": "91decec",
+  "working_tree_build_note": "The package was built from the uncommitted terminal-variant viewer integration on top of base commit 91decec; the capture helper records that base revision in each view.",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "build_logs": {
+    "game": {
+      "path": "evidence/goal53/runtime/goal53-terminal-variant-game-build.log",
+      "sha256": "3F4AC78E184ADCC197EA24605A118979AB646E0A55A1E0EA1EF77DEDB0EC7E1B"
+    },
+    "package": {
+      "path": "evidence/goal53/runtime/goal53-terminal-variant-package.log",
+      "sha256": "A3790E48DBB441497464A8B5E2ADE50E0DB674E9CEED77EC756B4C31A6302556"
+    }
+  }
+}
