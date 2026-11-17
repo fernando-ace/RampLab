@@ -1,11 +1,12 @@
 # Original RampLab GSE set
 
-These four static meshes are generated from source by `tools/goal53/generate_original_gse.py` with Blender 5.2.3. The models use a shared amber/graphite airport equipment finish and contain no third-party geometry, photos, textures, logos, or trademarked details. The meshes and materials are original project-authored work; the reference links below informed broad proportions and equipment arrangement only.
+These seven static meshes are generated from source by `tools/goal53/generate_original_gse.py` with Blender 5.2.3. The models use a shared amber/graphite airport equipment finish and contain no third-party geometry, photos, textures, logos, or trademarked details. The meshes and materials are original project-authored work; the reference links below informed broad proportions and equipment arrangement only.
 
 ## Contents
 
 - `SM_RampLabBaggageTractor.fbx`: simulator-driven tractor; +X is the towing direction.
 - `SM_RampLabBaggageTrailer.fbx`: enclosed, luggage-loaded trailer; +X is the drawbar direction. Three copies are placed by the existing viewer adapter.
+- `SM_RampLabBaggageTrailer_Variant1/2/3.fbx`: dimension-matched static depot trailer variants with individually arranged luggage loads; simulator-mirrored trailers retain their existing mesh and transforms.
 - `SM_RampLabBeltLoader.fbx`: static scenery equipment with chassis, scissor lift, belt, rollers and safety rails.
 - `SM_RampLabPushbackTractor.fbx`: static heavier tractor variant.
 - `lods/`: reproducible FBX LOD groups derived from the generated source meshes. The FBXs use Unreal's `LOD0_<Name>` convention and contain LOD0/1/2 at decimation ratios 1.0/0.32/0.10; `lod-manifest.json` records polygon counts and hashes.
@@ -37,3 +38,5 @@ The generated FBXs are imported by `tools/goal53/import_public_airfield_assets.p
 ```
 
 The importer enables `Import Mesh LODs` when those LOD FBXs exist. For a preview-only rerender from existing exports, set `GOAL53_REUSE_ORIGINAL_GSE=1` before running the generator. Do not use the preview as runtime evidence.
+
+For a quick cargo-layout iteration, set `GOAL53_REBUILD_ONLY=trailers`; this rebuilds the three variants, updates the complete asset provenance, and skips the software-rendered preview. Regenerate LOD FBXs afterward with `prepare_original_gse_lods.py`. After FBX import and PBR assignment, run `cleanup_original_gse_import_materials.py`; it removes only imported material assets with no package referencers and retains any referenced material.

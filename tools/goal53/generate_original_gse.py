@@ -304,10 +304,21 @@ def build_cart(index=1):
         add(box("Rear red reflector",(-1.01,y+side*.05,.63),(.07,.018,.10),M["red"],.01))
     add(box("Front weather curtain",(.91,0,.78),(.07,1.18,.58),M["curtain"],.025))
     add(box("Rear gate panel",(-.98,0,.78),(.075,1.18,.58),M["paint_dark"],.025))
-    # Replaceable soft luggage, deliberately mixed colors/sizes, strapped into the load bed.
-    for x,y,z,dims,mat in ((.40,-.31,.69,(.42,.34,.36),"bag_blue"),(.39,.16,.70,(.35,.38,.39),"bag_sand"),
-                           (-.10,-.19,.70,(.40,.33,.40),"bag_red"),(-.12,.25,.69,(.34,.34,.36),"bag_blue"),
-                           (-.54,-.20,.69,(.36,.34,.39),"bag_sand"),(-.53,.22,.68,(.39,.35,.35),"bag_red")):
+    # The depot has three dimension-matched load variants. Moving and recoloring
+    # the same luggage pieces avoids a repeated train silhouette while keeping
+    # the trailer chassis, running gear, and attachment points identical.
+    loads = (
+        ((.40,-.31,.69,(.42,.34,.36),"bag_blue"),(.39,.16,.70,(.35,.38,.39),"bag_sand"),
+         (-.10,-.19,.70,(.40,.33,.40),"bag_red"),(-.12,.25,.69,(.34,.34,.36),"bag_blue"),
+         (-.54,-.20,.69,(.36,.34,.39),"bag_sand"),(-.53,.22,.68,(.39,.35,.35),"bag_red")),
+        ((.42,-.18,.70,(.36,.38,.35),"bag_sand"),(.38,.26,.69,(.43,.32,.37),"bag_red"),
+         (-.06,-.30,.69,(.34,.34,.38),"bag_blue"),(-.09,.15,.70,(.40,.36,.37),"bag_sand"),
+         (-.55,-.16,.69,(.38,.39,.35),"bag_red"),(-.50,.29,.68,(.35,.32,.39),"bag_blue")),
+        ((.39,-.28,.69,(.40,.35,.39),"bag_red"),(.43,.18,.70,(.38,.35,.35),"bag_blue"),
+         (-.09,-.20,.70,(.35,.38,.37),"bag_sand"),(-.13,.27,.69,(.42,.32,.38),"bag_red"),
+         (-.54,-.29,.69,(.34,.36,.35),"bag_blue"),(-.51,.17,.68,(.40,.37,.39),"bag_sand")),
+    )
+    for x,y,z,dims,mat in loads[(index - 1) % len(loads)]:
         add(box("Strapped transit case",(x,y,z),dims,M[mat],.075))
         add(box("Case handle",(x,y,z+dims[2]*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
         beam("Cargo restraint",(x-.15,y-.18,.91),(x-.15,y+.18,.91),.012,M["white"])
@@ -406,13 +417,23 @@ if rebuild_only == "trailer":
     # keeping the galvanized trailer width and full-height weather curtain.
     merge_export("SM_RampLabBaggageTrailer",cart,OUT/"SM_RampLabBaggageTrailer.fbx",
                  scale=(1.70,.96,1.30))
+elif rebuild_only == "trailers":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    for variant in range(1, 4):
+        cart=build_cart(variant)
+        name=f"SM_RampLabBaggageTrailer_Variant{variant}"
+        merge_export(name,cart,OUT/(name+".fbx"),scale=(1.70,.96,1.30))
 elif os.environ.get("GOAL53_REUSE_ORIGINAL_GSE") != "1":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor=build_tractor()
     merge_export("SM_RampLabBaggageTractor",tractor,OUT/"SM_RampLabBaggageTractor.fbx")
-    cart=build_cart()
+    cart=build_cart(1)
     merge_export("SM_RampLabBaggageTrailer",cart,OUT/"SM_RampLabBaggageTrailer.fbx",
                  scale=(1.70,.96,1.30))
+    for variant in range(2, 4):
+        cart=build_cart(variant)
+        name=f"SM_RampLabBaggageTrailer_Variant{variant}"
+        merge_export(name,cart,OUT/(name+".fbx"),scale=(1.70,.96,1.30))
     loader=build_loader()
     merge_export("SM_RampLabBeltLoader",loader,OUT/"SM_RampLabBeltLoader.fbx")
     # The pushback variant is heavier and taller, with its own fleet color.
@@ -427,24 +448,27 @@ else:
               "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")
     missing=[name for name in expected if not (OUT/(name+".fbx")).is_file()]
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
-# Assemble the preview from the exported FBXs so review stays representative of
-# the actual deliverables without rebuilding thousands of procedural pieces.
-review=[]
-for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
-                           ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
-                           ("SM_RampLabPushbackTractor.fbx",(-4.0,1.5,0)),
-                           ("SM_RampLabBeltLoader.fbx",(8.0,1.5,0))):
-    bpy.ops.import_scene.fbx(filepath=str(OUT/filename), use_image_search=False)
-    imported=list(bpy.context.selected_objects)
-    for obj in imported:
-        obj.location += Vector(location)
-        review.append(obj)
-create_preview(review)
-print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":len(models) if "models" in globals() else 4,
-      "preview":str(OUT/"original-gse-preview.png")})
+# The preview is intentionally skipped for focused trailer rebuilds; importing
+# and rendering the full set is expensive in headless software-rendered CI.
+if rebuild_only != "trailers":
+    review=[]
+    for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
+                               ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
+                               ("SM_RampLabPushbackTractor.fbx",(-4.0,1.5,0)),
+                               ("SM_RampLabBeltLoader.fbx",(8.0,1.5,0))):
+        bpy.ops.import_scene.fbx(filepath=str(OUT/filename), use_image_search=False)
+        imported=list(bpy.context.selected_objects)
+        for obj in imported:
+            obj.location += Vector(location)
+            review.append(obj)
+    create_preview(review)
+print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only != "trailers" else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+             "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
+             "SM_RampLabBaggageTrailer_Variant3",
              "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor"):
     path=OUT/(name+".fbx")
     digest=hashlib.sha256(path.read_bytes()).hexdigest()

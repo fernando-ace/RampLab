@@ -181,6 +181,15 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailer(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     RampLabBaggageTrailerMesh = RampLabBaggageTrailer.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1.SM_RampLabBaggageTrailer_Variant1"));
+    RampLabBaggageTrailerVariant1Mesh = RampLabBaggageTrailerVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2.SM_RampLabBaggageTrailer_Variant2"));
+    RampLabBaggageTrailerVariant2Mesh = RampLabBaggageTrailerVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.SM_RampLabBaggageTrailer_Variant3"));
+    RampLabBaggageTrailerVariant3Mesh = RampLabBaggageTrailerVariant3.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBeltLoader(
         TEXT("/Game/Goal53/GSE/SM_RampLabBeltLoader.SM_RampLabBeltLoader"));
     RampLabBeltLoaderMesh = RampLabBeltLoader.Object;
@@ -1169,17 +1178,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const auto GroundedZ = [](UStaticMesh* Mesh) {
                             return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
                         };
+                        UStaticMesh* TrailerVariants[] = {
+                            RampLabBaggageTrailerVariant1Mesh.Get(),
+                            RampLabBaggageTrailerVariant2Mesh.Get(),
+                            RampLabBaggageTrailerVariant3Mesh.Get()};
+                        int32 TrailerTrainIndex = 0;
                         for (const double OffsetX : {-11.0, 11.0}) {
                             const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
                             AddStaticAsset(TEXT("DemoRampLabParkedBaggageTractor"), RampLabBaggageTractorMesh,
                                 ToLocal(TractorPosition, GroundedZ(RampLabBaggageTractorMesh)),
                                 FVector::OneVector, -90.0f);
                             for (int32 Cart = 0; Cart < 3; ++Cart) {
-                                AddStaticAsset(TEXT("DemoRampLabParkedBaggageTrailer"), RampLabBaggageTrailerMesh,
+                                UStaticMesh* TrailerMesh = TrailerVariants[(Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)];
+                                if (TrailerMesh == nullptr) TrailerMesh = RampLabBaggageTrailerMesh;
+                                AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTrailer_V%d"),
+                                        (Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)), TrailerMesh,
                                     ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.25 + Cart * 4.0},
-                                        GroundedZ(RampLabBaggageTrailerMesh)),
+                                        GroundedZ(TrailerMesh)),
                                     FVector::OneVector, -90.0f);
                             }
+                            ++TrailerTrainIndex;
                         }
                         for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
                             AddStaticAsset(TEXT("DemoCC0ParkedGroundPowerUnit"), Cc0GroundPowerUnitMesh,

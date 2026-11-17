@@ -15,6 +15,8 @@ DEST = "/Game/Goal53/GSE/PBR"
 MASTER_PATH = DEST + "/M_GSE_SurfaceDetail"
 MESH_PATHS = tuple(f"/Game/Goal53/GSE/{name}" for name in (
     "SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+    "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
+    "SM_RampLabBaggageTrailer_Variant3",
     "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor"))
 
 # Source names, linear base colors, metallic, and authored roughness from

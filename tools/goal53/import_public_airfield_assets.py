@@ -33,6 +33,9 @@ items=[
  ('airport-ops-baggage-cart','SM_CC0AirportOpsBaggageCart','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTractor','SM_RampLabBaggageTractor','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTrailer','SM_RampLabBaggageTrailer','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTrailer_Variant1','SM_RampLabBaggageTrailer_Variant1','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTrailer_Variant2','SM_RampLabBaggageTrailer_Variant2','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTrailer_Variant3','SM_RampLabBaggageTrailer_Variant3','/Game/Goal53/GSE'),
  ('SM_RampLabBeltLoader','SM_RampLabBeltLoader','/Game/Goal53/GSE'),
  ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
 ]
