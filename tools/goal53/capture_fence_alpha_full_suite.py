@@ -43,9 +43,8 @@ def main() -> None:
     samples = [value for view in [*views, warm] for value in view["fps_samples_observed"]]
     stalls = [value for view in [*views, warm] for value in view["frames_over_500ms_samples"]]
     logs = [
-        "goal53-open-yard-package.log",
-        "goal53-fence-masked-material-2.log",
-        "goal53-fence-material-inspection-4.log",
+        "goal53-apron-macro-075-material.log",
+        "goal53-apron-macro-075-package.log",
         "goal53-fence-yard-simulator-ctest.log",
     ]
     evidence_logs = [{"path": f"evidence/goal53/runtime/{name}",

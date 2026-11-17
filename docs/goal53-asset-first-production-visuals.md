@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 39.7–51.6, failing the unchanged 45 FPS requirement; the separate warmed overview now measures 46.1–47.1 FPS and passes. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 42.5–51.0, failing the unchanged 45 FPS requirement; the separate warmed overview ranges from 43.5–46.5 FPS and also fails on this run. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -806,3 +806,21 @@ The full reference set has 15 FPS observations from 39.7 to 51.6. The 39.7 FPS p
 | Airport-wide visual and three-view portfolio gates | FAIL | Overview remains sparse; GSE models still too small/simple |
 | Simulator authority and KAUO status | PRESERVED | Viewer-only branch; KAUO `DATA_BLOCKED` |
 | Goal 53 complete | NO | Visual and strict reference FPS gates remain open |
+
+### Continuation — stronger project-authored apron macro variation — 2026-11-17
+
+The packaged apron still appeared nearly uniform at the Apron camera after the earlier PBR and low-contrast macro passes. I raised the deterministic project-authored macro color-modulation constant from 0.30 to 0.75 while retaining the existing 104 m tile scale, original 2 m Poly Haven CC0 albedo/normal/roughness, apron mesh geometry, and material blend. The reproducible material generator is `tools/goal53/create_apron_pbr_material.py`; the generated Unreal material remains `/Game/Goal53/Materials/M_RampLabApronConcretePBR`.
+
+The Editor/Game package build completed and a fresh packaged Win64 Development run captured the unchanged 12 views. The evidence is `evidence/goal53/runtime/goal53-apron-macro-075-full-capture-index.json`: 12/12 live-state images at 1920×1200, 15 reference FPS samples from 42.5 to 51.0, warmed overview samples 43.5, 44.4, 45.8, and 46.5, and zero sampled >500 ms frames. Both the strict 45 FPS reference gate and the separate warmed gate fail in this run. The surface shows modest low-frequency variation at the apron view, but still lacks visible wear and does not meet the airport-wide visual gate. The 232/232 simulator regression is retained from the prior unchanged simulator build; this edit only changes a material constant. KAUO remains `DATA_BLOCKED` and simulator authority is unchanged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible project-owned macro variation on CC0 PBR apron | PASS | Material generator and generated Unreal material |
+| Packaged 12-view live-state capture | PASS | 12/12 at 1920×1200 |
+| Sampled >500 ms stalls | PASS for captured samples | Zero across reference and warmed samples |
+| Strict reference FPS floor | FAIL | 42.5–51.0 FPS |
+| Separate warmed overview FPS floor | FAIL on this run | 43.5–46.5 FPS |
+| Apron surface visual gate | IMPROVED, incomplete | Packaged Apron view; wear and macro character remain weak |
+| Airport-wide visual and three-view portfolio gates | FAIL | Sparse overview and simplified fleet remain |
+| Simulator authority and KAUO status | PRESERVED | Material-only viewer change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
