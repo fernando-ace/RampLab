@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, original terminal and hangar dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest full 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 FPS samples range from 41.9–49.0, so the unchanged 45 FPS requirement fails. Direct screenshot review still finds sparse composition, disconnected pavement, and simplified aircraft/GSE. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 16 reference FPS samples range from 42.9–52.0, failing the unchanged 45 FPS requirement; a separate 30-second warmed overview measured 47.2–48.2 FPS. Direct screenshot review still finds sparse composition, disconnected pavement, an unfinished airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -702,3 +702,20 @@ Full package, build and runtime hashes are in `evidence/goal53/runtime/goal53-gs
 | GSE close-view production gate | FAIL | Scale and yard context remain below bar |
 | Simulator authority and KAUO boundary | PRESERVED | Fixed viewer scenery only; KAUO remains `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original full-suite visual and performance gates remain open |
+
+### Continuation — complete packaged suite after terminal and GSE LOD improvements — 2026-11-17
+
+After integrating the bridge-free CC0 terminal and retaining LOD0 for fixed project-owned GSE, I captured the unchanged 12 required camera/mode views plus a separate 30-second warmed Airport Overview from the current packaged Win64 Development game. The repeatable capture command is `tools/goal53/capture_terminal_gse_lod0_full_suite.py`; package, binary, build log, screenshot and runtime-log hashes are indexed in `evidence/goal53/runtime/goal53-terminal-gse-lod0-full-capture-index.json`. All 12 views are 1920 × 1200 and include live simulator state. The 16 reference observations span 42.9–52.0 FPS, so the unchanged per-capture 45 FPS requirement fails; every sampled >500 ms frame count is zero. The separate 30-second warmed overview sampled 47.2–48.2 FPS. It does not erase the reference-capture misses.
+
+Direct review of the packaged overview still finds a huge apron with isolated pads and roads, sparse distant structures, and an incomplete airfield composition. The apron and service views show simplified service interactions; taxiing views show repeated aircraft and close visual overlap; the GSE yard benefits from LOD0 details but remains a distant equipment row against a dark blank building. The low-angle and cinematic views do not reach the project-page bar. Fewer than three portfolio-quality screenshots pass, so the original visual gate fails. The synthetic-only viewer changes preserve C++ simulator authority and scenario content; KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Required packaged camera/mode views | PASS for evidence capture | 12/12, unchanged views, all 1920 × 1200 with live state |
+| Reference capture FPS >=45 | FAIL | 16 samples, 42.9–52.0 FPS |
+| 30-second warmed overview FPS >=45 | PASS for that view | 47.2–48.2 FPS |
+| Sampled frames over 500 ms | PASS | Zero across all 12 views and warmed view |
+| Airport-wide visual and three-image portfolio gates | FAIL | Direct review of Overview, Apron, Service, Taxi, Runway, Low-angle, GSE, and Cinematic screenshots |
+| Simulator authority and existing regression baseline | PRESERVED | Viewer-side scenery only; prior 232/232 CTest baseline remains applicable |
+| KAUO status and zero spend | PASS | `DATA_BLOCKED`; no purchase, trial, paid service or account action |
+| Goal 53 complete | NO | Original visual and reference-performance gates remain open |
