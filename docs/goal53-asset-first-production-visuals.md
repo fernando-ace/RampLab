@@ -719,3 +719,20 @@ Direct review of the packaged overview still finds a huge apron with isolated pa
 | Simulator authority and existing regression baseline | PRESERVED | Viewer-side scenery only; prior 232/232 CTest baseline remains applicable |
 | KAUO status and zero spend | PASS | `DATA_BLOCKED`; no purchase, trial, paid service or account action |
 | Goal 53 complete | NO | Original visual and reference-performance gates remain open |
+
+### Continuation — packaged apron tone refinement — 2026-11-17
+
+I reduced the synthetic apron material's near-white tint and brightness while retaining the existing CC0 Concrete Floor 01 albedo, normal, roughness, world scale, pavement geometry, and markings. This is a viewer-only rendering adjustment. Both Unreal Editor and Game targets compiled, and BuildCookRun produced a fresh Win64 Development package. I captured the unchanged Airport Overview and Apron cameras from the packaged game at 1920×1200 with live simulator state. Direct comparison shows a less chalk-white, more neutral concrete surface. The airport-wide overview remains sparse, and the close apron still lacks convincing broad wear, so this is a material improvement only; no full visual gate is claimed.
+
+The two captures measured 45.6, 45.9, and 46.5 FPS with zero sampled frames over 500 ms. This targeted spotcheck does not replace or clear the existing full-suite reference FPS failure (42.9–52.0 FPS, with samples below 45). The unchanged 12-view portfolio review remains failed. Package executable, IoStore/PAK artifacts, build logs, screenshots, and runtime logs are hashed in `evidence/goal53/runtime/goal53-apron-tone-20261117-capture-index.json`. KAUO remains `DATA_BLOCKED`; simulator authority, route geometry, scenario data, and all acceptance thresholds are unchanged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Editor and Game builds and packaged runtime | PASS | Build logs and actual packaged captures |
+| Apron material readability | MODEST IMPROVEMENT | Direct before/after overview and apron review |
+| Targeted capture resolution and live state | PASS | Two 1920×1200 package captures with simulator state |
+| Targeted FPS / sampled stalls | PASS FOR SPOTCHECK ONLY | 45.6–46.5 FPS; zero sampled >500 ms frames |
+| Full 12-view reference FPS ≥45 | FAIL | Prior complete suite: 42.9–52.0 FPS |
+| Airport-wide and three-image visual gates | FAIL | Sparse overview and unfinished airport composition persist |
+| Simulator authority and KAUO boundary | PRESERVED | Viewer material only; KAUO `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and performance gates remain open |

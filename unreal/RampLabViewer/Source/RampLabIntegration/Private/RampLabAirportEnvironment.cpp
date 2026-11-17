@@ -415,8 +415,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
     // Synthetic apron surfaces use Poly Haven's CC0 concrete albedo, normal,
     // and roughness maps at their authored two-meter material scale.
-    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(1.08f, 1.08f, 1.12f),
-        FLinearColor(0.43f, 0.44f, 0.45f), 0.92f, 1.0f);
+    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.78f, 0.79f, 0.80f),
+        FLinearColor(0.34f, 0.35f, 0.36f), 0.94f, 0.90f);
     const FLinearColor TerrainFlatColors[] = {
         FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
         FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),
