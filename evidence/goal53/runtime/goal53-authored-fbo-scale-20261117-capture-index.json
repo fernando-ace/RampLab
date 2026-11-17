@@ -1,0 +1,97 @@
+{
+  "source_commit": "35771377993a1a4a46bc4f833fc0ccf178d3cd66",
+  "runtime": "Packaged Win64 Development game",
+  "launcher": {
+    "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer.exe",
+    "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+  },
+  "game_binary": {
+    "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "sha256": "15FA1F510289EF52A3EE6197D7E7653E36B591B5B18CA51718550974CB046FC0"
+  },
+  "package_artifacts": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Content/Paks/global.ucas",
+      "sha256": "A5E558F01C7CE41E2886C88EEA3436305368282AC5FB0EECDB6A9EDB9C3EEB62"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Content/Paks/global.utoc",
+      "sha256": "DB6BA1CF052FFE116C1047F42FE1091A02A87B97505AFA15BCC13AFC93EE6643"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "sha256": "371CAFC495BDA9DFD79218A78FCE1330BA64609CD24685E5052F3BAC47B18B60"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "sha256": "9DB7841DFC7EE514F1B53B93DBA234896CABD03B5BC26943B8CE55DBFAA788CB"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-authored-fbo-scale-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "sha256": "778D97A61363CA5CEC9F1C1B3523507D4C657DD1876B6F4BDFA1352AA14F1FAB"
+    }
+  ],
+  "build_logs": [
+    {
+      "path": "evidence/goal53/runtime/goal53-authored-fbo-scale-editor-build.log",
+      "sha256": "1C1DF413E1BF74DD0F610198310FC47676A90C4AC975A79F1AEB096A340BA3A5"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-authored-fbo-scale-game-build.log",
+      "sha256": "BADD982EA10D74B3053CD024354440DD2DA6A18CB3C6DAC4B83DBFE6D6DC2A49"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-authored-fbo-scale-package.log",
+      "sha256": "A088365CD1D6D5C5B0694A82605EA50C442ECE9CDEB4253F9A13183BC715E3A2"
+    }
+  ],
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "35771377993a1a4a46bc4f833fc0ccf178d3cd66",
+      "image": "evidence/goal53/after/goal53-authored-fbo-scale-20261117-airport-overview.png",
+      "image_sha256": "852B458FE8B0383A8D54B3D7B8C70E92622B5B0D07057F658192678E8631A1F6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-authored-fbo-scale-20261117-airport-overview.log",
+      "runtime_log_sha256": "9C5D09F0ECD941E2DB7C72F5F935005BCFA0F0DCD7AA16B2FE5E52DDA21C518F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "35771377993a1a4a46bc4f833fc0ccf178d3cd66",
+      "image": "evidence/goal53/after/goal53-authored-fbo-scale-20261117-gse-focused.png",
+      "image_sha256": "4A9A11D072E872678C2EE57CDE094C7928ECEEBFD4F3C580E55B2757A9C8FCAA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-authored-fbo-scale-20261117-gse-focused.log",
+      "runtime_log_sha256": "994B0AD4472321A0B90E55D508A08706015B6F5B69001CF591E8F918DF39125D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "scope": "Two-view targeted authored FBO scale test; full visual suite not reevaluated.",
+  "asset": {
+    "path": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
+    "generator": "tools/goal53/generate_original_terminal.py",
+    "license": "Original RampLab project-authored geometry and materials; no third-party mesh or texture",
+    "source_lod_count": 3,
+    "placement_note": "The authored FBO uses a 2.0 fit scale (164 x 54 m) within the synthetic 240 x 90 m terminal support pad."
+  },
+  "working_tree_build_note": "The package was built from the recorded source commit plus the terminal asset selection/placement source edit. Simulator authority, simulator geometry, and scenario YAML were unchanged."
+}

@@ -752,3 +752,19 @@ The packaged Equipment Yard is slightly brighter in shaded areas, but the hangar
 | Production visual gate | FAIL | Only slight shadow-fill improvement; hard hangar shadow and sparse overview persist |
 | Lighting source change retained | NO | Reverted after packaged comparison |
 | Goal 53 complete | NO | Original visual and performance gates remain open |
+
+### Continuation — project-authored FBO terminal integration — 2026-11-17
+
+The synthetic terminal placement comment said to prefer RampLab's original FBO, but the viewer selected the wider CC0 hall first. I corrected that precedence to use the already generated, project-owned `/Game/Goal53/Environment/SM_RampLabFboTerminal` mesh, with the CC0 hall retained as fallback. Its reproducible Blender source is `tools/goal53/generate_original_terminal.py`; the imported FBX contains three mesh LODs and has no third-party geometry, textures, logos, or copied drawings. The initial scale-1 packaged test left much of the 240×90 m terminal support pad empty. I then adjusted the asset fit to approximately 164×54 m (scale 2.0), inside the existing authored support footprint; this makes the roof equipment and terminal silhouette legible in the fixed airport overview.
+
+Both Editor and Game targets compiled, and BuildCookRun packaged each test. The final scale-2 package was captured in the unchanged Airport Overview and Equipment Yard views at 1920×1200 with live simulator state. The overview measured 46.1 FPS and the GSE view 50.4 FPS; sampled >500 ms frame counts were zero. These targeted observations are not the complete performance gate. The larger authored FBO improves the terminal silhouette over the previous low-profile placement, but airport-wide gaps, the oversized apron, sparse active fleet, and other previously documented deficiencies remain. The full visual and 45 FPS reference gates are not claimed to pass. KAUO remains `DATA_BLOCKED`; only synthetic viewer asset selection and scale changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original FBO generated, imported static mesh | PASS | Existing generator/import pipeline, three LODs, project-owned provenance |
+| Packaged visual spotcheck | IMPROVED, TWO VIEWS ONLY | Scale-2 Airport Overview and Equipment Yard captures |
+| Targeted runtime FPS and stalls | PASS FOR SPOTCHECK ONLY | 46.1–50.4 FPS; zero sampled >500 ms frames |
+| Full 12-view visual gate | NOT REEVALUATED | Prior complete review remains FAIL |
+| Full reference and warmed FPS gates | NOT REEVALUATED | Prior complete suite remains FAIL; spotcheck is insufficient |
+| Simulator authority and KAUO boundary | PRESERVED | Presentation-only asset precedence/fit; KAUO `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and performance gates remain open |

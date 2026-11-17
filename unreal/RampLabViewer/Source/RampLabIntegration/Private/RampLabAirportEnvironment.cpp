@@ -1325,14 +1325,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // already-imported CC0 PBR set. Scale it to 90% so the
                         // whole hall fits inside the 240 x 90 m synthetic support
                         // area rather than the narrower proxy-building estimate.
-                        UStaticMesh* TerminalMesh = Cc0AirportTerminalNoBridgesMesh != nullptr
-                            ? Cc0AirportTerminalNoBridgesMesh
-                            : OriginalFboTerminalMesh != nullptr ? OriginalFboTerminalMesh : Cc0AirportTerminalMesh;
-                        const bool bUsesDetailedCc0Hall = Cc0AirportTerminalNoBridgesMesh != nullptr;
+                        const bool bUsesDetailedCc0Hall = OriginalFboTerminalMesh == nullptr
+                            && Cc0AirportTerminalNoBridgesMesh != nullptr;
+                        UStaticMesh* TerminalMesh = OriginalFboTerminalMesh != nullptr
+                            ? OriginalFboTerminalMesh
+                            : Cc0AirportTerminalNoBridgesMesh != nullptr
+                                ? Cc0AirportTerminalNoBridgesMesh : Cc0AirportTerminalMesh;
                         const double TerminalScale = bUsesDetailedCc0Hall
                             ? FMath::Min((Bounds.X * 0.72) / 128.0, 0.90)
                             : OriginalFboTerminalMesh != nullptr
-                                ? FMath::Min((Bounds.X * 0.72) / 82.0, (Bounds.Y * 0.30) / 27.0)
+                                ? FMath::Min((Bounds.X * 0.68) / 82.0, (Bounds.Y * 0.60) / 27.0)
                                 : 0.68;
                         AddStaticAsset(bUsesDetailedCc0Hall ? TEXT("DemoCC0AirportTerminalNoBridges")
                                 : OriginalFboTerminalMesh != nullptr
