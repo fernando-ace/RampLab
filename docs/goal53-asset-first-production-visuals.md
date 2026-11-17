@@ -975,3 +975,22 @@ This package measured 29.2–38.5 FPS across reference views and 39.7–40.8 FPS
 | Sampled frames over 500 ms | PASS for these samples | Zero across 20 observations |
 | Production GSE, airport-wide quality, and three-view portfolio bar | FAIL | Direct packaged Overview, Yard, and service-view review |
 | Goal 53 complete | NO | Original visual and runtime gates remain unmet |
+
+### Continuation — packaged baggage service interaction capture — 2026-11-18
+
+The fixed Equipment Yard reference view is captured before its baggage service dispatch and does not show the train arriving at an aircraft. I added `tools/goal53/capture_baggage_service_runtime.py` as a separate, reproducible supplemental capture command. It launches the actual packaged game binary, quotes the existing `Follow Vehicle` camera exactly, records simulator state and camera target diagnostics, verifies the packaged PNG, hashes the package/image/log, and terminates the process that owns the viewport. It does not alter the original 12-view capture profile or any simulator behavior.
+
+The packaged capture at `evidence/goal53/after/goal53-baggage-service-follow-window-20261118.png` shows the regional turboprop with BaggageCart-1 and its three independently mirrored trailers alongside it. The adjacent JSON/log record simulation second 137 and `vehicle_id=2 active_service_aircraft=AX101`; the diagnostics record the vehicle's changing snapshot position. Playback was accelerated to 10× for the supplemental capture, so it proves the packaged service presentation and authoritative mapping, not a normal-speed animation quality gate. This supplies a useful service-interaction view, but the cart train, aircraft surface detail, and very broad apron still fall short of the production visual bar.
+
+The supplemental run recorded 41.0 and 37.1 FPS and zero sampled frames over 500 ms. The fixed-suite and warmed-view FPS gates remain failed; the screenshot is not counted toward them. A separate clean Overview sample using the same package measured 42.9 and 35.4 FPS; its screenshot, runtime log, and hashes are indexed in `evidence/goal53/runtime/goal53-correctcam-stat-unit-20261118-airport-overview.json`. The `stat unit` command did not appear in the captured frame, so neither supplemental measurement identifies the limiting render thread. The package log identifies the device as Intel Arc integrated graphics with 128 MB dedicated and shared system memory; this is context, not evidence that the required runtime threshold is unattainable.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Packaged baggage tractor/cart train positioned with active aircraft service | PASS for supplemental visual integration evidence | Baggage service capture; vehicle 2 assigned to AX101 in runtime diagnostics |
+| Camera follows a simulator-authoritative baggage vehicle | PASS for the captured service interval | Runtime diagnostics show vehicle 2 and changing snapshot positions |
+| Original 12 reference views and camera definitions | PRESERVED | Existing fixed capture harness and committed 12-view index unchanged |
+| Supplementary service capture dimensions/live state | PASS | 1920 × 1200; simulation second 137 |
+| 45 FPS requirement | FAIL | Existing fixed suite remains below 45 FPS; supplemental observations are 41.0 and 37.1 FPS |
+| Production visual bar | FAIL | Airport Overview, Equipment Yard, and baggage-service capture remain visibly simplified/sparse |
+| Simulator authority, zero spend, KAUO status | PRESERVED | No simulator/scenario changes; `DATA_BLOCKED`; no paid/account actions |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
