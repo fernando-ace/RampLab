@@ -1,0 +1,96 @@
+{
+  "source_commit": "1fc187e230a21dc38fea9c13ae658694af4863fb",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366528512,
+      "sha256": "74D978754991E2B3C38A38343E4C47F0190136F155F3CCD78E31152E48FA182F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "6C2BE039C8BA66A3283CA5FC96B25B0421026244C964D203C8ED1FD133174409"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 186488784,
+      "sha256": "77FA8CB42F272FC71CF17E7895F9AD020E06E8BE9085D1AA251B7D51E2BCA55A"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179474,
+      "sha256": "7CF5984B19BA989D05D14E8D711175E0AAD183D68F21F77477CDD015EB913876"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fbo-fit086-package.log",
+    "sha256": "41181A13F7F8670DEBFD89A922092825C459318D9A28DD2D6DF89F2B1C3404EB"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-20261117-airport-overview.png",
+      "image_sha256": "856A411354F61F03D32C0A87145682B6E78C4CEB5DF784BFD232CD058F11E99B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-20261117-airport-overview.log",
+      "runtime_log_sha256": "29EF703CCDF9ACF4C2A0BF5E877B40D7063B34FF5416C0BC7A9D508021D75F38",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.3,
+        47.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-20261117-gse-focused.png",
+      "image_sha256": "BDD295E5413247B4B40CFC51A9DB7DF65AF90F28FAA417AB9A785DB07A7C63A9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-20261117-gse-focused.log",
+      "runtime_log_sha256": "AB5BBCDA5DB6530C31FD9ACE566E0CB1F8A6CC0354AB53618CAF55CE3A28E041",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "summary": {
+    "required_visual_spotcheck_views": 2,
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_samples": [
+      45.3,
+      47.7,
+      48.7
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "visual_review_required": true
+  }
+}

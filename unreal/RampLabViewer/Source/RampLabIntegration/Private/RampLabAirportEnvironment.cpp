@@ -1397,7 +1397,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double TerminalScale = bUsesDetailedCc0Hall
                             ? FMath::Min((Bounds.X * 0.72) / 128.0, 0.90)
                             : OriginalFboTerminalMesh != nullptr
-                                ? FMath::Min((Bounds.X * 0.68) / 82.0, (Bounds.Y * 0.60) / 27.0)
+                                ? FMath::Min((Bounds.X * 0.86) / 82.0, (Bounds.Y * 0.78) / 27.0)
                                 : 0.68;
                         AddStaticAsset(bUsesDetailedCc0Hall ? TEXT("DemoCC0AirportTerminalNoBridges")
                                 : OriginalFboTerminalMesh != nullptr

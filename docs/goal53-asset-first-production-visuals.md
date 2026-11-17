@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run records live simulator state at 1920×1200 in every view and zero sampled >500 ms stalls. Its 15 reference FPS samples range from 42.5–51.0, failing the unchanged 45 FPS requirement; the separate warmed overview ranges from 43.5–46.5 FPS and also fails on this run. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The project includes project-owned, three-LOD GSE and vegetation meshes, a bridge-free CC0 terminal hall, CC0 hangar and fence dressing, a documented CC-BY A320 livery, simulator-derived pavement footprints, and CC0 aircraft variants in the packaged synthetic Demo Airport. The latest complete 12-view packaged run is `evidence/goal53/runtime/goal53-fbo-fit086-full-capture-index.json`: all views contain live simulator state at 1920×1200 and all sampled >500 ms stall counts are zero. Its 17 reference FPS samples range from 41.2–50.8, failing the unchanged 45 FPS requirement; the separate warmed overview ranges from 44.2–47.2 FPS and also fails. Direct screenshot review still finds sparse composition, disconnected pavement, a weak airfield silhouette, and aircraft/GSE below the portfolio bar. The enlarged authored FBO reads larger in the fixed overview, but does not resolve those broad deficiencies. CesiumForUnreal and the CC0 aircraft static import route remain available locally; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -806,6 +806,25 @@ The full reference set has 15 FPS observations from 39.7 to 51.6. The 39.7 FPS p
 | Airport-wide visual and three-view portfolio gates | FAIL | Overview remains sparse; GSE models still too small/simple |
 | Simulator authority and KAUO status | PRESERVED | Viewer-only branch; KAUO `DATA_BLOCKED` |
 | Goal 53 complete | NO | Visual and strict reference FPS gates remain open |
+
+### Continuation — enlarge authored FBO within its synthetic support pad — 2026-11-17
+
+The existing project-authored FBO was legible but occupied only about two thirds of its simulator-provided synthetic terminal pad. I increased its presentation fit from 68%/60% to 86%/78% of the pad's long/depth dimensions. The source mesh remains uniformly scaled to about 206 × 70 m within the existing 240 × 90 m synthetic support pad; no support footprint, KAUO data, simulator state, or placement authority changed. The repeatable Win64 package and two-view/full-suite capture helper is `tools/goal53/capture_fbo_fit086.mjs`.
+
+The fresh Win64 Development package built successfully. A two-view direct packaged comparison and unchanged full 12-view capture are indexed at `goal53-fbo-fit086-capture-index.json` and `goal53-fbo-fit086-full-capture-index.json`. Pixel review of the fixed overview found the dark-terminal silhouette grew from 415 × 150 to 450 × 168 pixels between the `goal53-open-yard-full` and `goal53-fbo-fit086` captures. It reads more clearly, although the airport remains dominated by broad empty terrain and disconnected, nearly uniform apron polygons. The Equipment Yard retains the dark, visually dense perimeter fence and small parked equipment; the active-service and taxi captures still have weak readability at their fixed camera scales. These views remain below the original visual bar.
+
+The full package suite contains all 12 unchanged 1920 × 1200 reference views with live simulator state. Its 17 FPS samples range from 41.2 to 50.8, so the strict 45 FPS reference gate fails. The separate warmed Overview samples are 47.2, 44.2, 44.3, and 44.6 FPS, so that gate also fails. Every sampled >500 ms frame count is zero. KAUO remains `DATA_BLOCKED`; no simulator authority, scenario, camera preset, acceptance limit, spend, account, or marketplace terms changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Authored FBO fit increased within existing synthetic support pad | PASS | Viewer source; packaged overview comparison |
+| Packaged 12-view capture, 1920 × 1200, live state | PASS | `goal53-fbo-fit086-full-capture-index.json` |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across 12 references and warmed Overview |
+| Strict 45 FPS reference floor | FAIL | 17 samples, 41.2–50.8 FPS |
+| Separate warmed Overview floor | FAIL | 44.2–47.2 FPS |
+| Airport-wide production visual and three-view portfolio gates | FAIL | Direct review: sparse overview, disconnected apron, dense/dark fence, weak service/taxi readability |
+| Simulator authority and KAUO state | PRESERVED | Presentation-only scale; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and performance gates remain open |
 
 ### Continuation — stronger project-authored apron macro variation — 2026-11-17
 
