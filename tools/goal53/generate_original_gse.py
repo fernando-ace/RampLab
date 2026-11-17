@@ -311,11 +311,28 @@ def build_cart(index=1):
         add(box("Strapped transit case",(x,y,z),dims,M[mat],.075))
         add(box("Case handle",(x,y,z+dims[2]*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
         beam("Cargo restraint",(x-.15,y-.18,.91),(x-.15,y+.18,.91),.012,M["white"])
-    # Axle, stub fenders, tandem tires, hubs and rear tow eye.
-    cyl("Cart axle",(-.53,0,.28),.065,1.48,M["darkmetal"],"Y",20,.01)
+    # Expose the road wheels outside the cargo body. The earlier inset wheel
+    # centers sat inside the deep chassis and curtain planes, hiding most of
+    # the tire in the packaged oblique camera. Full outboard assemblies match
+    # the real single-axle baggage-cart stance and read at apron distance.
+    cyl("Cart axle",(-.53,0,.31),.065,1.78,M["darkmetal"],"Y",24,.01)
     for side in (-1,1):
-        tire("Cart tire",-.53,side*.67,.29,.25,.15)
-        add(box("Mudguard",(-.53,side*.68,.56),(.72,.10,.07),M["metal"],.027))
+        wheel_y=side*.86
+        tire("Outboard baggage-cart tire",-.53,wheel_y,.31,.29,.19)
+        wheel_arch("Formed baggage-cart wheel arch",-.53,wheel_y,.31,.29,.21,M["metal"])
+        cyl("Cart brake drum",(-.53,side*.752,.31),.145,.06,M["darkmetal"],"Y",24,.008)
+        # Axle-to-frame hanger, stop block, and rolled side rub rail remain
+        # visible between the chassis and the outboard wheel assembly.
+        beam("Axle spring hanger",(-.53,side*.56,.37),(-.53,side*.73,.37),.035,M["metal"])
+        add(box("Curtain lower rub rail",(-.05,side*.653,.53),(1.78,.035,.055),M["metal"],.014))
+        add(box("Rear lamp housing",(-1.015,side*.645,.66),(.085,.035,.13),M["darkmetal"],.014))
+        add(box("Rear combination lamp",(-1.066,side*.666,.66),(.022,.014,.085),M["red"],.008))
+    # A real cart train needs both a front drawbar and a rear receiver. This
+    # formed bumper carries the pintle so the next cart's lunette can couple.
+    add(box("Rear impact crossmember",(-1.02,0,.36),(.13,1.25,.14),M["darkmetal"],.035))
+    beam("Rear coupling receiver",(-1.06,0,.34),(-1.42,0,.30),.045,M["metal"])
+    cyl("Rear pintle boss",(-1.43,0,.30),.075,.105,M["darkmetal"],"Y",24,.01)
+    cyl("Rear pintle pin",(-1.43,0,.30),.031,.14,M["metal"],"Z",20,.006)
     beam("Triangulated drawbar",(.86,0,.38),(1.57,0,.32),.045,M["metal"])
     beam("Drawbar brace",(.62,-.48,.39),(1.25,0,.33),.025,M["darkmetal"])
     beam("Drawbar brace",(.62,.48,.39),(1.25,0,.33),.025,M["darkmetal"])

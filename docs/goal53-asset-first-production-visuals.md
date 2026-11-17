@@ -892,3 +892,22 @@ Direct image review shows that normal playback yields crisp stationary airport/s
 | Presentation Mode | 43.7–45.6 | FAIL |
 
 This run does not pass Goal 53. The simulator remains authoritative, KAUO remains `DATA_BLOCKED`, CesiumForUnreal remains available locally, the CC0 aircraft retains its verified FBX static-mesh adapter, and no spend or account interaction occurred.
+
+### Continuation — expose baggage-cart running gear and rear train coupling — 2026-11-17
+
+The project-owned baggage trailer's tires were mostly concealed by the chassis and side curtain at the fixed Equipment Yard view, and its geometry only had a front drawbar. I updated `tools/goal53/generate_original_gse.py` to place complete outboard tire and brake-drum assemblies, formed wheel arches, axle hangers, side rub rails, rear lamps, and a rear pintle receiver. The generated trailer remains original RampLab geometry; the tractor, belt loader, pushback tractor, simulator data, and scenario are unchanged. Blender 5.2.3 regenerated the trailer FBX and its three LODs (4,018 / 1,434 / 442 polygons). The source license statement and generated hashes remain in `tools/goal53/assets/original-gse/provenance.json` and `lod-manifest.json`.
+
+The replacement static mesh was imported through the project's FBX route, explicitly confirmed as `/Game/Goal53/GSE/SM_RampLabBaggageTrailer` with three LODs and nine material slots. I reapplied the generated project-owned PBR instances after reimport and packaged a fresh Win64 Development build. The actual packaged game was captured at normal 1× playback at the same simulator-time checkpoint (66 seconds) and the unchanged `Equipment Yard` camera. The image, runtime log, package files, hashes, FPS observations, and state are indexed in `evidence/goal53/runtime/goal53-trailer-wheel-20261117-gse-focused-index.json`.
+
+The packaged image shows the tire assemblies below the cart bodies and preserves the three-cart train. Its 7 observed FPS samples range from 46.0 to 50.0, with no sampled frame above 500 ms. This single-view spotcheck meets the local 45 FPS sample floor only; it does not establish the full reference or warmed-view performance gates. The yard still reads as a broad empty concrete pad, and GSE remains too small and simplified to meet the production visual bar. The airport-wide, service interaction, taxiing, and 12-view portfolio gates remain open. KAUO remains `DATA_BLOCKED`; no simulator authority or operational behavior changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible baggage trailer source and LODs | PASS | Blender generator; provenance and LOD manifest |
+| Static mesh import and PBR assignment | PASS | Import logs; 3 LODs, 9 material slots |
+| Fresh packaged Win64 runtime and matching simulator checkpoint | PASS for this spotcheck | Package build log; 1920×1200 live-state capture |
+| Spotcheck FPS and sampled stalls | PASS for this view only | 46.0–50.0 FPS; zero sampled >500 ms frames |
+| Full reference and warmed performance gates | NOT REEVALUATED | Prior complete suite remains authoritative and failed |
+| Airport-wide production quality and three-view portfolio | FAIL | Direct review of packaged Equipment Yard capture |
+| Simulator authority, KAUO boundary, and zero spend | PRESERVED | Presentation-only mesh change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual and full runtime gates remain open |

@@ -1,0 +1,85 @@
+{
+  "capture_profile": "supplementary packaged 1x Equipment Yard spotcheck; original camera preset and gates unchanged",
+  "source_commit": "f35a070d1930729e2d5322ff281d37c057d3b895",
+  "working_tree_build": true,
+  "camera": "Equipment Yard",
+  "playback_speed": 1,
+  "runtime": "Packaged Win64 Development game",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-wheel-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-wheel-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366528512,
+      "sha256": "74D978754991E2B3C38A38343E4C47F0190136F155F3CCD78E31152E48FA182F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-wheel-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "F568A166123CF6EE8D59BEF1BB9D8897936A9B4F32401E707D8FE1E0A7592875"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-wheel-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 186525680,
+      "sha256": "9EB64DDE7092D423B15D30DC33FCDFF7AF0766711A3EB176E3A3563AA9407E9C"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-wheel-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179680,
+      "sha256": "A8E873B60D3238D3303BBC3679D255422E5CA7966E047CA3EBE11E85E5CB8CE4"
+    }
+  ],
+  "package_log": {
+    "path": "evidence/goal53/runtime/goal53-trailer-wheel-package.log",
+    "sha256": "1A6F26AD6A1FFCEF358F041F8AD3639A8878173F1E58B96B3AA9433E35060B41"
+  },
+  "image": "evidence/goal53/after/goal53-trailer-wheel-20261117-gse-focused.png",
+  "image_sha256": "117AD30890B18ECA07BEFBD7D125F33AAF4079FBB22830B334D4D81EBC224E68",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-trailer-wheel-20261117-gse-focused.log",
+  "runtime_log_sha256": "1EB019FA568C71D66D7ACA793C986E450C25DA45165C31C26B4AA96A70E596C2",
+  "simulation_state_captured": true,
+  "fps_samples_observed": [
+    46,
+    49.1,
+    49.3,
+    49.8,
+    50,
+    49.8,
+    49.7
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "summary": {
+    "required_views": 1,
+    "captured_views": 1,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "reference_fps_min": 46,
+    "reference_fps_max": 50,
+    "reference_fps_gate_for_spotcheck_only": true,
+    "sampled_frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "visual_review_required": true,
+    "full_goal53_acceptance": false
+  }
+}
