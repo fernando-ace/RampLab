@@ -1034,3 +1034,23 @@ Direct review of the actual packaged Overview and Equipment Yard captures shows 
 | Sampled frames over 500 ms | PASS for captured samples | Zero across the reference and warmed views |
 | Airport-wide and production GSE visual gates | FAIL | Direct packaged Overview, Apron, and Equipment Yard review |
 | Goal 53 complete | NO | Original visual completion gate remains unmet |
+
+### Continuation — native-resolution synthetic airport rendering — 2026-11-18
+
+The synthetic Demo Airport had been drawn internally at 60% of the final 1920×1200 output and then temporally upscaled. With the verified TAA configuration, I raised only this synthetic-scene render scale to 100%, leaving all reference cameras, simulator behavior, and output dimensions unchanged. The KAUO presentation is not affected by this synthetic-only branch.
+
+A fresh Win64 Development package built successfully. The unchanged full 12-view packaged suite records live simulation state in all images at 1920×1200. Reference FPS samples range from 55.6 to 69.4; warmed Overview samples range from 59.5 to 60.5; all sampled frames over 500 ms remain zero. The unchanged runtime gates therefore pass at native internal resolution.
+
+The native-scale Overview, Apron, and Equipment Yard images are visibly crisper than the 60% captures, especially on stand markings, building edges, fence wire, and vehicle silhouettes. Direct inspection still finds the overview too sparse, pavement too broad and uniform, and GSE too simplified for the original visual acceptance bar. Higher internal resolution improves edge/detail retention but does not by itself satisfy the airport-wide or portfolio gates. The visual gate remains failed and Goal 53 remains active.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Synthetic Demo Airport renders internally at 100% | PASS | `RampLabDemoGameMode.cpp`; packaged logs record screen_percentage=100 |
+| Fresh packaged Win64 Development build | PASS | `goal53-native100-package.log` |
+| Original 12 live-state views at 1920×1200 | PASS | `goal53-native100-full-20261118-index.json`; 12/12 |
+| Reference FPS >=45 | PASS | 55.6–69.4 FPS |
+| Warmed Overview FPS >=45 | PASS | 59.5, 59.9, 60.3, 60.5 FPS |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across all reference and warmed samples |
+| Airport-wide, GSE, and portfolio visual gates | FAIL | Direct review of native-resolution packaged Overview, Apron, and Equipment Yard |
+| Simulator authority and KAUO evidence boundary | PRESERVED | Rendering-only synthetic-scene change; KAUO remains `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance bar remains unmet |

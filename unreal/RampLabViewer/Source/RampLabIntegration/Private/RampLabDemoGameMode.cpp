@@ -51,12 +51,12 @@ void ARampLabDemoGameMode::BeginPlay()
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
         if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
             && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
-            // Keep the 1920x1200 presentation output while reducing internal pixel cost
-            // for the full-airport camera. Temporal upscaling reconstructs the final
-            // output; packaged captures determine whether the detail remains acceptable.
+            // Keep the synthetic airport at native output resolution. The previous
+            // 60% internal scale blurred vehicle, aircraft, and pavement details;
+            // current TAA GPU cost allows the fixed 1920x1200 views to render natively.
             if (auto* ScreenPercentage = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) {
-                ScreenPercentage->Set(60.0f, ECVF_SetByCode);
-                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=60 output_resolution_preserved=true"));
+                ScreenPercentage->Set(100.0f, ECVF_SetByCode);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=100 output_resolution_preserved=true"));
             }
             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
                 auto* Fog = Haze->GetComponent();
