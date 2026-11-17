@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged suite: `evidence/goal53/runtime/goal53-baggage-curtain-full-capture-index.json` (12/12 baseline views, 1920×1200, live simulator state; reference FPS 53.7–63.3; warmed Overview 59.3–60.3 FPS; zero sampled frames over 500 ms). These runtime/performance gates pass for this build. The latest curtain refinement adds folded trailer panels, hems and straps, but direct packaged review still fails the original visual bar: the overview is sparse with isolated pavement, thin airport dressing and extensive empty terrain; aircraft and GSE remain simplified, and fewer than three views meet the portfolio bar. CesiumForUnreal 2.29.1 and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged suite: `evidence/goal53/runtime/goal53-belt-loader-full-capture-index.json` (12/12 baseline views, 1920×1200, live simulator state; reference FPS 45.7–62.0; warmed Overview 53.8–56.9 FPS; zero sampled frames over 500 ms). Runtime and performance gates pass for this package. The new original belt-loader model imports with three LODs and project PBR materials, but the fixed Equipment Yard view remains too sparse and distant to establish a portfolio-quality GSE shot; aircraft and the broader airport remain below the original visual bar. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -1135,4 +1135,22 @@ Direct review of the packaged Airport Overview, Equipment Yard, and Ramp Level v
 | Sampled frames over 500 ms | PASS for captured samples | Zero across all indexed logs |
 | Airport-wide production visual / three-view portfolio gates | FAIL | Direct review: sparse overview, weak aircraft and GSE |
 | Simulator authority and KAUO status | PRESERVED | No sim/scenario change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+### Continuation — detailed original belt-loader mesh and packaged runtime — 2026-11-18
+
+Expanded the project-owned belt-loader source from a minimal outline into a mechanically legible static airport asset: a formed power pod, close-fitting wheel arches and hubs, paired scissor arms and stabilizers, pinned joints, hydraulic cylinders/rods/hoses, guarded belt channels, twelve raised cleats, fifteen return rollers, intake tray, work platform and rails, operator controls including an emergency stop, warning beacon, work lamps, and tow eye. No branding or third-party geometry was used. The reproducible source is in `tools/goal53/generate_original_gse.py`; `GOAL53_REBUILD_ONLY=loader` regenerates the FBX without rendering a preview. Blender 5.2.3 produced LOD0/1/2 with 7,742/2,934/840 polygons; hashes are recorded in the provenance and LOD manifests.
+
+Unreal reimported the static FBX through the existing LOD pipeline with eight material slots rebound to project PBR instances and three imported LODs. Editor and packaged Game targets built successfully. The actual Win64 Development package captured all 12 unchanged reference views at 1920×1200 with live simulator state. Reference FPS ranged from 45.7 to 62.0; warmed Overview samples were 53.8, 56.8, 56.9, and 56.4 FPS; all sampled >500 ms stall counts were zero. Build/package logs, per-view logs/images, and hashes are indexed in `evidence/goal53/runtime/goal53-belt-loader-full-capture-index.json`.
+
+Direct review of the packaged Equipment Yard view still does not show the loader large and clear enough to satisfy the production-equipment or three-portfolio-view gate. The wide Overview remains sparse with a broad apron and disconnected surface regions; this asset iteration does not materially change the overall airport composition. Performance passes this run, while the visual acceptance gate remains failed. Simulator authority, scenario files, camera presets, and KAUO geometry were unchanged; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original belt-loader source and provenance | PASS | Generator, provenance manifest, dimensional equipment reference list |
+| FBX import with project PBR and three LODs | PASS | Unreal import markers; eight slots; 7,742 / 2,934 / 840 polygons |
+| Packaged 12-view suite, live state, 1920×1200 | PASS for evidence acquisition | Full capture index, images and runtime logs |
+| 45 FPS per-view and warmed-view gates | PASS for this package run | 45.7–62.0 FPS reference; 53.8–56.9 FPS warmed Overview |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across indexed logs |
+| Airport-wide visual / GSE / three-view portfolio gates | FAIL | Yard asset remains too small at fixed view; sparse overview and weak aircraft/GSE remain |
+| Simulator authority and KAUO status | PRESERVED | No simulator/scenario changes; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |

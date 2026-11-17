@@ -130,25 +130,25 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx",
-      "bytes": 194636,
-      "sha256": "dccc6232bbfcfc2218a0b35bc3809fd32fe5cdf9d889ccc9ea004500ece12905",
+      "bytes": 727436,
+      "sha256": "10eb6aca6e3465654b112f1f8fc769932250a17fff8bd7aa25e0ca3bfdb9f4fd",
       "lods": [
         {
           "lod": 0,
-          "polygons": 1078,
-          "vertices": 1056
+          "polygons": 7742,
+          "vertices": 7840
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 430,
-          "vertices": 352
+          "polygons": 2934,
+          "vertices": 2610
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 113,
-          "vertices": 125
+          "polygons": 840,
+          "vertices": 919
         }
       ]
     },

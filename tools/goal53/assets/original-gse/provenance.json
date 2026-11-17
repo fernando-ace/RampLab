@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "98d6058edfdadb15b909746f0f422215c57aa3d8ba30198daad5ddf41bc5baab",
+  "generator_sha256": "25e4ecb294c98967dd203ffbf125ed04a985718d2fa571d60c7542b18ae8de21",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -65,8 +65,8 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "SM_RampLabBeltLoader.fbx",
-      "bytes": 121180,
-      "sha256": "754c208861de5d8132a4bb620b1a71ffcee044740a1080be2498337f08617d80",
+      "bytes": 443452,
+      "sha256": "73a1a3c6e7c4267b6da4130b2bc4cedd2519f1d0184aaca404b9b72a30e17722",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
