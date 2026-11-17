@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest unchanged 12-view packaged suite: `evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json` (12/12 baseline views, 1920×1200, live simulator state; reference FPS 47.3–64.8; warmed Overview 60.4–60.9 FPS; zero sampled frames over 500 ms). The simulator regression is 232/232 and Editor/Game/package builds succeed. An opt-in viewer-only vehicle-ID and follow-distance override now captures the baggage tractor/train during AX101 baggage service; it preserves the default camera and simulator authority. Direct image review still fails the visual gate: the wide airport remains sparse, while the tractor and carts still read stylized at the active-service and yard distances. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest final-package verification suite is `evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json` (12/12 views, 1920×1200, live simulator state; reference FPS 53.5–68.1; warmed Overview 54.4–57.4 FPS; zero sampled frames over 500 ms). The simulator regression is 232/232 and Editor/Game/package builds succeed. The viewer now gives the synthetic fleet three unbranded liveries and retains snapshot authority. Direct image review still fails the visual gate: the wide airport remains sparse, pavement boundaries remain obvious, and the GSE yard remains under-dressed with simplified vehicles. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -1177,4 +1177,24 @@ One focused public tug listing was evaluated and rejected: its 1,268-triangle as
 | Simulator regression | PASS | `goal53-baggage-follow-override-simulator-ctest-20261118.log`; 232/232 |
 | Airport-wide, production GSE, and three-view portfolio gates | FAIL | Direct review of packaged Overview, Equipment Yard, and active-service captures |
 | Simulator authority, zero spend, and KAUO status | PRESERVED | Viewer-only selection; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — unbranded A320 fleet liveries and packaged review — 2026-11-17
+
+The synthetic Demo Airport has no authoritative aircraft type field, and the prior single visual livery made every airplane in the scene look identical. I kept the existing logo-free AMVLab A320 representation and generated two reproducible texture-only paint schemes from its CC-BY 4.0 source texture: copper/oxblood and muted sage/spruce. The script preserves the source white fuselage, window/panel detail, alpha, and material shading while recoloring only its saturated blue paint. Attribution and source/output hashes are in `tools/goal53/assets/amvlab-aircraft-models/README.md` and `liveries/provenance.json`; the Unreal import script creates the two corresponding texture/material pairs.
+
+The viewer assigns azure, amber, and forest paint deterministically by simulator aircraft ID. It reads only the snapshot ID for visual selection; aircraft identity, position, heading, state, and motion remain simulator-authoritative. No scenario or airport design changed, and KAUO remains `DATA_BLOCKED`.
+
+The first fresh Win64 Development package completed successfully, but its initial Overview FPS sample was 42.5. Two repeat Overview captures from that same package measured 70.0 and 66.6 FPS, both with zero sampled >500 ms frames. I restored KAUO's prior parity-based visual-mesh selection and made a corrected package; a complete follow-up suite then captured all 12 unchanged views at 1920×1200 with live simulator state. The follow-up reference FPS range is 53.5–68.1 and warmed Overview samples are 54.4, 54.9, 56.4, and 57.4 FPS; sampled frames over 500 ms are zero. The unchanged 45 FPS floor passes on this final suite. Direct review confirms visible livery variety in the taxi frame. It also confirms the overview remains sparse, the yard and active service compositions remain below the production-quality bar, and fewer than three views pass the original portfolio gate. This is an incremental aircraft-presentation improvement, not visual-gate completion. The verification index, images, per-view logs, package log, simulator regression log, and livery hashes are retained under `evidence/goal53/`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Deterministic, unbranded CC-BY livery generation and provenance | PASS | `generate_aircraft_livery_variants.py`; `liveries/provenance.json` |
+| Unreal texture/material import and stable snapshot-ID selection | PASS | `import_aircraft_livery_variants.py`; `RampLabWorldActor.cpp`; packaged logs identify each livery |
+| Corrected Win64 Development package with existing KAUO visual mapping preserved | PASS | `goal53-aircraft-livery-variants-final-package.log` |
+| Original 12 packaged views at 1920×1200 with live state | PASS for evidence acquisition | `goal53-aircraft-livery-variants-verification-index.json` |
+| Reference/warmed FPS >=45 and zero sampled >500 ms frames | PASS on the complete final-package verification suite | 53.5–68.1 FPS; warmed 54.4–57.4; zero stalls |
+| Simulator regression | PASS | `goal53-aircraft-livery-variants-simulator-ctest.log`; 232/232 |
+| Airport-wide, production GSE, and three-view portfolio gates | FAIL | Direct review of Overview, Equipment Yard, active-service and taxi captures |
+| Simulator authority, zero spend, and KAUO status | PRESERVED | Viewer-only texture selection; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |

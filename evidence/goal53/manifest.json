@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "working-tree build based on 6360d28145f33f0615ced7bf8a4d01ce827ab031; follow-vehicle-only viewer adapter",
+  "latest_packaged_evaluation_commit": "working-tree build based on abe9a9cef20f9653aea9da5574ce1bee4649cced; deterministic unbranded A320 livery adapter",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The packaged 12-view suite from the current viewer working tree passes 47.3-64.8 FPS, warmed Overview 60.4-60.9 FPS, 1920x1200 captures, and zero sampled frames over 500 ms. Serial CTest passes 232/232. Direct review still finds the overview sparse, pavement overly broad, aircraft generic, and GSE stylized; the production visual and portfolio gates fail. No human asset action is required to continue.",
+    "reason": "The corrected final-package 12-view verification suite passes 53.5-68.1 FPS, warmed Overview 54.4-57.4 FPS, 1920x1200 live-state captures, and zero sampled frames over 500 ms. An earlier initial Overview sample of 42.5 FPS was retained and followed by two passing Overview repeats and a complete passing suite on the corrected package. Direct review sees three unbranded A320 liveries in taxi, but the Overview remains sparse and the GSE/service views remain below production quality; the visual and portfolio gates fail. No human asset action is required to continue.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,13 +51,23 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
     "kauo_status": "DATA_BLOCKED",
     "zero_spend": true,
-    "lod_import_verified": true
+    "lod_import_verified": true,
+    "aircraft_livery_variants": {
+      "source_license": "CC BY 4.0",
+      "source_attribution": "A320_nologo by amvlab, CC BY 4.0; changes made",
+      "generator": "tools/goal53/generate_aircraft_livery_variants.py",
+      "import_script": "tools/goal53/import_aircraft_livery_variants.py",
+      "provenance": "tools/goal53/assets/amvlab-aircraft-models/liveries/provenance.json",
+      "runtime_selection": "Stable simulator aircraft ID selects azure, amber, or forest paint; no type, movement, or operational state is inferred",
+      "evaluation": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json",
+      "visual_gate": "FAIL"
+    }
   },
   "asset_inventory": {
     "project_content_file_count": 20,
@@ -1089,8 +1099,8 @@
       "frames_over_500ms": 0
     },
     "inherited_evidence_is_not_goal53_after_proof": true,
-    "minimum_sampled_fps": 47.3,
-    "maximum_sampled_fps": 64.8,
+    "minimum_sampled_fps": 53.5,
+    "maximum_sampled_fps": 68.1,
     "frames_over_500ms": 0,
     "capture_resolution_requested": "1920x1200",
     "capture_resolution_observed": "1920x1200",
@@ -1112,14 +1122,21 @@
     "seed50_deterministic": true,
     "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
     "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
-    "latest_full_suite_index": "evidence/goal53/runtime/goal53-follow-override-full-20261118-index.json",
+    "latest_full_suite_index": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json",
     "latest_warmed_overview_fps": [
-      60.4,
-      60.8,
-      60.9,
-      60.8
+      54.4,
+      54.9,
+      56.4,
+      57.4
     ],
-    "simulator_regression": "232/232 passed serially in Release, 98.60 seconds"
+    "simulator_regression": "232/232 passed serially in Release, 93.49 seconds",
+    "latest_livery_variant_screenshots": [
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-airport-overview.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-taxi-operation.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png"
+    ]
   },
   "unreal_builds": {
     "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",
@@ -1135,7 +1152,7 @@
     }
   },
   "simulator_regression": {
-    "goal53_status": "232/232 passed serially in build-goal53-tests",
+    "goal53_status": "232/232 passed serially in Release, 93.49 seconds; latest run goal53-aircraft-livery-variants-simulator-ctest.log",
     "inherited_goal52b_ctest": "232/232 passed",
     "inherited_goal52b_direct_tests": "231/231 passed",
     "inherited_goal52b_seed50_runs_identical": true,
