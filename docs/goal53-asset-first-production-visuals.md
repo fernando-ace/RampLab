@@ -867,3 +867,28 @@ The Editor/Game package build completed and a fresh packaged Win64 Development r
 The unchanged `Follow Vehicle` camera was also captured from the same Win64 Development package at normal 1× simulator playback, reaching simulator second 73 with AX101 in its turnaround and the service truck beside it. This avoids the motion smear visible in the original 10× service reference without changing the camera, simulator state, actor transforms, package, or acceptance suite. The repeatable capture is `tools/goal53/capture_service_reference_slow.mjs`; the image, runtime log, package hash, live-state line, image hash and telemetry are indexed in `evidence/goal53/runtime/goal53-service-follow-1x-20261117-index.json`.
 
 The actual 1920×1200 packaged image is substantially clearer than the accelerated view. Eight observed FPS samples range from 46.1 to 47.9, and all sampled >500 ms frame counts are zero. This is one supplementary single-view observation, not a full performance or visual pass: broad empty apron remains prominent, and the original complete 12-view reference range still falls below the 45 FPS floor in some views. No project source, simulator authority, airport geometry, or camera preset changed; KAUO remains `DATA_BLOCKED`.
+
+### Supplementary full 1× packaged reference suite — 2026-11-17
+
+To distinguish simulator fast-forward cost from ordinary runtime performance, the same existing Win64 Development package was captured again at 1×. `tools/goal53/capture_fbo_fit086.mjs --full --normal-speed` preserves the original twelve camera names, resolution, simulator-time checkpoints, presentation/debug split, image-state checks, FPS threshold and stall threshold. The taxi capture waits 510 seconds for the same late moving-aircraft state rather than advancing it at 20×. This is supplementary evidence; the original accelerated evidence and all acceptance thresholds remain unchanged. The run manifest is `evidence/goal53/runtime/goal53-normal1x-full-capture-index.json`, with all twelve PNGs and logs under the `goal53-normal1x-20261117-full-20261117-` prefix.
+
+The package hash matches the prior fence-material package (`RampLabViewer.exe` SHA-256 `5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10`). All twelve captures are 1920×1200 and contain live simulator state. Every sampled >500 ms stall count is zero. The 136 reference FPS samples range from 41.0 to 47.9; Apron is the lowest at 41.0–41.5, and the other low groups are Taxi, Ramp Level, Fuel Active, Cinematic, and Debug. Thus the unchanged all-samples ≥45 FPS gate still fails. The warmed Overview samples are 44.5, 45.2, 45.4, and 45.7 FPS, also failing because not every sample reaches 45.
+
+Direct image review shows that normal playback yields crisp stationary airport/service views. The Airport Overview remains dominated by broad green gaps and a disconnected pale apron; the Apron view retains a large nearly uniform surface and visible fine grid; the Equipment Yard still presents detailed but small GSE against substantial empty pavement; and the late Follow Aircraft view has motion smear during camera tracking despite 1× playback. The airport-wide and three-view portfolio acceptance gates remain failed. No scene geometry, camera preset, simulator source, scenario, KAUO data, asset licensing, or user-owned dirty file changed in this evidence-only run.
+
+| Reference view | FPS range | Result |
+|---|---:|---|
+| Airport Overview | 45.9–47.9 | PASS |
+| Apron | 41.0–41.5 | FAIL |
+| Active Aircraft Service | 45.2–45.6 | PASS |
+| Taxi Operation | 43.7–45.0 | FAIL |
+| Runway Environment | 44.7–45.5 | FAIL |
+| Low-angle Aircraft | 44.2–44.9 | FAIL |
+| GSE Focused | 45.5–46.9 | PASS |
+| Fuel Truck Active | 44.2–45.5 | FAIL |
+| Fuel Truck Follow Side | 45.1–45.9 | PASS |
+| Cinematic Hero | 43.3–45.0 | FAIL |
+| Debug Mode | 43.7–44.5 | FAIL |
+| Presentation Mode | 43.7–45.6 | FAIL |
+
+This run does not pass Goal 53. The simulator remains authoritative, KAUO remains `DATA_BLOCKED`, CesiumForUnreal remains available locally, the CC0 aircraft retains its verified FBX static-mesh adapter, and no spend or account interaction occurred.
