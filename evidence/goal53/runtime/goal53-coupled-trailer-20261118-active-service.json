@@ -1,0 +1,31 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-coupled-trailer-package-20261118/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "camera": "Follow Vehicle",
+  "playback_speed": 10.0,
+  "follow_vehicle_id_override": 2,
+  "follow_vehicle_focus_only_override": false,
+  "follow_vehicle_distance_cm_override": 4500.0,
+  "image": "evidence/goal53/after/goal53-coupled-trailer-20261118-active-service.png",
+  "image_sha256": "D2730E147A32A37D1D9FCADA5E5135508EF2CD55F2A2983545081D29AA215084",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-coupled-trailer-20261118-active-service.log",
+  "runtime_log_sha256": "DA45CCB3A58C27D98E5AF16993B87E7869BFC52131F63A464482B91750802846",
+  "live_simulator_state": "simulation_seconds=159 aircraft=[AX101:3@G1,AR401:0@G4,AR502:0@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+  "follow_vehicle_diagnostics": [
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-40797.75, Y=-25804.63, Z=-35.00) focus=V(X=-7129.38, Y=-40034.67, Z=154.26) distance_cm=4500.0 yaw=33.7 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=none vehicle_world=V(X=-40388.02, Y=-26421.44, Z=-35.00) focus=V(X=-40560.37, Y=-26158.75, Z=83.83) distance_cm=4500.0 yaw=33.7 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=none vehicle_world=V(X=-40361.47, Y=-30184.93, Z=-35.00) focus=V(X=-40438.72, Y=-28511.74, Z=50.00) distance_cm=4500.0 yaw=33.7 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=none vehicle_world=V(X=-40033.35, Y=-41139.72, Z=-35.00) focus=V(X=-40022.86, Y=-39350.07, Z=50.00) distance_cm=4500.0 yaw=33.7 pitch=-12.0"
+  ],
+  "fps_samples": [
+    57.7,
+    60.7
+  ],
+  "sampled_frames_over_500ms": [
+    0,
+    0
+  ],
+  "acceptance_scope": "Supplementary service-camera evidence; does not replace the fixed Goal 52/53 reference suite."
+}

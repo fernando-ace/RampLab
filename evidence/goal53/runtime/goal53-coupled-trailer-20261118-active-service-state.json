@@ -1,0 +1,31 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-coupled-trailer-package-20261118/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "camera": "Follow Vehicle",
+  "playback_speed": 10.0,
+  "follow_vehicle_id_override": 2,
+  "follow_vehicle_focus_only_override": false,
+  "follow_vehicle_distance_cm_override": 4500.0,
+  "image": "evidence/goal53/after/goal53-coupled-trailer-20261118-active-service-state.png",
+  "image_sha256": "BDE6A0C7F284260FDC71F0A416EC1C7DDC0512886B2CFFDFCAC5E97B93EFF484",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-coupled-trailer-20261118-active-service-state.log",
+  "runtime_log_sha256": "6AB4A1221CA28DA4C36E6DDDCD4CA924CE2017F0D1A718C08279BCA2B2E2313C",
+  "live_simulator_state": "simulation_seconds=140 aircraft=[AX101:3@G1,AR401:0@G4,AR502:0@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+  "follow_vehicle_diagnostics": [
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=none vehicle_world=V(X=-39988.85, Y=-33217.49, Z=-35.00) focus=V(X=-3290.64, Y=-42195.01, Z=150.95) distance_cm=4500.0 yaw=325.0 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-40522.95, Y=-26370.95, Z=-35.00) focus=V(X=-40199.20, Y=-26911.73, Z=119.32) distance_cm=4500.0 yaw=39.7 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-40800.00, Y=-25800.00, Z=-35.00) focus=V(X=-40533.67, Y=-26201.06, Z=147.18) distance_cm=4500.0 yaw=33.7 pitch=-12.0",
+    "vehicle_id=2 target_override=2 focus_only=false active_service_aircraft=none vehicle_world=V(X=-40299.41, Y=-26780.12, Z=-35.00) focus=V(X=-40377.19, Y=-26498.46, Z=61.09) distance_cm=4500.0 yaw=33.7 pitch=-12.0"
+  ],
+  "fps_samples": [
+    57.9,
+    58.4
+  ],
+  "sampled_frames_over_500ms": [
+    0,
+    0
+  ],
+  "acceptance_scope": "Supplementary service-camera evidence; does not replace the fixed Goal 52/53 reference suite."
+}

@@ -988,11 +988,25 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             Actor->SetActorRotation(Smooth);
         }
         if (TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
+            // These are mesh-local drawbar and receiver attachment points from
+            // the project-owned GSE source: tractor rear eye x=-1.68 m,
+            // trailer front drawbar x=+1.57 m, and rear receiver x=-1.42 m.
+            // Place each cart from those authored coupling points so the
+            // snapshot-driven tug and its presentation-only train read as a
+            // connected assembly without changing simulator transforms.
+            constexpr float TractorRearCouplingX = -168.0f;
+            constexpr float TrailerDrawbarCouplingX = 157.0f;
+            constexpr float TrailerReceiverCouplingX = -142.0f;
+            constexpr float TractorToFirstTrailerCm =
+                TractorRearCouplingX - TrailerDrawbarCouplingX;
+            constexpr float TrailerToTrailerSpacingCm =
+                TrailerReceiverCouplingX - TrailerDrawbarCouplingX;
             for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
                 Cart->SetActorLocation(RenderPosition + Smooth.RotateVector(
-                    FVector(-360.0f - CartIndex * 400.0f, 0.0f,
+                    FVector(TractorToFirstTrailerCm
+                            + CartIndex * TrailerToTrailerSpacingCm, 0.0f,
                         -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f)));
                 Cart->SetActorRotation(Smooth);
             }
