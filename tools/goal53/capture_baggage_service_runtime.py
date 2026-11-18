@@ -29,7 +29,20 @@ def main() -> None:
     parser.add_argument("--delay", type=float, default=8.8,
                         help="Screenshot delay in simulation seconds at the selected playback speed")
     parser.add_argument("--playback-speed", type=float, default=10.0)
+    parser.add_argument("--vehicle-id", type=int,
+                        help="Optional simulator vehicle ID for the viewer-only Follow Vehicle camera")
+    parser.add_argument("--vehicle-focus-only", action="store_true",
+                        help="Frame the selected simulator vehicle only; supplementary camera override")
+    parser.add_argument("--camera-distance-cm", type=float,
+                        help="Optional viewer-only Follow Vehicle distance in centimeters (1500–260000)")
     args = parser.parse_args()
+
+    if args.vehicle_id is not None and args.vehicle_id <= 0:
+        parser.error("--vehicle-id must be positive")
+    if args.vehicle_focus_only and args.vehicle_id is None:
+        parser.error("--vehicle-focus-only requires --vehicle-id")
+    if args.camera_distance_cm is not None and not 1500.0 <= args.camera_distance_cm <= 260000.0:
+        parser.error("--camera-distance-cm must be between 1500 and 260000")
 
     launcher = args.package.resolve()
     game = launcher.parent / launcher.stem / "Binaries" / "Win64" / launcher.name
@@ -49,6 +62,9 @@ def main() -> None:
         f'"{game}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
         f'-RampLabPlaybackSpeed={args.playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
         f'-RampLabCameraPreset="Follow Vehicle" -RampLabScreenshotDelaySeconds={args.delay:g} '
+        f'{f"-RampLabFollowVehicleId={args.vehicle_id} " if args.vehicle_id is not None else ""}'
+        f'{"-RampLabFollowVehicleFocusOnly " if args.vehicle_focus_only else ""}'
+        f'{f"-RampLabFollowVehicleDistanceCm={args.camera_distance_cm:g} " if args.camera_distance_cm is not None else ""}'
         '-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel -RampLabCameraDiagnostics'
     )
     process = subprocess.Popen(command, executable=str(game), cwd=game.parent)
@@ -104,6 +120,9 @@ def main() -> None:
         "package_sha256": sha(launcher),
         "camera": "Follow Vehicle",
         "playback_speed": args.playback_speed,
+        "follow_vehicle_id_override": args.vehicle_id,
+        "follow_vehicle_focus_only_override": args.vehicle_focus_only,
+        "follow_vehicle_distance_cm_override": args.camera_distance_cm,
         "image": str(image.relative_to(ROOT)).replace("\\", "/"),
         "image_sha256": sha(image),
         "resolution": f"{int.from_bytes(png_header[16:20], 'big')}x{int.from_bytes(png_header[20:24], 'big')}",

@@ -152,7 +152,7 @@ void ARampLabWorldActor::BeginPlay()
     FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleId="), FollowVehicleIdOverride);
     FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleDistanceCm="), FollowVehicleDistanceOverrideCm);
     if (!FMath::IsFinite(FollowVehicleDistanceOverrideCm)
-        || FollowVehicleDistanceOverrideCm < 3500.0f
+        || FollowVehicleDistanceOverrideCm < 1500.0f
         || FollowVehicleDistanceOverrideCm > 260000.0f) {
         FollowVehicleDistanceOverrideCm = 0.0f;
     }
@@ -1291,7 +1291,9 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
 
                 // Prefer the vehicle assigned to an active simulator service,
                 // then view it from the service side of the aircraft.
-                if (ServiceAircraft != nullptr) {
+                const bool bVehicleOnlyFocus = FParse::Param(
+                    FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
+                if (ServiceAircraft != nullptr && !bVehicleOnlyFocus) {
                     const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
                         &airside::GateSnapshot::id);
                     const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
@@ -1310,9 +1312,10 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     const double Now = GetWorld()->GetTimeSeconds();
                     if (Now - LastCameraDiagnosticSeconds >= 1.0) {
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d target_override=%s active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d target_override=%s focus_only=%s active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
                             Vehicle == Snapshot->vehicles.end() ? -1 : static_cast<int32>(Vehicle->id.value()),
                             FollowVehicleIdOverride == 0 ? TEXT("none") : *FString::FromInt(FollowVehicleIdOverride),
+                            bVehicleOnlyFocus ? TEXT("true") : TEXT("false"),
                             ServiceAircraft == nullptr ? TEXT("none") : UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()),
                             *VehicleWorldPosition.ToCompactString(), *CameraFocus.ToCompactString(),
                             CameraDistance, CameraYaw, CameraPitch);
@@ -1333,7 +1336,9 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         if (Controller->IsInputKeyDown(EKeys::A)) CameraFocus -= Right * Move;
         if (Controller->IsInputKeyDown(EKeys::Q)) CameraYaw -= 35.0f * DeltaSeconds;
         if (Controller->IsInputKeyDown(EKeys::E)) CameraYaw += 35.0f * DeltaSeconds;
-        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f, 3500.0f, 260000.0f);
+        const float MinimumCameraDistance = FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
+        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
+            MinimumCameraDistance, 260000.0f);
     }
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     CameraComponent->SetWorldRotation(Rotation);
