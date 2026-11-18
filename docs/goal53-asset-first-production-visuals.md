@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-apron-pbr-final-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 46.4–61.0, warmed Overview samples are 52.3, 51.4, 52.7, and 53.3 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route remains available; KAUO remains `DATA_BLOCKED`. The fine apron checker is no longer visible in the final Overview and Apron spot checks, but apron material richness, airport-wide composition, and the three-view portfolio gate still fail. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-apron-scale-material-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 52.4–64.1, warmed Overview samples are 63.1, 52.2, 50.1, and 48.4 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route remains available; KAUO remains `DATA_BLOCKED`. The apron still reads too uniformly and the airport-wide composition, GSE quality, and three-view portfolio gates still fail. Goal 53 is not complete.
 
 ### Continuation — world-aligned apron material and packaged suite — 2026-11-18
 
@@ -1414,3 +1414,22 @@ The fresh Win64 Development package captured all 12 unchanged reference views at
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
 
 Packaged images and per-view logs: `evidence/goal53/after/goal53-apron-light-mast-20261118-*.png` and `evidence/goal53/runtime/goal53-apron-light-mast-20261118-*.log`; build and capture hashes are in `evidence/goal53/runtime/goal53-apron-light-mast-full-capture-index-20261118.json`.
+
+### Continuation — apron macro-map coordinate correction and packaged full-suite comparison — 2026-11-18
+
+The original 128 × 128 macro map contained seven wear patches specified in a 512 px coordinate space. Most patch centers/radii were therefore outside the generated texture and their old wrapped-distance calculation could not wrap coordinates outside one texture period correctly. The reproducible generator now emits a 256 × 256 map, scales those reference patch centers and radii to preserve their real-world dimensions, and uses positive modulo plus shortest periodic distance. It samples a 520 m world tile; doubled map and noise-grid resolution retain the established noise wavelength. The PBR material uses 0.12 color modulation. The source and imported asset remain original project-authored work; the micro-scale source maps remain Poly Haven CC0.
+
+The first packaged 12-view suite (`goal53-apron-scale-material-full-capture-index-20261118.json`) recorded 52.4–64.1 FPS in the unchanged reference views, 48.4–63.1 FPS in warmed Overview, and zero sampled frames over 500 ms. Direct review confirmed the texture still does not materially change the airport-wide composition or turn the apron into a production-quality surface. A separate 0.28-strength comparison suite (`goal53-apron-scale-stronger-full-capture-index-20261118.json`) remained above the same performance gates at 48.1–70.3 reference FPS and 50.2–57.4 warmed FPS, but increased visible striping without clearing the visual gate; that strength was rejected and the imported material was returned to 0.12. The 0.28 screenshots and index are retained as a failed comparison, not acceptance evidence.
+
+The remaining visual failures are unchanged: large quiet areas in the fixed Overview, apron material that remains too uniform, simplified aircraft/GSE in the portfolio views, and fewer than three screenshots meeting the original presentation bar. No camera, simulator, scenario, safety, airport geometry, performance threshold, or KAUO status changed. The full 0.12 package has live simulator state in all 12 unchanged 1920 × 1200 reference views; both FPS gates pass and sampled stalls remain zero. KAUO remains `DATA_BLOCKED`; no account interaction or spend occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible 256 × 256 macro map with seven correctly wrapped wear patches | PASS | `generate_apron_macro_texture.py`; `apron_macro/provenance.json` |
+| 520 m world tile with preserved noise wavelength and 0.12 modulation | PASS | `create_apron_pbr_material.py`; material-create log |
+| Packaged Win64 build and unchanged 12-view suite | PASS | `goal53-apron-scale-material-package-20261118.log`; full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 52.4–64.1 FPS; warmed 48.4–63.1; zero stalls |
+| Stronger 0.28 material variant | REJECTED | Packaged comparison screenshots show more striping without resolving visual gate |
+| Airport-wide composition, surface richness, production GSE, and three-view portfolio gates | FAIL | Direct review of packaged Overview, Apron, Active Service and GSE Focused captures |
+| Simulator authority, KAUO status, zero spend | PRESERVED | Viewer material only; `DATA_BLOCKED`; comparison index |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |

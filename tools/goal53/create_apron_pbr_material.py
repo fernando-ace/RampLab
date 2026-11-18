@@ -70,7 +70,7 @@ unreal.MaterialEditingLibrary.connect_material_expressions(flat, "", blend, "A")
 unreal.MaterialEditingLibrary.connect_material_expressions(color, "", blend, "B")
 unreal.MaterialEditingLibrary.connect_material_expressions(strength, "", blend, "Alpha")
 macro_world_scale = expression(unreal.MaterialExpressionConstant, -1000, 320)
-macro_world_scale.set_editor_property("r", 1.0 / 26000.0)
+macro_world_scale.set_editor_property("r", 1.0 / 52000.0)
 macro_world = expression(unreal.MaterialExpressionWorldPosition, -1000, 520)
 macro_world_xy = expression(unreal.MaterialExpressionComponentMask, -820, 520)
 macro_world_xy.set_editor_property("r", True)
@@ -91,7 +91,7 @@ macro_delta = expression(unreal.MaterialExpressionSubtract, -40, 620)
 unreal.MaterialEditingLibrary.connect_material_expressions(macro, "R", macro_delta, "A")
 unreal.MaterialEditingLibrary.connect_material_expressions(macro_center, "", macro_delta, "B")
 macro_amplitude = expression(unreal.MaterialExpressionConstant, -40, 820)
-macro_amplitude.set_editor_property("r", 0.04)
+macro_amplitude.set_editor_property("r", 0.12)
 macro_scaled = expression(unreal.MaterialExpressionMultiply, 180, 650)
 unreal.MaterialEditingLibrary.connect_material_expressions(macro_delta, "", macro_scaled, "A")
 unreal.MaterialEditingLibrary.connect_material_expressions(macro_amplitude, "", macro_scaled, "B")
@@ -140,6 +140,7 @@ if not unreal.EditorAssetLibrary.save_asset(MATERIAL_PATH, only_if_is_dirty=Fals
 unreal.log("GOAL53_APRON_PBR_READY " + str({
     "material": MATERIAL_PATH, "license": "CC0 1.0 Universal", "texture_scale_m": 2.0,
     "macro_variation": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
-    "macro_texture_scale_m": 260.0,
+    "macro_texture_scale_m": 520.0,
+    "macro_color_amplitude": 0.12,
     "channels": ["base_color", "restrained tangent-space normal", "restrained roughness variation", "macro base-color modulation"],
     "normal_strength_default": 0.12, "roughness_texture_strength_default": 0.12}))

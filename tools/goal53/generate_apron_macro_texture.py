@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageFilter, __version__ as PILLOW_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "tools/goal53/assets/pavement/apron_macro/apron_macro_variation.png"
-SIZE = 128
+SIZE = 256
 SEED = 530116
 
 
@@ -30,7 +30,9 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     # Keep the base texture at airport scale. The prior 23/47-cell bands
     # introduced 2–5 m stipple that read as a tiled checker from the camera.
-    fields = [periodic_noise(grid, SEED + index * 101) for index, grid in enumerate((5, 11))]
+    # Doubling map resolution and grid frequencies preserves the material's
+    # established physical noise wavelength while allowing a 520 m world tile.
+    fields = [periodic_noise(grid, SEED + index * 101) for index, grid in enumerate((10, 22))]
     weights = (0.58, 0.42)
     field_pixels = [list(field.get_flattened_data()) for field in fields]
     result = []
@@ -48,18 +50,26 @@ def main() -> None:
     # Broad, low contrast wear patches use wrapped distance so seams remain clean.
     wear = Image.new("L", (SIZE, SIZE), 255)
     wear_pixels = wear.load()
-    patches = [
+    # Patch centers were authored in a 512 px reference map. Centers scale
+    # with the new 256 px output and the doubled world tile; radii scale by
+    # one quarter so their real-world dimensions stay unchanged.
+    reference_patches = [
         (74, 91, 31, 17, 0.08), (208, 137, 43, 23, 0.07),
         (346, 69, 27, 15, 0.06), (426, 260, 38, 22, 0.07),
         (117, 344, 34, 18, 0.06), (279, 411, 45, 20, 0.08),
         (470, 462, 24, 14, 0.05),
     ]
+    patches = [(cx * SIZE / 512, cy * SIZE / 512,
+                rx * SIZE / 1024, ry * SIZE / 1024, amount)
+               for cx, cy, rx, ry, amount in reference_patches]
     for y in range(SIZE):
         for x in range(SIZE):
             darkening = 0.0
             for cx, cy, rx, ry, amount in patches:
-                dx = min(abs(x - cx), SIZE - abs(x - cx)) / rx
-                dy = min(abs(y - cy), SIZE - abs(y - cy)) / ry
+                raw_dx = abs(x - cx) % SIZE
+                raw_dy = abs(y - cy) % SIZE
+                dx = min(raw_dx, SIZE - raw_dx) / rx
+                dy = min(raw_dy, SIZE - raw_dy) / ry
                 distance = dx * dx + dy * dy
                 if distance < 4.0:
                     darkening += amount * (2.718281828 ** (-1.6 * distance))
@@ -73,7 +83,8 @@ def main() -> None:
         "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with low-contrast wrapped wear patches",
         "seed": SEED,
         "dimensions_px": [SIZE, SIZE],
-        "physical_tile_size_m": 260,
+        "physical_tile_size_m": 520,
+        "wear_patch_count": len(patches),
         "color_space": "linear grayscale modulation",
         "license": "Original project-authored texture; no third-party image or texture source",
         "sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest().upper(),
