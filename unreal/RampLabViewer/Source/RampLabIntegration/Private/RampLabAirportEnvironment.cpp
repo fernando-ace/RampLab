@@ -1936,18 +1936,13 @@ void ARampLabAirportEnvironment::AddStaticAsset(
         || Name.StartsWith(TEXT("DemoRampLabParkedPushbackTractor"))
         || Name.StartsWith(TEXT("DemoRampLabParkedBeltLoader")))
         Mesh->SetForcedLodModel(1);
-    Mesh->SetMobility(EComponentMobility::Static);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);
     const FRotator AssetRotation(PitchDegrees, YawDegrees, RollDegrees);
-    Mesh->SetWorldLocation(AssetLocation);
-    Mesh->SetWorldRotation(AssetRotation);
-    Mesh->SetWorldScale3D(Scale);
+    const FTransform AssetWorldTransform(AssetRotation, AssetLocation, Scale);
+    Mesh->SetRelativeTransform(AssetWorldTransform.GetRelativeTransform(SceneRoot->GetComponentTransform()));
+    Mesh->SetMobility(EComponentMobility::Static);
     Mesh->RegisterComponent();
-    // Reapply the local adapter after registration so imported axis correction
-    // is explicit on the attached component.
-    Mesh->SetRelativeLocation(AssetLocation);
-    Mesh->SetRelativeRotation(AssetRotation);
     if (Name.StartsWith(TEXT("DemoGPL2"))) {
         UE_LOG(LogRampLab, Display, TEXT("Goal 53 static asset adapter: name=%s location=%s rotation=%s bounds=%s"),
             *Name, *Mesh->GetComponentLocation().ToString(), *Mesh->GetComponentRotation().ToString(),

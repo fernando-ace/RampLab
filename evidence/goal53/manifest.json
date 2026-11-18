@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "working-tree package based on 7385426e38492d5cc1418453e137691210aef88b; synthetic airport tree groves inset for the unchanged Overview",
+  "latest_packaged_evaluation_commit": "Targeted working-tree static-transform adapter package based on b6024b2; two unchanged views passed runtime checks. The complete 12-view suite remains goal53-grove-inset-full-capture-index.json.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -1215,5 +1215,17 @@
     "visual_gate": "FAIL",
     "performance_gate": "FAIL"
   },
-  "focused_followup_candidate_disposition": "The only new focused baggage-tug listing was rejected: explicitly low-poly 1,268 triangles and model-file redistribution restriction; no download. No human asset action is required."
+  "focused_followup_candidate_disposition": "The only new focused baggage-tug listing was rejected: explicitly low-poly 1,268 triangles and model-file redistribution restriction; no download. No human asset action is required.",
+  "static_asset_transform_adapter": {
+    "evaluation": "evidence/goal53/runtime/goal53-static-transform-adapter-evaluation.json",
+    "package": "unreal/RampLabViewer/Intermediate/goal53-static-transform-adapter-package/Windows/RampLabViewer.exe",
+    "targeted_views": [
+      "evidence/goal53/after/goal53-static-transform-adapter-20261117-airport-overview.png",
+      "evidence/goal53/after/goal53-static-transform-adapter-20261117-gse-focused.png"
+    ],
+    "mobility_warnings": 0,
+    "fps_range": [50.1, 56.1],
+    "visual_gate": "FAIL",
+    "human_action_required": false
+  }
 }

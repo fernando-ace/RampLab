@@ -1217,3 +1217,23 @@ The packaged Overview now contains more visible edge context. The tree asset sti
 | Original airport-wide and portfolio visual gates | FAIL | Sparse overview, empty apron, stylized tree silhouettes and GSE |
 | Simulator authority, scenario, zero spend and KAUO status | PRESERVED | No simulator/scenario edit; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — static scenery transform cleanup with packaged spotcheck — 2026-11-17
+
+The packaged runtime logs showed that fixed airport dressing was assigned world transforms after being marked static and then reassigned relative transforms after component registration. Unreal reported mobility warnings for the parked GSE and other static assets even though their final positions were correct. I changed the shared static asset adapter to compute its relative transform against the airport scene root before setting static mobility and registering the component. The adapter remains non-colliding scenery; the simulator snapshot, synthetic airport design, KAUO status, and camera presets were not changed.
+
+The Editor/Game targets and Win64 Development package succeeded. Two unchanged packaged views were captured at 1920×1200 with live simulator state. The Overview measured 56.1 FPS and Equipment Yard 50.1 FPS; neither sample recorded a frame over 500 ms. Both logs have zero static mobility warnings, and the diagnostic GPL2 tug, catering truck, and baggage train transform records exactly match the prior package. The protected Overview camera source was restored to SHA-256 `4ED9CBD570B13099FC834C71C5AFF89E6F74B58EA82202A985368109E8A9FBF7`.
+
+This is an integration cleanup, not a visual improvement. Direct review of the packaged images confirms the Overview still has large empty apron and field areas, and the Equipment Yard still has broad empty paving. The original production-quality scene and three-view portfolio gates remain failed; the complete unchanged 12-view suite from the prior inset-grove package remains the applicable full-suite evidence. No simulator regression was rerun for this viewer-only transform change.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Static scenery transform applied before static mobility/registration | PASS | `RampLabAirportEnvironment.cpp`; build log |
+| Editor/Game package build | PASS | `goal53-static-transform-adapter-package.log`; package SHA in evaluation JSON |
+| Two packaged views at 1920×1200 with live simulator state | PASS | `goal53-static-transform-adapter-evaluation.json`; indexed image/log hashes |
+| Static asset mobility warnings | PASS | Zero in both packaged view logs |
+| Diagnostic scenery transforms preserved | PASS | Three GPL2 adapter records match prior package exactly |
+| Sampled FPS floor and >500 ms stall threshold | PASS for targeted samples | 50.1–56.1 FPS; zero sampled stalls |
+| Airport-wide, production GSE, and portfolio gates | FAIL | Packaged Overview and Equipment Yard remain sparse |
+| Simulator authority, zero spend, and KAUO status | PRESERVED | No simulator/scenario edit; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
