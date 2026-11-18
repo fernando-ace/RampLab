@@ -15,7 +15,7 @@ The unchanged performance gate passes. The original visual bar does not: the Ove
 | Packaged Win64 build | PASS | `goal53-apron-pbr-final-package-20261118.log` |
 | Twelve fixed 1920×1200 views with live simulator state | PASS | `goal53-apron-pbr-final-full-capture-index-20261118.json` |
 | Strict and warmed FPS gates; no sampled >500 ms frames | PASS | Full capture index: 46.4 FPS minimum; warmed minimum 51.4 FPS; zero stalls |
-| Apron checker/repeating micro-pattern | PASS for final Overview and Apron spot checks | `goal53-apron-lowmacro-probe-20261118-*.png` |
+| Apron checker/repeating micro-pattern | PASS for final Overview and Apron spot checks | `goal53-apron-pbr-final-20261118-airport-overview.png` and `goal53-apron-pbr-final-20261118-apron-operation.png` |
 | Airport-wide pavement richness and scene density | FAIL | Full Overview remains sparse; broad apron is plain and under-dressed |
 | Production GSE and three portfolio-quality views | FAIL | Full package review; GSE remains small at wide scale and stylized close up |
 | Simulator authority and regression | PASS | Viewer-only changes; existing 232/232 simulator regression |
