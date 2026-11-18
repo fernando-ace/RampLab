@@ -4,8 +4,8 @@
   "status": "INCOMPLETE_VISUAL_GATE",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
-  "head_at_gate": "058ebdd236dd32d01e30b378706058259139d7fa",
-  "latest_packaged_evaluation_commit": "Working-tree package with viewer coupling correction, now committed as 0931051; unchanged 12-view suite: evidence/goal53/runtime/goal53-coupled-trailer-full-capture-index-20261118.json. Reference FPS 56.0-62.7, warmed Overview 58.7-61.5, zero sampled frames over 500 ms; visual gate remains failed.",
+  "head_at_gate": "68cdb36a01d8950996f8a6256f037fa15249a268",
+  "latest_packaged_evaluation_commit": "Committed viewer-only GSE depot dressing at 68cdb36; unchanged 12-view packaged suite: evidence/goal53/runtime/goal53-gse-yard-dressing-full-capture-index-20261118.json. Reference FPS 54.7-66.1, warmed Overview 60.8-63.4, zero sampled frames over 500 ms; airport-wide and GSE visual gates remain failed.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The latest packaged suite preserves all 12 unchanged views and passes both FPS gates: 56.0-62.7 reference, 58.7-61.5 warmed Overview, and zero sampled frames over 500 ms. The viewer now places baggage trailers at source-authored coupling points. The Overview remains sparsely dressed and the fixed GSE view remains below production quality; the three-view portfolio gate still fails. Human action is not required.",
+    "reason": "The latest Win64 packaged suite preserves all 12 unchanged views with live simulator state and passes both FPS gates: 54.7-66.1 reference, 60.8-63.4 warmed Overview, and zero sampled frames over 500 ms. Four static project-owned baggage trains now use footprint-derived marked depot bays. The Overview remains sparse, and the fixed GSE/aircraft quality remains below production; the three-view portfolio gate still fails. Human action is not required.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-coupled-trailer-full-capture-index-20261118.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-gse-yard-dressing-full-capture-index-20261118.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -1224,7 +1224,10 @@
       "evidence/goal53/after/goal53-static-transform-adapter-20261117-gse-focused.png"
     ],
     "mobility_warnings": 0,
-    "fps_range": [50.1, 56.1],
+    "fps_range": [
+      50.1,
+      56.1
+    ],
     "visual_gate": "FAIL",
     "human_action_required": false
   }

@@ -1,6 +1,26 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-coupled-trailer-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 56.0–62.7, warmed Overview samples are 58.8, 61.1, 61.5, and 58.7 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The viewer-only baggage-train adapter now derives its three cart spacings from the original mesh coupling points, and the packaged service image shows the cart bodies connected. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. The airport-wide composition and GSE still fall below the visual bar, so the three-view portfolio gate remains failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-gse-yard-dressing-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 54.7–66.1, warmed Overview samples are 62.0, 63.1, 63.4, and 60.8 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. Four viewer-only original baggage trains now occupy marked bays within the synthetic GSE depot. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse airport composition, small/dark GSE, and aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+
+### Continuation — expanded project-owned GSE depot staging and packaged suite — 2026-11-18
+
+The synthetic GSE depot footprint is 90 × 60 m, while its previous static dressing held only two project-owned baggage tractor trains. The viewer now distributes four static trains across the existing synthetic support-area width, each with three dimension-matched trailers selected from the already-integrated project-owned body variants. Thin white bay edges and yellow rear stops are placed from each tractor datum and the same footprint bounds. The lines are flush with the depot pavement. These additions are non-colliding scenery: they do not add simulator entities, service assignments, movement, or operational geometry. The original camera presets, actor scale, simulator authority, and KAUO `DATA_BLOCKED` state are unchanged.
+
+Both Unreal Editor and Game targets compiled, and BuildCookRun produced a Win64 Development package with the local CesiumForUnreal dependency enabled. The unchanged 12-view suite captured 1920 × 1200 images with live simulator state in every reference view. Reference FPS was 54.7–66.1; warmed Overview was 62.0–63.4; sampled frames over 500 ms were zero. The capture index includes package payload hashes, build log, image/log hashes, and warmed-view telemetry: `evidence/goal53/runtime/goal53-gse-yard-dressing-full-capture-index-20261118.json`.
+
+Direct inspection of the packaged Equipment Yard confirms the added parked baggage trains and their flush bay lines. The equipment cluster occupies more of the yard, but the vehicles remain small and dark at the unchanged fixed composition, with substantial unused pavement. The Overview still shows broad disconnected apron and green gaps; the apron, aircraft, and other fixed views remain below the original production and three-portfolio-view standards. This is a verified incremental scenery improvement, not a visual acceptance pass. No human asset action, purchase, account interaction, or billable service was needed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible GSE staging within synthetic depot bounds | PASS | `RampLabAirportEnvironment.cpp`; committed as `68cdb36` |
+| Win64 Development packaged runtime with Cesium | PASS | `goal53-gse-yard-dressing-final-package-20261118.log`; package hashes in capture index |
+| Twelve unchanged 1920 × 1200 views with live simulator state | PASS | `goal53-gse-yard-dressing-full-capture-index-20261118.json` |
+| Reference and warmed FPS ≥45; no sampled >500 ms frames | PASS | Reference 54.7–66.1 FPS; warmed 60.8–63.4 FPS; zero stalls |
+| Airport-wide visual gate | FAIL | Packaged Overview remains sparse with broad disconnected apron/grass |
+| Production-quality GSE and three portfolio views | FAIL | Packaged Equipment Yard remains small/dark; direct review finds fewer than three qualifying views |
+| Simulator authority, safety checks, camera presets, and KAUO status | PRESERVED | Viewer-only static scenery; `DATA_BLOCKED` |
+| Spend/account interaction | NONE | Zero spend; no login or terms accepted |
+| Goal 53 complete | NO | Original visual acceptance gates remain unmet |
 
 ### Continuation — dimensioned baggage-train couplings and packaged suite — 2026-11-18
 

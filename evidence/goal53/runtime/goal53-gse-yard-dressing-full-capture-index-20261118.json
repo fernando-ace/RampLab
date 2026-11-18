@@ -1,0 +1,315 @@
+{
+  "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-yard-dressing-final-package-20261118/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-yard-dressing-final-package-20261118/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366538752,
+      "sha256": "951145C973118ABF9694D0B4972512A7023C0C81C7B8D28A2D092E331599D10D"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-yard-dressing-final-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "BB7B0CD46BD88CB2D4F40D14A9AFDBB94080D8E79838DDABEE526D429A096839"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-yard-dressing-final-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "F912A3A5558F49766CE87253AE626A313A86C959C1336451AE0779883EF01A2E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-yard-dressing-final-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "12D06C8BA1575B67697888F027D5500613CB71F7937E4555EE119E03070721AC"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-package-20261118.log",
+    "sha256": "975A420229F0E39B57FEB1097FEFEC82195E41B730CDCB018764892C403DFEC2"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 54.7,
+    "reference_fps_max": 66.1,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      62.0,
+      63.1,
+      63.4,
+      60.8
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-airport-overview.png",
+      "image_sha256": "6C02A2FE33D18B6EC98741F32506F30540600C61C06022A779B24903ACC7BDCE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-airport-overview.log",
+      "runtime_log_sha256": "D131E3FDB6FDC5027A4234CF143FE8B3F4E92FC92E940B0E60DCB74E3BCA7653",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-apron-operation.png",
+      "image_sha256": "B95E1008D7161EA5B2794F9ECC0F43AD48E7833C132A1EA0CAA8FD55A9724B07",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-apron-operation.log",
+      "runtime_log_sha256": "CE718A57197A1402848E6910EA048C863FC74D0739E47C2018AD95496A87077A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-active-aircraft-service.png",
+      "image_sha256": "D7CF40DAEDE58959A766AA6B9EC6CBAD529986D87462DAC2B3A87399EAA0CA6F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "00B040D2745622F4CA606F28A504EA0145D1B92634ECF33A2A3EC7A0589B16EF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-taxi-operation.png",
+      "image_sha256": "EFC6AC579DEDECF7557ACD1B0ADAC7F87D3549B0A464133FD3F4C6985109D7BA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-taxi-operation.log",
+      "runtime_log_sha256": "5158924737DD8CA1FBB5603F35FD4F100D404FA477281E981CDA54A5741A88CC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.1,
+        63.3,
+        63.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-runway-environment.png",
+      "image_sha256": "824CA651ACFD98B581DC70B0EF528519589E0D621DA0AF8780F751E8361D5B77",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-runway-environment.log",
+      "runtime_log_sha256": "07C9E336D79306CA745784DD61B858B0B5FACD0D9947392F4CFC48A678B053EF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.8,
+        66.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-low-angle-aircraft.png",
+      "image_sha256": "E24EAD51A34E1A1494C7AE278242D64095DFC90044AAC2628370A0FBDB65C5AA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "4F1C8C130169C6D40262A97518985DE6E8129140DB5DDFE0BEBAF515E382D36C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-gse-focused.png",
+      "image_sha256": "4C46D0A2F9E5960B3D897D258C42438A41F3A39800B70AD3F9652A2A725DA78B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-gse-focused.log",
+      "runtime_log_sha256": "AB5811CA1EDE60352691F95C81A6D470547C932C331A9AE5868672B24F29ACB8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "A10E4825F85740B02B7C4AAA1D6292989E18104DDDFFF3E802574AE740B51D71",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "2EA32CC6834BF1D649F63834FAE547C7C3075CD5FE4F150A0A8A84D4406D9251",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "19A4B5B4405AB300D9D29EC18A5358B38985418D8928C236C1DA07342D3EB1DD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "1D7BBAF204BF7E7A043868964F4A07B85AFEB25F63DAA17D44B44563DE0033D9",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-cinematic-hero.png",
+      "image_sha256": "5016F6B7AC52D9A363E8FA6E479B54EFDA29290E03DCF3B5A57C6E1A73EA1BD4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "3E2BE5D17B713E14083D06039ED01D5623F81CF86C258264CCF98BAE05C18AA7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-debug-mode-proof.png",
+      "image_sha256": "8D399A39AA88952CB474E5470BC5F128B98C93780780BAD0E3FB0B1590A7F21C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "22B094A511AFA21DCA8A9F5218D953332D139062C68FE42848F9C703B2E50DD2",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+      "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-presentation-mode-proof.png",
+      "image_sha256": "9E1E7EFD6278E05C33945DF5A2ED6A479629B4BA2BDB302A93FBCB608423ED00",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "55BE5DACA5EB5B099354FC52A86ECFC1D602013AB84EEC8FCE8DE97D3D2C4C97",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "68cdb36a01d8950996f8a6256f037fa15249a268",
+    "image": "evidence/goal53/after/goal53-gse-yard-dressing-final-20261118-warmed30-airport-overview.png",
+    "image_sha256": "028E44ADC6C684CE22DBA5B3A2A88ECEB29112DD4F8704DB8CE8DD6A70B5FFD7",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-yard-dressing-final-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "4E4F55E1E35B47BD64F38A228AE1E2CCC0A84DC4A881769F03A578A2D7132C7D",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      62.0,
+      63.1,
+      63.4,
+      60.8
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
