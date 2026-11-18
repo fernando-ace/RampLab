@@ -521,7 +521,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 int32 AirportSegmentInstanceCount = 0;
                 auto AddLocalSegment = [this, &ToLocal, OperationalLayerOffsetCm, &AirportSegmentBatches,
                     &AirportSegmentInstanceCount](const FString& Name, airside::Point2d A, airside::Point2d B,
-                    double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0) {
+                    double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0,
+                    double ThicknessScale = 0.12) {
                     const FVector Start = ToLocal(A, HeightCm), End = ToLocal(B, HeightCm);
                     const FVector Delta = End - Start;
                     if (Delta.Size2D() < 1.0 || WidthMeters <= 0.0 || Material == nullptr) {
@@ -546,7 +547,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X));
                     const FVector Center = (Start + End) * 0.5f + FVector(0.0, 0.0, OperationalLayerOffsetCm);
                     (*Batch)->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Center,
-                        FVector(Delta.Size2D() / 100.0, WidthMeters, 0.12)));
+                        FVector(Delta.Size2D() / 100.0, WidthMeters, ThicknessScale)));
                     ++AirportSegmentInstanceCount;
                 };
                 auto AddFootprint = [this](const FString& Name, const std::vector<airside::Point2d>& Points,
@@ -1257,8 +1258,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // These project-owned tractor-and-dolly models are parked
                         // inside the simulator-authored depot footprint. They are
                         // static scenery only and never enter the entity roster.
+                        double DepotMinX = Area.footprint.front().x_m;
+                        double DepotMaxX = DepotMinX;
                         double DepotMinY = Area.footprint.front().y_m;
-                        for (const auto& Point : Area.footprint) DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                        double DepotMaxY = DepotMinY;
+                        for (const auto& Point : Area.footprint) {
+                            DepotMinX = FMath::Min(DepotMinX, Point.x_m);
+                            DepotMaxX = FMath::Max(DepotMaxX, Point.x_m);
+                            DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                            DepotMaxY = FMath::Max(DepotMaxY, Point.y_m);
+                        }
                         const auto GroundedZ = [](UStaticMesh* Mesh) {
                             return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
                         };
@@ -1267,9 +1276,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             RampLabBaggageTrailerVariant2Mesh.Get(),
                             RampLabBaggageTrailerVariant3Mesh.Get()};
                         int32 TrailerTrainIndex = 0;
-                        for (const double OffsetX : {-11.0, 11.0}) {
+                        // Distribute the authored trains across the available
+                        // footprint width and leave a clear outside margin.
+                        // These are static scenery placements, not simulator GSE.
+                        const double DepotHalfWidth = (DepotMaxX - DepotMinX) * 0.5;
+                        const double TrainHalfSpan = FMath::Min(35.0, DepotHalfWidth - 8.0);
+                        const TArray<double> TrainOffsets = {
+                            -TrainHalfSpan, -TrainHalfSpan / 3.0,
+                            TrainHalfSpan / 3.0, TrainHalfSpan};
+                        for (const double OffsetX : TrainOffsets) {
                             const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
-                            AddStaticAsset(TEXT("DemoRampLabParkedBaggageTractor"), RampLabBaggageTractorMesh,
+                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), RampLabBaggageTractorMesh,
                                 ToLocal(TractorPosition, GroundedZ(RampLabBaggageTractorMesh)),
                                 FVector::OneVector, -90.0f);
                             for (int32 Cart = 0; Cart < 3; ++Cart) {
@@ -1281,6 +1298,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                         GroundedZ(TrailerMesh)),
                                     FVector::OneVector, -90.0f);
                             }
+                            const double BayHalfWidth = 2.75;
+                            const double BayStartY = TractorPosition.y_m - 2.5;
+                            const double BayEndY = FMath::Min(TractorPosition.y_m + 17.0, DepotMaxY - 3.0);
+                            for (const double Side : {-BayHalfWidth, BayHalfWidth}) {
+                                AddLocalSegment(FString::Printf(TEXT("DemoGseDepotTrainBaySide_%02d"), TrailerTrainIndex + 1),
+                                    {TractorPosition.x_m + Side, BayStartY},
+                                    {TractorPosition.x_m + Side, BayEndY}, 0.14, Marking, 17.0, 0.02);
+                            }
+                            AddLocalSegment(FString::Printf(TEXT("DemoGseDepotTrainBayEnd_%02d"), TrailerTrainIndex + 1),
+                                {TractorPosition.x_m - BayHalfWidth, BayEndY},
+                                {TractorPosition.x_m + BayHalfWidth, BayEndY}, 0.14, TaxiMarking, 17.0, 0.02);
                             ++TrailerTrainIndex;
                         }
                         for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
@@ -1379,7 +1407,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FencePanelCount, PanelSpanMeters);
                         }
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Synthetic GSE staging dressing: cc0_baggage_train_count=2 gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s open_air_depot=true static=true collision=false"),
+                            TEXT("Synthetic GSE staging dressing: project_baggage_train_count=%d gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s open_air_depot=true static=true collision=false"),
+                            TrailerTrainIndex,
                             Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             Gpl2CateringTruckMesh != nullptr ? TEXT("present") : TEXT("missing"),
                             Gpl2BaggageCartTrainMesh != nullptr ? TEXT("present") : TEXT("missing"),
