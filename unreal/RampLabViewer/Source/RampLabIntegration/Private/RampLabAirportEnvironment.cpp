@@ -416,7 +416,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             // Concrete Floor 01's 2 m albedo has a strong square aggregate
             // pattern at airport overview scale. Keep it as subtle material
             // detail and let the broad project-authored field carry variation.
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.18f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.08f);
+            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.18f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
@@ -430,8 +431,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
     // Synthetic apron surfaces use Poly Haven's CC0 concrete albedo, normal,
     // and roughness maps at their authored two-meter material scale.
-    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.78f, 0.79f, 0.80f),
-        FLinearColor(0.34f, 0.35f, 0.36f), 0.94f, 0.90f);
+    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
+        FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
     const FLinearColor TerrainFlatColors[] = {
         FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
         FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),

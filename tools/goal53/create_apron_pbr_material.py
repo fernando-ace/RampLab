@@ -103,7 +103,16 @@ normal.set_editor_property("parameter_name", "SurfaceNormal")
 normal.set_editor_property("texture", textures["SurfaceNormal"])
 normal.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
 unreal.MaterialEditingLibrary.connect_material_expressions(uv, "", normal, "Coordinates")
-unreal.MaterialEditingLibrary.connect_material_property(normal, "RGB", unreal.MaterialProperty.MP_NORMAL)
+flat_normal = expression(unreal.MaterialExpressionConstant3Vector, -500, 1050)
+flat_normal.set_editor_property("constant", unreal.LinearColor(0.5, 0.5, 1.0, 1.0))
+normal_strength = expression(unreal.MaterialExpressionScalarParameter, -500, 1250)
+normal_strength.set_editor_property("parameter_name", "SurfaceNormalStrength")
+normal_strength.set_editor_property("default_value", 0.18)
+normal_blend = expression(unreal.MaterialExpressionLinearInterpolate, -220, 1000)
+unreal.MaterialEditingLibrary.connect_material_expressions(flat_normal, "", normal_blend, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(normal, "RGB", normal_blend, "B")
+unreal.MaterialEditingLibrary.connect_material_expressions(normal_strength, "", normal_blend, "Alpha")
+unreal.MaterialEditingLibrary.connect_material_property(normal_blend, "", unreal.MaterialProperty.MP_NORMAL)
 roughness = expression(unreal.MaterialExpressionTextureSampleParameter2D, -760, 900)
 roughness.set_editor_property("parameter_name", "SurfaceRoughnessTexture")
 roughness.set_editor_property("texture", textures["SurfaceRoughnessTexture"])
@@ -116,4 +125,5 @@ unreal.log("GOAL53_APRON_PBR_READY " + str({
     "material": MATERIAL_PATH, "license": "CC0 1.0 Universal", "texture_scale_m": 2.0,
     "macro_variation": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
     "macro_texture_scale_m": 104.0,
-    "channels": ["base_color", "tangent_space_normal", "roughness", "macro base-color modulation"]}))
+    "channels": ["base_color", "restrained tangent-space normal", "roughness", "macro base-color modulation"],
+    "normal_strength_default": 0.18}))
