@@ -1180,6 +1180,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             CartMesh, CartLocation, FVector::OneVector);
                         ++StandBaggageCartIndex;
                     }
+
+                    // A parked CC0 GPU accompanies each simulator-defined
+                    // stand. Keep it beyond the polygon on the apron side;
+                    // this is static scenery and does not imply a service
+                    // assignment, electrical connection, or simulator actor.
+                    if (Cc0GroundPowerUnitMesh != nullptr) {
+                        const airside::Point2d GpuPosition{Center.x_m - 17.0, MaxY + 8.0};
+                        AddStaticAsset(FString(TEXT("DemoStaticStandGroundPowerUnit_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            Cc0GroundPowerUnitMesh,
+                            ToLocal(GpuPosition, GroundedAssetZ(Cc0GroundPowerUnitMesh)),
+                            FVector::OneVector);
+                    }
                 }
                 int32 FuelStorageTankCount = 0;
                 for (const auto& Area : Design.support_areas) {

@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged suite is `evidence/goal53/runtime/goal53-luggage-detail-full-capture-index-20261117.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 49.2–56.5, warmed Overview is 52.9–53.9 FPS, and sampled frames over 500 ms are zero. The simulator regression remains 232/232 from the unchanged simulator code. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Direct packaged-image review still fails the airport-wide production visual and three-view portfolio gates. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged suite is `evidence/goal53/runtime/goal53-stand-gpu-full-capture-index-20261117.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 48.4–63.1, warmed Overview is 57.6–58.7 FPS, and sampled frames over 500 ms are zero. The simulator regression remains 232/232 from the unchanged simulator code. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Direct packaged-image review still fails the airport-wide production visual and three-view portfolio gates. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -1135,6 +1135,26 @@ Direct review of the packaged Airport Overview, Equipment Yard, and Ramp Level v
 | Sampled frames over 500 ms | PASS for captured samples | Zero across all indexed logs |
 | Airport-wide production visual / three-view portfolio gates | FAIL | Direct review: sparse overview, weak aircraft and GSE |
 | Simulator authority and KAUO status | PRESERVED | No sim/scenario change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — static stand-edge ground-power staging and packaged review — 2026-11-17
+
+Added one parked ground-power unit beside each simulator-defined stand. Placement derives from each stand's polygon and keeps the prop beyond its maximum local-Y edge, so none occupies the stand footprint. The existing imported CC0 mesh is grounded using its bounds and remains static, collisionless scenery: it adds no service assignment, connection state, simulator actor, or movement. Airport geometry, dimensions, camera presets, routes, and simulator authority are unchanged.
+
+The fresh Win64 Development package built successfully with CesiumForUnreal available. The unchanged 12-view suite again captured 1920×1200 images with live simulator state. Reference FPS was 48.4–63.1; warmed Overview samples were 57.6, 58.7, 57.6, and 57.9; no sampled frame exceeded 500 ms. Evidence hashes are in `evidence/goal53/runtime/goal53-stand-gpu-full-capture-index-20261117.json`, with the package log `goal53-stand-gpu-package-20261117.log`.
+
+Direct review confirms the new GPUs appear as small yellow stand-edge props in the apron and Overview frames. They improve stand equipment completeness, but do not materially change airport-wide density. The disconnected pavement strips, large empty apron and grass regions, stylized vegetation, and undersized airport features remain visible; the yard and overall portfolio gates still fail. Performance passes this run. No simulator regression was rerun because simulator sources did not change; the latest recorded simulator regression remains 232/232. KAUO stays `DATA_BLOCKED`; spend remains zero.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Five stand-edge GPU props derived outside typed stand polygons | PASS | `RampLabAirportEnvironment.cpp`; CC0 imported GPU mesh |
+| Collision, service-event, and simulator-authority separation | PASS | Static scenery adapter; no simulator entity or connection state |
+| Fresh packaged runtime with Cesium available | PASS | `goal53-stand-gpu-package-20261117.log` |
+| Unchanged 12-view suite, live state, 1920×1200 | PASS | Full capture index; 12/12 |
+| Reference FPS >=45; warmed Overview FPS >=45 | PASS | 48.4–63.1; warmed 57.6–58.7 FPS |
+| Sampled frames over 500 ms | PASS | Zero across reference and warmed captures |
+| Airport-wide and three-view visual gates | FAIL | Direct packaged Overview, Apron, and Equipment Yard review |
+| KAUO evidence boundary and spend | PRESERVED | `DATA_BLOCKED`; $0 spend |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
 
 ### Continuation — modeled baggage-case hardware and packaged regression — 2026-11-17
