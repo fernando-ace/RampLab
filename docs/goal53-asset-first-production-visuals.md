@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest final-package verification suite is `evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json` (12/12 views, 1920×1200, live simulator state; reference FPS 53.5–68.1; warmed Overview 54.4–57.4 FPS; zero sampled frames over 500 ms). The simulator regression is 232/232 and Editor/Game/package builds succeed. The viewer now gives the synthetic fleet three unbranded liveries and retains snapshot authority. Direct image review still fails the visual gate: the wide airport remains sparse, pavement boundaries remain obvious, and the GSE yard remains under-dressed with simplified vehicles. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged suite is `evidence/goal53/runtime/goal53-luggage-detail-full-capture-index-20261117.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 49.2–56.5, warmed Overview is 52.9–53.9 FPS, and sampled frames over 500 ms are zero. The simulator regression remains 232/232 from the unchanged simulator code. CesiumForUnreal and the CC0 aircraft static-FBX route remain locally available; KAUO remains `DATA_BLOCKED`. Direct packaged-image review still fails the airport-wide production visual and three-view portfolio gates. Goal 53 is not complete.
 
 
 ### Continuation — CC0 PBR apron material and packaged spotcheck — 2026-11-16
@@ -1135,6 +1135,27 @@ Direct review of the packaged Airport Overview, Equipment Yard, and Ramp Level v
 | Sampled frames over 500 ms | PASS for captured samples | Zero across all indexed logs |
 | Airport-wide production visual / three-view portfolio gates | FAIL | Direct review: sparse overview, weak aircraft and GSE |
 | Simulator authority and KAUO status | PRESERVED | No sim/scenario change; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — modeled baggage-case hardware and packaged regression — 2026-11-17
+
+Extended the original Blender baggage-cart source with modeled case corner guards, front piping, zipper tracks and pulls, side grips, carry handles, and caster assemblies. The focused `GOAL53_REBUILD_ONLY=trailers` route now regenerates the base trailer as well as all three load variants; this fixes an earlier filter gap that left the base mesh stale. Trailer dimensions, vehicle/cart pivots, drawbars, simulator snapshots, and visual-only cart placement are unchanged. The meshes retain the nine established PBR material identities and three static-mesh LODs. LOD0 is 13,986 polygons per mesh; LOD1 is about 5,500 and LOD2 about 1,690. Blender source, FBX hashes, and LOD counts are in `tools/goal53/generate_original_gse.py`, `tools/goal53/assets/original-gse/provenance.json`, and `lod-manifest.json`.
+
+Unreal's FBX static-mesh importer replaced all four meshes and rebound their nine project PBR instances. The fresh Win64 Development package compiled the local CesiumForUnreal dependency. The unchanged fixed-camera suite captured all 12 views at 1920×1200 with live simulator state. Reference FPS was 49.2–56.5; warmed Overview samples were 52.9, 53.1, 53.5, and 53.9; no sampled frame exceeded 500 ms. The packaged active baggage-service capture at simulation second 142 also records the snapshot-selected vehicle 2 and its three-cart train near AX101; it measured 46.2–47.6 FPS with zero sampled long frames. Logs and image/package hashes are indexed in `evidence/goal53/runtime/goal53-luggage-detail-full-capture-index-20261117.json` and `goal53-luggage-detail-active-vehicle-close-20261117.json`.
+
+Direct review of the actual package images confirms the added case hardware is only a close-view cue. The Equipment Yard still has large empty paving and the baggage train remains too small/simplified to meet the production GSE bar. The Overview remains dominated by disconnected apron strips and grass, tiny airport features, and stylized tree silhouettes. This iteration therefore improves the owned asset but does not pass the original airport-wide or three-portfolio-view gates. The full acceptance suite has not been relaxed. Cesium remains available, zero spend is recorded, simulator authority is unchanged, and KAUO remains `DATA_BLOCKED`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible luggage detail and focused base-plus-variant export | PASS | `generate_original_gse.py`; provenance and LOD manifests |
+| Four Unreal static meshes with original PBR bindings and three LODs | PASS | `goal53-luggage-detail-import-20261117.log`; 9 slots and 3 LODs each |
+| Fresh packaged runtime with Cesium available | PASS | `goal53-luggage-detail-package-20261117.log` |
+| Unchanged 12-view suite, live state, 1920×1200 | PASS | Full capture index; 12/12 |
+| Reference FPS >=45; warmed Overview FPS >=45 | PASS | 49.2–56.5; warmed 52.9–53.9 FPS |
+| Sampled frames over 500 ms | PASS | Zero across reference and warmed captures |
+| Simulator authority and regression | PRESERVED | No simulator source changed; prior 232/232 CTest remains applicable |
+| Airport-wide visual and three-view portfolio gates | FAIL | Direct packaged Overview, Equipment Yard, and active-service review |
+| KAUO evidence boundary and spend | PRESERVED | `DATA_BLOCKED`; $0 spend |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
 
 ### Continuation — detailed original belt-loader mesh and packaged runtime — 2026-11-18

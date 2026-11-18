@@ -1,0 +1,315 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-luggage-detail-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-luggage-detail-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366534144,
+      "sha256": "417B44B31E29E007795507E58CACA966A24A5D94B20A5F1C2E6DCA4F84707621"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-luggage-detail-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "EECEC60A53DB8D16494FDF1187104074E58916E8316F6B1D585E426BFCE2C3CC"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-luggage-detail-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 188801344,
+      "sha256": "80552A1BE281465992B4C458599A376268FF0E3F9651594276ACF5826816838D"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-luggage-detail-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 180781,
+      "sha256": "0A0E1FBC1B37C09AD9ED05D3CF84809E0BA023ADA5A94AECBCBDE6DC01FE7EEE"
+    }
+  ],
+  "build_log_sha256": "3871D5D79FAA08DB63BF720AEFCEDDB2202D50DA996B4158258D42DC8B0D89EB",
+  "import_log_sha256": "90BF0E90C4EEBA8D43EC53D7FC253BF544427156E85C32457DC881D221B026AE",
+  "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+  "working_tree_note": "Package includes the focused original GSE source and asset reimport described in the Goal 53 report.",
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "reference_fps_min": 49.2,
+    "reference_fps_max": 56.5,
+    "all_reference_samples_at_least_45_fps": true,
+    "warmed_overview_fps_samples": [
+      53.9,
+      52.9,
+      53.1,
+      53.5
+    ],
+    "warmed_overview_min_fps": 52.9,
+    "warmed_overview_requirement_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_acceptance": "requires direct review; this focused luggage iteration does not establish a Goal 53 visual pass",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-airport-overview.png",
+      "image_sha256": "97331DD3CD99009D54D3DB9DECCC61C5C2EDC3A7BECC4ED7592FDE471477998A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-airport-overview.log",
+      "runtime_log_sha256": "C3889A128E82338112E805EAEA2C52DE4FEDBA640FF9843D3211C13901B24009",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.5,
+        54.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-apron-operation.png",
+      "image_sha256": "D04E2B5093CD2D33B4C6776F2264FEE4C5EA453B018E1FE4829CBC095615EDB7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-apron-operation.log",
+      "runtime_log_sha256": "499D1AF5567E403FC88BA157C344041FD52AE701AF9CEAA6D7F301294B26752C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-active-aircraft-service.png",
+      "image_sha256": "CE660F5002381EAC8C5B0BD175E82E8CA88ED8CF4117CBA7B2C879DCE03A9945",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-active-aircraft-service.log",
+      "runtime_log_sha256": "5216DB02BFC216C20AF27AA76B32E54A06EB8AD937B967015C8C52453F246351",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-taxi-operation.png",
+      "image_sha256": "69F039AA8E3041952E12FBEF4C01F630BA7FE2105C59F7E7F92102935919ECE1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-taxi-operation.log",
+      "runtime_log_sha256": "4C6E8EF9B040AE5C310FC4AC017F9F612EE0FAC271360D53073E867973631272",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.9,
+        51.0,
+        52.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-runway-environment.png",
+      "image_sha256": "9C23DE79F4A724722A0A0FB7AD38EFA901DF2E3B559CF065DE2E778BCAC64DDF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-runway-environment.log",
+      "runtime_log_sha256": "AC0CFA2ED0D8C9A5CEE70F11B99DB386C2C8613478353991698FE04D99C7DCF7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.1,
+        52.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-low-angle-aircraft.png",
+      "image_sha256": "1414923F0CAE395D08C01A81B9FDCC1B78B64DBE5F23122F2DE01ED77766759B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-low-angle-aircraft.log",
+      "runtime_log_sha256": "4EC16DED73D65E71B2E45AD40C5D0360CBF2BBA5902A275599A13261267AAD49",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-gse-focused.png",
+      "image_sha256": "F73F9DCEAD74F1ED8DEF2A465B6239A6BE45F298DF57E06B0FC67752630A043E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-gse-focused.log",
+      "runtime_log_sha256": "D81EB1CF49E24FF586890859D56D692E7EB9EB0A09A0751A079330F61087FC20",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-gse-fuel-truck-active.png",
+      "image_sha256": "4CC9FDAB1FBE19B4D78A95712F7446A46356DB80AAA6DBEF4A8D0C0CC25A3EC2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "087C2088CB98D35E68ADA821792E457DA4D30E31DCC94356C95C45B345D466C8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-gse-fuel-truck-follow-side.png",
+      "image_sha256": "A9B2510305090846D5AF89925CC959617AD7C343E44E5D5DAAB4E39F8DD7A52B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "552806C4125CC93A001F6625D26C86F76D947ECDBF52414929EEC434A848DBB1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-cinematic-hero.png",
+      "image_sha256": "B18CC0BB2E3A8DC67F67C4EDF17A3DB8E48FD2A7447C38712B490E032E5865CA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-cinematic-hero.log",
+      "runtime_log_sha256": "8EFC1CEE8DF96D10719814FB67521F0A456B8F7D79F6408D9C1CEFA9A4BABF26",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-debug-mode-proof.png",
+      "image_sha256": "DD0CCD869A87C33FC2E4FD41D21B99BDDB1060FA7174964FC566664A44304EAC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-debug-mode-proof.log",
+      "runtime_log_sha256": "57D506E2EA4EB62DE1687D03F66BCA150D59EE8D3146FB1F9880A84F7C1B6678",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+      "image": "evidence/goal53/after/goal53-luggage-detail-20261117-presentation-mode-proof.png",
+      "image_sha256": "7D8DC0A93756B2533622EE35B8F86CEF6FC12B7CB58264C74ACE17BEED497055",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-presentation-mode-proof.log",
+      "runtime_log_sha256": "7897D5B52BC2051CC376A1827F0BEBD97B7F07C8E89BE677027E31042C991E35",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_30_second_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "043dfdd1c73d645e619a86457df2d9b6459fe69a",
+    "image": "evidence/goal53/after/goal53-luggage-detail-20261117-warmed30-airport-overview.png",
+    "image_sha256": "1991CD294583D7CDADF84205E4AC998EE9630E2B745E3F31FB3EBF4C06A8284E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-luggage-detail-20261117-warmed30-airport-overview.log",
+    "runtime_log_sha256": "36765C71973313094CD681FD654918AEBE504FF516A107B6281553AE02AEBC44",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      53.9,
+      52.9,
+      53.1,
+      53.5
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

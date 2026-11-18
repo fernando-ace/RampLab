@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "25e4ecb294c98967dd203ffbf125ed04a985718d2fa571d60c7542b18ae8de21",
+  "generator_sha256": "314f58cf6d38fdbb9477240750cb52052c3d9d31a147aadd33867c010bb0a39a",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -33,32 +33,32 @@
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "SM_RampLabBaggageTrailer.fbx",
-      "bytes": 731820,
-      "sha256": "2585bddc043ba57db9d609e60d136ea16f582a602df2309e7b7b069281d819c2",
+      "bytes": 1357260,
+      "sha256": "2f29dc8f05e9dfed7d5dc63060e5159c7b80e3e0975137720e0ccaf20c0a6463",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant1",
       "file": "SM_RampLabBaggageTrailer_Variant1.fbx",
-      "bytes": 731836,
-      "sha256": "ee73f19548b8443de31af49ccfb5b35d1132cc2ef3cc801629dc8051d97a5b6f",
+      "bytes": 1357228,
+      "sha256": "6a9a69dbead9ff579f6e315b64d92f4f3c3ab8a1210ddcd43e2195d0b77af7dd",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant2",
       "file": "SM_RampLabBaggageTrailer_Variant2.fbx",
-      "bytes": 725676,
-      "sha256": "709dc1906e51cf8ef60056491f0109168578a7c143bc845b176bb881ca606c60",
+      "bytes": 1348444,
+      "sha256": "f7df9aded3aebeb73cbd9aa2ab0d3615db46e3758170a5294148c51a2774319f",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant3",
       "file": "SM_RampLabBaggageTrailer_Variant3.fbx",
-      "bytes": 734956,
-      "sha256": "a69e6497d4491423266460ceae464e466f2d1b72ffbcb3bf89f93c776d9ef2ba",
+      "bytes": 1330956,
+      "sha256": "891c25ac733049e9afbae12829e9a6dc0b167dd639a020e305bd55bfb234ecf8",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },

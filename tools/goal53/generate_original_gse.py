@@ -417,9 +417,30 @@ def build_cart(index=1):
          (-.09,-.20,.70,(.35,.38,.37),"bag_sand"),(-.13,.27,.69,(.42,.32,.38),"bag_red"),
          (-.54,-.29,.69,(.34,.36,.35),"bag_blue"),(-.51,.17,.68,(.40,.37,.39),"bag_sand")),
     )
-    for x,y,z,dims,mat in loads[(index - 1) % len(loads)]:
-        add(box("Strapped transit case",(x,y,z),dims,M[mat],.075))
-        add(box("Case handle",(x,y,z+dims[2]*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
+    for case_index,(x,y,z,dims,mat) in enumerate(loads[(index - 1) % len(loads)]):
+        sx,sy,sz=dims
+        add(box("Molded transit case",(x,y,z),dims,M[mat],.058))
+        # Case hardware is modeled at the real contact faces, giving the mixed
+        # cargo stack a readable soft-sided/rolling-luggage character in close views.
+        front=y-sy*.5-.006
+        for side in (-1,1):
+            for end in (-1,1):
+                add(box("Reinforced luggage corner",(x+end*(sx*.5-.025),front,z+side*(sz*.5-.025)),
+                        (.045,.016,.045),M["darkmetal"],.012))
+            beam("Case front piping",(x-sx*.5+.035,front,z-sz*.5+.035),
+                 (x+sx*.5-.035,front,z-sz*.5+.035),.008,M["darkmetal"])
+        beam("Case zipper track",(x-sx*.5+.035,front,z-sz*.5+.045),
+             (x-sx*.5+.035,front,z+sz*.5-.045),.006,M["metal"])
+        add(box("Zipper pull",(x-sx*.5+.045,front-.012,z+.015),(.026,.016,.038),M["metal"],.007))
+        add(box("Top carry handle",(x,y,z+sz*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
+        for side in (-1,1):
+            add(box("Recessed side grip",(x+sx*.5+.008,y,z+side*.015),(.014,.105,.055),M["darkmetal"],.012))
+        # Four compact swivel casters lift wheeled suitcases just above the cart deck.
+        for dx in (-1,1):
+            for dy in (-1,1):
+                wx=x+dx*(sx*.5-.035); wy=y+dy*(sy*.5-.035); wz=z-sz*.5-.027
+                add(box("Case caster fork",(wx,wy,wz+.019),(.028,.026,.035),M["metal"],.007))
+                cyl("Case caster wheel",(wx,wy+dy*.014,wz),.026,.018,M["rubber"],"Y",16,.004)
         beam("Cargo restraint",(x-.15,y-.18,.91),(x-.15,y+.18,.91),.012,M["white"])
     # Expose the road wheels outside the cargo body. The earlier inset wheel
     # centers sat inside the deep chassis and curtain planes, hiding most of
@@ -605,6 +626,9 @@ elif rebuild_only == "trailer":
                  scale=(1.70,.96,1.30))
 elif rebuild_only == "trailers":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    cart=build_cart(1)
+    merge_export("SM_RampLabBaggageTrailer",cart,OUT/"SM_RampLabBaggageTrailer.fbx",
+                 scale=(1.70,.96,1.30))
     for variant in range(1, 4):
         cart=build_cart(variant)
         name=f"SM_RampLabBaggageTrailer_Variant{variant}"
