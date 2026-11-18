@@ -48,7 +48,9 @@ def export() -> dict:
     lods = [base]
     counts = [{"lod": 0, "faces": len(base.data.polygons),
                "vertices": len(base.data.vertices)}]
-    for index, ratio in ((1, 0.30), (2, 0.10)):
+    # The card-based canopy has more authored leaf faces than the former
+    # smoothed mass. Keep medium/far instance cost close to the prior tree.
+    for index, ratio in ((1, 0.18), (2, 0.08)):
         lod = base.copy()
         lod.data = base.data.copy()
         lod.name = f"LOD{index}_{NAME}"
@@ -80,6 +82,12 @@ def export() -> dict:
         raise RuntimeError("Tree LOD FBX export failed")
     result = {
         "generator": "tools/goal53/prepare_broadleaf_tree_lods.py",
+        "provenance": {
+            "asset_type": "original procedural project asset",
+            "authoring_generator": "tools/goal52/create_broadleaf_tree.py",
+            "license": "Original RampLab project-generated geometry; no third-party mesh, texture, or branding inputs.",
+            "blender_version": bpy.app.version_string,
+        },
         "source": str(SOURCE.relative_to(ROOT)).replace("\\", "/"),
         "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest().upper(),
         "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",

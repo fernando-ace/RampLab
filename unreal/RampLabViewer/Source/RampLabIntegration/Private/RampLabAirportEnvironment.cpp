@@ -686,8 +686,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // surfaces to give the airport a readable boundary at overview
                 // distance. These instances have no collision or sim meaning.
                 const FLinearColor CanopyColors[] = {
-                    FLinearColor(0.035f, 0.105f, 0.045f), FLinearColor(0.045f, 0.135f, 0.052f),
-                    FLinearColor(0.055f, 0.16f, 0.065f)};
+                    FLinearColor(0.055f, 0.18f, 0.060f), FLinearColor(0.068f, 0.22f, 0.074f),
+                    FLinearColor(0.078f, 0.25f, 0.086f)};
                 const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
                 UInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
@@ -700,6 +700,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TreeInstances[Variant]->SetCastShadow(false);
                     TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
                     TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
+                    TreeInstances[Variant]->SetMaterial(2, CreateMaterial(FLinearColor(
+                        CanopyColors[Variant].R * 0.78f,
+                        CanopyColors[Variant].G * 0.82f,
+                        CanopyColors[Variant].B * 0.78f)));
+                    TreeInstances[Variant]->SetMaterial(3, CreateMaterial(FLinearColor(
+                        FMath::Min(CanopyColors[Variant].R * 1.15f, 1.0f),
+                        FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
+                        FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
                     TreeInstances[Variant]->RegisterComponent();
                     StaticGeometry.Add(TreeInstances[Variant]);
                 }

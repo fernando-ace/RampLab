@@ -72,6 +72,28 @@ class TreeMeshBuilder:
         tip_start = offset + rings * segments
         self.face(tuple(tip_start + segment for segment in range(segments)), material)
 
+    def leaf(self, center, direction, length, width, material):
+        """Add a pointed, double-sided leaf card with a shallow center ridge."""
+        center = Vector(center)
+        axis = Vector(direction).normalized()
+        reference = Vector((0.0, 0.0, 1.0)) if abs(axis.z) < 0.88 else Vector((0.0, 1.0, 0.0))
+        side = axis.cross(reference).normalized()
+        normal = side.cross(axis).normalized()
+        half_length = length * 0.5
+        half_width = width * 0.5
+        points = (
+            center - axis * half_length,
+            center - axis * 0.04 - side * half_width,
+            center + axis * half_length,
+            center - axis * 0.04 + side * half_width,
+            center - axis * 0.04 + normal * 0.012,
+        )
+        offset = len(self.vertices)
+        self.vertices.extend(tuple(point) for point in points)
+        for face in ((0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)):
+            self.face(tuple(offset + index for index in face), material)
+            self.face(tuple(offset + index for index in reversed(face)), material)
+
 
 def build_tree():
     mesh = TreeMeshBuilder()
@@ -93,35 +115,37 @@ def build_tree():
         mesh.tapered_branch(start, tip, 0.21 - 0.025 * (index % 3), 0.055, segments=7, rings=6)
         branch_tips.append(tip)
 
-    # Overlapping, softly irregular leaf masses create a layered crown silhouette.
-    mesh.ellipsoid((0.0, 0.0, 9.4), (3.8, 3.65, 3.85), 1, 712, rings=12, segments=16)
-    # Smaller masses overlap more deeply so the crown reads as one canopy
-    # with subtle scalloping instead of a row of oversized spheres.
-    for index, tip in enumerate(branch_tips):
-        for subcluster in range(3):
-            angle = math.atan2(tip[1], tip[0]) + (subcluster - 1) * 0.62
-            radius = 2.8 + rng.random() * 1.35
-            height = 7.0 + rng.random() * 4.2
-            spread = 1.35 + rng.random() * 0.38
-            center = (math.cos(angle) * radius, math.sin(angle) * radius, height)
-            mesh.ellipsoid(center, (spread * 1.08, spread, spread * (1.1 + rng.random() * 0.22)),
-                           1 if (index + subcluster) % 4 else 2,
-                           1000 + index * 4 + subcluster, rings=8, segments=10)
+    # Fine branch sprays bridge the heavy limbs to an irregular canopy of
+    # individually modeled leaves instead of smoothed foliage blobs.
+    for index in range(54):
+        angle = rng.uniform(0.0, math.tau)
+        height = rng.uniform(6.3, 10.8)
+        reach = rng.uniform(1.6, 4.5)
+        start = (math.cos(angle) * 0.45, math.sin(angle) * 0.45, height - 0.8)
+        end = (math.cos(angle) * reach, math.sin(angle) * reach, height + rng.uniform(0.1, 1.8))
+        mesh.tapered_branch(start, end, rng.uniform(0.035, 0.065), 0.012,
+                            material=0, segments=5, rings=3)
 
-    # A broken outer ring gives the crown an irregular edge in overhead views.
-    for index in range(13):
-        angle = math.tau * index / 13 + rng.uniform(-0.12, 0.12)
-        radius = 3.7 + rng.random() * 1.1
-        height = 8.0 + rng.random() * 4.8
-        scale = 1.25 + rng.random() * 0.45
-        mesh.ellipsoid((math.cos(angle) * radius, math.sin(angle) * radius, height),
-                       (scale * 1.1, scale, scale * 1.2), 2 if index % 4 == 0 else 1,
-                       2000 + index, rings=8, segments=10)
+    for index in range(7500):
+        direction = Vector((rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0),
+                            rng.gauss(0.0, 1.0))).normalized()
+        radius = rng.random() ** (1.0 / 3.0)
+        center = (direction.x * 4.9 * radius, direction.y * 4.6 * radius,
+                  9.2 + direction.z * 4.2 * radius)
+        if center[2] < 6.1:
+            continue
+        leaf_direction = (rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0),
+                          rng.uniform(-0.8, 1.0))
+        foliage = rng.choices((1, 2, 3), weights=(5, 3, 2))[0]
+        mesh.leaf(center, leaf_direction, rng.uniform(0.35, 0.55),
+                  rng.uniform(0.12, 0.22), foliage)
 
     materials = []
     for name, color in (
         ('Bark', (0.16, 0.075, 0.035, 1)),
-        ('Foliage', (0.045, 0.15, 0.05, 1)),
+        ('FoliageMid', (0.045, 0.17, 0.052, 1)),
+        ('FoliageShadow', (0.028, 0.105, 0.036, 1)),
+        ('FoliageSunlit', (0.075, 0.22, 0.065, 1)),
     ):
         material = bpy.data.materials.new(name)
         material.diffuse_color = color
@@ -134,7 +158,9 @@ def build_tree():
     objects = []
     for name, allowed_material_ids, slot_material in (
         ('SM_BroadleafTree_Bark', {0}, materials[0]),
-        ('SM_BroadleafTree_Foliage', {1, 2}, materials[1]),
+        ('SM_BroadleafTree_FoliageMid', {1}, materials[1]),
+        ('SM_BroadleafTree_FoliageShadow', {2}, materials[2]),
+        ('SM_BroadleafTree_FoliageSunlit', {3}, materials[3]),
     ):
         remap = {}
         vertices = []
@@ -155,20 +181,11 @@ def build_tree():
         data.materials.append(slot_material)
         for polygon in data.polygons:
             polygon.material_index = 0
-            polygon.use_smooth = True
+            # Double-sided leaf faces must keep flat normals per polygon.
+            # Smoothing across the reversed triangles cancels their normals.
+            polygon.use_smooth = name == 'SM_BroadleafTree_Bark'
         obj = bpy.data.objects.new(name, data)
         bpy.context.collection.objects.link(obj)
-        if 'Foliage' in name:
-            remesh = obj.modifiers.new('FuseLeafMasses', 'REMESH')
-            remesh.mode = 'VOXEL'
-            remesh.voxel_size = 0.31
-            remesh.use_smooth_shade = True
-            bpy.context.view_layer.objects.active = obj
-            bpy.ops.object.modifier_apply(modifier=remesh.name)
-            smooth = obj.modifiers.new('SoftenCanopy', 'SMOOTH')
-            smooth.factor = 0.8
-            smooth.iterations = 6
-            bpy.ops.object.modifier_apply(modifier=smooth.name)
         objects.append(obj)
     return objects
 
@@ -207,11 +224,13 @@ def render_preview(objects, path):
 
 def main():
     args = sys.argv[sys.argv.index('--') + 1:]
-    if len(args) != 2:
-        raise SystemExit('Usage: blender --background --python create_broadleaf_tree.py -- <output.fbx> <preview.png>')
-    output, preview = Path(args[0]).resolve(), Path(args[1]).resolve()
+    if len(args) not in (1, 2):
+        raise SystemExit('Usage: blender --background --python create_broadleaf_tree.py -- <output.fbx> [preview.png]')
+    output = Path(args[0]).resolve()
+    preview = Path(args[1]).resolve() if len(args) == 2 else None
     output.parent.mkdir(parents=True, exist_ok=True)
-    preview.parent.mkdir(parents=True, exist_ok=True)
+    if preview is not None:
+        preview.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     tree_parts = build_tree()
@@ -223,9 +242,10 @@ def main():
         apply_unit_scale=True, apply_scale_options='FBX_SCALE_UNITS', axis_forward='-Y', axis_up='Z',
         bake_space_transform=False, use_mesh_modifiers=True, add_leaf_bones=False,
         path_mode='AUTO', embed_textures=False, use_custom_props=False)
-    render_preview(tree_parts, preview)
+    if preview is not None:
+        render_preview(tree_parts, preview)
     print('GOAL52_TREE_EXPORT', output, 'vertices', sum(len(part.data.vertices) for part in tree_parts),
-          'faces', sum(len(part.data.polygons) for part in tree_parts), 'materials', 2)
+          'faces', sum(len(part.data.polygons) for part in tree_parts), 'materials', len(tree_parts))
 
 
 if __name__ == '__main__':
