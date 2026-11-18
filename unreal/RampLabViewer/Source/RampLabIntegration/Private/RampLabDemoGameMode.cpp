@@ -45,7 +45,7 @@ void ARampLabDemoGameMode::BeginPlay()
     }
     if (auto* Sky = GetWorld()->SpawnActor<ASkyLight>()) {
         Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
-        Sky->GetLightComponent()->SetIntensity(0.7f);
+        Sky->GetLightComponent()->SetIntensity(1.8f);
         Sky->GetLightComponent()->SetRealTimeCapture(true);
     }
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
