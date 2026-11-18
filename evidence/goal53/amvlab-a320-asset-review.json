@@ -10,11 +10,11 @@
     35.4787,
     11.3221
   ],
-  "conversion": "Blender 5.2.3; remove stray 2m cube, rotate the A320 to the project aircraft convention, center in plan, place its body above ground, combine the CC0 nose/main gear, embed the extracted livery image in FBX.",
-  "fbx_sha256": "271B1B15D62BE779B1B5B88FB53AACAB99B5DCA6B79A17BFF3771BAF7FDA7D0B",
+  "conversion": "Blender 5.2.3; remove stray 2m helper cube, rotate and center the logo-free A320 body, preserve its livery image, reuse nine detailed CC0 nose/main gear meshes, and add three original 12-sided oleo extensions ray-cast to the measured A320 underside at the corresponding landing-gear attachment coordinates.",
+  "fbx_sha256": "94188D727E41C385071ACB2D3010DA84F003AAA3E03485C13C6BC6A3762CC6F6",
   "texture_sha256": "F331DF7AB669AD9299BD13EFBF63E03B588A7CBF127FAF54ED9507703C876462",
   "unreal_assets": {
-    "unreal/RampLabViewer/Content/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.uasset": "1185929D0832061AB731790C6CF6C25EC167A53ADC68B0108CF230FD94105310",
+    "unreal/RampLabViewer/Content/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.uasset": "B03CC8135923D4DB7EDFDCFF67767FFC1B84DDB4B31D92402DA3645D2C845C58",
     "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery.uasset": "D3994D8F1082658DF4818727CE8BE1005AC034B8569D6AA62CB9392F5DC313FC",
     "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320NoLogo.uasset": "28D70B308B5A8071696B8BA21911AD8CACB87C98FEFEC93EC31A1D8255FD5CF9"
   },
@@ -24,6 +24,34 @@
   "import_log": "evidence/goal53/import-amvlab-a320-cc0-gear-final.log",
   "editor_build_log": "evidence/goal53/build-amvlab-a320-editor.log",
   "blender_review": "evidence/goal53/candidates/amvlab-a320-cc0-gear-fbx-review.png",
-  "disposition": "Integrated as a deterministic viewer-only variant on aircraft IDs with even parity; packaged-runtime acceptance review pending. Simulator identities and behavior are unchanged.",
-  "capture_limitations": "The Blender review is an offline source review, not packaged-runtime visual acceptance."
+  "disposition": "Integrated as a deterministic viewer-only aircraft variant; packaged runtime confirms the gear attachment correction. The overall Goal 53 airport-wide, GSE, and three-view production visual gates remain failed.",
+  "capture_limitations": "The Blender review is an offline source review, not packaged-runtime visual acceptance.",
+  "landing_gear_adapter": {
+    "source_problem": "Donor gear met the ground but stopped below the A320 underside.",
+    "main_gear_donor_top_m": 1.81,
+    "main_gear_airframe_attachment_m": 5.071,
+    "nose_gear_donor_top_m": 1.9,
+    "nose_gear_airframe_attachment_m": 3.252,
+    "generated_geometry": "Three original 12-sided oleo extension shafts, assigned to the existing steel material slot.",
+    "rights": "Project-authored connector geometry; CC0 donor wheel, brake, and gear meshes retained."
+  },
+  "packaged_runtime_verification": {
+    "capture_index": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-full-capture-index-20261118.json",
+    "runtime": "Packaged Win64 Development game",
+    "reference_views": "12/12 at 1920x1200 with live simulator state",
+    "reference_fps_min_max": [
+      51.4,
+      65.4
+    ],
+    "warmed_overview_fps": [
+      54.7,
+      54.1,
+      51.9,
+      51.4
+    ],
+    "sampled_frames_over_500ms": 0,
+    "gear_attachment_visual": "The unchanged packaged Ramp Level view shows the main and nose gear extensions joining the fuselage/wing underside.",
+    "goal53_visual_gate": "FAIL; the airport overview and GSE still fall below the original visual acceptance bar."
+  },
+  "blender_adapter_review": "evidence/goal53/candidates/amvlab-a320-cc0-gear-adapted-review.png"
 }

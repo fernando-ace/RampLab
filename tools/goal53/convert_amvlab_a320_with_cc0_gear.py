@@ -57,18 +57,94 @@ bpy.context.view_layer.update()
 points=[airframe.matrix_world@Vector(c) for c in airframe.bound_box]
 lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
 hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
-# Center in plan and leave 1.8 m for the transferred nose/main gear beneath the body.
+# Center in plan and raise the airframe above the donor's ground-level gear.
 move=Vector((-((lo.x+hi.x)*0.5),-((lo.y+hi.y)*0.5),1.8-lo.z))
 airframe.matrix_world=Matrix.Translation(move)@airframe.matrix_world
+# The donor gear geometry is well detailed but its original aircraft has a
+# lower belly than this A320. Bridge the measured gap with authored oleo struts
+# so the donated wheels attach to the A320 instead of hanging below it.
+bpy.context.view_layer.update()
+steel=next((mat for obj in gear for mat in obj.data.materials
+            if mat is not None and 'steel' in mat.name.lower()),None)
+if steel is None: raise RuntimeError('Could not find donor landing-gear steel material')
+inverse=airframe.matrix_world.inverted()
+world_up=Vector((0.0,0.0,1.0))
+
+def airframe_underside_z(x: float, y: float) -> float:
+    origin_world=Vector((x,y,-1.0))
+    origin_local=inverse@origin_world
+    direction_local=(inverse.to_3x3()@world_up).normalized()
+    hit, location, _normal, _face=airframe.ray_cast(origin_local,direction_local)
+    if not hit: raise RuntimeError(f'No A320 underside found above gear point ({x:.3f}, {y:.3f})')
+    return (airframe.matrix_world@location).z
+
+def make_oleo_extension(name: str, x: float, y: float, lower_z: float, upper_z: float) -> bpy.types.Object:
+    # Overlap the donor's existing top fitting slightly and end just inside the
+    # measured airframe underside, avoiding a visible gap or surface collision.
+    z0=lower_z-0.08
+    z1=upper_z-0.06
+    if z1-z0 < 0.20: raise RuntimeError(f'Unexpectedly short landing-gear extension for {name}')
+    radius=0.075
+    sides=12
+    vertices=[]
+    for z in (z0,z1):
+        for index in range(sides):
+            angle=2.0*math.pi*index/sides
+            vertices.append((x+radius*math.cos(angle),y+radius*math.sin(angle),z))
+    faces=[]
+    faces.extend((tuple(range(sides-1,-1,-1)),tuple(range(sides,2*sides))))
+    for index in range(sides):
+        next_index=(index+1)%sides
+        faces.append((index,next_index,sides+next_index,sides+index))
+    mesh=bpy.data.meshes.new(name+'Mesh')
+    mesh.from_pydata(vertices,[],faces)
+    mesh.materials.append(steel)
+    obj=bpy.data.objects.new(name,mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+extensions=[]
+support_measurements=[]
+for side in ('right','left'):
+    strut=next(obj for obj in gear if obj.name==f'gear-main-{side}/steel')
+    points=[strut.matrix_world@vertex.co for vertex in strut.data.vertices]
+    top=max(point.z for point in points)
+    top_points=[point for point in points if point.z>=top-0.03]
+    attach_x=sum(point.x for point in top_points)/len(top_points)
+    attach_y=sum(point.y for point in top_points)/len(top_points)
+    underside=airframe_underside_z(attach_x,attach_y)
+    support_measurements.append({
+        'gear':f'main-{side}','x_m':round(attach_x,3),'y_m':round(attach_y,3),
+        'donor_top_m':round(top,3),'airframe_underside_m':round(underside,3),
+        'connector_m':round(underside-top,3)})
+    extensions.append(make_oleo_extension(
+        f'A320_MainGearOleoExtension_{side}',attach_x,attach_y,top,underside))
+nose_strut=next(obj for obj in gear if obj.name=='gear-nose/steel')
+nose_points=[nose_strut.matrix_world@vertex.co for vertex in nose_strut.data.vertices]
+nose_top=max(point.z for point in nose_points)
+nose_top_points=[point for point in nose_points if point.z>=nose_top-0.03]
+nose_x=sum(point.x for point in nose_top_points)/len(nose_top_points)
+nose_y=sum(point.y for point in nose_top_points)/len(nose_top_points)
+nose_underside=airframe_underside_z(nose_x,nose_y)
+support_measurements.append({
+    'gear':'nose','x_m':round(nose_x,3),'y_m':round(nose_y,3),
+    'donor_top_m':round(nose_top,3),'airframe_underside_m':round(nose_underside,3),
+    'connector_m':round(nose_underside-nose_top,3)})
+extensions.append(make_oleo_extension(
+    'A320_NoseGearOleoExtension',nose_x,nose_y,nose_top,nose_underside))
+print('GOAL53_A320_GEAR_ADAPTER',json.dumps({
+    'extensions':[{'name':obj.name,'vertices':len(obj.data.vertices)} for obj in extensions],
+    'support_measurements':support_measurements,
+    'license':'original RampLab-authored connection geometry; donor gear remains CC0'}))
 # Preserve all world positions as joined mesh geometry, including original source materials.
-for obj in [*gear,airframe]:
+for obj in [*gear,*extensions,airframe]:
     world=obj.matrix_world.copy()
     obj.data.transform(world)
     obj.parent=None
     obj.matrix_world=Matrix.Identity(4)
-# Join only the nine CC0 gear meshes and A320 body into one static-mesh FBX.
+# Join the CC0 gear, measured original extensions, and A320 body into one static mesh.
 bpy.ops.object.select_all(action='DESELECT')
-for obj in [*gear,airframe]: obj.select_set(True)
+for obj in [*gear,*extensions,airframe]: obj.select_set(True)
 bpy.context.view_layer.objects.active=airframe
 bpy.ops.object.join()
 mesh=bpy.context.view_layer.objects.active
@@ -79,4 +155,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':10,'materials':len(mesh.data.materials),'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','added nose and main landing gear from the existing CC0 3DAssets.dev airliner']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':13,'materials':len(mesh.data.materials),'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','added nose and main landing gear from the existing CC0 3DAssets.dev airliner','added measured project-authored oleo extensions joining the donor gear to the A320 underside']}))

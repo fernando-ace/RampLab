@@ -1,0 +1,317 @@
+{
+  "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-aircraft-gear-adapter-package-20261118/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-gear-adapter-package-20261118/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366537216,
+      "sha256": "5797AF5FE8F00551F9927654C0F88D0D4534E277DB2A50F03EE99E21D0944458"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-gear-adapter-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "BB7B0CD46BD88CB2D4F40D14A9AFDBB94080D8E79838DDABEE526D429A096839"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-gear-adapter-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "F912A3A5558F49766CE87253AE626A313A86C959C1336451AE0779883EF01A2E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-gear-adapter-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "12D06C8BA1575B67697888F027D5500613CB71F7937E4555EE119E03070721AC"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-package-20261118.log",
+    "sha256": "91BE94BE9CB94623643ADE889987F133F8B0533A42E3DFB9BD6EE3995CEC92E4"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 51.4,
+    "reference_fps_max": 65.4,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      54.7,
+      54.1,
+      51.9,
+      51.4
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-airport-overview.png",
+      "image_sha256": "519B42EDADE8E6483E27B882E3CC2BF79833433A9EB9623A01C6ACE91581958B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-airport-overview.log",
+      "runtime_log_sha256": "1F0935653CF1868D44A5153AA54014B8D492363A55A1F86F3DA467212A932A41",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-apron-operation.png",
+      "image_sha256": "3D7CAA88A14BA3ED07B3E0E3F66D1984EB54D5CBB47311D4E4EE847DCF0856BC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-apron-operation.log",
+      "runtime_log_sha256": "62E1EAE4FEBD5EF7A077F77B119F5A86A58A6CBF45583173634B509A1984C319",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-active-aircraft-service.png",
+      "image_sha256": "E2AB2F948F312E9181D0556834927090EC88ECFC33317234BE777070F4709C68",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "4D212F8D5F8876F8FDFE97BD127E12F9F6B13366CA5A69C715E7C0900DE98F9F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-taxi-operation.png",
+      "image_sha256": "A4B8DDE7DFBA60E19D58A014E537633327A439F8643080BCDD65A8DA111F8E48",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-taxi-operation.log",
+      "runtime_log_sha256": "AAE1770F5A4091000B8D3EC16AE15D5ED8B21684DA8D506CAA32C01CABA29CC8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.2,
+        61.9,
+        62.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-runway-environment.png",
+      "image_sha256": "81211F585F48BF53F6CA0FF8996103125CF76EF50B2C1A143482EA1F6771A7B6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-runway-environment.log",
+      "runtime_log_sha256": "8DCE38365DAE1A411EEA3080AD1CE1A429E3AF0D2CF8F45844CC9A1D9F9CA192",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.1,
+        61.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-low-angle-aircraft.png",
+      "image_sha256": "E6B01DBE92F989E107415E6B1247DA4E31419738CA9B13A5CD20FB74F0B8362C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "F79B2C51358D08C4FD8A47AD714F93BA8DF5F06A3966A68985649A3325DCF7A4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-gse-focused.png",
+      "image_sha256": "78AF574DEB222D78ADCEA7AD0FF70AA4E4E3EED8EDD1AEA7359DD26D5C3CAF73",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-gse-focused.log",
+      "runtime_log_sha256": "630930A81BC5124BB9C984F285CD7171E5E12E8E8E18EFF106951EE135FCD6A8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "F883F1E4B0C70867D7908FAAA60AAC5C25B357103024326D52EA458272DF7BFB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "1239A431FD8F34E04C019DE32427666EE3A4F954FB99D5666CCB15A62B84FE39",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "25C901C973328603864D7BF83C680C587C0961B133D72B1516A1180A0653E0DA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "D2524F3689B21D2A53BCB2B0071129AB3C2DF2FDAC7A8D3844FF42E2371F4FC0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-cinematic-hero.png",
+      "image_sha256": "C83705E73A907FA7705C2B75BE508FFC4D3699BD9ABC0DD9F1CCF0B5E784D456",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "DEEEAF40FE670E33CA6BC5F007405ED68FA482BD75C5E5F34AF6A2CC3BED7310",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-debug-mode-proof.png",
+      "image_sha256": "31B008CAD1C589587CF00E370320D0D728640EF4E844684D005F36808EA09779",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "B8A33205D9B971D41922A343CC6DE1C51A3B1658411AEC3CE57F775E28843618",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+      "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-presentation-mode-proof.png",
+      "image_sha256": "62E29B4669A05EC38DCC14D0B8048CCD415A35C9C52ED34A56ADF73A4A0595E3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "00D4189F4485F8D01DA870E1B3EF11A19AFA41885F4AF36D38F7F4F2E090A939",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.4,
+        60.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "d5270640bd0de52c27cfd874a00a52a9a4c8098b",
+    "image": "evidence/goal53/after/goal53-aircraft-gear-adapter-20261118-warmed30-airport-overview.png",
+    "image_sha256": "2647ABF18A3CF431178AEDB2EE04E5DCB7567B4A09AEC82E6BE0BD521328BF8E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-aircraft-gear-adapter-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "826A636C8AADB2BA691F5872F1DE2973269CC40AB0EF1CE9E09670C760496540",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      54.7,
+      54.1,
+      51.9,
+      51.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

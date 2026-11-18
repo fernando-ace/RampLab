@@ -1433,3 +1433,23 @@ The remaining visual failures are unchanged: large quiet areas in the fixed Over
 | Airport-wide composition, surface richness, production GSE, and three-view portfolio gates | FAIL | Direct review of packaged Overview, Apron, Active Service and GSE Focused captures |
 | Simulator authority, KAUO status, zero spend | PRESERVED | Viewer material only; `DATA_BLOCKED`; comparison index |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — A320 landing-gear attachment correction with packaged full-suite verification — 2026-11-18
+
+Direct inspection of the packaged Ramp Level view exposed a remaining defect in the integrated CC-BY A320: its reused CC0 gear assemblies reached the pavement but the metal struts ended below the airframe. I measured each landing-gear attachment against the transformed A320 mesh in Blender. The main-gear donor strut ended at 1.81 m while the airframe underside at the attachment point is 5.071 m; the nose strut ended at 1.90 m while its underside is at 3.252 m. The reproducible converter now ray-casts the A320 underside at both main-gear points and the nose-gear point, then builds three original 12-sided oleo extensions in the existing steel material slot. Donor wheels, brakes, and gear assemblies remain intact; only connector geometry is project-authored. The rebuilt static FBX was imported through Unreal's FBX static-mesh route and retained the existing A320 livery material.
+
+A fresh Win64 Development package captured all 12 unchanged Goal 53 reference views at 1920×1200 with live simulator state. Reference FPS was 51.4–65.4; warmed Overview samples were 54.7, 54.1, 51.9, and 51.4 FPS; no sampled frame exceeded 500 ms. The packaged low-angle image now shows the main and nose gear reaching the airframe. The asset-level improvement is verified in the packaged runtime, but the fixed Overview remains sparse and the GSE-focused view remains visibly simplified; the original airport-wide, GSE, and three-view visual gates therefore still fail. Camera presets, aircraft transforms, simulator authority, safety logic, and KAUO status were unchanged. No simulator sources changed; prior 232/232 CTest evidence remains applicable. Zero spend; no account interaction.
+
+The reproducible generator and latest asset provenance are `tools/goal53/convert_amvlab_a320_with_cc0_gear.py`, `tools/goal53/assets/amvlab-aircraft-models/README.md`, and `evidence/goal53/amvlab-a320-asset-review.json`. Unreal import log: `evidence/goal53/runtime/goal53-aircraft-oleo-reimport-20261118.log`. Packaged build log: `evidence/goal53/runtime/goal53-aircraft-gear-adapter-package-20261118.log`. All per-view screenshots/logs and package hashes are indexed in `evidence/goal53/runtime/goal53-aircraft-gear-adapter-full-capture-index-20261118.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible measured landing-gear connector geometry | PASS | `convert_amvlab_a320_with_cc0_gear.py`; source and output hashes in asset review JSON |
+| Unreal static-mesh reimport and existing livery binding | PASS | `goal53-aircraft-oleo-reimport-20261118.log`; 4 material slots |
+| Packaged full 12-view suite, unchanged cameras, 1920×1200 and live state | PASS for evidence acquisition | Full-capture index and per-view PNG/log hashes |
+| Reference FPS ≥45 and warmed Overview FPS ≥45 | PASS | 51.4–65.4 reference; 51.4–54.7 warmed Overview |
+| Sampled frames over 500 ms | PASS | Zero across indexed reference and warmed samples |
+| Aircraft visual improvement | PASS for the gear attachment defect | Packaged `goal53-aircraft-gear-adapter-20261118-low-angle-aircraft.png` |
+| Airport-wide, production GSE, and three-view portfolio visual gates | FAIL | Packaged Overview and Equipment Yard remain sparse/simplified |
+| Simulator authority, safety checks, KAUO, and zero spend | PRESERVED | No simulator/scenario edits; `DATA_BLOCKED`; full-suite index |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
