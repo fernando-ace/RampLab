@@ -199,9 +199,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByControlTower(
-        TEXT("/Game/Goal53/Environment/SM_PolyforkControlTower.SM_PolyforkControlTower"));
-    CcByControlTowerMesh = CcByControlTower.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ControlTower(
+        TEXT("/Game/Goal53/Environment/SM_RampLabControlTower.SM_RampLabControlTower"));
+    ControlTowerMesh = ControlTower.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByWindsock(
         TEXT("/Game/Goal53/Environment/SM_PolyforkWindsock.SM_PolyforkWindsock"));
     CcByWindsockMesh = CcByWindsock.Object;
@@ -1490,10 +1490,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             FVector(TerminalScale));
                         // Keep the existing non-colliding CC-BY tower visible
                         // after replacing the previous branch's early continue.
-                        const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, -500.0);
-                        if (CcByControlTowerMesh != nullptr)
-                            AddStaticAsset(TEXT("DemoCCBYControlTower"), CcByControlTowerMesh,
-                                TowerBase, FVector(0.70, 0.70, 0.70));
+                        const FVector TowerBase = Location + FVector(
+                            Size.X * 0.72 * 100.0, Size.Y * 1.55 * 100.0, -500.0);
+                        if (ControlTowerMesh != nullptr)
+                            AddStaticAsset(TEXT("DemoRampLabControlTower"), ControlTowerMesh,
+                                TowerBase, FVector::OneVector);
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
@@ -1576,11 +1577,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // placement is derived from the terminal support-area
                         // bounds and remains collision-free scene dressing.
                         const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, Size.Z * 50.0);
-                        if (CcByControlTowerMesh != nullptr) {
-                            // The public CC-BY tower replaces the earlier box-built silhouette.
-                            // Its source pivot is at ground level; it remains static and non-colliding.
-                            AddStaticAsset(TEXT("DemoCCBYControlTower"), CcByControlTowerMesh,
-                                TowerBase, FVector(0.70, 0.70, 0.70));
+                        if (ControlTowerMesh != nullptr) {
+                            // The project-owned tower is a static, non-colliding silhouette.
+                            AddStaticAsset(TEXT("DemoRampLabControlTower"), ControlTowerMesh,
+                                TowerBase, FVector::OneVector);
                         } else {
                             const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
                             const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));

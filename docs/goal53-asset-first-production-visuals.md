@@ -1361,3 +1361,24 @@ This is an integration cleanup, not a visual improvement. Direct review of the p
 | Airport-wide, production GSE, and portfolio gates | FAIL | Packaged Overview and Equipment Yard remain sparse |
 | Simulator authority, zero spend, and KAUO status | PRESERVED | No simulator/scenario edit; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — original project-owned control tower and packaged full-suite verification — 2026-11-18
+
+To add a recognizable airport-wide landmark without marketplace content, I generated an original 26.8 m synthetic control tower in Blender and imported it to the Unreal project as a static mesh. The reproducible source is `tools/goal53/generate_original_control_tower.py`; Unreal import is automated by `tools/goal53/import_original_control_tower.py`. The generator documents its original project-authored geometry/materials, dimensions, triangle count, source hash, imported bounds, single LOD, and disabled decorative collision in `tools/goal53/assets/original-structures/control-tower-provenance.json`. Seven authored PBR material slots cover concrete, coated steel, glazing, roof membrane, white marking, and obstruction beacon. No third-party content or branding is included.
+
+The tower is used only as static, non-colliding synthetic airport scenery. Its first import revealed a 100x export-unit mismatch, which was corrected; Unreal now reports half-extents of 4.50 × 4.25 × 13.41 m, consistent with the authored model. The tower was placed outside the synthetic terminal footprint so it is visible in the original Overview composition. No simulator authority, operational decision, camera preset, KAUO geometry/status, or acceptance threshold changed.
+
+A fresh Win64 Development packaged runtime captured all 12 unchanged reference views at 1920×1200 with live simulator state. Reference FPS was 54.3–65.2, warmed Overview samples were 55.8–64.4, and no sampled frame exceeded 500 ms. The package/build hashes, image hashes, per-view runtime logs, and measurements are in `evidence/goal53/runtime/goal53-original-tower-standalone-full-capture-index-20261118.json`. The packaged Overview confirms that the tower is now a distinct visible airport landmark. Direct review of Overview and GSE Focused still shows a very large unmarked apron, sparse airport-wide activity, and GSE whose proportions/material detail remain below the production-quality target. The original airport-wide, production GSE, and portfolio visual gates therefore remain failed. This is a verified incremental improvement, not Goal 53 completion.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original reproducible control-tower source and provenance | PASS | `generate_original_control_tower.py`; `control-tower-provenance.json` |
+| Unreal static-mesh import and corrected real-world scale | PASS | `import_original_control_tower.py`; Unreal bounds in provenance |
+| Tower visible in packaged Overview | PASS | `goal53-original-tower-standalone-20261118-airport-overview.png` |
+| Unchanged 12-view packaged capture at 1920×1200 with live state | PASS | `goal53-original-tower-standalone-full-capture-index-20261118.json` |
+| Reference and warmed FPS ≥45; no sampled >500 ms frames | PASS | 54.3–65.2 reference; 55.8–64.4 warmed; zero stalls |
+| Airport-wide production, GSE quality, and three-view portfolio visual gates | FAIL | Direct review of packaged Overview, Apron, service, and GSE Focused captures |
+| Simulator authority, safety checks, camera presets, KAUO status, and zero-spend policy | PRESERVED | Viewer-only static scenery; `DATA_BLOCKED`; no spend |
+| Goal 53 complete | NO | Original visual acceptance gates remain unmet |
+
+Evidence: `evidence/goal53/after/goal53-original-tower-standalone-20261118-*.png`; package log and capture index under `evidence/goal53/runtime/`.
