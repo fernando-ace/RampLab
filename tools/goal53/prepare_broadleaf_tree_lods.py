@@ -50,7 +50,7 @@ def export() -> dict:
                "vertices": len(base.data.vertices)}]
     # The card-based canopy has more authored leaf faces than the former
     # smoothed mass. Keep medium/far instance cost close to the prior tree.
-    for index, ratio in ((1, 0.18), (2, 0.08)):
+    for index, ratio in ((1, 0.10), (2, 0.05)):
         lod = base.copy()
         lod.data = base.data.copy()
         lod.name = f"LOD{index}_{NAME}"

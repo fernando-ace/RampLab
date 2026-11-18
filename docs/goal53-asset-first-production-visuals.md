@@ -1,6 +1,26 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged suite is `evidence/goal53/runtime/goal53-tree-leafcards-v2-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; sampled FPS is 33.9–55.8, warmed Overview is 56.6–58.1 FPS, and sampled frames over 500 ms are zero. The strict all-reference sample floor fails on the initial cold Overview sample; warmed Overview passes. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route remains available; KAUO remains `DATA_BLOCKED`. Direct packaged-image review still fails the airport-wide production visual and three-view portfolio gates. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged suite is `evidence/goal53/runtime/goal53-tree-leafnormals-perf-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 42.7–57.1, warmed Overview is 53.8–55.8 FPS, and sampled frames over 500 ms are zero. Warmed Overview passes, but the strict all-reference floor fails on Apron (42.7) and Taxi (43.9). The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route remains available; KAUO remains `DATA_BLOCKED`. Direct packaged-image review still fails the airport-wide production visual and three-view portfolio gates. Goal 53 is not complete.
+
+### Continuation — independent foliage normals and balanced tree LODs — 2026-11-18
+
+The prior runtime review showed tree leaves reading as dark dots and the Unreal import reporting degenerate tangents. The source generator now gives each leaf back its own offset vertices, adds per-face UVs, keeps leaf faces flat and branch faces smooth, and records the original project-owned asset provenance. The updated FBX import clears the degenerate-tangent warning; Unreal still reports one nearly-zero-normal warning. The final LOD source uses 58,802 / 6,057 / 3,027 faces (LOD0/1/2). A first fuller LOD iteration pushed the 30-second warmed Overview minimum to 41.9 FPS; the balanced LOD iteration recovers warmed Overview to 53.8–55.8 FPS.
+
+The fresh Win64 Development package captured all 12 unchanged views at 1920×1200 with live simulator state. There are no sampled frames over 500 ms, but the strict reference floor fails at 42.7 FPS in Apron and 43.9 FPS in Taxi. Direct review shows brighter, fuller leaf crowns than the preceding iteration, while the wide scene still has a huge disconnected apron, sparse buildings and airport dressing, and small stylized aircraft/GSE. Original airport-wide and three-view portfolio gates remain failed. Evidence is in `goal53-tree-leafnormals-perf-full-capture-index-20261118.json`, `goal53-tree-leafnormals-perf-package-20261118.log`, `goal53-tree-leafnormals-import-perf-20261118.log`, and the matching packaged images.
+
+No simulator or scenario source, airport geometry, camera preset, KAUO status, account interaction, or spend changed. Goal 53 remains active and incomplete.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original procedural foliage with reproducible three-LOD static mesh | PASS | Tree generator, LOD generator, provenance manifest and Unreal import |
+| Degenerate tangent import warning | RESOLVED | Final import log no longer reports degenerate tangent bases |
+| Near-zero normal import warning | OPEN | One warning remains in final Unreal import log |
+| Packaged 12-view runtime at 1920×1200 with live state | PASS for evidence | Final capture index |
+| Warmed Overview ≥45 FPS; zero sampled >500 ms frames | PASS | 53.8–55.8 FPS; zero stalls |
+| Strict all-reference samples ≥45 FPS | FAIL | Apron 42.7 FPS; Taxi 43.9 FPS |
+| Original airport-wide and three-view visual bars | FAIL | Empty apron/terrain and sparse, stylized airport/GSE remain |
+| Simulator authority, zero spend and KAUO status | PRESERVED | No simulator/scenario edit; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual gates remain unmet |
 
 ### Continuation — authored leaf-card tree LODs and packaged review — 2026-11-18
 

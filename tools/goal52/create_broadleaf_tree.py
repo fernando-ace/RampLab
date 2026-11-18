@@ -81,18 +81,26 @@ class TreeMeshBuilder:
         normal = side.cross(axis).normalized()
         half_length = length * 0.5
         half_width = width * 0.5
-        points = (
+        front_points = (
             center - axis * half_length,
             center - axis * 0.04 - side * half_width,
             center + axis * half_length,
             center - axis * 0.04 + side * half_width,
-            center - axis * 0.04 + normal * 0.012,
+            center - axis * 0.04 + normal * 0.003,
         )
-        offset = len(self.vertices)
-        self.vertices.extend(tuple(point) for point in points)
-        for face in ((0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)):
-            self.face(tuple(offset + index for index in face), material)
-            self.face(tuple(offset + index for index in reversed(face)), material)
+        faces = ((0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4))
+        front_offset = len(self.vertices)
+        self.vertices.extend(tuple(point) for point in front_points)
+        for face in faces:
+            self.face(tuple(front_offset + index for index in face), material)
+
+        # Duplicate and offset the reverse side so its normal cannot cancel
+        # the front face normal during FBX tangent generation.
+        back_offset = len(self.vertices)
+        back_points = tuple(point - normal * 0.006 for point in front_points)
+        self.vertices.extend(tuple(point) for point in back_points)
+        for face in faces:
+            self.face(tuple(back_offset + index for index in reversed(face)), material)
 
 
 def build_tree():
@@ -179,11 +187,23 @@ def build_tree():
         data.from_pydata(vertices, [], faces)
         data.update()
         data.materials.append(slot_material)
+        uv_layer = data.uv_layers.new(name='UVMap')
         for polygon in data.polygons:
             polygon.material_index = 0
             # Double-sided leaf faces must keep flat normals per polygon.
             # Smoothing across the reversed triangles cancels their normals.
             polygon.use_smooth = name == 'SM_BroadleafTree_Bark'
+            if len(polygon.vertices) < 3:
+                continue
+            origin = data.vertices[polygon.vertices[0]].co
+            tangent = (data.vertices[polygon.vertices[1]].co - origin).normalized()
+            normal = polygon.normal.normalized()
+            bitangent = normal.cross(tangent).normalized()
+            if tangent.length_squared < 1e-8 or bitangent.length_squared < 1e-8:
+                continue
+            for loop_index in polygon.loop_indices:
+                point = data.vertices[data.loops[loop_index].vertex_index].co - origin
+                uv_layer.data[loop_index].uv = (point.dot(tangent), point.dot(bitangent))
         obj = bpy.data.objects.new(name, data)
         bpy.context.collection.objects.link(obj)
         objects.append(obj)
