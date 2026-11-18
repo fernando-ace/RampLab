@@ -21,7 +21,9 @@ function Set-CesiumEngineCompatibility {
     if ($updated -eq $content -and $content -notmatch '"EngineVersion"\s*:\s*"5\.8\.0"') {
         throw 'Cesium descriptor did not contain the expected 5.7.0 or 5.8.0 engine version.'
     }
-    Set-Content -LiteralPath $DescriptorPath -Value $updated -NoNewline
+    if ($updated -ne $content) {
+        [System.IO.File]::WriteAllText($DescriptorPath, $updated, [System.Text.UTF8Encoding]::new($false))
+    }
 }
 
 function Set-CesiumUe58SourceCompatibility {
@@ -36,7 +38,9 @@ function Set-CesiumUe58SourceCompatibility {
     if ($updated -eq $content -and $content -notmatch 'Semantic = ECesiumMetadataStatisticSemantic::None;') {
         throw 'Cesium metadata header did not contain the expected statistic semantic declaration.'
     }
-    Set-Content -LiteralPath $header -Value $updated -NoNewline
+    if ($updated -ne $content) {
+        [System.IO.File]::WriteAllText($header, $updated, [System.Text.UTF8Encoding]::new($false))
+    }
 }
 
 if (Test-Path -LiteralPath $descriptor) {
