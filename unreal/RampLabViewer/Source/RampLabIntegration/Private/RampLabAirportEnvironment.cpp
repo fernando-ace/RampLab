@@ -413,7 +413,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.55f);
+            // Concrete Floor 01's 2 m albedo has a strong square aggregate
+            // pattern at airport overview scale. Keep it as subtle material
+            // detail and let the broad project-authored field carry variation.
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.18f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
