@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageFilter, __version__ as PILLOW_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "tools/goal53/assets/pavement/apron_macro/apron_macro_variation.png"
-SIZE = 512
+SIZE = 128
 SEED = 530116
 
 
@@ -41,6 +41,9 @@ def main() -> None:
         result.append(max(0, min(255, round(value))))
     texture = Image.new("L", (SIZE, SIZE))
     texture.putdata(result)
+    # The macro must stay below the camera's visible spatial frequency. At a
+    # 260 m tile, blur pixel-scale detail into broad pavement mottling.
+    texture = texture.filter(ImageFilter.GaussianBlur(3.0))
 
     # Broad, low contrast wear patches use wrapped distance so seams remain clean.
     wear = Image.new("L", (SIZE, SIZE), 255)

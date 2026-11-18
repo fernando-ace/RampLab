@@ -4,11 +4,11 @@
   "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with low-contrast wrapped wear patches",
   "seed": 530116,
   "dimensions_px": [
-    512,
-    512
+    128,
+    128
   ],
   "physical_tile_size_m": 260,
   "color_space": "linear grayscale modulation",
   "license": "Original project-authored texture; no third-party image or texture source",
-  "sha256": "01B7EDE20EEAA46E730FE598C81501DF68DA384C7666FE75B163A5158686D4BA"
+  "sha256": "458F759D2613D8EEBB464B3A932AF92440D7A2456C7CD350A7BE8CD6DB3B2BCA"
 }
