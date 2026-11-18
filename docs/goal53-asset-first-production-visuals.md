@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-gse-yard-dressing-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 54.7–66.1, warmed Overview samples are 62.0, 63.1, 63.4, and 60.8 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. Four viewer-only original baggage trains now occupy marked bays within the synthetic GSE depot. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse airport composition, small/dark GSE, and aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-skyfill-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 56.6–67.6, warmed Overview samples are 66.2, 63.5, 58.9, and 56.6 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The synthetic airport now uses a measured sky-fill level of 1.8 and four viewer-only original baggage trains in marked bays. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse airport composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+
+### Continuation — stronger synthetic sky fill and packaged full-suite comparison — 2026-11-18
+
+The prior lighting diagnostic changed the sun angle and raised sky fill from 0.7 to 1.0, producing only modest shadow visibility. This isolated comparison keeps the sun direction and intensity unchanged and raises only the synthetic Demo Airport sky light to 1.8. The source change is committed as `67cb31e`. The local Cesium-enabled Win64 Development package compiled, cooked, and launched successfully with zero build/cook errors or warnings.
+
+All 12 unchanged reference views were captured at 1920 × 1200 with live simulator state, along with a 30-second warmed Overview. Reference FPS was 56.6–67.6; warmed Overview samples were 66.2, 63.5, 58.9, and 56.6; all sampled frames over 500 ms were zero. The package, build log, image/log hashes, and telemetry are recorded in `evidence/goal53/runtime/goal53-skyfill-full-capture-index-20261118.json`. The capture index marks this as a working-tree build from immediately before the source commit (`647ca2c`); the packaged source state is now committed at `67cb31e`.
+
+Direct review of the packaged Overview and Equipment Yard shows slightly more legible shaded surfaces, with no material change to airport composition. The apron remains broad and sparse; the vehicles remain too small/dark and below the production-quality visual target. This improves readability but does not pass either visual gate or establish three portfolio-quality views. No camera, threshold, simulator/scenario source, or KAUO geometry/status changed; no spend or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Isolated viewer lighting adjustment | PASS | Sky intensity 0.7 → 1.8; sun unchanged; `RampLabDemoGameMode.cpp`; commit `67cb31e` |
+| Packaged Win64 Development build with Cesium | PASS | `goal53-skyfill-probe-package-20261118.log`; package hashes in the capture index |
+| Twelve unchanged 1920 × 1200 views with live simulator state | PASS | `goal53-skyfill-full-capture-index-20261118.json` |
+| Reference/warmed FPS ≥45; no sampled >500 ms frames | PASS | Reference 56.6–67.6; warmed 56.6–66.2; zero stalls |
+| Airport-wide and production GSE visual gates | FAIL | Direct packaged Overview and Equipment Yard review |
+| Three portfolio-quality views | FAIL | Direct review of service, apron, aircraft, and cinematic views |
+| Simulator authority, safety, camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only change; no account/marketplace interaction |
+| Goal 53 complete | NO | Original visual acceptance bar remains unmet |
 
 ### Continuation — expanded project-owned GSE depot staging and packaged suite — 2026-11-18
 
