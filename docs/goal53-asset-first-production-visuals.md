@@ -1393,3 +1393,24 @@ The Cesium dependency is available without marketplace or account interaction. `
 | Project-local installation and reproducible restore | PASS | `unreal/RampLabViewer/Scripts/InstallCesium.ps1`; installer reports existing project-local plugin |
 | Packaged-runtime build and startup | PASS | `goal53-original-tower-standalone-package-20261118.log`; CesiumRuntime build and `0 error(s), 0 warning(s)` |
 | Live ion imagery in synthetic Demo Airport captures | NOT APPLICABLE | Synthetic design deliberately uses the local-meter context |
+
+### Continuation — original apron floodlight masts with packaged full-suite verification — 2026-11-18
+
+To give the synthetic ramp real-scale vertical infrastructure, I authored a detailed project-owned apron floodlight mast in Blender: a tapered, 12-sided galvanized shaft, foundation and anchor hardware, electrical cabinet/conduit, guarded access ladder, crown platform and rails, and four LED floodlight housings. The 23.21 m static mesh has 49,712 triangles and six authored PBR material slots; it contains no third-party material or branding. Reproducible generation/import scripts and the source hash, Unreal import bounds, single LOD, and collision-disabled status are recorded in `tools/goal53/assets/original-structures/apron-light-mast-provenance.json`.
+
+The viewer derives four fixed decorative placements from the synthetic simulator-authored APRON footprint bounds (−500..500 m, 180..320 m), inset from its perimeter. Runtime logs confirm four masts; they are static and non-colliding and do not participate in aircraft, GSE, scheduling, routing, or service state. No airport design YAML, camera preset, KAUO geometry/status, or acceptance threshold changed.
+
+The fresh Win64 Development package captured all 12 unchanged reference views at 1920×1200 with live simulator state. Reference FPS was 54.4–66.6; warmed Overview was 60.2–65.1; sampled frames over 500 ms were zero. The packaged Overview visibly gains mast silhouettes. Direct review still finds the apron too empty at airport scale, while the GSE-focused view remains visibly below the requested production bar. This is a verified scene-detail increment; original airport-wide, GSE, and three-view portfolio gates remain failed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible original mast geometry, PBR materials and provenance | PASS | `generate_original_apron_light_mast.py`; `apron-light-mast-provenance.json` |
+| Unreal static-mesh import at authored scale; collision disabled | PASS | `import_original_apron_light_mast.py`; imported bounds in provenance |
+| Four placements derived from synthetic APRON bounds | PASS | `RampLabAirportEnvironment.cpp`; runtime `GOAL53_APRON_LIGHT_MASTS count=4` |
+| Unchanged 12 packaged views, 1920×1200, live simulation state | PASS | `goal53-apron-light-mast-full-capture-index-20261118.json` |
+| Reference/warmed FPS ≥45; no sampled >500 ms frame | PASS | 54.4–66.6 reference; 60.2–65.1 warmed; zero stalls |
+| Airport-wide, production GSE, and three-view portfolio visual gates | FAIL | Packaged Overview and GSE Focused review |
+| Simulator authority, safety checks, camera presets, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static dressing; full-suite index |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+Packaged images and per-view logs: `evidence/goal53/after/goal53-apron-light-mast-20261118-*.png` and `evidence/goal53/runtime/goal53-apron-light-mast-20261118-*.log`; build and capture hashes are in `evidence/goal53/runtime/goal53-apron-light-mast-full-capture-index-20261118.json`.

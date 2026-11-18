@@ -202,6 +202,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ControlTower(
         TEXT("/Game/Goal53/Environment/SM_RampLabControlTower.SM_RampLabControlTower"));
     ControlTowerMesh = ControlTower.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ApronLightMast(
+        TEXT("/Game/Goal53/Environment/SM_RampLabApronLightMast.SM_RampLabApronLightMast"));
+    ApronLightMastMesh = ApronLightMast.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByWindsock(
         TEXT("/Game/Goal53/Environment/SM_PolyforkWindsock.SM_PolyforkWindsock"));
     CcByWindsockMesh = CcByWindsock.Object;
@@ -622,6 +625,37 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(Delta.Size2D() / 100.0, Runway.width_m + 12.0, 0.36),
                         FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial, false);
                 }
+                const auto ApronRegion = std::ranges::find_if(Design.regions,
+                    [](const airside::AirportSurfaceRegion& Region) {
+                        return Region.id == "APRON" && Region.kind == "apron";
+                    });
+                if (ApronLightMastMesh != nullptr && ApronRegion != Design.regions.end()
+                    && ApronRegion->footprint.size() >= 4) {
+                    double MinX = ApronRegion->footprint.front().x_m;
+                    double MaxX = MinX;
+                    double MinY = ApronRegion->footprint.front().y_m;
+                    double MaxY = MinY;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m);
+                        MaxX = FMath::Max(MaxX, Point.x_m);
+                        MinY = FMath::Min(MinY, Point.y_m);
+                        MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    const double InsetX = FMath::Min(35.0, (MaxX - MinX) * 0.08);
+                    const double InsetY = FMath::Min(12.0, (MaxY - MinY) * 0.1);
+                    const double MastGroundZ = -ApronLightMastMesh->GetBoundingBox().Min.Z + 2.0;
+                    int32 MastIndex = 0;
+                    for (const double X : {MinX + InsetX, MaxX - InsetX}) {
+                        for (const double Y : {MinY + InsetY, MaxY - InsetY}) {
+                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
+                                ApronLightMastMesh, ToLocal({X, Y}, MastGroundZ), FVector::OneVector);
+                        }
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_APRON_LIGHT_MASTS count=%d apron_bounds_m=(%.1f,%.1f)-(%.1f,%.1f)"),
+                        MastIndex, MinX, MinY, MaxX, MaxY);
+                }
+
                 for (const auto& Region : Design.regions) {
                     UMaterialInstanceDynamic* Surface = Region.kind == "runway" ? RunwayMaterial
                         : Region.kind == "apron" ? Apron

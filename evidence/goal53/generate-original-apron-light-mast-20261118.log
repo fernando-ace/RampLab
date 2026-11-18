@@ -1,0 +1,29 @@
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-structures\\SM_RampLabApronLightMast.fbx'
+export finished in 0.2030 sec.
+{
+  "name": "RampLab Synthetic Airport Apron Floodlight Mast",
+  "generator": "tools/goal53/generate_original_apron_light_mast.py",
+  "license": "Original project-authored geometry and materials; no third-party assets or marks",
+  "units": "metres in Blender; centimetres in FBX export",
+  "nominal_dimensions_m": [
+    3.43,
+    3.43,
+    23.21
+  ],
+  "mesh_objects_joined": 236,
+  "triangle_count": 49712,
+  "material_slots": [
+    "Mast | service coating",
+    "Mast | stainless fasteners",
+    "Mast | hot-dip galvanized steel",
+    "Mast | electrical cabinet enamel",
+    "Mast | aviation service marking",
+    "Luminaire | frosted LED optic"
+  ],
+  "fbx": "tools/goal53/assets/original-structures/SM_RampLabApronLightMast.fbx",
+  "fbx_sha256": "1BCE3C22AF68B7DBC771B31DB0685ED73DF5B3DA1F5DEFA4360DA2D0CF95FD10"
+}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
