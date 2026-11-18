@@ -1382,3 +1382,14 @@ A fresh Win64 Development packaged runtime captured all 12 unchanged reference v
 | Goal 53 complete | NO | Original visual acceptance gates remain unmet |
 
 Evidence: `evidence/goal53/after/goal53-original-tower-standalone-20261118-*.png`; package log and capture index under `evidence/goal53/runtime/`.
+
+### Dependency check — Cesium for Unreal project-local availability — 2026-11-18
+
+The Cesium dependency is available without marketplace or account interaction. `unreal/RampLabViewer/Plugins/CesiumForUnreal` contains official Cesium for Unreal 2.29.1 under Apache-2.0; `Scripts/InstallCesium.ps1` confirms the installation and is the project-local reproducible restore route. It pins the public GitHub release archive by SHA-256, applies the documented UE 5.8 descriptor adjustment, and applies the minimal source compatibility initializer. The Win64 Development package log for the tower suite shows CesiumRuntime included in the Unreal build and startup completed with zero errors and zero warnings. The synthetic Demo Airport uses its explicit local-meter scene context, so its captures do not exercise ion-hosted geospatial imagery. Cesium installation is not a remaining Goal 53 blocker.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Public, permissively licensed plugin source | PASS | Cesium for Unreal 2.29.1; plugin `LICENSE` is Apache-2.0 |
+| Project-local installation and reproducible restore | PASS | `unreal/RampLabViewer/Scripts/InstallCesium.ps1`; installer reports existing project-local plugin |
+| Packaged-runtime build and startup | PASS | `goal53-original-tower-standalone-package-20261118.log`; CesiumRuntime build and `0 error(s), 0 warning(s)` |
+| Live ion imagery in synthetic Demo Airport captures | NOT APPLICABLE | Synthetic design deliberately uses the local-meter context |
