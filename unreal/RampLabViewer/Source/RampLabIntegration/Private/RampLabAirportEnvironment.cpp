@@ -723,11 +723,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
-                // Distribute a restrained woodland budget among four compact,
-                // irregular groves in non-operational grass around the airport.
+                // Keep the existing restrained tree budget inside the fixed
+                // Overview camera's visible landscape envelope. Placement is
+                // still filtered against every simulator surface and support
+                // area, so these remain non-operational static dressing.
                 constexpr airside::Vec2 GroveCenters[] = {
-                    {-720.0, -480.0}, {720.0, -480.0},
-                    {-720.0, 480.0}, {720.0, 480.0}
+                    {-540.0, -360.0}, {540.0, -360.0},
+                    {-540.0, 360.0}, {540.0, 360.0}
                 };
                 for (uint32 TreeIndex = 0; TreeIndex < 450; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;

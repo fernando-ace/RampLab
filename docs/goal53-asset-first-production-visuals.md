@@ -1198,3 +1198,22 @@ The first fresh Win64 Development package completed successfully, but its initia
 | Airport-wide, production GSE, and three-view portfolio gates | FAIL | Direct review of Overview, Equipment Yard, active-service and taxi captures |
 | Simulator authority, zero spend, and KAUO status | PRESERVED | Viewer-only texture selection; `DATA_BLOCKED` |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — inset synthetic tree dressing with full packaged verification — 2026-11-17
+
+The unchanged Airport Overview camera showed almost none of the existing 424 placed broadleaf instances because the four grove centers sat beyond its landscape frame. I moved those four static grove centers inward to the visible landscape envelope. The 450-instance budget, deterministic variation, tree mesh/LODs, simulator surface rejection, 20 m support-footprint clearance, original camera presets, airport geometry, and all simulator behavior are unchanged. No asset was newly acquired and no license was added.
+
+A fresh Win64 Development package was built with the camera restored to its original preset. The first startup Overview sample was 39.7 FPS; a repeat from the same package measured 46.0 FPS and a warmed repeat measured 52.5–55.4 FPS. I retained those samples and then captured the complete unchanged 12-view suite from that package. All views are 1920×1200 with live simulator state; suite reference FPS was 51.6–63.7, warmed Overview was 54.5, 56.0, 56.7, and 56.1 FPS, and sampled frames over 500 ms were zero. The full capture index contains package hashes and per-view runtime logs.
+
+The packaged Overview now contains more visible edge context. The tree asset still reads as stylized at this scale; the scene remains sparse, with a very broad empty apron, a small aircraft presence, and service equipment below the production visual bar. This is a limited composition improvement only. The original visual and three-view portfolio gates remain failed, and Goal 53 remains active and incomplete. No simulator/scenario source changed; KAUO remains `DATA_BLOCKED`; zero spend.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Four grove centers moved into unchanged Overview frame | PASS | `RampLabAirportEnvironment.cpp`; packaged Overview capture |
+| Existing surface/support clearance checks and 450-instance budget | PRESERVED | Viewer-only static dressing; packaged environment log |
+| Unchanged 12 packaged views at 1920×1200 with live state | PASS | `goal53-grove-inset-full-capture-index.json` |
+| Reference FPS >=45 and warmed Overview FPS >=45 | PASS on complete suite | 51.6–63.7 FPS; warmed 54.5–56.7 FPS |
+| Sampled frames over 500 ms | PASS for captured samples | Zero across indexed suite |
+| Original airport-wide and portfolio visual gates | FAIL | Sparse overview, empty apron, stylized tree silhouettes and GSE |
+| Simulator authority, scenario, zero spend and KAUO status | PRESERVED | No simulator/scenario edit; `DATA_BLOCKED` |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
