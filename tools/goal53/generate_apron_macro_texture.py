@@ -28,8 +28,10 @@ def periodic_noise(grid: int, seed: int) -> Image.Image:
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    fields = [periodic_noise(grid, SEED + index * 101) for index, grid in enumerate((5, 11, 23, 47))]
-    weights = (0.46, 0.29, 0.17, 0.08)
+    # Keep the base texture at airport scale. The prior 23/47-cell bands
+    # introduced 2–5 m stipple that read as a tiled checker from the camera.
+    fields = [periodic_noise(grid, SEED + index * 101) for index, grid in enumerate((5, 11))]
+    weights = (0.58, 0.42)
     field_pixels = [list(field.get_flattened_data()) for field in fields]
     result = []
     for index in range(SIZE * SIZE):
@@ -68,7 +70,7 @@ def main() -> None:
         "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with low-contrast wrapped wear patches",
         "seed": SEED,
         "dimensions_px": [SIZE, SIZE],
-        "physical_tile_size_m": 104,
+        "physical_tile_size_m": 260,
         "color_space": "linear grayscale modulation",
         "license": "Original project-authored texture; no third-party image or texture source",
         "sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest().upper(),

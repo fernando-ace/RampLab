@@ -7,8 +7,8 @@
     512,
     512
   ],
-  "physical_tile_size_m": 104,
+  "physical_tile_size_m": 260,
   "color_space": "linear grayscale modulation",
   "license": "Original project-authored texture; no third-party image or texture source",
-  "sha256": "99FE6353DE26C40571BE721E206EECFB74956DBAA0C449715B46AF7F45F73DE7"
+  "sha256": "01B7EDE20EEAA46E730FE598C81501DF68DA384C7666FE75B163A5158686D4BA"
 }
