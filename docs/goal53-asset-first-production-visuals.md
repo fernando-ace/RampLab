@@ -47,6 +47,10 @@ The zero-strength material reduced the same pavement-region high-frequency resid
 
 The standard presentation capture samples the Follow Vehicle camera at 10× playback and visibly streaks a vehicle crossing near the aircraft. I recaptured the same packaged Follow Vehicle camera at 1× playback, with the same simulator reaching its service phase at second 86. The packaged image is substantially sharper, with no sampled frames over 500 ms and FPS samples of 53.9–56.8. The normal-speed image is supplemental evidence only; it does not replace the fixed 12-view suite or change its performance result. The active-service composition is clearer but remains too sparse and simplified to pass the original visual gate. Image and runtime log hashes are in `evidence/goal53/runtime/goal53-service-normal-speed-index-20261119.json`.
 
+### Simulator regression rerun — 2026-11-19
+
+I reran the existing Release CTest suite after the packaged visual iterations. All 232/232 tests passed in 115.42 seconds, including `DemoAirportTest.CanonicalFiveAircraftRunCompletesSafelyAndRepeatsExactly`. The captured command output is `evidence/goal53/runtime/goal53-continuation-simulator-ctest-20261119.log`. Simulator and scenario sources remain unchanged.
+
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
 The 900-tree layout improved perimeter context from the fixed Overview but put too many trees behind the aircraft and terminal in the Cinematic composition. I retained the first 450 deterministic instances in their existing four near-field groves and placed the added 450 around four distant grove centers beyond the campus. Placement continues to filter against all simulator-authored surfaces and support footprints. The adjustment changes viewer-only decoration and leaves all camera presets and airport geometry unchanged. It is committed as `654756e`.
