@@ -146,6 +146,9 @@ def material_instance(name: str, parent: unreal.Material, tint: tuple[float, flo
         unreal.MaterialInstanceConstantFactoryNew())
     if not instance:
         raise RuntimeError(f"Could not create {path}")
+    if name == "gse_smoked_laminated_glass":
+        parent = glazing_parent(parent)
+        tint = (0.22, 0.40, 0.46)
     instance.set_editor_property("parent", parent)
     editing = unreal.MaterialEditingLibrary
     editing.set_material_instance_vector_parameter_value(
@@ -156,9 +159,36 @@ def material_instance(name: str, parent: unreal.Material, tint: tuple[float, flo
     # it back to the physically distinct finish authored for each GSE part.
     editing.set_material_instance_scalar_parameter_value(
         instance, "GSEBaseRoughness", roughness / 0.86)
+    if name == "gse_smoked_laminated_glass":
+        editing.set_material_instance_scalar_parameter_value(instance, "GSEGlassOpacity", 0.48)
     if not unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False):
         raise RuntimeError(f"Could not save {path}")
     return instance
+
+
+def glazing_parent(opaque_parent: unreal.Material) -> unreal.Material:
+    """Preserve translucent cab glass when regenerating the shared GSE palette."""
+    path = f"{DEST}/M_GSE_Glazing"
+    parent = unreal.EditorAssetLibrary.load_asset(path)
+    if parent:
+        return parent
+    parent = unreal.EditorAssetLibrary.duplicate_asset(MASTER_PATH, path)
+    if not parent:
+        raise RuntimeError(f"Could not create dedicated GSE glazing parent: {path}")
+    parent.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    parent.set_editor_property("two_sided", True)
+    opacity = unreal.MaterialEditingLibrary.create_material_expression(
+        parent, unreal.MaterialExpressionScalarParameter, 1120, 1500)
+    opacity.set_editor_property("parameter_name", "GSEGlassOpacity")
+    opacity.set_editor_property("default_value", 0.48)
+    unreal.MaterialEditingLibrary.connect_material_property(
+        opacity, "", unreal.MaterialProperty.MP_OPACITY)
+    errors = unreal.MaterialEditingLibrary.recompile_material(parent)
+    if errors:
+        raise RuntimeError("GSE glazing material compile failed: " + "; ".join(map(str, errors)))
+    if not unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False):
+        raise RuntimeError(f"Could not save dedicated GSE glazing parent: {path}")
+    return parent
 
 
 def main() -> None:
@@ -247,7 +277,13 @@ def main() -> None:
                       "GSEMicroAlbedo": "/Game/Goal53/GSE/PBR/T_GSE_CurtainAlbedo",
                       "GSEMicroNormal": "/Game/Goal53/GSE/PBR/T_GSE_CurtainNormal",
                       "GSEMicroRoughness": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"},
-                  "scope": "project-owned baggage-cart weather curtains only"}],
+                  "scope": "project-owned baggage-cart weather curtains only"}, {
+                  "instance": instances["gse_smoked_laminated_glass"].get_path_name(),
+                  "parent": f"{DEST}/M_GSE_Glazing",
+                  "blend_mode": "translucent",
+                  "two_sided": True,
+                  "opacity": 0.48,
+                  "scope": "original GSE operator-cab glazing only"}],
               "meshes": assignments,
               "rights": "Original project-owned procedural PBR detail maps; base material colors and asset geometry remain project-owned."}
     (pbr_dir / "unreal-import.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

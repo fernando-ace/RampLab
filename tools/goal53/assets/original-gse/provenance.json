@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "cab234ce3c8f2a90d5f0ebeccf5e70162d29afe3114e4a7a5141aadbb0117718",
+  "generator_sha256": "1a830bf33ca7e879fd64575f07df99ffbc1afe39a3edc0537a9f685a2c5d360a",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -120,8 +120,8 @@
     {
       "asset": "SM_RampLabFuelServiceTruck",
       "file": "SM_RampLabFuelServiceTruck.fbx",
-      "bytes": 3635532,
-      "sha256": "0e6feaf9213732470744ec5b37c6fc9882004840436bf209b6a4b8325d06cf8e",
+      "bytes": 6741724,
+      "sha256": "2b30ff3f147b63b9445ffaacbda012d7b6022fa5dd08589bfb8261c5d3571a4c",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     }

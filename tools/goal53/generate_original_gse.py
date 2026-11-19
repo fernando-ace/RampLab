@@ -11,6 +11,7 @@ import math
 import hashlib
 import json
 import os
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -261,6 +262,18 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     root = bpy.context.object
     root.name = name
     root.data.name = name + "_Geometry"
+    # Some formed vehicle panels and text helpers contain n-gons. Triangulate
+    # those before UV projection so FBX's later n-gon tessellation cannot
+    # collapse multiple generated triangle UVs and produce invalid MikkTSpace
+    # tangent/binormal bases in Unreal.
+    bm = bmesh.new()
+    bm.from_mesh(root.data)
+    ngons = [face for face in bm.faces if len(face.verts) > 4]
+    if ngons:
+        bmesh.ops.triangulate(bm, faces=ngons, quad_method="BEAUTY", ngon_method="BEAUTY")
+        bm.to_mesh(root.data)
+    bm.free()
+    root.data.update()
     # The custom formed panels and extruded profiles do not all inherit Blender
     # primitive UVs. A coherent smart unwrap keeps every original GSE surface
     # compatible with the project-owned PBR detail maps and Unreal FBX import.

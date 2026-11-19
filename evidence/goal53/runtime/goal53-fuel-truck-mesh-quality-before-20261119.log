@@ -1,0 +1,24 @@
+FBX version: 7400
+GOAL53_ORIGINAL_GSE_FBX_QUALITY {
+  "file": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\SM_RampLabFuelServiceTruck.fbx",
+  "mesh_objects": 1,
+  "meshes": [
+    {
+      "object": "SM_RampLabFuelServiceTruck",
+      "vertices": 69454,
+      "polygons": 67689,
+      "non_tri_quad_polygons": 210,
+      "triangles": 132984,
+      "material_slots": 11,
+      "active_uv": "UVMap",
+      "zero_area_faces": 0,
+      "zero_area_triangles": 0,
+      "zero_uv_triangles": 7762,
+      "zero_tangent_loops": null,
+      "tangent_error": "Error: Tangent space can only be computed for tris/quads, aborting\n"
+    }
+  ]
+}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

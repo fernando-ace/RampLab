@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest Cesium-enabled Win64 package and unchanged 12-view suite plus warmed Overview are indexed at `evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-index.json`. All 12 references are 1920×1200 with live simulator state; reference FPS is 63.3–78.2, warmed Overview is 67.5–68.9, and sampled frames over 500 ms are zero. The new original fuel service truck is an 11-slot, three-LOD static mesh with project-owned PBR material rebinding, replacing the legacy GPL3 model for the simulator-driven fuel vehicle; the active fueling event and follow view are captured. Performance gates pass for this package. Direct review still finds the airport Overview sparse, the apron broad and uniform, and GSE too stylized at the fixed compositions; the airport-wide, production-GSE, and three-view portfolio gates remain failed. Earlier performance misses remain documented. Four original three-LOD visitor-car meshes, the CC0 aircraft static-FBX route, local CesiumForUnreal, 900 filtered project-owned trees, and the simulator-driven baggage train remain integrated; simulator regression evidence is 232/232; KAUO remains `DATA_BLOCKED`. No purchase, account interaction, or human asset installation is required for continued work. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest Cesium-enabled Win64 package and unchanged 12-view suite plus warmed Overview are indexed at `evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-index.json`. All 12 references are 1920×1200 with live simulator state; reference FPS is 60.2–72.8, warmed Overview is 64.8–65.9, and sampled frames over 500 ms are zero. Triangulating authored n-gons before UV projection removed the tanker’s zero-area UV triangles and degenerate LOD0 tangents; Unreal’s import log no longer reports a degenerate tangent basis, though reduced LODs still retain a few nearly zero binormals. Packaged visual review confirms no meaningful airport-wide or GSE quality-gate change: the apron remains broad and uniform, and the tanker, tractor, terminal, and overall airfield remain stylized. Earlier performance misses remain documented. Four original three-LOD visitor-car meshes, the CC0 aircraft static-FBX route, local CesiumForUnreal, 900 filtered project-owned trees, and the simulator-driven baggage train remain integrated; simulator regression evidence is 232/232; KAUO remains `DATA_BLOCKED`. No purchase, account interaction, or human asset installation is required for continued work. Goal 53 is not complete.
 
 ### Continuation — snapshot-path baggage-trailer articulation — 2026-11-19
 
@@ -1961,6 +1961,24 @@ Direct packaged-image review confirms the asset is present and the service event
 
 The static-mesh import emitted a degenerate tangent-basis warning for the tanker. The package loaded and the model rendered, but this leaves a shading-quality defect to correct in the source mesh before treating its material response as production-ready.
 
+### Continuation — fuel-truck FBX tangent cleanup and packaged rerun — 2026-11-19
+
+I audited the generated FBX with `tools/goal53/inspect_original_gse_fbx_quality.py`. Before the change, the source had 210 n-gons; its FBX-imported UVs produced 7,762 zero-area triangles, and Blender could not compute tangent space while those n-gons remained. The generator now triangulates only n-gons before Smart UV projection. The regenerated LOD0 has zero n-gons, zero zero-area geometry, zero zero-area UV triangles, and zero degenerate tangent loops. LOD1 and LOD2 have no zero-area geometry or UV triangles; the audit finds three and two isolated zero-tangent loops respectively after decimation. The FBX importer’s degenerate tangent-basis warning is gone; one near-zero-binormal warning remains. The tanker alone uses Unreal’s built-in normal generation setting, while the rest of the original GSE import settings are unchanged.
+
+I imported the regenerated static FBX and built a fresh Cesium-enabled Win64 Development package. The unchanged 12-view suite plus warmed Overview captured 1920×1200 live-state runtime images. Reference FPS was 57.5–69.4; warmed Overview samples were 66.3, 66.3, 66.9, and 67.1; all sampled frames over 500 ms were zero. The package, image and runtime hashes are indexed at `evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-index.json`; the importer and mesh-quality audit logs are adjacent in the runtime evidence directory.
+
+The close packaged service view still shows the tanker beside AX101, and the live log records the simulator fueling task. Its source shading is cleaner, but the cab and service equipment remain blocky. The fixed Overview and Equipment Yard are visually unchanged at the acceptance scale: extensive concrete remains empty, the airfield context is sparse, and the GSE forms still fail the production quality bar. This is a source-quality correction, not a visual acceptance pass. Simulator authority, safety behavior, fixed cameras, thresholds, and KAUO `DATA_BLOCKED` remain unchanged; zero spend and no account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Source geometry/UV/tangent audit and n-gon-safe export | PASS for LOD0; residual isolated LOD tangent cases remain | `inspect_original_gse_fbx_quality.py`; before/after quality logs; generator and LOD scripts |
+| Static FBX import, three LODs, 11 project PBR slots | PASS with one near-zero-binormal warning | `goal53-fuel-truck-built-in-tangents-import-20261119.log`; PBR rebinding output |
+| Cesium-enabled packaged runtime, 12 unchanged views, warmed Overview | PASS for runtime evidence acquisition | `goal53-fuel-truck-tangent-cleanup-package-20261119.log`; full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS in latest run | 57.5–69.4 reference; 66.3–67.1 warmed; zero sampled stalls |
+| Airport-wide, production GSE, three-view visual gates | FAIL | Packaged Overview, Apron, Equipment Yard, Cinematic, and tanker service-detail review |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-side asset/import changes; packaged logs and index |
+| Goal 53 complete / human asset action required | NO / NO | Visual gate remains unmet; original asset and scenery work remains possible |
+
 | Acceptance area | Result | Evidence |
 |---|---|---|
 | Reproducible original fuel-truck source, FBX, three LODs, and provenance | PASS as an asset milestone | `tools/goal53/generate_original_gse.py`; `tools/goal53/prepare_original_gse_lods.py`; `tools/goal53/assets/original-gse/provenance.json`; LOD manifest |
@@ -1971,3 +1989,20 @@ The static-mesh import emitted a degenerate tangent-basis warning for the tanker
 | Airport-wide quality, production GSE, three-view portfolio | FAIL | Direct packaged Overview, Apron, Equipment Yard, and Cinematic review; sparse scene and stylized vehicles remain |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-side asset mapping and static dressing only; package index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous work remains available |
+
+
+### Continuation — fuel-truck tangent cleanup and glazing-preserving material import — 2026-11-19
+
+The source exporter now triangulates authored n-gons before UV projection and refreshes UVs after LOD reduction. The mesh-quality audit reports zero zero-area UV triangles and zero zero-area geometry triangles for LOD0/1/2; zero tangent loops are 0/3/2 respectively. Unreal's import no longer emits its degenerate tangent-basis warning, though a nearly-zero-binormal warning remains. The material importer now assigns the smoked cab glass to a translucent glazing parent with an opacity parameter, so rerunning the PBR import preserves the intended glass setup. The source scripts, generated FBX/LODs, Unreal fuel-truck mesh, and material-import log document this reproducible pipeline.
+
+A fresh Cesium-enabled Win64 Development package captured the unchanged 12 fixed views and warmed Overview at 1920×1200 with live simulator state in every reference view. Reference FPS was 60.2–72.8; warmed Overview samples were 64.8–65.9; no sampled frame exceeded 500 ms. Package and image/runtime hashes are indexed at `evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-index.json`. The current package has clear translucent cab windows, but direct review of the real package still shows a broad, empty apron, sparse distant scenery, and stylized tractors/trailers; the original airport-wide, production-GSE, and portfolio gates therefore remain failed. This is incremental asset/import cleanup, not completion. Simulator authority and safety checks are unchanged, KAUO remains `DATA_BLOCKED`, and no account interaction or spend occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Authored n-gon cleanup, UVs, and reduced LOD mesh quality | PASS for source mesh quality; near-zero binormal warning remains | `inspect_original_gse_fbx_quality.py`; before/after audit logs |
+| Reproducible static-FBX import and preserved translucent glazing setup | PASS for import pipeline | `import_public_airfield_assets.py`; `import_original_gse_pbr.py`; import logs |
+| Cesium-enabled Win64 package and unchanged 12-view plus warmed suite | PASS for runtime evidence | glass-preserving package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 60.2–72.8 reference; 64.8–65.9 warmed; zero sampled stalls |
+| Airport-wide, production GSE, and three-view portfolio quality | FAIL | Actual packaged Overview and GSE-focused captures |
+| Simulator authority, safety, original cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Runtime index and unchanged simulator inputs |
+| Goal 53 complete / human asset action required | NO / NO | Visual gates remain unmet; local asset work continues |

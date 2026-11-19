@@ -1,0 +1,333 @@
+{
+  "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-glass-preserving-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-glass-preserving-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366557696,
+      "sha256": "FAC11E500E432031DE879FBEDD6AD9A9CCD42137639A9DF95C0AAB666868EE74"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-glass-preserving-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "047DDD9EDF107B7686ADB8C1581342DEEF310C25D1A8DD048E1C7BDD0EC70AEE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-glass-preserving-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227437792,
+      "sha256": "FE5F9CF9F06AA111A9106E8C169B4B2586BDF35F5664D5CA2304654802A22C49"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-glass-preserving-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 212078,
+      "sha256": "993F3E35B37BA35D50B77A343E23F63AC22FF0F3C7B269A13DA11384E4E0851A"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-package-20261119.log",
+    "sha256": "F171AD96598B296D1ED9652135F82BD4EF9852E2928F5A82AB0B1D4334ABA796"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 60.2,
+    "reference_fps_max": 72.8,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      65.0,
+      64.8,
+      65.5,
+      65.9
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-airport-overview.png",
+      "image_sha256": "2D80C161025D9DB13B30C67B75DB77E64A6EE7E6D59FA7E760EC50C9D237E0CE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-airport-overview.log",
+      "runtime_log_sha256": "7C1171655357E1E9DEC42023C988453F0B4D28D7AF699F36B439421D02875CB5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-apron-operation.png",
+      "image_sha256": "31CB9D5BDA04AB127D88242B5E709F7AB59016EAD3533BE0C8A168B21F98C162",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-apron-operation.log",
+      "runtime_log_sha256": "3D769EBE5A667307D8694DD997E7B4265092BFD747621ECF934CC4A2C54B1790",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-active-aircraft-service.png",
+      "image_sha256": "05C1777F09B28F17231AB4D9E56C34B5986C6661B53EA50E79E7239B461140E5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "FCB9B6DA1AB35BE1EA0FF2C3DCEE4E460643581CC19E2C2480C9CB28C53AA41F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.6,
+        70.2,
+        70.5,
+        70.4,
+        69.8,
+        69.4,
+        69.1,
+        68.7,
+        68.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-taxi-operation.png",
+      "image_sha256": "6D3F8340C2ACEED1EBC7BFAFAC249B2C48D0DF01611BBB270F22097F91C4CEE5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-taxi-operation.log",
+      "runtime_log_sha256": "A245321AD2AA6F54525413717C159B0369BCD84966241852F20F161D8DB897B0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.2,
+        66.1,
+        66.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-runway-environment.png",
+      "image_sha256": "09A8A5893D27CDCCDA5D989CBD3FBFFB95DB39DD4B0AB2DE88C04935B45B8761",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-runway-environment.log",
+      "runtime_log_sha256": "56FA57AA934D3A7595441DBDC3BDBBE89BFC0BBB7BFF76F91A15CC81BC2B4D58",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.7,
+        63.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-low-angle-aircraft.png",
+      "image_sha256": "0A25E4B7F9BF2D0DDB9E0B44D3F590F80C90E242551F5B2AC383ACEFFB1284E5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "0EC269153EBB7D1AC55B1CFEC2E0E199EEBD4226CE0C26E58535E5EE14DBB323",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-gse-focused.png",
+      "image_sha256": "549E76DE8835911AC8D5B5B0DB74D184046BC0FA29347E32D1AB0451DE213259",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-gse-focused.log",
+      "runtime_log_sha256": "689E2F8EA38BF1912974EE6E9104DD9E738E822EF8EC39EDB769532487EEBDA8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "066FECFFE913D9B50842490E00B55DA960EC7BF1C805DAEC37F2D7B852734B2E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "683F7AB7D0B992269C38E29E98F2501EBD89C99E08A7516AE402E9E5A2CECD3D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "8E386ED04592CB26ACE688DF7D9AFCEEE424DBF89081EEC952C24B1833A176C9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "D8F119C41B57AE624A74705C618657F1B5EE4F40B68D334A3DDB54F790BBC128",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-cinematic-hero.png",
+      "image_sha256": "D5C1E6D07ED4A414609DED4701BBE61160449D57F4B30340CBCBCFA9CF4031AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "D29127C5BADD57AB2A845F61B4A6D6C2B8E610EC03C6C12AD5E72F890168A040",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-debug-mode-proof.png",
+      "image_sha256": "8BAE7D1D0B4B38094DE7A51DB40959E5DF0F59F15B0E5BD536805C240B313E15",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "73B0CF33A769CEE423A337A5C38418E7D8EFDA7EFC91ED3D58E1F7B20C020F48",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-presentation-mode-proof.png",
+      "image_sha256": "75417FACA680A337A42C58D69F493209F412F615F775528BC36BBF1435DA03DE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "A58136F3308E3ED0C848574754BCA4EF3CB1C0ADA85950F45872F0746EB6F25F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.3,
+        60.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+    "image": "evidence/goal53/after/goal53-fuel-truck-glass-preserving-20261119-warmed30-airport-overview.png",
+    "image_sha256": "BAF1A414994DE1456D4671F9EA4CB35C3B610E40D4631458EB75A0F53256B649",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-glass-preserving-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "BA49B3D53C766AFC7B4B8B185B0F18E5026987CD042B5B75531FF47E5577CB45",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      65.0,
+      64.8,
+      65.5,
+      65.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

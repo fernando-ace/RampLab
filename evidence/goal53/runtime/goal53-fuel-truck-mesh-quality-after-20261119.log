@@ -1,0 +1,132 @@
+FBX version: 7400
+GOAL53_ORIGINAL_GSE_FBX_QUALITY {
+  "file": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabFuelServiceTruck.fbx",
+  "mesh_objects": 3,
+  "meshes": [
+    {
+      "object": "LOD0_SM_RampLabFuelServiceTruck",
+      "vertices": 69454,
+      "polygons": 70829,
+      "non_tri_quad_polygons": 0,
+      "triangles": 132984,
+      "material_slots": 11,
+      "active_uv": "UVMap",
+      "zero_area_faces": 0,
+      "zero_area_triangles": 0,
+      "zero_uv_triangles": 0,
+      "zero_tangent_loops": 0,
+      "degenerate_tangent_samples": [],
+      "tangent_error": null
+    },
+    {
+      "object": "LOD1_SM_RampLabFuelServiceTruck",
+      "vertices": 23546,
+      "polygons": 27584,
+      "non_tri_quad_polygons": 0,
+      "triangles": 42554,
+      "material_slots": 11,
+      "active_uv": "UVMap",
+      "zero_area_faces": 0,
+      "zero_area_triangles": 0,
+      "zero_uv_triangles": 0,
+      "zero_tangent_loops": 3,
+      "degenerate_tangent_samples": [
+        {
+          "loop": 14248,
+          "vertex": 18100,
+          "position": [
+            -0.724022626876831,
+            0.8442740440368652,
+            2.071950674057007
+          ],
+          "normal_length": 1.0000000447034827,
+          "uv": [
+            0.4464074969291687,
+            0.9034402370452881
+          ],
+          "tangent_length": 0.0
+        },
+        {
+          "loop": 80769,
+          "vertex": 16988,
+          "position": [
+            -0.7987155914306641,
+            -0.8397259712219238,
+            2.1888089179992676
+          ],
+          "normal_length": 1.0000000372529023,
+          "uv": [
+            0.8094140291213989,
+            0.8788601756095886
+          ],
+          "tangent_length": 0.0
+        },
+        {
+          "loop": 80796,
+          "vertex": 16999,
+          "position": [
+            -0.7926977276802063,
+            -0.8440828323364258,
+            2.092377185821533
+          ],
+          "normal_length": 1.0000000883592253,
+          "uv": [
+            0.6586461067199707,
+            0.9753329753875732
+          ],
+          "tangent_length": 0.0
+        }
+      ],
+      "tangent_error": null
+    },
+    {
+      "object": "LOD2_SM_RampLabFuelServiceTruck",
+      "vertices": 8229,
+      "polygons": 9678,
+      "non_tri_quad_polygons": 0,
+      "triangles": 13297,
+      "material_slots": 11,
+      "active_uv": "UVMap",
+      "zero_area_faces": 0,
+      "zero_area_triangles": 0,
+      "zero_uv_triangles": 0,
+      "zero_tangent_loops": 2,
+      "degenerate_tangent_samples": [
+        {
+          "loop": 1703,
+          "vertex": 2275,
+          "position": [
+            -1.818532109260559,
+            -0.6753495335578918,
+            0.9482693076133728
+          ],
+          "normal_length": 0.9999999701976772,
+          "uv": [
+            0.83904629945755,
+            0.14627258479595184
+          ],
+          "tangent_length": 0.0
+        },
+        {
+          "loop": 28063,
+          "vertex": 6501,
+          "position": [
+            -1.329384446144104,
+            0.8398763537406921,
+            2.168323278427124
+          ],
+          "normal_length": 1.0000000145373633,
+          "uv": [
+            0.9843778014183044,
+            0.6928991675376892
+          ],
+          "tangent_length": 0.0
+        }
+      ],
+      "tangent_error": null
+    }
+  ]
+}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

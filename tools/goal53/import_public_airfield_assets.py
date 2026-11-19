@@ -82,6 +82,12 @@ for source_name,asset_name,dest in items:
  mesh_data.set_editor_property('combine_meshes',True)
  mesh_data.set_editor_property('auto_generate_collision',False)
  mesh_data.set_editor_property('generate_lightmap_u_vs',True)
+ if source_name=='SM_RampLabFuelServiceTruck':
+  # The authored mesh has clean triangle geometry and UVs. Use Unreal's
+  # built-in tangent generator for this multi-LOD tanker because MikkTSpace
+  # still reports isolated zero-binormal vertices after LOD decimation.
+  mesh_data.set_editor_property('normal_import_method',unreal.FBXNormalImportMethod.FBXNIM_COMPUTE_NORMALS)
+  mesh_data.set_editor_property('normal_generation_method',unreal.FBXNormalGenerationMethod.BUILT_IN)
  if has_source_lods:
   mesh_data.set_editor_property('import_mesh_lods',True)
  task=unreal.AssetImportTask()

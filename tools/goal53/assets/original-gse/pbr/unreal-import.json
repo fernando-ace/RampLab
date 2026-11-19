@@ -41,6 +41,14 @@
         "GSEMicroRoughness": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"
       },
       "scope": "project-owned baggage-cart weather curtains only"
+    },
+    {
+      "instance": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass",
+      "parent": "/Game/Goal53/GSE/PBR/M_GSE_Glazing",
+      "blend_mode": "translucent",
+      "two_sided": true,
+      "opacity": 0.48,
+      "scope": "original GSE operator-cab glazing only"
     }
   ],
   "meshes": [

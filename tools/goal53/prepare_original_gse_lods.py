@@ -46,6 +46,13 @@ def create_lods(name):
         modifier.decimate_type = "COLLAPSE"
         modifier.ratio = ratio
         bpy.ops.object.modifier_apply(modifier=modifier.name)
+        # Decimation can collapse neighboring UV derivatives even when no
+        # individual triangle has zero UV area. Reproject each reduced mesh so
+        # its tangent basis remains well-defined at LOD transitions.
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(island_margin=0.018)
+        bpy.ops.object.mode_set(mode="OBJECT")
         exported.append(lod)
         stats.append({"lod": lod_index, "target_triangle_ratio": ratio,
                       "polygons": len(lod.data.polygons),

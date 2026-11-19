@@ -1,0 +1,331 @@
+{
+  "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-tangent-cleanup-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-tangent-cleanup-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366557696,
+      "sha256": "2C531FEFFD74699A660BF46608A4A060614C0542929F55BA1AA433F8B802378F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-tangent-cleanup-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10674737,
+      "sha256": "7F39FA2A2637F0251E418C897749AA7E9BF0FA32FA368208F8FBC77C28336534"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-tangent-cleanup-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227423424,
+      "sha256": "0BCE705C33FE03A9A4B2387283004D760F610E90AD09121D7B3F09A6F47B3AF3"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-truck-tangent-cleanup-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 211921,
+      "sha256": "50F767848C9389A538DB520C814C7222DE11991B73F1A7129A35DC77426786F3"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-package-20261119.log",
+    "sha256": "C30DC0F963123B3691D576B758E2149631C13AD5001143C62B7492D355B70E1F"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 57.5,
+    "reference_fps_max": 69.4,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      66.3,
+      66.3,
+      66.9,
+      67.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-airport-overview.png",
+      "image_sha256": "7D25492D787ECE6E329CEAFB47689B2F686E2819F0CA5D0FAA939934B53E0F4B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-airport-overview.log",
+      "runtime_log_sha256": "FD4988E63A1B99D80E840B792AABC65176765983922FF845F71253B2D451FDDB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-apron-operation.png",
+      "image_sha256": "FC32E637C42F962CE6A77656D5C4959325EADA6455F69DC183962C23A08BE2AF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-apron-operation.log",
+      "runtime_log_sha256": "B41CDFF8E1AC5474C8235854FEC582E1E7AED992C685E32312AB48E2A2236D3B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-active-aircraft-service.png",
+      "image_sha256": "97A7A161876ABB7293631F3EABBA44E5E17E70ADF79FA08540664BDDFCE0CAF9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "B7CDEAFA7FF1C35FD542930A944D3BA008F1568B495812D6B096DD9352ED211D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.0,
+        69.3,
+        69.4,
+        69.4,
+        69.3,
+        69.3,
+        69.3,
+        69.2,
+        69.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-taxi-operation.png",
+      "image_sha256": "CFFF1CB0785B2B293FCD081F2BE251A94828F84858A7B65D1AF299A56C191315",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-taxi-operation.log",
+      "runtime_log_sha256": "69E57A85C094A0C4E22D6CC4BCC9BF74FD34CD20B9EAF7EB5D9EE2B295F0FD64",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.1,
+        62.2,
+        63.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-runway-environment.png",
+      "image_sha256": "F6B7570559DCFCFD75906F31162FFF736E4EA3015EE93F25D53099F5194BF834",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-runway-environment.log",
+      "runtime_log_sha256": "BCDA28AD4210E71EF75D7BE6AD1573EB59A1D28D161D7823BEEBF33221C15AE1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.1,
+        59.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-low-angle-aircraft.png",
+      "image_sha256": "9501CD686BBF0964BF3B523C05225ABDA66A098ECE7D9212C97BD486C1564A56",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "85FA697C1E80AB371207A7741B7F3BCA2F7AAFECAEABCD12F490A357841DA158",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-gse-focused.png",
+      "image_sha256": "802939A6E87720CA03CB0B7CECE412B6770A26327B88F9DA5D812B345255D4A5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-gse-focused.log",
+      "runtime_log_sha256": "D7D3D6E2C1A0D3C7FF95185D38B6E098F16DABACEDDFE4D4E6E0D52FC7453244",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "2BC103F9F216F261B9774CCB6B8C4A017AA3AAD53E9CE92AD290831710F946AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "54C43D395A175D48F63718CC99055EC065198BD4112B03A07CACF55A650C22EA",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "8EC25E076FC8263FAF591993E84CAF2A3F9ACF1EC7896A15FAAD3ADFC55E4529",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "B885D71B41856AF1E1414E07745D9FA1B592EDF569FE2EACA31C778EFF0AD444",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-cinematic-hero.png",
+      "image_sha256": "B2D3BBE3157702EEE3D7AF0759A706CA78A0AC8FD26D44C725CD5BA02A9575FF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "FB2CF5D21A0F492BC548597EFA046CC75BC06131A64B10CDB9DDE3167C46DB44",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-debug-mode-proof.png",
+      "image_sha256": "DD5A6F5740F9F14BB1D91A52A8DFA49120BDF1E922F6C4A958081670F1A150C4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "555EBD69AA18AAB8B3BF76F02A9D2BC72F354D34C97295A46C24BF6CBE30C898",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+      "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-presentation-mode-proof.png",
+      "image_sha256": "370183BC253DBFAF696BDD6D70423304516C474781C26EEE71A8C517230409F1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "A2437D1F3F2AD3982C0D63E1D82F9B4C814C4D2D440B7F23FBC2B98CDFEA6638",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "7182d496a260a617feb11cce0efbf920d41e9f1f",
+    "image": "evidence/goal53/after/goal53-fuel-truck-tangent-cleanup-20261119-warmed30-airport-overview.png",
+    "image_sha256": "6D515EE21B7B555EDDD15823133461A6967A46305CD2B490363AC653971E55A9",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-fuel-truck-tangent-cleanup-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "A252ACAAB966938E823508FFC73247D4EE41C6F80B885C506A383EFD0E6C5467",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      66.3,
+      66.3,
+      66.9,
+      67.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

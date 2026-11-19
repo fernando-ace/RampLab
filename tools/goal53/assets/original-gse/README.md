@@ -18,7 +18,7 @@ These eleven static meshes are generated from source by `tools/goal53/generate_o
 
 ## Provenance and rights
 
-The geometry is procedural and created for RampLab. No marketplace or account-gated asset was used. There is no external asset license or attribution obligation. The exact project distribution license follows RampLab's project terms.
+The geometry is procedural and created for RampLab. Authored n-gons are triangulated before UV projection so FBX tessellation preserves valid tangent derivatives. No marketplace or account-gated asset was used. There is no external asset license or attribution obligation. The exact project distribution license follows RampLab's project terms.
 
 Non-redistributed references consulted for proportions and construction cues:
 
