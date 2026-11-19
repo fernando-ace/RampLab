@@ -1,0 +1,62 @@
+{
+  "baseline_package": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer.exe",
+  "views": [
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-no-tanker-control-20261119-low-angle-aircraft.png",
+      "image_sha256": "195DCF23E5929BAAE11F827D4C52BD0FDE43C8C221DFE71DE07FF8D27AF8AE4A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-no-tanker-control-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "CDA2B1D1FE3DB80A766B844C7FA6D173986D59A07A6DDC3F7B1123BEAC1CB706",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-no-tanker-control-20261119-gse-focused.png",
+      "image_sha256": "D96EA3FBD6A58C3383CF5E207BED3F353A096F4AAC832225088F7BA1695C679E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-no-tanker-control-20261119-gse-focused.log",
+      "runtime_log_sha256": "73D3836395702B6481245AC2F324AB984781346C526C7C8F26CD84C4814857F1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-no-tanker-control-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "21ABF21AF7933EC938259732CEA011253C5FC4BBC8DD60012D1864F6FBE0539D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-no-tanker-control-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "B850BBB472EA4593D4707AF9759C1859452C94B5FEA83D057BE5262A34AA17BA",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

@@ -1539,3 +1539,23 @@ The reproducible generator and latest asset provenance are `tools/goal53/convert
 | Airport-wide, production GSE, and three-view portfolio visual gates | FAIL | Packaged Overview and Equipment Yard remain sparse/simplified |
 | Simulator authority, safety checks, KAUO, and zero spend | PRESERVED | No simulator/scenario edits; `DATA_BLOCKED`; full-suite index |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Rejected continuation — static fuel-farm tanker packaged comparison — 2026-11-19
+
+I evaluated one additional static fuel tanker in the synthetic FUEL_STAGING area using the already acquired FlightGear Volvo fuel-truck mesh (GPL-3.0; complete source license and credits retained under `tools/goal53/assets/flightgear-gpl3-fuel-truck/`). The packaged runtime log confirmed the prop loaded as static scenery, with no simulator vehicle registration or collision. This was a zero-spend test using an existing project asset; no account or license terms were accepted.
+
+The new tanker was not perceptible in the unchanged Airport Overview or Runway Environment compositions and did not improve the fixed GSE view. The fresh full Win64 suite still captured all 12 unchanged reference views at 1920×1200 with live simulator state, but reference FPS ranged from 40.0 to 62.9, failing the existing 45 FPS floor. The warmed Overview passed at 47.6–48.5 FPS and sampled frames over 500 ms remained zero. Low Angle measured 40.0, Equipment Yard 42.0, and the two fixed fuel-truck views 42.2 and 42.9 FPS. This package therefore cannot be used as acceptance evidence.
+
+A post-suite control capture from the retained `goal53-treeline-mixed` package measured 42.5 FPS in Low Angle, 45.4 in Equipment Yard, and 46.8 in the active fuel-truck view. The comparison is limited to those three follow-up captures and does not establish a same-run performance baseline. Taken together with the lack of visible gain in the fixed wide compositions, it does not justify retaining the additional prop. I removed the placement and asset reference from source. The test package, full captures, control captures, build log, and hashes remain recorded for review; none is represented as a pass.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing permissive fuel-truck asset; static-only adapter experiment | PASS | `flightgear-gpl3-fuel-truck/README.md`; per-view runtime logs state `simulator_vehicle=false collision=false` |
+| Fresh packaged runtime, 12 unchanged cameras, 1920×1200, live state | PASS for evidence acquisition | `goal53-fuel-farm-tanker-full-capture-index-20261119.json` |
+| Reference FPS ≥45 | FAIL | 40.0–62.9 FPS; Low Angle, Equipment Yard and fuel-follow views under 45 |
+| Warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 47.6–48.5 FPS; zero sampled stalls |
+| Visible airport-wide gain | FAIL | Direct packaged Overview and Runway review shows no perceptible change |
+| Simulator authority, safety checks, camera views, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static non-colliding scenery experiment only; KAUO unchanged |
+| Disposition | REJECTED | Static tanker placement removed from retained source; Goal 53 remains active and incomplete |
+
+Artifacts: `evidence/goal53/runtime/goal53-fuel-farm-tanker-full-capture-index-20261119.json`, `goal53-fuel-farm-tanker-package-20261118.log`, and `goal53-fuel-farm-baseline-compare-20261119.json`, with adjacent labeled package screenshots and logs.
