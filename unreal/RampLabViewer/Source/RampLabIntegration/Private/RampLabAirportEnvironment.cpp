@@ -849,7 +849,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double ParkingMinX = ParkingCenterX - ParkingWidthMeters * 0.5;
                     const double ParkingMaxX = ParkingCenterX + ParkingWidthMeters * 0.5;
                     const double ParkingMinY = MaxY + 12.0;
-                    const double ParkingMaxY = ParkingMinY + 44.0;
+                    constexpr double StallWidthMeters = 2.8;
+                    constexpr double StallDepthMeters = 5.5;
+                    constexpr double AisleWidthMeters = 6.5;
+                    const int32 StallColumns = FMath::FloorToInt(ParkingWidthMeters / StallWidthMeters);
+                    const double StallPitch = ParkingWidthMeters / StallColumns;
+                    const double ParkingDepthMeters = StallDepthMeters * 2.0 + AisleWidthMeters;
+                    const double ParkingMaxY = ParkingMinY + ParkingDepthMeters;
                     const double ParkingCenterY = (ParkingMinY + ParkingMaxY) * 0.5;
                     auto* ParkingSurface = CreatePavementMaterial(AsphaltTexture,
                         FLinearColor(1.14f, 1.19f, 1.20f), FLinearColor(0.11f, 0.12f, 0.13f), 0.91f, 1.0f);
@@ -858,10 +864,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddBox(TEXT("DemoTerminalParkingAccess"), ToLocal({ParkingCenterX, MaxY + 6.0}, 8.0),
                         FVector(24.0, 12.0, 0.28), 0.0f, ParkingSurface);
 
-                    const double AisleMinY = ParkingMinY + 17.0;
-                    const double AisleMaxY = ParkingMinY + 27.0;
-                    constexpr int32 StallColumns = 24;
-                    const double StallPitch = ParkingWidthMeters / StallColumns;
+                    const double AisleMinY = ParkingMinY + StallDepthMeters;
+                    const double AisleMaxY = AisleMinY + AisleWidthMeters;
                     for (int32 Column = 0; Column <= StallColumns; ++Column) {
                         const double X = ParkingMinX + Column * StallPitch;
                         AddLocalSegment(FString::Printf(TEXT("DemoParkingStallLower_%02d"), Column),
@@ -886,7 +890,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         StaticGeometry.Add(CarInstances[Variant]);
                     }
                     for (int32 Row = 0; Row < 2; ++Row) {
-                        const double CarY = Row == 0 ? ParkingMinY + 8.5 : ParkingMaxY - 8.5;
+                        const double RowStartY = Row == 0 ? ParkingMinY : AisleMaxY;
+                        const double CarY = RowStartY + StallDepthMeters * 0.5;
                         const float Yaw = Row == 0 ? 90.0f : -90.0f;
                         const FRotator Rotation(0.0f, Yaw, 0.0f);
                         for (int32 Column = 0; Column < StallColumns; Column += 2) {
