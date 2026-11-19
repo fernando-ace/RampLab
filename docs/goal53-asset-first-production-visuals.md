@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is indexed at `evidence/goal53/runtime/goal53-apron-wide-macro-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live state; reference FPS is 51.7–64.0, warmed Overview 53.4–54.3, and no sampled frame exceeds 500 ms. The unchanged performance gates pass for this package. The airport-wide image remains visually dominated by broad smooth apron and the macro material iteration is too subtle to clear the visual acceptance gate. The earlier same-source two-view recheck measured 38.3 FPS reference and 34.6–41.2 warmed, while the HISM package measured 31.7–43.0 reference and 37.0–41.3 warmed; these runs show substantial run-to-run variation, so the HISM result alone does not establish its causal effect. HISM was reverted in `feac365` because it produced no visual-gate improvement. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during an earlier full replay. The synthetic airport retains 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. The airport-wide, production GSE, and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-apron-strong-wear-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live state; reference FPS is 51.4–64.7, warmed Overview 54.7–55.7, and no sampled frame exceeds 500 ms. The unchanged performance gates pass for this package. Raising the 2,048 m macro amplitude to 1.1 added some visible close-view surface breakup, but the Apron view still shows repetitive fine concrete grain rather than broad wear and the airport Overview remains sparse. The earlier 0.55 full suite also passed performance but made almost no perceptible visual change. The earlier same-source two-view recheck measured 38.3 FPS reference and 34.6–41.2 warmed, while the HISM package measured 31.7–43.0 reference and 37.0–41.3 warmed; these runs show substantial run-to-run variation, so the HISM result alone does not establish its causal effect. HISM was reverted in `feac365` because it produced no visual-gate improvement. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during an earlier full replay. The synthetic airport retains 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. The airport-wide, production GSE, and three-view portfolio gates remain failed. Goal 53 is not complete.
 
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
@@ -18,6 +18,24 @@ Direct review confirms a slightly fuller distant landscape while keeping the ori
 | Reference/warmed FPS ≥45; no sampled >500 ms frames | PASS | Reference 56.7–65.9; warmed 63.1–64.7; zero stalls |
 | Airport-wide, production GSE, and three-view visual gates | FAIL | Direct packaged Overview, Apron, Equipment Yard, and Cinematic review |
 | Simulator authority, safety, camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only decoration; no simulator/scenario edits |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
+
+### Continuation — stronger broad apron wear packaged comparison — 2026-11-19
+
+The 0.55 macro amplitude produced less than one average sRGB code-value of change in selected same-camera apron regions. I raised only the macro multiplier to 1.1 while retaining the 2,048 m world tile, project-authored texture, CC0 concrete maps, and 0.12 concrete albedo blend. Unreal rebuilt the material successfully and a fresh Win64 Development package cooked all 768 packages with Cesium available.
+
+All 12 unchanged reference views captured at 1920×1200 with live simulator state. Reference FPS was 51.4–64.7; warmed Overview samples were 55.7, 54.7, 54.9, and 54.9 FPS; sampled frames over 500 ms were zero. Direct package-image comparison shows a modest increase in visible pavement mottling close to the apron, but it still reads as repetitive fine grain. The fixed Overview has no clear broad-scale material improvement, and the airport-wide, production GSE, and three-view portfolio visual gates remain failed. The 1.1 iteration is retained as evidence for deciding the micro/macro balance, not as Goal 53 acceptance.
+
+Package and per-view runtime evidence are indexed at `evidence/goal53/runtime/goal53-apron-strong-wear-full-capture-index-20261119.json`; material creation and build logs plus all 13 packaged screenshots/logs are beside it. No camera, geometry, simulator state, safety behavior, performance threshold, KAUO status, or zero-spend constraint changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Parameterized 2,048 m apron macro material at 1.1 amplitude | PASS | `create_apron_pbr_material.py`; provenance and material-create log |
+| Cesium-enabled Win64 Development package, 768 cooked packages | PASS | `goal53-apron-strong-wear-package-20261119.log` |
+| Twelve unchanged 1920×1200 views with live state | PASS for evidence acquisition | Full-capture index and screenshot/log hashes |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 51.4–64.7 reference; 54.7–55.7 warmed; zero stalls |
+| Broad apron realism, airport-wide composition, production GSE, three portfolio views | FAIL | Direct packaged Overview, Apron, Equipment Yard, and Cinematic review |
+| Simulator authority, safety, camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material only; no simulator/scenario changes |
 | Goal 53 complete | NO | Original visual acceptance remains unmet |
 
 ### Continuation — denser synthetic airport treeline and packaged full-suite comparison — 2026-11-18
