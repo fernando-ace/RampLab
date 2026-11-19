@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest retained-source full packaged replay is `evidence/goal53/runtime/goal53-retained-source-repeat-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 44.8–50.2, missing the 45 FPS floor by two 44.8 samples; warmed Overview is 46.4–49.4 and passes; sampled frames over 500 ms are zero. The replay uses the retained scene package (viewer code committed as `654756e`), not the rejected tanker experiment. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during capture. Earlier 56.7–65.9 FPS evidence is historical and does not override this current miss. The synthetic airport has 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Direct packaged review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged experiment is indexed at `evidence/goal53/runtime/goal53-hism-trees-full-capture-index-20261119.json`. It evaluates switching the same 900 project-owned static trees to hierarchical instancing; all 12 unchanged views are 1920×1200 with live simulator state, but reference FPS regressed to 31.7–43.0 and warmed Overview to 37.0–41.3, failing the unchanged 45 FPS floor. The HISM change was reverted in `feac365`; its build, captures, and logs remain as a rejected comparison. The retained non-HISM scene package replay remains the last valid performance baseline: reference 44.8–50.2 (two samples below 45), warmed Overview 46.4–49.4, and zero sampled frames over 500 ms. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during that replay. Earlier 56.7–65.9 FPS evidence is historical and does not override current results. The synthetic airport has 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Direct packaged review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
 
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
@@ -1577,3 +1577,23 @@ Direct review of the retained-source Overview, Equipment Yard, and Cinematic cap
 | Airport-wide, production GSE, three-view portfolio visual gates | FAIL | Direct packaged-image review; broad apron and simplified asset presentation remain |
 | Simulator authority, safety, camera gates, KAUO, zero spend | PRESERVED | Viewer-only scene; `DATA_BLOCKED`; no purchase/account interaction |
 | Goal 53 complete | NO | Original acceptance remains unmet |
+
+### Rejected continuation — hierarchical tree culling performance test — 2026-11-19
+
+After the retained-source replay showed Intel Arc GPU saturation, I tested a rendering-only change: build the existing three deterministic 300-tree batches as `UHierarchicalInstancedStaticMeshComponent`s after all instances had been added. Tree geometry, materials, positions, collision, simulator state, camera presets, and acceptance gates were unchanged. The change compiled in both Editor and packaged Game targets; Unreal cooked 768 packages and created a Win64 Development package with the local Cesium plugin enabled. The test source was committed as `2c4ff25` and reverted as `feac365` after packaged validation.
+
+The unchanged full 12-view package suite captured 1920×1200 live simulator state in every view. Reference FPS was 31.7–43.0 and warmed Overview was 37.0, 40.4, 41.3, and 40.7 FPS. All samples missed the existing 45 FPS floor; no sampled frame exceeded 500 ms. This is a material performance regression relative to the retained-source replay (44.8–50.2 reference; 46.4–49.4 warmed), so hierarchical instancing is rejected. Direct review of the packaged Overview, Equipment Yard, and Cinematic images shows no improvement to the sparse airport composition or the production GSE/portfolio gates. The original non-HISM implementation is restored.
+
+The exact HISM package, per-view runtime logs, and build log are indexed at `evidence/goal53/runtime/goal53-hism-trees-full-capture-index-20261119.json` and `goal53-hism-trees-package-20261119.log`; 13 packaged images and logs are stored beside them. The experiment did not alter simulator authority, safety checks, operational geometry, KAUO `DATA_BLOCKED`, or the zero-spend requirement.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Win64 Editor/Game build, cook, and package with local Cesium | PASS | `goal53-hism-trees-package-20261119.log` |
+| Twelve unchanged 1920×1200 packaged views with live simulator state | PASS for evidence acquisition | `goal53-hism-trees-full-capture-index-20261119.json` |
+| Reference FPS ≥45 | FAIL | 31.7–43.0 FPS |
+| Warmed Overview FPS ≥45 | FAIL | 37.0–41.3 FPS |
+| Sampled frames >500 ms | PASS | Zero in indexed reference and warmed samples |
+| Visual improvement / original airport-wide, GSE, portfolio gates | FAIL | Direct packaged-image review; no material visual change |
+| Disposition | REJECTED AND REVERTED | `2c4ff25`, revert `feac365`; original source restored |
+| Simulator authority, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Rendering-only test; no simulator/scenario or operational geometry edits |
+| Goal 53 complete | NO | Original acceptance gates remain unmet |
