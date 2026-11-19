@@ -1959,6 +1959,8 @@ A fresh Cesium-enabled Win64 Development package built successfully. The unchang
 
 Direct packaged-image review confirms the asset is present and the service event remains active, but the fixed airside composition leaves the tanker relatively small, the equipment yard still reads as sparse with oversized blank concrete, and the vehicle forms remain visibly stylized. The airport Overview continues to show disconnected apron surfaces and limited terminal context. The original airport-wide, production-GSE, and three-view portfolio visual gates therefore remain failed. This is an integrated original asset and runtime improvement, not Goal 53 acceptance. No simulator/scenario source, safety logic, operational geometry, fixed camera, threshold, or KAUO `DATA_BLOCKED` status changed; no purchase, account interaction, or spend occurred.
 
+The static-mesh import emitted a degenerate tangent-basis warning for the tanker. The package loaded and the model rendered, but this leaves a shading-quality defect to correct in the source mesh before treating its material response as production-ready.
+
 | Acceptance area | Result | Evidence |
 |---|---|---|
 | Reproducible original fuel-truck source, FBX, three LODs, and provenance | PASS as an asset milestone | `tools/goal53/generate_original_gse.py`; `tools/goal53/prepare_original_gse_lods.py`; `tools/goal53/assets/original-gse/provenance.json`; LOD manifest |
