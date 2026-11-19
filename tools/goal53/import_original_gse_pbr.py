@@ -33,7 +33,7 @@ PALETTE = {
     "gse_tail_lamp": ((0.62, 0.025, 0.015), 0.08, 0.24),
     "gse_reflective_safety_tape": ((0.91, 0.83, 0.59), 0.10, 0.38),
     "gse_seat_vinyl": ((0.07, 0.083, 0.078), 0.02, 0.72),
-    "trailer_graphite_weather_curtain": ((0.24, 0.29, 0.30), 0.06, 0.80),
+    "trailer_graphite_weather_curtain": ((0.34, 0.39, 0.40), 0.06, 0.80),
     "baggage_navy_textile": ((0.035, 0.12, 0.24), 0.01, 0.82),
     "baggage_oxblood_textile": ((0.32, 0.055, 0.034), 0.01, 0.84),
     "baggage_canvas": ((0.48, 0.35, 0.19), 0.01, 0.88),

@@ -43,7 +43,7 @@ M = {
     "red": material("GSE | tail lamp", (.62, .025, .015), .08, .24),
     "white": material("GSE | reflective safety tape", (.91, .83, .59), .1, .38),
     "seat": material("GSE | seat vinyl", (.07, .083, .078), .02, .72),
-    "curtain": material("Trailer | graphite weather curtain", (.24, .29, .30), .06, .80),
+    "curtain": material("Trailer | graphite weather curtain", (.34, .39, .40), .06, .80),
     "bag_blue": material("Baggage | navy textile", (.035, .12, .24), .01, .82),
     "bag_red": material("Baggage | oxblood textile", (.32, .055, .034), .01, .84),
     "bag_sand": material("Baggage | canvas", (.48, .35, .19), .01, .88),
@@ -132,9 +132,9 @@ def weather_curtain(name, x0, x1, z0, z1, side, ybase, mat):
                 u = ix / nx
                 x = x0 + (x1 - x0) * u
                 z = z0 + (z1 - z0) * v
-                crown = .018 * math.sin(math.pi * u) * math.sin(math.pi * v)
-                folds = .006 * math.cos(u * math.tau * 9.0) * math.sin(math.pi * v) ** 2
-                edge_sag = -.012 * math.sin(math.pi * u) * (1.0 - v) ** 3
+                crown = .045 * math.sin(math.pi * u) * math.sin(math.pi * v)
+                folds = .028 * math.cos(u * math.tau * 9.0) * math.sin(math.pi * v) ** 2
+                edge_sag = -.026 * math.sin(math.pi * u) * (1.0 - v) ** 3
                 vertices.append((x, side * (ybase + depth + crown + folds), z + edge_sag))
     layer_size = (nx + 1) * (nz + 1)
     faces = []
@@ -698,5 +698,7 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
     "references":[
       {"title":"Airport Passenger Terminal Planning and Design, ACRP Report 25, Vol. 1","url":"https://crp.trb.org/acrpwebresource2/wp-content/themes/acrp-child/documents/005/original/acrp_rpt_025v1.pdf","use":"Published baggage tug and cart scale ranges."},
       {"title":"SPS BW-06 baggage cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf","use":"Cart/trailer proportions, tow-bar and conspicuity details."},
+      {"title":"SPS BW-05 baggage cargo cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf","use":"Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."},
+      {"title":"TLD JET-16 baggage tractor","url":"https://www.tld-group.com/products/baggage-tractors/jet-16/","use":"Official product photographs and broad tractor form/proportion cues; no visual material copied."},
       {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."}
     ],"assets":models},indent=2)+"\n",encoding="utf-8")

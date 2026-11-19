@@ -3,23 +3,28 @@
   "textures": [
     {
       "file": "T_GSE_CurtainAlbedo.png",
-      "sha256": "E873E2859AFB3E63DA77E1D05410F3D635DB600E9FE464D399DBE6A3BDCEA132",
+      "sha256": "7BBB01C8724DC5B0255EA789306CBF14392F7324B35F3DA432DA1A7588E8941D",
       "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainAlbedo.T_GSE_CurtainAlbedo",
       "parameter": "GSEMicroAlbedo"
     },
     {
       "file": "T_GSE_CurtainNormal.png",
-      "sha256": "EF5991A36F84307B2BD86F984DDA1D9B0373FCB745425B78ADE65DC316DA8DD8",
+      "sha256": "481FCD34158E28C700F36B638EEA4121528EFB6578EEA441C0CB132D96EFE4C8",
       "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainNormal.T_GSE_CurtainNormal",
       "parameter": "GSEMicroNormal"
     },
     {
       "file": "T_GSE_CurtainRoughness.png",
-      "sha256": "7456DD889111ACB46495C7982F74FA085AD69517A014E03EED1FBC160C47C801",
+      "sha256": "855ED5FC218B9F3D459CFF13A51F14DD447C2B65B438E89EC5DDA59C1A24B5DC",
       "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness.T_GSE_CurtainRoughness",
       "parameter": "GSEMicroRoughness"
     }
   ],
   "scope": "Project-owned baggage-cart curtains; other GSE material instances and simulator assets are unchanged.",
+  "tint": [
+    0.34,
+    0.39,
+    0.4
+  ],
   "rights": "Original deterministic project-authored texture maps; no source imagery or third-party texture data."
 }

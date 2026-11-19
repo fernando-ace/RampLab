@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "ded6f71579b3a7ab8f10bf349ed119cb3201fa8567ddc5a0a7e002cdcfa29a78",
+  "generator_sha256": "e50da38bd3a8e993eae8c983f9b26a420e97be78af2708bfd2655e5326bd6c87",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -14,6 +14,16 @@
       "title": "SPS BW-06 baggage cart data sheet",
       "url": "https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf",
       "use": "Cart/trailer proportions, tow-bar and conspicuity details."
+    },
+    {
+      "title": "SPS BW-05 baggage cargo cart data sheet",
+      "url": "https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf",
+      "use": "Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."
+    },
+    {
+      "title": "TLD JET-16 baggage tractor",
+      "url": "https://www.tld-group.com/products/baggage-tractors/jet-16/",
+      "use": "Official product photographs and broad tractor form/proportion cues; no visual material copied."
     },
     {
       "title": "AES-GSE TLD NBL belt loader",
@@ -33,32 +43,32 @@
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "SM_RampLabBaggageTrailer.fbx",
-      "bytes": 1357276,
-      "sha256": "1904dc56ae011e31ff61c17337261c03e6d26ba3969a6fdea2376e41c0eddf71",
+      "bytes": 1380764,
+      "sha256": "c969ae12a58101daa519817a4dfd75ec5abc55495f0c6cf1246318654ad6fd0e",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant1",
       "file": "SM_RampLabBaggageTrailer_Variant1.fbx",
-      "bytes": 1357228,
-      "sha256": "e868df86fbfdb5698610f2c4195a2ac6153dee6f98ac066ba5d642e56f81e234",
+      "bytes": 1380748,
+      "sha256": "ab49d9099ad1a0f203d9d7f824677956bedbac3adedc239692dfb1f3d8a29487",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant2",
       "file": "SM_RampLabBaggageTrailer_Variant2.fbx",
-      "bytes": 1348540,
-      "sha256": "f8addd887ea9169381453710d428ff1e114943796eff6ed81a322abf77309713",
+      "bytes": 1380716,
+      "sha256": "4477f4410d00fbe8e9122b500d1e7d3ee8e31bb396b66e6d7969a87ef2e258e7",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant3",
       "file": "SM_RampLabBaggageTrailer_Variant3.fbx",
-      "bytes": 1331052,
-      "sha256": "84072fb7705795802c9b10b10858e3f15ea139c501bcde44dd39762553c9a9d6",
+      "bytes": 1334284,
+      "sha256": "028dcc4d93a6075102618607e4e6c0fddc41fd6b21d0b7d7423a4dec5fd51edb",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },

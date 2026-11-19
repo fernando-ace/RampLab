@@ -1,0 +1,20 @@
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx'
+export finished in 0.0952 sec.
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant1.fbx'
+export finished in 0.0666 sec.
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant2.fbx'
+export finished in 0.2102 sec.
+FBX version: 7400
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant3.fbx'
+export finished in 0.1930 sec.
+GOAL53_ORIGINAL_GSE_LOD_FBX_EXPORTED [{"asset": "SM_RampLabBaggageTractor", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx", "bytes": 1707164, "sha256": "fdea4fc96bb92ebee00c84f63c17c5b2c1a745034254b379cb51646ca3c85a9c", "lods": [{"lod": 0, "polygons": 23181, "vertices": 24156}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 9552, "vertices": 8982}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 3133, "vertices": 3304}]}, {"asset": "SM_RampLabBaggageTrailer", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx", "bytes": 2220540, "sha256": "d8faf4b04dbdb8d057883c84d0be2f13c2877b580c4e4cdbc1b2a8692ee6378e", "lods": [{"lod": 0, "polygons": 13986, "vertices": 13748}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 5211, "vertices": 4566}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 1738, "vertices": 1596}]}, {"asset": "SM_RampLabBaggageTrailer_Variant1", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant1.fbx", "bytes": 2220636, "sha256": "c1e8d9fa8ebbe4deebdaed4176532d4a932c710e2da6483fd2560ade9fff5138", "lods": [{"lod": 0, "polygons": 13986, "vertices": 13748}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 5211, "vertices": 4566}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 1738, "vertices": 1596}]}, {"asset": "SM_RampLabBaggageTrailer_Variant2", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant2.fbx", "bytes": 2221356, "sha256": "3667153aed481aeed8417b1228eb1fc49e16a5295247d824dd640cb7020d0143", "lods": [{"lod": 0, "polygons": 13986, "vertices": 13748}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 5204, "vertices": 4566}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 1743, "vertices": 1596}]}, {"asset": "SM_RampLabBaggageTrailer_Variant3", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant3.fbx", "bytes": 2139772, "sha256": "92c07e20a8d73c404977d1b614366d3a8663bf43e832d01bda25753db9b2db36", "lods": [{"lod": 0, "polygons": 13986, "vertices": 13748}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 5197, "vertices": 4566}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 1736, "vertices": 1596}]}, {"asset": "SM_RampLabBeltLoader", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBeltLoader.fbx", "bytes": 727436, "sha256": "10eb6aca6e3465654b112f1f8fc769932250a17fff8bd7aa25e0ca3bfdb9f4fd", "lods": [{"lod": 0, "polygons": 7742, "vertices": 7840}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 2934, "vertices": 2610}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 840, "vertices": 919}]}, {"asset": "SM_RampLabPushbackTractor", "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabPushbackTractor.fbx", "bytes": 472620, "sha256": "19a4c3c9a1c2125e079e3c8b6f984c95cf7162792b1188a7d5f4b5f9d2b1973c", "lods": [{"lod": 0, "polygons": 6063, "vertices": 5952}, {"lod": 1, "target_triangle_ratio": 0.32, "polygons": 2304, "vertices": 1986}, {"lod": 2, "target_triangle_ratio": 0.1, "polygons": 655, "vertices": 703}]}]
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

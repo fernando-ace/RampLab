@@ -21,6 +21,8 @@ Non-redistributed references consulted for proportions and construction cues:
 
 - [ACRP Report 25, Airport Passenger Terminal Planning and Design](https://crp.trb.org/acrpwebresource2/wp-content/themes/acrp-child/documents/005/original/acrp_rpt_025v1.pdf), published planning dimensions and line drawings.
 - [SPS BW-06 baggage cart datasheet](https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf), cart proportions, tow-bar and reflector details.
+- [SPS BW-05 baggage cargo cart datasheet](https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf), road-going cart envelope, 850 mm tow-bar, four-wheel layout, and side canvas curtain. Its published dimensions are a reference only; RampLab geometry is original and was not traced or copied.
+- [TLD JET-16 baggage tractor](https://www.tld-group.com/products/baggage-tractors/jet-16/), official product photographs and broad open-cab tractor form/proportion cues. No photographs, mesh, branding, or trade dress were copied.
 - [AES-GSE TLD NBL belt loader](https://www.aes-gse.com/our-services/gse-fleet/nbl-11/), belt-loader arrangement.
 
 ## Rebuild and import

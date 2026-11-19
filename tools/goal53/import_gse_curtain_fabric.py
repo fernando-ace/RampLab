@@ -17,6 +17,7 @@ MAPS = (
     ("T_GSE_CurtainNormal", False, unreal.TextureCompressionSettings.TC_NORMALMAP, "GSEMicroNormal"),
     ("T_GSE_CurtainRoughness", False, unreal.TextureCompressionSettings.TC_DEFAULT, "GSEMicroRoughness"),
 )
+CURTAIN_TINT = (0.34, 0.39, 0.40)
 
 
 def sha256(path: Path) -> str:
@@ -72,6 +73,16 @@ def main() -> None:
         if actual is None or actual.get_path_name() != expected.get_path_name():
             raise RuntimeError(f"Curtain texture override failed for {parameter}")
 
+    unreal.MaterialEditingLibrary.set_material_instance_vector_parameter_value(
+        instance, "GSETint", unreal.LinearColor(*CURTAIN_TINT, 1.0))
+    tint_getter = getattr(unreal.MaterialEditingLibrary, "get_material_instance_vector_parameter_value", None)
+    if tint_getter is None:
+        raise RuntimeError("Unreal MaterialEditingLibrary cannot verify the curtain tint override")
+    actual_tint = tint_getter(instance, "GSETint")
+    if actual_tint is None or any(abs(actual - expected) > 1e-3 for actual, expected in zip(
+            (actual_tint.r, actual_tint.g, actual_tint.b), CURTAIN_TINT)):
+        raise RuntimeError(f"Curtain tint override failed: {actual_tint}")
+
     if not unreal.EditorAssetLibrary.save_asset(INSTANCE_PATH, only_if_is_dirty=False):
         raise RuntimeError("Could not save the baggage-curtain material instance")
 
@@ -79,6 +90,7 @@ def main() -> None:
         "material_instance": INSTANCE_PATH,
         "textures": records,
         "scope": "Project-owned baggage-cart curtains; other GSE material instances and simulator assets are unchanged.",
+        "tint": list(CURTAIN_TINT),
         "rights": "Original deterministic project-authored texture maps; no source imagery or third-party texture data.",
     }
     output = SOURCE / "curtain-fabric-unreal-import.json"
