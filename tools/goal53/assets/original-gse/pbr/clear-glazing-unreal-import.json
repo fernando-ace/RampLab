@@ -14,9 +14,9 @@
   "roughness": 0.2,
   "seat_material_instance": "/Game/Goal53/GSE/PBR/MI_gse_operator_seat_graphite",
   "seat_tint_linear": [
-    0.18,
-    0.2,
-    0.19
+    0.3,
+    0.32,
+    0.31
   ],
   "seat_roughness": 0.78,
   "blend_mode": "translucent",

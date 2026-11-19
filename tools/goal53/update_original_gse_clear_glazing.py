@@ -30,7 +30,9 @@ SEAT_SLOT_FRAGMENT = "seat_vinyl"
 TINT = unreal.LinearColor(0.94, 0.98, 1.0, 1.0)
 OPACITY = 0.08
 ROUGHNESS = 0.20
-SEAT_TINT = unreal.LinearColor(0.18, 0.20, 0.19, 1.0)
+# Medium-charcoal work-vehicle upholstery stays readable through the clear
+# glazing at the fixed packaged-runtime views while remaining non-emissive.
+SEAT_TINT = unreal.LinearColor(0.30, 0.32, 0.31, 1.0)
 
 
 def sha256(path: Path) -> str:
@@ -136,7 +138,7 @@ def main() -> None:
         "opacity": OPACITY,
         "roughness": ROUGHNESS,
         "seat_material_instance": f"{DEST}/MI_gse_operator_seat_graphite",
-        "seat_tint_linear": [0.18, 0.20, 0.19],
+        "seat_tint_linear": [0.30, 0.32, 0.31],
         "seat_roughness": 0.78,
         "blend_mode": "translucent",
         "scope": "existing project-owned GSE glass material slots only",
