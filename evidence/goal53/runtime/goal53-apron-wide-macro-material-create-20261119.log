@@ -1649,16 +1649,16 @@ System max path length: 260.
 [2026.11.19-07.46.37:991][  0]LogPython: GOAL53_APRON_PBR_READY {'material': '/Game/Goal53/Materials/M_RampLabApronConcretePBR', 'license': 'CC0 1.0 Universal', 'texture_scale_m': 2.0, 'macro_variation': '/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation', 'macro_texture_scale_m': 2048.0, 'macro_color_amplitude': 0.55, 'channels': ['base_color', 'restrained tangent-space normal', 'restrained roughness variation', 'macro base-color modulation'], 'normal_strength_default': 0.12, 'roughness_texture_strength_default': 0.12}
 [2026.11.19-07.46.37:991][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
 [2026.11.19-07.46.37:991][  0]LogCore: Engine exit requested (reason: Commandlet PythonScriptCommandlet_0 finished execution (result 0))
-[2026.11.19-07.46.37:991][  0]LogInit: Display: 
+[2026.11.19-07.46.37:991][  0]LogInit: Display:
 [2026.11.19-07.46.37:991][  0]LogInit: Display: Warning/Error Summary (Unique only)
 [2026.11.19-07.46.37:991][  0]LogInit: Display: -----------------------------------
 [2026.11.19-07.46.37:991][  0]LogInit: Display: LogInterchangeCore: Warning: The Interchange.MaxAssetPathLength value (160) is too high for the current setup.
 Content path: 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Content/'
 System max path length: 260.
 
-[2026.11.19-07.46.37:991][  0]LogInit: Display: 
+[2026.11.19-07.46.37:991][  0]LogInit: Display:
 [2026.11.19-07.46.37:991][  0]LogInit: Display: Success - 0 error(s), 1 warning(s)
-[2026.11.19-07.46.37:991][  0]LogInit: Display: 
+[2026.11.19-07.46.37:991][  0]LogInit: Display:
 
 Execution of commandlet took:  1.47 seconds, PeakPhysMemoryMB=1889 MB, PeakVirtMemoryMB=1778 MB
 [2026.11.19-07.46.37:991][  0]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
