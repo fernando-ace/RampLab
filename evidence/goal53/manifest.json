@@ -4,8 +4,8 @@
   "status": "INCOMPLETE_VISUAL_GATE",
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
-  "head_at_gate": "c47c4aa",
-  "latest_packaged_evaluation_commit": "Viewer-only static treeline density change committed as c47c4aa; unchanged 12-view packaged suite: evidence/goal53/runtime/goal53-treeline-density-full-capture-index-20261118.json. Reference FPS 55.7-63.8, warmed Overview 59.9-64.0, zero sampled frames over 500 ms; visual gates remain failed.",
+  "head_at_gate": "654756e",
+  "latest_packaged_evaluation_commit": "Viewer-only mixed near-field/distant tree placement committed as 654756e; unchanged 12-view packaged suite: evidence/goal53/runtime/goal53-treeline-mixed-full-capture-index-20261118.json. Reference FPS 56.7-65.9, warmed Overview 63.1-64.7, zero sampled frames over 500 ms; visual gates remain failed.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The latest Win64 packaged suite preserves all 12 unchanged views with live simulator state and passes both FPS gates: 55.7-63.8 reference, 59.9-64.0 warmed Overview, and zero sampled frames over 500 ms. Sky fill 1.8 modestly improves shadow readability; four static project-owned baggage trains occupy marked depot bays; 900 filtered project-owned tree instances add landscape context. The Overview apron remains sparse and the fixed GSE/aircraft quality remains below production; the airport-wide and three-view portfolio gates still fail. Human action is not required.",
+    "reason": "The latest Win64 packaged suite preserves all 12 unchanged views with live simulator state and passes both FPS gates: 56.7-65.9 reference, 63.1-64.7 warmed Overview, and zero sampled frames over 500 ms. Sky fill 1.8 modestly improves shadow readability; four static project-owned baggage trains occupy marked depot bays; 900 filtered project-owned trees use 450 near-field and 450 distant instances. The Overview apron remains sparse and the fixed GSE/aircraft quality remains below production; the airport-wide and three-view portfolio gates still fail. Human action is not required.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-treeline-density-full-capture-index-20261118.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-treeline-mixed-full-capture-index-20261118.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
