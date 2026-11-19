@@ -18,7 +18,9 @@ POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
     ("apron-operation", "Apron", 7.0, False, 10.0),
-    ("active-aircraft-service", "Follow Vehicle", 5.7, False, 10.0),
+    # Let the authoritative timeline reach the same fueling/service phase at
+    # normal speed; 10x replay visibly streaks vehicles in this composition.
+    ("active-aircraft-service", "Follow Vehicle", 85.0, False, 1.0),
     # Baseline pushback/taxi is active after 400 simulation seconds. Run this
     # evidence view at 20x for 24 seconds so its actual screenshot shows that
     # simulator-authored motion, rather than an early parked-at-stand state.
