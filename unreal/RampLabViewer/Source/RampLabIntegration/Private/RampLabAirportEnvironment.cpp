@@ -148,6 +148,16 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalTerminal(
         TEXT("/Game/Goal53/Environment/SM_RampLabFboTerminal.SM_RampLabFboTerminal"));
     OriginalFboTerminalMesh = OriginalTerminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarSilver(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarSilver.SM_RampLabParkedCarSilver"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBlue(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarBlue.SM_RampLabParkedCarBlue"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBurgundy(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarBurgundy.SM_RampLabParkedCarBurgundy"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarGraphite(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarGraphite.SM_RampLabParkedCarGraphite"));
+    TerminalParkedCarMeshes = {ParkedCarSilver.Object, ParkedCarBlue.Object,
+        ParkedCarBurgundy.Object, ParkedCarGraphite.Object};
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
         TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
     Cc0AirportTerminalMesh = Cc0Terminal.Object;
@@ -858,53 +868,35 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     ParkingStallCount = StallColumns * 2;
 
-                    const FLinearColor CarPaint[] = {
-                        FLinearColor(0.68f, 0.70f, 0.67f), FLinearColor(0.08f, 0.20f, 0.28f),
-                        FLinearColor(0.43f, 0.18f, 0.12f), FLinearColor(0.13f, 0.16f, 0.18f)};
-                    UInstancedStaticMeshComponent* CarBodies[UE_ARRAY_COUNT(CarPaint)]{};
-                    for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CarPaint); ++Variant) {
-                        CarBodies[Variant] = NewObject<UInstancedStaticMeshComponent>(
-                            this, *FString::Printf(TEXT("DemoParkingCarBodies_%d"), Variant));
-                        CarBodies[Variant]->SetupAttachment(SceneRoot);
-                        CarBodies[Variant]->SetStaticMesh(CubeMesh);
-                        CarBodies[Variant]->SetMobility(EComponentMobility::Static);
-                        CarBodies[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                        CarBodies[Variant]->SetMaterial(0, CreateMaterial(CarPaint[Variant]));
-                        CarBodies[Variant]->RegisterComponent();
+                    UInstancedStaticMeshComponent* CarInstances[4]{};
+                    for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CarInstances); ++Variant) {
+                        UStaticMesh* Mesh = TerminalParkedCarMeshes.IsValidIndex(Variant)
+                            ? TerminalParkedCarMeshes[Variant].Get() : nullptr;
+                        if (Mesh == nullptr) continue;
+                        CarInstances[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                            this, *FString::Printf(TEXT("DemoTerminalParkedCars_%d"), Variant));
+                        CarInstances[Variant]->SetupAttachment(SceneRoot);
+                        CarInstances[Variant]->SetStaticMesh(Mesh);
+                        CarInstances[Variant]->SetMobility(EComponentMobility::Static);
+                        CarInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        CarInstances[Variant]->RegisterComponent();
+                        StaticGeometry.Add(CarInstances[Variant]);
                     }
-                    auto CreateCarDetailBatch = [this](const TCHAR* Name, UStaticMesh* Mesh, FLinearColor Color) {
-                        auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
-                        Batch->SetupAttachment(SceneRoot);
-                        Batch->SetStaticMesh(Mesh);
-                        Batch->SetMobility(EComponentMobility::Static);
-                        Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                        Batch->SetMaterial(0, CreateMaterial(Color));
-                        Batch->RegisterComponent();
-                        return Batch;
-                    };
-                    auto* CarCabins = CreateCarDetailBatch(TEXT("DemoParkingCarCabins"), CubeMesh,
-                        FLinearColor(0.035f, 0.075f, 0.095f));
-                    auto* CarWheels = CreateCarDetailBatch(TEXT("DemoParkingCarWheels"), CylinderMesh,
-                        FLinearColor(0.018f, 0.021f, 0.023f));
                     for (int32 Row = 0; Row < 2; ++Row) {
                         const double CarY = Row == 0 ? ParkingMinY + 8.5 : ParkingMaxY - 8.5;
                         const float Yaw = Row == 0 ? 90.0f : -90.0f;
                         const FRotator Rotation(0.0f, Yaw, 0.0f);
                         for (int32 Column = 0; Column < StallColumns; Column += 2) {
                             const double CarX = ParkingMinX + (Column + 0.5) * StallPitch;
-                            const int32 Variant = (Column * 3 + Row * 2) % UE_ARRAY_COUNT(CarPaint);
-                            CarBodies[Variant]->AddInstance(FTransform(Rotation,
-                                ToLocal({CarX, CarY}, 68.0), FVector(4.3, 1.78, 0.62)));
-                            CarCabins->AddInstance(FTransform(Rotation,
-                                ToLocal({CarX, CarY}, 112.0), FVector(2.25, 1.52, 0.48)));
-                            for (const double Along : {-1.28, 1.28}) {
-                                for (const double Across : {-0.82, 0.82}) {
-                                    const FVector Offset = Rotation.RotateVector(FVector(Along * 100.0, Across * 100.0, 0.0));
-                                    CarWheels->AddInstance(FTransform(FRotator(90.0f, Yaw, 0.0f),
-                                        ToLocal({CarX, CarY}, 48.0) + Offset, FVector(0.56, 0.56, 0.22)));
-                                }
+                            const int32 Variant = (Column * 3 + Row * 2) % UE_ARRAY_COUNT(CarInstances);
+                            if (UStaticMesh* Mesh = TerminalParkedCarMeshes.IsValidIndex(Variant)
+                                    ? TerminalParkedCarMeshes[Variant].Get() : nullptr;
+                                Mesh != nullptr && CarInstances[Variant] != nullptr) {
+                                const double GroundedZ = -Mesh->GetBoundingBox().Min.Z + 3.0;
+                                CarInstances[Variant]->AddInstance(FTransform(Rotation,
+                                    ToLocal({CarX, CarY}, GroundedZ), FVector::OneVector));
+                                ++ParkingCarCount;
                             }
-                            ++ParkingCarCount;
                         }
                     }
 

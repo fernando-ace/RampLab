@@ -1,0 +1,86 @@
+{
+  "generator": "tools/goal53/generate_terminal_parked_cars.py",
+  "generator_sha256": "f124b35404e22af3e4051d081f30c94c62e1927fc664a8024f9588f25696d3c4",
+  "blender_version": "5.2.3 LTS",
+  "license": "Original project-authored geometry and physically based materials; no third-party meshes, textures, brands, or trade dress.",
+  "use": "Static, non-colliding visitor parking scenery derived from the synthetic terminal support-area footprint; not simulator entities.",
+  "units": "metres; +X is vehicle front, +Z is up",
+  "assets": [
+    {
+      "name": "LOD0_SM_RampLabParkedCarSilver",
+      "source_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\SM_RampLabParkedCarSilver.fbx",
+      "bytes": 2074476,
+      "sha256": "84fc2d1c1df62d82fd75755fbfe108f6081fdf83c59f0f356f5869ea813891b9",
+      "paint_srgb": "#78838A",
+      "fleet_marking": "none",
+      "lod_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\lods\\SM_RampLabParkedCarSilver.fbx",
+      "polygons": [
+        29214,
+        12984,
+        4720
+      ],
+      "dimensions_m": [
+        4.35,
+        2.076,
+        1.5925
+      ]
+    },
+    {
+      "name": "LOD0_SM_RampLabParkedCarBlue",
+      "source_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\SM_RampLabParkedCarBlue.fbx",
+      "bytes": 2074508,
+      "sha256": "371ac84d12ba4ae5f834b79b54587baf92b26c5385188f1609159274a6ed55f1",
+      "paint_srgb": "#183B50",
+      "fleet_marking": "none",
+      "lod_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\lods\\SM_RampLabParkedCarBlue.fbx",
+      "polygons": [
+        29214,
+        12984,
+        4720
+      ],
+      "dimensions_m": [
+        4.35,
+        2.076,
+        1.5925
+      ]
+    },
+    {
+      "name": "LOD0_SM_RampLabParkedCarBurgundy",
+      "source_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\SM_RampLabParkedCarBurgundy.fbx",
+      "bytes": 2074556,
+      "sha256": "e2a7cd599228a3b5a677201705221d1c6b66b1b3ff501f67e861165a4158213f",
+      "paint_srgb": "#672E30",
+      "fleet_marking": "none",
+      "lod_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\lods\\SM_RampLabParkedCarBurgundy.fbx",
+      "polygons": [
+        29214,
+        12984,
+        4720
+      ],
+      "dimensions_m": [
+        4.35,
+        2.076,
+        1.5925
+      ]
+    },
+    {
+      "name": "LOD0_SM_RampLabParkedCarGraphite",
+      "source_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\SM_RampLabParkedCarGraphite.fbx",
+      "bytes": 2074556,
+      "sha256": "bb48b980857e940d25d9d92808c8fd6ab8d3bdbe9d46aefc25c46a6d778a1a66",
+      "paint_srgb": "#292F32",
+      "fleet_marking": "none",
+      "lod_file": "tools\\goal53\\assets\\airport-dressing\\parked-cars\\lods\\SM_RampLabParkedCarGraphite.fbx",
+      "polygons": [
+        29214,
+        12984,
+        4720
+      ],
+      "dimensions_m": [
+        4.35,
+        2.076,
+        1.5925
+      ]
+    }
+  ]
+}
