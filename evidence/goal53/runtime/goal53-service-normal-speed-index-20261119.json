@@ -1,0 +1,61 @@
+{
+  "package_source_commit": "b74eadb37f704d0f5c8aaa4490fb4479de6e4b83",
+  "capture_harness_commit": "048d481adabb9e01943069a548d0046c32ad62f7",
+  "package_index": "evidence/goal53/runtime/goal53-apron-micro-soft-full-capture-index-20261119.json",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-micro-soft-package-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366538752,
+      "sha256": "6EFDE90544CFF914ACF9CE5532D0D73FF13344C214FF7AA96FF6B5FB51E3447C"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-micro-soft-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "94FA748BDF614E25E3754DB9EA7FF9D69E67522CB6F75B1F161C2A1E4AB2D9BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-micro-soft-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "C32452D96B97242EACA544848FF2F5042A92FC477DF30961DCF7B709740A3A92"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-micro-soft-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "764C1259F2ED8417509BC1D6C58C8B5BAD1BDA91C9DEBAE6C5C4BDDB73A01C10"
+    }
+  ],
+  "runtime": "Packaged Win64 Development game",
+  "camera": "Follow Vehicle",
+  "mode": "presentation",
+  "playback_speed": 1.0,
+  "simulation_seconds": 86,
+  "resolution": "1920x1200",
+  "simulation_state_captured": true,
+  "image": "evidence/goal53/after/goal53-service-normal-speed-20261119-active-aircraft-service.png",
+  "image_sha256": "5ED3551BBB15EFE24F2A482A127DC8B0A2A392ADF6FFCB155D091215BB9B6BDB",
+  "runtime_log": "evidence/goal53/runtime/goal53-service-normal-speed-20261119-active-aircraft-service.log",
+  "runtime_log_sha256": "A1146A0200B6E9BAA3729A9CA6E9B75BD454532933A92BE485DDAF7092D14377",
+  "fps_samples": [
+    53.9,
+    55.6,
+    55.0,
+    54.0,
+    54.2,
+    54.0,
+    55.4,
+    56.4,
+    56.8
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "result": "Vehicle appearance is clear at 1x playback, unlike the streaked 10x capture. Supplemental single-view image only; not a replacement for the unchanged full-suite performance gate."
+}
