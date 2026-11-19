@@ -416,12 +416,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            // Diagnostic control: disable all 2 m micro maps to verify they are
-            // the source of the repeated grain. The broad project-authored
-            // 2,048 m color field remains enabled in the parent material.
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
-            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
-            Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.0f);
+            // Concrete Floor 01's 2 m albedo repeats visibly in the close apron
+            // view. Keep only restrained albedo detail; broad color breakup comes
+            // from the project-authored 2,048 m macro field in the parent.
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.04f);
+            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
+            Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
