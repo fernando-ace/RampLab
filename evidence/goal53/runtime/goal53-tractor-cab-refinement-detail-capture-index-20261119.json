@@ -1,0 +1,58 @@
+{
+  "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366541824,
+      "sha256": "B37D02F5D1FF06FDB9CEA5C7EE92E009BB5189FCDDB620D68C551310B55D46C6"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "117A3AADF6828B5A94BDCD7C096EA0DFEAC025E2ADE56551EF2A68641CAD1EA2"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 198829344,
+      "sha256": "78C605BAA37E71E7F246E11971F5EE51D82067D46ADDFC47F12C6ADAC356C35F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 189359,
+      "sha256": "B9D55839EBEBC3733FB7E28E7DFC37E56D0A7188604E1FD2223D5FA214F2CCC0"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-tractor-cab-refinement-package-20261119.log",
+    "sha256": "6CFFA8C0532C59F9D9C403EE43FD55CBA3A6CF8204E5B47AD85BB4F418580922"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+    "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-equipment-detail.png",
+    "image_sha256": "10DF6867C31F68625C0A2F48740ED8E740CE5F4309FFE8B7AD2D724D6E714072",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-equipment-detail.log",
+    "runtime_log_sha256": "A383180A9A87919FBD6979AAE0F379CB1B1F17B1A4D680182DF1DC07BC899659",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      79.3,
+      74.8
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

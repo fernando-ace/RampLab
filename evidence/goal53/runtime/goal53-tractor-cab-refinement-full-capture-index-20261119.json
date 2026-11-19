@@ -1,0 +1,333 @@
+{
+  "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366541824,
+      "sha256": "B37D02F5D1FF06FDB9CEA5C7EE92E009BB5189FCDDB620D68C551310B55D46C6"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "117A3AADF6828B5A94BDCD7C096EA0DFEAC025E2ADE56551EF2A68641CAD1EA2"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 198829344,
+      "sha256": "78C605BAA37E71E7F246E11971F5EE51D82067D46ADDFC47F12C6ADAC356C35F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-cab-refinement-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 189359,
+      "sha256": "B9D55839EBEBC3733FB7E28E7DFC37E56D0A7188604E1FD2223D5FA214F2CCC0"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-tractor-cab-refinement-package-20261119.log",
+    "sha256": "6CFFA8C0532C59F9D9C403EE43FD55CBA3A6CF8204E5B47AD85BB4F418580922"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 61.4,
+    "reference_fps_max": 74.3,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      69.3,
+      68.3,
+      68.1,
+      68.2
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-airport-overview.png",
+      "image_sha256": "4B7E984ACF97B8DD9CDC65038339B8ED5A54F60DCC2AAC4F8D77AF403358C949",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-airport-overview.log",
+      "runtime_log_sha256": "5ABAEBFFE5ABF0945C103CA9BCB72A9CA06D5E147A6757C29CDFE6EC8457E50E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        74.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-apron-operation.png",
+      "image_sha256": "87A6DFF833A868D2DAB879B1696053A86301ED29FE5B321DF16842073F3807F0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-apron-operation.log",
+      "runtime_log_sha256": "C403ABC2759F9D0860DE5DC35D6781345549948A027CB03828EB6039FB10BDAE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-active-aircraft-service.png",
+      "image_sha256": "6022F02566DCFEF93E352DFF2879ACD5D9BC4E6358F01A71193D2500FF11F4C7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "E77FCEF4683B75F89819FC4D52D4574FB7CAA3E2A448653D85BFF467DC9FF38C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        69.7,
+        71.1,
+        70.9,
+        71.0,
+        70.9,
+        70.9,
+        70.1,
+        69.7,
+        69.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-taxi-operation.png",
+      "image_sha256": "4DAE87A1E4A625A91EAEEDCCEFB6BEB7ACB65375A6A2E0CDACF0324A6B4314D5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-taxi-operation.log",
+      "runtime_log_sha256": "4BD187988006970D311C10823A1D4D035EE7F5E5B8CE7A877A557303E407547E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.6,
+        68.0,
+        69.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-runway-environment.png",
+      "image_sha256": "8E30349EA86719B8C0DB1546E0A2105313521009B12BC6BAA4C5A3BD2AABA2FD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-runway-environment.log",
+      "runtime_log_sha256": "8CAC8136BC4F3B6182BCFBB7A2A2EA11624E0BED38CC36BC05F1B13B0C142D57",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.8,
+        65.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-low-angle-aircraft.png",
+      "image_sha256": "C80F7CC24367C54640928F2449EAC20041E6CDA395FDFC3BF9C7FB9FC23F9377",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "A6DBD5DC267560A80AD31A91695B9920C8A8F3D778FDDF8BE297E5D2552A8D02",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-gse-focused.png",
+      "image_sha256": "90164C4824106CA4CC31ABCB426BE28CE8720452CF216DE679465FA4DC842F93",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-gse-focused.log",
+      "runtime_log_sha256": "705FF3AAE9430A4AC62E54805744480A5479B2A2B3AF429A06728582518C1417",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "44742690E6E30DBC11BE6074608459DBEA3FA5DA8C943F3DC4E8EAAE751ED44A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "E63582B89EE99CB61F7B27DB3AB91F6792676969FCF5607BFC6366AA582093FE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "D52B9DD444EACAC72CB5963DC34BD815A52D12A64881C93C6A6B85D01397B1C7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "C9DA56881061B1B51FBC4992B85F9C0AA7CE70B4787208430A6765995E5D7C8B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-cinematic-hero.png",
+      "image_sha256": "1777037900018582E4E497BB624E1F7E9D3DBFCE0AA889A17A705743102BB570",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "9F2C4C99D6135B4B2F09D0A0C34E9A839148550CB2838AD4B966D69C09DC4790",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-debug-mode-proof.png",
+      "image_sha256": "7E1AEEDF752B5C26329E966573FB3585276F5DF7D53607A27989A043980A115D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "C95807A7C2C3C143787235DAAA8C79E956A5EAFA86302F8E68CEBC2D909150DE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.7,
+        61.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+      "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-presentation-mode-proof.png",
+      "image_sha256": "75AD10FC5E477EB681DC42BF2BCCFC2F891B8426595BF42DD7119ECD6BB923EB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "B303CCFFF199092921BDB0D5AAFD8CE4087014A697C153B896BF30810E013CA1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+    "image": "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-warmed30-airport-overview.png",
+    "image_sha256": "BD969C3A021F2E2EED9D6434ACBAA0DACBEB4F39ED10B91BF942E63D418356DD",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tractor-cab-refinement-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "649A2469AF917D099932B853C00A7F79BCADF7F9E23E183FCE71F683370D1D5C",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      69.3,
+      68.3,
+      68.1,
+      68.2
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

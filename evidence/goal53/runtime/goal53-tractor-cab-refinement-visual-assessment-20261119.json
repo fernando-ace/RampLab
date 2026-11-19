@@ -1,0 +1,71 @@
+{
+  "reviewed_at": "2026-11-19",
+  "review_method": "Direct inspection of fresh packaged Win64 Development captures. The supplementary Equipment Detail is explicitly non-acceptance evidence; fixed Goal 53 views remain authoritative.",
+  "source_commit": "ef9b7bd1c8a34c3ce68be3dd19e1e99feff147e9",
+  "capture_index": "evidence/goal53/runtime/goal53-tractor-cab-refinement-full-capture-index-20261119.json",
+  "supplemental_detail_index": "evidence/goal53/runtime/goal53-tractor-cab-refinement-detail-capture-index-20261119.json",
+  "visual_gates": {
+    "airport_wide_quality": {
+      "result": "FAIL",
+      "reason": "Overview remains dominated by broad pale apron and empty terrain; airport facilities and apron activity occupy too little of the frame."
+    },
+    "production_quality_gse": {
+      "result": "FAIL",
+      "reason": "Fixed Equipment Yard remains sparse. The tractor still reads angular and toy-like; the supplementary detail exposes a blocky windshield and mirror that appears detached."
+    },
+    "three_portfolio_quality_views": {
+      "result": "FAIL",
+      "reason": "Fewer than three of the unchanged reference images meet the original portfolio-quality bar."
+    }
+  },
+  "runtime_gates": {
+    "reference_views": "12/12, 1920x1200, live simulator state",
+    "reference_fps": {
+      "minimum": 61.4,
+      "maximum": 74.3,
+      "threshold": 45.0,
+      "result": "PASS"
+    },
+    "warmed_overview_fps": {
+      "samples": [69.3, 68.3, 68.1, 68.2],
+      "threshold": 45.0,
+      "result": "PASS"
+    },
+    "sampled_frames_over_500ms_zero": true,
+    "equipment_detail_supplement": {
+      "fps": [79.3, 74.8],
+      "sampled_frames_over_500ms_zero": true,
+      "acceptance_scope": "supplemental only"
+    },
+    "simulator_ctest": {
+      "passed": 232,
+      "total": 232,
+      "evidence": "evidence/goal53/runtime/goal53-gse-tractor-variants-simulator-ctest-20261119.log",
+      "scope_note": "Simulator sources are unchanged since this passing Release run."
+    },
+    "zero_spend": true,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "asset_integration": {
+    "meshes": [
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor",
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2",
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3"
+    ],
+    "import_route": "Unreal static FBX mesh import",
+    "pbr_material_slots_per_mesh": 9,
+    "lods_per_mesh": 3,
+    "viewer_simulator_authority_changed": false
+  },
+  "reviewed_images": [
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-airport-overview.png",
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-apron-operation.png",
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-active-aircraft-service.png",
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-gse-focused.png",
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-cinematic-hero.png",
+    "evidence/goal53/after/goal53-tractor-cab-refinement-20261119-equipment-detail.png"
+  ],
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}
