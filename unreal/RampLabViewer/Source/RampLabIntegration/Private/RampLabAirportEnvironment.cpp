@@ -142,6 +142,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
         TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
     OriginalMaintenanceHangarMesh = OriginalHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> GseDepotCanopy(
+        TEXT("/Game/Goal53/Environment/SM_RampLabGseDepotCanopy.SM_RampLabGseDepotCanopy"));
+    GseDepotCanopyMesh = GseDepotCanopy.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalTerminal(
         TEXT("/Game/Goal53/Environment/SM_RampLabFboTerminal.SM_RampLabFboTerminal"));
     OriginalFboTerminalMesh = OriginalTerminal.Object;
@@ -1372,6 +1375,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         if (Gpl2BaggageCartTrainMesh != nullptr) {
                             AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
                                 ToLocal({Center.X, DepotMinY + 44.0}), FVector::OneVector);
+                        }
+                        if (GseDepotCanopyMesh != nullptr) {
+                            // Open-sided static shelter occupies only the back
+                            // edge of the authored GSE pad. Parked equipment
+                            // remains visible and no collision or operational
+                            // participant is introduced.
+                            const double CanopyGroundZ = -GseDepotCanopyMesh->GetBoundingBox().Min.Z + 3.0;
+                            AddStaticAsset(TEXT("DemoRampLabGseDepotCanopy"), GseDepotCanopyMesh,
+                                ToLocal({Center.X + 12.0, DepotMaxY - 10.0}, CanopyGroundZ),
+                                FVector::OneVector);
                         }
                         if (Cc0PolyHavenFencePanelMesh != nullptr && Area.footprint.size() >= 4) {
                             auto* Fence = NewObject<UInstancedStaticMeshComponent>(

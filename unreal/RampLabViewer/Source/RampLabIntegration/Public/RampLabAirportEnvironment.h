@@ -59,6 +59,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> BroadleafTreeMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> DemoAirportTerrainMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalMaintenanceHangarMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> GseDepotCanopyMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalFboTerminalMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0AircraftHangarMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0AirportTerminalMesh;

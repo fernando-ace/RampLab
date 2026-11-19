@@ -49,6 +49,7 @@ items=[
  ('SM_RampLabBaggageTrailer_Variant3','SM_RampLabBaggageTrailer_Variant3','/Game/Goal53/GSE'),
  ('SM_RampLabBeltLoader','SM_RampLabBeltLoader','/Game/Goal53/GSE'),
  ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
+ ('gse-depot-canopy','SM_RampLabGseDepotCanopy','/Game/Goal53/Environment'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()
 asset_filter=[]
@@ -60,10 +61,16 @@ results=[]
 for source_name,asset_name,dest in items:
  original_gse=root/'tools/goal53/assets/original-gse'
  is_original_gse=source_name.startswith('SM_RampLab')
- lod_source=original_gse/'lods'/(source_name+'.fbx')
- source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
+ if source_name=='gse-depot-canopy':
+  original_structures=root/'tools/goal53/assets/original-structures'
+  lod_source=original_structures/'lods'/'SM_RampLabGseDepotCanopy.fbx'
+  source=lod_source if lod_source.is_file() else original_structures/'SM_RampLabGseDepotCanopy.fbx'
+  has_source_lods=lod_source.is_file()
+ else:
+  lod_source=original_gse/'lods'/(source_name+'.fbx')
+  source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
+  has_source_lods=is_original_gse and lod_source.is_file() or source_name=='regional-turboprop-airliner'
  if not source.is_file(): raise FileNotFoundError(str(source))
- has_source_lods=is_original_gse and lod_source.is_file() or source_name=='regional-turboprop-airliner'
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
  options.set_editor_property('import_as_skeletal',False)

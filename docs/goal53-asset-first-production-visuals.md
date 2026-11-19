@@ -1739,6 +1739,24 @@ Direct review of the retained-source Overview, Equipment Yard, and Cinematic cap
 | Simulator authority, safety, camera gates, KAUO, zero spend | PRESERVED | Viewer-only scene; `DATA_BLOCKED`; no purchase/account interaction |
 | Goal 53 complete | NO | Original acceptance remains unmet |
 
+### Continuation — original synthetic GSE depot canopy and packaged suite — 2026-11-19
+
+To add scene context to the synthetic GSE yard without changing its simulator-authored footprint, I generated an original seven-bay open-sided depot canopy with Blender 5.2.3. The project-owned static mesh includes a steel portal frame, standing-seam roof, photovoltaic panels, rear wind baffle, gutters, linear lights, bay numbers, generic ramp-operations signage, safety bollards, and three authored source LODs. The generator, FBX exports, LOD manifest, source provenance, filtered Unreal static-FBX import route, imported mesh/materials, and non-colliding scenery adapter are included with this milestone. The shelter is placed only within the existing synthetic `gse_depot` support footprint; it creates no simulator actor or operational decision. KAUO remains separate and `DATA_BLOCKED`.
+
+The new Cesium-enabled Win64 Development package cooked 786 packages and captured the full unchanged 12-view suite plus warmed Overview at 1920×1200 with live simulator state in every reference view. Reference FPS was 63.0–79.3; warmed Overview was 67.1–68.4; no sampled frame exceeded 500 ms. All sampled performance gates pass in this run. The package, source/import/build logs, per-view logs, screenshots, and hashes are indexed at `evidence/goal53/runtime/goal53-gse-depot-canopy-full-capture-index-20261119.json`. The protected runtime manifest was restored byte-for-byte after capture.
+
+Packaged review confirms the canopy is visible in the fixed Equipment Yard image, while the supplemental Equipment Detail view looks in a direction that does not include the shelter. The fixed Overview still shows mostly empty apron and terrain; the Equipment Yard still has a broad empty concrete area, and the added shelter occupies only an edge of that composition. The canopy adds a coherent depot landmark, but the original airport-wide, production-GSE, and three-view portfolio visual gates remain failed. This is a verified scene asset milestone, not Goal 53 completion. No simulator authority, safety checks, fixed cameras, thresholds, airport geometry, or KAUO status changed; no spending or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original canopy generation, three LODs, provenance, and static FBX source | PASS as a source-asset milestone | `generate_gse_depot_canopy.py`; `prepare_gse_depot_canopy_lods.py`; canopy provenance and LOD manifest |
+| Unreal static-mesh import and viewer mapping | PASS | `goal53-gse-depot-canopy-static-import-20261119.log`; `RampLabAirportEnvironment.cpp`; imported canopy mesh and materials |
+| Cesium-enabled Win64 package and unchanged 12-view live-state suite | PASS for build/evidence acquisition | `goal53-gse-depot-canopy-package-20261119.log`; full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; no sampled frame >500 ms | PASS in this run | 63.0–79.3 reference; 67.1–68.4 warmed; zero stalls |
+| Airport-wide, production GSE, and three-view portfolio visual quality | FAIL | Direct packaged Overview, Equipment Yard, Cinematic and Apron review; canopy remains localized and yard/apron sparse |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static dressing within synthetic footprint; full-capture index |
+| Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous work remains available |
+
 ### Rejected continuation — hierarchical tree culling performance test — 2026-11-19
 
 After the retained-source replay showed Intel Arc GPU saturation, I tested a rendering-only change: build the existing three deterministic 300-tree batches as `UHierarchicalInstancedStaticMeshComponent`s after all instances had been added. Tree geometry, materials, positions, collision, simulator state, camera presets, and acceptance gates were unchanged. The change compiled in both Editor and packaged Game targets; Unreal cooked 768 packages and created a Win64 Development package with the local Cesium plugin enabled. The test source was committed as `2c4ff25` and reverted as `feac365` after packaged validation.
