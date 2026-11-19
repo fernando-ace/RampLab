@@ -416,10 +416,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            // Concrete Floor 01's 2 m albedo has a strong square aggregate
-            // pattern at airport overview scale. Keep it as subtle material
-            // detail and let the broad project-authored field carry variation.
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.12f);
+            // Concrete Floor 01's 2 m albedo repeats visibly in the close apron
+            // view. Keep only restrained albedo detail; broad color breakup comes
+            // from the project-authored 2,048 m macro field in the parent.
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.04f);
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
         }
