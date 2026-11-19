@@ -1308,8 +1308,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const TArray<double> TrainOffsets = {
                             -TrainHalfSpan, -TrainHalfSpan / 3.0,
                             TrainHalfSpan / 3.0, TrainHalfSpan};
-                        for (const double OffsetX : TrainOffsets) {
-                            const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
+                        auto AddParkedBaggageTrain = [&](double OffsetX, double TractorY) {
+                            const airside::Point2d TractorPosition{Center.X + OffsetX, TractorY};
                             UStaticMesh* TractorMesh = TractorVariants[TrailerTrainIndex % UE_ARRAY_COUNT(TractorVariants)];
                             if (TractorMesh == nullptr) TractorMesh = RampLabBaggageTractorMesh;
                             AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), TractorMesh,
@@ -1336,6 +1336,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 {TractorPosition.x_m - BayHalfWidth, BayEndY},
                                 {TractorPosition.x_m + BayHalfWidth, BayEndY}, 0.14, TaxiMarking, 17.0, 0.02);
                             ++TrailerTrainIndex;
+                        };
+                        for (const double OffsetX : TrainOffsets)
+                            AddParkedBaggageTrain(OffsetX, DepotMinY + 8.0);
+
+                        // The existing 90 x 60 m synthetic depot has a clear
+                        // second parking row between the first baggage trains
+                        // and the separately parked utility equipment. These
+                        // extra trains remain static scenery inside that same
+                        // authored footprint.
+                        const double SecondRowY = DepotMinY + 24.0;
+                        if (SecondRowY + 17.0 <= DepotMaxY - 3.0) {
+                            AddParkedBaggageTrain(-TrainHalfSpan, SecondRowY);
+                            AddParkedBaggageTrain(TrainHalfSpan, SecondRowY);
                         }
                         for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
                             AddStaticAsset(TEXT("DemoCC0ParkedGroundPowerUnit"), Cc0GroundPowerUnitMesh,

@@ -26,6 +26,7 @@ if FOLLOW_VEHICLE_DISTANCE_CM:
     if not 1500.0 <= follow_distance <= 260000.0:
         raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be between 1500 and 260000")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
+CAPTURE_NO_SOUND = os.environ.get("RAMPLAB_CAPTURE_NO_SOUND", "").strip().lower() in {"1", "true", "yes"}
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
     ("apron-operation", "Apron", 7.0, False, 10.0),
@@ -73,6 +74,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
              f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
+             f'{" -nosound" if CAPTURE_NO_SOUND else ""}'
              f'{" -RampLabDebug" if debug else ""}'
              f'{follow_arg}'
              f'{follow_distance_arg}'
@@ -113,6 +115,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
         "resolution":f"{width}x{height}",
         "runtime_log":str(log.relative_to(ROOT)).replace('\\','/'),"runtime_log_sha256":sha(log),
+        "audio_disabled_for_capture":CAPTURE_NO_SOUND,
         "simulation_state_captured":"Goal 52 screenshot state:" in log_text,
         "fps_samples_observed":perf,"frames_over_500ms_samples":stalls}
 def main()->None:

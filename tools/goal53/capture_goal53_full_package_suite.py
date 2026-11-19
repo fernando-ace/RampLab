@@ -54,6 +54,7 @@ def main() -> None:
         "working_tree_build": True,
         "runtime": "Packaged Win64 Development game",
         "requested_resolution": "1920x1200",
+        "audio_disabled_for_capture": capture["CAPTURE_NO_SOUND"],
         "package": str(package.relative_to(ROOT)).replace("\\", "/"),
         "package_payload": [
             {"path": str(path.relative_to(ROOT)).replace("\\", "/"),
