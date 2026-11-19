@@ -37,6 +37,12 @@ The unchanged 12-view package suite again captured live simulation state at 1920
 | Experiment disposition | REJECTED; prior material settings restored | No visual gain; package performance gate missed |
 | Simulator authority, safety, cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material test only |
 
+### Diagnostic — all fine concrete maps disabled in a packaged runtime — 2026-11-19
+
+Because lowering the normal and roughness map strengths did not materially alter the image, I built one targeted diagnostic package with all three 2 m concrete texture blends set to zero while retaining the broad authored macro field. The packaged Overview, Apron, and Equipment Yard views were captured at 1920×1200 with live state. Overview samples were 44.7 and 47.8 FPS, Apron was 49.6 FPS, and Equipment Yard was 60.3 FPS; zero sampled frames exceeded 500 ms. This is a three-view material diagnosis, not a full performance acceptance suite.
+
+The zero-strength material reduced the same pavement-region high-frequency residual from 2.679 to 2.543 mean RGB values (about 5%). Fine maps contribute to the grain, but removing them does not eliminate the apparent repetition; the surface remains too uniform and busy. The broad visual gate still fails, so the zero-strength setting is not retained. The test source, package log, and three actual runtime image/log pairs are indexed in `evidence/goal53/runtime/goal53-apron-no-micro-diagnostic-index-20261119.json`. No simulator, camera, operational geometry, acceptance, or KAUO status changed.
+
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
 The 900-tree layout improved perimeter context from the fixed Overview but put too many trees behind the aircraft and terminal in the Cinematic composition. I retained the first 450 deterministic instances in their existing four near-field groves and placed the added 450 around four distant grove centers beyond the campus. Placement continues to filter against all simulator-authored surfaces and support footprints. The adjustment changes viewer-only decoration and leaves all camera presets and airport geometry unchanged. It is committed as `654756e`.

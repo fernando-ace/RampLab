@@ -1,0 +1,90 @@
+{
+  "source_commit": "c88ba2c7076d4ece8034c79a2c78e4eb5e4af9e2",
+  "working_tree_build": true,
+  "diagnostic_only": true,
+  "diagnostic_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "diagnostic_source_sha256": "9B52905AEA38D144E7234852A92C0C7CC7BD5496B38ED677617D6108D422BF16",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-apron-no-micro-package-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-no-micro-package-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366538752,
+      "sha256": "9F6EEFA5A04926433068CDB878B684C288269BE4CDD60F81378609C69E82B6F2"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-no-micro-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "94FA748BDF614E25E3754DB9EA7FF9D69E67522CB6F75B1F161C2A1E4AB2D9BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-no-micro-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "C32452D96B97242EACA544848FF2F5042A92FC477DF30961DCF7B709740A3A92"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-no-micro-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "764C1259F2ED8417509BC1D6C58C8B5BAD1BDA91C9DEBAE6C5C4BDDB73A01C10"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-apron-no-micro-package-20261119.log",
+    "sha256": "D8CF32A590EBAD272FBB9AB88AC8E4731E050E409A10D1CEA47AF04A912C4FA7"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "resolution": "1920x1200",
+      "simulation_state_captured": true,
+      "image": "evidence/goal53/after/goal53-apron-no-micro-20261119-airport-overview.png",
+      "image_sha256": "55DEA1A5BBF325B95D1D976F5EDEC9827CE902FA539F2489D127ADB0D34C13BD",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-no-micro-20261119-airport-overview.log",
+      "runtime_log_sha256": "1B8C4D4A7CECF71A2082CE0D68C1D155C8768A21E2836740E16C2DCC9FAE2F1F",
+      "fps_samples": [
+        44.7,
+        47.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "resolution": "1920x1200",
+      "simulation_state_captured": true,
+      "image": "evidence/goal53/after/goal53-apron-no-micro-20261119-apron-operation.png",
+      "image_sha256": "43EABC327654801F6258D9598FE8443C5F62BA027B0C96CC1691E407B67535EA",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-no-micro-20261119-apron-operation.log",
+      "runtime_log_sha256": "87808F79B0D552FEC14022402E520D507745D2A6D1E12659AE029BB1BD83A7D5",
+      "fps_samples": [
+        49.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "resolution": "1920x1200",
+      "simulation_state_captured": true,
+      "image": "evidence/goal53/after/goal53-apron-no-micro-20261119-gse-focused.png",
+      "image_sha256": "945CA70C27BA9E2208412F43E1387401382D7404DC88014C44314D91E8E43F96",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-no-micro-20261119-gse-focused.log",
+      "runtime_log_sha256": "CA69DF1F19009F4D3F8A11EC6E8B4AA7F4F9E8BE7D3200DCD93A85CE2F0CD507",
+      "fps_samples": [
+        60.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "visual_result": "Fine-map disable reduced high-frequency pavement residual by about 5%; repeated apron appearance remains.",
+  "performance_result": "Targeted views only; not a full reference-suite gate."
+}
