@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-skyfill-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 56.6–67.6, warmed Overview samples are 66.2, 63.5, 58.9, and 56.6 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The synthetic airport now uses a measured sky-fill level of 1.8 and four viewer-only original baggage trains in marked bays. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse airport composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-treeline-density-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 55.7–63.8, warmed Overview samples are 62.3, 64.0, 64.0, and 59.9 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The synthetic airport now uses a measured sky-fill level of 1.8, four viewer-only original baggage trains in marked bays, and 900 filtered project-owned tree instances around the fictional campus. The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+
+### Continuation — denser synthetic airport treeline and packaged full-suite comparison — 2026-11-18
+
+The fixed Overview remained dominated by empty turf around the synthetic airport despite its existing 450 tree instances. I increased the deterministic static tree-placement budget to 900. The original four grove centers, deterministic seed pattern, and filters against every simulator-authored surface and support footprint are unchanged. The extra instances use the existing project-owned broadleaf mesh; they add no collision, routing, airport geometry, simulator entity, or operational state. The viewer-side source change is committed as `c47c4aa`.
+
+The local Cesium-enabled Win64 Development package compiled, cooked, and launched successfully. The unchanged 12 reference views were captured at 1920×1200 with live simulator state in every view, plus the unchanged 30-second warmed Overview. Reference FPS was 55.7–63.8; warmed samples were 62.3, 64.0, 64.0, and 59.9 FPS; all sampled frames over 500 ms were zero. The package, build log, image/log hashes, and telemetry are recorded in `evidence/goal53/runtime/goal53-treeline-density-full-capture-index-20261118.json`. Its `source_commit` is the pre-change `ec9a945` commit; `working_tree_build` records that the tested 900-tree source was still uncommitted when packaged. The exact tested source is now committed at `c47c4aa`.
+
+Direct packaged-image review shows a fuller, irregular treeline around the airport perimeter. It gives the wide scene more landscape context, while the apron remains oversized and mostly empty; the fixed GSE view still does not demonstrate production-quality assets, and fewer than three views qualify for the portfolio gate. This is a measurable scenery improvement, not a visual acceptance pass. No camera, threshold, simulator/scenario source, or KAUO geometry/status changed. No purchase, account interaction, or billable service occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Deterministic viewer-only treeline density within existing filters | PASS | `RampLabAirportEnvironment.cpp`; committed as `c47c4aa` |
+| Win64 Development packaged runtime with Cesium | PASS | `goal53-treeline-density-package-20261118.log`; payload hashes in capture index |
+| Twelve unchanged 1920×1200 views with live simulator state | PASS | `goal53-treeline-density-full-capture-index-20261118.json` |
+| Reference/warmed FPS ≥45; no sampled >500 ms frames | PASS | Reference 55.7–63.8; warmed 59.9–64.0; zero stalls |
+| Airport-wide and production GSE visual gates | FAIL | Direct packaged Overview and Equipment Yard review |
+| Three portfolio-quality views | FAIL | Direct review of Overview, Apron, Equipment Yard, and Cinematic views |
+| Simulator authority, safety checks, camera presets, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static dressing; simulator source unchanged |
+| Goal 53 complete | NO | Original visual acceptance gates remain unmet |
 
 ### Continuation — stronger synthetic sky fill and packaged full-suite comparison — 2026-11-18
 
