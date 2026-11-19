@@ -11,6 +11,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "ProceduralMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -729,9 +730,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     FLinearColor(0.055f, 0.18f, 0.060f), FLinearColor(0.068f, 0.22f, 0.074f),
                     FLinearColor(0.078f, 0.25f, 0.086f)};
                 const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
-                UInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
+                UHierarchicalInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
-                    TreeInstances[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                    TreeInstances[Variant] = NewObject<UHierarchicalInstancedStaticMeshComponent>(
                         this, *FString::Printf(TEXT("DemoBroadleafTrees_%d"), Variant));
                     TreeInstances[Variant]->SetupAttachment(SceneRoot);
                     TreeInstances[Variant]->SetStaticMesh(BroadleafTreeMesh);
@@ -748,8 +749,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FMath::Min(CanopyColors[Variant].R * 1.15f, 1.0f),
                         FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
                         FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
-                    TreeInstances[Variant]->RegisterComponent();
-                    StaticGeometry.Add(TreeInstances[Variant]);
                 }
                 int32 TreeCount = 0;
                 int32 ParkingCarCount = 0;
@@ -802,6 +801,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
                     const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
                     AddTree(X, Y, Seed);
+                }
+                // Build the static foliage batches only after all deterministic
+                // instances are present so Unreal can create one spatial cull
+                // hierarchy per material variant before runtime rendering.
+                for (auto* TreeBatch : TreeInstances) {
+                    TreeBatch->RegisterComponent();
+                    StaticGeometry.Add(TreeBatch);
                 }
 
                 // A small landside lot extends from the simulator-derived
