@@ -1868,3 +1868,21 @@ Packaged Equipment Yard review now visibly shows tractor wheels and tread, axles
 | Original airport-wide and three-view portfolio visual gates | FAIL | Packaged Overview, Apron, Equipment Yard, and Cinematic images; broad repetitive apron and sparse airport remain |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static visual asset regeneration/import only; capture index records `DATA_BLOCKED` and zero spend |
 | Goal 53 complete / human asset action required | NO / NO | Visual acceptance remains unmet; further original scene improvements remain available |
+
+### Continuation — translucent project-owned GSE cab glazing — 2026-11-19
+
+The complete GSE export fix made the tractor's operator station mechanically complete, but the packaged cab still read as a dark opaque panel. I duplicated the existing project-owned PBR surface material into a dedicated glazing parent, set it to two-sided translucent shading, added a bounded opacity parameter, and rebound only the authored glazing slot through `update_original_gse_glazing_material.py`. The dedicated material uses a restrained blue-gray dielectric tint, 0.03 metallic, 0.16 roughness, and 0.48 opacity. All other GSE finish instances retain the opaque master material.
+
+The material compiled and cooked into a fresh Cesium-enabled Win64 Development package. Its unchanged 12-view reference suite plus warmed Overview captured live simulator state at 1920×1200. Reference FPS was 61.1–77.6; warmed Overview samples were 66.0, 66.5, 66.6, and 67.0; no sampled frame exceeded 500 ms. Package logs, hashes, screenshots, and measured performance are indexed in `evidence/goal53/runtime/goal53-translucent-gse-full-capture-index-20261119.json`. A separate packaged Equipment Detail capture is indexed in `goal53-translucent-gse-detail-capture-index-20261119.json`. The protected runtime manifest was restored byte-for-byte and the Overview camera source hash was restored.
+
+The packaged close-up now reads as tinted glass and makes the windshield wiper and interior silhouette more legible. The supplement measures 61.6 FPS with zero sampled stalls. This is a small material-readability gain: the seat is still difficult to identify through the angle and tint, the vehicle still falls short of production-quality surface/silhouette expectations, and the fixed Overview still shows sparse infrastructure and a repetitive apron. The GSE material change therefore does not pass the airport-wide, production-GSE, or three-view portfolio visual gates. No simulator C++ or scenario source, operational geometry, safety behavior, reference camera, acceptance threshold, or KAUO status changed; there was no spend or account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible dedicated translucent GSE glazing material | PASS | `tools/goal53/update_original_gse_glazing_material.py`; `M_GSE_Glazing`; successful Unreal Python log |
+| Packaged glazing readability check | IMPROVED; still below production-quality gate | `evidence/goal53/after/translucent-gse-glazing-20261119-equipment-detail.png` |
+| Full unchanged 12-view package and live-state capture | PASS for evidence acquisition | `goal53-glazing-translucent-package-20261119.log`; full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS in this run | 61.1–77.6 reference; 66.0–67.0 warmed; zero sampled stalls |
+| Airport-wide surface/composition, production GSE, three-view portfolio | FAIL | Fixed Overview and full-view captures; sparse airfield and repetitive apron remain |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Material-only viewer change; index records `DATA_BLOCKED` and zero spend |
+| Goal 53 complete / human asset action required | NO / NO | Visual gate still fails; available original-asset and scene work remains |
