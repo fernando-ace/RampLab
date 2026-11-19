@@ -779,6 +779,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     {-540.0, -360.0}, {540.0, -360.0},
                     {-540.0, 360.0}, {540.0, 360.0}
                 };
+                constexpr airside::Vec2 DistantGroveCenters[] = {
+                    {-900.0, -500.0}, {900.0, -500.0},
+                    {-900.0, 950.0}, {900.0, 950.0}
+                };
+                // Retain the original near-field groves and place the extra
+                // instances beyond the campus to keep the cinematic apron clear.
                 for (uint32 TreeIndex = 0; TreeIndex < 900; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
@@ -790,7 +796,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         + 0.07 * std::cos(5.0 * Angle);
                     const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0)
                         * 260.0 * RadialVariation;
-                    const auto& Grove = GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)];
+                    const auto& Grove = TreeIndex < 450
+                        ? GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)]
+                        : DistantGroveCenters[TreeIndex % UE_ARRAY_COUNT(DistantGroveCenters)];
                     const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
                     const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
                     AddTree(X, Y, Seed);
