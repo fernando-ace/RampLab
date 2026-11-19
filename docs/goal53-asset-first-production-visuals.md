@@ -1791,3 +1791,18 @@ Screenshots, runtime logs, and retained package hashes are in `evidence/goal53/r
 | Reference and warmed FPS ≥45 | FAIL | 38.3 reference; 34.6–41.2 warmed |
 | Sampled frames >500 ms | PASS | Zero in both captures |
 | Goal 53 visual acceptance | FAIL | Fixed Overview still shows broad sparse apron; visual gates unchanged |
+
+### Continuation — original tractor cab and wheel source refinement — 2026-11-19
+
+The packaged Equipment Yard view still showed detached-looking mirrors, a weak cab frame, and small wheel forms on the original project-owned baggage tractor. Using the TLD JET-16 official product page only for broad equipment form and visibility cues, I refined the original Blender geometry with close-mounted two-point mirror brackets, framed laminated glass, an instrument panel, windshield wiper, and larger but still scale-appropriate tires. The tractor's chassis envelope, local origin, +X towing direction, drawbar and receiver locations, simulator snapshots, and independent cart transforms remain unchanged. The same `tractor-fleet` rebuild regenerates the simulator-driven amber model and all three static finishes, then writes the same three-LOD FBXs, SHA-256 values and provenance. No third-party geometry or branding was copied.
+
+This entry records an original source-asset milestone, not a visual pass. Blender 5.2.3 completed both the mesh export and selected LOD generation; direct Unreal static-FBX import, a fresh Cesium-enabled package, the unchanged 12-view runtime suite, and a close review of the packaged result remain pending. The existing protected preview and local config edits were left byte-for-byte intact. Goal 53 remains incomplete, visual gates remain failed until verified otherwise, and no human asset action, spend, account interaction, simulator-authority change, or KAUO geometry change was introduced.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible Blender 5.2.3 source for four matching tractor finishes | PASS as source generation | `generate_original_gse.py`; `goal53-tractor-cab-refinement-generation-20261119.log`; `provenance.json` |
+| Three aligned LODs for the updated fleet | PASS as source generation | `prepare_original_gse_lods.py`; `goal53-tractor-cab-refinement-lods-20261119.log`; `lod-manifest.json` |
+| Unreal import and packaged runtime review | PENDING | Fresh static import/package required |
+| Original airport-wide, production GSE, portfolio visual gates | FAIL / NOT REEVALUATED | Prior direct packaged review remains controlling until new images are reviewed |
+| Simulator authority, existing camera suite, KAUO, zero spend | PRESERVED | Geometry-only source work; `DATA_BLOCKED`; no purchases/accounts |
+| Goal 53 complete | NO | Original acceptance remains unmet |

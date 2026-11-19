@@ -328,7 +328,7 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
             wheel_arch("Rolled wheel arch",x,side*.525,.40,radius,.065,M[color])
             add(box("Front and rear marker",(x+(.31 if x>0 else -.31),side*.56,.77),(.10,.018,.035),M["light"],.009))
     # Work wheels, axle housings and visible steering links.
-    for x,z,r,w in ((.77,.40,.36,.20),(-.82,.40,.34,.24)):
+    for x,z,r,w in ((.77,.40,.39,.22),(-.82,.40,.37,.26)):
         for side in (-1,1): tire("Drive tire" if x<0 else "Steer tire",x,side*.47,z,r,w)
         cyl("Transverse axle",(x,0,.39),.105,1.04,M["darkmetal"],"Y",20,.018)
     for side in (-1,1):
@@ -351,14 +351,28 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     add(box("Seat back",(-.71,0,1.40),(.15,.47,.47),M["seat"],.055))
     beam("Steering column",(.13,0,.87),(.34,0,1.22),.032,M["metal"])
     torus("Steering wheel",(.34,0,1.22),.12,.017,M["darkmetal"],"Y")
-    # Front and side glazing with dark seals; operator cabin intentionally open-sided.
-    add(box("Front laminated windscreen",(.01,0,1.39),(.045,.78,.52),M["glass"],.012))
+    # Glazed, enclosed operator cabin with formed gaskets, dash, and wiper.
+    # The windscreen remains a flat laminated safety pane; dark reveal rails
+    # and narrow formed pillars make its edge legible at real-time distances.
+    add(box("Front windscreen gasket",(.012,0,1.395),(.075,.84,.58),M["darkmetal"],.018))
+    add(box("Front laminated windscreen",(.052,0,1.405),(.025,.77,.50),M["glass"],.012))
+    beam("Front windscreen header",(.045,-.415,1.665),(.045,.415,1.665),.035,M["metal"])
+    beam("Front windscreen lower rail",(.045,-.415,1.145),(.045,.415,1.145),.027,M["darkmetal"])
+    # Driver-facing instrument pod, steering controls, and low-profile wiper.
+    add(profile_prism("Instrument panel brow",[
+        (-.035,1.105),(.18,1.105),(.25,1.225),(.06,1.255),(-.04,1.22)],
+        0,.70,M["darkmetal"],.018))
+    add(box("Instrument display glass",(.205,0,1.205),(.012,.30,.105),M["glass"],.008))
+    beam("Windscreen wiper arm",(.073,-.30,1.29),(.073,-.03,1.325),.012,M["darkmetal"])
+    beam("Windscreen wiper blade",(.073,-.03,1.325),(.073,.20,1.32),.014,M["metal"])
     for side in (-1,1):
         add(profile_prism("Sloped cab side glazing",[
-            (-.77,1.255),(-.72,1.615),(-.27,1.635),(-.18,1.255)],
-            side*.412,.035,M["glass"],.012))
-        beam("Window upright",(-.78,side*.43,1.19),(-.78,side*.43,1.68),.026,M["metal"])
-        beam("Canopy post",(-.19,side*.43,1.19),(-.19,side*.43,1.72),.035,M["metal"])
+            (-.77,1.245),(-.72,1.615),(-.27,1.635),(-.18,1.245)],
+            side*.423,.025,M["glass"],.008))
+        beam("Rear cab pillar",(-.79,side*.445,1.18),(-.79,side*.445,1.68),.043,M["metal"])
+        beam("Forward cab pillar",(-.145,side*.445,1.18),(-.145,side*.445,1.72),.043,M["metal"])
+        beam("Cab lower glazing seal",(-.75,side*.444,1.245),(-.17,side*.444,1.245),.021,M["darkmetal"])
+        beam("Cab upper glazing seal",(-.73,side*.444,1.625),(-.22,side*.444,1.645),.018,M["darkmetal"])
     add(profile_prism("Rounded operator canopy",[
         (-.94,1.69),(-.90,1.765),(-.82,1.815),(-.20,1.815),
         (-.10,1.77),(-.05,1.69)],0,1.02,M[color],.022))
@@ -368,9 +382,12 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
         add(box("Recessed headlamp bezel",(1.12,y,.88),(.055,.20,.14),M["darkmetal"],.018))
         add(box("LED headlamp lens",(1.153,y,.88),(.018,.15,.09),M["light"],.018))
         add(box("Tail lamp",(-1.22,y,.80),(.045,.12,.14),M["red"],.018))
-        beam("Mirror stalk",(.02,side*.42,1.55),(.19,side*.72,1.63),.014,M["metal"])
-        add(box("Mirror housing",(.20,side*.73,1.63),(.15,.035,.11),M["darkmetal"],.025))
-        add(box("Mirror reflective face",(.20,side*.753,1.63),(.105,.008,.065),M["glass"],.012))
+        # Mirrors mount to the forward cab pillar with a compact two-point
+        # bracket, avoiding the detached outboard stalk in the prior mesh.
+        beam("Mirror upper bracket",(-.08,side*.445,1.57),(.06,side*.585,1.60),.018,M["metal"])
+        beam("Mirror lower brace",(-.08,side*.445,1.51),(.06,side*.585,1.60),.012,M["darkmetal"])
+        add(box("Mirror housing",(.075,side*.60,1.60),(.16,.045,.12),M["darkmetal"],.028))
+        add(box("Mirror reflective face",(.075,side*.628,1.60),(.115,.009,.075),M["glass"],.014))
     cyl("Amber rotating beacon base",(-.48,0,1.825),.10,.035,M["darkmetal"],"Z",24,.006)
     cyl("Amber rotating beacon lens",(-.48,0,1.88),.075,.09,M["light"],"Z",24,.02)
     cyl("Exhaust stack",(.59,.28,1.21),.045,.34,M["darkmetal"],"Z",18,.008)
@@ -616,7 +633,18 @@ def create_preview(objects):
 
 
 rebuild_only=os.environ.get("GOAL53_REBUILD_ONLY", "")
-if rebuild_only == "tractor-variants":
+if rebuild_only == "tractor-fleet":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    tractor = build_tractor()
+    merge_export("SM_RampLabBaggageTractor", tractor, OUT/"SM_RampLabBaggageTractor.fbx")
+    tractor_variants = (("Variant1", "paint_blue", "11"),
+                        ("Variant2", "paint_white", "23"),
+                        ("Variant3", "paint_red", "37"))
+    for suffix, color, fleet_number in tractor_variants:
+        name = f"SM_RampLabBaggageTractor_{suffix}"
+        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number),
+                     OUT / f"{name}.fbx")
+elif rebuild_only == "tractor-variants":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor_variants = (("Variant1", "paint_blue", "11"),
                         ("Variant2", "paint_white", "23"),
@@ -678,7 +706,7 @@ else:
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "tractor-variants", "loader"):
+if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -691,7 +719,7 @@ if rebuild_only not in ("trailers", "tractor", "tractor-variants", "loader"):
             review.append(obj)
     create_preview(review)
 print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-variants", "loader") else "unchanged"})
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
