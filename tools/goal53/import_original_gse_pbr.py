@@ -15,6 +15,8 @@ DEST = "/Game/Goal53/GSE/PBR"
 MASTER_PATH = DEST + "/M_GSE_SurfaceDetail"
 MESH_PATHS = tuple(f"/Game/Goal53/GSE/{name}" for name in (
     "SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+    "SM_RampLabBaggageTractor_Variant1", "SM_RampLabBaggageTractor_Variant2",
+    "SM_RampLabBaggageTractor_Variant3",
     "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
     "SM_RampLabBaggageTrailer_Variant3",
     "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor"))
@@ -24,6 +26,9 @@ MESH_PATHS = tuple(f"/Game/Goal53/GSE/{name}" for name in (
 PALETTE = {
     "gse_safety_amber_enamel": ((0.92, 0.38, 0.035), 0.28, 0.32),
     "gse_deep_amber_panels": ((0.31, 0.105, 0.018), 0.25, 0.40),
+    "gse_airline_services_blue_enamel": ((0.045, 0.18, 0.29), 0.28, 0.34),
+    "gse_aviation_white_enamel": ((0.76, 0.74, 0.68), 0.25, 0.34),
+    "gse_safety_red_enamel": ((0.62, 0.055, 0.022), 0.28, 0.34),
     "gse_molded_tire_rubber": ((0.022, 0.027, 0.029), 0.02, 0.86),
     "gse_smoked_laminated_glass": ((0.035, 0.105, 0.125), 0.48, 0.20),
     "gse_brushed_galvanized_steel": ((0.39, 0.43, 0.44), 0.72, 0.31),
@@ -181,6 +186,16 @@ def main() -> None:
     for mesh_path in MESH_PATHS:
         mesh = unreal.EditorAssetLibrary.load_asset(mesh_path)
         if not mesh:
+            source_name = mesh_path.rsplit("/", 1)[-1]
+            if source_name in {
+                "SM_RampLabBaggageTractor_Variant1",
+                "SM_RampLabBaggageTractor_Variant2",
+                "SM_RampLabBaggageTractor_Variant3",
+            }:
+                # Allow the reproducible two-step pipeline to create the new
+                # paint MIs before the corresponding static meshes are imported.
+                unreal.log(f"GOAL53_GSE_PBR_DEFERRED_MESH {mesh_path}")
+                continue
             raise RuntimeError(f"Missing original static mesh: {mesh_path}")
         slots = list(mesh.get_editor_property("static_materials"))
         planned = []

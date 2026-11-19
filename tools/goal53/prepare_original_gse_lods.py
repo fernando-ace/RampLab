@@ -11,6 +11,8 @@ ASSET_DIR = ROOT / "tools/goal53/assets/original-gse"
 LOD_DIR = ASSET_DIR / "lods"
 LOD_DIR.mkdir(parents=True, exist_ok=True)
 NAMES = ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+         "SM_RampLabBaggageTractor_Variant1", "SM_RampLabBaggageTractor_Variant2",
+         "SM_RampLabBaggageTractor_Variant3",
          "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
          "SM_RampLabBaggageTrailer_Variant3",
          "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")

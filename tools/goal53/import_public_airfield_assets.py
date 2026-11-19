@@ -6,6 +6,7 @@ root=Path(unreal.Paths.project_dir()).resolve().parents[1]
 fbx=root/'Intermediate/goal53-static-fbx'
 GSE_PBR_KEYS=(
  'gse_safety_amber_enamel','gse_deep_amber_panels','gse_molded_tire_rubber',
+ 'gse_airline_services_blue_enamel','gse_aviation_white_enamel','gse_safety_red_enamel',
  'gse_smoked_laminated_glass','gse_brushed_galvanized_steel','gse_chassis_graphite',
  'gse_wheel_alloy','gse_led_lens','gse_tail_lamp','gse_reflective_safety_tape',
  'gse_seat_vinyl','trailer_graphite_weather_curtain','baggage_navy_textile',
@@ -39,6 +40,9 @@ items=[
  ('airport-ops-baggage-tug','SM_CC0AirportOpsBaggageTug','/Game/Goal53/GSE'),
  ('airport-ops-baggage-cart','SM_CC0AirportOpsBaggageCart','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTractor','SM_RampLabBaggageTractor','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTractor_Variant1','SM_RampLabBaggageTractor_Variant1','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTractor_Variant2','SM_RampLabBaggageTractor_Variant2','/Game/Goal53/GSE'),
+ ('SM_RampLabBaggageTractor_Variant3','SM_RampLabBaggageTractor_Variant3','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTrailer','SM_RampLabBaggageTrailer','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTrailer_Variant1','SM_RampLabBaggageTrailer_Variant1','/Game/Goal53/GSE'),
  ('SM_RampLabBaggageTrailer_Variant2','SM_RampLabBaggageTrailer_Variant2','/Game/Goal53/GSE'),

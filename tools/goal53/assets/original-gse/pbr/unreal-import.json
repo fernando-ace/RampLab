@@ -32,6 +32,17 @@
       "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"
     }
   ],
+  "specialized_materials": [
+    {
+      "instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain",
+      "texture_parameter_overrides": {
+        "GSEMicroAlbedo": "/Game/Goal53/GSE/PBR/T_GSE_CurtainAlbedo",
+        "GSEMicroNormal": "/Game/Goal53/GSE/PBR/T_GSE_CurtainNormal",
+        "GSEMicroRoughness": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"
+      },
+      "scope": "project-owned baggage-cart weather curtains only"
+    }
+  ],
   "meshes": [
     {
       "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor",
@@ -112,6 +123,129 @@
         {
           "source_material": "baggage_oxblood_textile",
           "instance": "/Game/Goal53/GSE/PBR/MI_baggage_oxblood_textile.MI_baggage_oxblood_textile"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+      "slots": [
+        {
+          "source_material": "gse_chassis_graphite",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "source_material": "gse_airline_services_blue_enamel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_airline_services_blue_enamel.MI_gse_airline_services_blue_enamel"
+        },
+        {
+          "source_material": "gse_deep_amber_panels",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "source_material": "gse_brushed_galvanized_steel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "source_material": "gse_reflective_safety_tape",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "source_material": "gse_led_lens",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "source_material": "gse_seat_vinyl",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "source_material": "gse_smoked_laminated_glass",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "source_material": "gse_tail_lamp",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2",
+      "slots": [
+        {
+          "source_material": "gse_chassis_graphite_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "source_material": "gse_aviation_white_enamel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_aviation_white_enamel.MI_gse_aviation_white_enamel"
+        },
+        {
+          "source_material": "gse_deep_amber_panels_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "source_material": "gse_brushed_galvanized_steel_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "source_material": "gse_reflective_safety_tape_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "source_material": "gse_led_lens_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "source_material": "gse_seat_vinyl_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "source_material": "gse_smoked_laminated_glass_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "source_material": "gse_tail_lamp_001",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3",
+      "slots": [
+        {
+          "source_material": "gse_chassis_graphite_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "source_material": "gse_safety_red_enamel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel.MI_gse_safety_red_enamel"
+        },
+        {
+          "source_material": "gse_deep_amber_panels_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "source_material": "gse_brushed_galvanized_steel_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "source_material": "gse_reflective_safety_tape_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "source_material": "gse_led_lens_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "source_material": "gse_seat_vinyl_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "source_material": "gse_smoked_laminated_glass_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "source_material": "gse_tail_lamp_002",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
         }
       ]
     },
@@ -313,14 +447,5 @@
       ]
     }
   ],
-  "rights": "Original project-owned procedural PBR detail maps; base material colors and asset geometry remain project-owned.",
-  "specialized_materials": [
-    {
-      "tint": [
-        0.34,
-        0.39,
-        0.4
-      ]
-    }
-  ]
+  "rights": "Original project-owned procedural PBR detail maps; base material colors and asset geometry remain project-owned."
 }

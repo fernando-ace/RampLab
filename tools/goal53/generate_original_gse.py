@@ -34,6 +34,9 @@ def material(name, color, metallic=0.0, roughness=0.5):
 M = {
     "paint": material("GSE | safety amber enamel", (0.92, 0.38, 0.035), .28, .32),
     "paint_dark": material("GSE | deep amber panels", (0.31, .105, .018), .25, .4),
+    "paint_blue": material("GSE | airline services blue enamel", (0.045, .18, .29), .28, .34),
+    "paint_white": material("GSE | aviation white enamel", (.76, .74, .68), .25, .34),
+    "paint_red": material("GSE | safety red enamel", (.62, .055, .022), .28, .34),
     "rubber": material("GSE | molded tire rubber", (.022, .027, .029), .02, .86),
     "glass": material("GSE | smoked laminated glass", (.035, .105, .125), .48, .2),
     "metal": material("GSE | brushed galvanized steel", (.39, .43, .44), .72, .31),
@@ -278,7 +281,7 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     return destination.stat().st_size
 
 
-def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
+def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fleet_number="04"):
     made=[]
     add=lambda obj: made.append(obj) or obj
     # Low center of gravity, pressed frame and a tapered formed hood shell.
@@ -308,7 +311,7 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint"):
         add(raised_text("Embossed RAMP OPS fleet stencil","RAMP OPS",
                         (.48,side*.491,.815),.105,M["white"],side))
         add(box("Cab fleet number backing",(-.48,side*.472,1.13),(.37,.014,.12),M["paint_dark"],.015))
-        add(raised_text("Cab fleet number stencil","04",
+        add(raised_text("Cab fleet number stencil",fleet_number,
                         (-.48,side*.483,1.13),.085,M["white"],side))
         # Recessed-looking service ventilation and fastener rails add scale
         # cues to the engine cover without changing its real-world envelope.
@@ -613,7 +616,16 @@ def create_preview(objects):
 
 
 rebuild_only=os.environ.get("GOAL53_REBUILD_ONLY", "")
-if rebuild_only == "tractor":
+if rebuild_only == "tractor-variants":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    tractor_variants = (("Variant1", "paint_blue", "11"),
+                        ("Variant2", "paint_white", "23"),
+                        ("Variant3", "paint_red", "37"))
+    for suffix, color, fleet_number in tractor_variants:
+        name = f"SM_RampLabBaggageTractor_{suffix}"
+        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number),
+                     OUT / f"{name}.fbx")
+elif rebuild_only == "tractor":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor=build_tractor()
     merge_export("SM_RampLabBaggageTractor",tractor,OUT/"SM_RampLabBaggageTractor.fbx")
@@ -659,12 +671,14 @@ elif os.environ.get("GOAL53_REUSE_ORIGINAL_GSE") != "1":
                  scale=(1.52,1.52,1.52))
 else:
     expected=("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+              "SM_RampLabBaggageTractor_Variant1", "SM_RampLabBaggageTractor_Variant2",
+              "SM_RampLabBaggageTractor_Variant3",
               "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")
     missing=[name for name in expected if not (OUT/(name+".fbx")).is_file()]
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "loader"):
+if rebuild_only not in ("trailers", "tractor", "tractor-variants", "loader"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -677,10 +691,12 @@ if rebuild_only not in ("trailers", "tractor", "loader"):
             review.append(obj)
     create_preview(review)
 print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "loader") else "unchanged"})
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-variants", "loader") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
+             "SM_RampLabBaggageTractor_Variant1", "SM_RampLabBaggageTractor_Variant2",
+             "SM_RampLabBaggageTractor_Variant3",
              "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
              "SM_RampLabBaggageTrailer_Variant3",
              "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor"):

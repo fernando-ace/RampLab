@@ -53,6 +53,81 @@
       ]
     },
     {
+      "asset": "SM_RampLabBaggageTractor_Variant1",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant1.fbx",
+      "bytes": 1516220,
+      "sha256": "f4c7efaf40ba7f005c9d59ef6655e3355f08ec224072febd9d7aed59923f4676",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 20487,
+          "vertices": 21272
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 8308,
+          "vertices": 7795
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 2696,
+          "vertices": 2882
+        }
+      ]
+    },
+    {
+      "asset": "SM_RampLabBaggageTractor_Variant2",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant2.fbx",
+      "bytes": 1930524,
+      "sha256": "6c4850cba2fc2fd5c37b65dfb1593748a11adbfd3096b688f2684ba9e5bb112c",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 26415,
+          "vertices": 27656
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 11110,
+          "vertices": 10236
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 3619,
+          "vertices": 3749
+        }
+      ]
+    },
+    {
+      "asset": "SM_RampLabBaggageTractor_Variant3",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant3.fbx",
+      "bytes": 1782220,
+      "sha256": "80ab131a92a5591b1bba6f6955d2499435b3ec28ecc4866dff10d647bf273d11",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 24257,
+          "vertices": 25332
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 10050,
+          "vertices": 9329
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 3289,
+          "vertices": 3441
+        }
+      ]
+    },
+    {
       "asset": "SM_RampLabBaggageTrailer_Variant1",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant1.fbx",
       "bytes": 2220636,

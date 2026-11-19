@@ -178,6 +178,15 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractor(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
     RampLabBaggageTractorMesh = RampLabBaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
+    RampLabBaggageTractorVariant1Mesh = RampLabBaggageTractorVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2.SM_RampLabBaggageTractor_Variant2"));
+    RampLabBaggageTractorVariant2Mesh = RampLabBaggageTractorVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3.SM_RampLabBaggageTractor_Variant3"));
+    RampLabBaggageTractorVariant3Mesh = RampLabBaggageTractorVariant3.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailer(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     RampLabBaggageTrailerMesh = RampLabBaggageTrailer.Object;
@@ -1283,6 +1292,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             RampLabBaggageTrailerVariant1Mesh.Get(),
                             RampLabBaggageTrailerVariant2Mesh.Get(),
                             RampLabBaggageTrailerVariant3Mesh.Get()};
+                        UStaticMesh* TractorVariants[] = {
+                            RampLabBaggageTractorVariant1Mesh.Get(),
+                            RampLabBaggageTractorVariant2Mesh.Get(),
+                            RampLabBaggageTractorVariant3Mesh.Get()};
                         int32 TrailerTrainIndex = 0;
                         // Distribute the authored trains across the available
                         // footprint width and leave a clear outside margin.
@@ -1294,8 +1307,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             TrainHalfSpan / 3.0, TrainHalfSpan};
                         for (const double OffsetX : TrainOffsets) {
                             const airside::Point2d TractorPosition{Center.X + OffsetX, DepotMinY + 8.0};
-                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), RampLabBaggageTractorMesh,
-                                ToLocal(TractorPosition, GroundedZ(RampLabBaggageTractorMesh)),
+                            UStaticMesh* TractorMesh = TractorVariants[TrailerTrainIndex % UE_ARRAY_COUNT(TractorVariants)];
+                            if (TractorMesh == nullptr) TractorMesh = RampLabBaggageTractorMesh;
+                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), TractorMesh,
+                                ToLocal(TractorPosition, GroundedZ(TractorMesh)),
                                 FVector::OneVector, -90.0f);
                             for (int32 Cart = 0; Cart < 3; ++Cart) {
                                 UStaticMesh* TrailerMesh = TrailerVariants[(Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)];
