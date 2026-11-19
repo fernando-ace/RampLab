@@ -90,6 +90,28 @@ bool IsDemoAirport(const URampLabSimulationSubsystem* Subsystem)
         && Snapshot->airport_design->name == "RampLab Demo Airport";
 }
 
+bool SampleBaggageTrailPose(const TArray<FVector>& Trail, float DistanceBehindCm,
+    FVector& OutPosition, float& OutYawDegrees)
+{
+    if (Trail.Num() < 2 || DistanceBehindCm < 0.0f) return false;
+
+    float RemainingDistance = DistanceBehindCm;
+    for (int32 NewerIndex = Trail.Num() - 1; NewerIndex > 0; --NewerIndex) {
+        const FVector& Newer = Trail[NewerIndex];
+        const FVector& Older = Trail[NewerIndex - 1];
+        const FVector Segment = (Newer - Older).GetSafeNormal2D();
+        const float SegmentLength = FVector::Dist2D(Newer, Older);
+        if (SegmentLength < 0.1f) continue;
+        if (RemainingDistance <= SegmentLength) {
+            OutPosition = FMath::Lerp(Newer, Older, RemainingDistance / SegmentLength);
+            OutYawDegrees = FMath::RadiansToDegrees(FMath::Atan2(Segment.Y, Segment.X));
+            return true;
+        }
+        RemainingDistance -= SegmentLength;
+    }
+    return false;
+}
+
 }  // namespace
 
 ARampLabWorldActor::ARampLabWorldActor()
@@ -632,6 +654,7 @@ void ARampLabWorldActor::ClearTopology()
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
     VehicleCartActors.Empty();
+    BaggageVehicleTrails.Empty();
     VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
@@ -1001,14 +1024,44 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 TractorRearCouplingX - TrailerDrawbarCouplingX;
             constexpr float TrailerToTrailerSpacingCm =
                 TrailerReceiverCouplingX - TrailerDrawbarCouplingX;
+            // Keep a bounded history of the tractor's rendered, snapshot-driven
+            // path. Trailer transforms sample this path at their coupling
+            // distances, so they articulate through turns without inventing
+            // simulator movement or operational decisions in the viewer.
+            TArray<FVector>& Trail = BaggageVehicleTrails.FindOrAdd(Vehicle.id.value());
+            if (Trail.IsEmpty()) {
+                const FVector Forward = Smooth.Vector();
+                for (int32 Step = 48; Step >= 0; --Step)
+                    Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+            } else if (FVector::Dist2D(Trail.Last(), RenderPosition) >= 25.0f) {
+                const float JumpDistance = FVector::Dist2D(Trail.Last(), RenderPosition);
+                if (JumpDistance > 2500.0f) {
+                    Trail.Reset();
+                    const FVector Forward = Smooth.Vector();
+                    for (int32 Step = 48; Step >= 0; --Step)
+                        Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+                } else {
+                    Trail.Add(RenderPosition);
+                }
+            }
+            while (Trail.Num() > 2 && FVector::Dist2D(Trail[0], Trail.Last()) > 1400.0f)
+                Trail.RemoveAt(0, 1, EAllowShrinking::No);
             for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
-                Cart->SetActorLocation(RenderPosition + Smooth.RotateVector(
-                    FVector(TractorToFirstTrailerCm
-                            + CartIndex * TrailerToTrailerSpacingCm, 0.0f,
-                        -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f)));
-                Cart->SetActorRotation(Smooth);
+                const float DistanceBehindCm = -TractorToFirstTrailerCm
+                    - CartIndex * TrailerToTrailerSpacingCm;
+                FVector CartPathPosition;
+                float CartPathYaw = Smooth.Yaw;
+                const bool bHasTrailPose = SampleBaggageTrailPose(
+                    Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
+                if (!bHasTrailPose) {
+                    CartPathPosition = RenderPosition + Smooth.RotateVector(
+                        FVector(-DistanceBehindCm, 0.0f, 0.0f));
+                }
+                CartPathPosition.Z += -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f;
+                Cart->SetActorLocation(CartPathPosition);
+                Cart->SetActorRotation(FRotator(0.0f, CartPathYaw, 0.0f));
             }
         }
         if (Detail != nullptr) {

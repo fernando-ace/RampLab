@@ -14,6 +14,9 @@ GAME_BINARY = GAME_REQUEST.parent / GAME_REQUEST.stem / "Binaries" / "Win64" / G
 GAME = GAME_BINARY if GAME_BINARY.is_file() else GAME_REQUEST
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
 CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
+FOLLOW_VEHICLE_ID = os.environ.get("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID", "").strip()
+if FOLLOW_VEHICLE_ID and not FOLLOW_VEHICLE_ID.isdecimal():
+    raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID must be an unsigned decimal ID")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
@@ -55,11 +58,13 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
     if not reuse_existing:
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
         cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
+        follow_arg=f' -RampLabFollowVehicleId={FOLLOW_VEHICLE_ID}' if FOLLOW_VEHICLE_ID else ""
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
              f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
              f'{" -RampLabDebug" if debug else ""}'
+             f'{follow_arg}'
              f'{cvar_arg}')
         proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
         try:

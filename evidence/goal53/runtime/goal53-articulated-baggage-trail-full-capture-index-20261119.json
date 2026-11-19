@@ -1,0 +1,367 @@
+{
+  "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+  "working_tree_build": true,
+  "source_diff_sha256": "27453AB536E48D48DB737B25CDB5E0AB1382A10AC26559FA5B22B5D10903ECB6",
+  "source_files": [
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+    "unreal/RampLabViewer/Source/RampLabIntegration/Public/RampLabWorldActor.h",
+    "tools/goal53/capture_goal53_packaged_runtime.py"
+  ],
+  "runtime": "Packaged Win64 Development game with local Cesium enabled",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366553088,
+      "sha256": "3728456C67762F3931E6B0CECB0357AB966557DECEB1A936345F30D541326883"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10674737,
+      "sha256": "0758B1DE8EF03DEBD1C109BF7AC0E4EADB6037835A6070F9A84A9C4DCA5091B0"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 223773920,
+      "sha256": "85FFE7C988FABB2CF856D550B4166F850686636CB08C420CFB819DF4B12F0C82"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 209882,
+      "sha256": "2F63178452B835D91328472B1D41DC5C69FE02AD75969E6A1DFAAE2D8B9D74C2"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-articulated-baggage-trail-package-20261119.log",
+    "sha256": "F1C633B19E7EB16C786ACD3E4C03224D9C939EE96945E820640B22F4A77655C6"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_live_state": true,
+    "reference_fps_min": 63.4,
+    "reference_fps_max": 71.7,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      77.0,
+      77.9,
+      78.0,
+      78.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "airport_wide_visual_gate_passed": false,
+    "production_gse_visual_gate_passed": false,
+    "three_portfolio_views_passed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "baggage_vehicle_follow_captures": [
+    {
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-vehicle2-20261119-baggage-trail-turn.png",
+      "image_sha256": "CB42AD6FD76AB8FECA191430EBBEAA0125A5A3885076A41F8A7C7372079BE681",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-vehicle2-20261119-baggage-trail-turn.log",
+      "runtime_log_sha256": "0D46F168C7AA22332311BE66843F7F9F9001DA25ED213986BB64A340B69CB80E",
+      "simulation_seconds": 86.0,
+      "follow_vehicle_id": 2,
+      "resolution": "1920x1200"
+    },
+    {
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-vehicle2-route-20261119-baggage-trail-route.png",
+      "image_sha256": "3B1A341330E4F4376F4BB81BC904C6525ADEC9256B96AFFEEAC1F9068C67895F",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-vehicle2-route-20261119-baggage-trail-route.log",
+      "runtime_log_sha256": "5A084863D702E04ABB5D6B43F1585086FBFC006D78977945B5C8019D0AC49D05",
+      "simulation_seconds": 133.0,
+      "follow_vehicle_id": 2,
+      "resolution": "1920x1200"
+    },
+    {
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-vehicle2-turn-20261119-baggage-trail-turn.png",
+      "image_sha256": "689129023D7944863A1584F5829A18652D2565BC9140DDA6F16FB1771D5BE7AB",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-vehicle2-turn-20261119-baggage-trail-turn.log",
+      "runtime_log_sha256": "8035515298878DB13F98FF379318A1AA843D0D290686C8477F3199B2CC5619AB",
+      "simulation_seconds": 101.0,
+      "follow_vehicle_id": 2,
+      "resolution": "1920x1200"
+    }
+  ],
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-airport-overview.png",
+      "image_sha256": "86FDCB388FFE46E2E2428368F51BE4FE722749A5A7B389E1DDCF09DFB1097789",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-airport-overview.log",
+      "runtime_log_sha256": "4BA920E76D5185694AF136DFF68F1C1A1FE6FF0BA5D3B98B211E54A797F9F41F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-apron-operation.png",
+      "image_sha256": "6228D866FE5EE1B6D149E4EBB54E97756C433167943DBA50806F4959038176E0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-apron-operation.log",
+      "runtime_log_sha256": "8719F69C7A0A4189B91E0EEBB88B99AEAF2952E29DB035615E4E3147543A8E25",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-active-aircraft-service.png",
+      "image_sha256": "21FEED4169EB3CF76705668F7170A774E222BA42A83557A3CD8E632440AB6C13",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "C64B1A87998E1C468FCFD015864FD121A7C1AC81DD5EB4511EC47F78ED9454D9",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.8,
+        70.2,
+        70.5,
+        70.6,
+        70.5,
+        70.5,
+        70.6,
+        70.7,
+        70.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-taxi-operation.png",
+      "image_sha256": "B29C76D89461C066E76AFFF9B9C2AC5514CE2CBA081CF009A5874732E29A57D0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-taxi-operation.log",
+      "runtime_log_sha256": "11D9C91F9DCDF6DEE3CF3F6E7CAB7352D291159BC3FB2C3FAB3263E3E9111B3B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.2,
+        66.6,
+        68.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-runway-environment.png",
+      "image_sha256": "AF895BF135CB86D230651BF50376E70C70FF4DB8F948B4E5C6EB52DFAFAFB0DC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-runway-environment.log",
+      "runtime_log_sha256": "5D218A86C32015AEE9C1D38B30ACD62AA4E7BE038DE4C7795FEF2C791A17EF9C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.2,
+        63.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-low-angle-aircraft.png",
+      "image_sha256": "A088B51F275B32990A86788DF1575E776623A564B61808EC24424B11C6A56007",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "A2770562CB6A3D3428A9188643590C665E2034DCF0A3B4968B2A65AB5BEBCC96",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-gse-focused.png",
+      "image_sha256": "7366446EB875FB95B5BE12CFEF6F029FE9D639BF4D38BD81F751439ABA689317",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-gse-focused.log",
+      "runtime_log_sha256": "494E6CF84A9CD0ACB372A6ACCFDE88A8F4ABC5CA67639FF47627199A58AA42D2",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "C25765C59BF5FDDD040F167B3F26DDCF259EA0E9512CA029EAA2EDB33F535AFE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "5A29DB3243185637810BDE2C4D35DEA6CFA8B6BFCE9462D0811798E9FCC76117",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "9BAF1A327482465B4A8BE34F4BC76DFD19B7CE58418E38C5EF9619ABC0C27BCB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "44A73C75B1D2BE42D931C81AE8E796CEF71CD3D196D20CB45F9406C02408542D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-cinematic-hero.png",
+      "image_sha256": "B8CFF00FF7C3700BCAFA3260FFA8AA939C09DBA995388323DE63696ABD6FB28B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "689480E9C185D043A255C1B3DA7EC823A1364B0C4805C7BE374B9FC50F25E0F7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-debug-mode-proof.png",
+      "image_sha256": "F455A75759BC4BAB128A99680B7D6EA77D56774D699A60DBC9857F22BF4E30BC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "B16CDED544023DE19ED41EA398FFE47A47B5A6DF51D28DA57F3A20DAFD3B8635",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-presentation-mode-proof.png",
+      "image_sha256": "9659D99BD182FD79EA476D8FA534CF698F66821066E01E9C0DA19CEDF8D16A65",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "F9744DED5C1730B1027AF48D629EBAC1208B5BABDF321ADC744792B357D077F5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "9d148716f5594abf86646367c6f8965cdd8a7cb9",
+    "image": "evidence/goal53/after/goal53-articulated-baggage-trail-20261119-warmed30-airport-overview.png",
+    "image_sha256": "AE1CD187A129B66AD2FB6E39723B24DCE5725EB94744F0E1FE10D4E63565B9FA",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "E244C4D44ADF064E1704DB90CF73630A9F99F30B18790F5730498BA2BCD688EA",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      77.0,
+      77.9,
+      78.0,
+      78.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "visual_assessment": "Fresh runtime review: fixed Overview remains sparse and pavement remains a broad uniform sheet. Equipment Yard shows detailed but still stylized GSE occupying a small area of empty apron. The vehicle-2 captures at simulator times 86, 101, and 130 seconds show depot departure, travel, and arrival; these do not clearly expose a turning segment, so articulation is implemented but a visual turn pass is not claimed."
+}
