@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "b84ebd417700c03e1397030e0943240df8cc1643c9e8252fde0744f9b300c02e",
+  "generator_sha256": "cab234ce3c8f2a90d5f0ebeccf5e70162d29afe3114e4a7a5141aadbb0117718",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -29,6 +29,11 @@
       "title": "AES-GSE TLD NBL belt loader",
       "url": "https://www.aes-gse.com/our-services/gse-fleet/nbl-11/",
       "use": "Belt-loader equipment configuration and safety details."
+    },
+    {
+      "title": "Aircraft refueller equipment layouts and 10,000-gallon tanker reference",
+      "url": "https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience",
+      "use": "Tank/chassis proportions, multiple axles, raised service deck, hose and refuelling-equipment placement. No model, image, brand, or trade dress copied."
     }
   ],
   "assets": [
@@ -109,6 +114,14 @@
       "file": "SM_RampLabPushbackTractor.fbx",
       "bytes": 2591868,
       "sha256": "fde72b5c01445fc5a857ad9abe096a58d13c03435906bd80b92e33fc12575c12",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabFuelServiceTruck",
+      "file": "SM_RampLabFuelServiceTruck.fbx",
+      "bytes": 3635532,
+      "sha256": "0e6feaf9213732470744ec5b37c6fc9882004840436bf209b6a4b8325d06cf8e",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     }

@@ -408,6 +408,114 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     return created
 
 
+def build_fuel_truck():
+    """Create an original mid-capacity aircraft refueller with real GSE cues."""
+    existing_objects = set(bpy.data.objects)
+    made = []
+    add = lambda obj: made.append(obj) or obj
+
+    # Six-wheel rigid chassis: +X forward, grounded at z=0.
+    add(box("Refueller ladder-frame chassis", (-.15, 0, .78), (7.35, 1.04, .26), M["darkmetal"], .06))
+    add(box("Forward cab chassis crossmember", (2.52, 0, .67), (1.02, 1.30, .18), M["darkmetal"], .045))
+    for x in (-2.75, -1.45, 2.45):
+        radius = .53 if x < 0 else .57
+        z = radius
+        for side in (-1, 1):
+            y = side * .78
+            tire("Aircraft refueller road tire", x, y, z, radius, .30)
+            wheel_arch("Aircraft refueller pressed fender", x, y, z, radius, .22, M["paint_white"])
+        cyl("Refueller axle", (x, 0, z), .14, 1.48, M["darkmetal"], "Y", 24, .02)
+        add(box("Axle suspension leaf pack", (x, 0, z-.25), (.92, 1.15, .13), M["metal"], .025))
+
+    # Tank shell: ~5.6 m long, 1.72 m diameter, with rounded formed end caps.
+    tank_center_x, tank_center_z, tank_radius = -.92, 1.77, .82
+    cyl("Aluminium aircraft fuel tank shell", (tank_center_x, 0, tank_center_z),
+        tank_radius, 5.25, M["paint_white"], "X", 64, .025)
+    for end in (-1, 1):
+        sphere("Fuel tank spun end cap", (tank_center_x + end*2.60, 0, tank_center_z),
+               (.30, tank_radius, tank_radius), M["paint_white"])
+    for x in (-2.42, -1.85, -.10, .50):
+        cyl("Tank circumferential retaining band", (x, 0, tank_center_z),
+            tank_radius+.012, .045, M["metal"], "X", 64, .008)
+    add(box("Tank lower saddle cradle", (tank_center_x, 0, .98), (4.60, 1.18, .20), M["darkmetal"], .045))
+    add(box("Tank side safety stripe left", (tank_center_x, -.828, 1.84), (4.72, .018, .11), M["paint_blue"], .012))
+    add(box("Tank side safety stripe right", (tank_center_x, .828, 1.84), (4.72, .018, .11), M["paint_blue"], .012))
+    add(raised_text("Generic aircraft fuel service stencil", "AIRFIELD FUEL",
+                    (-1.10, -.842, 2.12), .18, M["darkmetal"], -1))
+    add(raised_text("Generic tanker fleet stencil", "RAMP OPS 08",
+                    (-1.10, .842, 2.12), .16, M["darkmetal"], 1))
+
+    # Cab and bonnet are distinct formed panels ahead of the tank.
+    add(box("Refueller cab lower shell", (2.20, 0, 1.38), (1.52, 1.54, 1.05), M["paint_white"], .13))
+    add(profile_prism("Refueller cab formed upper shell", [
+        (1.42,1.80),(1.58,2.55),(1.82,2.86),(2.55,2.86),(2.86,2.55),(2.96,1.80)],
+        0, 1.48, M["paint_white"], .04))
+    add(profile_prism("Refueller sloped bonnet", [
+        (2.86,1.28),(2.98,1.65),(3.20,1.77),(3.96,1.77),(4.15,1.55),(4.15,1.28)],
+        0, 1.50, M["paint_white"], .04))
+    # Windscreen, side glass, seals, door hardware and mirrors.
+    add(profile_prism("Refueller laminated front windscreen", [
+        (2.88,1.90),(2.77,2.54),(2.52,2.73),(2.14,2.73),(2.14,1.90)],
+        0, 1.25, M["glass"], .012))
+    for side in (-1, 1):
+        y = side*.765
+        add(profile_prism("Refueller cab side glazing", [
+            (1.76,1.91),(1.88,2.68),(2.47,2.68),(2.51,1.91)], y, .024, M["glass"], .01))
+        beam("Refueller mirror arm", (2.60, side*.72, 2.18), (2.77, side*1.02, 2.26), .024, M["metal"])
+        add(box("Refueller mirror housing", (2.77, side*1.04, 2.27), (.16,.08,.25), M["darkmetal"], .025))
+        add(box("Refueller cab door", (1.91, side*.783, 1.43), (.53,.027,.70), M["paint_white"], .035))
+        add(box("Refueller door pull", (2.06, side*.807, 1.55), (.10,.018,.025), M["darkmetal"], .007))
+        add(box("Refueller side indicator", (2.85, side*.79, 1.52), (.14,.02,.07), M["light"], .012))
+        add(box("Refueller lower reflective tape", (-.95, side*.846, 1.12), (3.80,.018,.09), M["white"], .012))
+        add(box("Refueller side step", (2.10, side*.91, .75), (.92,.35,.09), M["metal"], .025))
+        for i in range(6):
+            add(box("Refueller step anti-slip rib", (1.72+i*.14, side*.91, .80), (.025,.26,.012), M["darkmetal"], .003))
+
+    # Front fascia, grille, lamps, bumper and rear underride protection.
+    add(box("Refueller radiator grille", (4.18,0,1.48), (.035,.86,.42), M["darkmetal"], .025))
+    for i in range(9):
+        add(box("Refueller grille louvre", (4.207, -.37+i*.092, 1.31), (.018,.018,.32), M["metal"], .004))
+    for side in (-1, 1):
+        add(box("Refueller headlamp housing", (4.18,side*.54,1.64), (.08,.29,.20), M["darkmetal"], .035))
+        add(box("Refueller LED headlamp lens", (4.225,side*.54,1.64), (.03,.22,.13), M["light"], .03))
+        add(box("Refueller rear lamp", (-3.86,side*.52,1.03), (.10,.18,.25), M["red"], .025))
+    add(box("Refueller front bumper", (4.26,0,.96), (.27,1.92,.22), M["metal"], .06))
+    add(box("Refueller rear underride guard", (-3.94,0,.77), (.18,1.86,.19), M["metal"], .04))
+
+    # Aviation refuelling system: raised service deck, reel, filter vessel,
+    # meter/pump cabinet, bonding reels, pipework and hose/nozzle assembly.
+    add(box("Refueller rear service deck", (-3.13,0,2.70), (.98,1.48,.12), M["metal"], .04))
+    for side in (-1,1):
+        y=side*.68
+        beam("Service deck guardrail stanchion",(-3.48,y,2.73),(-3.48,y,3.15),.022,M["metal"])
+        beam("Service deck guardrail stanchion",(-2.82,y,2.73),(-2.82,y,3.15),.022,M["metal"])
+        beam("Service deck guardrail upper rail",(-3.48,y,3.15),(-2.82,y,3.15),.022,M["metal"])
+        beam("Service deck guardrail mid rail",(-3.48,y,2.94),(-2.82,y,2.94),.016,M["metal"])
+    add(box("Fuel filter vessel", (-3.30,-.35,2.18), (.52,.39,.72), M["metal"], .09))
+    add(box("Meter pump cabinet", (-2.70,-.39,2.20), (.50,.42,.63), M["paint_blue"], .055))
+    add(box("Flow meter screen", (-2.66,-.612,2.31), (.23,.018,.12), M["glass"], .014))
+    for side in (-1,1):
+        y=side*.52
+        cyl("Fuel hose reel drum", (-3.52,y,2.20), .28,.12,M["metal"],"Y",32,.012)
+        torus("Fuel hose coiled outer turn",(-3.52,y-side*.075,2.20),.225,.035,M["darkmetal"])
+        beam("Fuel delivery pipe",(-3.24,y,2.24),(-2.80,y,2.24),.045,M["metal"])
+        beam("Fuel hose drop",(-3.52,y,2.04),(-3.30,y,1.40),.035,M["darkmetal"])
+    # Top access ladder, manway and vent fittings are visible from overview.
+    cyl("Tank manway base", (-.85,0,2.61), .24,.10,M["metal"],"Z",40,.018)
+    cyl("Tank vent cap", (-.85,0,2.78), .12,.18,M["darkmetal"],"Z",28,.012)
+    for side in (-1,1):
+        beam("Tank access ladder rail",(-2.75,side*.66,1.12),(-2.98,side*.66,2.92),.026,M["metal"])
+    for i in range(8):
+        z=1.30+i*.20
+        beam("Tank access ladder rung",(-2.77,-.70,z),(-2.94,.70,z),.018,M["metal"])
+    # Contrasting, generic aviation hazard panels and inspection labels.
+    for side in (-1,1):
+        add(box("Aviation fuel hazard placard",(-2.82,side*.84,1.95),(.42,.025,.34),M["paint_red"],.025))
+        add(box("Fuel placard reflective inset",(-2.82,side*.858,1.95),(.28,.012,.20),M["white"],.01))
+    # Helper objects (including mesh-converted text) must all be exported.
+    return [obj for obj in bpy.data.objects if obj not in existing_objects]
+
+
 def build_cart(index=1):
     existing_objects = set(bpy.data.objects)
     made=[]; add=lambda obj: made.append(obj) or obj
@@ -688,6 +796,10 @@ elif rebuild_only == "loader":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     loader=build_loader()
     merge_export("SM_RampLabBeltLoader",loader,OUT/"SM_RampLabBeltLoader.fbx")
+elif rebuild_only == "fuel-truck":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    merge_export("SM_RampLabFuelServiceTruck",build_fuel_truck(),
+                 OUT/"SM_RampLabFuelServiceTruck.fbx")
 elif rebuild_only == "pushback":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor_objects=build_tractor("SM_RampLabPushbackTractor",scale=1.0,color="paint_dark")
@@ -706,6 +818,9 @@ elif os.environ.get("GOAL53_REUSE_ORIGINAL_GSE") != "1":
         merge_export(name,cart,OUT/(name+".fbx"),scale=(1.70,.96,1.30))
     loader=build_loader()
     merge_export("SM_RampLabBeltLoader",loader,OUT/"SM_RampLabBeltLoader.fbx")
+    fuel_truck=build_fuel_truck()
+    merge_export("SM_RampLabFuelServiceTruck",fuel_truck,
+                 OUT/"SM_RampLabFuelServiceTruck.fbx")
     # The pushback variant is heavier and taller, with its own fleet color.
     # Scale the assembled vehicle as one mesh. Scaling independent components
     # before joining displaced rotated details such as axles, mirror arms, and
@@ -717,25 +832,27 @@ else:
     expected=("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
               "SM_RampLabBaggageTractor_Variant1", "SM_RampLabBaggageTractor_Variant2",
               "SM_RampLabBaggageTractor_Variant3",
-              "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")
+              "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor",
+              "SM_RampLabFuelServiceTruck")
     missing=[name for name in expected if not (OUT/(name+".fbx")).is_file()]
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback"):
+if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
                                ("SM_RampLabPushbackTractor.fbx",(-4.0,1.5,0)),
-                               ("SM_RampLabBeltLoader.fbx",(8.0,1.5,0))):
+                               ("SM_RampLabBeltLoader.fbx",(8.0,1.5,0)),
+                               ("SM_RampLabFuelServiceTruck.fbx",(-10.0,2.0,0))):
         bpy.ops.import_scene.fbx(filepath=str(OUT/filename), use_image_search=False)
         imported=list(bpy.context.selected_objects)
         for obj in imported:
             obj.location += Vector(location)
             review.append(obj)
     create_preview(review)
-print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback") else "unchanged"})
+print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":11,
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
@@ -743,7 +860,8 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
              "SM_RampLabBaggageTractor_Variant3",
              "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
              "SM_RampLabBaggageTrailer_Variant3",
-             "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor"):
+             "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor",
+             "SM_RampLabFuelServiceTruck"):
     path=OUT/(name+".fbx")
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     models.append({"asset":name,"file":path.name,"bytes":path.stat().st_size,"sha256":digest,
@@ -760,5 +878,6 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
       {"title":"SPS BW-06 baggage cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf","use":"Cart/trailer proportions, tow-bar and conspicuity details."},
       {"title":"SPS BW-05 baggage cargo cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf","use":"Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."},
       {"title":"TLD JET-16 baggage tractor","url":"https://www.tld-group.com/products/baggage-tractors/jet-16/","use":"Official product photographs and broad tractor form/proportion cues; no visual material copied."},
-      {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."}
+      {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."},
+      {"title":"Aircraft refueller equipment layouts and 10,000-gallon tanker reference","url":"https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience","use":"Tank/chassis proportions, multiple axles, raised service deck, hose and refuelling-equipment placement. No model, image, brand, or trade dress copied."}
     ],"assets":models},indent=2)+"\n",encoding="utf-8")

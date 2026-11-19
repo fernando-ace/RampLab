@@ -148,7 +148,7 @@ ARampLabWorldActor::ARampLabWorldActor()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryForest(
         TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Forest.M_AmvlabA320Livery_Forest"));
     AircraftLiveryForestMaterial = AircraftLiveryForest.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck.SM_GPL3VolvoFuelTruck"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;

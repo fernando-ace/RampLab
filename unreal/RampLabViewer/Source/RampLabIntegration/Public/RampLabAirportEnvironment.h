@@ -86,6 +86,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTrailerVariant3Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBeltLoaderMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabPushbackTractorMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> RampLabFuelServiceTruckMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Cc0BulkFuelStoreMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> PavementMaterial;

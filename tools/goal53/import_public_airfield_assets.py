@@ -49,6 +49,7 @@ items=[
  ('SM_RampLabBaggageTrailer_Variant3','SM_RampLabBaggageTrailer_Variant3','/Game/Goal53/GSE'),
  ('SM_RampLabBeltLoader','SM_RampLabBeltLoader','/Game/Goal53/GSE'),
  ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
+ ('SM_RampLabFuelServiceTruck','SM_RampLabFuelServiceTruck','/Game/Goal53/GSE'),
  ('gse-depot-canopy','SM_RampLabGseDepotCanopy','/Game/Goal53/Environment'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()

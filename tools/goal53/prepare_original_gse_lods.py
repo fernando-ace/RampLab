@@ -15,7 +15,8 @@ NAMES = ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
          "SM_RampLabBaggageTractor_Variant3",
          "SM_RampLabBaggageTrailer_Variant1", "SM_RampLabBaggageTrailer_Variant2",
          "SM_RampLabBaggageTrailer_Variant3",
-         "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor")
+         "SM_RampLabBeltLoader", "SM_RampLabPushbackTractor",
+         "SM_RampLabFuelServiceTruck")
 
 
 def create_lods(name):

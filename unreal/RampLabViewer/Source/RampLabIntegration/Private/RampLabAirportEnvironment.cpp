@@ -218,6 +218,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabPushbackTractor(
         TEXT("/Game/Goal53/GSE/SM_RampLabPushbackTractor.SM_RampLabPushbackTractor"));
     RampLabPushbackTractorMesh = RampLabPushbackTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabFuelServiceTruck(
+        TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
+    RampLabFuelServiceTruckMesh = RampLabFuelServiceTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
         TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
     Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
@@ -1453,6 +1456,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 AddStaticAsset(TEXT("DemoCC0BulkFuelStore"), Cc0BulkFuelStoreMesh,
                                     FVector((Center.X + (Store - 1) * 15.0) * 100.0,
                                         -FuelFarmCenterY * 100.0, 120.0), FVector::OneVector);
+                            if (RampLabFuelServiceTruckMesh != nullptr) {
+                                AddStaticAsset(TEXT("DemoRampLabParkedFuelServiceTruck"),
+                                    RampLabFuelServiceTruckMesh,
+                                    FVector((Center.X + 25.0) * 100.0,
+                                        -(FuelFarmCenterY - 18.0) * 100.0, 157.0),
+                                    FVector::OneVector, 180.0f);
+                            }
                             const FVector2D BermCenter(Center.X, FuelFarmCenterY);
                             AddBox(TEXT("DemoFuelFarmBermWest"),
                                 FVector((BermCenter.X - 25.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
@@ -2051,7 +2061,8 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     if (Name.StartsWith(TEXT("DemoRampLabParkedBaggageTractor"))
         || Name.StartsWith(TEXT("DemoRampLabParkedBaggageTrailer"))
         || Name.StartsWith(TEXT("DemoRampLabParkedPushbackTractor"))
-        || Name.StartsWith(TEXT("DemoRampLabParkedBeltLoader")))
+        || Name.StartsWith(TEXT("DemoRampLabParkedBeltLoader"))
+        || Name.StartsWith(TEXT("DemoRampLabParkedFuelServiceTruck")))
         Mesh->SetForcedLodModel(1);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);

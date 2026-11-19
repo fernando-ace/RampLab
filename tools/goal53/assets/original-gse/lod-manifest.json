@@ -251,6 +251,31 @@
           "vertices": 6783
         }
       ]
+    },
+    {
+      "asset": "SM_RampLabFuelServiceTruck",
+      "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabFuelServiceTruck.fbx",
+      "bytes": 5874316,
+      "sha256": "01f5ec4c5e38b92da381bf51bdc1be05b46677e9f746996f13ea89361671cfbb",
+      "lods": [
+        {
+          "lod": 0,
+          "polygons": 67689,
+          "vertices": 69454
+        },
+        {
+          "lod": 1,
+          "target_triangle_ratio": 0.32,
+          "polygons": 24946,
+          "vertices": 23546
+        },
+        {
+          "lod": 2,
+          "target_triangle_ratio": 0.1,
+          "polygons": 8268,
+          "vertices": 8229
+        }
+      ]
     }
   ]
 }
