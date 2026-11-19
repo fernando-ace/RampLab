@@ -17,6 +17,14 @@ CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
 FOLLOW_VEHICLE_ID = os.environ.get("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID", "").strip()
 if FOLLOW_VEHICLE_ID and not FOLLOW_VEHICLE_ID.isdecimal():
     raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID must be an unsigned decimal ID")
+FOLLOW_VEHICLE_DISTANCE_CM = os.environ.get("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM", "").strip()
+if FOLLOW_VEHICLE_DISTANCE_CM:
+    try:
+        follow_distance = float(FOLLOW_VEHICLE_DISTANCE_CM)
+    except ValueError as error:
+        raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be numeric") from error
+    if not 1500.0 <= follow_distance <= 260000.0:
+        raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be between 1500 and 260000")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
@@ -59,12 +67,15 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
         cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
         follow_arg=f' -RampLabFollowVehicleId={FOLLOW_VEHICLE_ID}' if FOLLOW_VEHICLE_ID else ""
+        follow_distance_arg=(f' -RampLabFollowVehicleDistanceCm={FOLLOW_VEHICLE_DISTANCE_CM}'
+                             if FOLLOW_VEHICLE_DISTANCE_CM else "")
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
              f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
              f'{" -RampLabDebug" if debug else ""}'
              f'{follow_arg}'
+             f'{follow_distance_arg}'
              f'{cvar_arg}')
         proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
         try:

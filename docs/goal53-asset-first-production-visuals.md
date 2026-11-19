@@ -1933,3 +1933,20 @@ Direct same-camera inspection shows a slight softening of fine apron grain. In a
 | Airport-wide, production GSE, and three-view portfolio visual quality | FAIL | Packaged Overview, Apron, Equipment Yard, and Cinematic captures; scene remains sparse and apron remains visually uniform |
 | Simulator authority, safety, camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Material-only scene change; package index; existing 232/232 simulator regression |
 | Goal 53 complete / human asset action required | NO / NO | Original visual gate remains unmet; autonomous work continues |
+
+### Continuation — packaged trailer articulation telemetry and follow-distance capture — 2026-11-19
+
+The snapshot-path trailer adapter now emits a throttled viewer diagnostic when a trailer’s sampled path tangent differs from its tractor heading by at least 2 degrees. The log is keyed by simulator vehicle ID and cart index and reports simulation time and angular difference; it does not feed back into the simulator or alter movement. The capture helper also accepts optional, bounded follow-camera distance for supplemental runtime views. Neither option changes any of the 12 fixed acceptance views.
+
+A fresh Cesium-enabled Win64 Development package was built and launched. Its unchanged 12-view suite captured live 1920×1200 simulator state. Fixed-view FPS ranged from 58.6 to 67.8; the unchanged 30-second warmed Overview measured 72.4–75.8 FPS; all sampled counts above 500 ms were zero. In the packaged real-time baggage follow capture, vehicle 2’s first trailer differed from the tractor heading by 33.11 degrees at simulation second 114. The runtime image provides the follow view; the angular log is the direct evidence of articulation. The complete package hashes, screenshots/log hashes, and performance samples are indexed at `evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-full-capture-index.json`. The protected shared runtime manifest remains byte-for-byte unchanged (SHA-256 `A1EC281826A1DCBC678C138DB67B8829D2838551939818762844856E90C4831B`).
+
+Visual review of the packaged Overview still shows a mostly empty apron and broad uniform pavement. The Equipment Yard shows more articulated equipment, but the GSE remains stylized and undersized in the composition. The airport-wide, production-GSE, and three-view portfolio gates therefore remain failed. This milestone verifies viewer-side trailer articulation and performance under the original thresholds; it does not lower or reinterpret any visual gate. The simulator remains authoritative, KAUO remains `DATA_BLOCKED`, and no paid service, purchase, account action, or user-installed asset was used.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Snapshot-driven trailer turn articulation | PASS as a viewer integration behavior | Packaged log: 33.11° at vehicle 2/cart 0/simulation 114; supplemental follow image |
+| Cesium-enabled package and unchanged 12 fixed 1920×1200 live-state views | PASS | Build log and full-capture index |
+| Fixed/warmed FPS ≥45; no sampled frame >500 ms | PASS | Fixed 58.6–67.8 FPS; warmed 72.4–75.8 FPS; zero over-500 ms samples |
+| Airport-wide composition, production GSE, three-view portfolio | FAIL | Direct packaged Overview, Equipment Yard, Apron, and Cinematic review |
+| Simulator authority, safety behavior, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only adapter/diagnostic; no simulator or scenario edits |
+| Goal 53 complete | NO | Original visual acceptance criteria remain unmet |

@@ -655,6 +655,7 @@ void ARampLabWorldActor::ClearTopology()
     VehicleAccessoryActors.Empty();
     VehicleCartActors.Empty();
     BaggageVehicleTrails.Empty();
+    BaggageVehicleArticulationLogSeconds.Empty();
     VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
@@ -1058,6 +1059,18 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 if (!bHasTrailPose) {
                     CartPathPosition = RenderPosition + Smooth.RotateVector(
                         FVector(-DistanceBehindCm, 0.0f, 0.0f));
+                }
+                const float ArticulationDegrees = FMath::Abs(
+                    FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
+                if (bHasTrailPose && ArticulationDegrees >= 2.0f) {
+                    double& LastReportSeconds = BaggageVehicleArticulationLogSeconds.FindOrAdd(Vehicle.id.value());
+                    if (RuntimeWallSeconds - LastReportSeconds >= 1.0) {
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Goal53 baggage trailer articulation: vehicle_id=%u cart_index=%d sim_seconds=%.2f heading_delta_degrees=%.2f"),
+                            Vehicle.id.value(), CartIndex,
+                            static_cast<double>(Snapshot.simulation_time.count()), ArticulationDegrees);
+                        LastReportSeconds = RuntimeWallSeconds;
+                    }
                 }
                 CartPathPosition.Z += -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f;
                 Cart->SetActorLocation(CartPathPosition);
