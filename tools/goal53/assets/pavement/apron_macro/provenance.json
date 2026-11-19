@@ -1,15 +1,15 @@
 {
   "generator": "tools/goal53/generate_apron_macro_texture.py",
   "pillow_version": "12.2.0",
-  "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with low-contrast wrapped wear patches",
+  "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with broad wrapped wear patches",
   "seed": 530116,
   "dimensions_px": [
     256,
     256
   ],
-  "physical_tile_size_m": 520,
+  "physical_tile_size_m": 2048,
   "wear_patch_count": 7,
-  "color_space": "linear grayscale modulation",
+  "color_space": "linear grayscale modulation; Unreal material amplitude 0.55",
   "license": "Original project-authored texture; no third-party image or texture source",
   "sha256": "95324F16BDA0F85F153D5BA21D9CEB0DCA6BF84A5DDE995A424FCD95C4061580"
 }

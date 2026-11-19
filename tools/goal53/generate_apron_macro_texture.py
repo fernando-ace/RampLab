@@ -28,10 +28,9 @@ def periodic_noise(grid: int, seed: int) -> Image.Image:
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    # Keep the base texture at airport scale. The prior 23/47-cell bands
-    # introduced 2–5 m stipple that read as a tiled checker from the camera.
-    # Doubling map resolution and grid frequencies preserves the material's
-    # established physical noise wavelength while allowing a 520 m world tile.
+    # Use broad, low-frequency variation over a 2,048 m world tile. Smaller
+    # repeating tiles were too subtle at restrained strength and showed their
+    # repetition when the material blend was increased.
     fields = [periodic_noise(grid, SEED + index * 101) for index, grid in enumerate((10, 22))]
     weights = (0.58, 0.42)
     field_pixels = [list(field.get_flattened_data()) for field in fields]
@@ -43,8 +42,7 @@ def main() -> None:
         result.append(max(0, min(255, round(value))))
     texture = Image.new("L", (SIZE, SIZE))
     texture.putdata(result)
-    # The macro must stay below the camera's visible spatial frequency. At a
-    # 260 m tile, blur pixel-scale detail into broad pavement mottling.
+    # Blend low-frequency fields into large, soft pavement mottling.
     texture = texture.filter(ImageFilter.GaussianBlur(3.0))
 
     # Broad, low contrast wear patches use wrapped distance so seams remain clean.
@@ -80,12 +78,12 @@ def main() -> None:
     manifest = {
         "generator": "tools/goal53/generate_apron_macro_texture.py",
         "pillow_version": PILLOW_VERSION,
-        "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with low-contrast wrapped wear patches",
+        "generator_algorithm": "Seeded, periodic multi-scale Pillow noise with broad wrapped wear patches",
         "seed": SEED,
         "dimensions_px": [SIZE, SIZE],
-        "physical_tile_size_m": 520,
+        "physical_tile_size_m": 2048,
         "wear_patch_count": len(patches),
-        "color_space": "linear grayscale modulation",
+        "color_space": "linear grayscale modulation; Unreal material amplitude 0.55",
         "license": "Original project-authored texture; no third-party image or texture source",
         "sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest().upper(),
     }
