@@ -1,0 +1,56 @@
+{
+  "source_commit": "aca4320ad3b30344ea7e250fa23bd567048b5fe6",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-tractor-glass-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-glass-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366542336,
+      "sha256": "75FA2187DCE8EBA25BBDCB1E298F10784037C001F02EE37297019F76F0ADBA5F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-glass-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "A2A08EF8A2506C514F04158942F1B168AC5D5983DA58ACAB3B5208515CFFFF6E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-glass-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 199335536,
+      "sha256": "132968C2B650EBEEB0C0936F94B76F11AC59165629881A006A96129AF4FD2F23"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tractor-glass-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 190787,
+      "sha256": "6EF873FD93E70998AF898FB3143DF8E7822DB474F8FD0B21AE191C41A98DD712"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-tractor-glass-package-20261119.log",
+    "sha256": "9D4EEBD0C5BDDBCD1C6F4D309E84A33A5C2A4A8AD16B01A96E9A87226E8CC19D"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "aca4320ad3b30344ea7e250fa23bd567048b5fe6",
+    "image": "evidence/goal53/after/goal53-tractor-glass-20261119-equipment-detail.png",
+    "image_sha256": "AA73458C43DC9F5EE4DA6886308AF4720AE0AC9FF242CB0875CD1D3FE6C9F0B5",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tractor-glass-20261119-equipment-detail.log",
+    "runtime_log_sha256": "E6B15E9EF9E8E6D3891EF30A3E56C11BD4D763EF872B398C40AF066182BB94F2",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      73.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

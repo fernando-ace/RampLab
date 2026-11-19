@@ -30,7 +30,9 @@ PALETTE = {
     "gse_aviation_white_enamel": ((0.76, 0.74, 0.68), 0.25, 0.34),
     "gse_safety_red_enamel": ((0.62, 0.055, 0.022), 0.28, 0.34),
     "gse_molded_tire_rubber": ((0.022, 0.027, 0.029), 0.02, 0.86),
-    "gse_smoked_laminated_glass": ((0.035, 0.105, 0.125), 0.48, 0.20),
+    # Readable dielectric glazing under the synthetic airport's restrained
+    # reflection environment; avoid the near-black metallic cab treatment.
+    "gse_smoked_laminated_glass": ((0.12, 0.23, 0.27), 0.03, 0.16),
     "gse_brushed_galvanized_steel": ((0.39, 0.43, 0.44), 0.72, 0.31),
     "gse_chassis_graphite": ((0.075, 0.09, 0.092), 0.55, 0.43),
     "gse_wheel_alloy": ((0.53, 0.56, 0.55), 0.78, 0.25),

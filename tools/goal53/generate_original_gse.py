@@ -38,7 +38,10 @@ M = {
     "paint_white": material("GSE | aviation white enamel", (.76, .74, .68), .25, .34),
     "paint_red": material("GSE | safety red enamel", (.62, .055, .022), .28, .34),
     "rubber": material("GSE | molded tire rubber", (.022, .027, .029), .02, .86),
-    "glass": material("GSE | smoked laminated glass", (.035, .105, .125), .48, .2),
+    # Keep the glazed cab readable in the low-reflection synthetic apron.
+    # Real automotive glass is dielectric; the former metallic, near-black
+    # tint made the cab render as a solid placeholder panel in packaged views.
+    "glass": material("GSE | smoked laminated glass", (.12, .23, .27), .03, .16),
     "metal": material("GSE | brushed galvanized steel", (.39, .43, .44), .72, .31),
     "darkmetal": material("GSE | chassis graphite", (.075, .09, .092), .55, .43),
     "rim": material("GSE | wheel alloy", (.53, .56, .55), .78, .25),

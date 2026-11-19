@@ -1,0 +1,42 @@
+{
+  "capture_index": "evidence/goal53/runtime/goal53-tractor-glass-full-capture-index-20261119.json",
+  "package_label": "goal53-tractor-glass-full",
+  "reviewed_views": [
+    "airport-overview",
+    "gse-focused",
+    "active-aircraft-service",
+    "cinematic-hero",
+    "equipment-detail"
+  ],
+  "review_method": "Direct inspection of fresh packaged Win64 runtime screenshots.",
+  "findings": {
+    "dielectric_glazing_reads_lighter_than_previous_package": true,
+    "vehicle_silhouette_still_angular_and_stylized": true,
+    "equipment_yard_large_unoccupied_pavement": true,
+    "airport_overview_sparse_apron_and_terrain": true,
+    "production_quality_gse_gate_passed": false,
+    "airport_wide_visual_gate_passed": false,
+    "three_view_portfolio_gate_passed": false,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "performance": {
+    "reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_live_simulation_state": true,
+    "reference_fps_min": 60.8,
+    "reference_fps_max": 71.8,
+    "warmed_overview_fps": [68.2, 67.6, 67.7, 67.8],
+    "sampled_frames_over_500ms": 0,
+    "existing_performance_gates_passed": true
+  },
+  "boundaries": {
+    "cesium_enabled": true,
+    "simulator_authority_changed": false,
+    "safety_checks_changed": false,
+    "fixed_camera_suite_changed": false,
+    "acceptance_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  }
+}

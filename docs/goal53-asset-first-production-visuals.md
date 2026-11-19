@@ -1829,3 +1829,21 @@ Packaged review confirms the canopy is visible in the fixed Equipment Yard image
 | Airport-wide, production GSE, and three-view portfolio visual quality | FAIL | Direct packaged Overview, Equipment Yard, Cinematic and Apron review; canopy remains localized and yard/apron sparse |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static dressing within synthetic footprint; full-capture index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous work remains available |
+
+### Continuation — baggage tractor dielectric glazing refinement — 2026-11-19
+
+The packaged tractor detail still read as a solid dark block because the project-owned laminated-glass finish was nearly black and metallic. I updated the original Blender material and the Unreal material-instance source to a lighter blue-gray dielectric finish (metallic 0.03, roughness 0.16), re-exported the four tractor meshes and three LODs, and statically reimported the variants with their nine existing PBR slots and LODs. The model envelope, origin, hitch interfaces, simulator transforms, and authority were unchanged. The protected Blender preview retained its recorded hash.
+
+A fresh Cesium-enabled Win64 Development package built successfully and captured all 12 unchanged reference views plus warmed Overview at 1920×1200 with live simulator state. Reference FPS was 60.8–71.8; warmed Overview samples were 68.2, 67.6, 67.7, and 67.8; no sampled frame exceeded 500 ms. The package hashes, logs, image hashes, and measurements are indexed at `evidence/goal53/runtime/goal53-tractor-glass-full-capture-index-20261119.json`. The protected runtime manifest and Overview camera source were restored after capture.
+
+The packaged Equipment Yard and supplemental Equipment Detail views show the windshield as a blue-gray pane instead of near-black, but this only improves material readability. The vehicle silhouette remains angular and stylized, the yard retains a broad empty concrete field, and the airport Overview remains sparse. Therefore the production-GSE, airport-wide, and three-view portfolio visual gates still fail. No simulator source, safety rule, operational geometry, camera view, threshold, or KAUO status changed; no spending or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible original glass material and four tractor source/LOD exports | PASS as a focused refinement | `generate_original_gse.py`; `import_original_gse_pbr.py`; `update_original_gse_glazing_material.py`; provenance and LOD manifests |
+| Static FBX import, nine PBR slots, and three LODs per tractor | PASS | `goal53-tractor-glass-static-import-20261119.log` |
+| Cesium-enabled package and unchanged 12-view live-state suite | PASS for build/evidence acquisition | `goal53-tractor-glass-package-20261119.log`; full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; no sampled frame >500 ms | PASS in this run | 60.8–71.8 reference; 67.6–68.2 warmed; zero stalls |
+| Production GSE, airport-wide, and three-view portfolio visual gates | FAIL | Direct packaged Equipment Yard, Equipment Detail, Overview, Active Service and Cinematic review |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static source/material refinement only; capture index |
+| Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous source improvements remain available |
