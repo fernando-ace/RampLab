@@ -1,0 +1,34 @@
+{
+  "description": "Matched packaged-runtime baggage-cart side crop before and after the project-owned curtain palette update",
+  "roi_pixels_xyxy": [
+    1300,
+    500,
+    1800,
+    680
+  ],
+  "resolution": "1920x1200",
+  "before_image": {
+    "path": "evidence/goal53/after/goal53-gse-detail-v3-20261119-equipment-detail.png",
+    "sha256": "ECF2D9F7A7069F1E9D6D2A275F1119A37428BD562263FAE0B248013E0CA72E8E",
+    "mean_rgb": [
+      20.101,
+      31.102,
+      36.203
+    ]
+  },
+  "after_image": {
+    "path": "evidence/goal53/after/goal53-gse-curtain-detail-20261119-equipment-detail.png",
+    "sha256": "F130BA20FE4790D4F5A91F3BEA8CA092E3E49EDB06358AC41533DDED8C71759E",
+    "mean_rgb": [
+      26.647,
+      40.525,
+      48.748
+    ]
+  },
+  "mean_absolute_rgb_difference": [
+    6.733,
+    9.574,
+    12.678
+  ],
+  "scope_note": "The crop includes the baggage-cart curtain and fittings; the measured difference confirms a surface change and does not establish production-quality visual acceptance."
+}

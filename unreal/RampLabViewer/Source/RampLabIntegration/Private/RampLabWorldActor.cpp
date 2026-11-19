@@ -1350,7 +1350,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         if (Controller->IsInputKeyDown(EKeys::A)) CameraFocus -= Right * Move;
         if (Controller->IsInputKeyDown(EKeys::Q)) CameraYaw -= 35.0f * DeltaSeconds;
         if (Controller->IsInputKeyDown(EKeys::E)) CameraYaw += 35.0f * DeltaSeconds;
-        const float MinimumCameraDistance = FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
+        const float MinimumCameraDistance = AppliedCameraPreset == TEXT("Equipment Detail")
+            ? 1000.0f : FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
         CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
             MinimumCameraDistance, 260000.0f);
     }
@@ -1382,6 +1383,26 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
             }
         }
         CameraDistance = 4000.0f; CameraYaw = -35.0f; CameraPitch = -20.0f;
+    } else if (bDemoAirport && Preset == TEXT("Equipment Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MinY = Area->footprint.front().y_m;
+                double MaxY = MinY;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                    MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                // Frame the first statically staged tractor and the leading carts.
+                // The depot-derived camera is presentation-only; no sim entity is added.
+                CameraFocus = ToWorld({MinX + 10.0, MinY + 8.0}, 90.0f);
+            }
+        }
+        CameraDistance = 1200.0f; CameraYaw = 180.0f; CameraPitch = -7.0f;
+        CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
@@ -1469,6 +1490,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
+    if (Preset != TEXT("Equipment Detail")) CameraComponent->SetFieldOfView(48.0f);
     if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
         CameraDistance = FollowVehicleDistanceOverrideCm;
     UE_LOG(LogRampLab, Display,

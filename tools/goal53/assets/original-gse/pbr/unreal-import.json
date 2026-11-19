@@ -63,11 +63,11 @@
       "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer",
       "slots": [
         {
-          "source_material": "gse_chassis_graphite_001",
+          "source_material": "gse_chassis_graphite",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
         },
         {
-          "source_material": "gse_brushed_galvanized_steel_001",
+          "source_material": "gse_brushed_galvanized_steel",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
         },
         {
@@ -75,15 +75,15 @@
           "instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
         },
         {
-          "source_material": "gse_reflective_safety_tape_001",
+          "source_material": "gse_reflective_safety_tape",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
         },
         {
-          "source_material": "gse_tail_lamp_001",
+          "source_material": "gse_tail_lamp",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
         },
         {
-          "source_material": "gse_deep_amber_panels_001",
+          "source_material": "gse_deep_amber_panels",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
         },
         {
@@ -104,11 +104,11 @@
       "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1",
       "slots": [
         {
-          "source_material": "gse_chassis_graphite_002",
+          "source_material": "gse_chassis_graphite_001",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
         },
         {
-          "source_material": "gse_brushed_galvanized_steel_002",
+          "source_material": "gse_brushed_galvanized_steel_001",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
         },
         {
@@ -116,15 +116,15 @@
           "instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
         },
         {
-          "source_material": "gse_reflective_safety_tape_002",
+          "source_material": "gse_reflective_safety_tape_001",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
         },
         {
-          "source_material": "gse_tail_lamp_002",
+          "source_material": "gse_tail_lamp_001",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
         },
         {
-          "source_material": "gse_deep_amber_panels_002",
+          "source_material": "gse_deep_amber_panels_001",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
         },
         {
@@ -145,11 +145,11 @@
       "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2",
       "slots": [
         {
-          "source_material": "gse_chassis_graphite_003",
+          "source_material": "gse_chassis_graphite_002",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
         },
         {
-          "source_material": "gse_brushed_galvanized_steel_003",
+          "source_material": "gse_brushed_galvanized_steel_002",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
         },
         {
@@ -157,15 +157,15 @@
           "instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
         },
         {
-          "source_material": "gse_reflective_safety_tape_003",
+          "source_material": "gse_reflective_safety_tape_002",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
         },
         {
-          "source_material": "gse_tail_lamp_003",
+          "source_material": "gse_tail_lamp_002",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
         },
         {
-          "source_material": "gse_deep_amber_panels_003",
+          "source_material": "gse_deep_amber_panels_002",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
         },
         {
@@ -186,11 +186,11 @@
       "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3",
       "slots": [
         {
-          "source_material": "gse_chassis_graphite_004",
+          "source_material": "gse_chassis_graphite_003",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
         },
         {
-          "source_material": "gse_brushed_galvanized_steel_004",
+          "source_material": "gse_brushed_galvanized_steel_003",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
         },
         {
@@ -198,15 +198,15 @@
           "instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
         },
         {
-          "source_material": "gse_reflective_safety_tape_004",
+          "source_material": "gse_reflective_safety_tape_003",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
         },
         {
-          "source_material": "gse_tail_lamp_004",
+          "source_material": "gse_tail_lamp_003",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
         },
         {
-          "source_material": "gse_deep_amber_panels_004",
+          "source_material": "gse_deep_amber_panels_003",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
         },
         {
@@ -227,24 +227,36 @@
       "mesh": "/Game/Goal53/GSE/SM_RampLabBeltLoader",
       "slots": [
         {
-          "source_material": "gse_chassis_graphite_002",
+          "source_material": "gse_chassis_graphite",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
         },
         {
-          "source_material": "gse_safety_amber_enamel_001",
-          "instance": "/Game/Goal53/GSE/PBR/MI_gse_safety_amber_enamel.MI_gse_safety_amber_enamel"
+          "source_material": "gse_brushed_galvanized_steel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
         },
         {
           "source_material": "loader_reinforced_black_belt",
           "instance": "/Game/Goal53/GSE/PBR/MI_loader_reinforced_black_belt.MI_loader_reinforced_black_belt"
         },
         {
-          "source_material": "gse_brushed_galvanized_steel_002",
-          "instance": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+          "source_material": "gse_safety_amber_enamel",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_safety_amber_enamel.MI_gse_safety_amber_enamel"
         },
         {
-          "source_material": "gse_led_lens_001",
+          "source_material": "gse_deep_amber_panels",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "source_material": "gse_led_lens",
           "instance": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "source_material": "gse_tail_lamp",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "source_material": "gse_reflective_safety_tape",
+          "instance": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
         }
       ]
     },

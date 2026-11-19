@@ -43,7 +43,7 @@ M = {
     "red": material("GSE | tail lamp", (.62, .025, .015), .08, .24),
     "white": material("GSE | reflective safety tape", (.91, .83, .59), .1, .38),
     "seat": material("GSE | seat vinyl", (.07, .083, .078), .02, .72),
-    "curtain": material("Trailer | graphite weather curtain", (.13, .17, .17), .06, .77),
+    "curtain": material("Trailer | graphite weather curtain", (.24, .29, .30), .06, .80),
     "bag_blue": material("Baggage | navy textile", (.035, .12, .24), .01, .82),
     "bag_red": material("Baggage | oxblood textile", (.32, .055, .034), .01, .84),
     "bag_sand": material("Baggage | canvas", (.48, .35, .19), .01, .88),
