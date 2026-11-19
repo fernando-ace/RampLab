@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest same-source packaged control is indexed at `evidence/goal53/runtime/goal53-retained-recheck-full-capture-index-20261119.json`: the unchanged Overview measured 38.3 FPS and the warmed Overview measured 34.6–41.2 FPS, below the unchanged 45 FPS floor; sampled frames over 500 ms were zero. This was a two-view control, not a replacement for the full suite. The preceding HISM package run measured 31.7–43.0 reference and 37.0–41.3 warmed FPS, also failing. Because the same-source control also fell below 45, the HISM run does not establish that the component swap caused the current machine-wide shortfall; HISM was reverted in `feac365` because it produced no visual-gate improvement and no demonstrated warmed-view performance improvement. The most recent full retained-scene suite remains 44.8–50.2 reference (two samples below 45), warmed Overview 46.4–49.4, with zero sampled frames over 500 ms. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during that full replay. Earlier 56.7–65.9 FPS evidence is historical and does not override current results. The synthetic airport has 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Direct packaged review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is indexed at `evidence/goal53/runtime/goal53-apron-wide-macro-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live state; reference FPS is 51.7–64.0, warmed Overview 53.4–54.3, and no sampled frame exceeds 500 ms. The unchanged performance gates pass for this package. The airport-wide image remains visually dominated by broad smooth apron and the macro material iteration is too subtle to clear the visual acceptance gate. The earlier same-source two-view recheck measured 38.3 FPS reference and 34.6–41.2 warmed, while the HISM package measured 31.7–43.0 reference and 37.0–41.3 warmed; these runs show substantial run-to-run variation, so the HISM result alone does not establish its causal effect. HISM was reverted in `feac365` because it produced no visual-gate improvement. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during an earlier full replay. The synthetic airport retains 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. The airport-wide, production GSE, and three-view portfolio gates remain failed. Goal 53 is not complete.
 
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
@@ -1597,6 +1597,25 @@ The exact HISM package, per-view runtime logs, and build log are indexed at `evi
 | Disposition | REJECTED AND REVERTED | `2c4ff25`, revert `feac365`; original source restored |
 | Simulator authority, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Rendering-only test; no simulator/scenario or operational geometry edits |
 | Goal 53 complete | NO | Original acceptance gates remain unmet |
+
+### Continuation — wide-scale apron macro-material packaged comparison — 2026-11-19
+
+The full camera suite showed that the prior 520 m macro map at 0.12 amplitude did not make the large apron read as a continuous, varied airport surface. I retained Poly Haven's existing CC0 concrete micro maps at the tested 0.12 texture strength, then changed the original project-authored macro field to a 2,048 m world tile and 0.55 color amplitude. The material graph exposes tile scale and macro amplitude as scalar parameters. This stays within the existing material shader cost; no new external asset or API was used. Unreal imported the map, rebuilt the apron material, and compiled it successfully.
+
+A fresh Cesium-enabled Win64 Development package cooked all 768 packages and captured all 12 unchanged reference views at 1920×1200 with live simulator state. Reference FPS was 51.7–64.0; warmed Overview samples were 54.2, 53.4, 53.9, and 54.3; no sampled frame exceeded 500 ms. The unchanged performance gates pass for this suite. The indexed package log, per-view runtime logs, and screenshots are under `evidence/goal53/runtime/goal53-apron-wide-macro-full-capture-index-20261119.json` and adjacent `goal53-apron-wide-macro-20261119-*` files.
+
+Direct comparison of the packaged Overview and Apron captures against the retained-source baseline shows almost no perceptible change. The apron still reads as a broad, mostly smooth gray field, with the close view retaining fine repetitive concrete detail rather than readable broad wear. This 0.55 iteration is therefore insufficient for the visual gate; the result is a material/performance control, not an accepted visual improvement. A stronger, similarly broad macro amplitude is the next focused iteration. The gate thresholds, resolution, cameras, simulator authority, safety checks, airport geometry, KAUO `DATA_BLOCKED`, and zero-spend policy remain unchanged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible project-authored 2,048 m apron macro field and parameterized material | PASS | `generate_apron_macro_texture.py`; `create_apron_pbr_material.py`; provenance JSON |
+| Unreal material rebuild and CC0 surface maps | PASS | `goal53-apron-wide-macro-material-create-20261119.log`; Unreal commandlet exit 0 |
+| Fresh Win64 Development package with Cesium | PASS | `goal53-apron-wide-macro-package-20261119.log`; 768 packages cooked |
+| Twelve unchanged packaged views at 1920×1200 with live state | PASS for evidence acquisition | `goal53-apron-wide-macro-full-capture-index-20261119.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 51.7–64.0 reference; 53.4–54.3 warmed; zero stalls |
+| Airport-wide surface quality and three-view portfolio gates | FAIL | Direct Overview, Apron, Equipment Yard, and Cinematic review |
+| Simulator authority, safety, camera gates, KAUO, zero spend | PRESERVED | Viewer material only; `DATA_BLOCKED`; zero spend |
+| Goal 53 complete | NO | Original visual acceptance remains unmet |
 
 ### Same-source packaged performance control after HISM test — 2026-11-19
 
