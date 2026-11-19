@@ -417,12 +417,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
             // Concrete Floor 01's 2 m albedo repeats visibly in the close apron
-            // view. Keep only restrained micro detail; broad color breakup comes
-            // from the project-authored 2,048 m macro field in the parent. Its
-            // fine normal and roughness variation also tiled conspicuously.
+            // view. Keep only restrained albedo detail; broad color breakup comes
+            // from the project-authored 2,048 m macro field in the parent.
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.04f);
-            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.03f);
-            Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.04f);
+            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
+            Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
