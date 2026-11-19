@@ -771,15 +771,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
                     ++TreeCount;
                 };
-                // Keep the existing restrained tree budget inside the fixed
-                // Overview camera's visible landscape envelope. Placement is
+                // Give the fixed Overview camera a legible, irregular treeline
+                // around the fictional campus. Placement is
                 // still filtered against every simulator surface and support
                 // area, so these remain non-operational static dressing.
                 constexpr airside::Vec2 GroveCenters[] = {
                     {-540.0, -360.0}, {540.0, -360.0},
                     {-540.0, 360.0}, {540.0, 360.0}
                 };
-                for (uint32 TreeIndex = 0; TreeIndex < 450; ++TreeIndex) {
+                for (uint32 TreeIndex = 0; TreeIndex < 900; ++TreeIndex) {
                     const uint32 Seed = TreeIndex + 1;
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
