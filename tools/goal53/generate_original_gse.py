@@ -366,8 +366,10 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     add(box("Seat pedestal",(-.48,0,.99),(.24,.28,.25),M["metal"],.025))
     add(box("Suspension seat cushion",(-.48,0,1.15),(.48,.47,.15),M["seat"],.055))
     add(box("Seat back",(-.71,0,1.40),(.15,.47,.47),M["seat"],.055))
-    beam("Steering column",(.13,0,.87),(.34,0,1.22),.032,M["metal"])
-    torus("Steering wheel",(.34,0,1.22),.12,.017,M["darkmetal"],"Y")
+    # The laminated pane sits at X=0.052 m. Keep all operator controls on
+    # the cabin side of it so the seat and steering station read through glass.
+    beam("Steering column",(-.30,0,.87),(-.12,0,1.22),.032,M["metal"])
+    torus("Steering wheel",(-.12,0,1.22),.12,.017,M["darkmetal"],"Y")
     # Glazed, enclosed operator cabin with formed gaskets, dash, and wiper.
     # The windscreen remains a flat laminated safety pane; dark reveal rails
     # and narrow formed pillars make its edge legible at real-time distances.
@@ -377,9 +379,9 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     beam("Front windscreen lower rail",(.045,-.415,1.145),(.045,.415,1.145),.027,M["darkmetal"])
     # Driver-facing instrument pod, steering controls, and low-profile wiper.
     add(profile_prism("Instrument panel brow",[
-        (-.035,1.105),(.18,1.105),(.25,1.225),(.06,1.255),(-.04,1.22)],
+        (-.285,1.105),(-.070,1.105),(0.0,1.225),(-.19,1.255),(-.29,1.22)],
         0,.70,M["darkmetal"],.018))
-    add(box("Instrument display glass",(.205,0,1.205),(.012,.30,.105),M["glass"],.008))
+    add(box("Instrument display glass",(-.11,0,1.205),(.012,.30,.105),M["glass"],.008))
     beam("Windscreen wiper arm",(.073,-.30,1.29),(.073,-.03,1.325),.012,M["darkmetal"])
     beam("Windscreen wiper blade",(.073,-.03,1.325),(.073,.20,1.32),.014,M["metal"])
     for side in (-1,1):

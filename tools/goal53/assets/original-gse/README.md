@@ -4,7 +4,7 @@ These eleven static meshes are generated from source by `tools/goal53/generate_o
 
 ## Contents
 
-- `SM_RampLabBaggageTractor.fbx`: simulator-driven tractor; +X is the towing direction. Its refined cab adds close-mounted braced mirrors, glass seals, an instrument pod, and a visible wiper; wheel diameters changed while chassis envelope, transform pivots, direction, and hitch interfaces stayed fixed.
+- `SM_RampLabBaggageTractor.fbx`: simulator-driven tractor; +X is the towing direction. Its refined cab adds close-mounted braced mirrors, glass seals, an instrument pod, and a visible wiper. The steering column, wheel, and instrument panel now sit behind the laminated windscreen inside the operator station; a packaged-image review found the earlier controls had been placed outside the pane.
 - The same source rebuild can reproduce the live tractor and static finish variants with `GOAL53_REBUILD_ONLY=tractor-fleet`; it skips the Blender preview. The meshes are included in the packaged runtime captures indexed by `evidence/goal53/runtime/goal53-articulated-baggage-trail-full-capture-index-20261119.json`; they remain below the Goal 53 production-GSE visual gate.
 - `SM_RampLabBaggageTractor_Variant1..3.fbx`: static yard-only companion tractors in blue, warm white, and safety red project-owned fleet finishes, with distinct fleet stencils. The simulator-driven tractor remains the original amber mesh.
 - `SM_RampLabBaggageTrailer.fbx`: enclosed, luggage-loaded trailer; +X is the drawbar direction. Three copies are placed by the existing viewer adapter.
