@@ -83,7 +83,7 @@ def main() -> None:
         "dimensions_px": [SIZE, SIZE],
         "physical_tile_size_m": 2048,
         "wear_patch_count": len(patches),
-        "color_space": "linear grayscale modulation; Unreal material amplitude 0.55",
+        "color_space": "linear grayscale modulation; Unreal material amplitude 1.1",
         "license": "Original project-authored texture; no third-party image or texture source",
         "sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest().upper(),
     }

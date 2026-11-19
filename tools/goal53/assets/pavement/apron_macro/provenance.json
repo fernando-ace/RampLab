@@ -9,7 +9,7 @@
   ],
   "physical_tile_size_m": 2048,
   "wear_patch_count": 7,
-  "color_space": "linear grayscale modulation; Unreal material amplitude 0.55",
+  "color_space": "linear grayscale modulation; Unreal material amplitude 1.1",
   "license": "Original project-authored texture; no third-party image or texture source",
   "sha256": "95324F16BDA0F85F153D5BA21D9CEB0DCA6BF84A5DDE995A424FCD95C4061580"
 }
