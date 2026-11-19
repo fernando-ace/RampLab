@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-treeline-mixed-full-capture-index-20261118.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 56.7–65.9, warmed Overview samples are 63.1, 64.3, 64.7, and 64.7 FPS, and sampled frames over 500 ms are zero. Both unchanged FPS gates pass. The synthetic airport now uses a measured sky-fill level of 1.8, four viewer-only original baggage trains in marked bays, and 900 filtered project-owned tree instances around the fictional campus (450 near-field, 450 distant). The simulator regression remains 232/232 from unchanged simulator code. CesiumForUnreal is present locally and the Win64 package succeeds; the CC0 aircraft static-FBX route is accompanied by a measured project-authored landing-gear adapter; KAUO remains `DATA_BLOCKED`. Direct review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest retained-source full packaged replay is `evidence/goal53/runtime/goal53-retained-source-repeat-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live simulator state; reference FPS is 44.8–50.2, missing the 45 FPS floor by two 44.8 samples; warmed Overview is 46.4–49.4 and passes; sampled frames over 500 ms are zero. The replay uses the retained scene package (viewer code committed as `654756e`), not the rejected tanker experiment. A GPU Engine counter reached ~98% on the Intel Arc 3D engine during capture. Earlier 56.7–65.9 FPS evidence is historical and does not override this current miss. The synthetic airport has 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Direct packaged review still finds sparse apron composition and GSE/aircraft below the required production visual quality; the airport-wide and three-view portfolio gates remain failed. Goal 53 is not complete.
 
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
@@ -1559,3 +1559,21 @@ A post-suite control capture from the retained `goal53-treeline-mixed` package m
 | Disposition | REJECTED | Static tanker placement removed from retained source; Goal 53 remains active and incomplete |
 
 Artifacts: `evidence/goal53/runtime/goal53-fuel-farm-tanker-full-capture-index-20261119.json`, `goal53-fuel-farm-tanker-package-20261118.log`, and `goal53-fuel-farm-baseline-compare-20261119.json`, with adjacent labeled package screenshots and logs.
+
+### Continuation — retained-source runtime replay and current GPU-bound performance — 2026-11-19
+
+I reran the complete unchanged camera suite from the retained Win64 package after rejecting the static tanker placement. This isolates the retained scene from that experiment without another long Unreal build. The exact viewer code in the reused package is commit `654756e`, documented by the original mixed-treeline package index; the current run has its own package/file hashes, live screenshots, and logs in `evidence/goal53/runtime/goal53-retained-source-repeat-full-capture-index-20261119.json`.
+
+All 12 reference views again captured at 1920×1200 with live simulator state. Reference samples ranged from 44.8 to 50.2 FPS. The strict 45 FPS floor therefore fails on two 44.8 samples (Overview and Ramp Level). Warmed Overview samples were 46.4–49.4 FPS and passed; no sampled frame exceeded 500 ms. A Windows GPU-engine counter sampled during the packaged run showed the Intel Arc 3D engine at approximately 98% utilization, confirming a GPU-bound run. This capture is the current performance result; the previous 56.7–65.9 FPS suite remains historical evidence and does not override the current miss.
+
+Direct review of the retained-source Overview, Equipment Yard, and Cinematic captures shows the same broad empty apron and below-bar GSE/aircraft presentation. The visual gates remain failed, Goal 53 remains active, and the 45 FPS floor, camera views, simulator authority, safety checks, KAUO `DATA_BLOCKED` state, and zero-spend rule are unchanged. This replay narrows the performance work to GPU-side scene/rendering optimization while preserving image quality and all original gates.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| 12 unchanged packaged views at 1920×1200 with live simulation state | PASS for evidence acquisition | `goal53-retained-source-repeat-full-capture-index-20261119.json` |
+| Reference FPS ≥45 | FAIL | 44.8–50.2; Overview and Ramp Level are 44.8 |
+| Warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 46.4–49.4; zero stalls |
+| GPU state during packaged capture | GPU-BOUND | Windows GPU Engine counter: Intel Arc 3D engine ~98% |
+| Airport-wide, production GSE, three-view portfolio visual gates | FAIL | Direct packaged-image review; broad apron and simplified asset presentation remain |
+| Simulator authority, safety, camera gates, KAUO, zero spend | PRESERVED | Viewer-only scene; `DATA_BLOCKED`; no purchase/account interaction |
+| Goal 53 complete | NO | Original acceptance remains unmet |
