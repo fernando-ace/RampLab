@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-apron-micro-soft-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live state; reference FPS is 40.9–63.5, warmed Overview 60.1–63.5, and no sampled frame exceeds 500 ms. The reference FPS gate fails on this run; warmed FPS passes. Reducing the repeated CC0 concrete albedo blend from 0.12 to 0.04 softened fine pavement grain but did not eliminate visible repetition or broad apron emptiness. Direct review also shows sparse fixed Overview composition, mostly unused GSE yard framing, stylized equipment, and a streaked vehicle during service playback. The airport-wide, production GSE, and three-view portfolio gates remain failed. Earlier same-source and tree-rendering comparisons show material run-to-run GPU variation; no render optimization has yet been shown to meet the original FPS gate consistently. The synthetic airport retains 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite is `evidence/goal53/runtime/goal53-apron-fine-detail-full-capture-index-20261119.json`: all 12 unchanged views are 1920×1200 with live state; reference FPS is 43.0–61.4, warmed Overview 60.8–64.1, and no sampled frame exceeds 500 ms. The reference FPS gate fails on this run; warmed FPS passes. The test reduced the repeated CC0 concrete albedo to 0.04, normal strength to 0.03, and roughness variation to 0.04. Direct screenshots and a static pavement-region image check show no meaningful reduction in the apparent repetitive texture. The change is rejected and the prior material settings are restored. The Overview remains sparse, the fixed GSE view has extensive empty staging pavement and stylized equipment, and the cinematic service capture includes a motion-streaked vehicle at 10× playback. The airport-wide, production GSE, and three-view portfolio gates remain failed. Earlier same-source and tree-rendering comparisons show material run-to-run GPU variation; no render optimization has yet been shown to meet the original FPS gate consistently. The synthetic airport retains 900 filtered project-owned tree instances, viewer-only original baggage trains and locally available CesiumForUnreal; the CC0 aircraft static-FBX route and measured landing-gear adapter remain integrated; KAUO remains `DATA_BLOCKED`. Goal 53 is not complete.
 
 ### Continuation — reduced repeated apron micro-albedo, packaged full-suite comparison — 2026-11-19
 
@@ -20,6 +20,22 @@ The full evidence index and package/build hashes are recorded in `evidence/goal5
 | Continuous apron, airport-wide composition, production GSE, three portfolio views | FAIL | Direct review of packaged Overview, Apron, Equipment Yard, and Cinematic images |
 | Simulator authority, safety, camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material only; no simulator/scenario changes |
 | Goal 53 complete | NO | Original visual and one performance gate remain unmet |
+
+### Rejected continuation — reduced apron normal and roughness repetition test — 2026-11-19
+
+The 0.04 micro-albedo experiment retained visible fine concrete patterning in the close Apron view. I tested whether the tiled CC0 normal and roughness contributions caused that appearance by lowering runtime and material-graph defaults from 0.12 to 0.03 and 0.04, respectively, while holding the albedo at 0.04 and retaining the project-authored broad macro modulation. The source built and cooked as a fresh Win64 Development package with the local Cesium plugin.
+
+The unchanged 12-view package suite again captured live simulation state at 1920×1200. Reference FPS was 43.0–61.4 (gate fail); warmed Overview was 60.8, 62.6, 63.6, and 64.1 FPS (pass); zero sampled frames exceeded 500 ms. The Apron screenshot shows no meaningful change. In the same empty pavement region, the mean high-frequency RGB residual after a 2 px Gaussian low-pass changed from 2.679 to 2.677; the result is negligible and is not treated as an image-quality pass. This candidate is rejected, and the prior C++ runtime values (0.12 normal and 0.12 roughness-map blend) and reproducible material-graph defaults are restored. The 13 packaged captures, logs, package build record, and hashes are retained at `evidence/goal53/runtime/goal53-apron-fine-detail-full-capture-index-20261119.json` and adjacent files.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Win64 Development package; local Cesium; full unchanged camera suite | PASS for evidence acquisition | Build log and capture index |
+| 12 reference views 1920×1200 with live state | PASS | Full-capture index |
+| Reference FPS ≥45 | FAIL | 43.0–61.4 FPS |
+| Warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 60.8–64.1 FPS; zero sampled stalls |
+| Reduced normal/roughness visibly improves repeated apron texture | FAIL | Direct image review; static pavement-region residual 2.679 → 2.677 |
+| Experiment disposition | REJECTED; prior material settings restored | No visual gain; package performance gate missed |
+| Simulator authority, safety, cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material test only |
 
 ### Continuation — mixed near-field and distant groves, packaged suite — 2026-11-18
 
