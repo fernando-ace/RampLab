@@ -1401,7 +1401,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
                 CameraFocus = ToWorld({MinX + 10.0, MinY + 8.0}, 90.0f);
             }
         }
-        CameraDistance = 1200.0f; CameraYaw = 180.0f; CameraPitch = -7.0f;
+        CameraDistance = 1800.0f; CameraYaw = 120.0f; CameraPitch = -14.0f;
         CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);

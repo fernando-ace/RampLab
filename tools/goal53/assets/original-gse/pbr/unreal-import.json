@@ -15,6 +15,21 @@
       "file": "T_GSE_MicroRoughness.png",
       "sha256": "61DB36133E50364DA295A23D9C4F2147CDAEB92A9CCD3DD2245550CDDD66CCC6",
       "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_MicroRoughness"
+    },
+    {
+      "file": "T_GSE_CurtainAlbedo.png",
+      "sha256": "E873E2859AFB3E63DA77E1D05410F3D635DB600E9FE464D399DBE6A3BDCEA132",
+      "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainAlbedo"
+    },
+    {
+      "file": "T_GSE_CurtainNormal.png",
+      "sha256": "EF5991A36F84307B2BD86F984DDA1D9B0373FCB745425B78ADE65DC316DA8DD8",
+      "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainNormal"
+    },
+    {
+      "file": "T_GSE_CurtainRoughness.png",
+      "sha256": "7456DD889111ACB46495C7982F74FA085AD69517A014E03EED1FBC160C47C801",
+      "unreal_asset": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"
     }
   ],
   "meshes": [

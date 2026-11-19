@@ -161,10 +161,21 @@ def main() -> None:
         "T_GSE_MicroAlbedo": import_texture("T_GSE_MicroAlbedo", True, unreal.TextureCompressionSettings.TC_DEFAULT),
         "T_GSE_MicroNormal": import_texture("T_GSE_MicroNormal", False, unreal.TextureCompressionSettings.TC_NORMALMAP),
         "T_GSE_MicroRoughness": import_texture("T_GSE_MicroRoughness", False, unreal.TextureCompressionSettings.TC_DEFAULT),
+        "T_GSE_CurtainAlbedo": import_texture("T_GSE_CurtainAlbedo", True, unreal.TextureCompressionSettings.TC_DEFAULT),
+        "T_GSE_CurtainNormal": import_texture("T_GSE_CurtainNormal", False, unreal.TextureCompressionSettings.TC_NORMALMAP),
+        "T_GSE_CurtainRoughness": import_texture("T_GSE_CurtainRoughness", False, unreal.TextureCompressionSettings.TC_DEFAULT),
     }
     parent = build_master(textures)
     instances = {key: material_instance(key, parent, color, metal, rough)
                  for key, (color, metal, rough) in PALETTE.items()}
+    curtain = instances["trailer_graphite_weather_curtain"]
+    for parameter, texture in (("GSEMicroAlbedo", textures["T_GSE_CurtainAlbedo"]),
+                               ("GSEMicroNormal", textures["T_GSE_CurtainNormal"]),
+                               ("GSEMicroRoughness", textures["T_GSE_CurtainRoughness"])):
+        unreal.MaterialEditingLibrary.set_material_instance_texture_parameter_value(
+            curtain, parameter, texture)
+    if not unreal.EditorAssetLibrary.save_asset(curtain.get_path_name(), only_if_is_dirty=False):
+        raise RuntimeError("Could not save the dedicated baggage-curtain material instance")
 
     planned_meshes = []
     for mesh_path in MESH_PATHS:
@@ -212,6 +223,13 @@ def main() -> None:
                         "sha256": hashlib.sha256((pbr_dir / (name + ".png")).read_bytes()).hexdigest().upper(),
                         "unreal_asset": f"{DEST}/{name}"}
                        for name in textures],
+              "specialized_materials": [{
+                  "instance": curtain.get_path_name(),
+                  "texture_parameter_overrides": {
+                      "GSEMicroAlbedo": "/Game/Goal53/GSE/PBR/T_GSE_CurtainAlbedo",
+                      "GSEMicroNormal": "/Game/Goal53/GSE/PBR/T_GSE_CurtainNormal",
+                      "GSEMicroRoughness": "/Game/Goal53/GSE/PBR/T_GSE_CurtainRoughness"},
+                  "scope": "project-owned baggage-cart weather curtains only"}],
               "meshes": assignments,
               "rights": "Original project-owned procedural PBR detail maps; base material colors and asset geometry remain project-owned."}
     (pbr_dir / "unreal-import.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

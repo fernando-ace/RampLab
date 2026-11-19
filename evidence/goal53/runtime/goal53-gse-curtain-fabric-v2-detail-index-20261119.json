@@ -1,0 +1,58 @@
+{
+  "source_commit": "18e2fb93abc023c6d13190c420de2764af789132",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-fabric-v2-package-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fabric-v2-package-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366540288,
+      "sha256": "A9C9D4CDEC8A923F1FAF8712F0598DFCB97D6726C1E411FB0FF7C49B0CAB04BA"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fabric-v2-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "D82CF2AA2AE97184BC74D8E3AAED978EBC24E14FDE6AD35244BA6AEBF7B7260B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fabric-v2-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 195431328,
+      "sha256": "D7BF82EBDA6CD7957320F2DAEFC331B3D9C08F117A11D4DCE72C1706FCC57B3A"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-fabric-v2-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 186425,
+      "sha256": "5350727363D6D9682EEC3F0D3E6C63C8BB170B595CF880D2712436374145D5C8"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-fabric-v2-package-20261119.log",
+    "sha256": "A8704BF54189C760511F950F4A1F6DB159A6FF37761D512D0597618089F7171B"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "18e2fb93abc023c6d13190c420de2764af789132",
+    "image": "evidence/goal53/after/goal53-gse-fabric-v2-20261119-equipment-detail.png",
+    "image_sha256": "4CBDF897C270038DCC001093E999E68505AA8211D31C27CF03B71DFBA89E1E9F",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-fabric-v2-20261119-equipment-detail.log",
+    "runtime_log_sha256": "0E8D4C857757582D8B4C86531BE0614BCA4F57BE3630DB34B5D52A7F0BE29331",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      63.3,
+      64.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

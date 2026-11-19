@@ -1,0 +1,56 @@
+{
+  "source_commit": "18e2fb93abc023c6d13190c420de2764af789132",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-detail-angle-package-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-detail-angle-package-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366540288,
+      "sha256": "F8617207C403FC85AE1313DE020682836A38685C408F055344431C4070D0DE55"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-detail-angle-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "D82CF2AA2AE97184BC74D8E3AAED978EBC24E14FDE6AD35244BA6AEBF7B7260B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-detail-angle-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 195431328,
+      "sha256": "D7BF82EBDA6CD7957320F2DAEFC331B3D9C08F117A11D4DCE72C1706FCC57B3A"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-detail-angle-package-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 186425,
+      "sha256": "5350727363D6D9682EEC3F0D3E6C63C8BB170B595CF880D2712436374145D5C8"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-detail-angle-package-20261119.log",
+    "sha256": "BD2434AA614CD85374203A6FDF6961D24F02329E26C9C560C6AD435C4288801F"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "18e2fb93abc023c6d13190c420de2764af789132",
+    "image": "evidence/goal53/after/goal53-gse-detail-angle-20261119-equipment-detail.png",
+    "image_sha256": "78B28DBC29D72D1D76B4307A6CDCB28B6BFA34066E98A33A463874B62CEF5933",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-detail-angle-20261119-equipment-detail.log",
+    "runtime_log_sha256": "D3F18C4463B91CC78949D71C9792EEC3CA2E5C9D65FEFB1FAE57E38FF228E8FF",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      68.8
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}
