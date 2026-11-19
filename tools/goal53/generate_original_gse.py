@@ -285,6 +285,7 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
 
 
 def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fleet_number="04"):
+    existing_objects = set(bpy.data.objects)
     made=[]
     add=lambda obj: made.append(obj) or obj
     # Low center of gravity, pressed frame and a tapered formed hood shell.
@@ -397,16 +398,18 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     beam("Rear drawbar tongue",(-1.13,0,.55),(-1.66,0,.48),.07,M["metal"])
     cyl("Tow coupling eye",(-1.68,0,.48),.105,.10,M["darkmetal"],"Y",24,.012)
     cyl("Front tow pin",(1.25,0,.50),.065,.10,M["metal"],"Z",20,.01)
-    out=[]
-    for obj in made:
+    # Helpers such as tire(), beam(), cyl(), and wheel_arch() create scene
+    # objects without passing through add(). Include the whole builder scope so
+    # they are joined into the FBX instead of silently remaining in Blender.
+    created = [obj for obj in bpy.data.objects if obj not in existing_objects]
+    for obj in created:
         obj.location *= scale
-        obj.dimensions *= scale
-        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-        out.append(obj)
-    return out
+        obj.scale *= scale
+    return created
 
 
 def build_cart(index=1):
+    existing_objects = set(bpy.data.objects)
     made=[]; add=lambda obj: made.append(obj) or obj
     # Road-going baggage cart with steel chassis, one steering axle and authentic tongue.
     add(box("Welded cart chassis",(-.03,0,.38),(1.94,1.22,.16),M["darkmetal"],.035))
@@ -491,10 +494,13 @@ def build_cart(index=1):
     beam("Drawbar brace",(.62,-.48,.39),(1.25,0,.33),.025,M["darkmetal"])
     beam("Drawbar brace",(.62,.48,.39),(1.25,0,.33),.025,M["darkmetal"])
     cyl("Drawbar lunette",(1.60,0,.32),.085,.08,M["metal"],"Y",20,.01)
-    return made
+    # Include helper-created wheels, axles, drawbars, piping, and cargo hardware
+    # that were not explicitly wrapped by add().
+    return [obj for obj in bpy.data.objects if obj not in existing_objects]
 
 
 def build_loader():
+    existing_objects = set(bpy.data.objects)
     made=[]; add=lambda o: made.append(o) or o
     # Airport belt loader: low wheeled power unit, folding scissor carriage,
     # guarded live conveyor, operator controls, and visible hydraulic hardware.
@@ -612,7 +618,9 @@ def build_loader():
         add(box("Reflective rear marker",(-1.78,y,.78),(.025,.10,.16),M["white"],.008))
     beam("Loader towbar",(-1.70,0,.48),(-2.08,0,.42),.045,M["metal"])
     cyl("Loader tow eye",(-2.11,0,.42),.078,.08,M["darkmetal"],"Y",24,.01)
-    return made
+    # Include helper-created pneumatic wheels, hydraulic parts, and structural
+    # rails alongside the explicitly added panels and conveyor pieces.
+    return [obj for obj in bpy.data.objects if obj not in existing_objects]
 
 
 def create_preview(objects):
@@ -680,6 +688,11 @@ elif rebuild_only == "loader":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     loader=build_loader()
     merge_export("SM_RampLabBeltLoader",loader,OUT/"SM_RampLabBeltLoader.fbx")
+elif rebuild_only == "pushback":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    tractor_objects=build_tractor("SM_RampLabPushbackTractor",scale=1.0,color="paint_dark")
+    merge_export("SM_RampLabPushbackTractor",tractor_objects,OUT/"SM_RampLabPushbackTractor.fbx",
+                 scale=(1.52,1.52,1.52))
 elif os.environ.get("GOAL53_REUSE_ORIGINAL_GSE") != "1":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor=build_tractor()
@@ -709,7 +722,7 @@ else:
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader"):
+if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -722,7 +735,7 @@ if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variant
             review.append(obj)
     create_preview(review)
 print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":7,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader") else "unchanged"})
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",

@@ -1847,3 +1847,24 @@ The packaged Equipment Yard and supplemental Equipment Detail views show the win
 | Production GSE, airport-wide, and three-view portfolio visual gates | FAIL | Direct packaged Equipment Yard, Equipment Detail, Overview, Active Service and Cinematic review |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static source/material refinement only; capture index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous source improvements remain available |
+
+### Continuation — complete original GSE helper geometry exports — 2026-11-19
+
+The prior procedural GSE builders created tires, tread blocks, lugs, axles, beams, cylinders, wheel arches, hydraulic parts, and rails as Blender objects, but their export lists contained only objects passed through a local `add()` helper. `merge_export()` joined only those listed objects, silently omitting much of each vehicle's running gear and structure. This was the main source-level reason the earlier Unreal vehicles read as incomplete despite detailed Blender source code.
+
+Each builder now snapshots the Blender scene at entry and returns every object it created, including helper-created geometry. The focused, reproducible generator routes rebuilt the four tractor finishes, four baggage trailer finishes, belt loader, and pushback tug. All ten source FBXs and their aligned three-LOD exports were regenerated, their hashes and per-LOD polygon counts recorded, and the existing filtered static-FBX Unreal pipeline reimported them with stable project PBR slot rebinding. The source asset set remains original project-authored geometry and material definitions; external product references informed proportions only and contributed no copied meshes, textures, branding, or drawings. The protected Blender preview hash remained unchanged.
+
+A fresh Cesium-enabled Win64 Development package cooked successfully and captured all 12 unchanged reference views plus warmed Overview at 1920×1200 with live simulator state. Reference FPS was 58.5–76.7; warmed Overview was 65.5, 66.5, 67.3, and 67.4 FPS; no sampled frame exceeded 500 ms. The protected runtime manifest was restored byte-for-byte and the Overview camera source was restored to its recorded SHA-256. The package and evidence index are `evidence/goal53/runtime/goal53-complete-gse-package-20261119.log` and `evidence/goal53/runtime/goal53-complete-gse-full-capture-index-20261119.json`.
+
+Packaged Equipment Yard review now visibly shows tractor wheels and tread, axles, tow couplings, cab frame/glazing, trailer running gear and drawbars, weather panels, and cargo that had been omitted from the exported meshes. The apron and Overview remain sparse, the apron surface still reads as a broad repetitive gray plane, and the GSE silhouette/material result remains stylized rather than meeting the requested production-quality visual bar. The imported geometry correction is a material improvement to GSE completeness, but the original airport-wide and three-view visual acceptance gates remain failed. No simulator C++ source, operational geometry, safety behavior, camera, threshold, scenario, or KAUO status changed; no spend or account interaction occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible complete GSE source export and ten provenance hashes | PASS | `tools/goal53/generate_original_gse.py`; `tools/goal53/assets/original-gse/provenance.json`; focused Blender logs |
+| Ten GSE meshes with three LODs, 11 material slots, and static FBX imports | PASS | `tools/goal53/assets/original-gse/lod-manifest.json`; `goal53-complete-gse-static-import-20261119.log` |
+| Cesium-enabled Win64 package and unchanged 12-view live-state suite | PASS for evidence acquisition | `goal53-complete-gse-package-20261119.log`; full-capture index and `evidence/goal53/after/complete-gse-export-fix-20261119-*.png` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS in this run | 58.5–76.7 reference; 65.5–67.4 warmed; zero sampled stalls |
+| GSE completeness and readability | IMPROVED; production-quality gate FAIL | Packaged Equipment Yard image; angular/stylized form remains below visual bar |
+| Original airport-wide and three-view portfolio visual gates | FAIL | Packaged Overview, Apron, Equipment Yard, and Cinematic images; broad repetitive apron and sparse airport remain |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static visual asset regeneration/import only; capture index records `DATA_BLOCKED` and zero spend |
+| Goal 53 complete / human asset action required | NO / NO | Visual acceptance remains unmet; further original scene improvements remain available |
