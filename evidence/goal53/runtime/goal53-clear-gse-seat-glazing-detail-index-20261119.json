@@ -1,0 +1,57 @@
+{
+  "source_commit": "0b52bc793fe54a099fda11ca6e54321851e797a1",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-clear-gse-seat-glazing-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-clear-gse-seat-glazing-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366558208,
+      "sha256": "D46CFD81BB92268F03C151A94D60DED6F184CE971C62A0B3E8E8383ADC8585D2"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-clear-gse-seat-glazing-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "F65840E3CF4D1278F290E3D8F27FA4276F8EA6C9D79BC4E7DD6ADC45DC41FE5B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-clear-gse-seat-glazing-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227443936,
+      "sha256": "448241BC61EE96A45AAD1242D184A0A8779D9C6F40F707393A8899DB449B8724"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-clear-gse-seat-glazing-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 212089,
+      "sha256": "2501F04FA5AA84B2FD34A56F4EDEB710B987B0A6748CD8653E2770E2350BC2B4"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-clear-gse-seat-glazing-package-20261119.log",
+    "sha256": "1C4A777A7F66B5CC66BD70F608139FAAE64BECFBFE6CCF7526E84AD4D6D492CD"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "0b52bc793fe54a099fda11ca6e54321851e797a1",
+    "image": "evidence/goal53/after/goal53-clear-gse-seat-glazing-20261119-equipment-detail.png",
+    "image_sha256": "7737E4177355A736D75F58C089AFB38127BC6E821216B2BD1DA7A16E9CF3A9FB",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-clear-gse-seat-glazing-20261119-equipment-detail.log",
+    "runtime_log_sha256": "0E46B887B1EC8024E3B6115138DBE477376126B2C8FED084519394C0AAD956C8",
+    "audio_disabled_for_capture": true,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      58.1
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

@@ -27,6 +27,8 @@ if FOLLOW_VEHICLE_DISTANCE_CM:
         raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be between 1500 and 260000")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 CAPTURE_NO_SOUND = os.environ.get("RAMPLAB_CAPTURE_NO_SOUND", "").strip().lower() in {"1", "true", "yes"}
+WRITE_SHARED_CAPTURE_MANIFEST = os.environ.get(
+    "RAMPLAB_CAPTURE_WRITE_SHARED_MANIFEST", "1").strip().lower() not in {"0", "false", "no"}
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
     ("apron-operation", "Apron", 7.0, False, 10.0),
@@ -125,17 +127,18 @@ def main()->None:
     results=[]
     for view in selected:
         result=capture(view,source_commit); results.append(result); print(json.dumps(result),flush=True)
-    existing=[]
-    manifest=OUTPUT_LOGS/'goal53-packaged-runtime.json'
-    if manifest.exists(): existing=json.loads(manifest.read_text()).get('views',[])
-    by_id={item['id']:item for item in existing}
-    by_id.update({item['id']:item for item in results})
-    ordered_ids=[v[0] for v in VIEWS]
-    ordered_ids.extend(key for key in by_id if key not in ordered_ids)
-    document={"source_commit":source_commit,
-        "runtime":"packaged Win64 Development game",
-        "requested_resolution":"1920x1200",
-        "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
-        "views":[by_id[key] for key in ordered_ids if key in by_id]}
-    manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')
+    if WRITE_SHARED_CAPTURE_MANIFEST:
+        existing=[]
+        manifest=OUTPUT_LOGS/'goal53-packaged-runtime.json'
+        if manifest.exists(): existing=json.loads(manifest.read_text()).get('views',[])
+        by_id={item['id']:item for item in existing}
+        by_id.update({item['id']:item for item in results})
+        ordered_ids=[v[0] for v in VIEWS]
+        ordered_ids.extend(key for key in by_id if key not in ordered_ids)
+        document={"source_commit":source_commit,
+            "runtime":"packaged Win64 Development game",
+            "requested_resolution":"1920x1200",
+            "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
+            "views":[by_id[key] for key in ordered_ids if key in by_id]}
+        manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__': main()

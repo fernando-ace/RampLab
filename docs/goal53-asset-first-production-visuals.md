@@ -2040,3 +2040,21 @@ Direct inspection of the packaged Overview, Apron, Equipment Yard, and Cinematic
 | Airport-wide, production GSE, and three-view portfolio quality | FAIL | Direct review of packaged Overview, Apron, Equipment Yard, Cinematic, and active-service captures |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static scenery and capture-host audio workaround |
 | Goal 53 complete / human asset action required | NO / NO | Visual gates remain unmet; no unavailable human action identified |
+
+### Continuation — clearer GSE glazing and operator-seat materials — 2026-11-19
+
+I created an idempotent Unreal Python importer for new project-owned material instances: a low-opacity, cool clear-laminated glass instance and a graphite operator-seat instance. It rebinds only the imported glass and seat slots on the existing baggage tractor variants, pushback tug, and fuel truck. The import record lists every mesh/slot and confirms the translucent parent, parameter values, original authored rights, and zero-spend status in `tools/goal53/assets/original-gse/pbr/clear-glazing-unreal-import.json`. The old smoked-glass material instance was preserved. No simulator or airport geometry changed.
+
+The updated asset set was built into a fresh Cesium-enabled Win64 Development package. The unchanged 12 fixed views plus warmed Overview were captured from that packaged runtime at 1920 × 1200 with live simulator state in every fixed view. Reference FPS was 52.0–71.4, warmed Overview was 62.7–66.9, and no sampled frame exceeded 500 ms. Screenshots, runtime logs, package hashes, and measurements are indexed in `evidence/goal53/runtime/goal53-clear-gse-seat-glazing-full-capture-index-20261119.json`; the supplementary packaged Equipment Detail capture is indexed separately.
+
+Direct packaged-image review shows a slightly brighter cabin but the windshield and side glass still read nearly opaque at the unchanged cameras; the operator seat is not convincingly visible. The Overview still has extensive empty apron/terrain, while the close equipment view retains stylized proportions and surface treatment. Thus performance and reproducible import/build evidence pass, but the production-GSE, airport-wide, and portfolio gates remain failed. This is not Goal 53 completion. KAUO remains `DATA_BLOCKED`; the simulator, safety behavior, original cameras and thresholds are unchanged; capture audio was disabled only to avoid the host WASAPI hang; zero spend and no account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible glass/seat material instances and six-vehicle slot binding | PASS as a targeted asset integration step | `update_original_gse_clear_glazing.py`; `clear-glazing-unreal-import.json`; Unreal import log |
+| Cesium-enabled package; 12 unchanged fixed views plus warmed Overview | PASS for runtime evidence acquisition | package log and `goal53-clear-gse-seat-glazing-full-capture-index-20261119.json` |
+| 12 fixed 1920 × 1200 live-state views | PASS | full-capture index and per-view logs |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 52.0–71.4 reference; 62.7–66.9 warmed; zero sampled stalls |
+| Airport-wide, production GSE, and three-view portfolio visual quality | FAIL | Direct packaged Overview, GSE-focused, and Equipment Detail review |
+| Simulator authority, safety, original cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material-only change; runtime index |
+| Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; autonomous local work remains possible |

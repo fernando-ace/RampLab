@@ -1,0 +1,113 @@
+{
+  "material_instance": "/Game/Goal53/GSE/PBR/MI_gse_clear_laminated_glass",
+  "parent": "/Game/Goal53/GSE/PBR/M_GSE_Glazing",
+  "source_slot_identities": [
+    "smoked_laminated_glass",
+    "seat_vinyl"
+  ],
+  "tint_linear": [
+    0.94,
+    0.98,
+    1.0
+  ],
+  "opacity": 0.08,
+  "roughness": 0.2,
+  "seat_material_instance": "/Game/Goal53/GSE/PBR/MI_gse_operator_seat_graphite",
+  "seat_tint_linear": [
+    0.18,
+    0.2,
+    0.19
+  ],
+  "seat_roughness": 0.78,
+  "blend_mode": "translucent",
+  "scope": "existing project-owned GSE glass material slots only",
+  "mesh_bindings": [
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor",
+      "slots": [
+        {
+          "index": 6,
+          "source_slot": "gse___seat_vinyl",
+          "role": "seat"
+        },
+        {
+          "index": 7,
+          "source_slot": "gse___smoked_laminated_glass",
+          "role": "glass"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+      "slots": [
+        {
+          "index": 6,
+          "source_slot": "gse___seat_vinyl_001",
+          "role": "seat"
+        },
+        {
+          "index": 7,
+          "source_slot": "gse___smoked_laminated_glass_001",
+          "role": "glass"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2",
+      "slots": [
+        {
+          "index": 6,
+          "source_slot": "gse___seat_vinyl_002",
+          "role": "seat"
+        },
+        {
+          "index": 7,
+          "source_slot": "gse___smoked_laminated_glass_002",
+          "role": "glass"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3",
+      "slots": [
+        {
+          "index": 6,
+          "source_slot": "gse___seat_vinyl_003",
+          "role": "seat"
+        },
+        {
+          "index": 7,
+          "source_slot": "gse___smoked_laminated_glass_003",
+          "role": "glass"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabPushbackTractor",
+      "slots": [
+        {
+          "index": 7,
+          "source_slot": "gse___seat_vinyl_004",
+          "role": "seat"
+        },
+        {
+          "index": 8,
+          "source_slot": "gse___smoked_laminated_glass_004",
+          "role": "glass"
+        }
+      ]
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabFuelServiceTruck",
+      "slots": [
+        {
+          "index": 6,
+          "source_slot": "gse___smoked_laminated_glass",
+          "role": "glass"
+        }
+      ]
+    }
+  ],
+  "rights": "Original RampLab-authored material parameters; uses existing project-owned shader and CC0 microdetail maps.",
+  "zero_spend": true
+}
