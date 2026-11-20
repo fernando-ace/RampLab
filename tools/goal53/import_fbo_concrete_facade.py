@@ -125,12 +125,6 @@ unreal.MaterialEditingLibrary.connect_material_expressions(flat_normal, "", norm
 unreal.MaterialEditingLibrary.connect_material_expressions(normal, "RGB", normal_blend, "B")
 unreal.MaterialEditingLibrary.connect_material_expressions(normal_strength, "", normal_blend, "Alpha")
 unreal.MaterialEditingLibrary.connect_material_property(normal_blend, "", unreal.MaterialProperty.MP_NORMAL)
-mask = expr(unreal.MaterialExpressionComponentMask, -200, 1050)
-mask.set_editor_property("r", True)
-mask.set_editor_property("g", False)
-mask.set_editor_property("b", False)
-mask.set_editor_property("a", False)
-unreal.MaterialEditingLibrary.connect_material_expressions(roughness_tex, "R", mask, "Input")
 flat_roughness = expr(unreal.MaterialExpressionConstant, 60, 1050)
 flat_roughness.set_editor_property("r", 0.62)
 roughness_strength = expr(unreal.MaterialExpressionScalarParameter, 60, 1200)
@@ -138,7 +132,9 @@ roughness_strength.set_editor_property("parameter_name", "FacadeRoughnessTexture
 roughness_strength.set_editor_property("default_value", 0.08)
 roughness_blend = expr(unreal.MaterialExpressionLinearInterpolate, 340, 1000)
 unreal.MaterialEditingLibrary.connect_material_expressions(flat_roughness, "", roughness_blend, "A")
-unreal.MaterialEditingLibrary.connect_material_expressions(mask, "", roughness_blend, "B")
+if not unreal.MaterialEditingLibrary.connect_material_expressions(
+        roughness_tex, "R", roughness_blend, "B"):
+    raise RuntimeError("Could not connect the packed roughness texture's red channel")
 unreal.MaterialEditingLibrary.connect_material_expressions(roughness_strength, "", roughness_blend, "Alpha")
 unreal.MaterialEditingLibrary.connect_material_property(roughness_blend, "", unreal.MaterialProperty.MP_ROUGHNESS)
 

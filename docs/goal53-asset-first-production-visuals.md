@@ -1,6 +1,21 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest fresh packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json`. All unchanged reference views are 1920×1200 with live simulator state; reference FPS is 48.9–59.6, warmed Overview is 56.2–58.8 FPS, and sampled frames over 500 ms are zero. The FBO static mesh had an amber safety slot bound to Unreal's `WorldGridMaterial`; the viewer now supplies a project-authored amber color fallback. A separate LOD0 diagnostic was rejected after a 44.2 FPS reference sample and no visible improvement. The latest packaged review still fails the airport-wide, production-GSE, and three-view visual gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-fbo-material-compile-fix-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 57.7–66.7, warmed Overview is 59.5–62.6, and sampled frames over 500 ms are zero. The invalid FBO roughness graph is fixed and its facade no longer falls back to the checker material. The airport-wide, production-GSE, and three-view portfolio gates still fail. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — FBO facade shader compile repair and packaged verification — 2026-11-20
+
+Cook-log diagnosis identified why the earlier CC0 concrete correction still appeared as a checker: the generated roughness graph connected a `ComponentMask` with no valid input. The fresh package log showed the material failing `PCD3D_SM5` compilation and being cooked without a valid shader map. I removed that unnecessary mask and connected the imported roughness texture's red channel directly to the roughness blend, with an explicit import-time connection check. The Python importer completed with zero errors, and the fresh Win64 package log contains no material compile failure. This is a source material-pipeline repair; it does not alter terminal geometry or simulator behavior.
+
+The actual packaged Cinematic view now shows the FBO facade without the prior checker fallback. The unchanged 12-view suite captured 1920×1200 images with live simulator state. Reference FPS was 57.7–66.7, warmed Overview FPS was 59.5–62.6, and no sampled frame exceeded 500 ms. Direct review of the new packaged Overview still finds a very sparse airport-wide composition, while the Equipment Yard vehicles remain below the production-equipment bar; therefore the airport-wide, production-GSE, and three-view portfolio gates remain FAIL. Evidence is indexed at `evidence/goal53/runtime/goal53-fbo-material-compile-fix-full-capture-index-20261120.json`, with the package log and 13 captures using the same `goal53-fbo-material-compile-fix-20261120` prefix.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 facade material graph compiles for the packaged target | PASS | `tools/goal53/import_fbo_concrete_facade.py`; `goal53-fbo-material-compile-fix-package-20261120.log` |
+| Checker fallback absent in packaged facade view | PASS for this material correction | `goal53-fbo-material-compile-fix-20261120-cinematic-hero.png` |
+| 12 unchanged 1920×1200 live-state views; reference FPS ≥45; warmed Overview FPS ≥45; no sampled >500 ms frames | PASS in this run | `goal53-fbo-material-compile-fix-full-capture-index-20261120.json` |
+| Airport-wide, production-GSE, three-view portfolio visual gates | FAIL | Packaged Overview, Equipment Yard, Apron, and Cinematic images; visual assessment JSON |
+| Simulator authority, safety checks, operational geometry, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Material/importer-only correction; package index; latest simulator regression remains 232/232 |
+| Goal 53 complete / human asset action required | NO / NO | Original visual bar remains unmet; autonomous improvement continues |
 
 ### Continuation — Cesium recovery path and aircraft static-mesh adapter — 2026-11-20
 
