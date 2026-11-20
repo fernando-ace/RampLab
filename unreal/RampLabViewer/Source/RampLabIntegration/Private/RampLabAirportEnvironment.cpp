@@ -467,9 +467,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
     auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
-    // The synthetic apron uses project-authored seamless concrete albedo to
-    // avoid the CC0 reference map's visible tile joints. The reusable parent
-    // retains its CC0 normal/roughness detail and independent macro variation.
+    // The synthetic apron uses a complete project-authored seamless concrete
+    // albedo, normal, and roughness set with independent macro variation.
     auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
         FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
     const FLinearColor TerrainFlatColors[] = {

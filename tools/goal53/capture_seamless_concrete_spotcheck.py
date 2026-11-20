@@ -46,5 +46,3 @@ record = {
 }
 INDEX.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"index": INDEX.relative_to(ROOT).as_posix(), "views": len(views)}, indent=2))
-
-
