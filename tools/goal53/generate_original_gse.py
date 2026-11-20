@@ -33,11 +33,13 @@ def material(name, color, metallic=0.0, roughness=0.5):
 
 
 M = {
-    "paint": material("GSE | safety amber enamel", (0.92, 0.38, 0.035), .28, .32),
-    "paint_dark": material("GSE | deep amber panels", (0.31, .105, .018), .25, .4),
-    "paint_blue": material("GSE | airline services blue enamel", (0.045, .18, .29), .28, .34),
-    "paint_white": material("GSE | aviation white enamel", (.76, .74, .68), .25, .34),
-    "paint_red": material("GSE | safety red enamel", (.62, .055, .022), .28, .34),
+    # Factory enamel is a dielectric coating over steel; high metallic values
+    # made finished vehicles read as shiny plastic in Unreal's daylight.
+    "paint": material("GSE | safety amber enamel", (0.92, 0.38, 0.035), .03, .42),
+    "paint_dark": material("GSE | deep amber panels", (0.31, .105, .018), .03, .48),
+    "paint_blue": material("GSE | airline services blue enamel", (0.045, .18, .29), .04, .42),
+    "paint_white": material("GSE | aviation white enamel", (.76, .74, .68), .03, .40),
+    "paint_red": material("GSE | safety red enamel", (.62, .055, .022), .04, .42),
     "rubber": material("GSE | molded tire rubber", (.022, .027, .029), .02, .86),
     # Keep the glazed cab readable in the low-reflection synthetic apron.
     # Real automotive glass is dielectric; the former metallic, near-black

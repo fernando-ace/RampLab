@@ -1,0 +1,345 @@
+{
+  "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366568448,
+      "sha256": "B907CEE3099523AE3AFD7F9EFE730C33DA32F31D8CE3A051119C6C3383CB9B0A"
+    },
+    {
+      "path": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "706479102537BBC51D94C0A62069227890E6AB1C3B8AA0362CBFB479573A2C48"
+    },
+    {
+      "path": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 230434704,
+      "sha256": "B0F243CC6C80E758D1D406FF6FF03AF227E9DB388C643E7657C2A49A1C67A7D5"
+    },
+    {
+      "path": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 217007,
+      "sha256": "6F1BAE6DAB44E520E92FAF45799994E3FE25CFE4CCED7D3A627167D23458E9B2"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-dielectric-gse-paint-package-20261120.log",
+    "sha256": "72901F94D3E1EF5CEE9C7BD8F6C2A71B58BF4768C36ED9FDD0FBF08EB4F09621"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 47.2,
+    "reference_fps_max": 58.6,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      54.4,
+      58.2,
+      59.6,
+      60.4
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-airport-overview.png",
+      "image_sha256": "81B2F49EF339E9C3DAF0B3D95846399F095F31F33BF747C6DD159E618BE8DB0A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-airport-overview.log",
+      "runtime_log_sha256": "6E8FDF6A93AB763B2F6DDAA736BDB075FF5DB347891F0D0D3D93C83630BFA744",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-apron-operation.png",
+      "image_sha256": "92E27961236E27353E8A58589D5A7CBBEC246A2595EDB853C9DC713ADD22ACB3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-apron-operation.log",
+      "runtime_log_sha256": "989856E5647E8E0A920D0DA4D90858A52455086C56334D58DEC24064C35607E7",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-active-aircraft-service.png",
+      "image_sha256": "A8260B0836E85419C23E304D9174082539BF2C083A4D6A53AAB71EA79D42ADD8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-active-aircraft-service.log",
+      "runtime_log_sha256": "D015CDF83C1430DCF2AE57CA5B8F2B9B54D74E46DFC7ED8514FC06B692EFB587",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.8,
+        57.3,
+        58.0,
+        58.3,
+        57.9,
+        57.9,
+        58.3,
+        58.0,
+        57.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-taxi-operation.png",
+      "image_sha256": "64F37FAF39616243351A1AA4DC3A65FC3DE80B5920F3A7B8E3A7B2A0C610CFE8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-taxi-operation.log",
+      "runtime_log_sha256": "E8D732C8C927DC121ABE46CCB63CF248B6D83204DA932DA0871281975AAEE338",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.7,
+        55.6,
+        56.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-runway-environment.png",
+      "image_sha256": "F51E4F25B07F9CDB8F88EFF66D19789222A8794F428CF9FF6D32EB7294B706FB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-runway-environment.log",
+      "runtime_log_sha256": "0B0BA880247285412D461BD5A9EB146EB7B44A79F558EA39455ADD31DADC366A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.5,
+        58.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-low-angle-aircraft.png",
+      "image_sha256": "4784D550C171AA33AE316297C4D7A3B0B498D030B532B4A3C0C5F73CAACA26BC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-low-angle-aircraft.log",
+      "runtime_log_sha256": "984469D03E3800956FB06994E766E22E48073511AE148F5379CF6657509192A9",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-gse-focused.png",
+      "image_sha256": "2937C4EF563324B6A72ED129D446BF8182F1933A49355479564FF1869E5439B8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-gse-focused.log",
+      "runtime_log_sha256": "F1E754F274B864695859A60E8129227F9B0769D144554038A02F34357BE2EEDD",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-gse-fuel-truck-active.png",
+      "image_sha256": "EE0E55A22B31562806A4201DF820D04C759BA63EE006F53424DB813B65B0DC14",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "761033FA7EDCFB23ECFAE85866AC884CA040FDA828B7A9EE96E01CA1C7FDB645",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-gse-fuel-truck-follow-side.png",
+      "image_sha256": "73CC77B82258561D24D35F8749491B1D58A0B71ED5E59ECDAF9461C0C9C564D5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "FF385D9ED8859E18A3ED1C49782D996D51AB042425D8C42ABDFA93AC4DFEB27A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-cinematic-hero.png",
+      "image_sha256": "DF53BB4B97F3A2CC6372E700EC2D82CB04E935D62685795A36E69ECE8EDB6BA3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-cinematic-hero.log",
+      "runtime_log_sha256": "F7866CB9F533B8CEFCA3688E3077AF7F62F0E7782D7B92B044EBC5E0322B1078",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-debug-mode-proof.png",
+      "image_sha256": "B3D482F28F270466573E798B5975B935F66F72457AAB807D32C275AE64C2DE81",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-debug-mode-proof.log",
+      "runtime_log_sha256": "62638FB14AC58A73EDDCE73AA45DB0E6BB285BDDC994172D7EFA927AE3AED323",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+      "image": "evidence/goal53/after/dielectric-gse-paint-20261120-presentation-mode-proof.png",
+      "image_sha256": "AE810A2C8EA0DE3C101C11DDC6384562ECDFFA4B0E5C8701E7E7C397A2003ED9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-presentation-mode-proof.log",
+      "runtime_log_sha256": "69A298FF877720F627A176024A303BD523A88948C45208C41BD801485D5000AC",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "b091aa3f497b651f122fa95c9d03a83ad2ff24c4",
+    "image": "evidence/goal53/after/dielectric-gse-paint-20261120-warmed30-airport-overview.png",
+    "image_sha256": "FD004AB16D28C7C78779A499DBF52BC02B91969716ADBAD84C747FDF874140F6",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/dielectric-gse-paint-20261120-warmed30-airport-overview.log",
+    "runtime_log_sha256": "BC5B52874DC2977377DAC481C2AFD56A98CA3DBE35BB7D78026B604E40BCA2E1",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      54.4,
+      58.2,
+      59.6,
+      60.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

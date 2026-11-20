@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "0b4c693c2dda15093586972abbbc0486d1cd644f",
-  "latest_packaged_evaluation_commit": "Baggage trailer cargo detail package built from working tree source commit f666876 and captures all 12 unchanged 1920x1200 views with live simulator state: 45.9-59.4 reference FPS, 59.2-61.7 warmed Overview FPS, zero sampled frames over 500 ms. The original FBO roof detail remains present; trailer luggage now mixes soft-sided holdalls and hard-shell cases. Airport-wide composition, production GSE, and portfolio visual gates still fail. See evidence/goal53/runtime/goal53-trailer-holdalls-visual-assessment-20261120.json.",
+  "latest_packaged_evaluation_commit": "Dielectric enamel material correction package built from working tree source commit b091aa3 and captures all 12 unchanged 1920x1200 views with live simulator state: 47.2-58.6 reference FPS, 54.4-60.4 warmed Overview FPS, zero sampled frames over 500 ms. Painted steel GSE finishes now use physically plausible dielectric enamel values. The fixed airport overview remains sparse and production GSE remains stylized; airport-wide composition, production GSE, and three-view portfolio gates still fail. See evidence/goal53/runtime/goal53-dielectric-gse-paint-visual-assessment-20261120.json.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The latest packaged run captures all 12 unchanged 1920x1200 views with live state and passes performance: 45.9-59.4 reference FPS, 59.2-61.7 warmed Overview FPS, zero frames over 500 ms. Original terminal standing seams and photovoltaic fields remain; baggage trailers now mix original holdall and hard-shell luggage forms. Airport-wide composition, production GSE, and three-view portfolio gates remain failed; no human asset action is currently required.",
+    "reason": "The latest packaged run captures all 12 unchanged 1920x1200 views with live state and passes performance: 47.2-58.6 reference FPS, 54.4-60.4 warmed Overview FPS, zero frames over 500 ms. Five original painted-steel GSE enamel instances now use dielectric finish values. Airport-wide composition, production GSE, and portfolio visual gates remain failed; no human asset action is currently required.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -412,7 +412,7 @@
         "Unreal Engine"
       ],
       "listing_claims": [
-        "terminal approximately 130â€“200 m by 16 m high",
+        "terminal approximately 130\u00e2\u20ac\u201c200 m by 16 m high",
         "594 Blueprints including 156 signage variations"
       ],
       "published_rating": "1.0/5 from 1 rating",
@@ -1133,12 +1133,12 @@
     "seed50_deterministic": true,
     "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
     "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
-    "latest_full_suite_index": "evidence/goal53/runtime/goal53-trailer-holdalls-full-capture-index-20261120.json",
+    "latest_full_suite_index": "evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json",
     "latest_warmed_overview_fps": [
-      59.2,
-      61.4,
-      61.7,
-      61.7
+      54.4,
+      58.2,
+      59.6,
+      60.4
     ],
     "simulator_regression": "232/232 passed serially in Release, 93.49 seconds",
     "latest_livery_variant_screenshots": [
@@ -1148,7 +1148,7 @@
       "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png",
       "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png"
     ],
-    "latest_visual_assessment": "evidence/goal53/runtime/goal53-trailer-holdalls-visual-assessment-20261120.json"
+    "latest_visual_assessment": "evidence/goal53/runtime/goal53-dielectric-gse-paint-visual-assessment-20261120.json"
   },
   "unreal_builds": {
     "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",

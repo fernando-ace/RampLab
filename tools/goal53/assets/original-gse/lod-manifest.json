@@ -5,8 +5,8 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
-      "bytes": 8883180,
-      "sha256": "96dbf30b2439372527a6f97b312237604c8d621e6989abf62da73c1801e416ca",
+      "bytes": 8883196,
+      "sha256": "6651898edca706fca46725c9f6912cf041663fbf3e4d7d095b5df090a9682644",
       "lods": [
         {
           "lod": 0,
@@ -55,8 +55,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant1",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant1.fbx",
-      "bytes": 8466092,
-      "sha256": "9979a091640e595f414a9b69ed1b4f111fb3fb1028278c88906a3cffcefb6603",
+      "bytes": 8466236,
+      "sha256": "be476f6c409a3b1bf81ca78b3630b5dd71a02656ba26bf254683e1a471ae6910",
       "lods": [
         {
           "lod": 0,
@@ -80,8 +80,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant2",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant2.fbx",
-      "bytes": 9348364,
-      "sha256": "13dedd95f2d6c02a66c771201fa98a97db3c14b7cc1e758deb6aab38e22dd2ae",
+      "bytes": 9348396,
+      "sha256": "ef04d5d9fc19baece2de2f85fb56b58c759de82f42d6e2eaa4364dfe1ff19f23",
       "lods": [
         {
           "lod": 0,
@@ -105,8 +105,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant3",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant3.fbx",
-      "bytes": 9029948,
-      "sha256": "df05c464a976ad9aa11752fad70f5671b6f8d34e2d2a570f4bbe685abf769461",
+      "bytes": 9029868,
+      "sha256": "3caba1e40cfcad57a93a4d11a88fedd1ea1a8c6d5e2ed3546db43baf020b2027",
       "lods": [
         {
           "lod": 0,

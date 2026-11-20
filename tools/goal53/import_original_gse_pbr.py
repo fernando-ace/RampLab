@@ -25,11 +25,11 @@ MESH_PATHS = tuple(f"/Game/Goal53/GSE/{name}" for name in (
 # Source names, linear base colors, metallic, and authored roughness from
 # generate_original_gse.py. The new PBR maps preserve these material identities.
 PALETTE = {
-    "gse_safety_amber_enamel": ((0.92, 0.38, 0.035), 0.28, 0.32),
-    "gse_deep_amber_panels": ((0.31, 0.105, 0.018), 0.25, 0.40),
-    "gse_airline_services_blue_enamel": ((0.045, 0.18, 0.29), 0.28, 0.34),
-    "gse_aviation_white_enamel": ((0.76, 0.74, 0.68), 0.25, 0.34),
-    "gse_safety_red_enamel": ((0.62, 0.055, 0.022), 0.28, 0.34),
+    "gse_safety_amber_enamel": ((0.92, 0.38, 0.035), 0.03, 0.42),
+    "gse_deep_amber_panels": ((0.31, 0.105, 0.018), 0.03, 0.48),
+    "gse_airline_services_blue_enamel": ((0.045, 0.18, 0.29), 0.04, 0.42),
+    "gse_aviation_white_enamel": ((0.76, 0.74, 0.68), 0.03, 0.40),
+    "gse_safety_red_enamel": ((0.62, 0.055, 0.022), 0.04, 0.42),
     "gse_molded_tire_rubber": ((0.022, 0.027, 0.029), 0.02, 0.86),
     # Readable dielectric glazing under the synthetic airport's restrained
     # reflection environment; avoid the near-black metallic cab treatment.

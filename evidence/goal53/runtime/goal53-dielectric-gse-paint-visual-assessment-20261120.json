@@ -1,0 +1,55 @@
+{
+  "milestone": "original GSE dielectric enamel finish correction",
+  "date": "2026-11-20",
+  "source": {
+    "generator": "tools/goal53/generate_original_gse.py",
+    "generator_sha256": "87e0700499d0ff1a6df6af8c45678bca0173629f58fc9db0d0621c23fa47b1db",
+    "assets": [
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTractor.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTractor_Variant1.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTractor_Variant2.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTractor_Variant3.fbx"
+    ],
+    "license": "Original RampLab project-authored geometry and material definitions; no third-party mesh, texture, brand, or copied drawing.",
+    "change": "Painted-steel safety amber, dark amber, blue, white, and red enamel now use dielectric metallic values and more realistic roughness. Only these five enamel MIs were explicitly updated by the targeted material script.",
+    "lods": 3,
+    "material_slots": 11,
+    "unreal_import": "evidence/goal53/runtime/goal53-dielectric-gse-paint-import-20261120.log",
+    "material_readback": "tools/goal53/assets/original-gse/pbr/enamel-finish-import.json"
+  },
+  "runtime": {
+    "package": "artifacts/goal53/dielectric-gse-paint-20261120/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-dielectric-gse-paint-package-20261120.log",
+    "capture_index": "evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "simulation_state_in_all_views": true,
+    "reference_fps": [47.2, 58.6],
+    "warmed_overview_fps": [54.4, 60.4],
+    "frames_over_500ms": 0,
+    "performance_gate": "PASS",
+    "cesium_plugin": "CesiumForUnreal 2.29.1 loaded from the existing local plugin installation; BuildCookRun succeeded."
+  },
+  "visual_assessment": {
+    "packaged_overview": "evidence/goal53/after/dielectric-gse-paint-20261120-airport-overview.png",
+    "packaged_apron": "evidence/goal53/after/dielectric-gse-paint-20261120-apron-operation.png",
+    "packaged_gse_focused": "evidence/goal53/after/dielectric-gse-paint-20261120-gse-focused.png",
+    "packaged_active_service": "evidence/goal53/after/dielectric-gse-paint-20261120-active-aircraft-service.png",
+    "packaged_cinematic": "evidence/goal53/after/dielectric-gse-paint-20261120-cinematic-hero.png",
+    "comparison_baseline": "evidence/goal53/after/trailer-holdalls-20261120-gse-focused.png",
+    "enamel_finish_subgate": "PASS; the five painted-steel finishes use dielectric metallic values and rougher enamel response. Visual change is subtle at the fixed GSE view.",
+    "production_gse_gate": "FAIL; packaged close-up still reads as stylized authored vehicles and lacks the mechanical and surface fidelity required by the original bar.",
+    "airport_wide_composition_gate": "FAIL; fixed Overview remains dominated by open apron with sparse airport context.",
+    "three_view_portfolio_gate": "FAIL"
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": true,
+    "airport_geometry_and_fixed_cameras": true,
+    "reference_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  }
+}
