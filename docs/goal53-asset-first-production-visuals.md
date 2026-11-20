@@ -2,6 +2,20 @@
 
 **Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 58.0–69.3, warmed Overview is 61.6–62.8, and sampled frames over 500 ms are zero. Five marked static baggage-equipment holding bays and two marked static belt-loader bays add original project-owned equipment to selected synthetic stands without adding simulator entities. These improve local apron dressing but do not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
 
+### Diagnostic — current working-tree asset refresh package — 2026-11-20
+
+I packaged and captured the current working tree to check whether its pending GSE glazing, fuel-truck, pushback-tractor, and aircraft texture changes improve the fixed views. This is explicitly a working-tree diagnostic based on `f420194`; it is not a clean commit reproduction, and its unrelated/pre-existing local changes remain uncommitted. The package captured all 12 unchanged 1920×1200 reference views with live simulator state. Reference FPS was 48.8–63.8, warmed Overview was 56.4–60.4, and no sampled frame exceeded 500 ms.
+
+Direct review of the packaged Overview, Apron, active-service, GSE-focused, taxi, fuel-service, and Cinematic images found no material gain at the visual gates. The Overview still has broad empty terrain between the terminal and apron, tiny stands and equipment, and a runway compressed against the frame edge. Apron/service activity remains surrounded by large uniform pavement areas. The GSE depot camera has a large empty foreground and the vehicles still read as stylized at this camera distance. Cinematic remains a cyan aircraft over plain green terrain with the terminal distant. This run verifies the package and performance only; it does not pass airport-wide, production-GSE, or three-view portfolio acceptance. The review is indexed at `evidence/goal53/runtime/goal53-asset-refresh-working-tree-visual-assessment-20261120.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Fresh package and unchanged 12-view live-state capture | PASS for evidence acquisition | `goal53-asset-refresh-working-tree-full-capture-index-20261120.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; no sampled frame >500 ms | PASS in this run | 48.8–63.8 reference; 56.4–60.4 warmed; zero sampled stalls |
+| Airport-wide, production-GSE, and three-view portfolio gates | FAIL | Packaged Overview, Apron, GSE-focused, active-service, taxi, fuel-service, and Cinematic review |
+| Simulator authority, safety, fixed cameras, synthetic-airport separation, and KAUO `DATA_BLOCKED` | PRESERVED by this diagnostic | No simulator/scenario/config/camera changes were made for the capture |
+| Goal 53 complete / human asset action required | NO / NO | Visual gates remain unmet; autonomous work remains possible |
+
 ### Continuation — five apron-side baggage-equipment holding bays — 2026-11-20
 
 The fixed Overview showed the existing depot fleet too far from the gates to read as apron activity, while each stand's existing single static cart and GPU remained tiny marks. I added five marked baggage-equipment holding bays at the synthetic stands, each with one of the imported project-owned tractor color variants and two matching trailer variants. Their locations are derived from each stand footprint and offset laterally from the stand and its simulator-authored service-road centerline. The corrected row sits inside the existing apron bounds. Every component is collisionless static scenery: no simulator entity, task, assignment, movement, route, collision, or scenario timing was added or changed. `RampLabAirportEnvironment.cpp` emits a startup count; the packaged log records five trains and the unchanged seven simulator-controlled entities.
