@@ -1194,7 +1194,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 UStaticMesh* StandBaggageCartVariants[] = {
                     RampLabBaggageTrailerMesh, RampLabBaggageTrailerVariant1Mesh,
                     RampLabBaggageTrailerVariant2Mesh, RampLabBaggageTrailerVariant3Mesh};
+                UStaticMesh* StandParkedTractorVariants[] = {
+                    RampLabBaggageTractorVariant1Mesh.Get(), RampLabBaggageTractorVariant2Mesh.Get(),
+                    RampLabBaggageTractorVariant3Mesh.Get()};
+                UStaticMesh* StandParkedTrailerVariants[] = {
+                    RampLabBaggageTrailerVariant1Mesh.Get(), RampLabBaggageTrailerVariant2Mesh.Get(),
+                    RampLabBaggageTrailerVariant3Mesh.Get()};
                 int32 StandBaggageCartIndex = 0;
+                int32 StandEquipmentBayIndex = 0;
+                int32 StandBeltLoaderCount = 0;
                 auto GroundedAssetZ = [](UStaticMesh* Mesh) {
                     return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
                 };
@@ -1265,7 +1273,86 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             ToLocal(GpuPosition, GroundedAssetZ(Cc0GroundPowerUnitMesh)),
                             FVector::OneVector);
                     }
+
+                    // Stage original belt loaders beside alternating stand
+                    // support bays so the apron contains a second equipment
+                    // class as static, collisionless scenery. They never
+                    // represent an assigned service or simulator vehicle.
+                    if (RampLabBeltLoaderMesh != nullptr && StandBaggageCartIndex % 2 == 0) {
+                        const double LoaderX = Center.x_m - 41.0;
+                        const double LoaderBayStartY = MaxY + 7.0;
+                        const double LoaderBayEndY = LoaderBayStartY + 12.0;
+                        for (const double Side : {-2.0, 2.0}) {
+                            AddLocalSegment(FString::Printf(TEXT("DemoStandBeltLoaderBay_%s_%s"),
+                                    UTF8_TO_TCHAR(Stand.id.c_str()), Side < 0.0 ? TEXT("L") : TEXT("R")),
+                                {LoaderX + Side, LoaderBayStartY}, {LoaderX + Side, LoaderBayEndY},
+                                0.12, Marking, 28.0);
+                        }
+                        AddLocalSegment(FString(TEXT("DemoStandBeltLoaderBayStop_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            {LoaderX - 2.0, LoaderBayEndY}, {LoaderX + 2.0, LoaderBayEndY},
+                            0.12, TaxiMarking, 28.0);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandBeltLoader_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            RampLabBeltLoaderMesh,
+                            ToLocal({LoaderX, LoaderBayStartY + 1.0},
+                                GroundedAssetZ(RampLabBeltLoaderMesh)),
+                            FVector::OneVector, 90.0f);
+                        ++StandBeltLoaderCount;
+                    }
+
+                    // Separate holding bays keep parked baggage trains inside
+                    // the authored apron, outside the stand footprints, and
+                    // clear of the simulator service-road centerlines.
+                    // These are collisionless static props, never simulator
+                    // entities, assignments, or active service vehicles.
+                    const int32 Variant = StandEquipmentBayIndex % UE_ARRAY_COUNT(StandParkedTractorVariants);
+                    UStaticMesh* ParkedTractor = StandParkedTractorVariants[Variant];
+                    UStaticMesh* FirstParkedTrailer = StandParkedTrailerVariants[Variant];
+                    UStaticMesh* SecondParkedTrailer = StandParkedTrailerVariants[(Variant + 1)
+                        % UE_ARRAY_COUNT(StandParkedTrailerVariants)];
+                    if (ParkedTractor != nullptr && FirstParkedTrailer != nullptr
+                        && SecondParkedTrailer != nullptr) {
+                        constexpr double HoldingBayOffsetX = 70.0;
+                        const double BayStartY = MaxY + 2.0;
+                        const double BayEndY = BayStartY + 22.0;
+                        for (const double Side : {-2.8, 2.8}) {
+                            AddLocalSegment(FString::Printf(TEXT("DemoStandEquipmentBay_%s_%s"),
+                                    UTF8_TO_TCHAR(Stand.id.c_str()), Side < 0.0 ? TEXT("L") : TEXT("R")),
+                                {Center.x_m + HoldingBayOffsetX + Side, BayStartY},
+                                {Center.x_m + HoldingBayOffsetX + Side, BayEndY},
+                                0.14, Marking, 28.0);
+                        }
+                        AddLocalSegment(FString(TEXT("DemoStandEquipmentBayStop_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            {Center.x_m + HoldingBayOffsetX - 2.8, BayEndY},
+                            {Center.x_m + HoldingBayOffsetX + 2.8, BayEndY},
+                            0.14, TaxiMarking, 28.0);
+                        const airside::Point2d TractorPosition{
+                            Center.x_m + HoldingBayOffsetX, BayStartY + 1.5};
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTractor_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            ParkedTractor,
+                            ToLocal(TractorPosition, GroundedAssetZ(ParkedTractor)),
+                            FVector::OneVector, -90.0f);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTrailerA_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            FirstParkedTrailer,
+                            ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.7},
+                                GroundedAssetZ(FirstParkedTrailer)),
+                            FVector::OneVector, -90.0f);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTrailerB_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            SecondParkedTrailer,
+                            ToLocal({TractorPosition.x_m, TractorPosition.y_m + 7.7},
+                                GroundedAssetZ(SecondParkedTrailer)),
+                            FVector::OneVector, -90.0f);
+                        ++StandEquipmentBayIndex;
+                    }
                 }
+                UE_LOG(LogRampLab, Display,
+                    TEXT("Synthetic stand equipment dressing: parked_baggage_trains=%d parked_belt_loaders=%d static=true collision=false; no simulator entities added"),
+                    StandEquipmentBayIndex, StandBeltLoaderCount);
                 int32 FuelStorageTankCount = 0;
                 for (const auto& Area : Design.support_areas) {
                     if (Area.footprint.empty()) continue;

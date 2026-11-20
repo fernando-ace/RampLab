@@ -1,6 +1,22 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-closed-cab-static-fleet-final-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 56.5–74.6, warmed Overview is 63.6–64.1, and sampled frames over 500 ms are zero. Three original closed-cab static baggage-tractor variants now match a manufacturer-informed 3.131 × 1.649 × 2.292 m envelope. The airport-wide, production-GSE, and three-view portfolio gates still fail. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 58.0–69.3, warmed Overview is 61.6–62.8, and sampled frames over 500 ms are zero. Five marked static baggage-equipment holding bays and two marked static belt-loader bays add original project-owned equipment to selected synthetic stands without adding simulator entities. These improve local apron dressing but do not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — five apron-side baggage-equipment holding bays — 2026-11-20
+
+The fixed Overview showed the existing depot fleet too far from the gates to read as apron activity, while each stand's existing single static cart and GPU remained tiny marks. I added five marked baggage-equipment holding bays at the synthetic stands, each with one of the imported project-owned tractor color variants and two matching trailer variants. Their locations are derived from each stand footprint and offset laterally from the stand and its simulator-authored service-road centerline. The corrected row sits inside the existing apron bounds. Every component is collisionless static scenery: no simulator entity, task, assignment, movement, route, collision, or scenario timing was added or changed. `RampLabAirportEnvironment.cpp` emits a startup count; the packaged log records five trains and the unchanged seven simulator-controlled entities.
+
+The fresh Win64 Development package built successfully and captured all 12 unchanged 1920×1200 reference views plus the warmed Overview with live state. Reference FPS was 50.1–69.4, warmed Overview FPS was 56.8–59.7, and no sampled frame exceeded 500 ms. The protected Overview camera source hash was restored to `084DD30965ECF4C50ED62C5588CA9CA22B8BDD3704A8F09F1EDE51C7FB02A388`. Direct review of the actual package shows the holding row in the Overview and Apron views. It makes the synthetic apron visibly less empty, but the wide scene remains sparse and the equipment still looks stylized at the fixed GSE view. The airport-wide, production-GSE, and three-view portfolio gates remain FAIL. Evidence is indexed in `evidence/goal53/runtime/goal53-stand-equipment-holding-row-apron-final-full-capture-index-20261120.json`; the corrected packaged Overview, Apron, and Equipment Yard images use the `goal53-stand-equipment-holding-row-apron-final-20261120` prefix. An earlier same-iteration draft put the row beyond the apron edge; that draft was rejected on image review, corrected, and is not the reported final build.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Five visible, marked static baggage-equipment bays on synthetic apron | PASS as a scene-density subgate | Packaged Overview and Apron captures; `Synthetic stand equipment dressing: parked_baggage_trains=5` runtime log |
+| Simulator authority, deterministic entities, safety behavior, airport YAML/geometry, and fixed cameras | PRESERVED | Viewer-side `AddStaticAsset` placements only; runtime still reports 5 aircraft + 2 vehicles; project YAML and simulator sources unchanged |
+| Fresh packaged 12-view live-state suite at 1920×1200 | PASS for runtime evidence acquisition | `goal53-stand-equipment-holding-row-apron-final-full-capture-index-20261120.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; no sampled frame >500 ms | PASS in this run | 50.1–69.4 reference; 56.8–59.7 warmed; zero sampled stalls |
+| Airport-wide composition, production GSE, and three-view portfolio | FAIL | Direct review of the actual packaged Overview, Apron, Equipment Yard, and Cinematic images |
+| KAUO `DATA_BLOCKED`, zero spend, no account interaction | PRESERVED | Runtime index and project-scoped asset workflow |
+| Goal 53 complete / human asset action required | NO / NO | Original acceptance gates remain unmet; further autonomous source work remains |
 
 ### Continuation — original closed-cab static baggage-tractor fleet — 2026-11-20
 
@@ -1938,6 +1954,22 @@ Packaged review confirms the canopy is visible in the fixed Equipment Yard image
 | Airport-wide, production GSE, and three-view portfolio visual quality | FAIL | Direct packaged Overview, Equipment Yard, Cinematic and Apron review; canopy remains localized and yard/apron sparse |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static dressing within synthetic footprint; full-capture index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous work remains available |
+
+### Continuation — static belt-loader staging at alternating stands — 2026-11-20
+
+To add a distinct equipment class to the apron without suggesting unsupported simulator activity, I added two original project-owned belt loaders to marked collisionless staging bays at alternating synthetic stands. Placements are derived from stand footprints, sit outside the stand polygons and service-road centerlines, and use the existing imported static mesh. These props have no simulator entities, service assignments, movement, or collision. The runtime startup record reports five baggage trains and two belt loaders.
+
+The fresh Cesium-enabled Win64 Development package captured the unchanged 12 reference views plus warmed Overview at 1920×1200 with live simulator state. Reference FPS was 58.0–69.3, warmed Overview FPS was 61.6–62.8, and no sampled frame exceeded 500 ms. Direct review of the actual package shows two belt loaders in the Apron view. They make one service-equipment class more visible locally, but are too small in Overview and do not materially change the airport composition or Equipment Yard close view. The airport-wide, production-GSE, and three-view portfolio gates remain FAIL. Evidence and package hashes are in `evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json`; captures use the `goal53-stand-belt-loader-static-bays-final2-20261120` prefix.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Two visible static belt loaders in marked synthetic apron bays | PASS as an equipment-dressing subgate | Packaged Apron capture; startup log reports `parked_belt_loaders=2` |
+| Static prop collision/simulator semantics | PRESERVED | `static=true collision=false; no simulator entities added`; simulator roster remains unchanged |
+| Fresh packaged 12-view live-state suite at 1920×1200 | PASS for evidence acquisition | `goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; no sampled frame >500 ms | PASS in this run | 58.0–69.3 reference; 61.6–62.8 warmed; zero sampled stalls |
+| Airport-wide composition, production GSE, and three-view portfolio | FAIL | Direct packaged Overview, Equipment Yard, Apron, and Cinematic review |
+| KAUO `DATA_BLOCKED`, zero spend, no account interaction | PRESERVED | Runtime index; viewer-only scenery change |
+| Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; autonomous work continues |
 
 ### Continuation — baggage tractor dielectric glazing refinement — 2026-11-19
 
