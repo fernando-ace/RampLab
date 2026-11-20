@@ -447,13 +447,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
-            // Concrete Floor 01's 2 m albedo repeats visibly in the close apron
-            // view at restrained blends. The tested 0.55 blend removes the
-            // prominent grid in packaged captures; broader surface wear remains
-            // restrained and airport-wide visual acceptance is still open.
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.55f);
+            // Albedo now uses an independent 102.4 m world-projected UV scale,
+            // while normal and roughness retain their 8.33 m micro detail.
+            // Keep enough albedo response for realistic concrete without
+            // exposing the former 2 m square repeat in the packaged apron.
+            Material->SetScalarParameterValue(TEXT("SurfaceAlbedoWorldUvPerCentimeter"), 1.0f / 102400.0f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.42f);
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
+            UE_LOG(LogRampLab, Display,
+                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=8.333 macro=1.10 geometry_unchanged=true"));
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.

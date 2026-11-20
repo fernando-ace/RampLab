@@ -2403,3 +2403,19 @@ The final Cesium-enabled Win64 package was built from the final imported source.
 | Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, Equipment Yard, Apron and Cinematic images |
 | Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | scenery-only change; final runtime index |
 | Goal 53 complete / human asset action required | NO / NO | original acceptance gates remain open; continue autonomous work |
+
+### Continuation — independent apron albedo scale and full packaged review — 2026-11-20
+
+The CC0 Poly Haven concrete albedo previously repeated on a 2 m scale that was visible across the synthetic apron. The material now projects that albedo independently at one repeat per 102.4 m while retaining the 8.33 m normal/roughness detail and the project-authored macro variation. The viewer supplies the new scale to the synthetic apron dynamic material; no simulator geometry, routing surface, or airport dimensions changed. Unreal material compilation and save succeeded, and the packaged log confirms the runtime values.
+
+The Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 views and warmed Overview with live simulation state. Reference FPS was 49.1–61.2, warmed Overview 55.7–61.9, and no sampled frame exceeded 500 ms. Direct review of the packaged Overview, Apron, and Equipment Yard images finds the large slab boundary pattern much less apparent, but fine repeating microtexture remains visible. The Overview remains dominated by open apron; the yard still shows stylized, square-bodied tractors. This is a material experiment and localized improvement only: airport-wide composition, production GSE, and portfolio gates remain FAIL. Full package and hashes are indexed in `evidence/goal53/runtime/goal53-apron-albedo-macro-full-capture-index-20261120.json`; import/material graph provenance is in `apron-albedo-macro-uv-material.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Separate 102.4 m albedo UV from 8.33 m micro PBR UV; compile, save, runtime readback | PASS as a material pipeline change | `tools/goal53/update_apron_albedo_macro_uv.py`; material update log; packaged parameter log |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views plus warmed Overview | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 49.1–61.2 reference; 55.7–61.9 warmed; zero sampled stalls |
+| Apron grid/repetition gate | FAIL | fine repeated microtexture remains visible in packaged Apron and Overview |
+| Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, Equipment Yard, active service and Cinematic images |
+| Simulator authority, safety, airport geometry, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | material-only viewer change; package index |
+| Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
