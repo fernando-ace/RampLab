@@ -62,6 +62,7 @@ def main() -> None:
     variants = [
         ("amber", "T_AmvlabA320Livery_Amber.png", 14, 250, 0.66, 0.88, "copper amber with deep oxblood"),
         ("forest", "T_AmvlabA320Livery_Forest.png", 78, 108, 0.48, 0.78, "muted sage with deep spruce"),
+        ("slate", "T_AmvlabA320Livery_Slate.png", 156, 162, 0.42, 0.76, "restrained slate blue with midnight navy"),
     ]
     output_records = []
     for key, filename, bright_hue, dark_hue, saturation_scale, value_scale, palette in variants:
@@ -95,6 +96,8 @@ def main() -> None:
         "M_AmvlabA320Livery_Amber.uasset",
         "T_AmvlabA320Livery_Forest.uasset",
         "M_AmvlabA320Livery_Forest.uasset",
+        "T_AmvlabA320Livery_Slate.uasset",
+        "M_AmvlabA320Livery_Slate.uasset",
     ):
         asset_path = ROOT / "unreal/RampLabViewer/Content/Goal53/Aircraft" / asset
         manifest["unreal_assets"].append({

@@ -148,6 +148,9 @@ ARampLabWorldActor::ARampLabWorldActor()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryForest(
         TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Forest.M_AmvlabA320Livery_Forest"));
     AircraftLiveryForestMaterial = AircraftLiveryForest.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiverySlate(
+        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Slate.M_AmvlabA320Livery_Slate"));
+    AircraftLiverySlateMaterial = AircraftLiverySlate.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
@@ -450,7 +453,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         }
         if (bUseAmvlabVariant) {
-            const uint32 LiveryVariant = (Aircraft.id.value() - 1U) % 3U;
+            const uint32 LiveryVariant = (Aircraft.id.value() - 1U) % 4U;
             const TCHAR* LiveryName = TEXT("azure");
             UMaterialInterface* LiveryMaterial = nullptr;
             if (LiveryVariant == 1U) {
@@ -459,6 +462,9 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             } else if (LiveryVariant == 2U) {
                 LiveryName = TEXT("forest");
                 LiveryMaterial = AircraftLiveryForestMaterial;
+            } else if (LiveryVariant == 0U) {
+                LiveryName = TEXT("slate");
+                LiveryMaterial = AircraftLiverySlateMaterial;
             }
             if (LiveryMaterial != nullptr)
                 Actor->GetStaticMeshComponent()->SetMaterial(0, LiveryMaterial);

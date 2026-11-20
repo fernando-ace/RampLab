@@ -1,6 +1,21 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 58.0–69.3, warmed Overview is 61.6–62.8, and sampled frames over 500 ms are zero. Five marked static baggage-equipment holding bays and two marked static belt-loader bays add original project-owned equipment to selected synthetic stands without adding simulator entities. These improve local apron dressing but do not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-aircraft-livery-slate-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 53.9–65.3, warmed Overview is 57.6–59.3, and sampled frames over 500 ms are zero. The original CC-BY A320 now has an additional generated slate-blue livery selected deterministically by simulator ID, reducing the vivid cyan dominance without changing aircraft identity or simulator behavior. This finish variation does not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — original slate-blue A320 livery and packaged review — 2026-11-20
+
+I added a subdued slate-blue paint variant to the existing logo-free AMVLab A320 source texture. The generator preserves the source alpha and all unsaturated texture pixels, recolors only the saturated cyan/navy paint, and records the source/output hashes and CC-BY attribution. A narrow Unreal importer creates the Slate texture/material without rewriting the existing Amber and Forest assets. The viewer assigns slate, amber, forest, or source azure material from simulator aircraft ID; snapshot identity, movement, scale, and all simulator authority remain unchanged.
+
+Both the Win64 Game build and package succeeded. The package captured all 12 unchanged 1920×1200 views with live simulator state. Reference FPS was 53.9–65.3, warmed Overview was 57.6–59.3, and no sampled frame exceeded 500 ms. Direct review shows the aircraft in the Overview and low-angle/Cinematic images in a less vivid slate finish. This improves the paint palette and contributes visual variation, but it remains a material adaptation over the same model and does not resolve the aircraft geometry bar. The airport overview is still sparse; the apron, GSE depot, and Cinematic compositions remain below the production presentation target. The airport-wide, production-GSE, and three-view portfolio gates remain FAIL. Assessment and the full package evidence are indexed in `evidence/goal53/runtime/goal53-aircraft-livery-slate-visual-assessment-20261120.json` and `goal53-aircraft-livery-slate-full-capture-index-20261120.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible original unbranded livery texture and provenance | PASS | `generate_aircraft_livery_variants.py`; `liveries/provenance.json`; source and output hashes |
+| Unreal import and simulator-ID visual selection | PASS | `import_aircraft_livery_slate.py`; slate material; runtime variant logs |
+| Twelve unchanged 1920×1200 live-state views; FPS ≥45; warmed Overview ≥45; no sampled >500 ms frames | PASS in this run | 53.9–65.3 reference; 57.6–59.3 warmed; zero stalls |
+| Airport-wide, production-GSE, and three-view portfolio gates | FAIL | Packaged Overview, Apron, GSE-focused, service, low-angle, and Cinematic review |
+| Simulator authority, safety checks, geometry, cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material selection only; package index and runtime logs |
+| Goal 53 complete / human asset action required | NO / NO | Visual gates remain unmet; autonomous asset and scene work remains possible |
 
 ### Diagnostic — current working-tree asset refresh package — 2026-11-20
 

@@ -60,6 +60,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> AmvlabA320WithCc0GearMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryAmberMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryForestMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiverySlateMaterial;
     UPROPERTY() TObjectPtr<UStaticMesh> FuelServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartMesh;
