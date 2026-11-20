@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest repeated packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-secondary-campus-hangar-repeat-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 50.7–58.8, warmed Overview is 54.6–59.5, and sampled frames over 500 ms are zero. The project-authored hangar now fills part of the gap between the terminal and maintenance pad as static synthetic-airport dressing. It improves the campus silhouette, but the apron remains too empty and the production-GSE and three-view portfolio gates still fail. The Editor target and Cesium-enabled Win64 package built; Release CTest passed 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view run with warmed Overview is `evidence/goal53/runtime/goal53-ops-annex-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 43.9–55.9 (the ≥45 gate fails on one sample), warmed Overview is 46.9–53.3 (passes), and no sampled frame exceeded 500 ms. The original project-authored operations annex is integrated as collisionless synthetic-airport scenery. It adds campus depth, while the airport overview remains sparse and production-GSE/three-view portfolio gates fail. Editor and Cesium-enabled Win64 package builds succeeded; Release CTest passed 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
 
 ### Continuation — visual-only landside hangar and packaged review — 2026-11-20
 
@@ -2323,3 +2323,4 @@ The packaged Overview still has broad unoccupied terrain and apron, with the ann
 | Airport-wide, production GSE and three-view portfolio | FAIL | Packaged Overview, GSE-focused and Cinematic captures |
 | Simulator authority, safety, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | collisionless viewer-only scenery; runtime index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; autonomous work continues |
+
