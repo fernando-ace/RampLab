@@ -1,0 +1,60 @@
+{
+  "iteration": "closed-cab-static-fleet-final",
+  "source_commit": "1809c2aea88eb0c62295b473878189d0d0f4d77b",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-closed-cab-static-fleet-final-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "asset": {
+    "generator": "tools/goal53/generate_original_gse.py",
+    "assets": [
+      "SM_RampLabBaggageTractor_Variant1",
+      "SM_RampLabBaggageTractor_Variant2",
+      "SM_RampLabBaggageTractor_Variant3"
+    ],
+    "configuration": "closed-cab static depot dressing; active simulator mesh remains open-cab",
+    "envelope_m": [3.131, 1.649, 2.292],
+    "reference": "MULAG Comet 4 D approximate manufacturer dimensions; geometry and styling are original",
+    "lods_per_asset": 3,
+    "pbr_material_slots_per_asset": 11,
+    "unreal_asset_paths": [
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2",
+      "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3"
+    ]
+  },
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-closed-cab-static-fleet-final-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-closed-cab-static-fleet-final-20261120-apron-operation.png",
+      "gse_focused": "evidence/goal53/after/goal53-closed-cab-static-fleet-final-20261120-gse-focused.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-closed-cab-static-fleet-final-20261120-cinematic-hero.png"
+    },
+    "closed_cab_readability_subgate": "PASS",
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "The static fleet now includes three original, dimension-matched enclosed-cab tractors with visible glazing and seat interiors. The Equipment Yard remains stylized and below production quality; the fixed Overview remains sparse and the multi-view portfolio gate does not pass."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 56.5,
+    "reference_fps_max": 74.6,
+    "warmed_overview_fps_min": 63.6,
+    "warmed_overview_fps_max": 64.1,
+    "sampled_frames_over_500ms": 0
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "operational_geometry_changed": false,
+    "demo_airport_yaml_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

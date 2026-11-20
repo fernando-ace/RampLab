@@ -297,7 +297,8 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     return destination.stat().st_size
 
 
-def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fleet_number="04"):
+def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fleet_number="04",
+                  enclosed_cab=False):
     existing_objects = set(bpy.data.objects)
     made=[]
     add=lambda obj: made.append(obj) or obj
@@ -391,6 +392,18 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
         beam("Forward cab pillar",(-.145,side*.445,1.18),(-.145,side*.445,1.72),.043,M["metal"])
         beam("Cab lower glazing seal",(-.75,side*.444,1.245),(-.17,side*.444,1.245),.021,M["darkmetal"])
         beam("Cab upper glazing seal",(-.73,side*.444,1.625),(-.22,side*.444,1.645),.018,M["darkmetal"])
+    if enclosed_cab:
+        # Closed-cab depot variants use formed laminated panes inside the
+        # existing operator station. The actively simulated base tractor keeps
+        # its open-cab configuration; these variants are static yard dressing.
+        add(box("Cab laminated front windshield",(.045,0,1.405),(.016,.79,.47),M["glass"],.008))
+        add(box("Cab laminated rear windshield",(-.79,0,1.435),(.016,.75,.36),M["glass"],.008))
+        for side in (-1,1):
+            add(profile_prism("Cab laminated side glazing",[
+                (-.75,1.265),(-.17,1.265),(-.245,1.615),(-.72,1.615)],
+                side*.442,.014,M["glass"],.006))
+        beam("Windshield wiper arm",(.031,-.19,1.245),(.031,-.02,1.34),.012,M["darkmetal"])
+        beam("Windshield wiper blade",(.031,-.23,1.245),(.031,.13,1.245),.014,M["darkmetal"])
     add(profile_prism("Rounded operator canopy",[
         (-.94,1.69),(-.90,1.765),(-.82,1.815),(-.20,1.815),
         (-.10,1.77),(-.05,1.69)],0,1.02,M[color],.022))
@@ -775,8 +788,9 @@ if rebuild_only == "tractor-fleet":
                         ("Variant3", "paint_red", "37"))
     for suffix, color, fleet_number in tractor_variants:
         name = f"SM_RampLabBaggageTractor_{suffix}"
-        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number),
-                     OUT / f"{name}.fbx")
+        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number,
+                                        enclosed_cab=True),
+                     OUT / f"{name}.fbx", scale=(1.01, 1.107, 1.19))
 elif rebuild_only == "tractor-variants":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor_variants = (("Variant1", "paint_blue", "11"),
@@ -784,8 +798,9 @@ elif rebuild_only == "tractor-variants":
                         ("Variant3", "paint_red", "37"))
     for suffix, color, fleet_number in tractor_variants:
         name = f"SM_RampLabBaggageTractor_{suffix}"
-        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number),
-                     OUT / f"{name}.fbx")
+        merge_export(name, build_tractor(name, color=color, fleet_number=fleet_number,
+                                        enclosed_cab=True),
+                     OUT / f"{name}.fbx", scale=(1.01, 1.107, 1.19))
 elif rebuild_only == "tractor":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor=build_tractor()
@@ -878,9 +893,16 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
              "SM_RampLabFuelServiceTruck"):
     path=OUT/(name+".fbx")
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
-    models.append({"asset":name,"file":path.name,"bytes":path.stat().st_size,"sha256":digest,
-                   "license":"Original project-owned geometry and materials; no third-party mesh or texture.",
-                   "units":"metres; +X forward, +Z up"})
+    model={"asset":name,"file":path.name,"bytes":path.stat().st_size,"sha256":digest,
+           "license":"Original project-owned geometry and materials; no third-party mesh or texture.",
+           "units":"metres; +X forward, +Z up"}
+    if name in {"SM_RampLabBaggageTractor_Variant1",
+                "SM_RampLabBaggageTractor_Variant2",
+                "SM_RampLabBaggageTractor_Variant3"}:
+        model["configuration"]="closed-cab static depot fleet tractor"
+        model["envelope_m"]=[3.131,1.649,2.292]
+        model["dimension_reference"]="MULAG Comet 4 D official approximate product dimensions; proportions only"
+    models.append(model)
 (OUT/"provenance.json").write_text(json.dumps({
     "generator":"tools/goal53/generate_original_gse.py",
     "generator_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -892,6 +914,7 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
       {"title":"SPS BW-06 baggage cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf","use":"Cart/trailer proportions, tow-bar and conspicuity details."},
       {"title":"SPS BW-05 baggage cargo cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf","use":"Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."},
       {"title":"TLD JET-16 baggage tractor","url":"https://www.tld-group.com/products/baggage-tractors/jet-16/","use":"Official product photographs and broad tractor form/proportion cues; no visual material copied."},
+      {"title":"MULAG Comet 4 D towing tractor product overview","url":"https://www.mulag.de/fileadmin/content/media/01_flughafenfahrzeuge/produkte/mulag_gbf_product_overview_dok0219_447en.pdf","use":"Official closed-cab baggage tractor reference and approximate 3.13 x 1.65 x 2.29 m envelope; no image, geometry, brand, or trade dress copied."},
       {"title":"TUG Endurance baggage tractor sell sheet","url":"https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf","use":"Open-cab with hip-guard configuration as a precedent for the exposed operator station; no image, geometry, brand, or trade dress copied."},
       {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."},
       {"title":"Aircraft refueller equipment layouts and 10,000-gallon tanker reference","url":"https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience","use":"Tank/chassis proportions, multiple axles, raised service deck, hose and refuelling-equipment placement. No model, image, brand, or trade dress copied."}

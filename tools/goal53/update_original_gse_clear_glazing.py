@@ -25,6 +25,14 @@ MESH_NAMES = (
     "SM_RampLabPushbackTractor",
     "SM_RampLabFuelServiceTruck",
 )
+command_line = unreal.SystemLibrary.get_command_line()
+mesh_filter = []
+if "-Goal53GlazingMeshes=" in command_line:
+    mesh_filter = command_line.split("-Goal53GlazingMeshes=", 1)[1].split()[0].split(",")
+    unknown = set(mesh_filter).difference(MESH_NAMES)
+    if unknown:
+        raise ValueError("Unknown GSE glazing mesh(es): " + ", ".join(sorted(unknown)))
+selected_meshes = tuple(name for name in MESH_NAMES if not mesh_filter or name in mesh_filter)
 SOURCE_SLOT_FRAGMENT = "smoked_laminated_glass"
 SEAT_SLOT_FRAGMENT = "seat_vinyl"
 TINT = unreal.LinearColor(0.94, 0.98, 1.0, 1.0)
@@ -99,7 +107,7 @@ def main() -> None:
     instance = create_instance(parent)
     seat_instance = create_seat_instance(opaque_parent)
     updated = []
-    for mesh_name in MESH_NAMES:
+    for mesh_name in selected_meshes:
         mesh_path = f"/Game/Goal53/GSE/{mesh_name}"
         mesh = unreal.EditorAssetLibrary.load_asset(mesh_path)
         if not mesh:
@@ -142,6 +150,7 @@ def main() -> None:
         "seat_roughness": 0.78,
         "blend_mode": "translucent",
         "scope": "existing project-owned GSE glass material slots only",
+        "mesh_filter": list(selected_meshes),
         "mesh_bindings": updated,
         "rights": "Original RampLab-authored material parameters; uses existing project-owned shader and CC0 microdetail maps.",
         "zero_spend": True,
