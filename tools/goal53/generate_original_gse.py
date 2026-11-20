@@ -264,6 +264,24 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     root = bpy.context.object
     root.name = name
     root.data.name = name + "_Geometry"
+    if name in {"SM_RampLabBaggageTractor", "SM_RampLabPushbackTractor"}:
+        # Match the open-cab tractor envelope to TLD's published JST drawing:
+        # 2.985 m long, 1.44 m wide, 1.60 m tall. The previous source measured
+        # 3.10 x 1.49 x 1.926 m, leaving the guard canopy conspicuously tall.
+        # Preserve ground contact and the round tire geometry while lowering
+        # only the superstructure above the chassis/hood datum.
+        horizontal_scale = (2.985 / 3.10, 1.44 / 1.49)
+        z_datum = 0.80
+        z_upper_scale = (1.60 - z_datum) / (1.926 - z_datum)
+        inverse_world = root.matrix_world.inverted()
+        for vertex in root.data.vertices:
+            world = root.matrix_world @ vertex.co
+            world.x *= horizontal_scale[0]
+            world.y *= horizontal_scale[1]
+            if world.z > z_datum:
+                world.z = z_datum + (world.z - z_datum) * z_upper_scale
+            vertex.co = inverse_world @ world
+        root.data.update()
     # Some formed vehicle panels and text helpers contain n-gons. Triangulate
     # those before UV projection so FBX's later n-gon tessellation cannot
     # collapse multiple generated triangle UVs and produce invalid MikkTSpace
@@ -289,6 +307,9 @@ def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
     if scale != (1.0, 1.0, 1.0):
         root.dimensions = tuple(root.dimensions[i] * scale[i] for i in range(3))
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.context.view_layer.update()
+    print("GOAL53_ORIGINAL_GSE_ENVELOPE_M", name,
+          tuple(round(value, 4) for value in root.dimensions))
     for face in root.data.polygons:
         face.use_smooth = len(face.vertices) <= 4
     bpy.ops.export_scene.fbx(filepath=str(destination), use_selection=True,
@@ -825,6 +846,10 @@ elif rebuild_only == "tractor":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     tractor=build_tractor()
     merge_export("SM_RampLabBaggageTractor",tractor,OUT/"SM_RampLabBaggageTractor.fbx")
+elif rebuild_only == "open-cab-envelope":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    tractor=build_tractor()
+    merge_export("SM_RampLabBaggageTractor",tractor,OUT/"SM_RampLabBaggageTractor.fbx")
 elif rebuild_only == "trailer":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     cart=build_cart()
@@ -887,7 +912,7 @@ else:
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck"):
+if rebuild_only not in ("trailers", "tractor", "open-cab-envelope", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -922,6 +947,10 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
         model["configuration"]="closed-cab static depot fleet tractor"
         model["envelope_m"]=[3.131,1.649,2.292]
         model["dimension_reference"]="MULAG Comet 4 D official approximate product dimensions; proportions only"
+    elif name == "SM_RampLabBaggageTractor":
+        model["configuration"]="open-cab active baggage tractor"
+        model["envelope_m"]=[2.985,1.44,1.60]
+        model["dimension_reference"]="TLD JST Series published open-cab dimension drawing; envelope only"
     models.append(model)
 (OUT/"provenance.json").write_text(json.dumps({
     "generator":"tools/goal53/generate_original_gse.py",
@@ -934,6 +963,7 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
       {"title":"SPS BW-06 baggage cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf","use":"Cart/trailer proportions, tow-bar and conspicuity details."},
       {"title":"SPS BW-05 baggage cargo cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf","use":"Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."},
       {"title":"TLD JET-16 baggage tractor","url":"https://www.tld-group.com/products/baggage-tractors/jet-16/","use":"Official product photographs and broad tractor form/proportion cues; no visual material copied."},
+      {"title":"TLD JST Series airport cargo and baggage tractor brochure","url":"https://sbiaa.org/wp-content/uploads/2025/07/2024-05-22-Packet.pdf","use":"Published 2.985 x 1.44 x 1.60 m open-cab envelope and general mechanical proportions; geometry is independently authored."},
       {"title":"MULAG Comet 4 D towing tractor product overview","url":"https://www.mulag.de/fileadmin/content/media/01_flughafenfahrzeuge/produkte/mulag_gbf_product_overview_dok0219_447en.pdf","use":"Official closed-cab baggage tractor reference and approximate 3.13 x 1.65 x 2.29 m envelope; no image, geometry, brand, or trade dress copied."},
       {"title":"TUG Endurance baggage tractor sell sheet","url":"https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf","use":"Open-cab with hip-guard configuration as a precedent for the exposed operator station; no image, geometry, brand, or trade dress copied."},
       {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."},

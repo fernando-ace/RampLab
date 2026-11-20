@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "87e0700499d0ff1a6df6af8c45678bca0173629f58fc9db0d0621c23fa47b1db",
+  "generator_sha256": "4e6c703960cfc68790ba4413af368db8e3e69c6b1ec2c88aa47eaf3cd0d71fc2",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -24,6 +24,11 @@
       "title": "TLD JET-16 baggage tractor",
       "url": "https://www.tld-group.com/products/baggage-tractors/jet-16/",
       "use": "Official product photographs and broad tractor form/proportion cues; no visual material copied."
+    },
+    {
+      "title": "TLD JST Series airport cargo and baggage tractor brochure",
+      "url": "https://sbiaa.org/wp-content/uploads/2025/07/2024-05-22-Packet.pdf",
+      "use": "Published 2.985 x 1.44 x 1.60 m open-cab envelope and general mechanical proportions; geometry is independently authored."
     },
     {
       "title": "MULAG Comet 4 D towing tractor product overview",
@@ -50,10 +55,17 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 5428604,
-      "sha256": "55ca89f59b49cd557af0c1f52aa24ff08e377c123924f8c3436c951e55d1f67a",
+      "bytes": 5439196,
+      "sha256": "2956b492deb90367bafbb926a90dd43189adc0006744f157f56298653c4905eb",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
-      "units": "metres; +X forward, +Z up"
+      "units": "metres; +X forward, +Z up",
+      "configuration": "open-cab active baggage tractor",
+      "envelope_m": [
+        2.985,
+        1.44,
+        1.6
+      ],
+      "dimension_reference": "TLD JST Series published open-cab dimension drawing; envelope only"
     },
     {
       "asset": "SM_RampLabBaggageTrailer",

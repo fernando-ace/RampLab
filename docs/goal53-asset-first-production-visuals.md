@@ -2419,3 +2419,20 @@ The Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 views and 
 | Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, Equipment Yard, active service and Cinematic images |
 | Simulator authority, safety, airport geometry, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | material-only viewer change; package index |
 | Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
+
+### Continuation — reference-based open-cab baggage tractor envelope — 2026-11-20
+
+A direct Blender readback of the active open-cab baggage tractor measured 3.10 × 1.49 × 1.926 m. A TLD JST published drawing shows an open-cab envelope of approximately 2.985 × 1.44 × 1.60 m. The original source generator now maps the active tractor to that dimensional envelope, lowering only the upper station while preserving the chassis, tire radius, ground contact, hitches, materials, and independent static-mesh representation. The LOD0/1/2 FBX was regenerated and imported through the existing static-FBX path. Unreal readback confirms 11 project PBR slots, three LODs, and 298.5 × 144 × 160 cm full bounds. The same viewer actor and simulator snapshot mapping remain authoritative; no simulator or route code changed.
+
+The Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 live-state views and warmed Overview. Reference FPS was 47.9–61.3; warmed Overview 57.6–62.1; no sampled frame exceeded 500 ms. The fixed Equipment Yard screenshot still shows stylized vehicle forms at limited screen size. The changed open-cab tractor is dimensionally credible, but the capture does not establish production-quality appearance. Airport density, production-GSE appearance, and three-view portfolio acceptance remain FAIL. Generation, LOD and import evidence are in `evidence/goal53/runtime/goal53-open-cab-envelope-*`; the packaged suite and hashes are indexed in `goal53-open-cab-envelope-full-capture-index-20261120.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original open-cab source mesh matches published 2.985 × 1.44 × 1.60 m envelope | PASS as a dimensional correction | generator, source FBX, provenance, Unreal import bounds |
+| Static FBX import, 3 LODs, 11 PBR slots | PASS | LOD manifest and Unreal import log |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views plus warmed Overview | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 47.9–61.3 reference; 57.6–62.1 warmed; zero sampled stalls |
+| Production GSE visual quality | FAIL | direct packaged Equipment Yard review; still stylized at the fixed composition |
+| Airport-wide composition and three-view portfolio | FAIL | packaged Overview, Apron, Equipment Yard and Cinematic images |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer asset replacement only; package index |
+| Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
