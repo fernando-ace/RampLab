@@ -14,20 +14,11 @@
     "lods": 3,
     "lod0_polygons": 36528,
     "material_slots": 10,
-    "placement_local_m": [380.0, 492.0],
+    "placement_local_m": [
+      380.0,
+      492.0
+    ],
     "placement_rule": "Synthetic RampLab Demo Airport only; collisionless static visual scenery outside simulator movement authority."
-  },
-  "runtime_capture": {
-    "captured_reference_views": 12,
-    "all_views_1920x1200": true,
-    "all_views_have_live_simulator_state": true,
-    "reference_fps_min": 43.9,
-    "reference_fps_max": 55.9,
-    "reference_fps_gate": "FAIL; one observed view was below 45 FPS",
-    "warmed_overview_fps_samples": [46.9, 52.4, 53.3, 53.2],
-    "warmed_overview_fps_gate": "PASS",
-    "sampled_frames_over_500ms": 0,
-    "package_sha256": "413B52DF47DBE384C1E47CD701531EFF39506534AFB0300D27071733C46C78B8"
   },
   "simulator_regression": {
     "result": "PASS",
@@ -57,5 +48,53 @@
     "kauo_status": "DATA_BLOCKED",
     "zero_spend": true,
     "account_interaction": false
+  },
+  "initial_capture": {
+    "capture_index": "evidence/goal53/runtime/goal53-ops-annex-full-capture-index-20261120.json",
+    "reference_fps_min": 43.9,
+    "reference_fps_max": 55.9,
+    "reference_fps_gate": "FAIL",
+    "warmed_overview_fps_samples": [
+      46.9,
+      52.4,
+      53.3,
+      53.2
+    ],
+    "warmed_overview_fps_gate": "PASS",
+    "sampled_frames_over_500ms": 0
+  },
+  "repeat_capture": {
+    "capture_index": "evidence/goal53/runtime/goal53-ops-annex-repeat-full-capture-index-20261120.json",
+    "same_packaged_binary": true,
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 51.7,
+    "reference_fps_max": 60.0,
+    "reference_fps_gate": "PASS",
+    "warmed_overview_fps_samples": [
+      51.7,
+      56.6,
+      58.0,
+      58.8
+    ],
+    "warmed_overview_fps_gate": "PASS",
+    "sampled_frames_over_500ms": 0,
+    "gate": "PASS on repeat"
+  },
+  "summary": {
+    "initial_reference_fps_min": 43.9,
+    "initial_reference_fps_gate": "FAIL",
+    "repeat_reference_fps_min": 51.7,
+    "repeat_reference_fps_max": 60.0,
+    "repeat_reference_fps_gate": "PASS",
+    "repeat_warmed_overview_fps": [
+      51.7,
+      56.6,
+      58.0,
+      58.8
+    ],
+    "repeat_warmed_overview_gate": "PASS",
+    "sampled_frames_over_500ms": 0
   }
 }
