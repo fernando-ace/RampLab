@@ -368,26 +368,25 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     add(box("Seat back",(-.71,0,1.40),(.15,.47,.47),M["seat"],.055))
     # The laminated pane sits at X=0.052 m. Keep all operator controls on
     # the cabin side of it so the seat and steering station read through glass.
-    beam("Steering column",(-.30,0,.87),(-.12,0,1.22),.032,M["metal"])
-    torus("Steering wheel",(-.12,0,1.22),.12,.017,M["darkmetal"],"Y")
-    # Glazed, enclosed operator cabin with formed gaskets, dash, and wiper.
-    # The windscreen remains a flat laminated safety pane; dark reveal rails
-    # and narrow formed pillars make its edge legible at real-time distances.
-    add(box("Front windscreen gasket",(.012,0,1.395),(.075,.84,.58),M["darkmetal"],.018))
-    add(box("Front laminated windscreen",(.052,0,1.405),(.025,.77,.50),M["glass"],.012))
+    beam("Steering column",(-.31,0,.87),(-.09,0,1.22),.032,M["metal"])
+    torus("Steering wheel",(-.09,0,1.22),.10,.016,M["darkmetal"],"Y")
+    # Open-cab configuration: keep the protective canopy and strong windscreen
+    # frame rails, but leave the front aperture open so the controls and seat
+    # remain legible at apron viewing distances without a glass shader.
     beam("Front windscreen header",(.045,-.415,1.665),(.045,.415,1.665),.035,M["metal"])
     beam("Front windscreen lower rail",(.045,-.415,1.145),(.045,.415,1.145),.027,M["darkmetal"])
     # Driver-facing instrument pod, steering controls, and low-profile wiper.
     add(profile_prism("Instrument panel brow",[
-        (-.285,1.105),(-.070,1.105),(0.0,1.225),(-.19,1.255),(-.29,1.22)],
+        (-.485,1.105),(-.270,1.105),(-.20,1.225),(-.39,1.255),(-.49,1.22)],
         0,.70,M["darkmetal"],.018))
-    add(box("Instrument display glass",(-.11,0,1.205),(.012,.30,.105),M["glass"],.008))
-    beam("Windscreen wiper arm",(.073,-.30,1.29),(.073,-.03,1.325),.012,M["darkmetal"])
-    beam("Windscreen wiper blade",(.073,-.03,1.325),(.073,.20,1.32),.014,M["metal"])
+    add(box("Instrument display glass",(-.25,0,1.205),(.012,.30,.105),M["glass"],.008))
     for side in (-1,1):
-        add(profile_prism("Sloped cab side glazing",[
-            (-.77,1.245),(-.72,1.615),(-.27,1.635),(-.18,1.245)],
-            side*.423,.025,M["glass"],.008))
+        # This is the common open-cab baggage-tractor configuration. Keep the
+        # upper side aperture genuinely open so the operator station reads in
+        # the real-time viewer; the lower door shell remains a hip guard.
+        beam("Open cab upper side rail",(-.73,side*.438,1.625),(-.22,side*.438,1.645),.024,M["metal"])
+        beam("Open cab rear side rail",(-.77,side*.438,1.245),(-.72,side*.438,1.615),.021,M["metal"])
+        beam("Open cab forward side rail",(-.18,side*.438,1.245),(-.27,side*.438,1.615),.021,M["metal"])
         beam("Rear cab pillar",(-.79,side*.445,1.18),(-.79,side*.445,1.68),.043,M["metal"])
         beam("Forward cab pillar",(-.145,side*.445,1.18),(-.145,side*.445,1.72),.043,M["metal"])
         beam("Cab lower glazing seal",(-.75,side*.444,1.245),(-.17,side*.444,1.245),.021,M["darkmetal"])
@@ -893,6 +892,7 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
       {"title":"SPS BW-06 baggage cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf","use":"Cart/trailer proportions, tow-bar and conspicuity details."},
       {"title":"SPS BW-05 baggage cargo cart data sheet","url":"https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf","use":"Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."},
       {"title":"TLD JET-16 baggage tractor","url":"https://www.tld-group.com/products/baggage-tractors/jet-16/","use":"Official product photographs and broad tractor form/proportion cues; no visual material copied."},
+      {"title":"TUG Endurance baggage tractor sell sheet","url":"https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf","use":"Open-cab with hip-guard configuration as a precedent for the exposed operator station; no image, geometry, brand, or trade dress copied."},
       {"title":"AES-GSE TLD NBL belt loader","url":"https://www.aes-gse.com/our-services/gse-fleet/nbl-11/","use":"Belt-loader equipment configuration and safety details."},
       {"title":"Aircraft refueller equipment layouts and 10,000-gallon tanker reference","url":"https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience","use":"Tank/chassis proportions, multiple axles, raised service deck, hose and refuelling-equipment placement. No model, image, brand, or trade dress copied."}
     ],"assets":models},indent=2)+"\n",encoding="utf-8")

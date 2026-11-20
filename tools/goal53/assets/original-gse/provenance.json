@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "4d55f281a096935f3a40315cb5189a99702214fbbf8c7901519f9564b1871a3e",
+  "generator_sha256": "372150ae04411d8e6cc343a81f5d76f40aeb0f04d9cd34ac14d41e5fb3288b8c",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -26,6 +26,11 @@
       "use": "Official product photographs and broad tractor form/proportion cues; no visual material copied."
     },
     {
+      "title": "TUG Endurance baggage tractor sell sheet",
+      "url": "https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf",
+      "use": "Open-cab with hip-guard configuration as a precedent for the exposed operator station; no image, geometry, brand, or trade dress copied."
+    },
+    {
       "title": "AES-GSE TLD NBL belt loader",
       "url": "https://www.aes-gse.com/our-services/gse-fleet/nbl-11/",
       "use": "Belt-loader equipment configuration and safety details."
@@ -40,8 +45,8 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 5431916,
-      "sha256": "b1637e61629774f21e89b835181077b0ac7afd4d87ab5483b7da3da5e0c0ef2d",
+      "bytes": 5428780,
+      "sha256": "e4e49938d263e0ec9fcae7be0b518832107d30c335a3a0bd226483d8bd49d7af",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
@@ -56,24 +61,24 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant1",
       "file": "SM_RampLabBaggageTractor_Variant1.fbx",
-      "bytes": 5181164,
-      "sha256": "de7fb83a7c07d9e012b7c227fa96c79c67a884bde4dc3f7675b682233108663e",
+      "bytes": 5178764,
+      "sha256": "b5a2461bce237b9a977fca3e618f5a37cd46c82a0813b1fa5a2b9fcb4da2aff5",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTractor_Variant2",
       "file": "SM_RampLabBaggageTractor_Variant2.fbx",
-      "bytes": 5732412,
-      "sha256": "d665eadc00fc2e0374aa5c76aa89cd77aa84c2ca88080a215bd4d4139b8c8c15",
+      "bytes": 5720812,
+      "sha256": "316081d5c2294a9ad1eabf91f04073389945d30819fd7530891f1d21ad7af4c0",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
     {
       "asset": "SM_RampLabBaggageTractor_Variant3",
       "file": "SM_RampLabBaggageTractor_Variant3.fbx",
-      "bytes": 5511276,
-      "sha256": "0e9d1cf2e48f9e2f89cffea0c87dd33c7644d4b4721bdcca78595466b26801ef",
+      "bytes": 5510892,
+      "sha256": "a77df818f79099353924435a376ad0b468572094baa79f8dabda7e679b57209f",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },
@@ -112,8 +117,8 @@
     {
       "asset": "SM_RampLabPushbackTractor",
       "file": "SM_RampLabPushbackTractor.fbx",
-      "bytes": 5455420,
-      "sha256": "ed11e683b3c73c778b8d3efd05e48460a7c982c5e7c361381cde507c149837f2",
+      "bytes": 5451788,
+      "sha256": "d6592aac163710ec072d8888e26829def2319b6746b5a0499709f0871cbcaee7",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up"
     },

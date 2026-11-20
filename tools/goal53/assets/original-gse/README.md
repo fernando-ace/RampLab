@@ -4,7 +4,7 @@ These eleven static meshes are generated from source by `tools/goal53/generate_o
 
 ## Contents
 
-- `SM_RampLabBaggageTractor.fbx`: simulator-driven tractor; +X is the towing direction. Its refined cab adds close-mounted braced mirrors, glass seals, an instrument pod, and a visible wiper. The steering column, wheel, and instrument panel now sit behind the laminated windscreen inside the operator station; a packaged-image review found the earlier controls had been placed outside the pane.
+- `SM_RampLabBaggageTractor.fbx`: simulator-driven open-cab tractor; +X is the towing direction. It has an overhead protective canopy, framed open front and sides, lower hip guards, suspension seat, steering column and wheel, instrument panel, braced mirrors, lights, formed body panels, and detailed treaded wheels. The exposed operator station replaces dark glazing that obscured the seat in packaged views.
 - The same source rebuild can reproduce the live tractor and static finish variants with `GOAL53_REBUILD_ONLY=tractor-fleet`; it skips the Blender preview. The meshes are included in the packaged runtime captures indexed by `evidence/goal53/runtime/goal53-articulated-baggage-trail-full-capture-index-20261119.json`; they remain below the Goal 53 production-GSE visual gate.
 - `SM_RampLabBaggageTractor_Variant1..3.fbx`: static yard-only companion tractors in blue, warm white, and safety red project-owned fleet finishes, with distinct fleet stencils. The simulator-driven tractor remains the original amber mesh.
 - `SM_RampLabBaggageTrailer.fbx`: enclosed, luggage-loaded trailer; +X is the drawbar direction. Three copies are placed by the existing viewer adapter.
@@ -25,7 +25,8 @@ Non-redistributed references consulted for proportions and construction cues:
 - [ACRP Report 25, Airport Passenger Terminal Planning and Design](https://crp.trb.org/acrpwebresource2/wp-content/themes/acrp-child/documents/005/original/acrp_rpt_025v1.pdf), published planning dimensions and line drawings.
 - [SPS BW-06 baggage cart datasheet](https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf), cart proportions, tow-bar and reflector details.
 - [SPS BW-05 baggage cargo cart datasheet](https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf), road-going cart envelope, 850 mm tow-bar, four-wheel layout, and side canvas curtain. Its published dimensions are a reference only; RampLab geometry is original and was not traced or copied.
-- [TLD JET-16 baggage tractor](https://www.tld-group.com/products/baggage-tractors/jet-16/), official product photographs and broad open-cab tractor form/proportion cues. No photographs, mesh, branding, or trade dress were copied.
+- [TLD JET-16 baggage tractor](https://www.tld-group.com/products/baggage-tractors/jet-16/), official product photographs and broad tractor form/proportion cues. No photographs, mesh, branding, or trade dress were copied.
+- [TUG Endurance baggage tractor sell sheet](https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf), open-cab with hip-guard configuration supports the exposed operator station. No photograph, mesh, branding, or trade dress were copied.
 - [AES-GSE TLD NBL belt loader](https://www.aes-gse.com/our-services/gse-fleet/nbl-11/), belt-loader arrangement.
 - [AviationPros customizable fueling experience](https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience), refueller tank/chassis proportions, raised service deck, and hose/equipment arrangement. Reference only; no external geometry or imagery copied.
 
