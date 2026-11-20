@@ -1,6 +1,22 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged 12-view suite plus warmed Overview: `evidence/goal53/runtime/goal53-gse-open-front-full-capture-index-20261120.json`. All 12 unchanged reference views are 1920×1200 with live simulator state; reference FPS is 55.6–66.1, warmed Overview is 58.8–63.7, and sampled frames over 500 ms are zero. The supplemental packaged equipment detail now clearly exposes the baggage tractor seat and steering station through an original open-cab design. The fixed yard view still shows small, stylized equipment and the Overview remains sparse, so airport-wide, production-GSE, and portfolio visual gates remain failed. Cesium-enabled packaging is working; simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. No purchase, account interaction, or human asset installation is required for continued work. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-fbo-facade-concrete-final-full-capture-index-20261120.json`. All 12 unchanged reference views are 1920×1200 with live simulator state; reference FPS is 45.0–64.0, warmed Overview is 59.9–62.9, and sampled frames over 500 ms are zero. The CC0 facade treatment and source UV update package successfully, but the unchanged Overview remains sparse and the terminal/GSE remain too small or stylized for the airport-wide, production-GSE, and portfolio visual gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. No purchase, account interaction, or human asset installation is required. Goal 53 is not complete.
+
+### Continuation — CC0 FBO cladding with physical-scale UVs — 2026-11-20
+
+I integrated Poly Haven's CC0 `Concrete Wall 009` diffuse, OpenGL normal, and roughness maps on the mineral-composite material slot of the original synthetic FBO. The repeatable source generator now writes 1.8 m physical-scale UVs only on that cladding; other material slots and terminal dimensions are unchanged. A focused Unreal Python importer records direct source URLs, license, hashes, imported texture settings, and the confirmed 11 material slots. The viewer adapter overrides only `FBO___warm_mineral_composite_cladding`; the environment actor remains static scenery and simulator authority is unchanged.
+
+The first world-aligned material prototype was rejected after packaged evidence showed a tiled look and 34.8 FPS minimum. The retained UV-based version passed the unchanged package suite at 45.0–64.0 FPS, warmed Overview 59.9–62.9 FPS, and zero sampled frames over 500 ms. All 12 reference views contain live simulator state at 1920×1200. Direct inspection shows the airport Overview is still dominated by empty apron, the terminal remains small in the portfolio views, and periodic cladding aliasing is still visible at distance. Thus this is a documented scenery/material milestone, not a visual-gate pass; the facade texture needs further work.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 map provenance, hashes, static-FBX UV generation, imported material | PASS as a scenery/material milestone | `tools/goal53/assets/original-structures/concrete_wall_009/`; `import_fbo_concrete_facade.py`; terminal provenance and Unreal import log |
+| Targeted viewer binding to the mineral cladding slot | PASS | `RampLabAirportEnvironment.cpp`; facade material import readback |
+| Cesium-enabled Win64 package and unchanged 12-view runtime suite | PASS for build/evidence acquisition | `package-fbo-facade-concrete-final-20261120.log`; `goal53-fbo-facade-concrete-final-full-capture-index-20261120.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS in this run | 45.0–64.0 reference; 59.9–62.9 warmed; zero sampled stalls |
+| Airport-wide, production GSE, three-view portfolio visual gates | FAIL | Packaged Overview, GSE-focused, Apron, and Cinematic captures; terminal remains small and the airport composition sparse |
+| Simulator authority, operational geometry, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer/static-scenery-only changes; latest runtime index; previous 232/232 simulator regression |
+| Goal 53 complete / human asset action required | NO / NO | Visual acceptance remains unmet; further autonomous local asset and scene work remains possible |
 
 ### Continuation — snapshot-path baggage-trailer articulation — 2026-11-19
 

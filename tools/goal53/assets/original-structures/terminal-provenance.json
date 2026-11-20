@@ -2,18 +2,19 @@
   "asset": "SM_RampLabFboTerminal",
   "generator": "tools/goal53/generate_original_terminal.py",
   "file": "SM_RampLabFboTerminal.fbx",
-  "bytes": 576812,
-  "sha256": "87426d67707356b10ba2ff26bd5a8ec9fdf24cafccbc67e03744660b304eb101",
+  "bytes": 576140,
+  "sha256": "8ada8e4578ea499a7f4838bfd66a83fe935f7df3110ecec44f74acb89440673d",
   "blender_version": "5.2.3 LTS",
   "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
   "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
   "dimensions": "82 m facade length x 35.93 m overall depth including lounge and canopies x 10.5 m height",
   "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
+  "cladding_uv": "World-meter UVs at 1 UV unit per 1.8 m Poly Haven tile on warm mineral composite cladding. Other material slots retain their original UVs.",
   "lod_pipeline": {
     "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
     "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
-    "bytes": 1203884,
-    "sha256": "e4b7a4654b108bf929a42d6a750706ddfe151ce57baa943111e5493868c5e7b5",
+    "bytes": 1202876,
+    "sha256": "92d8a1b6ba29a49f316519715e5fed6a9e9d8bef431d9b2626846f6c46a09f45",
     "lods": [
       {
         "lod": 0,
@@ -38,11 +39,11 @@
   "unreal_import": {
     "asset": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
     "source": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
-    "source_sha256": "e4b7a4654b108bf929a42d6a750706ddfe151ce57baa943111e5493868c5e7b5",
+    "source_sha256": "92d8a1b6ba29a49f316519715e5fed6a9e9d8bef431d9b2626846f6c46a09f45",
     "lod_count": 3,
     "material_slots": 11,
     "bounds_extent_cm": [
-      4200,
+      4200.0,
       1796.2500610351562,
       524.999982158195
     ]

@@ -1,0 +1,345 @@
+{
+  "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": true,
+  "package": "evidence/goal53/packages/fbo-facade-concrete-20261120/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "evidence/goal53/packages/fbo-facade-concrete-20261120/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366559232,
+      "sha256": "7D3BF1D9114C3382C3069FBF3498EE30BACA75CF205EED812AD3494AE2F81BC6"
+    },
+    {
+      "path": "evidence/goal53/packages/fbo-facade-concrete-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "F813E268FFE67FD01DB1D8EBF8821B1A68CD0E1F74CFAFF3B73B8BEF8E5A2AB7"
+    },
+    {
+      "path": "evidence/goal53/packages/fbo-facade-concrete-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 236092928,
+      "sha256": "2FA8EEA2756D00E969DCBF050FAEC1193BE2F9692D3F6EEF35550BFF9E6FF0C6"
+    },
+    {
+      "path": "evidence/goal53/packages/fbo-facade-concrete-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 215317,
+      "sha256": "0B3B0359622A15F7D713516612D56AB6EB5EEEB97BB56834BEF71A1D55C3C08A"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/package-fbo-facade-concrete-20261120.log",
+    "sha256": "EA9B7344887272C2BB8291A965647DA5270E75EF59A5A9CCE2522D417605926E"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 34.8,
+    "reference_fps_max": 49.1,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      49.5,
+      48.2,
+      50.4,
+      50.3
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-airport-overview.png",
+      "image_sha256": "42E1CBC5F8F353D4E3FA17405E565A6ABD75BA61F5B6ACE5BDCD8233899CC0ED",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-airport-overview.log",
+      "runtime_log_sha256": "0B21547788943746A9DCB6B8A0696C5263EFC7D612938B37D7E5B40638E70F87",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-apron-operation.png",
+      "image_sha256": "1308626BE74630FE104B4DE54F6D7C47149EE043038E307B4C482FA6C7106E31",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-apron-operation.log",
+      "runtime_log_sha256": "A81C8BC584FDE017F560AE8DACACAFA5D0AA607A6A10F3A85B7240482B61EDE7",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        34.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-active-aircraft-service.png",
+      "image_sha256": "3741F6DD23A47264B48623810DDBE809E3050EFFA8C0634C77FFB48C6104A9AA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-active-aircraft-service.log",
+      "runtime_log_sha256": "018E0D093093917A89DECB21536FACA47213E681EBC096776979D4B41C4202AF",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        35.5,
+        35.9,
+        37.6,
+        37.0,
+        35.8,
+        35.6,
+        37.5,
+        39.0,
+        39.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-taxi-operation.png",
+      "image_sha256": "9D22ED187238073D3A85C4746C275D1FCD825EC4E962C62ADBADB59814D57CAA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-taxi-operation.log",
+      "runtime_log_sha256": "E71DD70910520103C87385F1728337F2B67F075E6C5C9B1177E228574A5A52CD",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.1,
+        46.2,
+        42.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-runway-environment.png",
+      "image_sha256": "416C2BBCEC97C76A525D9C4436B7137DDF66F2926C0305D46D5234EFBF56A409",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-runway-environment.log",
+      "runtime_log_sha256": "1763FDDC069D7100A95EFD5959E80C1451D2C09969B1B1E22ED36D6B7A32FEFE",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.7,
+        38.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-low-angle-aircraft.png",
+      "image_sha256": "EF21541495AE9BB4AF5581F7559DD03EF2CB9A577B610839A57284E295A9368F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-low-angle-aircraft.log",
+      "runtime_log_sha256": "E125C2D205D996124D6B0D1DC2BB405EBFD915AB9DD23FDFAA4A2806562110DC",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-gse-focused.png",
+      "image_sha256": "10014877055953C944A01DDC7708B3924465C47B737CC33BC9657C905FCE12BA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-gse-focused.log",
+      "runtime_log_sha256": "3A60984878A8405367268428A69D940CC7A152B7CDEEB7D24ACB27472E7EE0C8",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-gse-fuel-truck-active.png",
+      "image_sha256": "0B2E3B77B1DAA1B43AC79DE3D9097F637AD4FA30F3E19C073F1117EDC2A5DA96",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "1C241DE31C3D4BEFE66FC3C67FEB1F8DF04824121DE342877D5B5ED646FA3F4C",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-gse-fuel-truck-follow-side.png",
+      "image_sha256": "6B0AC6274DA549FA17D194DB5A5AD6BAFDEC1F01FE880A11C5F05E1B51DD94CC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "AA8AC54E84B0B064F302C1405CC27D6EA035A715144D1401A02BF5C280F8A5E7",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-cinematic-hero.png",
+      "image_sha256": "85D6A182A24435379C005A590A0BF1194318CD7C13A230ABC8B7384F9D6FF233",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-cinematic-hero.log",
+      "runtime_log_sha256": "9C6D39B0B8925063B4B77619005925B56EF5EEF3470785BEF6F80CF6BFC7809C",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-debug-mode-proof.png",
+      "image_sha256": "ABE92E53EAA6645E2ABD87DBB8F45064723E30D271B17AD5467B78DB99DB4AA8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-debug-mode-proof.log",
+      "runtime_log_sha256": "A260C237D9DE6A26FCE88A43BA513D35AAACBA9BD1BAAD38341FBBB31F9916B1",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+      "image": "evidence/goal53/after/fbo-facade-concrete-20261120-presentation-mode-proof.png",
+      "image_sha256": "35F7202D7F7B2A6F3D1778B50B0CFC7CB4B18B8B2F61DC9C9AE112824E45D333",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-presentation-mode-proof.log",
+      "runtime_log_sha256": "B34EC9A114FF940A050AAEE06ABCF0AB2163109F6A515F2352455E16D469C263",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "a998b84a5466506dd6b5d4336d20e79e6072cede",
+    "image": "evidence/goal53/after/fbo-facade-concrete-20261120-warmed30-airport-overview.png",
+    "image_sha256": "687BE7D3E8A50555CCC96581C6A1126D05CE1006AACFFC8B82C5F3DC19EA75D8",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/fbo-facade-concrete-20261120-warmed30-airport-overview.log",
+    "runtime_log_sha256": "6182CBE87A30728B20480E9BD16F75551EB3ED77BB32D1D6544B70F0ED49CB4A",
+    "audio_disabled_for_capture": true,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      49.5,
+      48.2,
+      50.4,
+      50.3
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

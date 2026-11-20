@@ -248,6 +248,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
         TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
     HangarFacadeMaterial = HangarFacade.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> FboFacadeConcrete(
+        TEXT("/Game/Goal53/Materials/FboFacade/M_RampLabFboFacadeConcrete.M_RampLabFboFacadeConcrete"));
+    FboFacadeConcreteMaterial = FboFacadeConcrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
         TEXT("/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_diff_2k.concrete_floor_01_diff_2k"));
     ConcreteTexture = Concrete.Object;
@@ -2089,6 +2092,19 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     Mesh->SetRelativeTransform(AssetWorldTransform.GetRelativeTransform(SceneRoot->GetComponentTransform()));
     Mesh->SetMobility(EComponentMobility::Static);
     Mesh->RegisterComponent();
+    if (Name == TEXT("DemoRampLabFboTerminal") && FboFacadeConcreteMaterial != nullptr) {
+        const TArray<FStaticMaterial>& Slots = Asset->GetStaticMaterials();
+        bool bBoundCladding = false;
+        for (int32 SlotIndex = 0; SlotIndex < Slots.Num(); ++SlotIndex) {
+            const FString SlotName = Slots[SlotIndex].MaterialSlotName.ToString();
+            if (SlotName.Contains(TEXT("mineral_composite_cladding"), ESearchCase::IgnoreCase)) {
+                Mesh->SetMaterial(SlotIndex, FboFacadeConcreteMaterial);
+                bBoundCladding = true;
+            }
+        }
+        UE_LOG(LogRampLab, Display, TEXT("Goal 53 FBO facade CC0 material: bound=%s slots=%d"),
+            bBoundCladding ? TEXT("true") : TEXT("false"), Slots.Num());
+    }
     if (Name.StartsWith(TEXT("DemoGPL2"))) {
         UE_LOG(LogRampLab, Display, TEXT("Goal 53 static asset adapter: name=%s location=%s rotation=%s bounds=%s"),
             *Name, *Mesh->GetComponentLocation().ToString(), *Mesh->GetComponentRotation().ToString(),

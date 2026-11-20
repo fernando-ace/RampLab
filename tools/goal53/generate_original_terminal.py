@@ -8,6 +8,7 @@ from pathlib import Path
 import hashlib
 import json
 import math
+import os
 
 import bpy
 from mathutils import Vector
@@ -250,6 +251,27 @@ def build_terminal():
 
 
 def merge(objects):
+    # World-meter UVs keep architectural materials at a predictable physical
+    # tile size after the pieces are joined into one static mesh. The facade
+    # uses the 1.8 m Poly Haven concrete tile; other slots are left untouched.
+    for obj in objects:
+        if obj.type != "MESH" or not any(
+            material is not None and material.name == M["wall"].name
+            for material in obj.data.materials
+        ):
+            continue
+        mesh = obj.data
+        uv_layer = mesh.uv_layers.active or mesh.uv_layers.new(name="UVMap")
+        for polygon in mesh.polygons:
+            normal = polygon.normal
+            axis = max(range(3), key=lambda candidate: abs(normal[candidate]))
+            uv_axes = [candidate for candidate in range(3) if candidate != axis]
+            for loop_index in polygon.loop_indices:
+                vertex = mesh.vertices[mesh.loops[loop_index].vertex_index]
+                uv_layer.data[loop_index].uv = (
+                    vertex.co[uv_axes[0]] / 1.8,
+                    vertex.co[uv_axes[1]] / 1.8,
+                )
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
         obj.select_set(True)
@@ -331,7 +353,8 @@ objects = build_terminal()
 base = merge(objects)
 export_mesh(SOURCE, [base])
 lod_counts = make_lods(base)
-render_preview(objects)
+if os.environ.get("RAMPLAB_SKIP_ORIGINAL_TERMINAL_PREVIEW") != "1":
+    render_preview(objects)
 manifest = {
     "asset": NAME,
     "generator": "tools/goal53/generate_original_terminal.py",
@@ -343,6 +366,7 @@ manifest = {
     "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
     "dimensions": "82 m facade length x 35.93 m overall depth including lounge and canopies x 10.5 m height",
     "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
+    "cladding_uv": "World-meter UVs at 1 UV unit per 1.8 m Poly Haven tile on warm mineral composite cladding. Other material slots retain their original UVs.",
     "lod_pipeline": {
         "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
         "file": str(LOD_SOURCE.relative_to(ROOT)),
