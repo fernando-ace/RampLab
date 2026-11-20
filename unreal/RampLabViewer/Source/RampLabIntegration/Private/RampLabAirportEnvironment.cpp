@@ -1828,6 +1828,18 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                // Fill the landside gap between the terminal and the simulator's
+                // maintenance pad with a project-authored hangar. This is static
+                // synthetic-airport scenery only: it has no simulator identity,
+                // route, task, collision, or operational footprint.
+                if (OriginalMaintenanceHangarMesh != nullptr) {
+                    const double GroundOffsetCm = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z;
+                    AddStaticAsset(TEXT("DemoVisualOnlySecondaryHangar"), OriginalMaintenanceHangarMesh,
+                        ToLocal({300.0, 492.0}, GroundOffsetCm), FVector::OneVector);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only hangar: asset=SM_RampLabMaintenanceHangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false"));
+                }
+
                 // Static airport dressing is deliberately clear of every
                 // simulator-authored movement surface and has no collision.
                 const auto FenceMaterial = CreateMaterial(FLinearColor(0.19f, 0.23f, 0.22f));
