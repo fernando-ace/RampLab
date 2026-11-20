@@ -47,6 +47,9 @@ M = {
     "letter": mat("FBO | ivory sign lettering", (0.89, 0.84, 0.68), 0.12, 0.36),
     "concrete": mat("FBO | reinforced foundation", (0.29, 0.31, 0.30), 0.02, 0.82),
     "safety": mat("FBO | amber safety marker", (0.92, 0.46, 0.045), 0.13, 0.36),
+    "solar_cell": mat("FBO | blue-black photovoltaic glass", (0.026, 0.071, 0.105), 0.54, 0.19),
+    "solar_frame": mat("FBO | photovoltaic aluminium framing", (0.37, 0.42, 0.43), 0.74, 0.28),
+    "solar_grid": mat("FBO | photovoltaic cell separators", (0.10, 0.17, 0.20), 0.58, 0.24),
 }
 
 
@@ -105,6 +108,78 @@ def add_text(name, body, location, size, material):
     return obj
 
 
+def add_standing_seam_roof():
+    """Add one efficient raised-profile mesh across the FBO's roof membrane."""
+    vertices, faces = [], []
+    roof_z = 8.74
+    y0, y1 = -12.9, 12.9
+    cross_section = ((-.055, 0.0), (-.033, .024), (-.020, .052),
+                     (.020, .052), (.033, .024), (.055, 0.0))
+    seam_centres = [(-40.0 + index * .62) for index in range(130)]
+    for centre in seam_centres:
+        offset = len(vertices)
+        for y in (y0, y1):
+            vertices.extend((centre + x, y, roof_z + z) for x, z in cross_section)
+        for section in range(len(cross_section) - 1):
+            faces.append((offset + section, offset + section + 1,
+                          offset + len(cross_section) + section + 1,
+                          offset + len(cross_section) + section))
+        faces.extend(((offset, offset + len(cross_section),
+                       offset + len(cross_section) + 1, offset + 1),
+                      (offset + len(cross_section) - 1, offset + 2 * len(cross_section) - 1,
+                       offset + 2 * len(cross_section) - 2, offset + len(cross_section) - 2)))
+    mesh = bpy.data.meshes.new("FBO_StandingSeamRoof_IntegratedMesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.validate(clean_customdata=True)
+    mesh.update()
+    obj = bpy.data.objects.new("Raised folded standing-seam roof ribs", mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(M["roof"])
+    return obj
+
+
+def add_solar_roof_arrays(add):
+    """Add two restrained, serviceable PV fields on the landside roof plane."""
+    modules_x, modules_y = 6, 4
+    module_w, module_d = 1.48, .93
+    pitch_x, pitch_y = 1.58, 1.05
+    roof_z = 8.792
+    for array_index, centre_x in enumerate((-20.5, 15.5), start=1):
+        centre_y = 7.0
+        x0 = centre_x - (modules_x - 1) * pitch_x * .5
+        y0 = centre_y - (modules_y - 1) * pitch_y * .5
+        array_width = (modules_x - 1) * pitch_x + module_w
+        array_depth = (modules_y - 1) * pitch_y + module_d
+        # Low-profile aluminium rails and short feet keep the photovoltaic field
+        # grounded on the metal roof without a visually heavy support structure.
+        for side in (-1, 1):
+            add(box(f"PV array {array_index} transverse support rail",
+                (centre_x, centre_y + side * array_depth * .31, roof_z + .075),
+                (array_width + .24, .075, .11), M["solar_frame"], .018))
+        for row in range(modules_y):
+            for column in range(modules_x):
+                x = x0 + column * pitch_x
+                y = y0 + row * pitch_y
+                z = roof_z + .19
+                # Dark glass laminates have thin silver perimeter rails; faint
+                # crossbars break the large surfaces at real module scale.
+                add(box(f"PV array {array_index} module glass",
+                    (x, y, z), (module_w, module_d, .035), M["solar_cell"], .018))
+                for side in (-1, 1):
+                    add(box(f"PV array {array_index} module side frame",
+                        (x + side * (module_w - .05) * .5, y, z + .022),
+                        (.045, module_d, .026), M["solar_frame"], .008))
+                    add(box(f"PV array {array_index} module end frame",
+                        (x, y + side * (module_d - .05) * .5, z + .022),
+                        (module_w, .045, .026), M["solar_frame"], .008))
+                for divider in (-1, 1):
+                    add(box(f"PV array {array_index} cell separator",
+                        (x + divider * module_w / 6, y, z + .021),
+                        (.012, module_d - .09, .009), M["solar_grid"], .003))
+                add(box(f"PV array {array_index} cell crossbar",
+                    (x, y, z + .021), (module_w - .09, .012, .009), M["solar_grid"], .003))
+
+
 def build_terminal():
     made = []
     add = lambda obj: made.append(obj) or obj
@@ -119,6 +194,8 @@ def build_terminal():
     add(box("Deep roof overhang", (0, 0, wall_h), (length + 2.0, depth + 2.0, 0.42), M["metal"], 0.11))
     add(box("Roof membrane and parapet cap", (0, 0, wall_h + 0.36),
             (length + 1.0, depth + 1.0, 0.36), M["roof"], 0.08))
+    add(add_standing_seam_roof())
+    add_solar_roof_arrays(add)
 
     # The apron facade is a full-height lobby curtain wall set between broad
     # mineral-clad end piers, with separate glass bays and three transoms.
@@ -292,6 +369,7 @@ def export_mesh(path, objects):
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, object_types={"MESH"},
         apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
         mesh_smooth_type="FACE", use_tspace=False, add_leaf_bones=False, path_mode="AUTO",
+        use_metadata=False,
         embed_textures=False)
 
 

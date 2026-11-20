@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "0b4c693c2dda15093586972abbbc0486d1cd644f",
-  "latest_packaged_evaluation_commit": "FBO fallback-slot correction committed as 0b4c693. Fresh packaged fixed-suite evaluation is evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json. Reference FPS 48.9-59.6, warmed Overview 56.2-58.8, zero sampled frames over 500 ms; airport-wide, production-GSE, and portfolio visual gates remain failed.",
+  "latest_packaged_evaluation_commit": "Final FBO roof-detail package was built from working tree source commit b56eb9d and captures all 12 unchanged 1920x1200 views with live simulator state: 48.2-57.2 reference FPS, 57.2-61.0 warmed Overview FPS, zero sampled frames over 500 ms. The original FBO now has visible standing seams and photovoltaic arrays. Airport-wide composition, production GSE, and portfolio visual gates still fail. See evidence/goal53/runtime/goal53-terminal-roof-detail-visual-assessment-20261120.json.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The latest packaged run captures all 12 unchanged 1920x1200 views with live simulator state and passes the 45 FPS reference and warmed Overview gates: 48.9-59.6 reference FPS, 56.2-58.8 warmed Overview FPS, and zero sampled frames over 500 ms. The missing FBO amber material slot now avoids Unreal WorldGridMaterial. The terminal checker artifact remains, the airport Overview remains sparse, and GSE remains below production quality; the airport-wide, production-equipment, and three-view portfolio gates fail. Human asset action is not currently required.",
+    "reason": "The latest final-source packaged run captures all 12 unchanged 1920x1200 views with live state and passes performance: 48.2-57.2 reference FPS, 57.2-61.0 warmed Overview FPS, zero frames over 500 ms. Original terminal standing seams and photovoltaic fields are visible. Airport-wide composition, production GSE, and three-view portfolio gates remain failed; no human asset action is currently required.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -51,7 +51,7 @@
     ],
     "no_external_asset_downloaded_or_licensed": false,
     "no_marketplace_purchase_or_license_acceptance": true,
-    "latest_runtime_captures": "evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json",
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json",
     "human_action_required": false,
     "minimum_human_action": null,
     "simulator_authority_preserved": true,
@@ -1133,12 +1133,12 @@
     "seed50_deterministic": true,
     "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
     "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
-    "latest_full_suite_index": "evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json",
+    "latest_full_suite_index": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json",
     "latest_warmed_overview_fps": [
-      56.2,
-      57.8,
-      58.4,
-      58.8
+      57.2,
+      59.7,
+      60.2,
+      61.0
     ],
     "simulator_regression": "232/232 passed serially in Release, 93.49 seconds",
     "latest_livery_variant_screenshots": [
@@ -1148,7 +1148,7 @@
       "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png",
       "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png"
     ],
-    "latest_visual_assessment": "evidence/goal53/runtime/goal53-fbo-material-fallback-visual-assessment-20261120.json"
+    "latest_visual_assessment": "evidence/goal53/runtime/goal53-terminal-roof-detail-visual-assessment-20261120.json"
   },
   "unreal_builds": {
     "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",

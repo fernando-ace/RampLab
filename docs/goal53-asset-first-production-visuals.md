@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest same-binary packaged repeat is `evidence/goal53/runtime/goal53-original-apron-pbr-repeat-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views contain live simulator state; reference FPS is 55.7–65.8, warmed Overview is 59.1–62.0, and zero sampled frames exceeded 500 ms. Its initial full suite is retained and records one sub-45 FPS sample (44.3); the repeat passes performance. Original seamless concrete normal/roughness maps now remove salient square-grid repetition in reviewed apron views. Airport-wide composition, production GSE and three-view portfolio gates still fail. Cesium-enabled Win64 package succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest exact-source packaged repeat is `evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 48.2–57.2, warmed Overview was 57.2–61.0, and zero sampled frames exceeded 500 ms. Original standing-seam roof and two photovoltaic arrays are visible on the synthetic FBO terminal. This is a localized architecture improvement; airport-wide composition, production GSE, and three-view portfolio gates still fail. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
 
 ### Continuation — visual-only landside hangar and packaged review — 2026-11-20
 
@@ -2355,3 +2355,20 @@ The Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 reference 
 | Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, GSE-focused and Cinematic captures |
 | Simulator authority, safety, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material-only change; visual assessment JSON |
 | Goal 53 complete / human asset action required | NO / NO | original gates remain unmet; autonomous work continues |
+
+### Continuation — original FBO standing-seam roof and photovoltaic dressing — 2026-11-20
+
+The fixed Overview presents the synthetic FBO roof as one of its largest recognizable airport structures, and its blank roof read as a white box from above. I extended the existing project-owned Blender asset with 130 folded standing seams and two restrained low-profile photovoltaic fields, each a 6 × 4 array of glass modules with aluminium frames and cell separators. The source stays a single static building mesh with three LODs; the detail adds no collision, simulator entity, route, or operational decision. The asset is original RampLab geometry and material definitions, with no third-party images, source geometry, brands, or copied drawings. The provenance manifest records the exact FBX hashes, LOD polygon counts, import path, and rights.
+
+The final Cesium-enabled Win64 package was built from the final imported source. All 12 unchanged 1920×1200 reference views captured live state. Reference FPS was 48.2–57.2; warmed Overview was 57.2–61.0; no sampled frame exceeded 500 ms. Direct packaged-image review shows both PV fields in the fixed Overview and the roof seams in Cinematic. This passes only the localized terminal-roof-detail subgate. The Overview still shows large empty apron/terrain areas, and Equipment Yard remains stylized; airport-wide, production-GSE, and three-view portfolio gates still fail. The exact-source import readback and packaged evidence are in `evidence/goal53/runtime/goal53-terminal-roof-detail-visual-assessment-20261120.json`. Blender regenerates the same geometry counts, while FBX serialized hashes vary between exports; the current exact source hashes are recorded and match Unreal import readback.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original seam/PV source generation and rights/provenance | PASS | `generate_original_terminal.py`; `terminal-provenance.json`; final FBX and LOD hashes |
+| Unreal Static Mesh import, 3 LODs, 14 material slots | PASS | final import log; exact LOD source hash matches manifest |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views | PASS for evidence acquisition | final package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS | 48.2–57.2 reference; 57.2–61.0 warmed; zero sampled stalls |
+| Fixed Overview rooftop PV and Cinematic standing-seam detail | PASS for localized subgate | packaged Overview and Cinematic images |
+| Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, Equipment Yard, Apron and Cinematic images |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | scenery-only change; final runtime index |
+| Goal 53 complete / human asset action required | NO / NO | original acceptance gates remain open; continue autonomous work |
