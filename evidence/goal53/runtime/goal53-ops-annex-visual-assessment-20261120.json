@@ -1,0 +1,61 @@
+{
+  "iteration": "original-airside-ops-annex-20261120",
+  "source_commit": "4f21264bab73927ccdd65df7719e41444907e28f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game with local CesiumForUnreal plugin",
+  "editor_build_log": "evidence/goal53/runtime/goal53-ops-annex-editor-build-20261120.log",
+  "package_build_log": "evidence/goal53/runtime/goal53-ops-annex-package-20261120.log",
+  "capture_index": "evidence/goal53/runtime/goal53-ops-annex-full-capture-index-20261120.json",
+  "asset_change": {
+    "mesh": "/Game/Goal53/Environment/SM_RampLabAirsideOpsAnnex",
+    "source": "tools/goal53/assets/original-structures/ops-annex/",
+    "source_sha256": "cbc703e86fdd9191074c2edffcb7f32356310e6d62f90dffde3def6bbf3ea57f",
+    "rights": "Original RampLab project-authored geometry and material definitions; no third-party geometry, texture, logo, or copied drawing.",
+    "lods": 3,
+    "lod0_polygons": 36528,
+    "material_slots": 10,
+    "placement_local_m": [380.0, 492.0],
+    "placement_rule": "Synthetic RampLab Demo Airport only; collisionless static visual scenery outside simulator movement authority."
+  },
+  "runtime_capture": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 43.9,
+    "reference_fps_max": 55.9,
+    "reference_fps_gate": "FAIL; one observed view was below 45 FPS",
+    "warmed_overview_fps_samples": [46.9, 52.4, 53.3, 53.2],
+    "warmed_overview_fps_gate": "PASS",
+    "sampled_frames_over_500ms": 0,
+    "package_sha256": "413B52DF47DBE384C1E47CD701531EFF39506534AFB0300D27071733C46C78B8"
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "tests_passed": 232,
+    "tests_total": 232,
+    "log": "evidence/goal53/runtime/goal53-ops-annex-simulator-ctest-release-20261120.log"
+  },
+  "visual_review": {
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "notes": "Packaged Overview still shows extensive open terrain and apron, with the annex distant and partially occluded by existing campus buildings. Packaged GSE-focused view retains stylized vehicle surfaces and large unused yard area. Cinematic aircraft remains visually dominant over a sparse synthetic setting. The new annex improves campus depth but does not pass an original visual gate.",
+    "reviewed_images": [
+      "evidence/goal53/after/goal53-ops-annex-20261120-airport-overview.png",
+      "evidence/goal53/after/goal53-ops-annex-20261120-gse-focused.png",
+      "evidence/goal53/after/goal53-ops-annex-20261120-cinematic-hero.png"
+    ],
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "scenario_sources_changed": false,
+    "safety_checks_changed": false,
+    "airport_geometry_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

@@ -2305,3 +2305,21 @@ Direct packaged-image inspection shows the seat and steering station clearly in 
 | Airport-wide composition, production GSE and three-view portfolio | FAIL | Actual packaged Overview, GSE-focused, Apron and Cinematic images |
 | Simulator authority, safety, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer asset-only change; runtime index |
 | Goal 53 complete / human asset action required | NO / NO | Original visual acceptance remains unmet; autonomous work remains available |
+
+### Continuation — original airside operations annex and packaged validation — 2026-11-20
+
+I generated and imported an original project-authored operations/workshop annex for the synthetic Demo Airport. The Blender source creates service bays, sectional doors, roof seams, office glazing, HVAC, lighting, and layered PBR material slots without third-party geometry, textures, or branding. A reproducible FBX pipeline produces three LODs (36,528 / 18,151 / 8,208 polygons); Unreal imported the static mesh with 10 material slots and runtime collision disabled. TLD Jet-16 and MULAG Comet 4D pages are recorded only as industrial context references in the provenance manifest; no photographs or product geometry were copied. The annex is static scenery at local (380, 492), with no simulator entity, task, route, movement, or collision.
+
+A fresh Cesium-enabled Win64 Development package captured all 12 unchanged 1920×1200 reference views with live simulator state. Reference FPS was 43.9–55.9; the 45 FPS reference gate therefore fails on this run. Warmed Overview samples were 46.9–53.3 FPS and passed its gate; zero sampled frames exceeded 500 ms. The Release simulator suite passed 232/232. Package hashes, images and per-view runtime logs are indexed in `evidence/goal53/runtime/goal53-ops-annex-full-capture-index-20261120.json`; direct images were reviewed from that packaged run.
+
+The packaged Overview still has broad unoccupied terrain and apron, with the annex small in frame and partly occluded by existing buildings. GSE-focused remains stylized, and the Cinematic composition is still mostly aircraft over sparse surroundings. This scenery addition improves campus depth but passes none of the original airport-wide, production-GSE, or three-view portfolio gates. Goal 53 remains incomplete and no human asset action is identified. Cesium remains enabled; simulator authority, safety checks, airport geometry, fixed views, and thresholds are unchanged; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original annex source, provenance, reproducible FBX and three LODs | PASS as an asset/integration milestone | `tools/goal53/assets/original-structures/ops-annex/`; generator, LOD and importer scripts; import manifest |
+| Cesium-enabled package; 12 unchanged fixed views; live state at 1920×1200 | PASS for runtime evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | FAIL overall | 43.9–55.9 reference; 46.9–53.3 warmed; zero sampled stalls |
+| Release simulator regression | PASS | 232/232, `goal53-ops-annex-simulator-ctest-release-20261120.log` |
+| Airport-wide, production GSE and three-view portfolio | FAIL | Packaged Overview, GSE-focused and Cinematic captures |
+| Simulator authority, safety, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | collisionless viewer-only scenery; runtime index |
+| Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; autonomous work continues |

@@ -142,6 +142,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
         TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
     OriginalMaintenanceHangarMesh = OriginalHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalOpsAnnex(
+        TEXT("/Game/Goal53/Environment/SM_RampLabAirsideOpsAnnex.SM_RampLabAirsideOpsAnnex"));
+    OriginalAirsideOpsAnnexMesh = OriginalOpsAnnex.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> GseDepotCanopy(
         TEXT("/Game/Goal53/Environment/SM_RampLabGseDepotCanopy.SM_RampLabGseDepotCanopy"));
     GseDepotCanopyMesh = GseDepotCanopy.Object;
@@ -1838,6 +1841,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         ToLocal({300.0, 492.0}, GroundOffsetCm), FVector::OneVector);
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only hangar: asset=SM_RampLabMaintenanceHangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false"));
+                }
+                if (OriginalAirsideOpsAnnexMesh != nullptr) {
+                    const double GroundOffsetCm = -OriginalAirsideOpsAnnexMesh->GetBoundingBox().Min.Z;
+                    AddStaticAsset(TEXT("DemoVisualOnlyAirsideOpsAnnex"), OriginalAirsideOpsAnnexMesh,
+                        ToLocal({380.0, 492.0}, GroundOffsetCm), FVector::OneVector);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false"));
                 }
 
                 // Static airport dressing is deliberately clear of every
