@@ -18,6 +18,22 @@ The Cesium-enabled Win64 Development package succeeded. The unchanged 12-view pa
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | asset-only source change and packaged runtime evidence |
 | Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
 
+### Continuation — authored-scale apron micro maps and packaged review — 2026-11-20
+
+The separate macro albedo projection stays at one repeat per 102.4 m. I restored the concrete normal and roughness maps to their authored 2.083 m physical repeat instead of the previous 8.33 m downscale, then packaged and captured the unchanged suite. This is a bounded material check: it preserves the source material's physical detail scale and avoids trying to conceal the remaining airport-wide shortcomings by flattening surface detail.
+
+The Cesium-enabled packaged Win64 runtime captured all 12 unchanged 1920×1200 views with live simulation state. Reference FPS was 50.7–60.7; warmed Overview FPS was 59.8, 60.0, 61.8, and 62.7; no sampled frame exceeded 500 ms. Direct packaged-image review still finds fine repetitive texture in the Apron view. The Overview remains mostly apron with sparse terminal/hangar and equipment dressing, and the Equipment Yard does not establish production-level GSE. This run does not pass the apron-grid, airport-wide composition, GSE, or overall portfolio gates. Full capture evidence and runtime hashes are indexed at `evidence/goal53/runtime/goal53-apron-micro-physical-scale-full-capture-index-20261120.json`; the fixed-view visual assessment is `evidence/goal53/runtime/goal53-apron-micro-physical-scale-visual-assessment-20261120.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Preserve separate 102.4 m albedo projection and restore 2.083 m normal/roughness scale | PASS as a material tuning/pipeline iteration | `tools/goal53/update_apron_albedo_macro_uv.py`; viewer log parameter readback |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views plus warmed Overview | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 50.7–60.7 reference; 59.8–62.7 warmed; zero sampled stalls |
+| Apron surface repetition/grid gate | FAIL | fine repetition remains in packaged Apron and Overview |
+| Airport-wide composition, production GSE, three-view portfolio | FAIL | packaged Overview, Equipment Yard, Apron and Cinematic views |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | material parameter change only; package index |
+| Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
+
 ### Continuation — original trailer cargo detail and packaged review — 2026-11-20
 
 I updated the original baggage trailer generator so all four load variants include a mix of soft-sided canvas holdalls and detailed hard-shell luggage. The focused Blender pipeline regenerated only the four trailer FBXs and their matching three-level LOD groups; the Unreal Python importer then refreshed only those static meshes and rebound their existing PBR material instances. The trailer dimensions, tow/coupling geometry, viewer adapter, simulator snapshots, and authority are unchanged. Provenance records the generator and FBX hashes; no external asset or license was introduced.

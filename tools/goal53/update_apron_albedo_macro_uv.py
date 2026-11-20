@@ -9,7 +9,7 @@ import unreal
 
 MATERIAL_PATH = "/Game/Goal53/Materials/M_RampLabApronConcretePBR"
 PARAMETER = "SurfaceAlbedoWorldUvPerCentimeter"
-VALUE = 1.0 / 102400.0  # one albedo repeat per 102.4 m; micro maps keep their 8.33 m scale
+VALUE = 1.0 / 102400.0  # one albedo repeat per 102.4 m; micro maps stay at 2.083 m
 
 
 def parameter_expression(material, expression_type, parameter_name):
@@ -80,7 +80,7 @@ def main() -> None:
         "albedo_repeat_m": 102.4,
         "albedo_texture": "Poly Haven Concrete Floor 01 (CC0 1.0)",
         "micro_uv_parameter": "WorldUvPerCentimeter",
-        "micro_repeat_m": 8.333,
+        "micro_repeat_m": 2.083,
         "micro_channels": ["OpenGL tangent-space normal", "roughness"],
         "macro_texture": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
         "scope": "Synthetic Demo Airport apron material only; no geometry changes",

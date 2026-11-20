@@ -456,13 +456,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
             UE_LOG(LogRampLab, Display,
-                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=8.333 macro=1.10 geometry_unchanged=true"));
+                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=2.083 macro=1.10 geometry_unchanged=true"));
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
-        // Scale apron PBR coordinates over roughly 8 m per texture repeat to
-        // avoid perceptible repetition across the simulator's slab footprints.
-        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.0012f : 0.0048f;
+        // The synthetic concrete's tangent normal and roughness maps retain
+        // their authored 2.08 m physical scale. Concrete albedo is projected
+        // independently at 102.4 m to avoid repeating the full color pattern.
+        const float WorldProjectionScale = 0.0048f;
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
         return Material;
     };
