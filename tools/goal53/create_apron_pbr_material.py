@@ -5,12 +5,6 @@ import unreal
 from pathlib import Path
 
 MATERIAL_PATH = "/Game/Goal53/Materials/M_RampLabApronConcretePBR"
-TEXTURE_ROOT = "/Game/Goal53/Materials/Pavement/concrete_floor_01"
-TEXTURE_FILES = {
-    "SurfaceTexture": ("concrete_floor_01_diff_2k", unreal.MaterialProperty.MP_BASE_COLOR),
-    "SurfaceNormal": ("concrete_floor_01_nor_gl_2k", unreal.MaterialProperty.MP_NORMAL),
-    "SurfaceRoughnessTexture": ("concrete_floor_01_rough_2k", unreal.MaterialProperty.MP_ROUGHNESS),
-}
 macro_source = Path(__file__).resolve().parents[2] / "tools/goal53/assets/pavement/apron_macro/apron_macro_variation.png"
 macro_task = unreal.AssetImportTask()
 macro_task.set_editor_property("filename", str(macro_source))
@@ -26,12 +20,40 @@ if not macro_texture:
     raise RuntimeError(f"Could not import project-authored apron macro texture: {macro_source}")
 macro_texture.set_editor_property("srgb", False)
 unreal.EditorAssetLibrary.save_asset("/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation", only_if_is_dirty=False)
-textures = {}
-for parameter, (name, _) in TEXTURE_FILES.items():
-    texture = unreal.EditorAssetLibrary.load_asset(f"{TEXTURE_ROOT}/{name}")
+original_pbr_root = Path(__file__).resolve().parents[2] / "tools/goal53/assets/pavement/original-ramp-lab-concrete"
+original_pbr_textures = {
+    "SurfaceNormal": (original_pbr_root / "normal.png", "T_RampLabConcreteNormal",
+                      unreal.TextureCompressionSettings.TC_NORMALMAP, False),
+    "SurfaceRoughnessTexture": (original_pbr_root / "roughness.png", "T_RampLabConcreteRoughness",
+                                unreal.TextureCompressionSettings.TC_GRAYSCALE, False),
+}
+texture_root = "/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete"
+for parameter, (source, asset_name, compression, srgb) in original_pbr_textures.items():
+    task = unreal.AssetImportTask()
+    task.set_editor_property("filename", str(source))
+    task.set_editor_property("destination_path", texture_root)
+    task.set_editor_property("destination_name", asset_name)
+    task.set_editor_property("automated", True)
+    task.set_editor_property("replace_existing", True)
+    task.set_editor_property("save", True)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    texture = unreal.EditorAssetLibrary.load_asset(f"{texture_root}/{asset_name}")
     if not texture:
-        raise RuntimeError(f"Missing CC0 concrete texture: {TEXTURE_ROOT}/{name}")
-    textures[parameter] = texture
+        raise RuntimeError(f"Could not import project-authored PBR map: {source}")
+    texture.set_editor_property("srgb", srgb)
+    texture.set_editor_property("compression_settings", compression)
+    unreal.EditorAssetLibrary.save_asset(f"{texture_root}/{asset_name}", only_if_is_dirty=False)
+
+textures = {
+    "SurfaceTexture": unreal.EditorAssetLibrary.load_asset(
+        f"{texture_root}/T_RampLabConcreteAlbedo"),
+    "SurfaceNormal": unreal.EditorAssetLibrary.load_asset(
+        f"{texture_root}/T_RampLabConcreteNormal"),
+    "SurfaceRoughnessTexture": unreal.EditorAssetLibrary.load_asset(
+        f"{texture_root}/T_RampLabConcreteRoughness"),
+}
+if any(texture is None for texture in textures.values()):
+    raise RuntimeError("Missing project-authored apron concrete albedo/normal/roughness texture")
 
 if unreal.EditorAssetLibrary.does_asset_exist(MATERIAL_PATH):
     if not unreal.EditorAssetLibrary.delete_asset(MATERIAL_PATH):
@@ -48,11 +70,23 @@ def expression(kind, x, y):
         raise RuntimeError(f"Could not create material expression: {kind.__name__}")
     return node
 
-uv = expression(unreal.MaterialExpressionTextureCoordinate, -1000, 0)
+world_position = expression(unreal.MaterialExpressionWorldPosition, -1220, 0)
+world_position_xy = expression(unreal.MaterialExpressionComponentMask, -1020, 0)
+world_position_xy.set_editor_property("r", True)
+world_position_xy.set_editor_property("g", True)
+world_position_xy.set_editor_property("b", False)
+world_position_xy.set_editor_property("a", False)
+unreal.MaterialEditingLibrary.connect_material_expressions(world_position, "", world_position_xy, "Input")
+world_uv_scale = expression(unreal.MaterialExpressionScalarParameter, -1020, 180)
+world_uv_scale.set_editor_property("parameter_name", "WorldUvPerCentimeter")
+world_uv_scale.set_editor_property("default_value", 0.0012)
+world_uv = expression(unreal.MaterialExpressionMultiply, -800, 0)
+unreal.MaterialEditingLibrary.connect_material_expressions(world_position_xy, "", world_uv, "A")
+unreal.MaterialEditingLibrary.connect_material_expressions(world_uv_scale, "", world_uv, "B")
 albedo = expression(unreal.MaterialExpressionTextureSampleParameter2D, -760, 0)
 albedo.set_editor_property("parameter_name", "SurfaceTexture")
 albedo.set_editor_property("texture", textures["SurfaceTexture"])
-unreal.MaterialEditingLibrary.connect_material_expressions(uv, "", albedo, "Coordinates")
+unreal.MaterialEditingLibrary.connect_material_expressions(world_uv, "", albedo, "Coordinates")
 tint = expression(unreal.MaterialExpressionVectorParameter, -760, 250)
 tint.set_editor_property("parameter_name", "ColorTint")
 tint.set_editor_property("default_value", unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
@@ -111,7 +145,7 @@ normal = expression(unreal.MaterialExpressionTextureSampleParameter2D, -760, 650
 normal.set_editor_property("parameter_name", "SurfaceNormal")
 normal.set_editor_property("texture", textures["SurfaceNormal"])
 normal.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-unreal.MaterialEditingLibrary.connect_material_expressions(uv, "", normal, "Coordinates")
+unreal.MaterialEditingLibrary.connect_material_expressions(world_uv, "", normal, "Coordinates")
 flat_normal = expression(unreal.MaterialExpressionConstant3Vector, -500, 1050)
 flat_normal.set_editor_property("constant", unreal.LinearColor(0.5, 0.5, 1.0, 1.0))
 normal_strength = expression(unreal.MaterialExpressionScalarParameter, -500, 1250)
@@ -125,7 +159,7 @@ unreal.MaterialEditingLibrary.connect_material_property(normal_blend, "", unreal
 roughness = expression(unreal.MaterialExpressionTextureSampleParameter2D, -760, 900)
 roughness.set_editor_property("parameter_name", "SurfaceRoughnessTexture")
 roughness.set_editor_property("texture", textures["SurfaceRoughnessTexture"])
-unreal.MaterialEditingLibrary.connect_material_expressions(uv, "", roughness, "Coordinates")
+unreal.MaterialEditingLibrary.connect_material_expressions(world_uv, "", roughness, "Coordinates")
 roughness_flat = expression(unreal.MaterialExpressionConstant, -500, 1500)
 roughness_flat.set_editor_property("r", 0.92)
 roughness_strength = expression(unreal.MaterialExpressionScalarParameter, -500, 1700)
@@ -140,7 +174,8 @@ unreal.MaterialEditingLibrary.recompile_material(material)
 if not unreal.EditorAssetLibrary.save_asset(MATERIAL_PATH, only_if_is_dirty=False):
     raise RuntimeError(f"Could not save apron material: {MATERIAL_PATH}")
 unreal.log("GOAL53_APRON_PBR_READY " + str({
-    "material": MATERIAL_PATH, "license": "CC0 1.0 Universal", "texture_scale_m": 2.0,
+    "material": MATERIAL_PATH, "texture_license": "Original RampLab project-authored seamless PBR maps",
+    "texture_repeat_m": 8.333,
     "macro_variation": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
     "macro_texture_scale_m": 2048.0,
     "macro_color_amplitude": 1.1,

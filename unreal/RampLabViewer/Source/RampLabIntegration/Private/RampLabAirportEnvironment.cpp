@@ -255,7 +255,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
         TEXT("/Game/Goal53/Materials/FboFacade/M_RampLabFboFacadeConcrete.M_RampLabFboFacadeConcrete"));
     FboFacadeConcreteMaterial = FboFacadeConcrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
-        TEXT("/Game/Goal53/Materials/Pavement/concrete_floor_01/concrete_floor_01_diff_2k.concrete_floor_01_diff_2k"));
+        TEXT("/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete/T_RampLabConcreteAlbedo.T_RampLabConcreteAlbedo"));
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
@@ -457,7 +457,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
-        const float WorldProjectionScale = 0.0048f;
+        // Scale apron PBR coordinates over roughly 8 m per texture repeat to
+        // avoid perceptible repetition across the simulator's slab footprints.
+        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.0012f : 0.0048f;
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
         return Material;
     };
@@ -465,8 +467,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
     auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
         FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
-    // Synthetic apron surfaces use Poly Haven's CC0 concrete albedo, normal,
-    // and roughness maps at their authored two-meter material scale.
+    // The synthetic apron uses project-authored seamless concrete albedo to
+    // avoid the CC0 reference map's visible tile joints. The reusable parent
+    // retains its CC0 normal/roughness detail and independent macro variation.
     auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
         FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
     const FLinearColor TerrainFlatColors[] = {
