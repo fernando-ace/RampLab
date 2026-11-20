@@ -2089,15 +2089,25 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     if (Name == TEXT("DemoRampLabFboTerminal") && FboFacadeConcreteMaterial != nullptr) {
         const TArray<FStaticMaterial>& Slots = Asset->GetStaticMaterials();
         bool bBoundCladding = false;
+        bool bReplacedMissingSafetyMaterial = false;
         for (int32 SlotIndex = 0; SlotIndex < Slots.Num(); ++SlotIndex) {
             const FString SlotName = Slots[SlotIndex].MaterialSlotName.ToString();
             if (SlotName.Contains(TEXT("mineral_composite_cladding"), ESearchCase::IgnoreCase)) {
                 Mesh->SetMaterial(SlotIndex, FboFacadeConcreteMaterial);
                 bBoundCladding = true;
+            } else if (SlotName.Contains(TEXT("amber_safety_marker"), ESearchCase::IgnoreCase)
+                && Asset->GetMaterial(SlotIndex) != nullptr
+                && Asset->GetMaterial(SlotIndex)->GetName() == TEXT("WorldGridMaterial")) {
+                // The terminal FBX importer leaves this authored amber slot on
+                // Unreal's checkerboard fallback. Replace the imported fallback
+                // with the source model's project-authored safety color.
+                Mesh->SetMaterial(SlotIndex, CreateMaterial(FLinearColor(0.92f, 0.46f, 0.045f)));
+                bReplacedMissingSafetyMaterial = true;
             }
         }
-        UE_LOG(LogRampLab, Display, TEXT("Goal 53 FBO facade CC0 material: bound=%s slots=%d"),
-            bBoundCladding ? TEXT("true") : TEXT("false"), Slots.Num());
+        UE_LOG(LogRampLab, Display, TEXT("Goal 53 FBO material bindings: cladding=%s amber_fallback_replaced=%s slots=%d"),
+            bBoundCladding ? TEXT("true") : TEXT("false"),
+            bReplacedMissingSafetyMaterial ? TEXT("true") : TEXT("false"), Slots.Num());
     }
     if (Name.StartsWith(TEXT("DemoGPL2"))) {
         UE_LOG(LogRampLab, Display, TEXT("Goal 53 static asset adapter: name=%s location=%s rotation=%s bounds=%s"),

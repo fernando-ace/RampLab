@@ -1,0 +1,58 @@
+{
+  "iteration": "fbo-material-fallback",
+  "source_commit": "c92d37e06fb48f54f65e63b9f83c8ee9ecdf5c64",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-fbo-material-fallback-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-fbo-material-fallback-20261120-apron-operation.png",
+      "gse_focused": "evidence/goal53/after/goal53-fbo-material-fallback-20261120-gse-focused.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-fbo-material-fallback-20261120-cinematic-hero.png"
+    },
+    "fbo_checker_pattern_resolved": false,
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "Amber safety slot fallback was corrected. The checker pattern remains on the broad terminal wall surfaces and no visual acceptance gate passes."
+  },
+  "material_audit": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
+    "lod_count": 3,
+    "material_slot_count": 11,
+    "amber_slot": "FBO___amber_safety_marker",
+    "previous_material": "/Engine/EngineMaterials/WorldGridMaterial",
+    "replacement": "Project-authored amber material generated from the existing basic lit material",
+    "runtime_binding_confirmed": true,
+    "inspection_log": "evidence/goal53/runtime/goal53-fbo-static-mesh-inspect-20261120.log"
+  },
+  "lod0_diagnostic": {
+    "retained": false,
+    "package_capture_index": "evidence/goal53/runtime/goal53-fbo-terminal-lod0-full-capture-index-20261120.json",
+    "reference_fps_min": 44.2,
+    "visual_improvement": false,
+    "reason_rejected": "Misses the unchanged 45 FPS gate and does not visibly change the checker pattern."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 48.9,
+    "reference_fps_max": 59.6,
+    "warmed_overview_fps_min": 56.2,
+    "warmed_overview_fps_max": 58.8,
+    "sampled_frames_over_500ms": 0
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "operational_geometry_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

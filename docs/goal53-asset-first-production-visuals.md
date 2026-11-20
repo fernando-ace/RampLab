@@ -1,6 +1,24 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest repeated packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-gse-screen-lod-repeat-full-capture-index-20261120.json`. All 12 unchanged reference views are 1920×1200 with live simulator state; the reference range is 45.5–61.3 FPS, warmed Overview is 52.9–54.9 FPS, and sampled frames over 500 ms are zero. This iteration removes a repeating concrete grid and restores automatic screen-size LOD selection for static GSE. The Overview remains sparse, and the terminal/GSE remain too small or stylized for the airport-wide, production-GSE, and portfolio visual gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest fresh packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-fbo-material-fallback-full-capture-index-20261120.json`. All unchanged reference views are 1920×1200 with live simulator state; reference FPS is 48.9–59.6, warmed Overview is 56.2–58.8 FPS, and sampled frames over 500 ms are zero. The FBO static mesh had an amber safety slot bound to Unreal's `WorldGridMaterial`; the viewer now supplies a project-authored amber color fallback. A separate LOD0 diagnostic was rejected after a 44.2 FPS reference sample and no visible improvement. The latest packaged review still fails the airport-wide, production-GSE, and three-view visual gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — FBO safety-slot fallback and packaged review — 2026-11-20
+
+The imported FBO static mesh contained 11 material slots; a read-only Unreal asset inspection found that `FBO___amber_safety_marker` pointed to `/Engine/EngineMaterials/WorldGridMaterial`, Unreal's checkerboard fallback. The viewer now replaces only that named slot when it resolves to that fallback, using the original terminal's authored amber color. The CC0 facade texture's default color, normal, and roughness contribution was also reduced to limit distant aliasing. A packaged comparison shows that the large checker pattern remains and the terminal crop changes only slightly, so this iteration is not counted as a visual-gate improvement.
+
+For diagnosis, I separately forced the single static FBO to LOD0. This made no visible difference and one fixed reference sample fell to 44.2 FPS, below the unchanged 45 FPS requirement. I removed that override. The retained candidate uses normal screen-size LOD selection. Its fresh Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 views with live simulator state: reference FPS 48.9–59.6, warmed Overview 56.2–58.8, and zero sampled frames over 500 ms. The complete index, build logs, runtime logs, and screenshots are under `evidence/goal53/runtime/` and `evidence/goal53/after/` with the `goal53-fbo-material-fallback` prefix.
+
+Direct review shows the terminal checker artifact is still present; the Overview remains dominated by empty apron/terrain and the GSE and aircraft remain below the original production/portfolio quality gates. This fixes an authored material slot that otherwise falls back to Unreal's placeholder, but it does not pass Goal 53. Simulator/scenario/safety behavior, operational geometry, fixed cameras, and acceptance thresholds are unchanged; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| FBO amber safety slot no longer resolves to WorldGrid fallback | PASS as a material-binding correction | `RampLabAirportEnvironment.cpp`; runtime log records `amber_fallback_replaced=true`; Unreal asset inspection log |
+| Editor and Win64 Game targets; fresh Cesium-enabled package | PASS | `goal53-fbo-material-fallback-editor-build-20261120.log`; `goal53-fbo-material-fallback-game-build-20261120.log`; package log |
+| 12 unchanged views, live state, 1920×1200; reference/warmed FPS ≥45; no sampled >500 ms frames | PASS in this run | `goal53-fbo-material-fallback-full-capture-index-20261120.json` |
+| LOD0 diagnostic | REJECTED | One reference sample 44.2 FPS; no visible checker improvement; override removed |
+| Airport-wide, production GSE, three-view portfolio quality | FAIL | Latest packaged Overview, GSE-focused, Apron, and Cinematic images; visual assessment JSON |
+| Simulator authority, safety, original geometry/cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only static-scene/material work; runtime index; prior 232/232 simulator regression |
+| Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; local improvements continue without human asset action |
 
 ### Continuation — continuous apron material and screen-size GSE LODs — 2026-11-20
 
