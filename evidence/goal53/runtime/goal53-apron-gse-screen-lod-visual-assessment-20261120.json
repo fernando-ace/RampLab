@@ -1,0 +1,61 @@
+{
+  "iteration": "continuous-apron-and-screen-size-gse-lods",
+  "source_commit": "84ae9e51c38663a27071d17148e25103cc4b65e9",
+  "reviewed_packaged_capture_index": "evidence/goal53/runtime/goal53-gse-screen-lod-repeat-full-capture-index-20261120.json",
+  "reviewed_views": {
+    "airport-overview": {
+      "image": "evidence/goal53/after/goal53-gse-screen-lod-repeat-20261120-airport-overview.png",
+      "result": "FAIL",
+      "notes": "The airport is recognizable, but the large apron and surrounding synthetic airport context remain sparse."
+    },
+    "apron-operation": {
+      "image": "evidence/goal53/after/goal53-gse-screen-lod-repeat-20261120-apron-operation.png",
+      "result": "PASS_SUBGATE",
+      "notes": "The surface reads as continuous concrete with visible aggregate and no prominent repeating square grid; broad wear variation remains restrained."
+    },
+    "gse-focused": {
+      "image": "evidence/goal53/after/goal53-gse-screen-lod-repeat-20261120-gse-focused.png",
+      "result": "FAIL",
+      "notes": "The baggage train, refueller and static support equipment are legible, but their geometry and overall finish remain stylized below the production-GSE gate."
+    },
+    "cinematic-hero": {
+      "image": "evidence/goal53/after/goal53-gse-screen-lod-repeat-20261120-cinematic-hero.png",
+      "result": "FAIL",
+      "notes": "The aircraft and airport scenery remain below the original portfolio-quality visual bar."
+    }
+  },
+  "gates": {
+    "airport_wide_visual_quality": "FAIL",
+    "production_gse_quality": "FAIL",
+    "three_view_portfolio_quality": "FAIL",
+    "pavement_continuity_subgate": "PASS",
+    "performance_repeat": "PASS",
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "runtime_measurements": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 45.5,
+    "reference_fps_max": 61.3,
+    "warmed_overview_fps_min": 52.9,
+    "warmed_overview_fps_max": 54.9,
+    "sampled_frames_over_500ms": 0,
+    "same_package_repeat": true,
+    "prior_same_package_run_had_one_sub45_sample": true
+  },
+  "architecture": {
+    "simulator_remains_authoritative": true,
+    "simulator_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "synthetic_scenery_only": true,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "license_and_spend": {
+    "concrete_asset_license": "CC0 1.0 Universal",
+    "new_external_assets_acquired": false,
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

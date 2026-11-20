@@ -445,9 +445,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
             // Concrete Floor 01's 2 m albedo repeats visibly in the close apron
-            // view. Keep only restrained albedo detail; broad color breakup comes
-            // from the project-authored 2,048 m macro field in the parent.
-            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.04f);
+            // view at restrained blends. The tested 0.55 blend removes the
+            // prominent grid in packaged captures; broader surface wear remains
+            // restrained and airport-wide visual acceptance is still open.
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.55f);
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
         }
@@ -2075,16 +2076,9 @@ void ARampLabAirportEnvironment::AddStaticAsset(
     auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
     Mesh->SetupAttachment(SceneRoot);
     Mesh->SetStaticMesh(Asset);
-    // The equipment-yard close view otherwise drops the project-owned tractor,
-    // cart and loader details to the 10% LOD. These meshes form one small,
-    // fixed scenery cluster; keep their source LOD in view at every camera so
-    // the operator station, tires, curtain ribs and conveyor read correctly.
-    if (Name.StartsWith(TEXT("DemoRampLabParkedBaggageTractor"))
-        || Name.StartsWith(TEXT("DemoRampLabParkedBaggageTrailer"))
-        || Name.StartsWith(TEXT("DemoRampLabParkedPushbackTractor"))
-        || Name.StartsWith(TEXT("DemoRampLabParkedBeltLoader"))
-        || Name.StartsWith(TEXT("DemoRampLabParkedFuelServiceTruck")))
-        Mesh->SetForcedLodModel(1);
+    // Static dressing uses its authored screen-size LODs. Forcing LOD0 across
+    // the wide airport views needlessly submits nearly one million extra GSE
+    // triangles; close equipment views can still select the detailed source LOD.
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);
     const FRotator AssetRotation(PitchDegrees, YawDegrees, RollDegrees);
