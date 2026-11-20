@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged evaluation is `evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 47.2–58.6, warmed Overview was 54.4–60.4, and zero sampled frames exceeded 500 ms. An original GSE material correction now renders painted-steel enamel as a dielectric finish. Direct review shows a small shading improvement, while the wide airport composition and production GSE gates still fail. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged evaluation is `evidence/goal53/runtime/goal53-apron-macro-fourier-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 46.4–56.5, warmed Overview was 54.7–60.6, and zero sampled frames exceeded 500 ms. The original apron lattice is no longer apparent in fixed Apron/Overview views after replacing the macro value-lattice with a smooth periodic Fourier field. This passes the apron-grid visual subgate only. Airport-wide density and production GSE remain below their gates. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
 
 ### Continuation — dielectric GSE enamel correction and packaged review — 2026-11-20
 
@@ -17,6 +17,23 @@ The Cesium-enabled Win64 Development package succeeded. The unchanged 12-view pa
 | Airport-wide, production GSE, three-view portfolio visual gates | FAIL | packaged Overview, apron, GSE-focused, service, and cinematic captures; assessment JSON |
 | Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | asset-only source change and packaged runtime evidence |
 | Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
+
+### Continuation — airport-scale seamless apron macro texture and packaged review — 2026-11-20
+
+Packaged channel-isolation runs established that the lattice came from the project-authored apron macro map: the grid disappeared when macro modulation was neutral, while neutralizing albedo, normal, and roughness alone did not remove it. The old wrapped value-noise field produced square interpolation cells under world projection and Unreal minification. I replaced those cells with 32 seeded, random-phase periodic Fourier waves across four airport-scale wavelengths (minimum feature approximately 171 m), retained broad wrapped wear patches, and kept the existing normal/roughness maps and albedo response. The image is still original project-authored data with no third-party source pixels; its seed, generator, parameters, and hash are recorded in `tools/goal53/assets/pavement/apron_macro/provenance.json`. Pillow is pinned in `tools/goal53/requirements-asset-generation.txt`. The import pipeline rebuilds the PBR master, applies the independent 102.4 m albedo UV projection, and saves the updated texture/material assets.
+
+The Cesium-enabled packaged Win64 runtime captured all 12 unchanged 1920×1200 reference views with live simulator state. Reference FPS was 46.4–56.5, warmed Overview samples were 54.7, 58.5, 59.8, and 60.6, and no sampled frame exceeded 500 ms. Direct review of the actual packaged Apron and Overview captures finds no obvious tiled lattice; the concrete keeps subtle, low-frequency tonal variation. This passes the fixed-view apron-grid subgate. It does not pass the Goal 53 visual bar: Overview remains sparse with a large pavement-dominated composition, and the Equipment Yard vehicles still look stylized at their fixed framing. Aircraft/airport presentation and three-view portfolio acceptance also remain open. The full packaged index and hashes are in `evidence/goal53/runtime/goal53-apron-macro-fourier-full-capture-index-20261120.json`; the package and import logs and all 13 fixed/warmed captures use the `apron-macro-fourier-20261120` prefix.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible project-authored macro texture generator and provenance | PASS | `tools/goal53/generate_apron_macro_texture.py`; `tools/goal53/requirements-asset-generation.txt`; source PNG and provenance hash |
+| Texture/material import, independent albedo projection, saved Unreal assets | PASS | `rebuild_apron_material_pipeline.py`; Unreal import log; packaged material parameter log |
+| Apron grid/repetition in fixed Apron and Overview cameras | PASS as a visual subgate | direct review of packaged Apron and Overview captures |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views plus warmed Overview | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 46.4–56.5 reference; 54.7–60.6 warmed; zero sampled stalls |
+| Airport-wide composition, production GSE, aircraft/airport portfolio | FAIL | packaged Overview, Equipment Yard, service, low-angle, and Cinematic views |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | visual-material-only airport change; runtime index |
+| Goal 53 complete / human asset action required | NO / NO | remaining original visual gates still fail; autonomous work continues |
 
 ### Continuation — authored-scale apron micro maps and packaged review — 2026-11-20
 

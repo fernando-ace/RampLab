@@ -86,7 +86,7 @@ def main() -> None:
         "macro_texture": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
         "scope": "Synthetic Demo Airport apron material only; no geometry changes",
     }
-    output = Path(unreal.Paths.project_dir()).resolve().parents[1] / "evidence/goal53/runtime/apron-albedo-macro-uv-material.json"
+    output = Path(unreal.Paths.project_dir()).resolve().parents[1] / "evidence/goal53/runtime/apron-pbr-material-current.json"
     output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     unreal.log("GOAL53_APRON_ALBEDO_MACRO_UV " + json.dumps(record))
 

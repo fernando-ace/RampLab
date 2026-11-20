@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 from pathlib import Path
 
@@ -15,40 +16,51 @@ SEED = 530117
 WORLD_TILE_METERS = 2048
 
 
-def periodic_noise(grid: int, seed: int) -> Image.Image:
-    """Upscale a wrapped random lattice into a seamless isotropic noise field."""
+def periodic_fourier_noise(seed: int, grids: tuple[int, ...],
+                           weights: tuple[float, ...]) -> Image.Image:
+    """Build seamless multi-scale noise from oriented periodic sine waves."""
     rng = random.Random(seed)
-    base = Image.new("L", (grid, grid))
-    base.putdata([rng.randrange(256) for _ in range(grid * grid)])
-    tiled = Image.new("L", (grid * 3, grid * 3))
-    for y in range(3):
-        for x in range(3):
-            tiled.paste(base, (x * grid, y * grid))
-    enlarged = tiled.resize((SIZE * 3, SIZE * 3), Image.Resampling.BICUBIC)
-    return enlarged.crop((SIZE, SIZE, SIZE * 2, SIZE * 2))
+    values = [0.0] * (SIZE * SIZE)
+    waves_per_octave = 8
+    for grid, octave_weight in zip(grids, weights):
+        for _ in range(waves_per_octave):
+            angle = rng.uniform(0.0, math.tau)
+            fx = round(grid * math.cos(angle))
+            fy = round(grid * math.sin(angle))
+            phase = rng.uniform(0.0, math.tau)
+            x_phase = [math.tau * fx * x / SIZE + phase for x in range(SIZE)]
+            x_sin = [math.sin(value) for value in x_phase]
+            x_cos = [math.cos(value) for value in x_phase]
+            y_phase = [math.tau * fy * y / SIZE for y in range(SIZE)]
+            y_sin = [math.sin(value) for value in y_phase]
+            y_cos = [math.cos(value) for value in y_phase]
+            amplitude = octave_weight / waves_per_octave
+            for y in range(SIZE):
+                row = y * SIZE
+                sin_y = y_sin[y]
+                cos_y = y_cos[y]
+                for x in range(SIZE):
+                    values[row + x] += amplitude * (
+                        x_sin[x] * cos_y + x_cos[x] * sin_y)
+
+    # The weighted wave sum is bounded to [-1, 1]. Keep the modulation
+    # restrained so macro wear enriches the material without reading as cells.
+    pixels = [max(0, min(255, round(127.5 + value * 127.5 * 0.34)))
+              for value in values]
+    texture = Image.new("L", (SIZE, SIZE))
+    texture.putdata(pixels)
+    return texture
 
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    # Each octave covers a different real surface scale over the full 2,048 m
-    # map: roughly 256 m, 114 m, 51 m and 21 m. The field has no slab edges,
-    # directional streaks, or recognizable single-patch motif.
-    octave_grids = (8, 18, 40, 96)
-    octave_weights = (0.36, 0.30, 0.22, 0.12)
-    fields = [periodic_noise(grid, SEED + index * 101)
-              for index, grid in enumerate(octave_grids)]
-    field_pixels = [list(field.get_flattened_data()) for field in fields]
-
-    # A subdued neutral modulation stays inside a realistic concrete range;
-    # the existing 2 m aggregate texture retains its own low-strength PBR role.
-    modulation = []
-    for index in range(SIZE * SIZE):
-        value = sum(pixels[index] * weight
-                    for pixels, weight in zip(field_pixels, octave_weights))
-        centered = (value - 127.5) * 0.72
-        modulation.append(max(0, min(255, round(128.0 + centered))))
-    texture = Image.new("L", (SIZE, SIZE))
-    texture.putdata(modulation)
+    # Keep every octave broad enough to read as airport-scale tonal drift in
+    # the fixed apron views. The former lattice noise made its interpolation
+    # cells visible as a tiled pattern after world-projection/minification.
+    # These periodic Fourier octaves cover about 1,024 m, 683 m, 341 m, and 171 m.
+    octave_grids = (2, 3, 6, 12)
+    octave_weights = (0.25, 0.35, 0.25, 0.15)
+    texture = periodic_fourier_noise(SEED, octave_grids, octave_weights)
 
     # Broad, low-contrast staining has wrapped elliptical falloff so the map
     # remains seamless even when a stain crosses a texture boundary.
@@ -74,18 +86,21 @@ def main() -> None:
             if darkening:
                 wear_pixels[x, y] = round(255 * max(0.88, 1.0 - darkening))
     texture = ImageChops.multiply(texture, wear)
-    texture = texture.filter(ImageFilter.GaussianBlur(0.8))
+    texture = texture.filter(ImageFilter.GaussianBlur(1.0))
     texture.save(OUTPUT, optimize=True)
 
     manifest = {
         "generator": "tools/goal53/generate_apron_macro_texture.py",
         "pillow_version": PILLOW_VERSION,
-        "generator_algorithm": "Seeded wrapped four-octave lattice noise with broad wrapped oil and rubber wear",
+        "generator_algorithm": "Seeded 32-wave periodic Fourier noise across four airport-scale wavelengths with broad wrapped oil and rubber wear; minimum noise feature about 171 m",
         "seed": SEED,
         "dimensions_px": [SIZE, SIZE],
         "physical_tile_size_m": WORLD_TILE_METERS,
         "noise_octave_grid_counts": list(octave_grids),
         "noise_octave_weights": list(octave_weights),
+        "fourier_components_per_octave": 8,
+        "macro_modulation_scale": 0.34,
+        "gaussian_blur_radius_px": 1.0,
         "wear_patch_count": len(patches),
         "color_space": "linear grayscale modulation; existing Unreal material amplitude 1.1",
         "license": "Original project-authored texture; no third-party image or texture source",

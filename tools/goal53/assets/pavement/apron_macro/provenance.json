@@ -1,7 +1,7 @@
 {
   "generator": "tools/goal53/generate_apron_macro_texture.py",
-  "pillow_version": "12.2.0",
-  "generator_algorithm": "Seeded wrapped four-octave lattice noise with broad wrapped oil and rubber wear",
+  "pillow_version": "13.0.0",
+  "generator_algorithm": "Seeded 32-wave periodic Fourier noise across four airport-scale wavelengths with broad wrapped oil and rubber wear; minimum noise feature about 171 m",
   "seed": 530117,
   "dimensions_px": [
     1024,
@@ -9,19 +9,22 @@
   ],
   "physical_tile_size_m": 2048,
   "noise_octave_grid_counts": [
-    8,
-    18,
-    40,
-    96
+    2,
+    3,
+    6,
+    12
   ],
   "noise_octave_weights": [
-    0.36,
-    0.3,
-    0.22,
-    0.12
+    0.25,
+    0.35,
+    0.25,
+    0.15
   ],
+  "fourier_components_per_octave": 8,
+  "macro_modulation_scale": 0.34,
+  "gaussian_blur_radius_px": 1.0,
   "wear_patch_count": 18,
   "color_space": "linear grayscale modulation; existing Unreal material amplitude 1.1",
   "license": "Original project-authored texture; no third-party image or texture source",
-  "sha256": "239F8FAD052207177D45FBC74192756202449A12D763230F4514FFA6E0759F1E"
+  "sha256": "41B9E69832D688AAE214C9E3EC848625941AF01992BB0AA35E01D8500F0F85F6"
 }

@@ -455,6 +455,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.42f);
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
+            Material->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.10f);
             UE_LOG(LogRampLab, Display,
                 TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=2.083 macro=1.10 geometry_unchanged=true"));
         }
