@@ -1,6 +1,21 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-aircraft-livery-slate-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 53.9–65.3, warmed Overview is 57.6–59.3, and sampled frames over 500 ms are zero. The original CC-BY A320 now has an additional generated slate-blue livery selected deterministically by simulator ID, reducing the vivid cyan dominance without changing aircraft identity or simulator behavior. This finish variation does not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged 12-view suite plus warmed Overview is `evidence/goal53/runtime/goal53-active-closed-cab-gse-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS is 52.8–61.3, warmed Overview is 54.7–59.3, and sampled frames over 500 ms are zero. The snapshot-controlled baggage vehicle now uses the original closed-cab tractor with its imported PBR finish and LODs; its simulator-authored transform and trailer coupling remain intact. This improves the active GSE asset binding but does not pass the airport-wide, production-GSE, or three-view portfolio gates. Cesium-enabled packaging works; the latest simulator regression remains 232/232; KAUO remains `DATA_BLOCKED`. Zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — closed-cab original tractor for the simulator-driven baggage vehicle — 2026-11-20
+
+The active baggage vehicle still selected the open-cab base tractor, even though the project already contained three detailed, dimension-matched, closed-cab original variants used for static depot dressing. I switched the viewer's simulator-driven baggage actor to the imported Variant 1 mesh. It keeps the same 3.131 × 1.649 × 2.292 m envelope, authored tractor origin, rear coupling point, PBR assignments, and LODs. The viewer still takes actor position and heading from `SimulationSnapshot`; the existing trailer transforms continue to sample the same snapshot-driven rendered path. The ground offset branch explicitly preserves the prior +4 cm treatment for both the open-cab and closed-cab original tractor meshes. Startup logs identify the new active asset path.
+
+The fresh Win64 Development package captured all 12 unchanged 1920×1200 views with live simulator state. Reference FPS was 52.8–61.3, warmed Overview was 54.7–59.3, and no sampled frame exceeded 500 ms. Direct review confirms the fixed service camera still partly occludes the tractor under the aircraft wing, and the GSE depot remains mostly empty foreground. Thus the asset-binding subgate passes while the production-GSE, airport-wide, and three-view portfolio gates remain FAIL. The full package suite and review are indexed at `evidence/goal53/runtime/goal53-active-closed-cab-gse-full-capture-index-20261120.json` and `goal53-active-closed-cab-gse-visual-assessment-20261120.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Simulator-driven baggage actor uses the original closed-cab tractor mesh | PASS as an asset-binding subgate | `RampLabWorldActor.cpp`; packaged startup log names `SM_RampLabBaggageTractor_Variant1` |
+| Simulator-authored position/heading and trailer coupling retained | PRESERVED | Snapshot reconciliation and existing coupling path; no simulator/scenario edits |
+| Twelve unchanged 1920×1200 live-state views; FPS ≥45; warmed Overview ≥45; no sampled >500 ms frames | PASS in this run | 52.8–61.3 reference; 54.7–59.3 warmed; zero stalls |
+| Airport-wide, production-GSE, and three-view portfolio gates | FAIL | Packaged Overview, active-service, depot, fuel-service, and Cinematic review |
+| KAUO `DATA_BLOCKED`, zero spend, account terms, camera definitions | PRESERVED | Package index and source diff |
+| Goal 53 complete / human asset action required | NO / NO | Full visual acceptance remains unmet; continue autonomous work |
 
 ### Continuation — original slate-blue A320 livery and packaged review — 2026-11-20
 

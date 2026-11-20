@@ -153,7 +153,8 @@ ARampLabWorldActor::ARampLabWorldActor()
     AircraftLiverySlateMaterial = AircraftLiverySlate.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     BaggageCartMesh = BaggageCart.Object;
@@ -544,6 +545,11 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get() : BaggageServiceVehicleMesh.Get();
         const bool bHasDedicatedMesh = DedicatedMesh != nullptr;
         auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), bHasDedicatedMesh ? DedicatedMesh : CubeMesh.Get());
+        if (!bFuel && bHasDedicatedMesh) {
+            UE_LOG(LogRampLab, Display,
+                TEXT("Simulator-driven baggage vehicle id=%u uses project-owned closed-cab GSE mesh=%s; transforms and coupling remain snapshot-driven"),
+                Vehicle.id.value(), *DedicatedMesh->GetPathName());
+        }
         Actor->SetActorScale3D(bHasDedicatedMesh ? FVector::OneVector
             : (bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f)));
         if (bHasDedicatedMesh && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
@@ -1004,7 +1010,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const bool bUsesImportedVehicle = CurrentVehicleMesh != nullptr
             && CurrentVehicleMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
         const bool bOriginalRampLabTractor = CurrentVehicleMesh != nullptr
-            && CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor"));
+            && (CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor"))
+                || CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor_Variant1")));
         const float VehicleGroundOffsetCm = bOriginalRampLabTractor
             ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
             : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
