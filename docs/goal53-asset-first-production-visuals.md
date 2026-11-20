@@ -2325,3 +2325,17 @@ The packaged Overview still has broad unoccupied terrain and apron, with the ann
 | Goal 53 complete / human asset action required | NO / NO | Original visual gates remain unmet; autonomous work continues |
 
 
+
+### Continuation — packaged review of preserved GSE refinement — 2026-11-20
+
+I packaged the current working-tree GSE refinements with the existing synthetic environment and captured the 12 fixed views at 1920×1200 with live simulator state. The protected Overview camera source was temporarily restored by the packaging helper and verified back to its pre-build SHA-256. Reference FPS was 50.8–60.0, warmed Overview was 57.3–62.9, and no sampled frame exceeded 500 ms. The full index and actual packaged screenshots are retained at `evidence/goal53/runtime/goal53-current-gse-refinement-full-capture-index-20261120.json` and `evidence/goal53/after/goal53-current-gse-refinement-20261120-*.png`.
+
+The packaged Equipment Yard recognizes the baggage tractor and train, but the forms and paint still read as stylized rather than production airport equipment. The Overview remains dominated by broad apron and green gaps; the airport buildings, aircraft, and equipment occupy a small area. The apron also retains fine repetitive texture and large unmarked expanses. The three original visual gates remain FAIL. This run established that the preserved GSE/PBR updates do not close the acceptance gap; the next iteration must materially address airport-wide dressing and continuous pavement while retaining the original fixed views. No simulator authority, safety, airport geometry, scenario, or camera preset definitions changed. KAUO remains `DATA_BLOCKED`; zero spend.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Current working-tree GSE changes packaged with all fixed live-state views | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS | 50.8–60.0 reference; 57.3–62.9 warmed; zero sampled stalls |
+| Airport-wide, production GSE, and three-view portfolio visuals | FAIL | Actual packaged Overview, Apron, Equipment Yard, and Cinematic review |
+| Simulator authority, safety, geometry, original camera definitions, KAUO `DATA_BLOCKED` | PRESERVED | viewer-only asset material/import state; runtime logs |
+| Goal 53 complete / human asset action required | NO / NO | Visual gates remain unmet; autonomous work continues |
