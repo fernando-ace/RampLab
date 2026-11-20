@@ -2,7 +2,8 @@
   "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
   "albedo_uv_parameter": "SurfaceAlbedoWorldUvPerCentimeter",
   "albedo_repeat_m": 102.4,
-  "albedo_texture": "Poly Haven Concrete Floor 01 (CC0 1.0)",
+  "albedo_texture": "Original RampLab project-authored seamless albedo",
+  "albedo_provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
   "micro_uv_parameter": "WorldUvPerCentimeter",
   "micro_repeat_m": 8.333,
   "micro_channels": [
