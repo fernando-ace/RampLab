@@ -30,25 +30,25 @@
     {
       "asset": "SM_RampLabBaggageTrailer",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer.fbx",
-      "bytes": 2537388,
-      "sha256": "f94e87396c63902606ad08f6cce93d9d48ff2d5bd0f0b73606319c742d636303",
+      "bytes": 5128028,
+      "sha256": "5dabe9081c7120bcba9b0f11be0e4d6c85a73a997155467f963e57044b85424f",
       "lods": [
         {
           "lod": 0,
-          "polygons": 34642,
-          "vertices": 35220
+          "polygons": 33758,
+          "vertices": 32376
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 12938,
-          "vertices": 11658
+          "polygons": 12707,
+          "vertices": 10710
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 4498,
-          "vertices": 4032
+          "polygons": 4611,
+          "vertices": 3697
         }
       ]
     },
@@ -130,75 +130,75 @@
     {
       "asset": "SM_RampLabBaggageTrailer_Variant1",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant1.fbx",
-      "bytes": 2537468,
-      "sha256": "38ed5a29ba67bb824a88cd715d1aba6835beb41c1118ffdbf3232c382829da11",
+      "bytes": 5126924,
+      "sha256": "bf68c94677445e3cff660e3a4dce902eeacced8ca0b1c9c2b09e46cb5828d485",
       "lods": [
         {
           "lod": 0,
-          "polygons": 34642,
-          "vertices": 35220
+          "polygons": 33758,
+          "vertices": 32376
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 12938,
-          "vertices": 11658
+          "polygons": 12707,
+          "vertices": 10710
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 4498,
-          "vertices": 4032
+          "polygons": 4613,
+          "vertices": 3697
         }
       ]
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant2",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant2.fbx",
-      "bytes": 2524748,
-      "sha256": "d95878e4c5bd2ad5a42408cc62da4f1fd87e47fd5fad95417cd949fcdb658be5",
+      "bytes": 5091308,
+      "sha256": "91f643fd9f532e26afd1355e20796d579da95146bc41817c3622500640053b53",
       "lods": [
         {
           "lod": 0,
-          "polygons": 34438,
-          "vertices": 35028
+          "polygons": 33486,
+          "vertices": 32120
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 12876,
-          "vertices": 11596
+          "polygons": 12631,
+          "vertices": 10628
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 4453,
-          "vertices": 4013
+          "polygons": 4585,
+          "vertices": 3672
         }
       ]
     },
     {
       "asset": "SM_RampLabBaggageTrailer_Variant3",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant3.fbx",
-      "bytes": 2530636,
-      "sha256": "f69b327a6d29ea76826f70d2b39cd53c2a1254753d124fc68c2aaafe6e34d3ac",
+      "bytes": 5124092,
+      "sha256": "e6f0ccde20ed177ea17dd9c008af0fc7ef9d71e54b8523063ed0f3fbde03ee2a",
       "lods": [
         {
           "lod": 0,
-          "polygons": 34506,
-          "vertices": 35092
+          "polygons": 33690,
+          "vertices": 32312
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 12877,
-          "vertices": 11617
+          "polygons": 12683,
+          "vertices": 10689
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 4471,
-          "vertices": 4019
+          "polygons": 4628,
+          "vertices": 3691
         }
       ]
     },

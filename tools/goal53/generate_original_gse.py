@@ -580,28 +580,46 @@ def build_cart(index=1):
     )
     for case_index,(x,y,z,dims,mat) in enumerate(loads[(index - 1) % len(loads)]):
         sx,sy,sz=dims
-        add(box("Molded transit case",(x,y,z),dims,M[mat],.058))
+        if case_index in (1, 4):
+            # Mix proper soft-sided holdalls into each load. A UV sphere with
+            # flattened ends gives the canvas body a sewn, rounded silhouette;
+            # raised piping, zipper, and twin carry handles keep it readable
+            # from the elevated apron camera without adding rigid case corners.
+            duffel_z = .655 if case_index == 1 else .645
+            add(sphere("Soft-sided canvas holdall",(x,y,duffel_z),
+                       (sx*.63,sy*.51,sz*.43),M[mat]))
+            for side in (-1,1):
+                beam("Holdall end piping",(x+sx*.52,y-side*sy*.20,duffel_z),
+                     (x+sx*.52,y+side*sy*.20,duffel_z),.009,M["darkmetal"])
+            beam("Holdall zipper track",(x-sx*.45,y,duffel_z+sz*.39),
+                 (x+sx*.45,y,duffel_z+sz*.39),.006,M["metal"])
+            for handle_x in (x-sx*.18,x+sx*.18):
+                beam("Holdall carry handle",(handle_x,y-.035,duffel_z+sz*.39),
+                     (handle_x,y+.035,duffel_z+sz*.39),.012,M["darkmetal"])
+        else:
+            add(box("Molded transit case",(x,y,z),dims,M[mat],.072))
         # Case hardware is modeled at the real contact faces, giving the mixed
         # cargo stack a readable soft-sided/rolling-luggage character in close views.
-        front=y-sy*.5-.006
-        for side in (-1,1):
-            for end in (-1,1):
-                add(box("Reinforced luggage corner",(x+end*(sx*.5-.025),front,z+side*(sz*.5-.025)),
-                        (.045,.016,.045),M["darkmetal"],.012))
-            beam("Case front piping",(x-sx*.5+.035,front,z-sz*.5+.035),
-                 (x+sx*.5-.035,front,z-sz*.5+.035),.008,M["darkmetal"])
-        beam("Case zipper track",(x-sx*.5+.035,front,z-sz*.5+.045),
-             (x-sx*.5+.035,front,z+sz*.5-.045),.006,M["metal"])
-        add(box("Zipper pull",(x-sx*.5+.045,front-.012,z+.015),(.026,.016,.038),M["metal"],.007))
-        add(box("Top carry handle",(x,y,z+sz*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
-        for side in (-1,1):
-            add(box("Recessed side grip",(x+sx*.5+.008,y,z+side*.015),(.014,.105,.055),M["darkmetal"],.012))
-        # Four compact swivel casters lift wheeled suitcases just above the cart deck.
-        for dx in (-1,1):
-            for dy in (-1,1):
-                wx=x+dx*(sx*.5-.035); wy=y+dy*(sy*.5-.035); wz=z-sz*.5-.027
-                add(box("Case caster fork",(wx,wy,wz+.019),(.028,.026,.035),M["metal"],.007))
-                cyl("Case caster wheel",(wx,wy+dy*.014,wz),.026,.018,M["rubber"],"Y",16,.004)
+        if case_index not in (1, 4):
+            front=y-sy*.5-.006
+            for side in (-1,1):
+                for end in (-1,1):
+                    add(box("Reinforced luggage corner",(x+end*(sx*.5-.025),front,z+side*(sz*.5-.025)),
+                            (.045,.016,.045),M["darkmetal"],.012))
+                beam("Case front piping",(x-sx*.5+.035,front,z-sz*.5+.035),
+                     (x+sx*.5-.035,front,z-sz*.5+.035),.008,M["darkmetal"])
+            beam("Case zipper track",(x-sx*.5+.035,front,z-sz*.5+.045),
+                 (x-sx*.5+.035,front,z+sz*.5-.045),.006,M["metal"])
+            add(box("Zipper pull",(x-sx*.5+.045,front-.012,z+.015),(.026,.016,.038),M["metal"],.007))
+            add(box("Top carry handle",(x,y,z+sz*.5+.014),(.13,.045,.022),M["darkmetal"],.009))
+            for side in (-1,1):
+                add(box("Recessed side grip",(x+sx*.5+.008,y,z+side*.015),(.014,.105,.055),M["darkmetal"],.012))
+            # Four compact swivel casters lift wheeled cases above the cart deck.
+            for dx in (-1,1):
+                for dy in (-1,1):
+                    wx=x+dx*(sx*.5-.035); wy=y+dy*(sy*.5-.035); wz=z-sz*.5-.027
+                    add(box("Case caster fork",(wx,wy,wz+.019),(.028,.026,.035),M["metal"],.007))
+                    cyl("Case caster wheel",(wx,wy+dy*.014,wz),.026,.018,M["rubber"],"Y",16,.004)
         beam("Cargo restraint",(x-.15,y-.18,.91),(x-.15,y+.18,.91),.012,M["white"])
     # Expose the road wheels outside the cargo body. The earlier inset wheel
     # centers sat inside the deep chassis and curtain planes, hiding most of

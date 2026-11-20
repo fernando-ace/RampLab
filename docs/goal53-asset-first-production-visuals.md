@@ -2,6 +2,21 @@
 
 **Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest exact-source packaged repeat is `evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 48.2–57.2, warmed Overview was 57.2–61.0, and zero sampled frames exceeded 500 ms. Original standing-seam roof and two photovoltaic arrays are visible on the synthetic FBO terminal. This is a localized architecture improvement; airport-wide composition, production GSE, and three-view portfolio gates still fail. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
 
+### Continuation — original trailer cargo detail and packaged review — 2026-11-20
+
+I updated the original baggage trailer generator so all four load variants include a mix of soft-sided canvas holdalls and detailed hard-shell luggage. The focused Blender pipeline regenerated only the four trailer FBXs and their matching three-level LOD groups; the Unreal Python importer then refreshed only those static meshes and rebound their existing PBR material instances. The trailer dimensions, tow/coupling geometry, viewer adapter, simulator snapshots, and authority are unchanged. Provenance records the generator and FBX hashes; no external asset or license was introduced.
+
+The fresh Cesium-enabled Win64 Development package succeeded. The unchanged 12-view suite captured live simulator state in every 1920×1200 view at 45.9–59.4 FPS; warmed Overview measured 59.2–61.7 FPS, with zero sampled frames over 500 ms. The detailed runtime index and packaged screenshots are in `evidence/goal53/runtime/goal53-trailer-holdalls-full-capture-index-20261120.json`. The capture opens an authentic Airport Overview, but it remains mostly empty apron at this fixed camera and the Equipment Yard still reads as stylized GSE. The added luggage form variation clears a source/import subgate only; airport-wide, production-GSE, and portfolio visual acceptance still FAIL. This change does not complete Goal 53.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original soft-sided and hard-shell luggage variants generated, imported, and LOD-backed | PASS as an asset subgate | `generate_original_gse.py`; focused FBX/LOD generator logs; filtered Unreal import log |
+| Cesium-enabled Win64 package and unchanged 12-view runtime suite | PASS for build/evidence acquisition | `goal53-trailer-holdalls-package-20261120.log`; `goal53-trailer-holdalls-full-capture-index-20261120.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS | 45.9–59.4 reference; 59.2–61.7 warmed; zero sampled stalls |
+| Airport-wide, production GSE, three-view portfolio visual gates | FAIL | Packaged Overview, Equipment Yard, active-service, and cinematic captures; assessment JSON |
+| Simulator authority, safety, fixed cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-independent original mesh change; runtime evidence; no simulator/scenario/airport geometry edits |
+| Goal 53 complete / human asset action required | NO / NO | Production visual gates remain unmet; autonomous work continues |
+
 ### Continuation — visual-only landside hangar and packaged review — 2026-11-20
 
 I placed the existing original RampLab maintenance hangar in the previously empty landside gap between the FBO and the simulator-authored maintenance pad. The FBX source and Unreal static mesh were already project-owned and documented: three static LODs, 10 imported material slots, 33,200 LOD0 polygons, and no copied third-party geometry or textures. The building is created only when the synthetic `RampLab Demo Airport` design is active. It has no collision, simulator identity, movement, task, route, or operational footprint, and it sits outside all authored movement surfaces. The repeatable source asset and import history remain in `tools/goal53/assets/original-structures/`.
