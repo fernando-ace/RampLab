@@ -19,6 +19,20 @@ The final Cesium-enabled Win64 package built successfully and the protected Over
 | Simulator authority, safety, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material parameter only; package and runtime logs |
 | Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
 
+### Continuation — supplementary baggage-equipment close-up framing — 2026-11-27
+
+The packaged `Equipment Detail` camera was outside the simulator-defined GSE depot fence; its chain-link mesh crossed the parked tractor and baggage-train silhouettes. I moved only this additional presentation camera inside the existing depot footprint and framed the first static train from its open side. The 12 reference camera definitions and their acceptance evidence are unchanged. The camera introduces no simulator entity or operational decision.
+
+The new packaged-runtime close-up shows the tractor and three trailers without the fence crossing them. It improves the requested equipment-detail evidence, but the belt loader is still partially cropped and the models retain a stylized look; this does not pass the production-GSE or portfolio gates. The supplemental capture recorded 45.0–48.7 FPS with zero sampled frames over 500 ms. Those samples are supplemental and are not substituted for the unchanged 12-view plus warmed-Overview performance gate. The package, build log, screenshot, runtime log, and camera assessment are indexed in `evidence/goal53/runtime/goal53-equipment-detail-framing-supplemental-index-20261127.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Supplemental packaged-runtime baggage tractor and trailer close-up | PASS for capture/framing improvement | before/after `equipment-detail` screenshots and supplemental index |
+| Production GSE visual quality | FAIL | current detail view still reads stylized; fixed Equipment Yard remains authoritative |
+| Original 12 camera views and simulator authority | PRESERVED | supplemental camera branch only; no sim or scenario changes |
+| Supplemental capture performance | OBSERVED, not a reference gate | 45.0–48.7 FPS; zero sampled stalls |
+| Goal 53 complete / human asset action required | NO / NO | original airport-wide, production-GSE and three-view gates remain open |
+
 ### Continuation — original cargo hall and synthetic campus composition — 2026-11-27
 
 I generated a project-owned 73.6 × 45.9 × 16.0 m cargo/maintenance hall with six recessed dock bays, ribbed insulated shutters, dock seals, rooflights, standing seams, rooftop ventilation, clerestory glazing, drainage, and service entrances. The source is procedural Blender geometry with 11 authored material slots, 22,702 LOD0 polygons, and aligned 42%/16% LODs. The source FBX was imported as `/Game/Goal53/Environment/SM_RampLabCargoHangar`; Unreal read back three LODs and all 11 slots. The new actor is explicitly static, non-colliding, and visual-only. It is placed at synthetic Demo Airport coordinates (165 m, 552 m), outside simulator operation: no scenario, route, safety check, simulator state, KAUO geometry, or camera changed. Asset source, generated hashes, LOD counts, import readback, and rights are in `tools/goal53/assets/original-structures/cargo-hangar/provenance.json`.

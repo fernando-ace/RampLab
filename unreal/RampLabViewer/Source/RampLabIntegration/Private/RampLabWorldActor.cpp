@@ -1469,18 +1469,21 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
                 [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
             if (Area != Snapshot->airport_design->support_areas.end()) {
                 double MinX = Area->footprint.front().x_m, MinY = Area->footprint.front().y_m;
-                double MaxY = MinY;
                 for (const auto& Point : Area->footprint) {
                     MinX = FMath::Min(MinX, Point.x_m);
                     MinY = FMath::Min(MinY, Point.y_m);
-                    MaxY = FMath::Max(MaxY, Point.y_m);
                 }
-                // Frame the first statically staged tractor and the leading carts.
-                // The depot-derived camera is presentation-only; no sim entity is added.
-                CameraFocus = ToWorld({MinX + 10.0, MinY + 8.0}, 90.0f);
+                // Put this supplementary presentation camera inside the
+                // simulator-defined depot, on the open side of the first
+                // statically staged train. The prior outside-fence angle let
+                // the perimeter mesh cross the tractor and trailer silhouettes.
+                // No reference camera or simulator entity is changed.
+                const double TrainCenterX = MinX + 10.0;
+                const double TrainCenterY = MinY + 15.0;
+                CameraFocus = ToWorld({TrainCenterX, TrainCenterY}, 145.0f);
             }
         }
-        CameraDistance = 1800.0f; CameraYaw = 120.0f; CameraPitch = -14.0f;
+        CameraDistance = 1450.0f; CameraYaw = 141.0f; CameraPitch = -25.0f;
         CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
