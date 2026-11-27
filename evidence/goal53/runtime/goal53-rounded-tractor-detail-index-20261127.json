@@ -1,0 +1,57 @@
+{
+  "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366573056,
+      "sha256": "77119365406819AEEC1A34DF2BC8B10FEB98B1F7A3F0041B8B6EFDC4DA54D796"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "8D7EB3A34E1A429D90D8A475CC99524489D98B2FFF928068BC3D12C931511FE3"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 231963168,
+      "sha256": "14E3BC6284B920E0CEB14991E19E029300AFB2670D5E9F5F425925181D84EF28"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 220549,
+      "sha256": "5016F2AA76AD34B290221A438D55C3B0DF384715D6A72374D0C9325189926E17"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-rounded-tractor-package-20261127.log",
+    "sha256": "56370B5C502FFC0F721843A6DA215F6CB7ACAE132D115613DD4933C772C8373D"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+    "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-equipment-detail.png",
+    "image_sha256": "54728FDCC36851E050323CD23A296E28111D011E960518B203758DBF2CAAB45E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-equipment-detail.log",
+    "runtime_log_sha256": "CFE5807F3D5AAFE30A6CB37F6FEEA474BACE3E03F7A5832A3B8544DCAC293DC5",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      35.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

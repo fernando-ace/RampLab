@@ -5,25 +5,25 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor.fbx",
-      "bytes": 8756844,
-      "sha256": "3802426297dc5a0832c92264b5ff8acd786cbf201eb03475b0246976187bdb67",
+      "bytes": 8772060,
+      "sha256": "afe1f5f3207221ecc712719ffc8b500f37edc0a8ae7a105a1e408df8b1bbcc22",
       "lods": [
         {
           "lod": 0,
-          "polygons": 56966,
-          "vertices": 56436
+          "polygons": 57085,
+          "vertices": 56532
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 22369,
-          "vertices": 19200
+          "polygons": 22389,
+          "vertices": 19226
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 7492,
-          "vertices": 6766
+          "polygons": 7528,
+          "vertices": 6769
         }
       ]
     },
@@ -55,75 +55,75 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant1",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant1.fbx",
-      "bytes": 8466236,
-      "sha256": "be476f6c409a3b1bf81ca78b3630b5dd71a02656ba26bf254683e1a471ae6910",
+      "bytes": 8512204,
+      "sha256": "278de32fe05eed7fcd5d44592c53699ec79d1ac78b656636a7afe08b2dc23f30",
       "lods": [
         {
           "lod": 0,
-          "polygons": 54872,
-          "vertices": 54128
+          "polygons": 54991,
+          "vertices": 54224
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
           "polygons": 21383,
-          "vertices": 18439
+          "vertices": 18467
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 7175,
-          "vertices": 6478
+          "polygons": 7202,
+          "vertices": 6484
         }
       ]
     },
     {
       "asset": "SM_RampLabBaggageTractor_Variant2",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant2.fbx",
-      "bytes": 9348396,
-      "sha256": "ef04d5d9fc19baece2de2f85fb56b58c759de82f42d6e2eaa4364dfe1ff19f23",
+      "bytes": 9376924,
+      "sha256": "d97afcbc8527c5ff2feb0eb7a91e9218be72970811d4ca0d6a58a5e2f3022d1d",
       "lods": [
         {
           "lod": 0,
-          "polygons": 60800,
-          "vertices": 60512
+          "polygons": 60919,
+          "vertices": 60608
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 24035,
-          "vertices": 20621
+          "polygons": 24041,
+          "vertices": 20652
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 7988,
-          "vertices": 7222
+          "polygons": 7991,
+          "vertices": 7228
         }
       ]
     },
     {
       "asset": "SM_RampLabBaggageTractor_Variant3",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTractor_Variant3.fbx",
-      "bytes": 9029868,
-      "sha256": "3caba1e40cfcad57a93a4d11a88fedd1ea1a8c6d5e2ed3546db43baf020b2027",
+      "bytes": 9064524,
+      "sha256": "4bf297d614e5c705eadcdacb9fec58d3cf54752f6fe8e37b5f95acee1a8a6ad4",
       "lods": [
         {
           "lod": 0,
-          "polygons": 58642,
-          "vertices": 58188
+          "polygons": 58761,
+          "vertices": 58284
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 23047,
-          "vertices": 19836
+          "polygons": 23043,
+          "vertices": 19867
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 7690,
-          "vertices": 6964
+          "polygons": 7697,
+          "vertices": 6973
         }
       ]
     },

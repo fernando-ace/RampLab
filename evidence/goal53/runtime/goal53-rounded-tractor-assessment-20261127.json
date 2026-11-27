@@ -1,0 +1,42 @@
+{
+  "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+  "working_tree_build": true,
+  "goal_status": "VISUAL_GATE_BLOCKED",
+  "human_asset_action_required": false,
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED",
+  "simulator_authority": "C++ simulator snapshots remain authoritative; viewer-only asset presentation change",
+  "asset_iteration": {
+    "change": "Lofted rounded shells for baggage tractor hood and rear counterweight",
+    "generator": "tools/goal53/generate_original_gse.py",
+    "source_fbx_assets_regenerated": 4,
+    "unreal_static_meshes_imported": 4,
+    "main_tractor_envelope_m": [2.985, 1.44, 1.60],
+    "material_slots": 11,
+    "lod_count": 3,
+    "visual_gate": "FAIL: bodywork remains stylized at fixed and supplemental close views"
+  },
+  "packaged_runtime": {
+    "package_log": "evidence/goal53/runtime/goal53-rounded-tractor-package-20261127.log",
+    "capture_index": "evidence/goal53/runtime/goal53-rounded-tractor-full-capture-index-20261127.json",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "all_views_have_simulation_state": true,
+    "reference_fps_range": [39.3, 44.8],
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps": [41.7, 43.1, 42.1, 40.9],
+    "warmed_overview_fps_gate_passed": false,
+    "sampled_frames_over_500ms": 0
+  },
+  "acceptance": {
+    "airport_wide_composition": "FAIL",
+    "production_quality_gse": "FAIL",
+    "credible_close_aircraft": "FAIL",
+    "apron_grid": "PASS_SUBGATE",
+    "three_portfolio_views": "FAIL",
+    "performance": "FAIL",
+    "goal53_complete": false
+  },
+  "evidence_prefix": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-",
+  "supplemental_equipment_closeup": "evidence/goal53/after/goal53-rounded-tractor-20261127-equipment-detail.png"
+}

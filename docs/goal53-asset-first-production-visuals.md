@@ -2589,3 +2589,21 @@ This same runtime run also misses the original performance limits: reference FPS
 | Apron grid | PASS_SUBGATE | current packaged Apron view |
 | Cesium; simulator authority; unchanged synthetic geometry; KAUO `DATA_BLOCKED`; zero spend | PRESERVED | package configuration/build log, no simulator/scenario source diff, assessment |
 | Goal 53 complete / human asset action required | NO / NO | current gates remain open; continue autonomous work |
+
+### Continuation — rounded tractor shells and packaged retest — 2026-11-27
+
+The original Blender generator now builds the active baggage-tractor hood and rear counterweight as smoothly lofted, rounded shells with multiple longitudinal stations. The existing vehicle envelope, chassis, running gear, material slots, pivots, couplings, and simulator mapping were retained. Four tractor FBXs were regenerated and imported through the existing static-FBX path; Unreal readback confirmed 11 material slots, three LODs, and the expected 2.985 × 1.44 × 1.60 m main-tractor envelope. The change is reproducible through `tools/goal53/generate_original_gse.py` and `tools/goal53/prepare_original_gse_lods.py`.
+
+I packaged the integrated worktree using the local Cesium-enabled Win64 path and captured the unchanged 12 fixed Goal 53 views plus warmed Overview from the packaged executable at 1920 × 1200. All views contain live simulator state. The screenshots show the edit makes the main hood and counterweight edges smoother, but the vehicle still reads as stylized at both the fixed Equipment Yard view and supplemental close-up. The Overview continues to show a sparse apron, and the close aircraft view still has weak undercarriage presentation. This is a reviewed geometry iteration, not a production-asset or airport-wide pass.
+
+Reference FPS was 39.3–44.8 and warmed Overview FPS was 40.9–43.1, failing the unchanged ≥45 FPS gates. No sampled frame exceeded 500 ms. The full machine-readable run and screenshot hashes are in `evidence/goal53/runtime/goal53-rounded-tractor-full-capture-index-20261127.json`; the package and import logs are `goal53-rounded-tractor-package-20261127.log` and `goal53-rounded-tractor-fbx-import-retry-20261127.log`. Fixed-view images use the `goal53-rounded-tractor-20261127-suite` prefix; the supplemental equipment close-up is `evidence/goal53/after/goal53-rounded-tractor-20261127-equipment-detail.png`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Rounded original tractor shell generation; static-FBX import; 11 PBR slots; three LODs; reference envelope | PASS as an asset-pipeline iteration | generator, import log, Unreal asset readback |
+| Cesium-enabled packaged Win64 runtime; 12 fixed 1920 × 1200 live-state views plus warmed Overview | PASS for evidence acquisition | package log and full-capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45 | FAIL | 39.3–44.8 reference; 40.9–43.1 warmed |
+| Sampled frame >500 ms | PASS | zero across indexed reference and warmed captures |
+| Airport-wide composition; production GSE; credible close aircraft; three-view portfolio | FAIL | direct review of packaged Overview, Equipment Yard, service, taxi, low-angle and hero views |
+| Simulator authority, safety, synthetic geometry, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer asset-only work; unchanged runtime index metadata |
+| Goal 53 complete / human asset action required | NO / NO | original visual gates remain unmet; autonomous work continues |

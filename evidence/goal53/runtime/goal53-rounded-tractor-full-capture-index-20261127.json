@@ -1,0 +1,347 @@
+{
+  "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366573056,
+      "sha256": "77119365406819AEEC1A34DF2BC8B10FEB98B1F7A3F0041B8B6EFDC4DA54D796"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "8D7EB3A34E1A429D90D8A475CC99524489D98B2FFF928068BC3D12C931511FE3"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 231963168,
+      "sha256": "14E3BC6284B920E0CEB14991E19E029300AFB2670D5E9F5F425925181D84EF28"
+    },
+    {
+      "path": "artifacts/goal53/rounded-tractor-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 220549,
+      "sha256": "5016F2AA76AD34B290221A438D55C3B0DF384715D6A72374D0C9325189926E17"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-rounded-tractor-package-20261127.log",
+    "sha256": "56370B5C502FFC0F721843A6DA215F6CB7ACAE132D115613DD4933C772C8373D"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 39.3,
+    "reference_fps_max": 44.8,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      41.7,
+      43.1,
+      42.1,
+      40.9
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-airport-overview.png",
+      "image_sha256": "ACB4C9AA363E4320E27C2E5DDF649C76D716A5E49710B9127098E3B8C5605D40",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-airport-overview.log",
+      "runtime_log_sha256": "2441561D9DF72BC50E88D052B54C409CCF5779F70CD03FA3E7E73747EC0EE65C",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.2,
+        43.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-apron-operation.png",
+      "image_sha256": "B82B78465CDC0566B9D04FCE544B6F702C838224473C1436EF67CE518A155D44",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-apron-operation.log",
+      "runtime_log_sha256": "E2D05AE935F512F669005CBA60F9149CC3BAF665ECC737A6D77A71F4B403EBE5",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-active-aircraft-service.png",
+      "image_sha256": "AC13B9D751FBB785C13E5D019A12437B016740B7F6DDB78B970B588BC5F76673",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-active-aircraft-service.log",
+      "runtime_log_sha256": "9619CF20F096BAEAC57D0F0C6B75917E3A1FA5EC918F02ABDA2D86E3BDDBE5FC",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.3,
+        44.7,
+        44.2,
+        44.7,
+        44.3,
+        44.2,
+        43.6,
+        42.8,
+        42.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-taxi-operation.png",
+      "image_sha256": "EDFEE3CE26C0723AD39BA3BD72D834C4E5054BFA65541F14AE7EF884C6D03694",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-taxi-operation.log",
+      "runtime_log_sha256": "3BA60AC1FE9557BF440E5F88DD7E28C0F7DF36287A72B54353FCFA6A6C67227A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.2,
+        43.1,
+        43.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-runway-environment.png",
+      "image_sha256": "98E36FFB3B83983D91E2DCAB48853612958AF46004F1DA7340A2AC6FC2546D2A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-runway-environment.log",
+      "runtime_log_sha256": "39BBBE9289F1C3A6C2D35775F107EEF5D0845BC4844FCF7B59708E18042210B2",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.4,
+        41.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-low-angle-aircraft.png",
+      "image_sha256": "D1C81C8368804B6A95257958E944CEA4C92B9BBB50FA8BF5CA27E463B324997F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-low-angle-aircraft.log",
+      "runtime_log_sha256": "D6546DBB69532462CBE24DC38C62A593E543310201CBA6A0EA7CC1BBCCEBF49D",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-gse-focused.png",
+      "image_sha256": "AD36E9B3AE0E20AECD19A0DDECA9FDA10CCC0AD56D0AB9531DBB3EBA1AE8E512",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-gse-focused.log",
+      "runtime_log_sha256": "83565C80AB919FC4D8539593FF78F1097AA37DB433AF64118462CBB595D0A3CD",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        39.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-gse-fuel-truck-active.png",
+      "image_sha256": "0D6B6E0FAF3C0153500498FBEEE80F063C21121F6147EF48BB6B4B2D69F332F5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "BDAEBC13B23754F6786F9764D76917F1CEB383315B3E7B660BB835D5937F11A3",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        39.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-gse-fuel-truck-follow-side.png",
+      "image_sha256": "97AD2DDA01D6A9E6D707C6901DEC9D1DB054A61D2E168B14F0B6A6BD2FF795AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "FE500CADA1EA733C3D3DCCF675214B63EFC8BE3555EABCDB7E3B50E2E853DD95",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-cinematic-hero.png",
+      "image_sha256": "7B704A5F6B0DE7F7E57BDDA4C5C5D4F4023D23B9376FA0B15133E96044BD9193",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-cinematic-hero.log",
+      "runtime_log_sha256": "C89BFA0FAD0583CA564C0FF1D6D759306ECAC5C84B26C757BE38859DEAA18D33",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-debug-mode-proof.png",
+      "image_sha256": "F17B052154AF71485E9BB53625D5A76DE0CCC05DB03FDA080BCC3940A2E0C7EF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-debug-mode-proof.log",
+      "runtime_log_sha256": "D121FC9A58970457DB22520FE9C4AB23E24B20DD0CD196E01D57A1CB55F23713",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+      "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-presentation-mode-proof.png",
+      "image_sha256": "76EEB3E9960ECBA5A662F60D1A0F6CFE2360E50107879FA4B7BB9167E61249AD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-presentation-mode-proof.log",
+      "runtime_log_sha256": "F5A39D7D166D2646FED89DB8D4A3F7170DA032DA13F355A4A3C7544FFC4553F3",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "59cd263f4b3247942aace7362de32766b9de9b3a",
+    "image": "evidence/goal53/after/goal53-rounded-tractor-20261127-suite-warmed30-airport-overview.png",
+    "image_sha256": "757D4218CB2B87290181384F15A279811E6BA6060F9F3D9F11B0F74F4EF4449D",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-rounded-tractor-20261127-suite-warmed30-airport-overview.log",
+    "runtime_log_sha256": "60E591DBB8DD36C184E1A0D9AD3FA26313DDF03DBE4E89F5CD1D959C12F1C2BB",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      41.7,
+      43.1,
+      42.1,
+      40.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

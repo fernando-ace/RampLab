@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "4e6c703960cfc68790ba4413af368db8e3e69c6b1ec2c88aa47eaf3cd0d71fc2",
+  "generator_sha256": "6ce839f0c584bbab1491c63d407ee2f0fa7cb50d846aae0b1d584aad64efe146",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -55,8 +55,8 @@
     {
       "asset": "SM_RampLabBaggageTractor",
       "file": "SM_RampLabBaggageTractor.fbx",
-      "bytes": 5439196,
-      "sha256": "2956b492deb90367bafbb926a90dd43189adc0006744f157f56298653c4905eb",
+      "bytes": 5445004,
+      "sha256": "c17fe0965bb3c7cfe7e428a8e6499cb336548b5cf0dba836596c53f3b326a6ca",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up",
       "configuration": "open-cab active baggage tractor",
@@ -78,8 +78,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant1",
       "file": "SM_RampLabBaggageTractor_Variant1.fbx",
-      "bytes": 5405484,
-      "sha256": "677b65bb7464e98cb8c3306fa135365dec9dc9224978f35943d8c0a1c45bb11b",
+      "bytes": 5404108,
+      "sha256": "f7ab10c9fe395c1ead463c6a8f181300cb20d1dfa7a23fd4871d530f4b122dea",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up",
       "configuration": "closed-cab static depot fleet tractor",
@@ -93,8 +93,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant2",
       "file": "SM_RampLabBaggageTractor_Variant2.fbx",
-      "bytes": 5968988,
-      "sha256": "777e521c2fe1181bda2331c904d90faf6d44601dd8fa4e16f179db99fa9cc658",
+      "bytes": 5960828,
+      "sha256": "536ec51148cbb34ec62e9ac6748f3771114936d86ce3e64b190a56174083f833",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up",
       "configuration": "closed-cab static depot fleet tractor",
@@ -108,8 +108,8 @@
     {
       "asset": "SM_RampLabBaggageTractor_Variant3",
       "file": "SM_RampLabBaggageTractor_Variant3.fbx",
-      "bytes": 5765532,
-      "sha256": "c4b72a7d527c7ad5126f27bbdab5110db0c1c35c8d19acf45c20e214d2ed8491",
+      "bytes": 5752652,
+      "sha256": "ec86e9e5abf048593ede52ea14e5a2881c8437143609a898c5221db2a8d34fca",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up",
       "configuration": "closed-cab static depot fleet tractor",

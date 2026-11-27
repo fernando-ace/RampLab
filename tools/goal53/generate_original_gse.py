@@ -102,6 +102,47 @@ def profile_prism(name, outline, center_y, depth, mat, bevel=.02):
     return finish(obj, name, mat, bevel)
 
 
+def lofted_rounded_hull(name, stations, mat, segments=24, exponent=4.2):
+    """Build a smooth formed body from X stations and rounded Y/Z sections.
+
+    Each station is (x, bottom_z, top_z, half_width). The superelliptic
+    section preserves a broad roof and side face while rolling their edges;
+    using several longitudinal stations keeps the hood nose and rear shoulder
+    tapered instead of relying on a single extruded polygon.
+    """
+    vertices = []
+    for x, bottom, top, half_width in stations:
+        center_z = (bottom + top) * 0.5
+        half_height = (top - bottom) * 0.5
+        for index in range(segments):
+            angle = math.tau * index / segments
+            c, s = math.cos(angle), math.sin(angle)
+            y = half_width * math.copysign(abs(c) ** (2.0 / exponent), c)
+            z = center_z + half_height * math.copysign(abs(s) ** (2.0 / exponent), s)
+            vertices.append((x, y, z))
+
+    faces = [tuple(range(segments - 1, -1, -1))]
+    for station_index in range(len(stations) - 1):
+        start = station_index * segments
+        next_start = (station_index + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((start + index, start + nxt, next_start + nxt, next_start + index))
+    last = (len(stations) - 1) * segments
+    faces.append(tuple(last + index for index in range(segments)))
+
+    mesh = bpy.data.meshes.new(name + "_LoftMesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.validate(clean_customdata=True)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
 def wheel_arch(name, x, y, z, radius, depth, mat):
     """Model a pressed semicircular wheel arch with a rolled outer lip."""
     steps = 24
@@ -327,13 +368,15 @@ def build_tractor(name="SM_RampLabBaggageTractor", scale=1.0, color="paint", fle
     add=lambda obj: made.append(obj) or obj
     # Low center of gravity, pressed frame and a tapered formed hood shell.
     add(box("Ladder chassis", (-.10,0,.49),(2.55,.91,.20),M["darkmetal"],.055))
-    add(profile_prism("Tapered engine hood",[
-        (-.22,.58),(-.17,.84),(-.05,1.04),(.18,1.105),
-        (.76,1.105),(1.01,1.025),(1.16,.82),(1.14,.58)],
-        0,.88,M[color],.035))
-    add(profile_prism("Cast rear counterweight",[
-        (-1.23,.56),(-1.20,.88),(-1.08,.99),(-.72,.99),
-        (-.62,.85),(-.62,.57)],0,.96,M["paint_dark"],.035))
+    add(lofted_rounded_hull("Tapered formed engine hood",[
+        (-.22,.58,.84,.34),(-.17,.58,.91,.40),(-.05,.58,1.04,.43),
+        (.18,.58,1.095,.44),(.58,.58,1.095,.44),(.78,.58,1.075,.43),
+        (.94,.58,1.025,.40),(1.07,.58,.94,.34),(1.16,.58,.82,.20)],
+        M[color]))
+    add(lofted_rounded_hull("Rounded cast rear counterweight",[
+        (-1.23,.56,.74,.40),(-1.20,.56,.86,.46),(-1.12,.56,.96,.48),
+        (-1.02,.56,.99,.48),(-.77,.56,.99,.48),(-.69,.56,.91,.47),
+        (-.62,.56,.80,.42)], M["paint_dark"]))
     add(box("Recessed radiator grille surround",(1.145,0,.755),(.045,.64,.265),M["darkmetal"],.025))
     # Broad cooling grille with separated horizontal steel louvres.
     for i in range(6):
