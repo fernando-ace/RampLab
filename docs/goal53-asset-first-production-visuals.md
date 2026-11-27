@@ -1,6 +1,26 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged-runtime set includes the A320 landing-gear footprint correction and static-mesh LODs, indexed at `evidence/goal53/runtime/goal53-a320-gear-lods-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-a320-gear-lods-assessment-20261127.json`. All 12 unchanged 1920×1200 views contain live simulator state. Reference FPS was 41–54, still below the unchanged 45 FPS minimum in at least one view; warmed Overview measured 51.6–54.2 FPS and passes, with zero sampled frames over 500 ms. The new Ramp Level view shows the A320 main gears under the wings at the Airbus-published 7.590 m track and 12.640 m wheelbase. Aircraft acceptance still fails because gear-bay doors and close system detail remain incomplete; the Overview remains sparse and GSE remains stylized. The apron-grid subgate still passes. Cesium-enabled Win64 packaging succeeds; CTest passes 232/232; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used. Goal 53 is incomplete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest worktree package with CC0 campus-edge groves is indexed at `evidence/goal53/runtime/goal53-cc0-campus-groves-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-cc0-campus-groves-assessment-20261127.json`. It captured all 12 unchanged 1920×1200 views with live simulator state. Fixed-view FPS was 41.6–53.3, failing the unchanged 45 FPS minimum; warmed Overview was 49.7–53.3 FPS and passed, with zero sampled frames over 500 ms. The added groves improve the rural edge silhouette but do not fill the large apron or meet the airport-wide visual gate. The aircraft reads as a modeled passenger jet in the reviewed apron and low-angle views, but close undercarriage detail remains incomplete; baggage GSE still reads stylized. The apron-grid subgate passes. Cesium-enabled Win64 Editor and Game packaging succeeds; CTest passes 232/232; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+
+### Continuation — CC0 campus-edge groves and current worktree package review — 2026-11-27
+
+I added eight deterministic, irregular campus-edge planting clusters using the already acquired Poly Haven Tree Small 02 asset (CC0 1.0). The target is 576 new instances; runtime reports 1,434 total tree instances. Placement derives the outer bounds from simulator-authored regions and support areas, then filters candidate locations against those footprints. The instances are static, non-colliding scenery and do not create simulator entities. The source model, atlas, acquisition hashes, license, Blender conversion, and Unreal import are recorded under `tools/goal53/assets/polyhaven-tree-small-02/`.
+
+I packaged the current worktree with the unchanged Overview camera temporarily restored by the existing guarded wrapper; the source was restored to SHA-256 `0877D4AA05C88FF7886FF0FCA893284EB1385D818E9FD8B4D59CC4FC1316D4D7`. BuildCookRun built the Unreal Editor and Game targets and produced a Cesium-enabled Win64 Development package. The actual packaged game captured all 12 fixed Goal 53 views plus warmed Overview at 1920×1200, with live state in all fixed views. The new airport overview shows the additional groves, but its broad apron remains visually empty; the GSE yard still reads stylized and close aircraft undercarriage detail remains incomplete. The three-view portfolio and overall visual acceptance gates remain failed.
+
+The package measured 41.6–53.3 FPS across fixed views, below the unchanged ≥45 FPS gate. Warmed Overview samples were 49.7, 51.6, 52.7, and 53.3 FPS. No sampled frame exceeded 500 ms. Release CTest passed 232/232, including the canonical deterministic five-aircraft scenario. Simulator/scenario sources and operational airport geometry were unchanged; C++ remains authoritative, static scenery has no collision, and KAUO remains `DATA_BLOCKED`. This iteration cost $0 and involved no account or license acceptance.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 tree provenance and deterministic static campus-edge placement | PASS as a scenery subgate | asset provenance; `GOAL53_CC0_CAMPUS_TREE_GROVES`; runtime reports 1,434 total instances |
+| Cesium-enabled Win64 Editor/Game build and packaged runtime | PASS | `goal53-cc0-campus-groves-package-20261127.log`; full capture index |
+| 12 unchanged 1920×1200 views with live simulator state | PASS for evidence acquisition | full capture index and 13 packaged screenshots |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45 | FAIL / PASS | fixed 41.6–53.3; warmed 49.7–53.3 |
+| Sampled frame over 500 ms | PASS | zero in the packaged capture index |
+| CTest and deterministic simulator checks | PASS | `goal53-cc0-campus-groves-ctest-20261127.log`; 232/232 |
+| Airport-wide density; production GSE; complete aircraft detail; three-view portfolio | FAIL | packaged Overview, Equipment Yard, service and Ramp Level views |
+| Simulator authority, operational geometry, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-only scenery change; capture assessment |
+| Goal 53 complete / human asset action required | NO / NO | original visual and fixed-view performance gates remain open |
 
 ### Continuation — A320 gear footprint correction and static-mesh LODs — 2026-11-27
 

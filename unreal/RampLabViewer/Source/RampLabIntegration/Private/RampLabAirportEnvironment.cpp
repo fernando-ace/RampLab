@@ -869,6 +869,58 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddTree(X, Y, Seed);
                 }
 
+                // Break up the bare rural edge with irregular groves outside
+                // the complete simulator-authored airport/campus bounds. These
+                // use the documented CC0 tree mesh and remain collisionless,
+                // visual-only instances. Filtering still excludes every
+                // operational surface and support footprint.
+                double CampusMinX = TNumericLimits<double>::Max();
+                double CampusMaxX = TNumericLimits<double>::Lowest();
+                double CampusMinY = TNumericLimits<double>::Max();
+                double CampusMaxY = TNumericLimits<double>::Lowest();
+                auto IncludeCampusFootprint = [&CampusMinX, &CampusMaxX, &CampusMinY, &CampusMaxY](
+                    const std::vector<airside::Point2d>& Footprint) {
+                    for (const auto& Point : Footprint) {
+                        CampusMinX = FMath::Min(CampusMinX, Point.x_m);
+                        CampusMaxX = FMath::Max(CampusMaxX, Point.x_m);
+                        CampusMinY = FMath::Min(CampusMinY, Point.y_m);
+                        CampusMaxY = FMath::Max(CampusMaxY, Point.y_m);
+                    }
+                };
+                for (const auto& Region : Design.regions) IncludeCampusFootprint(Region.footprint);
+                for (const auto& Area : Design.support_areas) IncludeCampusFootprint(Area.footprint);
+                if (CampusMinX < CampusMaxX && CampusMinY < CampusMaxY) {
+                    const double CampusCenterX = (CampusMinX + CampusMaxX) * 0.5;
+                    const double CampusCenterY = (CampusMinY + CampusMaxY) * 0.5;
+                    const airside::Point2d CampusGroves[] = {
+                        {CampusMinX - 180.0, CampusMinY - 135.0},
+                        {CampusCenterX, CampusMinY - 205.0},
+                        {CampusMaxX + 180.0, CampusMinY - 135.0},
+                        {CampusMaxX + 220.0, CampusCenterY},
+                        {CampusMaxX + 180.0, CampusMaxY + 135.0},
+                        {CampusCenterX, CampusMaxY + 205.0},
+                        {CampusMinX - 180.0, CampusMaxY + 135.0},
+                        {CampusMinX - 220.0, CampusCenterY},
+                    };
+                    constexpr uint32 TreesPerCampusGrove = 72;
+                    constexpr double GoldenAngleRadians = 2.39996322972865332;
+                    for (uint32 Grove = 0; Grove < UE_ARRAY_COUNT(CampusGroves); ++Grove) {
+                        const auto& Center = CampusGroves[Grove];
+                        for (uint32 Tree = 0; Tree < TreesPerCampusGrove; ++Tree) {
+                            const double Radius = 18.0 + 68.0
+                                * FMath::Sqrt((static_cast<double>(Tree) + 0.5) / TreesPerCampusGrove);
+                            const double Angle = GoldenAngleRadians * Tree + Grove * 0.71;
+                            AddTree(Center.x_m + FMath::Cos(Angle) * Radius,
+                                Center.y_m + FMath::Sin(Angle) * Radius,
+                                0x53a70000u + Grove * TreesPerCampusGrove + Tree);
+                        }
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_CC0_CAMPUS_TREE_GROVES grove_count=%d target_instances=%d bounds_m=(%.1f,%.1f)-(%.1f,%.1f) collision=false simulator_entity=false"),
+                        UE_ARRAY_COUNT(CampusGroves), UE_ARRAY_COUNT(CampusGroves) * TreesPerCampusGrove,
+                        CampusMinX, CampusMinY, CampusMaxX, CampusMaxY);
+                }
+
                 // A small landside lot extends from the simulator-derived
                 // terminal footprint. The access pavement, paint and parked
                 // passenger cars are synthetic static dressing with no route,

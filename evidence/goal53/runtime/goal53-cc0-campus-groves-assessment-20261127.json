@@ -1,0 +1,85 @@
+{
+  "source_commit": "8769bbea89ec12ae2b1450f2058e70db6414bdcb",
+  "working_tree_build": true,
+  "change": "Eight deterministic, collisionless CC0 tree groves placed outside simulator-authored airport bounds",
+  "asset_provenance": "tools/goal53/assets/polyhaven-tree-small-02/acquisition-provenance.json",
+  "grove_target_instances": 576,
+  "runtime_tree_instances": 1434,
+  "simulator_entity_added": false,
+  "scenery_collision_enabled": false,
+  "airport_geometry_modified": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "protected_overview_camera_restored_sha256": "0877D4AA05C88FF7886FF0FCA893284EB1385D818E9FD8B4D59CC4FC1316D4D7",
+  "build": {
+    "status": "PASS",
+    "path": "evidence/goal53/runtime/goal53-cc0-campus-groves-package-20261127.log",
+    "cesium_enabled": true,
+    "editor_target": true,
+    "game_target": true
+  },
+  "package": {
+    "status": "PASS",
+    "index": "evidence/goal53/runtime/goal53-cc0-campus-groves-full-capture-index-20261127.json",
+    "payload": [
+      {
+        "path": "artifacts/goal53/cc0-campus-groves-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+        "bytes": 366574080,
+        "sha256": "E89A4C34BB595961BF17EB85EA74A255E8BC22560653B4B8DA3E228A57178044"
+      },
+      {
+        "path": "artifacts/goal53/cc0-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+        "bytes": 10676789,
+        "sha256": "DC5E75160039C0ECC733FAFC704ECFA0F8277D476AA6D4857F0F97B6D2C00407"
+      },
+      {
+        "path": "artifacts/goal53/cc0-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+        "bytes": 234566176,
+        "sha256": "751A61CE4BA3225A87184F2501A396C55A7789535E6EE3700D4AE48DD5105A1C"
+      },
+      {
+        "path": "artifacts/goal53/cc0-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+        "bytes": 221893,
+        "sha256": "0AC9FC4B0E677CE2307799C4DB96706738D6A6CF160D81DCE5BE341A9BB12E50"
+      }
+    ],
+    "fixed_views": {
+      "required_reference_views": 12,
+      "captured_reference_views": 12,
+      "all_reference_views_1920x1200": true,
+      "all_reference_views_have_simulation_state": true,
+      "reference_fps_min": 41.6,
+      "reference_fps_max": 53.3,
+      "reference_fps_gate_passed": false,
+      "warmed_overview_fps_samples": [
+        49.7,
+        51.6,
+        52.7,
+        53.3
+      ],
+      "warmed_overview_fps_gate_passed": true,
+      "all_sampled_frames_over_500ms_zero": true,
+      "visual_gate_review_required": true,
+      "kauo_status": "DATA_BLOCKED",
+      "zero_spend": true
+    }
+  },
+  "direct_visual_review": {
+    "airport_overview": "Improved rural-edge silhouette; apron remains visually underfilled",
+    "gse_focused": "Recognizable baggage trains; tractor/cart surfaces still stylized",
+    "low_angle_aircraft": "Modeled aircraft reads credibly; close undercarriage detail remains incomplete",
+    "original_visual_gate": "FAIL"
+  },
+  "regression": {
+    "status": "PASS",
+    "test_count": 232,
+    "log": "evidence/goal53/runtime/goal53-cc0-campus-groves-ctest-20261127.log",
+    "canonical_five_aircraft_deterministic_scenario": true
+  },
+  "code_scope": {
+    "viewer_environment_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "simulator_and_scenario_sources_changed": false
+  },
+  "overall_goal53_status": "INCOMPLETE",
+  "human_asset_action_required": false
+}
