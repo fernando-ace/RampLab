@@ -1,0 +1,71 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "source_commit": "c4d2b25df5e3fe391f488138df661c84e1f28fa0",
+  "runtime": "Packaged Win64 Development game",
+  "machine": {
+    "cpu": "Intel Core Ultra 9 185H",
+    "gpu": "Intel Arc Graphics",
+    "output_resolution": "1920x1200"
+  },
+  "performance": {
+    "prior_full_suite_reference_fps_min": 39.3,
+    "prior_full_suite_reference_fps_max": 44.8,
+    "prior_full_suite_warmed_overview_fps": [41.7, 43.1, 42.1, 40.9],
+    "frames_over_500ms": 0,
+    "gate_passed": false,
+    "insights_trace": {
+      "file": "evidence/goal53/runtime/goal53-insights-overview-20261127.utrace",
+      "sha256": "6F4B8DC01C9C156C87659EB5C27426BE359DF326542426915C3DDAD9A22BE76B",
+      "bytes": 132814248,
+      "warm_gpu_frame_ms_avg": 23.73,
+      "warm_gpu_scene_ms_avg": 20.859,
+      "warm_gpu_post_processing_ms_avg": 5.086,
+      "warm_gpu_motion_blur_ms_avg": 1.054,
+      "warm_gpu_taa_ms_avg": 2.013,
+      "warm_cpu_engine_tick_ms_avg": 23.94,
+      "interpretation": "GPU-bound frame pacing; CPU engine tick waits on render completion. Trace analysis emitted minor GPU breadcrumb interleaving and MemAlloc tag-tracker warnings; CPU/GPU exports completed."
+    },
+    "runtime_trials": [
+      {
+        "label": "goal53-motionblur-off-20261127",
+        "cvar_readback": "r.MotionBlurQuality=0",
+        "images": [
+          {
+            "path": "evidence/goal53/after/goal53-motionblur-off-20261127-airport-overview.png",
+            "sha256": "E4073E81688D44C5EA9A477A82ABF7CC0699AE25737659982F89461EC124DE96",
+            "resolution": "1920x1200"
+          },
+          {
+            "path": "evidence/goal53/after/goal53-motionblur-off-20261127-gse-focused.png",
+            "sha256": "FCC13E70A0415353085F9452BBFF470C590AC809BF14E5E644EE871246345E82",
+            "resolution": "1920x1200"
+          }
+        ],
+        "result": "Useful sharpness trial; no repeatable performance gain established."
+      },
+      {
+        "label": "goal53-postprocess-test-20261127",
+        "image": {
+          "path": "evidence/goal53/after/goal53-postprocess-test-20261127-airport-overview.png",
+          "sha256": "DFF5C6A47F4CB19E58E486FE134DE42597A8FA0BDF3A68C2238115A458F47D19",
+          "resolution": "1920x1200"
+        },
+        "capture_sample_fps": 42.6,
+        "frames_over_500ms": 0,
+        "result": "No acceptance improvement; visual and performance gates remain open."
+      }
+    ]
+  },
+  "asset_review": {
+    "candidate": "Innerscene CC0 airport terminal, hangar, control tower",
+    "review_image": "evidence/goal53/asset-research-review/innerscene-airport-architecture-review.png",
+    "license": "CC0 1.0 Universal, recorded in local acquisition provenance",
+    "disposition": "Not imported: directly reviewed models are visually simple, bright, and stylistically incompatible with the existing authored terminal/hangar set; they do not improve the production visual gate.",
+    "human_action_required": false
+  },
+  "simulator_authority": "Unchanged; all captured runtime state is simulator-driven.",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "goal53_disposition": "ACTIVE_INCOMPLETE"
+}
