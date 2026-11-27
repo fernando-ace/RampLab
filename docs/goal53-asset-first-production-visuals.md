@@ -2745,3 +2745,20 @@ This package measured 45.1–54.0 FPS over the fixed reference views and 51.2, 5
 | Airport-wide composition; production GSE; aircraft detail; three-view portfolio | FAIL | fixed Overview, Equipment Yard, low-angle and Cinematic review |
 | Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material-selection only; no simulator/scenario edits |
 | Goal 53 complete / human asset action required | NO / NO | overall gates remain open; continue autonomous work |
+
+### Continuation — packaged motion-blur-off evaluation — 2026-11-27
+
+A temporary synthetic-airport-only `r.MotionBlurQuality=0` setting was evaluated in a fresh packaged Win64 build. Runtime logs confirm the setting was applied in all 12 unchanged reference views at 1920×1200 with live simulation state. The same captures included the worktree’s then-present local GSE/material edits; those pre-existing unstaged user changes are preserved separately and are not part of this experiment commit.
+
+The fixed-view FPS range was 43.8–63.8, so the unchanged reference gate fails at Airport Overview (43.8 FPS). Warmed Overview measured 53.1, 55.7, 56.4 and 56.8 FPS; no sampled frame exceeded 500 ms. Visual review confirms the airport-wide overview remains sparse, the taxi view has overlapping aircraft, and the motion-blur change does not provide enough overall improvement to justify its performance risk. I reverted the temporary GameMode CVar edit. This experiment did not alter the C++ simulator, safety validation, operational geometry, cameras, thresholds, KAUO `DATA_BLOCKED`, or spend/account boundaries.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Packaged setting readback and 12 live-state reference views | PASS as experiment evidence | `evidence/goal53/runtime/goal53-motionblur-off-full-capture-index-20261127.json` and per-view logs |
+| Reference FPS ≥45 | FAIL | 43.8–63.8 FPS; Overview is below gate |
+| Warmed Overview FPS ≥45; any frame >500 ms | PASS / PASS | 53.1–56.8 FPS; zero frames over 500 ms |
+| Airport-wide, aircraft and overall GSE visual gates | FAIL | packaged Overview, Taxi, and GSE-focused captures |
+| Motion-blur edit retained | NO | tested then reverted; no adequate visual benefit and reference performance gate fails |
+| Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous work |
+
+Machine-readable measurements and visual assessment: `evidence/goal53/runtime/goal53-motionblur-off-assessment-20261127.json`.
