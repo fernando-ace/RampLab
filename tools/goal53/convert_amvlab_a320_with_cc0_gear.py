@@ -78,30 +78,88 @@ def airframe_underside_z(x: float, y: float) -> float:
     if not hit: raise RuntimeError(f'No A320 underside found above gear point ({x:.3f}, {y:.3f})')
     return (airframe.matrix_world@location).z
 
-def make_oleo_extension(name: str, x: float, y: float, lower_z: float, upper_z: float) -> bpy.types.Object:
-    # Overlap the donor's existing top fitting slightly and end just inside the
-    # measured airframe underside, avoiding a visible gap or surface collision.
-    z0=lower_z-0.08
-    z1=upper_z-0.06
-    if z1-z0 < 0.20: raise RuntimeError(f'Unexpectedly short landing-gear extension for {name}')
-    radius=0.075
-    sides=12
+def make_cylinder_between(name: str, start: Vector, end: Vector, radius: float, sides: int = 16) -> bpy.types.Object:
+    """Create a smooth, correctly oriented steel tube between two fittings."""
+    delta=end-start
+    if delta.length < 0.02: raise RuntimeError(f'Unreasonably short support member: {name}')
+    rotation=delta.to_track_quat('Z','Y')
     vertices=[]
-    for z in (z0,z1):
+    for z in (-delta.length*0.5,delta.length*0.5):
         for index in range(sides):
             angle=2.0*math.pi*index/sides
-            vertices.append((x+radius*math.cos(angle),y+radius*math.sin(angle),z))
-    faces=[]
-    faces.extend((tuple(range(sides-1,-1,-1)),tuple(range(sides,2*sides))))
+            local=Vector((radius*math.cos(angle),radius*math.sin(angle),z))
+            vertices.append((rotation@local+(start+end)*0.5)[:])
+    faces=[tuple(range(sides-1,-1,-1)),tuple(range(sides,2*sides))]
     for index in range(sides):
-        next_index=(index+1)%sides
-        faces.append((index,next_index,sides+next_index,sides+index))
+        nxt=(index+1)%sides
+        faces.append((index,nxt,sides+nxt,sides+index))
     mesh=bpy.data.meshes.new(name+'Mesh')
     mesh.from_pydata(vertices,[],faces)
     mesh.materials.append(steel)
     obj=bpy.data.objects.new(name,mesh)
     bpy.context.scene.collection.objects.link(obj)
+    for polygon in mesh.polygons:
+        if len(polygon.vertices)==4: polygon.use_smooth=True
     return obj
+
+def make_collar(name: str, x: float, y: float, z: float, radius: float, height: float) -> bpy.types.Object:
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius, depth=height, location=(x,y,z))
+    obj=bpy.context.object
+    obj.name=name
+    obj.data.materials.append(steel)
+    for polygon in obj.data.polygons:
+        if len(polygon.vertices)==4: polygon.use_smooth=True
+    bevel=obj.modifiers.new('Machined edge radii','BEVEL')
+    bevel.width=min(0.018,height*0.16)
+    bevel.segments=2
+    obj.modifiers.new('Weighted machined normals','WEIGHTED_NORMAL')
+    bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.modifier_apply(modifier=bevel.name)
+    bpy.ops.object.modifier_apply(modifier='Weighted machined normals')
+    return obj
+
+def make_oleo_extension(name: str, x: float, y: float, lower_z: float, upper_z: float, is_nose: bool = False) -> list[bpy.types.Object]:
+    """Bridge the donor gear to the A320 with telescoping oleo and drag braces.
+
+    Dimensions are fitted to the measured underside and donor axle assembly,
+    not stretched from an unrelated model.  The body-side drag brace restores
+    the characteristic triangulated mechanical silhouette at apron distance.
+    """
+    z0=lower_z-0.08
+    z1=upper_z-0.06
+    gap=z1-z0
+    if gap < 0.8: raise RuntimeError(f'Unexpectedly short landing-gear extension for {name}: {gap:.3f}m')
+    objects=[]
+    mid=z0+gap*0.56
+    objects.append(make_cylinder_between(name+'_chrome_piston',Vector((x,y,z0)),Vector((x,y,mid+0.12)),0.078,20))
+    objects.append(make_cylinder_between(name+'_outer_oleo_barrel',Vector((x,y,mid-0.12)),Vector((x,y,z1-0.13)),0.145,24))
+    objects.append(make_collar(name+'_lower_gland',x,y,mid,0.164,0.10))
+    objects.append(make_collar(name+'_upper_mount_collar',x,y,z1-0.20,0.176,0.12))
+    # Main gears use the paired fore/aft drag-brace links. The nose gear's
+    # folded drag brace is represented as a single triangulated A-frame pair.
+    brace_z=z0+gap*0.61
+    brace_offset=0.40 if not is_nose else 0.28
+    root_offset=0.12 if not is_nose else 0.10
+    for side in (-1.0,1.0):
+        body=Vector((x,y+side*brace_offset,z1-0.10))
+        knee=Vector((x,y+side*root_offset,brace_z))
+        objects.append(make_cylinder_between(name+f'_drag_brace_{int(side)}',body,knee,0.052 if not is_nose else 0.042,16))
+        objects.append(make_collar(name+f'_brace_pivot_{int(side)}',knee.x,knee.y,knee.z,0.075 if not is_nose else 0.060,0.095))
+    # Exposed axle-side torque links: two short scissor arms on the forward
+    # face of the strut, hinged at their overlap above the wheel bogie.
+    torque_y=y-0.20
+    torque_bottom=z0+gap*0.15
+    torque_top=z0+gap*0.29
+    torque_x=x+(0.13 if x>=0.0 else -0.13)
+    pivot=Vector((torque_x,torque_y-0.035,(torque_bottom+torque_top)*0.5))
+    torque_pairs=[
+        (Vector((torque_x-0.10,torque_y,torque_bottom)),Vector((torque_x+0.10,torque_y,torque_top))),
+        (Vector((torque_x+0.10,torque_y,torque_bottom)),Vector((torque_x-0.10,torque_y,torque_top))),
+    ]
+    for i,(a,b) in enumerate(torque_pairs):
+        objects.append(make_cylinder_between(name+f'_torque_link_{i}',a,b,0.027,12))
+    objects.append(make_collar(name+'_torque_link_hinge',pivot.x,pivot.y,pivot.z,0.052,0.075))
+    return objects
 
 extensions=[]
 support_measurements=[]
@@ -117,8 +175,8 @@ for side in ('right','left'):
         'gear':f'main-{side}','x_m':round(attach_x,3),'y_m':round(attach_y,3),
         'donor_top_m':round(top,3),'airframe_underside_m':round(underside,3),
         'connector_m':round(underside-top,3)})
-    extensions.append(make_oleo_extension(
-        f'A320_MainGearOleoExtension_{side}',attach_x,attach_y,top,underside))
+    extensions.extend(make_oleo_extension(
+        f'A320_MainGear_{side}',attach_x,attach_y,top,underside))
 nose_strut=next(obj for obj in gear if obj.name=='gear-nose/steel')
 nose_points=[nose_strut.matrix_world@vertex.co for vertex in nose_strut.data.vertices]
 nose_top=max(point.z for point in nose_points)
@@ -130,8 +188,8 @@ support_measurements.append({
     'gear':'nose','x_m':round(nose_x,3),'y_m':round(nose_y,3),
     'donor_top_m':round(nose_top,3),'airframe_underside_m':round(nose_underside,3),
     'connector_m':round(nose_underside-nose_top,3)})
-extensions.append(make_oleo_extension(
-    'A320_NoseGearOleoExtension',nose_x,nose_y,nose_top,nose_underside))
+extensions.extend(make_oleo_extension(
+    'A320_NoseGear',nose_x,nose_y,nose_top,nose_underside,True))
 print('GOAL53_A320_GEAR_ADAPTER',json.dumps({
     'extensions':[{'name':obj.name,'vertices':len(obj.data.vertices)} for obj in extensions],
     'support_measurements':support_measurements,
@@ -155,4 +213,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':13,'materials':len(mesh.data.materials),'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','added nose and main landing gear from the existing CC0 3DAssets.dev airliner','added measured project-authored oleo extensions joining the donor gear to the A320 underside']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','added nose and main landing gear from the existing CC0 3DAssets.dev airliner','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links']}))
