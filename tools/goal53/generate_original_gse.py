@@ -630,6 +630,88 @@ def build_cart(index=1):
         add(box("Rear red reflector",(-1.01,y+side*.05,.63),(.07,.018,.10),M["red"],.01))
     add(box("Front weather curtain",(.91,0,.78),(.07,1.18,.58),M["curtain"],.025))
     add(box("Rear gate panel",(-.98,0,.78),(.075,1.18,.58),M["paint_dark"],.025))
+    # Airport baggage carts use removable weather covers. Model a restrained
+    # roll-back canopy with real bows and hems rather than a flat lid: the
+    # forward two-thirds stays covered while the open rear still exposes the
+    # luggage load for legibility in the apron and equipment views.
+    canopy_x0, canopy_x1 = -.30, .86
+    canopy_half_width = .60
+    roof_edge_z, roof_crown_z = 1.075, 1.315
+    bow_x = (canopy_x0, .08, .46, canopy_x1)
+
+    def canopy_z(y_fraction, x, sag=True):
+        across = 1.0 - abs(y_fraction) ** 2.0
+        span_sag = (0.014 * across * math.sin(
+            math.pi * (x-canopy_x0)/(canopy_x1-canopy_x0))) if sag else 0.0
+        return roof_edge_z + (roof_crown_z-roof_edge_z)*across - span_sag
+
+    # Galvanized semicircular bows sit just below the fabric at each roof bay.
+    for x in bow_x:
+        for index in range(12):
+            y0 = -canopy_half_width + 2.0*canopy_half_width*index/12
+            y1 = -canopy_half_width + 2.0*canopy_half_width*(index+1)/12
+            beam("Canopy galvanized roof bow",
+                 (x,y0,canopy_z(y0/canopy_half_width,x,False)),
+                 (x,y1,canopy_z(y1/canopy_half_width,x,False)),
+                 .014,M["metal"])
+    for side in (-1,1):
+        rail_y = side*canopy_half_width
+        beam("Canopy longitudinal eave rail",(canopy_x0,rail_y,roof_edge_z),
+             (canopy_x1,rail_y,roof_edge_z),.018,M["metal"])
+
+    # Sewn, shallowly sagging canvas roof. Explicit UVs keep the existing
+    # canvas PBR detail at a predictable scale after the static FBX import.
+    roof_rows, roof_columns = 17, 13
+    roof_vertices=[]
+    for row in range(roof_rows):
+        u=row/(roof_rows-1)
+        x=canopy_x0+(canopy_x1-canopy_x0)*u
+        for column in range(roof_columns):
+            v=column/(roof_columns-1)
+            fraction=2.0*v-1.0
+            roof_vertices.append((x,fraction*canopy_half_width,
+                                  canopy_z(fraction,x,True)))
+    roof_faces=[]
+    for row in range(roof_rows-1):
+        for column in range(roof_columns-1):
+            a=row*roof_columns+column
+            roof_faces.append((a,a+roof_columns,a+roof_columns+1,a+1))
+    roof_mesh=bpy.data.meshes.new("Weather cover arched canvas mesh")
+    roof_mesh.from_pydata(roof_vertices,[],roof_faces)
+    roof_mesh.materials.append(M["curtain"])
+    roof_mesh.update()
+    roof=bpy.data.objects.new("Partially retracted graphite canvas weather cover",roof_mesh)
+    bpy.context.scene.collection.objects.link(roof)
+    uv_layer=roof_mesh.uv_layers.new(name="WeatherCoverUV")
+    for polygon in roof_mesh.polygons:
+        for loop_index in polygon.loop_indices:
+            vertex_index=roof_mesh.loops[loop_index].vertex_index
+            row,column=divmod(vertex_index,roof_columns)
+            uv_layer.data[loop_index].uv=(row/(roof_rows-1),column/(roof_columns-1))
+        polygon.use_smooth=True
+    # Reinforced seams follow the cross-bows. They remain sewn into the fabric
+    # profile and do not float above it as detached decorative rods.
+    for x in bow_x[1:-1]:
+        for index in range(12):
+            y0 = -canopy_half_width + 2.0*canopy_half_width*index/12
+            y1 = -canopy_half_width + 2.0*canopy_half_width*(index+1)/12
+            beam("Weather-cover sewn cross seam",
+                 (x,y0,canopy_z(y0/canopy_half_width,x,True)+.003),
+                 (x,y1,canopy_z(y1/canopy_half_width,x,True)+.003),
+                 .006,M["darkmetal"])
+    # Canvas roll and end brackets show the open rear as a deliberately
+    # retracted weather cover, not a missing roof panel.
+    cyl("Retracted baggage-cart canvas roll",(canopy_x0,0,1.12),.075,
+        1.18,M["curtain"],"Y",32,.012)
+    for side in (-1,1):
+        bracket_y=side*.575
+        beam("Canvas roll end bracket",(canopy_x0,bracket_y,.99),
+             (canopy_x0,bracket_y,1.17),.018,M["metal"])
+        add(box("Canvas roll locking buckle",(canopy_x0,side*.61,1.04),
+                (.075,.025,.045),M["darkmetal"],.008))
+        # Tension webbing descends to the side hem at the retracted edge.
+        beam("Canopy tie-down strap",(canopy_x0,side*.58,1.18),
+             (canopy_x0,side*.62,.63),.012,M["darkmetal"])
     # The depot has three dimension-matched load variants. Moving and recoloring
     # the same luggage pieces avoids a repeated train silhouette while keeping
     # the trailer chassis, running gear, and attachment points identical.

@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-27",
+  "milestone": "original partially retracted baggage-cart canopy",
+  "source_commit": "6014e215de6898f04e9b3547a2f2e4f5f0f37658",
+  "working_tree_build": true,
+  "generation": {
+    "script": "tools/goal53/generate_original_gse.py",
+    "reproducible_lod_script": "tools/goal53/prepare_original_gse_lods.py",
+    "unreal_import_script": "tools/goal53/import_baggage_trailer_canopies.py",
+    "meshes": [
+      "SM_RampLabBaggageTrailer",
+      "SM_RampLabBaggageTrailer_Variant1",
+      "SM_RampLabBaggageTrailer_Variant2",
+      "SM_RampLabBaggageTrailer_Variant3"
+    ],
+    "lod_count_each": 3,
+    "lod0_triangles_each": 80504,
+    "existing_material_slots_preserved_each": 11,
+    "added_geometry": [
+      "UV-mapped curved canvas cover over the forward two-thirds of the luggage compartment",
+      "four galvanized cross-bows and longitudinal eave rails",
+      "reinforced fabric seams, retracted cover roll, end brackets, and tie-down straps",
+      "open rear cargo section exposing part of each luggage load"
+    ],
+    "material_source": "Existing project-owned baggage-curtain PBR maps; no new external texture"
+  },
+  "packaged_runtime": {
+    "capture_index": "evidence/goal53/runtime/goal53-baggage-trailer-canopy-full-capture-index-20261127.json",
+    "supplemental_detail_index": "evidence/goal53/runtime/goal53-baggage-trailer-canopy-detail-index-20261127.json",
+    "runtime": "Packaged Win64 Development game",
+    "resolution": "1920x1200",
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_fixed_views_contain_live_simulation_state": true,
+    "reference_fps_range": [27.5, 45.3],
+    "reference_fps_minimum_gate": 45.0,
+    "reference_fps_gate": "FAIL",
+    "warmed_overview_fps_samples": [44.7, 42.9, 43.4, 43.6],
+    "warmed_overview_fps_gate": "FAIL",
+    "supplemental_equipment_detail_fps": 30.1,
+    "sampled_frames_over_500ms": 0
+  },
+  "visual_review": {
+    "airport_overview": "FAIL: large apron and open terrain still dominate; facilities and active aircraft occupy too little of the fixed composition",
+    "equipment_yard": "IMPROVED_SUBGATE: covered trailers, bows and exposed rear luggage read more clearly; tractors and trailer materials still look stylized rather than production-real",
+    "equipment_detail": "IMPROVED_SUBGATE: canopy roll, cross-bows and open rear cargo are visible in the actual packaged runtime; light-gray fabric remains too smooth and angular sides remain",
+    "aircraft_and_three_view_portfolio": "FAIL",
+    "apron_continuity": "PASS_SUBGATE",
+    "overall_goal53": "INCOMPLETE"
+  },
+  "simulator_and_boundaries": {
+    "release_ctest": "PASS_232_OF_232",
+    "simulator_or_scenario_sources_changed": false,
+    "simulator_authority_preserved": true,
+    "safety_checks_unchanged": true,
+    "airport_geometry_unchanged": true,
+    "fixed_cameras_and_thresholds_unchanged": true,
+    "cesium_enabled_package": true,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "account_or_marketplace_interaction": false,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  },
+  "acceptance_matrix": {
+    "original_gse_asset_pipeline": "PASS_SUBGATE",
+    "production_quality_gse": "FAIL",
+    "airport_wide_composition": "FAIL",
+    "credible_aircraft_at_all_required_distances": "FAIL",
+    "continuous_apron": "PASS_SUBGATE",
+    "cesium_enabled_packaged_runtime": "PASS",
+    "reference_fps_at_least_45": "FAIL",
+    "warmed_overview_fps_at_least_45": "FAIL",
+    "sampled_frames_over_500ms": "PASS_ZERO",
+    "simulator_regression": "PASS_232_OF_232",
+    "kauo_data_constrained_status": "PRESERVED_DATA_BLOCKED",
+    "goal53_complete": "NO"
+  }
+}
