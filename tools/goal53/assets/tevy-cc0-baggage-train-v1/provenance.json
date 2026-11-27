@@ -1,0 +1,38 @@
+{
+  "asset": "Baggage Tractor and Carts",
+  "creator": "Tevy",
+  "source_page": "https://tevy.dev/models/baggage-tractor",
+  "license": {
+    "name": "CC0 1.0 Universal",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_evidence": "Source page labels the downloads CC0; checked 2026-11-27."
+  },
+  "classification": "USABLE_WITH_MODIFICATION",
+  "production_gse_gate": "FAIL",
+  "evaluation": {
+    "lod0_triangles_claimed_by_source": 66584,
+    "lod1_triangles_claimed_by_source": 18494,
+    "lod2_triangles_claimed_by_source": 10176,
+    "dimensions_m_claimed_by_source": [1.66, 2.03, 13.24],
+    "lod0_inspection": {
+      "nodes": 50,
+      "meshes": 15,
+      "materials": 9,
+      "textures": 4,
+      "animations": 0,
+      "moving_node_examples": ["cart_1", "drawbar_1", "cart_1_wheel_FL", "cart_1_wheel_RL"]
+    },
+    "visual_assessment": "Recognizable tractor and three covered baggage carts with separately named pivots. Overall cab and body forms read stylized/boxy in the supplied preview, so the model does not meet the production-quality hero-GSE bar without substantial modification and cannot be accepted as a visual-gate pass.",
+    "import_assessment": "GLTF parsing succeeded with loaders.gl 4.5.5, Basis encoder WASM, and meshopt support. Blender 5.2.3 rejected KHR_texture_basisu; Unreal Interchange risks producing a hierarchy unsuitable for the viewer's current static-mesh actor. No Unreal import or packaged runtime integration was attempted because the asset failed the visual evaluation."
+  },
+  "files": [
+    {"path": "lod0.glb", "url": "https://tevy.dev/models/baggage-tractor/v1/lod0.glb", "bytes": 2819204, "sha256": "15F59F862360E5E78DBC42F328DF1A519FB54453EA1238BC414F65FD3D6D607A"},
+    {"path": "lod1.glb", "url": "https://tevy.dev/models/baggage-tractor/v1/lod1.glb", "bytes": 962356, "sha256": "C0A16046EFFC860CCF352481CCC8F182A4EBAD8A6C840965D19F11D66B14132F"},
+    {"path": "lod2.glb", "url": "https://tevy.dev/models/baggage-tractor/v1/lod2.glb", "bytes": 259620, "sha256": "693B92D1D97EAF9938E0172B0669D9A106E0796065D3F66466872293131ED101"},
+    {"path": "preview.webp", "url": "https://tevy.dev/models/baggage-tractor", "bytes": 45504, "sha256": "D52A3697EDBFA2748E8940B24E9C24814B8EB27161B6823EFA3EF5106A50A842"}
+  ],
+  "download_requires_account": false,
+  "download_requires_payment": false,
+  "runtime_integrated": false,
+  "evaluated_utc_date": "2026-11-27"
+}

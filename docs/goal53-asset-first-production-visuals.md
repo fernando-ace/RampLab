@@ -2556,3 +2556,18 @@ This resolves the local build dependency without restoring any geographic conten
 | Packaged Win64 build with Cesium modules | PASS | `goal53-apron-micro-frequency-final-package-20261127.log` |
 | Clean-checkout source-only archive extraction and rebuild | NOT RUN | compatible local plugin already exists; the script preserves rather than overwrites it |
 | KAUO terrain/imagery and Goal 53 visual gates | UNCHANGED / FAIL | KAUO remains `DATA_BLOCKED`; overview, production-GSE and three-view gates remain open |
+
+### Continuation — Tevy CC0 baggage-train evaluation — 2026-11-27
+
+A targeted follow-up search identified a directly downloadable Tevy baggage tractor and three-cart train, labeled CC0 1.0 and available without an account. The pinned LOD0/1/2 GLBs and SHA-256 values are preserved with a reproducible downloader and provenance record under `tools/goal53/assets/tevy-cc0-baggage-train-v1/`. Source metadata advertises 66,584 / 18,494 / 10,176 triangles and dimensions of 1.66 × 2.03 × 13.24 m. Independent GLTF inspection found 50 nodes, 15 meshes, 9 materials, 4 KTX2 textures, and named cart/drawbar/wheel pivots. The scene has no animation clips, but its separate pivots could support a future viewer-side visual adapter while keeping movement transforms sourced from simulator snapshots.
+
+The import question is partly resolved: Blender 5.2.3's bundled GLTF path rejects `KHR_texture_basisu`, while a temporary loaders.gl 4.5.5 pipeline successfully parsed the GLB using its Basis WASM decoder and retained the complete node hierarchy. No Unreal import or packaged runtime integration was attempted. Direct preview review finds a clearly recognizable train but stylized, boxy tractor bodywork. That is not a production-quality improvement over the active project-owned equipment, so the candidate is classified `USABLE_WITH_MODIFICATION` and fails the hero-GSE visual gate. It remains inactive. The project still has the existing CC0 aircraft static-mesh representation/viewer adapter and Cesium 2.29.1 local recovery path documented above; neither result changes the visual gates or their packaged-runtime evidence.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Public permissive baggage-train source and pinned LOD hashes | PASS | `tools/goal53/assets/tevy-cc0-baggage-train-v1/provenance.json`; `tools/goal53/acquire_tevy_cc0_baggage_train.ps1` |
+| Geometry/hierarchy parsing with Basis KTX2 textures | PASS as an offline import-path probe | 50 nodes, 15 meshes, 9 materials; separate cart/drawbar/wheel pivots; temporary loaders.gl/Basis pipeline |
+| Production-quality GSE visual gate | FAIL | Supplied CC0 preview; cab and body remain visibly stylized/boxy |
+| Unreal import and packaged-runtime evidence for this candidate | NOT ATTEMPTED | Candidate did not pass visual screening; not integrated |
+| Original Goal 53 airport-wide, production GSE, three-view portfolio gates | FAIL / FAIL / FAIL | Existing latest packaged-runtime assessment and captures |
+| Goal 53 complete / human asset action required | NO / NO | Continue autonomous asset work; zero spend and no account interaction |
