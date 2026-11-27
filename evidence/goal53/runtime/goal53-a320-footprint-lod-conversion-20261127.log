@@ -1,0 +1,48 @@
+15:55:42 | INFO: Data are loaded, start creating Blender stuff
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_0
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_1
+15:55:42 | INFO: Blender create Mesh node aileron-right
+15:55:42 | INFO: Blender create Mesh node aileron-left
+15:55:42 | INFO: Blender create Mesh node flap-right
+15:55:42 | INFO: Blender create Mesh node flap-left
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_6
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_7
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_8
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_9
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_10
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_11
+15:55:42 | INFO: Blender create Mesh node rudder
+15:55:42 | INFO: Blender create Mesh node elevator
+15:55:42 | INFO: Blender create Mesh node gear-main-right/steel
+15:55:42 | INFO: Blender create Mesh node gear-main-right/alloy
+15:55:42 | INFO: Blender create Mesh node gear-main-right/dark
+15:55:42 | INFO: Blender create Mesh node bay-right
+15:55:42 | INFO: Blender create Mesh node gear-main-left/steel
+15:55:42 | INFO: Blender create Mesh node gear-main-left/alloy
+15:55:42 | INFO: Blender create Mesh node gear-main-left/dark
+15:55:42 | INFO: Blender create Mesh node bay-left
+15:55:42 | INFO: Blender create Mesh node gear-nose/steel
+15:55:42 | INFO: Blender create Mesh node gear-nose/alloy
+15:55:42 | INFO: Blender create Mesh node gear-nose/dark
+15:55:42 | INFO: Blender create Mesh node bay-nose
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_26
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_27
+15:55:42 | INFO: Blender create Mesh node narrowbody-twinjet_28
+15:55:42 | INFO: Blender create Mesh node door-front
+15:55:42 | INFO: Blender create Mesh node door-rear
+15:55:42 | INFO: glTF import finished in 0.41s
+15:55:42 | INFO: Data are loaded, start creating Blender stuff
+15:55:42 | INFO: Blender create Mesh node Mesh
+15:55:42 | INFO: glTF import finished in 0.02s
+GOAL53_A320_TEXTURE_EXTRACTED {"name": "UV_1KLM_random01_no_logo", "path": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\amvlab-a320-textures\\UV_1KLM_random01_no_logo.png", "bytes": 89421}
+GOAL53_A320_GEAR_ADAPTER {"extensions": [{"name": "A320_MainGear_right_chrome_piston", "vertices": 40}, {"name": "A320_MainGear_right_outer_oleo_barrel", "vertices": 48}, {"name": "A320_MainGear_right_lower_gland", "vertices": 120}, {"name": "A320_MainGear_right_upper_mount_collar", "vertices": 120}, {"name": "A320_MainGear_right_drag_brace_-1", "vertices": 32}, {"name": "A320_MainGear_right_brace_pivot_-1", "vertices": 120}, {"name": "A320_MainGear_right_drag_brace_1", "vertices": 32}, {"name": "A320_MainGear_right_brace_pivot_1", "vertices": 120}, {"name": "A320_MainGear_right_torque_link_0", "vertices": 24}, {"name": "A320_MainGear_right_torque_link_1", "vertices": 24}, {"name": "A320_MainGear_right_torque_link_hinge", "vertices": 120}, {"name": "A320_MainGear_left_chrome_piston", "vertices": 40}, {"name": "A320_MainGear_left_outer_oleo_barrel", "vertices": 48}, {"name": "A320_MainGear_left_lower_gland", "vertices": 120}, {"name": "A320_MainGear_left_upper_mount_collar", "vertices": 120}, {"name": "A320_MainGear_left_drag_brace_-1", "vertices": 32}, {"name": "A320_MainGear_left_brace_pivot_-1", "vertices": 120}, {"name": "A320_MainGear_left_drag_brace_1", "vertices": 32}, {"name": "A320_MainGear_left_brace_pivot_1", "vertices": 120}, {"name": "A320_MainGear_left_torque_link_0", "vertices": 24}, {"name": "A320_MainGear_left_torque_link_1", "vertices": 24}, {"name": "A320_MainGear_left_torque_link_hinge", "vertices": 120}, {"name": "A320_NoseGear_chrome_piston", "vertices": 40}, {"name": "A320_NoseGear_outer_oleo_barrel", "vertices": 48}, {"name": "A320_NoseGear_lower_gland", "vertices": 120}, {"name": "A320_NoseGear_upper_mount_collar", "vertices": 120}, {"name": "A320_NoseGear_drag_brace_-1", "vertices": 32}, {"name": "A320_NoseGear_brace_pivot_-1", "vertices": 120}, {"name": "A320_NoseGear_drag_brace_1", "vertices": 32}, {"name": "A320_NoseGear_brace_pivot_1", "vertices": 120}, {"name": "A320_NoseGear_torque_link_0", "vertices": 24}, {"name": "A320_NoseGear_torque_link_1", "vertices": 24}, {"name": "A320_NoseGear_torque_link_hinge", "vertices": 120}], "support_measurements": [{"gear": "main-right", "x_m": 1.554, "y_m": -0.693, "donor_top_m": 1.81, "airframe_underside_m": 3.149, "connector_m": 1.339}, {"gear": "main-left", "x_m": -1.573, "y_m": -0.693, "donor_top_m": 1.81, "airframe_underside_m": 3.158, "connector_m": 1.348}, {"gear": "nose", "x_m": 0.0, "y_m": -13.193, "donor_top_m": 1.9, "airframe_underside_m": 3.252, "connector_m": 1.351}], "airbus_a320_plan_fit": {"source": "Airbus Aircraft Characteristics \u2014 Airport and Maintenance Planning, A320-200 landing-gear footprint and dimensions", "url": "https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A320_20250715.pdf", "target_main_gear_track_m": 7.59, "measured_main_gear_track_m": 7.59, "target_nose_to_main_wheelbase_m": 12.64, "measured_nose_to_main_wheelbase_m": 12.64, "donor_main_axle_adjustments": [{"gear": "main-right", "source_axle_xy_m": [3.039, 0.707], "target_axle_xy_m": [3.795, -0.653], "translation_xy_m": [0.756, -1.36]}, {"gear": "main-left", "source_axle_xy_m": [-3.02, 0.707], "target_axle_xy_m": [-3.795, -0.653], "translation_xy_m": [-0.775, -1.36]}]}, "license": "original RampLab-authored connection geometry; donor gear remains CC0"}
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\amvlab-a320-with-cc0-gear.fbx'
+export finished in 0.0932 sec.
+Warning: Mesh 'Mesh' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+Warning: Mesh 'Mesh.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+GOAL53_AMV_A320_COMPOSITE_EXPORTED {"fbx": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\amvlab-a320-with-cc0-gear.fbx", "bytes": 2265916, "mesh_objects_joined": 43, "materials": 4, "lods": [{"lod": 0, "triangles": 22695, "vertices": 38830}, {"lod": 1, "target_ratio": 0.4, "triangles": 10148, "vertices": 26775}, {"lod": 2, "target_ratio": 0.15, "triangles": 3801, "vertices": 20521}], "dimensions_blender_m": [35.4787, 37.6814, 13.1221], "modifications": ["removed stray 2m helper cube", "rotated and grounded A320 static mesh", "fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase", "added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links", "added two authored real-time LOD meshes"]}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+ERROR: Image "" not available. Keeping packed image
+
+Blender quit

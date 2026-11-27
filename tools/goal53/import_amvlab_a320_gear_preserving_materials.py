@@ -36,6 +36,7 @@ options.set_editor_property("import_textures", False)
 options.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
 mesh_options = options.get_editor_property("static_mesh_import_data")
 mesh_options.set_editor_property("combine_meshes", True)
+mesh_options.set_editor_property("import_mesh_lods", True)
 mesh_options.set_editor_property("auto_generate_collision", False)
 mesh_options.set_editor_property("generate_lightmap_u_vs", True)
 mesh_options.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_COMPUTE_NORMALS)
@@ -71,6 +72,7 @@ result = {
     "asset": ASSET_PATH,
     "mesh_bounds_cm": str(bounds.box_extent),
     "lod_count": mesh.get_num_lods(),
+    "lod_triangle_counts": [mesh.get_num_triangles(index) for index in range(mesh.get_num_lods())],
     "materials_preserved_by_index": [
         {"index": index, "slot": slot_names[index], "asset": material.get_path_name()}
         for index, material in enumerate(materials)
