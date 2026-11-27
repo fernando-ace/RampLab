@@ -1,0 +1,97 @@
+{
+  "asset": "Tree Small 02",
+  "publisher": "Poly Haven",
+  "author": "Rico Cilliers",
+  "source_page": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://polyhaven.com/license",
+  "metadata_api": "https://api.polyhaven.com/files/tree_small_02",
+  "acquisition": "Public CDN; no account, terms acceptance, or spend.",
+  "downloaded_at_utc": "2026-11-27T18:11:41Z",
+  "files": [
+    {
+      "path": "tree_small_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/tree_small_02/tree_small_02_2k.gltf",
+      "bytes": 9075,
+      "md5": "7b77f2ca02edf5d7964ca3514e66c6b7",
+      "sha256": "A1A7C8A145C811392457C111BFF8192146F655A75B5DE163EC659CD32AF17726"
+    },
+    {
+      "path": "textures/tree_small_02_branch_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_branch_nor_gl_2k.jpg",
+      "bytes": 1781975,
+      "md5": "12286d5b329b4fb4203fc155a01b0a04",
+      "sha256": "368505992D867BB50ECCC00D77940A7A3EAF32F42DE9F536D105407B0D6DF3FD"
+    },
+    {
+      "path": "textures/tree_small_02_branch_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_branch_diff_2k.jpg",
+      "bytes": 1425692,
+      "md5": "5ba327fc166360fcbb44f2eb04fbd8d8",
+      "sha256": "9032DE9E063EE7E3763A6B10D19D89302F5776E85A966B6DD1C3A5634B2A80E1"
+    },
+    {
+      "path": "textures/tree_small_02_branch_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_branch_arm_2k.jpg",
+      "bytes": 1147503,
+      "md5": "d6a0921ec6dbeaaf22a4b91d68fe16d1",
+      "sha256": "82DA928CC4E8A45C559F6ABE8053227C7AE6CC14EB8D026A30C203AEDD087042"
+    },
+    {
+      "path": "textures/tree_small_02_leaves_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_nor_gl_2k.jpg",
+      "bytes": 2395771,
+      "md5": "ab509e55b5d763f68195e0eb257bb5e3",
+      "sha256": "40C956E345430562CDB4D0470C7D499AA160F1FA3DD7555D88BE2DEDF0D7FF2E"
+    },
+    {
+      "path": "textures/tree_small_02_leaves_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_diff_2k.jpg",
+      "bytes": 961870,
+      "md5": "021ddc0cf1d94b99716a106cede576c7",
+      "sha256": "6C984A46861562F2A20381C54106AA5E07CE0D3FCE785907F8D263157E7561AF"
+    },
+    {
+      "path": "textures/tree_small_02_leaves_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_arm_2k.jpg",
+      "bytes": 2191542,
+      "md5": "4b88d67947fe214f2afc65beb83bee02",
+      "sha256": "A126C0D92B60C44C0664E4D3651831970E259B0D5A1FB39EBB67081CBECACA96"
+    },
+    {
+      "path": "textures/tree_small_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_nor_gl_2k.jpg",
+      "bytes": 4555311,
+      "md5": "064c3e1d08f010c732e7af6395a66769",
+      "sha256": "CB7897FC0AEA602964836116ECF631614ECE2970F579647FE1070BCCB428FE89"
+    },
+    {
+      "path": "textures/tree_small_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_diff_2k.jpg",
+      "bytes": 3170612,
+      "md5": "ff4d82640b7e0daaec0b71bfc1cef76c",
+      "sha256": "4AB3210B6EC6BB1181145500BCA71D1C1F81EAD6BAAA8600F5979C2CEC50C6A4"
+    },
+    {
+      "path": "textures/tree_small_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_arm_2k.jpg",
+      "bytes": 2586815,
+      "md5": "038ad0c1968be6802b20d084cdf30603",
+      "sha256": "E96B4E84E9786B982D01562E0D249F6E58DB1B656DD511DB7C034D6ED60B1C92"
+    },
+    {
+      "path": "tree_small_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tree_small_02/tree_small_02.bin",
+      "bytes": 95102324,
+      "md5": "7a7019a87e6fe0d7475c0fa2e08d8962",
+      "sha256": "8DA6C3C389AD8748286D1B7488CD827F75EBDAD9D8F59EF7DFB0916DF5EDC634"
+    },
+    {
+      "path": "textures/tree_small_02_leaves_alpha_2k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/tree_small_02/tree_small_02_leaves_alpha_2k.png",
+      "bytes": 636661,
+      "md5": "4d94de8e4677e92ce6d812871f9cf541",
+      "sha256": "566484C7047CE67AF5A4435C1E4DA2B773578D73F83AE45DFAD0FD442DF7B9D5"
+    }
+  ]
+}

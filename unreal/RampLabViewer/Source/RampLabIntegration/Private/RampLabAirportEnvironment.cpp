@@ -128,11 +128,23 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     ConeMesh = Cone.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     SphereMesh = Sphere.Object;
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
-        TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> PolyHavenTree(
+        TEXT("/Game/Goal53/Environment/SM_PolyHavenTreeSmall02Impostor.SM_PolyHavenTreeSmall02Impostor"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTreeLod(
         TEXT("/Game/RampLab/Environment/SM_BroadleafTreeLOD.SM_BroadleafTreeLOD"));
-    BroadleafTreeMesh = BroadleafTreeLod.Succeeded() ? BroadleafTreeLod.Object : BroadleafTree.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
+        TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
+    BroadleafTreeMesh = PolyHavenTree.Succeeded() ? PolyHavenTree.Object
+        : (BroadleafTreeLod.Succeeded() ? BroadleafTreeLod.Object : BroadleafTree.Object);
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyA(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_A.MI_PolyHavenTreeCanopy_A"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyB(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_B.MI_PolyHavenTreeCanopy_B"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyC(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_C.MI_PolyHavenTreeCanopy_C"));
+    if (TreeCanopyA.Succeeded() && TreeCanopyB.Succeeded() && TreeCanopyC.Succeeded()) {
+        BroadleafTreeMaterials = {TreeCanopyA.Object, TreeCanopyB.Object, TreeCanopyC.Object};
+    }
     static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
         TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
     DemoAirportTerrainMesh = DemoTerrain.Object;
@@ -784,23 +796,29 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TreeInstances[Variant]->SetMobility(EComponentMobility::Static);
                     TreeInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                     TreeInstances[Variant]->SetCastShadow(false);
-                    TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
-                    TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
-                    TreeInstances[Variant]->SetMaterial(2, CreateMaterial(FLinearColor(
-                        CanopyColors[Variant].R * 0.78f,
-                        CanopyColors[Variant].G * 0.82f,
-                        CanopyColors[Variant].B * 0.78f)));
-                    TreeInstances[Variant]->SetMaterial(3, CreateMaterial(FLinearColor(
-                        FMath::Min(CanopyColors[Variant].R * 1.15f, 1.0f),
-                        FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
-                        FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
+                    if (BroadleafTreeMaterials.IsValidIndex(Variant)) {
+                        TreeInstances[Variant]->SetMaterial(0, BroadleafTreeMaterials[Variant]);
+                    } else {
+                        TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
+                        TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
+                        TreeInstances[Variant]->SetMaterial(2, CreateMaterial(FLinearColor(
+                            CanopyColors[Variant].R * 0.78f,
+                            CanopyColors[Variant].G * 0.82f,
+                            CanopyColors[Variant].B * 0.78f)));
+                        TreeInstances[Variant]->SetMaterial(3, CreateMaterial(FLinearColor(
+                            FMath::Min(CanopyColors[Variant].R * 1.15f, 1.0f),
+                            FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
+                            FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
+                    }
                     TreeInstances[Variant]->RegisterComponent();
                     StaticGeometry.Add(TreeInstances[Variant]);
                 }
                 int32 TreeCount = 0;
                 int32 ParkingCarCount = 0;
                 int32 ParkingStallCount = 0;
-                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal, TreeInstances, &TreeCount](
+                const bool bUsingPolyHavenTree = !BroadleafTreeMaterials.IsEmpty();
+                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal,
+                    TreeInstances, &TreeCount, bUsingPolyHavenTree](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
@@ -810,8 +828,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
                     const FVector Ground = ToLocal({X, Y});
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
-                    const float ScaleXY = 0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f;
-                    const float ScaleZ = 0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f;
+                    const float TreeScale = bUsingPolyHavenTree ? 2.0f : 1.0f;
+                    const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
+                    const float ScaleZ = TreeScale * (0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f);
                     const float Yaw = static_cast<float>((Pattern >> 20) % 360u);
                     TreeInstances[Variant]->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Ground,
                         FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));

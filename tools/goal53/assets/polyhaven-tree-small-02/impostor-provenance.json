@@ -1,0 +1,30 @@
+{
+  "asset": "Tree Small 02",
+  "publisher": "Poly Haven",
+  "author": "Rico Cilliers",
+  "source_page": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://polyhaven.com/license",
+  "acquisition": "Public Poly Haven API/CDN; no account, terms acceptance, or spend.",
+  "source_gltf_sha256": "A1A7C8A145C811392457C111BFF8192146F655A75B5DE163EC659CD32AF17726",
+  "leaf_alpha_sha256": "566484C7047CE67AF5A4435C1E4DA2B773578D73F83AE45DFAD0FD442DF7B9D5",
+  "generator": "tools/goal53/generate_polyhaven_tree_impostor.py",
+  "blender_version": "5.2.3 LTS",
+  "approach": "Eight Blender-rendered views of the CC0 model are composited into one RGBA atlas. Four cardinal views are mapped onto two crossed static planes with directional back faces to control masked overdraw.",
+  "atlas": "tools/goal53/assets/polyhaven-tree-small-02/T_PolyHavenTreeSmall02_Impostor.png",
+  "atlas_sha256": "CFF4AF7D8076ADECC09B8CEBDE3E469FF644A6854FB976F157494CD83C440F27",
+  "mesh": "tools/goal53/assets/polyhaven-tree-small-02/SM_PolyHavenTreeSmall02Impostor.fbx",
+  "mesh_sha256": "793543C20C6100167F1426B5825FB03A91570EA1CE5FEA783DBC3C79BE585A67",
+  "mesh_bytes": 15420,
+  "geometry": {
+    "planes": 4,
+    "triangles": 8,
+    "dimensions_m": [
+      5.3,
+      5.3,
+      5.3
+    ]
+  },
+  "suggested_instance_scale": 2.0,
+  "rights": "Source model and textures are CC0. The rendered atlas and low-cost crossed-plane mesh are modifications of that CC0 source."
+}

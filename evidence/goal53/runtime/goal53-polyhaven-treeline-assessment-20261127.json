@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-27",
+  "status": "INCOMPLETE",
+  "goal53_complete": false,
+  "human_asset_action_required": false,
+  "asset": {
+    "name": "Tree Small 02",
+    "publisher": "Poly Haven",
+    "license": "CC0 1.0 Universal",
+    "source_page": "https://polyhaven.com/a/tree_small_02",
+    "source_license": "https://polyhaven.com/license",
+    "download_pipeline": "tools/goal53/download_polyhaven_tree_small_02.ps1",
+    "generation_pipeline": "tools/goal53/generate_polyhaven_tree_impostor.py",
+    "unreal_import_pipeline": "tools/goal53/import_polyhaven_tree_impostor.py",
+    "acquisition_manifest": "tools/goal53/assets/polyhaven-tree-small-02/acquisition-provenance.json",
+    "runtime_asset": "/Game/Goal53/Environment/SM_PolyHavenTreeSmall02Impostor",
+    "import_result": "PASS",
+    "triangles_lod0": 8,
+    "planes": 4,
+    "runtime_instances": 900,
+    "simulator_authority_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "account_or_terms_interaction": false
+  },
+  "package": {
+    "path": "artifacts/goal53/polyhaven-cc0-treeline-20261127/Windows/RampLabViewer.exe",
+    "buildcookrun": "PASS",
+    "capture_index": "evidence/goal53/runtime/goal53-polyhaven-cc0-treeline-reduced-full-capture-index-20261127.json",
+    "resolution": "1920x1200",
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_views_contain_live_simulator_state": true,
+    "reference_fps_min": 29.6,
+    "reference_fps_max": 39.3,
+    "reference_fps_gate": "FAIL",
+    "warmed_overview_fps": [32.3, 36.2, 35.9, 35.4],
+    "warmed_overview_gate": "FAIL",
+    "sampled_frames_over_500ms": 0,
+    "long_frame_gate": "PASS"
+  },
+  "performance_comparison": {
+    "same_machine_baseline_package": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer.exe",
+    "same_machine_baseline_images": [
+      "evidence/goal53/after/goal53-baseline-same-machine-20261127-airport-overview.png",
+      "evidence/goal53/after/goal53-baseline-same-machine-20261127-warmed30-airport-overview.png"
+    ],
+    "same_machine_baseline_overview_fps": [30.1, 32.9],
+    "same_machine_baseline_warmed_fps": [32.3, 35.1, 35.8, 35.8],
+    "prior_reference_package_capture_index": "evidence/goal53/runtime/goal53-apron-micro-frequency-final-full-capture-index-20261127.json",
+    "prior_reference_fps_min_max": [54.8, 63.3],
+    "prior_warmed_overview_fps_min_max": [55.3, 60.3],
+    "interpretation": "Both current reduced-tree and prior packaged baseline captures are below the previously recorded FPS. The controlled same-machine baseline is close to the tree package range, so the available evidence does not isolate a tree-specific slowdown; the difference from the prior faster capture remains unexplained."
+  },
+  "direct_packaged_image_review": {
+    "airport_overview": {
+      "result": "FAIL",
+      "image": "evidence/goal53/after/goal53-polyhaven-cc0-treeline-reduced-20261127-airport-overview.png",
+      "finding": "The CC0 tree silhouette improves the horizon dressing, but the airport remains pavement-dominated, sparsely populated, and framed by open low-detail terrain. Buildings and active aircraft are too small for a portfolio-ready overview."
+    },
+    "gse_focused": {
+      "result": "FAIL",
+      "image": "evidence/goal53/after/goal53-polyhaven-cc0-treeline-reduced-20261127-gse-focused.png",
+      "finding": "Original tractor and cart geometry is recognizable but still stylized at the fixed view. The production-quality GSE gate does not pass."
+    },
+    "apron_grid": {
+      "result": "PASS_SUBGATE",
+      "finding": "Previously reviewed fixed Apron and Overview images continue to show no salient square lattice after the microtexture-scale correction."
+    },
+    "portfolio_views": "FAIL"
+  },
+  "acceptance_matrix": {
+    "aircraft_visual_quality": "FAIL",
+    "production_quality_gse": "FAIL",
+    "continuous_apron_surface": "PASS_SUBGATE",
+    "airport_wide_density_and_environment": "FAIL",
+    "coherent_terminal_hangar_and_infrastructure": "PARTIAL",
+    "three_portfolio_quality_packaged_views": "FAIL",
+    "cesium_enabled_packaged_runtime": "PASS",
+    "simulator_regression_232_of_232": "PASS_RECORDED_2026_11_27",
+    "reference_fps_at_least_45": "FAIL_IN_THIS_CAPTURE",
+    "warmed_overview_fps_at_least_45": "FAIL_IN_THIS_CAPTURE",
+    "sampled_frames_over_500ms": "PASS_ZERO",
+    "kauo_data_blocked": "PRESERVED",
+    "simulator_authority": "PRESERVED",
+    "zero_spend_and_no_account_interaction": "PASS",
+    "goal53": "INCOMPLETE"
+  }
+}
