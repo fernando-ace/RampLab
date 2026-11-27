@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-27",
+  "dependency": "Cesium for Unreal",
+  "status": "AVAILABLE_WITHOUT_ACCOUNT_INTERACTION",
+  "project_engine_association": "5.8",
+  "installed_project_local_plugin": {
+    "path": "unreal/RampLabViewer/Plugins/CesiumForUnreal",
+    "git_ignored": true,
+    "version": "2.29.1",
+    "engine_version": "5.8.0",
+    "license": "Apache-2.0",
+    "local_descriptor": "unreal/RampLabViewer/Plugins/CesiumForUnreal/CesiumForUnreal.uplugin",
+    "build_evidence": "evidence/goal53/runtime/goal53-apron-micro-frequency-final-package-20261127.log",
+    "package_evidence": "evidence/goal53/runtime/goal53-apron-micro-frequency-final-full-capture-index-20261127.json"
+  },
+  "public_restore_source": {
+    "repository": "https://github.com/CesiumGS/cesium-unreal",
+    "release": "v2.29.1",
+    "asset": "CesiumForUnreal-58-SourceOnly-v2.29.1.zip",
+    "url": "https://github.com/CesiumGS/cesium-unreal/releases/download/v2.29.1/CesiumForUnreal-58-SourceOnly-v2.29.1.zip",
+    "bytes": 260582548,
+    "sha256": "19d103edb08cd6abe0d729386ec4d085d07d415e1b8922133807de7c3240ab0e",
+    "requires_account_or_marketplace": false,
+    "restore_script": "tools/goal53/restore_cesium_for_unreal.ps1"
+  },
+  "limits": [
+    "The plugin is currently project-local but git-ignored, so a fresh checkout needs the pinned restore script before building.",
+    "The synthetic Demo Airport is still in a local-meter coordinate frame and uses no geographic terrain provider.",
+    "KAUO remains DATA_BLOCKED; no authoritative KAUO geometry or imagery credentials are supplied by this dependency."
+  ],
+  "zero_spend": true,
+  "account_interaction": false
+}

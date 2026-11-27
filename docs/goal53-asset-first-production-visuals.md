@@ -2518,3 +2518,17 @@ The Cesium-enabled Win64 package captured all 12 unchanged 1920×1200 live-state
 | Airport-wide composition and three-view portfolio | FAIL | packaged Overview, Apron, Equipment Yard and Cinematic images |
 | Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer asset replacement only; package index |
 | Goal 53 complete / human asset action required | NO / NO | visual gates remain unmet; autonomous work continues |
+
+### Continuation — CesiumForUnreal local recovery path audit — 2026-11-27
+
+The required Cesium plugin is already available project-locally at `unreal/RampLabViewer/Plugins/CesiumForUnreal`, version 2.29.1 with Unreal Engine 5.8.0 in its descriptor. The project enables `CesiumForUnreal`, and the 2026-11-27 Win64 BuildCookRun log compiles its `CesiumRuntime` and `CesiumEditor` modules. The directory is intentionally git-ignored, so a fresh checkout needs a dependency recovery step. The official CesiumGS GitHub release provides the matching Unreal 5.8 source-only archive without marketplace or account interaction. I added a pinned restore script with the release URL and SHA-256; it checks an existing installation first and refuses to overwrite a mismatched plugin. Running it here took the no-download path and confirmed the installed plugin matches. The clean-checkout download/extraction branch has not been exercised in this worktree because the compatible local dependency was already installed.
+
+This resolves the local build dependency without restoring any geographic content or credentials. The synthetic Demo Airport remains in its local-meter coordinate frame; KAUO remains `DATA_BLOCKED`, and this does not provide terrain or imagery tokens. The dependency audit records the version, public source, digest, local package evidence, and limitations in `evidence/goal53/runtime/goal53-cesium-dependency-audit-20261127.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CesiumForUnreal 2.29.1 is present and compatible with Unreal 5.8 | PASS | project-local `.uplugin`; restore-script version check |
+| Public account-free recovery source is pinned with SHA-256 | PASS for reproducible source acquisition | official release metadata; `tools/goal53/restore_cesium_for_unreal.ps1` |
+| Packaged Win64 build with Cesium modules | PASS | `goal53-apron-micro-frequency-final-package-20261127.log` |
+| Clean-checkout source-only archive extraction and rebuild | NOT RUN | compatible local plugin already exists; the script preserves rather than overwrites it |
+| KAUO terrain/imagery and Goal 53 visual gates | UNCHANGED / FAIL | KAUO remains `DATA_BLOCKED`; overview, production-GSE and three-view gates remain open |
