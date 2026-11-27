@@ -2571,3 +2571,21 @@ The import question is partly resolved: Blender 5.2.3's bundled GLTF path reject
 | Unreal import and packaged-runtime evidence for this candidate | NOT ATTEMPTED | Candidate did not pass visual screening; not integrated |
 | Original Goal 53 airport-wide, production GSE, three-view portfolio gates | FAIL / FAIL / FAIL | Existing latest packaged-runtime assessment and captures |
 | Goal 53 complete / human asset action required | NO / NO | Continue autonomous asset work; zero spend and no account interaction |
+
+### Continuation — latest working-tree package review — 2026-11-27
+
+I built the current worktree into a fresh Cesium-enabled Win64 Development archive using `tools/goal53/package_goal53_preserving_overview_camera.ps1`; the build succeeded and the protected Overview source was restored to its pre-build SHA-256. The packaged executable then captured the unchanged 12 reference views plus warmed Overview at 1920 × 1200 with live simulator state. The immutable capture index records that this archive was built from commit `1f236db` plus the preserved uncommitted worktree changes. Direct review of these new packaged images finds no change that closes the original visual gates: the Overview remains apron-dominated with distant infrastructure and large open terrain; the fixed Equipment Yard still shows angular, stylized tractors; the low-angle A320 shows undercarriage forms that read incomplete at close distance; aircraft silhouettes remain repetitive in the taxiing view. The continuous apron treatment still passes its local no-salient-grid subgate.
+
+This same runtime run also misses the original performance limits: reference FPS was 30.3–44.0 and warmed Overview measured 37.3, 40.9, 41.4, and 41.5 FPS, all below the unchanged 45 FPS requirements. No sampled frame exceeded 500 ms. The Cesium-enabled package and all 12 live-state captures succeed, while visual quality and frame-rate acceptance remain failed. Release CTest passed 232/232. Simulator and scenario sources have no working-tree diff; no operational authority or airport geometry was changed. The machine-readable review and raw package/test evidence are `evidence/goal53/runtime/goal53-uncommitted-asset-review-assessment-20261127.json`, `goal53-uncommitted-asset-review-full-capture-index-20261127.json`, `goal53-uncommitted-asset-review-package-20261127.log`, and `goal53-uncommitted-asset-review-ctest-20261127.log`; the 13 actual runtime screenshots and their logs share the `goal53-uncommitted-asset-review-20261127` label.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Cesium-enabled Win64 Development package; Overview camera restored | PASS | package log; restoration SHA-256 |
+| 12 fixed 1920 × 1200 views with live simulator state | PASS for runtime evidence acquisition | full-capture index and screenshot/log hashes |
+| Release CTest | PASS | 232/232; preserved `LastTest.log` copy |
+| Reference FPS ≥45; warmed Overview FPS ≥45 | FAIL | 30.3–44.0 reference; 37.3–41.5 warmed |
+| Any sampled frame over 500 ms | PASS | zero in package index |
+| Airport-wide composition; production GSE; credible close aircraft; three-view portfolio | FAIL | directly reviewed packaged Overview, Equipment Yard, service, taxi and low-angle images |
+| Apron grid | PASS_SUBGATE | current packaged Apron view |
+| Cesium; simulator authority; unchanged synthetic geometry; KAUO `DATA_BLOCKED`; zero spend | PRESERVED | package configuration/build log, no simulator/scenario source diff, assessment |
+| Goal 53 complete / human asset action required | NO / NO | current gates remain open; continue autonomous work |
