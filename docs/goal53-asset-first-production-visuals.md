@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest one-time static-sky packaged runs are indexed at `evidence/goal53/runtime/goal53-sky-capture-once-full-capture-index-20261127.json` and `evidence/goal53/runtime/goal53-sky-capture-once-repeat-full-capture-index-20261127.json`, with assessment `evidence/goal53/runtime/goal53-sky-capture-once-assessment-20261127.json`. The repeat captured all 12 unchanged 1920×1200 views with live simulator state at 45.9–52.9 FPS; warmed Overview was 48.8–51.3 FPS and no sampled frame exceeded 500 ms. The initial full run varied down to 43.9 FPS, so that failure is retained. Captures show no material lighting change. This static-scene optimization makes both performance gates pass on the repeat, but does not close visual acceptance: the Overview remains sparse, aircraft detail incomplete, GSE stylized, and the three-view portfolio below bar. CTest passes 232/232; Cesium-enabled Win64 packaging succeeds; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged terrain material iteration is indexed at `evidence/goal53/runtime/goal53-terrain-fields-v5-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-terrain-fields-v5-assessment-20261127.json`. It captured all 12 unchanged 1920×1200 views with live simulator state at 45.1–54.0 FPS; warmed Overview was 51.2–55.3 FPS and no sampled frame exceeded 500 ms. The V5 material gives the background field colors broader 667 m and 167 m variation using the existing PBR inputs and no extra texture sample. It adds only modest terrain variation; apron-wide composition, production GSE, close aircraft detail, and the three-view portfolio remain below the unchanged visual bar. Release CTest passes 232/232; Cesium-enabled Win64 packaging succeeds; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — CC0 campus-edge groves and current worktree package review — 2026-11-27
 
@@ -2725,3 +2725,23 @@ Direct packaged-image review did not find an observable lighting change. The air
 | Simulator authority, safety, camera presets, geometry and thresholds | PRESERVED | only viewer GameMode sky-capture cadence changed |
 | Cesium / KAUO / spend and account boundary | PASS / `DATA_BLOCKED` / $0 / preserved | package runtime and unchanged scenario data |
 | Goal 53 complete / human asset action required | NO / NO | continue autonomous visual work; gates remain open |
+
+### Continuation — field-scale synthetic terrain material — 2026-11-27
+
+The wide packaged views showed an almost uniform olive surround. The active PBR terrain material had two broad-color noise wavelengths of about 125 m and 33 m, which resolve too finely in the fixed Overview. I added `tools/goal53/create_demo_terrain_fields_v5.py`, which duplicates the existing V4 material to a new project-owned V5 asset, changes only those noise scales to 667 m and 167 m, recompiles, and writes `tools/goal53/assets/pavement/terrain-fields-v5/unreal-import.json`. V3 and V4 remain untouched. The V5 material inherits the existing Poly Haven Sparse Grass CC0 albedo, normal and roughness inputs and adds no texture sample.
+
+The viewer now selects V5 for synthetic field surfaces. The Cesium-enabled Win64 Development package built successfully with the protected Overview camera restored to its verified SHA-256. The packaged executable captured all 12 unchanged reference views at 1920×1200 with live simulator state. Direct Overview and Cinematic review finds somewhat broader field-tone variation, without a visible new repetition pattern. This is a small environment-material refinement; the Overview is still sparse and apron-dominated, and GSE and aircraft close views remain below the production bar.
+
+This package measured 45.1–54.0 FPS over the fixed reference views and 51.2, 54.0, 54.7, and 55.3 FPS in warmed Overview. Both unchanged ≥45 FPS requirements pass in this run; zero sampled frames exceeded 500 ms. Release CTest passed 232/232 serially. No simulator/scenario source, airport geometry, authority, safety validation, camera, threshold, or KAUO status changed. The material's licensing and source chain remain the existing CC0/import records; no purchase, account interaction, or paid service occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible V5 derivation from existing PBR terrain material | PASS as a material subgate | `tools/goal53/create_demo_terrain_fields_v5.py`; `tools/goal53/assets/pavement/terrain-fields-v5/unreal-import.json` |
+| Cesium-enabled package; 12 fixed 1920×1200 live-state views | PASS | `evidence/goal53/runtime/goal53-terrain-fields-v5-full-capture-index-20261127.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45 | PASS in packaged run | 45.1–54.0 reference; 51.2–55.3 warmed |
+| Any sampled frame >500 ms | PASS | zero in full-capture index |
+| Release CTest | PASS | 232/232 in `evidence/goal53/runtime/goal53-terrain-fields-v5-ctest-20261127.log` |
+| Broad terrain variation | MODEST IMPROVEMENT | fixed Overview and Cinematic packaged captures |
+| Airport-wide composition; production GSE; aircraft detail; three-view portfolio | FAIL | fixed Overview, Equipment Yard, low-angle and Cinematic review |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material-selection only; no simulator/scenario edits |
+| Goal 53 complete / human asset action required | NO / NO | overall gates remain open; continue autonomous work |

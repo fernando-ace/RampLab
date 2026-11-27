@@ -1,0 +1,19 @@
+{
+  "source_material": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV4",
+  "material": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV5",
+  "source_field_noise_scales": [
+    7.999999797903001e-05,
+    0.0003000000142492354
+  ],
+  "field_noise_scales": [
+    1.5e-05,
+    6e-05
+  ],
+  "field_wavelengths_m": [
+    666.7,
+    166.7
+  ],
+  "texture_samples_added": 0,
+  "inherited_pbr": "Poly Haven Sparse Grass CC0 base-color, normal and roughness inputs from V4",
+  "license": "Existing CC0 material inputs and original RampLab material graph"
+}
