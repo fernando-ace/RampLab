@@ -1,0 +1,38 @@
+{
+  "goal": "53",
+  "source_commit": "3e9cfcb2ce92735a8a7db83949852ed080fdcac3",
+  "experiment": "r.ScreenPercentage=90 set by the viewer at BeginPlay; TAA; no change to camera presets, screenshot output, simulator, airport geometry, or project config",
+  "package": {
+    "path": "artifacts/goal53/taa-scale90-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "sha256": "1E52BC88D6750713E08F644C4E728F4FB818521F05B37479028AD634F83A2D8B",
+    "build_log": "evidence/goal53/runtime/goal53-taa-scale90-package-20261127.log",
+    "result": "BUILD SUCCESSFUL"
+  },
+  "captures": {
+    "output_resolution": "1920x1200",
+    "live_simulation_state": true,
+    "frames_over_500ms": 0,
+    "airport_overview": {
+      "path": "evidence/goal53/after/goal53-taa-scale90-20261127-airport-overview.png",
+      "fps_samples": [29.3],
+      "sha256": "D0E0B6D96D6DF53F5BFED4BEEC41BBC2B9C13D550AA20FD178F6316352A154D7"
+    },
+    "equipment_yard": {
+      "path": "evidence/goal53/after/goal53-taa-scale90-20261127-gse-focused.png",
+      "fps_samples": [45.3],
+      "sha256": "3E3A639C5CC5AF432AE73383ADB53B457A01AB5D3BB2DE901B1E6129AE340C4B"
+    },
+    "warmed_overview": {
+      "path": "evidence/goal53/after/goal53-taa-scale90-20261127-warmed30-airport-overview.png",
+      "fps_samples": [42.3, 44.1, 46.1, 46.7],
+      "sha256": "0D88055452312F11F49BBFA78CC9A8A15891D0F4964B93749D479063BC07334E"
+    }
+  },
+  "result": {
+    "performance_gate": "FAIL; the unchanged minimum-sample >=45 FPS rule fails for Overview and warmed Overview",
+    "visual_gate": "FAIL; the unchanged wide Overview remains sparse and the Equipment Yard GSE remains stylized",
+    "decision": "Temporary 90% scale source change was reverted; native 100% render scale remains in source",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  }
+}
