@@ -15,6 +15,7 @@ The first packaged candidate clipped the cargo hall at the fixed Overview edge, 
 | Visible synthetic landside campus improvement in unchanged Overview | PASS as a limited composition subgate | directly reviewed packaged Overview screenshot |
 | Cesium-enabled package and unchanged 12-view plus warmed-Overview evidence | PASS for evidence acquisition | BuildCookRun log and full capture index |
 | Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS in this run | 46.3–66.5 reference; 45.8–50.2 warmed; zero sampled stalls |
+| Simulator regression suite | PASS | `evidence/goal53/simulator-ctest-2026-11-27.log`; 232/232 Release tests, including canonical five-aircraft deterministic replay |
 | Airport-wide density, production GSE, aircraft/airport portfolio | FAIL | packaged Overview, Equipment Yard, and Cinematic images |
 | Simulator authority, safety, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | scenery-only synthetic Demo Airport actor; package and runtime logs |
 | Goal 53 complete / human asset action required | NO / NO | original visual acceptance remains unmet; autonomous work continues |
