@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest worktree package with CC0 campus-edge groves is indexed at `evidence/goal53/runtime/goal53-cc0-campus-groves-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-cc0-campus-groves-assessment-20261127.json`. It captured all 12 unchanged 1920×1200 views with live simulator state. Fixed-view FPS was 41.6–53.3, failing the unchanged 45 FPS minimum; warmed Overview was 49.7–53.3 FPS and passed, with zero sampled frames over 500 ms. The added groves improve the rural edge silhouette but do not fill the large apron or meet the airport-wide visual gate. The aircraft reads as a modeled passenger jet in the reviewed apron and low-angle views, but close undercarriage detail remains incomplete; baggage GSE still reads stylized. The apron-grid subgate passes. Cesium-enabled Win64 Editor and Game packaging succeeds; CTest passes 232/232; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest one-time static-sky packaged runs are indexed at `evidence/goal53/runtime/goal53-sky-capture-once-full-capture-index-20261127.json` and `evidence/goal53/runtime/goal53-sky-capture-once-repeat-full-capture-index-20261127.json`, with assessment `evidence/goal53/runtime/goal53-sky-capture-once-assessment-20261127.json`. The repeat captured all 12 unchanged 1920×1200 views with live simulator state at 45.9–52.9 FPS; warmed Overview was 48.8–51.3 FPS and no sampled frame exceeded 500 ms. The initial full run varied down to 43.9 FPS, so that failure is retained. Captures show no material lighting change. This static-scene optimization makes both performance gates pass on the repeat, but does not close visual acceptance: the Overview remains sparse, aircraft detail incomplete, GSE stylized, and the three-view portfolio below bar. CTest passes 232/232; Cesium-enabled Win64 packaging succeeds; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — CC0 campus-edge groves and current worktree package review — 2026-11-27
 
@@ -2705,3 +2705,23 @@ The 12 reference views measured 27.5–45.3 FPS; warmed Overview samples were 44
 | Simulator authority, safety checks, airport geometry, fixed cameras/thresholds | PRESERVED | asset-only viewer work; unchanged source geometry and acceptance thresholds |
 | Cesium; KAUO; spend/account boundary | PASS / `DATA_BLOCKED` / $0 / no account interaction | package index and Cesium dependency audit |
 | Goal 53 complete / human asset action required | NO / NO | original gates remain open; continue autonomous work |
+
+### Continuation — static sky capture and repeat packaged-runtime suites — 2026-11-27
+
+The synthetic airport uses a fixed sun, fixed sky intensity, fixed weather, and no time-of-day transition. The GameMode previously asked a movable SkyLight to perform real-time capture continuously. I changed the viewer to recapture the sky once after applying the same existing intensity, then leave real-time capture disabled. This is a render-resource update only: it changes no geometry, material, airport data, simulator entity, authority, camera, or acceptance threshold. The package log confirms the runtime took the intended one-time capture.
+
+The Cesium-enabled Win64 Development package built successfully with the guarded Overview-camera restore wrapper. The source camera hash was restored to the same verified value. Two full suites captured the same 12 fixed Goal 53 views and warmed Overview at 1920×1200 from the packaged executable; all fixed views contain live simulator state. The first full run is retained as a failure (reference 43.9–53.0 FPS; warmed Overview 48.4–52.4). A second run of the identical packaged binary measured 45.9–52.9 FPS for all fixed views and 48.8–51.3 warmed Overview, passing both unchanged ≥45 FPS gates. Neither run sampled a frame over 500 ms. The first/second difference is consistent with earlier Goal 53 repeats, so the initial miss is not hidden; the repeat demonstrates that this build can meet the threshold under the prescribed capture protocol.
+
+Direct packaged-image review did not find an observable lighting change. The airport-wide Overview still has large empty apron and terrain fields, and the fixed Equipment Yard still presents stylized vehicles. The visual and three-view portfolio gates therefore remain FAIL; this optimization does not claim a visual pass. Release CTest passed 232/232 serially. The output was copied from CTest's `LastTest.log`; simulator and scenario sources remain unchanged. Cesium stayed enabled, KAUO stayed `DATA_BLOCKED`, and no external account, purchase, or paid service was used.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Cesium-enabled Win64 package and protected Overview camera restoration | PASS | package log and restoration SHA-256 |
+| Fixed 12-view capture; 1920×1200; live state | PASS | both full-capture indexes |
+| Reference FPS ≥45; warmed Overview FPS ≥45 | PASS on same-binary repeat; first run retained as FAIL | first: 43.9–53.0 / 48.4–52.4; repeat: 45.9–52.9 / 48.8–51.3 |
+| Any sampled frame >500 ms | PASS | zero in either suite |
+| Release CTest | PASS | 232/232; `goal53-sky-capture-once-ctest-20261127.log` |
+| Airport-wide, production GSE, credible close aircraft, three-view portfolio | FAIL | direct review of fixed packaged Overview, Equipment Yard, taxi and low-angle views |
+| Simulator authority, safety, camera presets, geometry and thresholds | PRESERVED | only viewer GameMode sky-capture cadence changed |
+| Cesium / KAUO / spend and account boundary | PASS / `DATA_BLOCKED` / $0 / preserved | package runtime and unchanged scenario data |
+| Goal 53 complete / human asset action required | NO / NO | continue autonomous visual work; gates remain open |

@@ -44,9 +44,15 @@ void ARampLabDemoGameMode::BeginPlay()
         SunComponent->SetAtmosphereSunLight(true);
     }
     if (auto* Sky = GetWorld()->SpawnActor<ASkyLight>()) {
-        Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
-        Sky->GetLightComponent()->SetIntensity(1.8f);
-        Sky->GetLightComponent()->SetRealTimeCapture(true);
+        auto* SkyComponent = Sky->GetLightComponent();
+        SkyComponent->SetMobility(EComponentMobility::Movable);
+        SkyComponent->SetIntensity(1.8f);
+        // Demo Airport has a fixed sun and no dynamic weather or time of day.
+        // Capture the authored sky once rather than rendering a real-time
+        // cubemap update every frame on the integrated-GPU target.
+        SkyComponent->SetRealTimeCapture(false);
+        SkyComponent->RecaptureSky();
+        UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport sky capture: realtime=false captured_once=true"));
     }
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
         if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
