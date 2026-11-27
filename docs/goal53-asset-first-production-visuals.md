@@ -1,6 +1,23 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged evaluation is `evidence/goal53/runtime/goal53-cargo-hangar-full-capture-index-20261127.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 46.3–66.5, warmed Overview was 45.8–50.2, and zero sampled frames exceeded 500 ms. A new original cargo/maintenance hall now fills the landside gap between the FBO and existing hangars. The fixed Overview reads as a more coherent campus, but the apron remains broadly empty; production GSE and the three-view portfolio gates still fail. The apron-grid subgate remains improved by the prior Fourier material. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged evaluation is `evidence/goal53/runtime/goal53-apron-micro-frequency-final-full-capture-index-20261127.json`: all 12 unchanged 1920×1200 views have live simulator state; reference FPS was 54.8–63.3, warmed Overview was 55.3–60.3, and zero sampled frames exceeded 500 ms. A concrete normal/roughness UV-scale override was corrected from a visible 2.08 m repeat to its authored 8.33 m repeat. Direct packaged-view review finds the square lattice no longer salient at the apron or overview framing. The apron remains broadly empty; production GSE and the three-view portfolio gates still fail. Cesium-enabled Win64 packaging succeeded; KAUO remains `DATA_BLOCKED`; zero spend and no account interaction. Goal 53 is not complete.
+
+### Continuation — apron microtexture frequency correction and packaged review — 2026-11-27
+
+The latest packaged Apron view still showed a regular square repeat, even though the concrete albedo was already projected independently at 102.4 m. Tracing the active dynamic material found that the shared concrete normal/roughness UV override was still set to 0.0048 per centimeter (a 2.08 m repeat), conflicting with the material's authored 0.0012 setting (an 8.33 m repeat). I made the override concrete-specific, retained the existing asphalt scale, and corrected the runtime diagnostic. No simulator geometry, routes, safety behavior, camera, acceptance threshold, or KAUO state changed.
+
+The final Cesium-enabled Win64 package built successfully and the protected Overview camera was restored byte-for-byte. The unchanged 12-view suite captured 1920×1200 images with live simulator state. The packaged Apron and Overview views no longer show the prior salient square lattice; this passes the apron-grid subgate for these reviewed fixed views. Airport-wide composition, production GSE, and the aircraft/airport portfolio remain FAIL. Reference FPS was 54.8–63.3; warmed Overview was 55.3–60.3; no sampled frame exceeded 500 ms. The final capture index is `evidence/goal53/runtime/goal53-apron-micro-frequency-final-full-capture-index-20261127.json`; direct before/after evidence is `goal53-cargo-hangar-centered-20261127-apron-operation.png` and `goal53-apron-micro-frequency-final-20261127-apron-operation.png`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Concrete normal/roughness repeat is set to 8.33 m in the packaged runtime | PASS | runtime log `GOAL53_APRON_PBR_PARAMETERS`; source `RampLabAirportEnvironment.cpp` |
+| Apron-grid appearance in reviewed fixed Apron and Overview views | PASS as a material subgate | before/after packaged screenshots in `evidence/goal53/after/` |
+| Cesium-enabled package; unchanged 12 live 1920×1200 reference views | PASS for evidence acquisition | BuildCookRun log and final capture index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frame >500 ms | PASS | 54.8–63.3 reference; 55.3–60.3 warmed; zero sampled stalls |
+| Simulator regression suite | PASS | `evidence/goal53/simulator-ctest-2026-11-27.log`; 232/232 Release tests; simulator source unchanged in this milestone |
+| Airport-wide density, production GSE, aircraft/airport portfolio | FAIL | latest packaged Overview, Equipment Yard, and Cinematic views |
+| Simulator authority, safety, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer material parameter only; package and runtime logs |
+| Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
 
 ### Continuation — original cargo hall and synthetic campus composition — 2026-11-27
 

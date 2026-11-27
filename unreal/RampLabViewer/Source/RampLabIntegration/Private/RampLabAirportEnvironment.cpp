@@ -451,23 +451,27 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         } else if (Texture == ConcreteTexture) {
             Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
             // Albedo now uses an independent 102.4 m world-projected UV scale,
-            // while normal and roughness retain their 8.33 m micro detail.
+            // while normal and roughness retain their 8.33 m detail repeat.
             // Keep enough albedo response for realistic concrete without
-            // exposing the former 2 m square repeat in the packaged apron.
+            // reintroducing the former 2 m normal-map repeat in the apron.
             Material->SetScalarParameterValue(TEXT("SurfaceAlbedoWorldUvPerCentimeter"), 1.0f / 102400.0f);
             Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.42f);
             Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
             Material->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.10f);
             UE_LOG(LogRampLab, Display,
-                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=2.083 macro=1.10 geometry_unchanged=true"));
+                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=8.333 macro=1.10 geometry_unchanged=true"));
         }
         // Pavement color uses world projection so large footprints retain the
         // texture's physical scale; tangent-space normal maps do not match these UVs.
         // The synthetic concrete's tangent normal and roughness maps retain
-        // their authored 2.08 m physical scale. Concrete albedo is projected
+        // their authored 8.33 m physical scale. Concrete albedo is projected
         // independently at 102.4 m to avoid repeating the full color pattern.
-        const float WorldProjectionScale = 0.0048f;
+        // Keep the concrete normal/roughness frequencies at their authored
+        // 8.33 m physical scale. A later generic 2.08 m projection override
+        // made the normal-map repeat resolve as a visible square lattice in
+        // the packaged apron views, despite the independent broad albedo UV.
+        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.0012f : 0.0048f;
         Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
         return Material;
     };

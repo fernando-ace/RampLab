@@ -1,0 +1,42 @@
+{
+  "source_commit": "3527ceadffe1c80b3a0bbb9a9e6f458bd685d2d8",
+  "working_tree_build": true,
+  "package": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-micro-frequency-final-full-capture-index-20261127.json",
+  "visual_review": {
+    "apron_grid": "PASS as a reviewed material subgate: the previous square lattice is no longer salient in the fixed Apron and Overview screenshots",
+    "airport_overview": "FAIL: broad apron and sparse static activity still dominate the composition",
+    "production_gse": "FAIL: fixed Equipment Yard equipment remains below the production visual bar",
+    "aircraft_and_three_view_portfolio": "FAIL: fixed Cinematic aircraft and airport context remain below the original presentation bar",
+    "overall_goal53": "FAIL; original visual acceptance criteria remain unchanged"
+  },
+  "material": {
+    "normal_roughness_uv_per_centimeter": 0.0012,
+    "physical_repeat_meters": 8.333,
+    "independent_albedo_repeat_meters": 102.4,
+    "geometry_unchanged": true
+  },
+  "performance": {
+    "reference_views": 12,
+    "reference_fps_range": [54.8, 63.3],
+    "warmed_overview_fps_samples": [60.3, 56.8, 55.9, 55.3],
+    "fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "tests": "232/232 Release CTest",
+    "evidence": "evidence/goal53/simulator-ctest-2026-11-27.log",
+    "simulator_source_changed_in_this_milestone": false
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": "unchanged",
+    "airport_geometry": "unchanged; viewer material parameter only",
+    "fixed_cameras_and_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}
