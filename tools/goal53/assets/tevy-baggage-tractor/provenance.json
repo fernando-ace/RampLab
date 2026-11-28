@@ -27,7 +27,8 @@
   "conversion": {
     "source_route": "meshopt + quantization decode, Basis KTX2 conversion, Blender 5.2.3 named-part extraction into four body and four centered-wheel static FBX LODGroups with normalized material identities, Unreal 5.8.3 native FBX static-mesh LOD import",
     "materials": "Project-owned Unreal PBR materials bind source body base color, normal, roughness, and tire base color maps; matching existing project enamel/metal/glass instances bind remaining slots.",
-    "simulator_authority": "Viewer-side presentation adapter only. C++ snapshot remains authoritative; KAUO status unchanged."
+    "simulator_authority": "Viewer-side presentation adapter only. C++ snapshot remains authoritative; KAUO status unchanged.",
+    "static_scenery_lod_policy": "Parked static display instance forces Unreal LOD model 3 (source LOD2); live snapshot-driven modular train remains on automatic LOD selection."
   },
   "imported_lods": {
     "levels": 3,
@@ -58,5 +59,18 @@
       "cart_relative_to_each_cart_pivot": [[0.85, 0.557, 0.2], [0.85, -0.557, 0.2], [-0.85, 0.557, 0.2], [-0.85, -0.557, 0.2]]
     }
   },
-  "review_status": "Eight source-derived static-mesh LOD groups imported successfully with normalized PBR slots and separated source-pivot wheels. The baseline-camera packaged runtime completed 12 live-state views plus warmed Overview; wheel/body alignment is visible. Fixed and warmed FPS gates and the overall airport visual gates still fail. This does not establish Goal 53 acceptance."
+  "static_scenery_mesh": {
+    "asset": "SM_TevyStaticBaggageTrain",
+    "license": "CC0 1.0 Universal (same Tevy source; publisher stated)",
+    "source_geometry": "Complete source tractor, three cargo carts, drawbars, cargo, fittings, and wheel geometry flattened as one collisionless static scenery mesh; live simulator GSE remains the existing articulated snapshot-driven adapter.",
+    "source_lod_triangles": [66398, 18310, 10176],
+    "source_lods": 3,
+    "material_slots": ["body", "red", "beacon", "tyre", "rim", "bolt", "lamp", "screen", "mirror"],
+    "fbx_path": "Intermediate/goal53-static-fbx/TevyStaticBaggageTrain.fbx",
+    "fbx_sha256": "cdab2e7a1898929a7a979740c4ca34b5fe78e48fbdd8d6c00c3934b00a8baf72",
+    "fbx_bytes": 5208716,
+    "unreal_asset": "/Game/Goal53/GSE/SM_TevyStaticBaggageTrain",
+    "placement": "One static equipment bay inside simulator-authored GSE depot; no collision, simulator identity, route, or operational participation."
+  },
+  "review_status": "Static three-LOD display train imported and packaged using existing project PBR assets; live articulated GSE remains snapshot-driven. Latest package captured 12 views. Warmed Overview passed at 46.9-49.4 FPS with zero >500 ms frames; the cold Overview sample was 37.9 FPS, so the fixed-view floor fails. Airport-wide and production-GSE visual gates remain incomplete; no human asset action is required at this point."
 }

@@ -1,0 +1,357 @@
+{
+  "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": true,
+  "package": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366609920,
+      "sha256": "E966C000A0E21A8EE3730441EE64FE4FD558F2DDEE659CC8C3AD2098BAEC7767"
+    },
+    {
+      "path": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "EE99D7DFDDED3EAD52E7FB6CB6E3335ECC14A0EEED129F4B0A395D806ED19A68"
+    },
+    {
+      "path": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 248977792,
+      "sha256": "27704B6B7412A34FD473ADE0613A545E279CD04A9D09A797474480FB1DA09847"
+    },
+    {
+      "path": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 238281,
+      "sha256": "5415A46F178BC8F93668B2DF86B2D6E701E60B72A2A5F4243CF281B07BB8CABE"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-package-20261128.log",
+    "sha256": "DB5000B601B2950E5834A35A7BC64B2E924C13CBF7437DAB8E01DA5026DCF2F8"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 37.9,
+    "reference_fps_max": 52.4,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      46.9,
+      48.9,
+      48.7,
+      49.4
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-airport-overview.png",
+      "image_sha256": "53CBBBCC2A2F387CD022DBA0DB7D294E7918327A3308B267C00A0F3281BFEA56",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-airport-overview.log",
+      "runtime_log_sha256": "D579204376395D713D564EA05B0B91B19678EA8611EB27DAD8A2A5CF903B8DC7",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-apron-operation.png",
+      "image_sha256": "510AA39DBD7BC935ACD31A13A1B3308D7FE62F022E1AC1F0B67594CEF97C923E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-apron-operation.log",
+      "runtime_log_sha256": "D1EEFB69C3771E4966065EDA7374FAE71628A511BAE93AF39D3780FB4CFA04B6",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-active-aircraft-service.png",
+      "image_sha256": "F1130B898713C99E3E9EC8E37F6F20E9E472DF850CC7FD368298CD88C6277B37",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-active-aircraft-service.log",
+      "runtime_log_sha256": "D88F960FEC60DDC024305BBD065D007065F49D927DEB9E02D4051071CCC215EC",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.6,
+        51.2,
+        50.5,
+        51.1,
+        51.4,
+        51.9,
+        52.0,
+        51.9,
+        52.1,
+        52.4,
+        52.2,
+        52.3,
+        52.0,
+        51.9,
+        51.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-taxi-operation.png",
+      "image_sha256": "9CFFE3494039D4C88E8C877FF8D325D5C473AEA125747548F96F92447E725148",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-taxi-operation.log",
+      "runtime_log_sha256": "B3F2AD0CA87F09F657435EC268F30F279131374FCDF4F7B7ABCC37CFBBE03115",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.8,
+        48.9,
+        49.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-runway-environment.png",
+      "image_sha256": "CE93005EB3C0973587D81040ED112977002F9F43BDB543E02701D6449934E107",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-runway-environment.log",
+      "runtime_log_sha256": "00706DA3E6ADF77DD131609E223569688C67813885E115AB0E752259A79AC8B4",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.8,
+        50.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-low-angle-aircraft.png",
+      "image_sha256": "C681523DAD0A64C7F8C987A85F01632FFC621F18B887F54230B97B3EDAEBAA45",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-low-angle-aircraft.log",
+      "runtime_log_sha256": "F4FBF5871AEBB7637D6AEDD3A695E1758238482DDCC6732AC03B5CE32B2678DC",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-gse-focused.png",
+      "image_sha256": "A2CF775741EE95803E184FE4ACEE6D6E889A16C1F19229C26A00C8959D6190FC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-gse-focused.log",
+      "runtime_log_sha256": "DABE0E5FBF651028595D7E7DDCE78EA5D4E3AF9E8066F98B085781146A55C769",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-gse-fuel-truck-active.png",
+      "image_sha256": "94682929277C15126E14B2DFB8497A852649D35F6FA9B958E8B1CF9F47F50781",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "674FBCDF60596D4206058987B3913B82A03632069190A2CECC4DAEB3962A6E48",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-gse-fuel-truck-follow-side.png",
+      "image_sha256": "D78CE05B311757C54BCF0B54795EECD6CF3F315746D610A8924702547B5A60F1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "419A0C4415874F9BB5021CD391E36CF63B8E9ACE1BF94287E1BB645230CD6B57",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-cinematic-hero.png",
+      "image_sha256": "7ADB67D095B6500BDA8D2BEE5044FDB62EBD4B4C9CDD3C0E23FD0819A694F798",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-cinematic-hero.log",
+      "runtime_log_sha256": "B2FE5EF5DDBEA6B69CD93EB74D799273A14570EE834961A8751E3DC768EA5AEF",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-debug-mode-proof.png",
+      "image_sha256": "3F503E24C97B1B47F7F0CF107BEF40255B5CA35E0513EEC495D721069CCF287D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-debug-mode-proof.log",
+      "runtime_log_sha256": "82C288FEEB2DB51447F8AE818BD8756569DCD0EF9DAE3DDB903FE1E6ADE7F372",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+      "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-presentation-mode-proof.png",
+      "image_sha256": "9DBE89A4295E12D7C1A72C7DDF454028E63A8C863F255FB2AD698CF24FA0689E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-presentation-mode-proof.log",
+      "runtime_log_sha256": "A403CC8FBCFC2F431BEAFAEF268E1408A797308D48026661EC8142790871C1F5",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+    "image": "evidence/goal53/after/goal53-tevy-static-train-lod2-20261128-warmed30-airport-overview.png",
+    "image_sha256": "C9BBCF1FF2E9B31A5A5BC5CCCE8437A6E7DB71D0CA41B861D1F5670A838CD8A6",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-warmed30-airport-overview.log",
+    "runtime_log_sha256": "BD86FDC253673E73A2E74FCD3C588800AE213D8C9AE8AA514BAA42ADC33746EE",
+    "audio_disabled_for_capture": true,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      46.9,
+      48.9,
+      48.7,
+      49.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

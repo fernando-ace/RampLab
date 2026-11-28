@@ -54,6 +54,7 @@ items=[
  ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
  ('SM_RampLabFuelServiceTruck','SM_RampLabFuelServiceTruck','/Game/Goal53/GSE'),
  ('TevyBaggageTractor','SM_TevyBaggageTractor','/Game/Goal53/GSE'),
+ ('TevyStaticBaggageTrain','SM_TevyStaticBaggageTrain','/Game/Goal53/GSE'),
  ('TevyBaggageCart1','SM_TevyBaggageCart1','/Game/Goal53/GSE'),
  ('TevyBaggageCart2','SM_TevyBaggageCart2','/Game/Goal53/GSE'),
  ('TevyBaggageCart3','SM_TevyBaggageCart3','/Game/Goal53/GSE'),
@@ -83,7 +84,7 @@ for source_name,asset_name,dest in items:
   source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
  has_source_lods=is_original_gse and lod_source.is_file() or source_name in {
   'regional-turboprop-airliner','TwinTurbopropCommuter','RegionalJetAirliner','MidsizeBusinessJet',
-  'TevyBaggageTractor','TevyBaggageCart1','TevyBaggageCart2','TevyBaggageCart3',
+  'TevyBaggageTractor','TevyStaticBaggageTrain','TevyBaggageCart1','TevyBaggageCart2','TevyBaggageCart3',
   'TevyTractorWheelLeft','TevyTractorWheelRight','TevyCartWheelLeft','TevyCartWheelRight'}
  if not source.is_file(): raise FileNotFoundError(str(source))
  options=unreal.FbxImportUI()
@@ -96,10 +97,9 @@ for source_name,asset_name,dest in items:
  mesh_data.set_editor_property('combine_meshes',True)
  mesh_data.set_editor_property('auto_generate_collision',False)
  mesh_data.set_editor_property('generate_lightmap_u_vs',True)
- if source_name=='SM_RampLabFuelServiceTruck':
-  # The authored mesh has clean triangle geometry and UVs. Use Unreal's
-  # built-in tangent generator for this multi-LOD tanker because MikkTSpace
-  # still reports isolated zero-binormal vertices after LOD decimation.
+ if source_name in ('SM_RampLabFuelServiceTruck','TevyStaticBaggageTrain'):
+  # The source and merged LODs contain clean UVs. Use Unreal's built-in
+  # tangent generator where MikkTSpace reports isolated zero binormals.
   mesh_data.set_editor_property('normal_import_method',unreal.FBXNormalImportMethod.FBXNIM_COMPUTE_NORMALS)
   mesh_data.set_editor_property('normal_generation_method',unreal.FBXNormalGenerationMethod.BUILT_IN)
  if has_source_lods:
@@ -178,6 +178,29 @@ for source_name,asset_name,dest in items:
   mesh.set_editor_property('static_materials',slots)
   unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
   unreal.log('GOAL53_TEVY_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
+ elif source_name=='TevyStaticBaggageTrain':
+  # Reuse the already imported project PBR graphs. This keeps a repeated
+  # static-train import idempotent and avoids reimporting shared Tevy textures.
+  material_map={
+   'body':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyBody'),
+   'tyre':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyTyre'),
+   'red':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel'),
+   'beacon':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels'),
+   'lamp':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_led_lens'),
+   'screen':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass'),
+   'mirror':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+   'rim':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy'),
+   'bolt':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+  }
+  slots=list(mesh.get_editor_property('static_materials'))
+  for slot in slots:
+   key=str(slot.get_editor_property('material_slot_name')).lower().split('_')[-1]
+   selected=material_map.get(key,material_map['body'])
+   if not selected: raise RuntimeError('Missing project PBR material for Tevy static train slot '+key)
+   slot.set_editor_property('material_interface',selected)
+  mesh.set_editor_property('static_materials',slots)
+  unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
+  unreal.log('GOAL53_TEVY_STATIC_TRAIN_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
  elif source_name.startswith(('TevyBaggageCart','TevyCartWheel')):
   material_map={
    'body':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyBody'),

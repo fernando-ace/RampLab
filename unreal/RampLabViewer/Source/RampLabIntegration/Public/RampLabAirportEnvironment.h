@@ -91,6 +91,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> Gpl2CateringTruckMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> Gpl2BaggageCartTrainMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTractorMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyStaticBaggageTrainMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTractorVariant1Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTractorVariant2Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RampLabBaggageTractorVariant3Mesh;

@@ -219,6 +219,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractor(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
     RampLabBaggageTractorMesh = RampLabBaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyStaticBaggageTrain(
+        TEXT("/Game/Goal53/GSE/SM_TevyStaticBaggageTrain.SM_TevyStaticBaggageTrain"));
+    TevyStaticBaggageTrainMesh = TevyStaticBaggageTrain.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant1(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
     RampLabBaggageTractorVariant1Mesh = RampLabBaggageTractorVariant1.Object;
@@ -1510,19 +1513,36 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             TrainHalfSpan / 3.0, TrainHalfSpan};
                         auto AddParkedBaggageTrain = [&](double OffsetX, double TractorY) {
                             const airside::Point2d TractorPosition{Center.X + OffsetX, TractorY};
-                            UStaticMesh* TractorMesh = TractorVariants[TrailerTrainIndex % UE_ARRAY_COUNT(TractorVariants)];
-                            if (TractorMesh == nullptr) TractorMesh = RampLabBaggageTractorMesh;
-                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), TractorMesh,
-                                ToLocal(TractorPosition, GroundedZ(TractorMesh)),
-                                FVector::OneVector, -90.0f);
-                            for (int32 Cart = 0; Cart < 3; ++Cart) {
-                                UStaticMesh* TrailerMesh = TrailerVariants[(Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)];
-                                if (TrailerMesh == nullptr) TrailerMesh = RampLabBaggageTrailerMesh;
-                                AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTrailer_V%d"),
-                                        (Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)), TrailerMesh,
-                                    ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.25 + Cart * 4.0},
-                                        GroundedZ(TrailerMesh)),
+                            if (TrailerTrainIndex == 0 && TevyStaticBaggageTrainMesh != nullptr) {
+                                // Source-authored CC0 tractor, three carts, loaded cargo and
+                                // individual wheel geometry, flattened only for this parked
+                                // scenery instance. The operational train remains articulated
+                                // and snapshot-driven in the viewer adapter.
+                                AddStaticAsset(TEXT("DemoTevyStaticBaggageTrain"), TevyStaticBaggageTrainMesh,
+                                    ToLocal(TractorPosition, GroundedZ(TevyStaticBaggageTrainMesh)),
                                     FVector::OneVector, -90.0f);
+                                // The parked display is scenery, so pin it to the
+                                // source LOD2. The live snapshot-driven train keeps
+                                // its independent automatic LOD selection.
+                                if (StaticGeometry.Num() > 0) {
+                                    if (auto* StaticTrainComponent = Cast<UStaticMeshComponent>(StaticGeometry.Last()))
+                                        StaticTrainComponent->SetForcedLodModel(3);
+                                }
+                            } else {
+                                UStaticMesh* TractorMesh = TractorVariants[TrailerTrainIndex % UE_ARRAY_COUNT(TractorVariants)];
+                                if (TractorMesh == nullptr) TractorMesh = RampLabBaggageTractorMesh;
+                                AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), TractorMesh,
+                                    ToLocal(TractorPosition, GroundedZ(TractorMesh)),
+                                    FVector::OneVector, -90.0f);
+                                for (int32 Cart = 0; Cart < 3; ++Cart) {
+                                    UStaticMesh* TrailerMesh = TrailerVariants[(Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)];
+                                    if (TrailerMesh == nullptr) TrailerMesh = RampLabBaggageTrailerMesh;
+                                    AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTrailer_V%d"),
+                                            (Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)), TrailerMesh,
+                                        ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.25 + Cart * 4.0},
+                                            GroundedZ(TrailerMesh)),
+                                        FVector::OneVector, -90.0f);
+                                }
                             }
                             const double BayHalfWidth = 2.75;
                             const double BayStartY = TractorPosition.y_m - 2.5;
