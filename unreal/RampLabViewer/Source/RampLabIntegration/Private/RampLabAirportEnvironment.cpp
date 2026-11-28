@@ -11,6 +11,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "ProceduralMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -790,9 +791,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     FLinearColor(0.055f, 0.18f, 0.060f), FLinearColor(0.068f, 0.22f, 0.074f),
                     FLinearColor(0.078f, 0.25f, 0.086f)};
                 const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
-                UInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
+                UHierarchicalInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
                 for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
-                    TreeInstances[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                    TreeInstances[Variant] = NewObject<UHierarchicalInstancedStaticMeshComponent>(
                         this, *FString::Printf(TEXT("DemoBroadleafTrees_%d"), Variant));
                     TreeInstances[Variant]->SetupAttachment(SceneRoot);
                     TreeInstances[Variant]->SetStaticMesh(BroadleafTreeMesh);
@@ -813,7 +814,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
                             FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
                     }
-                    TreeInstances[Variant]->RegisterComponent();
                     StaticGeometry.Add(TreeInstances[Variant]);
                 }
                 int32 TreeCount = 0;
@@ -924,6 +924,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         TEXT("GOAL53_CC0_CAMPUS_TREE_GROVES grove_count=%d target_instances=%d bounds_m=(%.1f,%.1f)-(%.1f,%.1f) collision=false simulator_entity=false"),
                         UE_ARRAY_COUNT(CampusGroves), UE_ARRAY_COUNT(CampusGroves) * TreesPerCampusGrove,
                         CampusMinX, CampusMinY, CampusMaxX, CampusMaxY);
+                }
+                // Populate all static instances before registering each HISM so
+                // Unreal builds one spatial cluster tree per material variant.
+                for (UHierarchicalInstancedStaticMeshComponent* Trees : TreeInstances) {
+                    Trees->RegisterComponent();
                 }
 
                 // A small landside lot extends from the simulator-derived
@@ -2067,7 +2072,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 for (const FAirportBoxInstanceBatch& Batch : BoxInstanceBatches) {
                     if (Batch.Component != nullptr) BoxInstanceCount += Batch.Component->GetInstanceCount();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instance_component=HISM tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
