@@ -57,6 +57,10 @@ items=[
  ('TevyBaggageCart1','SM_TevyBaggageCart1','/Game/Goal53/GSE'),
  ('TevyBaggageCart2','SM_TevyBaggageCart2','/Game/Goal53/GSE'),
  ('TevyBaggageCart3','SM_TevyBaggageCart3','/Game/Goal53/GSE'),
+ ('TevyTractorWheelLeft','SM_TevyTractorWheelLeft','/Game/Goal53/GSE'),
+ ('TevyTractorWheelRight','SM_TevyTractorWheelRight','/Game/Goal53/GSE'),
+ ('TevyCartWheelLeft','SM_TevyCartWheelLeft','/Game/Goal53/GSE'),
+ ('TevyCartWheelRight','SM_TevyCartWheelRight','/Game/Goal53/GSE'),
  ('gse-depot-canopy','SM_RampLabGseDepotCanopy','/Game/Goal53/Environment'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()
@@ -79,13 +83,14 @@ for source_name,asset_name,dest in items:
   source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
  has_source_lods=is_original_gse and lod_source.is_file() or source_name in {
   'regional-turboprop-airliner','TwinTurbopropCommuter','RegionalJetAirliner','MidsizeBusinessJet',
-  'TevyBaggageTractor','TevyBaggageCart1','TevyBaggageCart2','TevyBaggageCart3'}
+  'TevyBaggageTractor','TevyBaggageCart1','TevyBaggageCart2','TevyBaggageCart3',
+  'TevyTractorWheelLeft','TevyTractorWheelRight','TevyCartWheelLeft','TevyCartWheelRight'}
  if not source.is_file(): raise FileNotFoundError(str(source))
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
  options.set_editor_property('import_as_skeletal',False)
- options.set_editor_property('import_materials',not source_name.startswith('TevyBaggage'))
- options.set_editor_property('import_textures',not source_name.startswith('TevyBaggage'))
+ options.set_editor_property('import_materials',not source_name.startswith('Tevy'))
+ options.set_editor_property('import_textures',not source_name.startswith('Tevy'))
  options.set_editor_property('mesh_type_to_import',unreal.FBXImportType.FBXIT_STATIC_MESH)
  mesh_data=options.get_editor_property('static_mesh_import_data')
  mesh_data.set_editor_property('combine_meshes',True)
@@ -172,7 +177,7 @@ for source_name,asset_name,dest in items:
   mesh.set_editor_property('static_materials',slots)
   unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
   unreal.log('GOAL53_TEVY_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
- elif source_name.startswith('TevyBaggageCart'):
+ elif source_name.startswith(('TevyBaggageCart','TevyCartWheel')):
   material_map={
    'body':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyBody'),
    'tyre':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyTyre'),
@@ -190,6 +195,21 @@ for source_name,asset_name,dest in items:
   mesh.set_editor_property('static_materials',slots)
   unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
   unreal.log('GOAL53_TEVY_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
+ elif source_name.startswith('TevyTractorWheel'):
+  material_map={
+   'tyre':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyTyre'),
+   'rim':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy'),
+   'bolt':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+  }
+  slots=list(mesh.get_editor_property('static_materials'))
+  for slot in slots:
+   key=str(slot.get_editor_property('material_slot_name')).lower().split('_')[-1]
+   selected=material_map.get(key)
+   if not selected: raise RuntimeError('Missing project PBR material for Tevy tractor wheel slot '+key)
+   slot.set_editor_property('material_interface',selected)
+  mesh.set_editor_property('static_materials',slots)
+  unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
+  unreal.log('GOAL53_TEVY_WHEEL_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
  if is_original_gse:
   # FBX replace imports can create fresh source materials and detach the
   # project-owned PBR instances. Rebind by the stable authored slot identity.

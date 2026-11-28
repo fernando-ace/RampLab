@@ -19,7 +19,7 @@ SOURCES = [
     ASSET_DIR / "Intermediate" / "baggage-tractor-train-lod1-textured-blender.glb",
     ASSET_DIR / "Intermediate" / "baggage-tractor-train-lod2-textured-blender.glb",
 ]
-TRACTOR_PARTS = {"body", "fittings", "wheel_FL_mesh", "wheel_FR_mesh", "wheel_RL_mesh", "wheel_RR_mesh"}
+TRACTOR_PARTS = {"body", "fittings"}
 
 
 def read_glb_triangle_count(path: Path) -> int:
@@ -87,6 +87,7 @@ def export_lod_group(asset_name: str, output: Path):
             names = {
                 obj.name for obj in objects
                 if obj.name.startswith(prefix)
+                and "wheel_" not in obj.name
                 and (obj.name.endswith("_mesh") or obj.name.endswith("_fittings"))
             }
             names.add(f"drawbar_{index}_mesh")
@@ -164,3 +165,69 @@ for name in (
     "TevyBaggageCart3",
 ):
     export_lod_group(name, OUT / f"{name}.fbx")
+
+
+def export_wheel_lod_group(asset_name: str, source_names: list[str], output: Path):
+    """Export a wheel mesh around its source-authored axle pivot for visual roll."""
+    clear_scene()
+    group = bpy.data.objects.new(asset_name, None)
+    group.empty_display_type = "PLAIN_AXES"
+    group["fbx_type"] = "LodGroup"
+    bpy.context.collection.objects.link(group)
+    levels = []
+    for lod, source_path in enumerate(SOURCES):
+        bpy.ops.import_scene.gltf(filepath=str(source_path))
+        by_name = {obj.name: obj for obj in bpy.context.scene.objects if obj.type == "MESH"}
+        source = by_name.get(source_names[lod])
+        if source is None or source.parent is None:
+            raise RuntimeError(f"LOD{lod} is missing wheel mesh/pivot {source_names[lod]}")
+        wheel = join_part(f"{asset_name}_LOD{lod}", [source], source.parent.matrix_world.translation.copy())
+        material_remap = {}
+        for slot_index, material in enumerate(list(wheel.data.materials)):
+            if material is None:
+                continue
+            canonical = re.sub(r"\.\d+$", "", material.name)
+            shared = bpy.data.materials.get(canonical)
+            if shared is None:
+                material.name = canonical
+                shared = material
+            wheel.data.materials[slot_index] = shared
+            material_remap[material.name] = canonical
+        wheel.parent = group
+        wheel.matrix_parent_inverse = Matrix.Identity(4)
+        wheel.location = (0, 0, 0)
+        wheel.rotation_euler = (0, 0, 0)
+        wheel.scale = (1, 1, 1)
+        levels.append(wheel)
+        keep = {group, wheel}
+        for obj in list(bpy.context.scene.objects):
+            if obj not in keep and obj not in levels:
+                bpy.data.objects.remove(obj, do_unlink=True)
+        print("GOAL53_TEVY_WHEEL_LOD", json.dumps({
+            "asset": asset_name,
+            "lod": lod,
+            "part_triangles": sum(len(poly.vertices) - 2 for poly in wheel.data.polygons),
+            "materials": [m.name for m in wheel.data.materials],
+            "material_remap": material_remap,
+        }))
+    bpy.ops.object.select_all(action="DESELECT")
+    group.select_set(True)
+    for wheel in levels:
+        wheel.select_set(True)
+    bpy.context.view_layer.objects.active = group
+    bpy.ops.export_scene.fbx(
+        filepath=str(output), use_selection=True, object_types={"MESH", "EMPTY"},
+        apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z",
+        axis_up="Y", mesh_smooth_type="FACE", use_tspace=True,
+        add_leaf_bones=False, path_mode="COPY", embed_textures=False)
+    print("GOAL53_TEVY_WHEEL_GROUP", json.dumps({
+        "asset": asset_name, "path": str(output), "lod_count": len(levels), "bytes": output.stat().st_size}))
+
+
+for asset_name, source_names in (
+    ("TevyTractorWheelLeft", ["wheel_FL_mesh"] * 3),
+    ("TevyTractorWheelRight", ["wheel_FR_mesh"] * 3),
+    ("TevyCartWheelLeft", [f"cart_1_wheel_FL_mesh"] * 3),
+    ("TevyCartWheelRight", [f"cart_1_wheel_FR_mesh"] * 3),
+):
+    export_wheel_lod_group(asset_name, source_names, OUT / f"{asset_name}.fbx")

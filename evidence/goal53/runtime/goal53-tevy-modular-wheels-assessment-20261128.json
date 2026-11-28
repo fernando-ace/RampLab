@@ -1,0 +1,60 @@
+{
+  "goal": 53,
+  "status": "INCOMPLETE",
+  "human_asset_action_required": false,
+  "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+  "working_tree_build": true,
+  "zero_spend": true,
+  "simulator_authority": "C++ deterministic simulator snapshots remain authoritative; Unreal wheel motion is presentation-only",
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_for_unreal": "Project-local CesiumForUnreal 2.29.1; package built without account interaction",
+  "asset_subgates": {
+    "source_license": "CC0 1.0 Universal as stated by publisher",
+    "body_and_wheel_static_meshes_imported": 8,
+    "lods_per_mesh": 3,
+    "source_wheel_pivots_preserved": true,
+    "wheel_roll_derived_from_snapshot_path_distance": true,
+    "wheels_grouped_in_four_instanced_mesh_components_per_train": true
+  },
+  "runtime_evidence": {
+    "package": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer.exe",
+    "build_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-package-20261128.log",
+    "capture_index": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-full-capture-index-20261128.json",
+    "baseline_overview_camera_used_during_build": true,
+    "source_restored_after_build_sha256": "F61837E083C29BCD54DD5CE75AD1BD72BD7BC2688AFCA6A0992D8E7CF2244F4F",
+    "reference_views_required": 12,
+    "reference_views_captured": 12,
+    "all_views_1920x1200_and_live_state": true,
+    "warmed_overview_fps_samples": [38.7, 42.8, 43.2, 42.6],
+    "frames_over_500ms": 0,
+    "visual_review": {
+      "gse_wheels_fit_tractor_and_three_carts": true,
+      "airport_overview_still_sparse": true,
+      "overall_visual_acceptance": "FAIL"
+    }
+  },
+  "performance_gate": {
+    "required_fps": 45.0,
+    "reference_fps_min": 27.5,
+    "reference_fps_max": 44.7,
+    "reference_pass": false,
+    "warmed_overview_fps_min": 38.7,
+    "warmed_overview_fps_max": 43.2,
+    "warmed_overview_pass": false,
+    "frame_over_500ms_cap": 0,
+    "frame_stall_pass": true
+  },
+  "simulator_regression": {
+    "ctest_configuration": "Release",
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/simulator-ctest-tevy-modular-wheels-2026-11-28.log"
+  },
+  "screenshots": {
+    "airport_overview": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-airport-overview.png",
+    "gse_focused": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-gse-focused.png",
+    "active_aircraft_service": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-active-aircraft-service.png"
+  },
+  "overall_visual_acceptance": "FAIL",
+  "completion_eligible": false
+}

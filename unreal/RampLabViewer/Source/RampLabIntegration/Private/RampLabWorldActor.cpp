@@ -188,6 +188,18 @@ ARampLabWorldActor::ARampLabWorldActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart3(
         TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart3.SM_TevyBaggageCart3"));
     TevyBaggageCart3Mesh = TevyCart3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractorWheelLeft(
+        TEXT("/Game/Goal53/GSE/SM_TevyTractorWheelLeft.SM_TevyTractorWheelLeft"));
+    TevyTractorWheelLeftMesh = TevyTractorWheelLeft.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractorWheelRight(
+        TEXT("/Game/Goal53/GSE/SM_TevyTractorWheelRight.SM_TevyTractorWheelRight"));
+    TevyTractorWheelRightMesh = TevyTractorWheelRight.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCartWheelLeft(
+        TEXT("/Game/Goal53/GSE/SM_TevyCartWheelLeft.SM_TevyCartWheelLeft"));
+    TevyCartWheelLeftMesh = TevyCartWheelLeft.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCartWheelRight(
+        TEXT("/Game/Goal53/GSE/SM_TevyCartWheelRight.SM_TevyCartWheelRight"));
+    TevyCartWheelRightMesh = TevyCartWheelRight.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -661,6 +673,38 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             }
             VehicleCartActors.Add(Vehicle.id.value(), MoveTemp(Carts));
         }
+        if (bTevyBaggage && TevyTractorWheelLeftMesh != nullptr
+            && TevyTractorWheelRightMesh != nullptr && TevyCartWheelLeftMesh != nullptr
+            && TevyCartWheelRightMesh != nullptr) {
+            TArray<UInstancedStaticMeshComponent*> Wheels;
+            UStaticMesh* WheelMeshes[] = {TevyTractorWheelLeftMesh.Get(),
+                TevyTractorWheelRightMesh.Get(), TevyCartWheelLeftMesh.Get(), TevyCartWheelRightMesh.Get()};
+            const TCHAR* WheelNames[] = {TEXT("TractorLeft"), TEXT("TractorRight"), TEXT("CartLeft"), TEXT("CartRight")};
+            for (int32 Group = 0; Group < UE_ARRAY_COUNT(WheelMeshes); ++Group) {
+                auto* Component = NewObject<UInstancedStaticMeshComponent>(this,
+                    *FString::Printf(TEXT("Tevy%sWheels_%u_G%u"), WheelNames[Group], Vehicle.id.value(), TopologyGeneration));
+                Component->SetupAttachment(SceneRoot);
+                Component->SetMobility(EComponentMobility::Movable);
+                Component->SetStaticMesh(WheelMeshes[Group]);
+                Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Component->SetHiddenInGame(true);
+                Component->RegisterComponent();
+                Wheels.Add(Component);
+            }
+            for (int32 WheelIndex = 0; WheelIndex < 2; ++WheelIndex) {
+                Wheels[0]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                Wheels[1]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+            }
+            if (const TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
+                for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
+                    for (int32 WheelIndex = 0; WheelIndex < 2; ++WheelIndex) {
+                        Wheels[2]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                        Wheels[3]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                    }
+                }
+            }
+            VehicleWheelComponents.Add(Vehicle.id.value(), MoveTemp(Wheels));
+        }
         VehicleActors.Add(Vehicle.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("VehicleLabel"), Vehicle.id.value());
@@ -693,6 +737,7 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleAccessoryActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : VehicleCartActors) for (auto& Cart : Pair.Value) if (Cart) Cart->Destroy();
+    for (auto& Pair : VehicleWheelComponents) for (auto& Wheel : Pair.Value) if (Wheel) Wheel->DestroyComponent();
     for (auto& Pair : VehicleServiceHoseActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : FleetVehicleLabels) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : FleetVehicleActors) if (Pair.Value) Pair.Value->Destroy();
@@ -712,8 +757,13 @@ void ARampLabWorldActor::ClearTopology()
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
     VehicleCartActors.Empty();
+    VehicleWheelComponents.Empty();
     BaggageVehicleTrails.Empty();
     BaggageVehicleArticulationLogSeconds.Empty();
+    BaggageVehiclePreviousRenderedPositions.Empty();
+    BaggageVehicleWheelRollDegrees.Empty();
+    BaggageCartPreviousRenderedPositions.Empty();
+    BaggageCartWheelRollDegrees.Empty();
     VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
@@ -736,6 +786,8 @@ void ARampLabWorldActor::BuildAutonomyTopology(const airside::autonomy::Autonomy
     for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->SetHiddenInGame(true);
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
+    for (auto& Pair : VehicleWheelComponents) for (auto& Wheel : Pair.Value)
+        if (Wheel) Wheel->SetHiddenInGame(true);
     for (auto& Pair : AircraftLabels) if (Pair.Value) Pair.Value->SetVisibility(false);
     for (auto& Pair : VehicleLabels) if (Pair.Value) Pair.Value->SetVisibility(false);
     AutonomyVehicleActor = CreateMirrorActor(TEXT("AutonomyTug"), 900001, CubeMesh);
@@ -1062,8 +1114,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 || CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor_Variant1")));
         const bool bTevyVehicle = CurrentVehicleMesh != nullptr
             && CurrentVehicleMesh->GetPathName().Contains(TEXT("SM_TevyBaggageTractor"));
-        const float VehicleGroundOffsetCm = (bOriginalRampLabTractor || bTevyVehicle)
-            ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
+        const float VehicleGroundOffsetCm = bTevyVehicle
+            ? 4.0f : bOriginalRampLabTractor
+                ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
             : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
         const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
@@ -1073,6 +1126,38 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         if (TargetYaw) {
             Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), DeltaSeconds, 5.0f);
             Actor->SetActorRotation(Smooth);
+        }
+        if (bTevyVehicle) {
+            float& RollDegrees = BaggageVehicleWheelRollDegrees.FindOrAdd(Vehicle.id.value());
+            if (const FVector* Previous = BaggageVehiclePreviousRenderedPositions.Find(Vehicle.id.value())) {
+                const float TravelCm = FVector::Dist2D(*Previous, RenderPosition);
+                if (TravelCm <= 2500.0f)
+                    RollDegrees -= TravelCm / 31.2f * (180.0f / PI);
+            }
+            BaggageVehiclePreviousRenderedPositions.Add(Vehicle.id.value(), RenderPosition);
+            const FQuat VehicleYaw = Smooth.Quaternion();
+            const auto SetRollingWheel = [](UInstancedStaticMeshComponent* Wheels, int32 InstanceIndex,
+                    const FQuat& BaseRotation, const FVector& Origin, const FVector& LocalOffset, float Degrees) {
+                if (Wheels == nullptr) return;
+                const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
+                const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
+                Wheels->UpdateInstanceTransform(InstanceIndex,
+                    FTransform(BaseRotation * Spin, Location, FVector::OneVector), true, false, true);
+            };
+            if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
+                const FVector TractorOffsets[] = {
+                    FVector(100.0f, 60.0f, 30.0f), FVector(100.0f, -60.0f, 30.0f),
+                    FVector(-78.0f, 60.0f, 30.0f), FVector(-78.0f, -60.0f, 30.0f)};
+                const int32 GroupOffsets[2][2] = {{0, 2}, {1, 3}};
+                for (int32 Group = 0; Group < 2; ++Group) {
+                    if (!Wheels->IsValidIndex(Group) || !(*Wheels)[Group]) continue;
+                    for (int32 Axle = 0; Axle < 2; ++Axle)
+                        SetRollingWheel((*Wheels)[Group], Axle, VehicleYaw, RenderPosition,
+                            TractorOffsets[GroupOffsets[Group][Axle]], RollDegrees);
+                    (*Wheels)[Group]->SetHiddenInGame(false);
+                    (*Wheels)[Group]->MarkRenderStateDirty();
+                }
+            }
         }
         if (TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
             // These are mesh-local drawbar and receiver attachment points from
@@ -1110,6 +1195,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             }
             while (Trail.Num() > 2 && FVector::Dist2D(Trail[0], Trail.Last()) > 1400.0f)
                 Trail.RemoveAt(0, 1, EAllowShrinking::No);
+            TArray<FVector>& PreviousCartPositions = BaggageCartPreviousRenderedPositions.FindOrAdd(Vehicle.id.value());
+            TArray<float>& CartRollDegrees = BaggageCartWheelRollDegrees.FindOrAdd(Vehicle.id.value());
+            if (PreviousCartPositions.Num() != Carts->Num()) {
+                PreviousCartPositions.Init(FVector::ZeroVector, Carts->Num());
+                CartRollDegrees.Init(0.0f, Carts->Num());
+            }
             for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
@@ -1136,9 +1227,44 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                     }
                 }
                 const UStaticMesh* CartMesh = Cart->GetStaticMeshComponent()->GetStaticMesh();
-                CartPathPosition.Z += (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
+                CartPathPosition.Z += bTevyVehicle ? 4.0f
+                    : (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
                 Cart->SetActorLocation(CartPathPosition);
                 Cart->SetActorRotation(FRotator(0.0f, CartPathYaw, 0.0f));
+                if (bTevyVehicle) {
+                    const float TravelCm = PreviousCartPositions[CartIndex].IsNearlyZero()
+                        ? 0.0f : FVector::Dist2D(PreviousCartPositions[CartIndex], CartPathPosition);
+                    if (TravelCm <= 2500.0f)
+                        CartRollDegrees[CartIndex] -= TravelCm / 20.6f * (180.0f / PI);
+                    PreviousCartPositions[CartIndex] = CartPathPosition;
+                    if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
+                        const auto SetRollingCartWheel = [](UInstancedStaticMeshComponent* WheelGroup,
+                                int32 InstanceIndex, const FQuat& BaseRotation, const FVector& Origin,
+                                const FVector& LocalOffset, float Degrees) {
+                            if (WheelGroup == nullptr) return;
+                            const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
+                            const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
+                            WheelGroup->UpdateInstanceTransform(InstanceIndex,
+                                FTransform(BaseRotation * Spin, Location, FVector::OneVector), true, false, true);
+                        };
+                        const FVector CartOffsets[] = {
+                            FVector(85.0f, 55.7f, 20.0f), FVector(85.0f, -55.7f, 20.0f),
+                            FVector(-85.0f, 55.7f, 20.0f), FVector(-85.0f, -55.7f, 20.0f)};
+                        const FQuat CartYaw = FRotator(0.0f, CartPathYaw, 0.0f).Quaternion();
+                        for (int32 Group = 0; Group < 2; ++Group) {
+                            const int32 ComponentIndex = Group + 2;
+                            if (!Wheels->IsValidIndex(ComponentIndex) || !(*Wheels)[ComponentIndex]) continue;
+                            const int32 Side = Group == 0 ? 0 : 1;
+                            const int32 InstanceOffset = CartIndex * 2;
+                            SetRollingCartWheel((*Wheels)[ComponentIndex], InstanceOffset, CartYaw,
+                                CartPathPosition, CartOffsets[Side], CartRollDegrees[CartIndex]);
+                            SetRollingCartWheel((*Wheels)[ComponentIndex], InstanceOffset + 1, CartYaw,
+                                CartPathPosition, CartOffsets[Side + 2], CartRollDegrees[CartIndex]);
+                            (*Wheels)[ComponentIndex]->SetHiddenInGame(false);
+                            (*Wheels)[ComponentIndex]->MarkRenderStateDirty();
+                        }
+                    }
+                }
             }
         }
         if (Detail != nullptr) {

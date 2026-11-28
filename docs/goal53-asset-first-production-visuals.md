@@ -1,6 +1,27 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged-runtime review is indexed at `evidence/goal53/runtime/goal53-tevy-gse-lods-full-capture-index-20261128.json` and assessed below. All 12 unchanged 1920×1200 views contain live simulator state. This iteration imports three publisher-provided static-mesh LODs for the CC0 Tevy tractor and carts, with normalized material slots. Reference FPS is 29.8–41.8 and warmed Overview is 39.2–41.7, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. A same-session LOD0 control Overview measured 36.3 FPS, so the new package did not isolate the cause of the current FPS shortfall. The airport-wide composition, production GSE portfolio, aircraft detail, and three-view portfolio still fail the unchanged visual bar. Release CTest remains 232/232 from the preceding viewer-only iteration. CesiumForUnreal and the FBX static-mesh conversion path are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest valid baseline-camera runtime evidence is indexed at `evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. The CC0 Tevy tractor and carts now import with separate three-LOD body and axle-pivot wheel meshes; the viewer groups wheels into four instanced components and derives roll from the simulator-snapshot path. Reference FPS is 27.5–44.7 and warmed Overview is 38.7–43.2, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct packaged Overview and GSE review confirms the existing airport-wide sparsity remains a visual-gate failure. Release CTest passed 232/232. CesiumForUnreal and the FBX static-mesh conversion path remain locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+
+### Continuation — CC0 source-authored wheel pivots and snapshot-derived roll — 2026-11-28
+
+I separated the Tevy source's four tractor and twelve cart wheels from the joined body meshes. The reproducible Blender exporter writes four wheel static-mesh LOD groups around the source-authored axle origins; Unreal imported all eight body/wheel assets with three LODs and the source PBR material slots. Wheel radii read back as 31.2 cm on the tractor and 20.6 cm on the carts. The source-derived axle offsets are recorded in `tools/goal53/assets/tevy-baggage-tractor/README.md`.
+
+The viewer now uses four movable instanced mesh groups per baggage train (tractor left/right and cart left/right). It places the wheel instances at their source-derived pivots and calculates angular roll from the distance traveled by the existing smoothed, simulator-snapshot-driven tractor and cart transforms. Cart positions, yaw, and coupling remain driven by the existing snapshot/path adapter; no simulator authority, operational decision, safety check, scenario, camera definition, or KAUO status changed.
+
+The Cesium-enabled Win64 package was built through the guarded camera-preserving helper; it applied the accepted baseline Overview framing during the build and restored the source SHA-256 afterward. The packaged fixed suite captured 12/12 live-state views at 1920×1200 plus warmed Overview. The GSE-focused image confirms the separated wheel assemblies align with the tractor and all three carts. The accepted Overview remains sparse and the overall visual gate still fails. Reference FPS was 27.5–44.7 and warmed Overview was 38.7, 42.8, 43.2, and 42.6 FPS, both below the unchanged ≥45 requirement. No sampled frame exceeded 500 ms. Release CTest passed 232/232 using the Release configuration. Full assessment: `evidence/goal53/runtime/goal53-tevy-modular-wheels-assessment-20261128.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Public CC0 source, documented hashes and reproducible body/wheel LOD export | PASS as an asset subgate | Tevy README/provenance; Blender export log |
+| Separate pivot-centered tractor/cart wheels, imported PBR slots and three LODs | PASS as an import subgate | Unreal import log; `SM_Tevy*Wheel*.uasset` assets |
+| Packaged snapshot-driven train; wheel roll derived from rendered snapshot-path distance | PASS as an integration subgate | `RampLabWorldActor.cpp`; active service and turn-articulation runtime logs |
+| Cesium-enabled package; 12 unchanged live 1920×1200 views | PASS for evidence acquisition | package log; full capture index |
+| Fixed FPS ≥45; warmed Overview FPS ≥45 | FAIL / FAIL | fixed 27.5–44.7; warmed 38.7–43.2 |
+| Sampled frames over 500 ms | PASS | zero in fixed and warmed captures |
+| Release simulator regression suite | PASS | `evidence/goal53/simulator-ctest-tevy-modular-wheels-2026-11-28.log`; 232/232 |
+| Airport-wide density, aircraft/airport portfolio and full visual acceptance | FAIL | accepted-camera Overview and GSE-focused screenshots |
+| Simulator authority, safety, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-only adapter; no simulator/scenario changes |
+| Goal 53 complete / human asset action required | NO / NO | original visual and FPS gates remain unmet; autonomous work continues |
 
 ### Continuation — CC0 Tevy baggage-train import and packaged evaluation — 2026-11-28
 

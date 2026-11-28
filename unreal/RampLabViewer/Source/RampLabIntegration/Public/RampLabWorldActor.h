@@ -74,6 +74,10 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart1Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart2Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart3Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyTractorWheelLeftMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyTractorWheelRightMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyCartWheelLeftMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyCartWheelRightMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadOpenMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadClosedMaterial;
@@ -114,8 +118,13 @@ private:
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleDetailActors;
     TMap<uint32, TArray<AStaticMeshActor*>> VehicleAccessoryActors;
     TMap<uint32, TArray<AStaticMeshActor*>> VehicleCartActors;
+    TMap<uint32, TArray<UInstancedStaticMeshComponent*>> VehicleWheelComponents;
     TMap<uint32, TArray<FVector>> BaggageVehicleTrails;
     TMap<uint32, double> BaggageVehicleArticulationLogSeconds;
+    TMap<uint32, FVector> BaggageVehiclePreviousRenderedPositions;
+    TMap<uint32, float> BaggageVehicleWheelRollDegrees;
+    TMap<uint32, TArray<FVector>> BaggageCartPreviousRenderedPositions;
+    TMap<uint32, TArray<float>> BaggageCartWheelRollDegrees;
     TMap<uint32, TArray<AStaticMeshActor*>> VehicleServiceHoseActors;
     UPROPERTY() TMap<uint32, TObjectPtr<UTextRenderComponent>> GateLabels;
     UPROPERTY() TMap<uint32, TObjectPtr<UTextRenderComponent>> AircraftLabels;

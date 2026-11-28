@@ -25,19 +25,38 @@
     "tyre_color.png": "2ee0496d09eaa63c491a987d21950f06e317aedf6dac1b5e4a5e98ac632573ce"
   },
   "conversion": {
-    "source_route": "meshopt + quantization decode, Basis KTX2 conversion, Blender 5.2.3 named-part extraction into four static FBX LODGroups with pivot-baked geometry and normalized material identities, Unreal 5.8.3 native FBX static-mesh LOD import",
+    "source_route": "meshopt + quantization decode, Basis KTX2 conversion, Blender 5.2.3 named-part extraction into four body and four centered-wheel static FBX LODGroups with normalized material identities, Unreal 5.8.3 native FBX static-mesh LOD import",
     "materials": "Project-owned Unreal PBR materials bind source body base color, normal, roughness, and tire base color maps; matching existing project enamel/metal/glass instances bind remaining slots.",
     "simulator_authority": "Viewer-side presentation adapter only. C++ snapshot remains authoritative; KAUO status unchanged."
   },
   "imported_lods": {
     "levels": 3,
-    "part_triangles_by_asset_lod0_lod1_lod2": {
+    "mesh_assets": [
+      "TevyBaggageTractor", "TevyBaggageCart1", "TevyBaggageCart2", "TevyBaggageCart3",
+      "TevyTractorWheelLeft", "TevyTractorWheelRight", "TevyCartWheelLeft", "TevyCartWheelRight"
+    ],
+    "body_triangles_by_asset_lod0_lod1_lod2": {
+      "TevyBaggageTractor": [4884, 2994, 1764],
+      "TevyBaggageCart1": [4376, 1978, 1432],
+      "TevyBaggageCart2": [4511, 2108, 1444],
+      "TevyBaggageCart3": [4643, 2206, 1456]
+    },
+    "wheel_triangles_each_side_lod0_lod1_lod2": {
+      "tractor": [3056, 564, 564],
+      "cart": [2980, 564, 152]
+    },
+    "combined_vehicle_triangles_by_asset_lod0_lod1_lod2": {
       "TevyBaggageTractor": [17108, 5250, 4020],
       "TevyBaggageCart1": [16296, 4234, 2040],
       "TevyBaggageCart2": [16431, 4364, 2052],
       "TevyBaggageCart3": [16563, 4462, 2064]
     },
-    "unreal_material_slots": {"tractor": 9, "each_cart": 6}
+    "unreal_material_slots": {"tractor_body": 6, "each_cart_body": 3, "each_wheel_side": 3},
+    "wheel_radii_cm": {"tractor": 31.2, "cart": 20.6},
+    "source_pivot_offsets_m": {
+      "tractor": [[1.0, 0.6, 0.3], [1.0, -0.6, 0.3], [-0.78, 0.6, 0.3], [-0.78, -0.6, 0.3]],
+      "cart_relative_to_each_cart_pivot": [[0.85, 0.557, 0.2], [0.85, -0.557, 0.2], [-0.85, 0.557, 0.2], [-0.85, -0.557, 0.2]]
+    }
   },
-  "review_status": "Three source-derived static-mesh LODs imported successfully with normalized material slots. Packaged runtime and performance verification pending; does not establish Goal 53 acceptance."
+  "review_status": "Eight source-derived static-mesh LOD groups imported successfully with normalized PBR slots and separated source-pivot wheels. The baseline-camera packaged runtime completed 12 live-state views plus warmed Overview; wheel/body alignment is visible. Fixed and warmed FPS gates and the overall airport visual gates still fail. This does not establish Goal 53 acceptance."
 }
