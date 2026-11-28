@@ -66,6 +66,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiverySlateMaterial;
     UPROPERTY() TObjectPtr<UStaticMesh> FuelServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageServiceVehicleMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> PushbackServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant1Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant2Mesh;

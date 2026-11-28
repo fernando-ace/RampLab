@@ -165,6 +165,9 @@ ARampLabWorldActor::ARampLabWorldActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
     BaggageServiceVehicleMesh = BaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> PushbackTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabPushbackTractor.SM_RampLabPushbackTractor"));
+    PushbackServiceVehicleMesh = PushbackTractor.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
     BaggageCartMesh = BaggageCart.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant1(
@@ -593,16 +596,20 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
     for (const auto& Vehicle : Snapshot.vehicles) {
         if (VehicleActors.Contains(Vehicle.id.value())) continue;
         const bool bFuel = Vehicle.type == airside::ServiceType::Fueling;
-        const bool bTevyBaggage = bDemoAirport && Vehicle.type == airside::ServiceType::Baggage
+        const bool bBaggage = Vehicle.type == airside::ServiceType::Baggage
+            || Vehicle.type == airside::ServiceType::BaggageLoad;
+        const bool bPushback = Vehicle.type == airside::ServiceType::Pushback;
+        const bool bTevyBaggage = bDemoAirport && bBaggage
             && TevyBaggageTractorMesh != nullptr;
         UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get()
-            : (bTevyBaggage ? TevyBaggageTractorMesh.Get() : BaggageServiceVehicleMesh.Get());
+            : (bPushback ? PushbackServiceVehicleMesh.Get()
+                : (bTevyBaggage ? TevyBaggageTractorMesh.Get() : BaggageServiceVehicleMesh.Get()));
         const bool bHasDedicatedMesh = DedicatedMesh != nullptr;
         auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), bHasDedicatedMesh ? DedicatedMesh : CubeMesh.Get());
-        if (!bFuel && bHasDedicatedMesh) {
+        if ((bBaggage || bPushback) && bHasDedicatedMesh) {
             UE_LOG(LogRampLab, Display,
-                TEXT("Simulator-driven baggage vehicle id=%u uses project-owned closed-cab GSE mesh=%s; transforms and coupling remain snapshot-driven"),
-                Vehicle.id.value(), *DedicatedMesh->GetPathName());
+                TEXT("Simulator-driven %s vehicle id=%u uses project-owned GSE mesh=%s; transforms remain snapshot-driven"),
+                bPushback ? TEXT("pushback") : TEXT("baggage"), Vehicle.id.value(), *DedicatedMesh->GetPathName());
         }
         Actor->SetActorScale3D(bHasDedicatedMesh ? FVector::OneVector
             : (bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f)));
@@ -659,7 +666,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             bTevyBaggage ? TevyBaggageCart3Mesh.Get() : BaggageCartVariant3Mesh.Get()};
         const bool bHasBaggageCartMesh = BaggageCartMesh != nullptr
             || CartVariants[0] != nullptr || CartVariants[1] != nullptr || CartVariants[2] != nullptr;
-        if (!bFuel && bHasBaggageCartMesh) {
+        if (bBaggage && bHasBaggageCartMesh) {
             TArray<AStaticMeshActor*> Carts;
             for (int32 CartIndex = 0; CartIndex < 3; ++CartIndex) {
                 UStaticMesh* CartMesh = CartVariants[CartIndex] != nullptr
