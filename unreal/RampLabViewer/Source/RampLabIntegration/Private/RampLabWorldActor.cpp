@@ -240,6 +240,12 @@ void ARampLabWorldActor::BeginPlay()
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
     AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
+    AircraftAccentVariants = {
+        AircraftAccentMaterial,
+        CreateMaterial(FLinearColor(0.32f, 0.11f, 0.045f)),
+        CreateMaterial(FLinearColor(0.09f, 0.24f, 0.16f)),
+        CreateMaterial(FLinearColor(0.18f, 0.26f, 0.33f)),
+    };
     FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
     FuelHoseMaterial = CreateMaterial(FLinearColor(0.070f, 0.063f, 0.048f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
@@ -486,6 +492,12 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
         }
         const bool bHasDedicatedModel = SelectedAircraftMesh != nullptr;
+        const uint32 LiveryVariant = (Aircraft.id.value() - 1U) % 4U;
+        TObjectPtr<UMaterialInstanceDynamic> AircraftAccentForEntity = AircraftAccentVariants.IsValidIndex(LiveryVariant)
+            ? AircraftAccentVariants[LiveryVariant] : AircraftAccentMaterial;
+        const TCHAR* AccentName = LiveryVariant == 1U ? TEXT("copper")
+            : LiveryVariant == 2U ? TEXT("forest")
+            : LiveryVariant == 3U ? TEXT("slate") : TEXT("azure");
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
             bHasDedicatedModel ? SelectedAircraftMesh : SphereMesh.Get());
         Actor->SetActorScale3D(bHasDedicatedModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
@@ -498,17 +510,30 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
                 const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
                 UMaterialInstanceDynamic* SlotMaterial = SlotName.Contains(TEXT("Glass")) ? AircraftGlassMaterial
-                    : SlotName.Contains(TEXT("Livery")) ? AircraftAccentMaterial
+                    : (SlotName.Contains(TEXT("Livery")) || SlotName.Contains(TEXT("Trim"))
+                        || SlotName.Contains(TEXT("Accent"))) ? AircraftAccentForEntity
                     : SlotName.Contains(TEXT("Engine")) ? AircraftEngineMaterial
                     : (SlotName.Contains(TEXT("Tire")) || SlotName.Contains(TEXT("LandingGear")))
                         ? AircraftGearMaterial : AircraftMaterial;
                 Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
             }
+        } else if (bHasDedicatedModel && !bUseAmvlabVariant
+            && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"))) {
+            const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
+            for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
+                const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString().ToLower();
+                if (SlotName.Contains(TEXT("trim")) || SlotName.Contains(TEXT("accent"))
+                    || SlotName.Contains(TEXT("livery"))) {
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, AircraftAccentForEntity);
+                }
+            }
+            UE_LOG(LogRampLab, Display,
+                TEXT("Synthetic aircraft livery: id=%u accent=%s; stable-entity presentation only, simulator type and authority unchanged"),
+                Aircraft.id.value(), AccentName);
         } else if (!bHasDedicatedModel) {
             Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         }
         if (bUseAmvlabVariant) {
-            const uint32 LiveryVariant = (Aircraft.id.value() - 1U) % 4U;
             const TCHAR* LiveryName = TEXT("azure");
             UMaterialInterface* LiveryMaterial = nullptr;
             if (LiveryVariant == 1U) {
