@@ -3174,3 +3174,21 @@ The corrected-material package result is a scoped diagnostic, not a full-package
 | Goal 53 complete / human asset action required | NO / NO | visual and full performance acceptance remain unmet; continue autonomous work |
 
 The corrected subset package, screenshots, and per-view logs are indexed with hashes and telemetry in `evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-assessment.json`. The complete immediately preceding Tevy/HISM capture index is `evidence/goal53/runtime/goal53-tevy-hism-full-capture-index-20261128.json`.
+
+### Continuation — greener project-authored field albedo in packaged Overview — 2026-11-28
+
+The fixed Overview still showed a broad olive surround even after the terrain field wavelengths were made coarser. Inspection of the active material parameters found that the viewer replaced the existing project-authored green field tile with the dark Poly Haven Sparse Grass diffuse map and a warm tint. I changed only the synthetic field's dynamic material parameters: it now uses the existing project-owned `T_AirportGrass_Field` albedo, neutral tint, a 0.62 detail blend, and a 20 m world tile. The V5 broad-noise scales and the existing CC0 Sparse Grass normal and roughness maps remain in place. The terrain mesh and all airport geometry are unchanged.
+
+The Cesium-enabled Win64 Development Game package built successfully with the protected Overview camera restored. Its unchanged packaged Overview and 35-second warmed Overview were captured at 1920 × 1200 with live simulator state. Direct inspection shows a clearer green grass tone around the campus than the preceding olive capture. The wide apron, sparse environment, and small airport structures still dominate the view, so this is a material subgate improvement only. The Overview sample was 50.0 FPS and warmed samples were 47.5, 50.3, 50.8 and 50.0 FPS; no sampled frame exceeded 500 ms. This scoped two-view run does not establish all fixed-camera FPS or Goal 53's full visual gate.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Project-authored green field albedo, unchanged existing CC0 normal/roughness, fixed synthetic terrain | PASS as a material subgate | `RampLabAirportEnvironment.cpp`; existing `T_AirportGrass_Field.png`; unchanged V5 material |
+| Cesium-enabled packaged Overview and warmed Overview at 1920 × 1200 | PASS for evidence acquisition | `goal53-field-albedo-20261128-assessment.json` and adjacent image/log pairs |
+| Captured Overview FPS ≥45; warmed Overview FPS ≥45; any sampled frame >500 ms | PASS / PASS / PASS | 50.0; 47.5–50.8; zero |
+| All 12 fixed views and their performance gate | NOT REASSESSED | two-view environment-material review only |
+| Airport-wide composition, production GSE and portfolio views | FAIL | direct packaged Overview review; apron remains dominant and surroundings remain sparse |
+| Simulator authority, safety, operational geometry, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | material parameters only; no simulator or geometry edits |
+| Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
+
+Package log: `evidence/goal53/runtime/goal53-field-albedo-package-20261128.log`. The machine-readable measurements and screenshot/log SHA-256 values are in `evidence/goal53/runtime/goal53-field-albedo-20261128-assessment.json`.

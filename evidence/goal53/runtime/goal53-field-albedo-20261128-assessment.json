@@ -1,0 +1,58 @@
+{
+  "source_commit": "82c42bfaf08aeabc44b18c324a2523fe255fe2b0",
+  "working_tree_viewer_change": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-field-albedo-20261128/Windows/RampLabViewer.exe",
+  "package_build_log": "evidence/goal53/runtime/goal53-field-albedo-package-20261128.log",
+  "resolution": "1920x1200",
+  "terrain_material": {
+    "existing_broad_noise_graph": "M_DemoAirportTerrainFieldsV5",
+    "base_color": "/Game/RampLab/Textures/T_AirportGrass_Field",
+    "base_color_source": "existing project-authored synthetic green grass tile",
+    "normal_and_roughness": "existing Poly Haven Sparse Grass CC0 maps",
+    "base_color_tint": [1.0, 1.0, 1.0],
+    "detail_blend": 0.62,
+    "world_uv_per_centimeter": 0.0005,
+    "tile_width_m": 20,
+    "terrain_geometry_changed": false,
+    "airport_geometry_changed": false
+  },
+  "summary": {
+    "packaged_views_captured": 2,
+    "all_captured_views_have_live_simulator_state": true,
+    "overview_reference_fps": [50.0],
+    "warmed_overview_fps_samples": [47.5, 50.3, 50.8, 50.0],
+    "captured_view_fps_gate_passed": true,
+    "warmed_overview_fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "full_12_view_gate_established": false,
+    "visual_gate": "FAIL",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "fps_samples": [50.0],
+      "image": "evidence/goal53/after/goal53-field-albedo-20261128-airport-overview.png",
+      "image_sha256": "4C2E58A7778F49B03499FEA78960B89B6B10320004999FB178785A27C1E65B02",
+      "runtime_log": "evidence/goal53/runtime/goal53-field-albedo-20261128-airport-overview.log",
+      "runtime_log_sha256": "805C7C9F7CA700E5E823CCFE5A4BF8372CFFCAA61CEB6697A9C2EA91A073BE23"
+    },
+    {
+      "id": "warmed30-airport-overview",
+      "fps_samples": [47.5, 50.3, 50.8, 50.0],
+      "image": "evidence/goal53/after/goal53-field-albedo-20261128-warmed30-airport-overview.png",
+      "image_sha256": "FFC77392ECFD5ACBBB3D83C7A29F602607AC27CDF19AC8531FCD37E9DD9CA043",
+      "runtime_log": "evidence/goal53/runtime/goal53-field-albedo-20261128-warmed30-airport-overview.log",
+      "runtime_log_sha256": "92B636D28155C8992F3983FF309D7BFB0CDFA35AEE1842D3B67AD7DAC16072FC"
+    }
+  ],
+  "acceptance": {
+    "fixed_camera_performance": "PARTIAL_TWO_VIEW_PASS",
+    "full_12_view_performance": "NOT_ESTABLISHED",
+    "visual_quality": "FAIL",
+    "simulator_authority": "PRESERVED",
+    "kauo_data_blocked": true
+  }
+}

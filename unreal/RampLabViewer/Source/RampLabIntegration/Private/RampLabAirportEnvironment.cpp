@@ -513,12 +513,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
         if (DemoTerrainMaterial != nullptr) {
             Turf->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.42f);
             Turf->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.65f);
-            Turf->SetTextureParameterValue(TEXT("FieldTexture"), SparseGrassDiffuseTexture != nullptr
-                ? SparseGrassDiffuseTexture : GrassTexture);
-            Turf->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
-            Turf->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
-            Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), SparseGrassDiffuseTexture != nullptr
-                ? 0.005f : 0.00018f);
+            Turf->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture != nullptr
+                ? GrassTexture : SparseGrassDiffuseTexture);
+            Turf->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor::White);
+            Turf->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.62f);
+            Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0005f);
             if (SparseGrassNormalTexture != nullptr) {
                 Turf->SetTextureParameterValue(TEXT("SparseGrassNormal"), SparseGrassNormalTexture);
             }
@@ -543,12 +542,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 const FLinearColor Color = TerrainFlatColors[Band];
                 BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.42f);
                 BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.65f);
-                BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), SparseGrassDiffuseTexture != nullptr
-                    ? SparseGrassDiffuseTexture : GrassTexture);
-                BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 0.86f, 0.72f));
-                BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.45f);
-                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), SparseGrassDiffuseTexture != nullptr
-                    ? 0.005f : 0.00018f);
+                BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture != nullptr
+                    ? GrassTexture : SparseGrassDiffuseTexture);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor::White);
+                BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.62f);
+                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0005f);
                 if (SparseGrassNormalTexture != nullptr) {
                     BandMaterial->SetTextureParameterValue(TEXT("SparseGrassNormal"), SparseGrassNormalTexture);
                 }
