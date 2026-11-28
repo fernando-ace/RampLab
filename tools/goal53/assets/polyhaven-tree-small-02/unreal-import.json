@@ -1,6 +1,6 @@
 {
   "mesh": "/Game/Goal53/Environment/SM_PolyHavenTreeSmall02Impostor",
-  "triangles_lod0": 8,
+  "triangles_lod0": 10,
   "material_slots": [
     {
       "name": "PolyHaven_TreeSmall02_Impostor",
@@ -13,5 +13,5 @@
     "/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_B.MI_PolyHavenTreeCanopy_B",
     "/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_C.MI_PolyHavenTreeCanopy_C"
   ],
-  "source_fbx_sha256": "793543C20C6100167F1426B5825FB03A91570EA1CE5FEA783DBC3C79BE585A67"
+  "source_fbx_sha256": "6735B9E71B19EAECABFB0116AF317E53AD1C27E478E3BF5C91396D9D3495D935"
 }

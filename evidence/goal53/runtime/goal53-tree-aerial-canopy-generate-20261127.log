@@ -1,0 +1,23 @@
+18:34:03 | INFO: Data are loaded, start creating Blender stuff
+18:34:03 | INFO: Blender create Mesh node BezierCurve.002
+18:34:07 | INFO: glTF import finished in 4.68s
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\generate_polyhaven_tree_impostor.py:45: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+00:22.093  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_0.png'
+00:35.218  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_1.png'
+00:48.968  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_2.png'
+01:01.437  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_3.png'
+01:14.453  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_4.png'
+01:27.359  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_5.png'
+01:40.422  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_6.png'
+01:52.890  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_7.png'
+02:04.265  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\polyhaven-tree-small-02\.tree_small_02_view_8.png'
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\generate_polyhaven_tree_impostor.py:175: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\polyhaven-tree-small-02\\SM_PolyHavenTreeSmall02Impostor.fbx'
+export finished in 0.0085 sec.
+GOAL53_POLYHAVEN_TREE_IMPOSTOR {"asset": "Tree Small 02", "publisher": "Poly Haven", "author": "Rico Cilliers", "source_page": "https://polyhaven.com/a/tree_small_02", "license": "CC0 1.0 Universal", "license_url": "https://polyhaven.com/license", "acquisition": "Public Poly Haven API/CDN; no account, terms acceptance, or spend.", "source_gltf_sha256": "A1A7C8A145C811392457C111BFF8192146F655A75B5DE163EC659CD32AF17726", "leaf_alpha_sha256": "566484C7047CE67AF5A4435C1E4DA2B773578D73F83AE45DFAD0FD442DF7B9D5", "generator": "tools/goal53/generate_polyhaven_tree_impostor.py", "blender_version": "5.2.3 LTS", "approach": "Eight Blender-rendered cardinal views and one top-down canopy view of the CC0 model are composited into one RGBA atlas. Four cardinal views map to two crossed static planes; the aerial view maps to one horizontal crown card for steep camera angles.", "atlas": "tools/goal53/assets/polyhaven-tree-small-02/T_PolyHavenTreeSmall02_Impostor.png", "atlas_sha256": "73D5AB40898BEF917B83F780AB00C9B8FA60A63479826A4EE734BCDFDC671300", "mesh": "tools/goal53/assets/polyhaven-tree-small-02/SM_PolyHavenTreeSmall02Impostor.fbx", "mesh_sha256": "6735B9E71B19EAECABFB0116AF317E53AD1C27E478E3BF5C91396D9D3495D935", "mesh_bytes": 15612, "geometry": {"vertical_impostor_planes": 4, "horizontal_canopy_planes": 1, "triangles": 10, "dimensions_m": [5.3, 5.3, 5.3]}, "suggested_instance_scale": 2.0, "rights": "Source model and textures are CC0. The rendered atlas and low-cost crossed-plane mesh are modifications of that CC0 source."}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

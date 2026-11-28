@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-27",
+  "milestone": "CC0 tree impostor aerial canopy card",
+  "base_commit": "6fcafbf",
+  "source_commit": "26239689c7e0b9023e04026400405991fefb8cfa",
+  "working_tree_build": true,
+  "asset": {
+    "name": "Poly Haven Tree Small 02",
+    "license": "CC0 1.0 Universal",
+    "source_page": "https://polyhaven.com/a/tree_small_02",
+    "generator": "tools/goal53/generate_polyhaven_tree_impostor.py",
+    "source_fbx_sha256": "6735B9E71B19EAECABFB0116AF317E53AD1C27E478E3BF5C91396D9D3495D935",
+    "atlas_sha256": "73D5AB40898BEF917B83F780AB00C9B8FA60A63479826A4EE734BCDFDC671300",
+    "geometry": "four crossed vertical impostor planes and one horizontal crown card; 10 triangles total",
+    "unreal_import": "static mesh; 10 triangles; one masked material slot; three existing tint instances"
+  },
+  "packaged_runtime": {
+    "type": "Win64 Development packaged game",
+    "package": "artifacts/goal53/aerial-canopy-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "capture_index": "evidence/goal53/runtime/goal53-aerial-canopy-full-capture-index-20261127.json",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "live_simulation_state_in_all_reference_views": true,
+    "editor_and_game_build": "PASS",
+    "cesium_plugin": "enabled and mounted in the packaged runtime"
+  },
+  "performance": {
+    "reference_fps_min": 51.9,
+    "reference_fps_max": 62.0,
+    "reference_gate_45fps": "PASS",
+    "warmed_overview_samples_fps": [52.2, 55.4, 56.2, 56.5],
+    "warmed_overview_gate_45fps": "PASS",
+    "sampled_frames_over_500ms": 0
+  },
+  "visual_review": {
+    "airport_overview": "Improved: canopy crowns now read from the fixed steep overview; airport remains sparse with large empty apron and open terrain.",
+    "ground_level": "The added card is edge-on in the packaged runway/environment and low-angle views; no visible horizontal-card artifact observed.",
+    "aircraft": "FAIL: still lacks close-range systems/detail for original aircraft gate.",
+    "gse": "FAIL overall: equipment is legible but still stylized in the packaged yard view.",
+    "three_view_portfolio": "FAIL: airport-wide composition does not yet meet the original public-demo bar."
+  },
+  "release_ctest": "PASS_232_OF_232",
+  "invariants": {
+    "simulator_authority": "C++ snapshot remains authoritative; static scenery only",
+    "simulator_and_scenario_sources_changed": false,
+    "safety_checks_and_operational_geometry_changed": false,
+    "camera_views_and_acceptance_thresholds_changed": false,
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "marketplace_or_user_account_interaction": false
+  },
+  "acceptance_matrix": {
+    "cc0_tree_source_and_provenance": "PASS",
+    "reproducible_blender_generation_and_unreal_static_import": "PASS",
+    "cesium_enabled_editor_and_game_package": "PASS",
+    "12_packaged_reference_views": "PASS",
+    "reference_and_warmed_fps_gates": "PASS",
+    "release_ctest": "PASS_232_OF_232",
+    "airport_density_and_composition": "FAIL",
+    "production_quality_aircraft": "FAIL",
+    "production_quality_gse": "FAIL",
+    "overall_goal53": "INCOMPLETE"
+  }
+}

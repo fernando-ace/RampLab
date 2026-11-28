@@ -2798,3 +2798,23 @@ The Cesium-enabled packaged Win64 runtime captured all 12 unchanged fixed views 
 | Goal 53 complete / human asset action required | NO / NO | original gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-slate-curtain-assessment-20261127.json`.
+
+### Continuation — aerial canopy cards for CC0 tree impostors — 2026-11-27
+
+The fixed packaged Overview looks down steeply enough that the crossed-card foliage could appear as dark star-shaped blobs. I extended the existing Blender pipeline to render one top-down view from the CC0 Tree Small 02 source and map that view to a horizontal crown card. The resulting static mesh has four crossed vertical impostor planes plus the canopy card (10 triangles total). The card is edge-on from ground-level cameras. Unreal readback confirms a 10-triangle static mesh and the existing masked material setup; no skeletal import path is involved. The source asset remains Poly Haven CC0 1.0, with source URLs, hashes, conversion method and license recorded in `tools/goal53/assets/polyhaven-tree-small-02/`.
+
+The Cesium-enabled Win64 Development package built both Game and Editor targets and captured all 12 unchanged 1920×1200 fixed views plus warmed Overview with live simulation state. Direct review of the actual package shows recognizable green crowns in the overhead Overview and no visible horizontal-card artifact in the runway/environment or Ramp Level views. This makes the outer campus plantings easier to read, but does not resolve the empty apron, aircraft close-detail, GSE realism or three-view portfolio gates. The scenery change leaves simulator authority, safety checks, operational geometry, cameras and thresholds unchanged. KAUO remains `DATA_BLOCKED`; spend is $0.
+
+Reference captures measured 51.9–62.0 FPS; warmed Overview samples were 52.2, 55.4, 56.2 and 56.5 FPS. No sampled frame exceeded 500 ms. The unchanged Release suite passed 232/232. All 13 screenshot/runtime-log hash pairs and the package build-log hash match the capture index.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 provenance, Blender generation and Unreal static-mesh import | PASS as scenery subgate | generator, provenance, Unreal import readback and `goal53-tree-aerial-canopy-import-20261127.log` |
+| Cesium-enabled Editor/Game build and 12 live-state packaged views | PASS | `goal53-aerial-canopy-package-20261127.log`; `goal53-aerial-canopy-full-capture-index-20261127.json` |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 51.9–62.0; 52.2–56.5; zero |
+| Release CTest | PASS | 232/232 in `goal53-aerial-canopy-ctest-20261127.log` |
+| Airport density, close aircraft, production GSE and portfolio views | FAIL | direct review of packaged Overview, Equipment Yard and Ramp Level captures |
+| Simulator authority, safety, operational geometry, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | static scenery only; no simulator/scenario edits; no account/marketplace action |
+| Goal 53 complete / human asset action required | NO / NO | continue autonomous work; no human intervention is currently needed |
+
+Machine-readable evidence and gate review: `evidence/goal53/runtime/goal53-aerial-canopy-assessment-20261127.json`.

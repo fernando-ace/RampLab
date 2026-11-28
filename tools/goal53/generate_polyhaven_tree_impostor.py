@@ -1,4 +1,4 @@
-"""Render and export a CC0, 8-view crossed-impostor tree for the airport treeline."""
+"""Render and export a CC0 multi-view tree impostor with an aerial canopy card."""
 from __future__ import annotations
 
 import hashlib
@@ -88,7 +88,18 @@ def main() -> None:
 
     if os.environ.get("RAMPLAB_GOAL53_REUSE_TREE_ATLAS") != "1":
         tile_paths = []
-        for view in range(8):
+        for view in range(9):
+            if view == 8:
+                # The fixed airport Overview looks down steeply. A top-facing
+                # foliage card preserves the canopy silhouette from aerial views.
+                camera.location = (0.0, 0.0, 12.0)
+                camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
+                tile = ASSET / f".tree_small_02_view_{view}.png"
+                if not tile.is_file():
+                    scene.render.filepath = str(tile)
+                    bpy.ops.render.render(write_still=True)
+                tile_paths.append(tile)
+                continue
             angle = math.tau * view / 8.0
             camera.location = (math.cos(angle) * 12.0, math.sin(angle) * 12.0, TREE_CENTER_Z)
             camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
@@ -99,14 +110,14 @@ def main() -> None:
             tile_paths.append(tile)
 
         atlas_image = bpy.data.images.new("PolyHavenTreeSmall02ImpostorAtlas",
-                                          width=SIZE * 8, height=SIZE, alpha=True)
-        pixels = array("f", [0.0]) * (SIZE * 8 * SIZE * 4)
+                                          width=SIZE * 9, height=SIZE, alpha=True)
+        pixels = array("f", [0.0]) * (SIZE * 9 * SIZE * 4)
         for view, tile_path in enumerate(tile_paths):
             tile_image = bpy.data.images.load(str(tile_path), check_existing=False)
             tile_pixels = array("f", tile_image.pixels[:])
             for row in range(SIZE):
                 src = row * SIZE * 4
-                dst = (row * SIZE * 8 + view * SIZE) * 4
+                dst = (row * SIZE * 9 + view * SIZE) * 4
                 pixels[dst:dst + SIZE * 4] = tile_pixels[src:src + SIZE * 4]
             bpy.data.images.remove(tile_image)
         atlas_image.pixels[:] = pixels
@@ -137,9 +148,22 @@ def main() -> None:
             # The pair of triangles faces the requested direction and uses its
             # matching atlas view; duplicate back faces receive the opposite view.
             faces.extend(((base, base + 1, base + 2), (base, base + 2, base + 3)))
-            u0, u1 = view / 8.0, (view + 1) / 8.0
+            u0, u1 = view / 9.0, (view + 1) / 9.0
             face_uvs.extend((((u0, 0.0), (u1, 0.0), (u1, 1.0)),
                              ((u0, 0.0), (u1, 1.0), (u0, 1.0))))
+    # A shallow top-facing canopy card supplies the missing silhouette from
+    # elevated airport cameras; it is edge-on from the apron and ground views.
+    canopy_z = TREE_HEIGHT_M - 0.18
+    canopy_width = TREE_WIDTH_M * 0.86
+    base = len(vertices)
+    vertices.extend(((-canopy_width / 2.0, -canopy_width / 2.0, canopy_z),
+                     ( canopy_width / 2.0, -canopy_width / 2.0, canopy_z),
+                     ( canopy_width / 2.0,  canopy_width / 2.0, canopy_z),
+                     (-canopy_width / 2.0,  canopy_width / 2.0, canopy_z)))
+    faces.extend(((base, base + 1, base + 2), (base, base + 2, base + 3)))
+    u0, u1 = 8.0 / 9.0, 1.0
+    face_uvs.extend((((u0, 0.0), (u1, 0.0), (u1, 1.0)),
+                     ((u0, 0.0), (u1, 1.0), (u0, 1.0))))
     mesh = bpy.data.meshes.new("PolyHavenTreeSmall02ImpostorMesh")
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
@@ -179,13 +203,13 @@ def main() -> None:
         "leaf_alpha_sha256": sha(ALPHA),
         "generator": "tools/goal53/generate_polyhaven_tree_impostor.py",
         "blender_version": bpy.app.version_string,
-        "approach": "Eight Blender-rendered views of the CC0 model are composited into one RGBA atlas. Four cardinal views are mapped onto two crossed static planes with directional back faces to control masked overdraw.",
+        "approach": "Eight Blender-rendered cardinal views and one top-down canopy view of the CC0 model are composited into one RGBA atlas. Four cardinal views map to two crossed static planes; the aerial view maps to one horizontal crown card for steep camera angles.",
         "atlas": str(ATLAS.relative_to(ROOT)).replace("\\", "/"),
         "atlas_sha256": sha(ATLAS),
         "mesh": str(FBX.relative_to(ROOT)).replace("\\", "/"),
         "mesh_sha256": sha(FBX),
         "mesh_bytes": FBX.stat().st_size,
-        "geometry": {"planes": 4, "triangles": len(faces), "dimensions_m": [TREE_WIDTH_M, TREE_WIDTH_M, TREE_HEIGHT_M]},
+        "geometry": {"vertical_impostor_planes": 4, "horizontal_canopy_planes": 1, "triangles": len(faces), "dimensions_m": [TREE_WIDTH_M, TREE_WIDTH_M, TREE_HEIGHT_M]},
         "suggested_instance_scale": 2.0,
         "rights": "Source model and textures are CC0. The rendered atlas and low-cost crossed-plane mesh are modifications of that CC0 source.",
     }
