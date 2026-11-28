@@ -3268,3 +3268,24 @@ I reran the full unchanged 12-view suite and warmed Overview from the same packa
 | Goal 53 complete / human asset action required | NO / NO | continue autonomous visual refinement |
 
 Full capture, package, screenshot and log hashes are in `evidence/goal53/runtime/goal53-daylight-service140-full-assessment-20261128.json`.
+
+### Continuation — service-class-to-GSE viewer adapter — 2026-11-28
+
+The existing presentation adapter selected the baggage tractor for every non-fuel vehicle and could attach a baggage train to any non-fuel service class. I added an explicit `ServiceType::Pushback` mapping to the already imported project-owned `SM_RampLabPushbackTractor` and restricted baggage carts to `Baggage` and `BaggageLoad`. The existing transform path remains snapshot-driven; no simulator/scenario movement or operational decision logic changed. The focused source change is commit `5ae775e`.
+
+The Unreal Editor build and Cesium-enabled Win64 Development package succeeded. The packaged executable captured all 12 original fixed views at 1920×1200 with live simulator state. Fixed-view FPS was 46.5–53.8; warmed Overview samples were 48.8, 50.6, 51.9 and 52.6 FPS; no sampled frame exceeded 500 ms. The baseline Demo Airport contains only Fueling and Baggage vehicles, so the new pushback mesh selection is compiled and packaged but is not exercised by this baseline runtime capture. The full index records the package payload and capture hashes.
+
+Direct inspection of the packaged Overview, Equipment Yard and active-service captures confirms the current state: the apron/turf remain dominant and stands mostly empty; the baggage set is recognizable but still stylized; and the aircraft/service presentation does not meet the original portfolio gate. The pushback adapter is a viewer integration correction, not a visual-quality pass. No simulator or scenario sources changed; the latest Release CTest remains 232/232 from the preceding viewer-only milestone and was not rerun for this mapping-only change. Cesium remains enabled, KAUO remains `DATA_BLOCKED`, and spend is $0.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Pushback service selects dedicated project-owned pushback asset; baggage trains limited to baggage classes | PASS as viewer mapping/build subgate | `RampLabWorldActor.cpp`; commit `5ae775e`; Editor and Game package logs |
+| Baseline scenario pushback vehicle image | NOT EXERCISED | current packaged scenario reports two vehicles: Fueling and Baggage |
+| Cesium-enabled packaged Win64 runtime; original 12 live-state views | PASS | `goal53-gse-role-mapping-full-capture-index-20261128.json` |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 46.5–53.8; 48.8–52.6; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232 in `goal53-field-albedo-ctest-20261128.log`; no simulator/safety source changed |
+| Airport density, production GSE/aircraft, three portfolio views | FAIL | direct packaged Overview, Equipment Yard, active-service and aircraft images |
+| Simulator authority, safety, operational geometry, original cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-only service-class asset selection; package/capture records |
+| Goal 53 complete / human asset action required | NO / NO | visual acceptance gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-gse-role-mapping-assessment-20261128.json`; complete image/log and package hashes: `evidence/goal53/runtime/goal53-gse-role-mapping-full-capture-index-20261128.json`.
