@@ -3461,3 +3461,23 @@ The Cesium-enabled Development package captured all 12 original 1920 × 1200 vie
 | Goal 53 complete / human asset action required | NO / NO | Visual and fixed FPS gates remain open |
 
 Machine-readable review: `evidence/goal53/runtime/goal53-gse-trailer-variant3-assessment-20261128.json`.
+
+### Continuation — open-side baggage load, protected package, and fixed-view review — 2026-11-28
+
+The preceding packaged Equipment Yard view showed only small portions of the third cart's luggage above its curtain. I extended the existing project-authored trailer variant instead of substituting a placeholder: Variant 3 now lowers both side curtains to the lower third, rolls the fabric above the side opening, and keeps the shared chassis, running gear, front/rear hardware, articulated couplings, and roof structure. Variants 1 and 2 remain covered. The generator and README document the modification. Blender regenerated the source FBX and three LODs; Unreal reimported the asset as `/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3`, verified 3 LODs, 81,648 / 26,040 / 8,048 triangles, and 11 project-owned PBR bindings.
+
+I built and launched a Cesium-enabled packaged Win64 Development runtime with the protected local Overview camera restored and hash-verified. The full unchanged 12-view suite captured at 1920 × 1200 with live simulator state. Direct inspection of the packaged GSE-focused screenshot shows mixed-color cargo clearly in the open-side cart; the other matching carts remain covered and the train continues to move with simulator snapshots. This passes the cargo legibility subgate, not the production GSE bar. The directly inspected packaged Overview remains sparse and apron-dominated, with oversized uninterrupted pavement and little nearby activity. The visual acceptance gate still fails.
+
+Fixed-view FPS ranged from 39.2 to 51.1, so the existing ≥45 FPS gate fails. The warmed Overview samples were 46.6, 48.2, 49.1, and 49.8 FPS and pass; no sampled frame exceeded 500 ms. Release CTest 232/232 is carried forward from the immediately prior viewer-only run because this iteration changes static asset geometry and no simulator or safety source. The full package and capture hashes and per-view results are recorded in `evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-full-capture-index-20261128.json`; the asset inspection and evaluator output are recorded beside it. The packaged equipment image is `evidence/goal53/after/goal53-gse-trailer-variant3-sidecurtain-gse-focused.png`.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Original 12 packaged views, live state, 1920 × 1200 | PASS for evidence acquisition | Side-curtain full capture index |
+| Variant-3 load visibility in packaged runtime | PASS as local legibility subgate | Packaged Equipment Yard/GSE-focused view |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 39.2–51.1; 46.6–49.8; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232 prior viewer-only run; no simulator/safety changes |
+| Production GSE, airport composition, three portfolio views | FAIL | Direct packaged GSE-focused and Overview inspection; full view set retained |
+| Cesium, simulator authority, safety, geometry, original cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Cesium-enabled package; viewer asset only; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-assessment-20261128.json`.

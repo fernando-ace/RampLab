@@ -2,32 +2,32 @@
   "asset": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3",
   "generator": "tools/goal53/generate_original_gse.py",
   "rebuild_mode": "trailer-variant3",
-  "generator_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-fix-blender-20261128.log",
-  "generator_sha256": "CA54DB130C16E44A551C351033FB49546ECD4D7BB5EA711BA2EBA7D72FCDA763",
+  "generator_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-blender-20261128.log",
+  "generator_sha256": "22FAC9E2F5E4CEBD9EA3305DBFE68E060FEBEE98A82ECE869773D19F48388D11",
   "lod_generator": "tools/goal53/prepare_original_gse_lods.py",
-  "lod_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-lods-20261128.log",
+  "lod_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-lods-20261128.log",
   "source_fbx": {
     "path": "tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer_Variant3.fbx",
-    "bytes": 5139100,
-    "sha256": "4C6F233975B219FCF802A4CEF8BECC8B1D68B56B7554042215DB3AFC10EC0381"
+    "bytes": 5214172,
+    "sha256": "8DC84CD91DA2FBFEC10D63A458EEAAA21FE36125C812B62F3892813674B5E890"
   },
   "lod_fbx": {
     "path": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer_Variant3.fbx",
-    "bytes": 8235756,
-    "sha256": "51C4C2CF83A0B00A198F50351B17C403A3F5BC9F1223F7C2B1CC683FDC946266"
+    "bytes": 8351436,
+    "sha256": "A756B66BA9E1A1971E28691653F41E337EEED073AFFE9F9D387EFF3A3262E9CA"
   },
   "unreal_uasset": {
     "path": "unreal/RampLabViewer/Content/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.uasset",
-    "bytes": 5358713,
-    "sha256": "798E1149C7A54E5179EEDE3D7D51A429DBF96A6A7D362A5A1B68C4C1BCEB9A89"
+    "bytes": 5518088,
+    "sha256": "5512A587C20AD19C3531E0EDD44A1D50215C36305AE58CDDF8B800947FEADFA5"
   },
-  "import_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-import-final-20261128.log",
+  "import_log": "evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-import-20261128.log",
   "license": "Original project-authored geometry and materials; no third-party geometry, branding, or textures.",
   "lod_count": 3,
   "triangles_per_lod": [
-    80632,
-    25714,
-    7948
+    81648,
+    26040,
+    8048
   ],
   "pbr_slots": [
     {

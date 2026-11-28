@@ -612,31 +612,43 @@ def build_fuel_truck():
 def build_cart(variant=1):
     existing_objects = set(bpy.data.objects)
     made=[]; add=lambda obj: made.append(obj) or obj
+    curtain_bottom = .495
+    curtain_top = .70 if variant == 3 else 1.065
+    curtain_height = curtain_top - curtain_bottom
+    curtain_mid = (curtain_top + curtain_bottom) * .5
     # Road-going baggage cart with steel chassis, one steering axle and authentic tongue.
     add(box("Welded cart chassis",(-.03,0,.38),(1.94,1.22,.16),M["darkmetal"],.035))
     add(box("Raised aluminium deck",(-.02,0,.49),(1.90,1.18,.055),M["metal"],.018))
     for side in (-1,1):
         y=side*.60
-        add(weather_curtain("Folded graphite weather curtain",-.96,.86,.495,1.065,
+        add(weather_curtain("Folded graphite weather curtain",-.96,.86,curtain_bottom,curtain_top,
                             side,.60,M["curtain"]))
         for x in (-.88,-.56,-.24,.08,.40,.72):
-            add(box("Curtain retaining rib",(x,y+side*.041,.78),(.025,.018,.52),M["metal"],.006))
-        beam("Curtain upper hem rail",(-.96,y,1.065),(.86,y,1.065),.019,M["metal"])
+            add(box("Curtain retaining rib",(x,y+side*.041,curtain_mid),
+                    (.025,.018,curtain_height),M["metal"],.006))
+        beam("Curtain upper hem rail",(-.96,y,curtain_top),(.86,y,curtain_top),.019,M["metal"])
         beam("Curtain lower hem rail",(-.96,y,.51),(.86,y,.51),.024,M["metal"])
         for x in (-.82,-.26,.30,.78):
-            add(box("Curtain tension strap",(x,y+side*.048,.79),(.035,.012,.46),M["darkmetal"],.009))
-            add(box("Curtain strap buckle",(x,y+side*.057,.58),(.052,.018,.045),M["metal"],.008))
+            add(box("Curtain tension strap",(x,y+side*.048,curtain_mid),
+                    (.035,.012,max(.10,curtain_height-.05)),M["darkmetal"],.009))
+            add(box("Curtain strap buckle",(x,y+side*.057,.53),(.052,.018,.045),M["metal"],.008))
+        if variant == 3:
+            # A real fabric roll shows where the side cover has been opened to
+            # reveal the load. Keep the upper eave structure in place.
+            cyl("Rolled graphite side curtain",(0,y,curtain_top+.055),.055,1.82,
+                M["curtain"],"X",32,.01)
         add(box("Amber reflective conspicuity tape",(-.08,y+side*.052,.57),(1.68,.015,.045),M["white"],.01))
         add(box("Rear red reflector",(-1.01,y+side*.05,.63),(.07,.018,.10),M["red"],.01))
-    add(box("Front weather curtain",(.91,0,.78),(.07,1.18,.58),M["curtain"],.025))
+    add(box("Front weather curtain",(.91,0,curtain_mid),
+            (.07,1.18,curtain_height),M["curtain"],.025))
     add(box("Rear gate panel",(-.98,0,.78),(.075,1.18,.58),M["paint_dark"],.025))
     # Airport baggage carts use removable weather covers. Model a restrained
     # roll-back canopy with real bows and hems rather than a flat lid: the
     # forward two-thirds stays covered while the open rear still exposes the
     # luggage load for legibility in the apron and equipment views.
     # The third matching cart has its roll-back cover gathered farther forward.
-    # Keep the same chassis, full-height side curtains, bows, hems and roll, but
-    # expose most of the load bed so cargo remains legible in the service view.
+    # Keep the same chassis and structural eave. Variant 3 rolls back its side
+    # curtains and roof farther to make the loaded bed legible in close views.
     canopy_x0, canopy_x1 = (.30 if variant == 3 else -.30), .86
     canopy_half_width = .60
     roof_edge_z, roof_crown_z = 1.075, 1.315

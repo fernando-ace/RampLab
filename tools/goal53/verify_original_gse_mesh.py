@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import unreal
+import os
 
 
 ASSET_NAME = unreal.SystemLibrary.get_command_line().split("-Goal53Mesh=", 1)[1].split()[0]
@@ -37,5 +38,9 @@ record = {
 unreal.log("GOAL53_ORIGINAL_GSE_MESH_VERIFIED " + json.dumps(record))
 print("GOAL53_ORIGINAL_GSE_MESH_VERIFIED " + json.dumps(record))
 root = Path(unreal.Paths.project_dir()).resolve().parents[1]
-(root / "evidence/goal53/runtime/goal53-gse-trailer-variant3-ue-inspection-20261128.json").write_text(
+inspection_path = Path(os.environ.get(
+    "GOAL53_GSE_INSPECTION_PATH",
+    str(root / "evidence/goal53/runtime/goal53-gse-trailer-variant3-ue-inspection-20261128.json"),
+))
+inspection_path.write_text(
     json.dumps(record, indent=2) + "\n", encoding="utf-8")
