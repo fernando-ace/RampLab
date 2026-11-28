@@ -2857,6 +2857,28 @@ The corrected Cesium-enabled package built Editor and Game targets and captured 
 
 Corrected machine-readable assessment: `evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json`. The prior custom-camera assessment is marked `SUPERSEDED_DIAGNOSTIC_ONLY`.
 
+### Fixed-camera rebuild and packaged runtime recheck — 2026-11-27
+
+I rebuilt the current working tree through `tools/goal53/package_goal53_preserving_overview_camera.ps1`. The guarded build temporarily applied the original Goal 53 Overview camera, then restored `RampLabWorldActor.cpp` to SHA-256 `0877D4AA05C88FF7886FF0FCA893284EB1385D818E9FD8B4D59CC4FC1316D4D7`. The Cesium-enabled Win64 Development build succeeded. A fresh package captured all 12 original fixed views at 1920×1200 with live simulation state, followed by a 35-second warmed Overview. Release CTest passed 232/232.
+
+This corrected capture resolves the prior performance result for this package: reference FPS was 50.9–62.8 and warmed Overview was 52.4, 55.2, 56.1 and 56.8 FPS. No sampled frame exceeded 500 ms. A separate delayed check on the same earlier package also measured 62.9–65.8 FPS, with zero stalls over 500 ms. The previous 30.3–44.0 FPS diagnostic did not reproduce in delayed runs; it is retained in its original record rather than deleted.
+
+Direct inspection of the corrected package confirms the CC-BY aircraft livery and imported CC0 landing gear render on the static aircraft mesh, and the original project-owned GSE fleet is present in the Equipment Yard with covered, loaded baggage trailers. The apron-grid subgate passes. The Goal 53 visual gate still fails: the fixed whole-airport Overview remains dominated by a very large empty apron, limited context dressing and flat olive terrain; equipment and service activity are too small in the wide/service compositions; the Equipment Yard equipment still reads as stylized rather than production-quality. The airport-wide composition and three-view portfolio criteria therefore remain unmet. These captures do not justify Goal 53 completion or a human asset blocker.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original Overview camera and guarded source restoration | PASS | `goal53-warmed-recheck-fixed-package-20261127.log`; restored source hash above |
+| Cesium-enabled packaged Win64 runtime; 12 unchanged 1920×1200 views with live state | PASS | `goal53-fixed-camera-warmed-recheck-index-20261127.json` and per-view images/logs |
+| Reference FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 50.9–62.8; 52.4–56.8; zero |
+| Release simulator/safety regression | PASS | 232/232 in `goal53-fixed-camera-warmed-recheck-ctest-20261127.log` |
+| Aircraft modeled form, livery and gear at reference distances | PASS as aircraft subgate | packaged Ramp Level, active service, cinematic and Overview views |
+| Continuous apron treatment | PASS as ground subgate | fixed packaged Apron and Overview views; no salient large square slab lattice |
+| Production-quality GSE; airport-wide density/environment; portfolio-ready views | FAIL | fixed packaged Equipment Yard, Overview, service and cinematic captures |
+| Cesium, simulator authority, safety checks, synthetic-only scenery, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | build/runtime logs; no simulator/scenario or KAUO changes; no account action |
+| Goal 53 complete / human asset action required | NO / NO | original visual acceptance gates remain open; continue autonomous work |
+
+Build, capture index, hashes and screenshot/log pairs: `evidence/goal53/runtime/goal53-fixed-camera-warmed-recheck-index-20261127.json`. Direct visual assessment: `evidence/goal53/runtime/goal53-fixed-camera-warmed-recheck-assessment-20261127.json`.
+
 ### Working-tree asset review — 2026-11-27
 
 I also reviewed the independently packaged working-tree asset snapshot recorded in `evidence/goal53/runtime/goal53-uncommitted-asset-review-assessment-20261127.json`. It contains 12 unchanged 1920×1200 captures with live simulator state and passed the 232/232 Release CTest run. This is diagnostic evidence for that working-tree snapshot, not a replacement for the committed baseline package: its source edits were uncommitted and its exact camera readback was not recorded. Its performance gate failed (30.3–44.0 FPS over reference captures; 37.3–41.5 FPS in warmed Overview; zero sampled frames over 500 ms). Direct review confirms that the fixed Overview remains mostly empty apron/terrain, the equipment remains stylized, and the close aircraft still lacks sufficiently integrated landing-gear detail. The apron-grid subgate passes. Cesium remains enabled and no marketplace/account interaction or spend is reported. The Goal 53 visual and FPS gates remain open; no human asset action is required.
