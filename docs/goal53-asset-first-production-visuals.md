@@ -2892,3 +2892,21 @@ I also reviewed the independently packaged working-tree asset snapshot recorded 
 | Airport-wide composition, production GSE, aircraft, three-view portfolio | FAIL | direct packaged Overview, Equipment Yard, Ramp Level and service-view assessment |
 | Cesium, simulator authority, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | working-tree assessment and package evidence |
 | Goal 53 complete / human asset action required | NO / NO | continue autonomous improvement; the visual and performance gates are not met |
+
+### Continuation — static CC0 maintenance-display aircraft and rounded visual pad — 2026-11-27
+
+The fixed Overview still had little aircraft variety near its secondary hangar. I placed the already-imported CC0 regional turboprop as a static synthetic-campus display aircraft and generated a rounded 80 × 70 m visual pad beneath it. The aircraft and pad are non-colliding. The pad is not an AirportDesign surface, route or service area; the aircraft is not a simulator entity and has no viewer-side movement. The imported source mesh, LODs and CC0 provenance are documented in the existing asset provenance record.
+
+I built a fresh Cesium-enabled Win64 Development package and captured all 12 unchanged fixed 1920 × 1200 views with live simulation state plus the 35-second warmed Overview. The new display aircraft is visible in the Overview next to the secondary hangar. Runtime FPS was 47.1–61.6 across fixed views and 59.4–61.2 for warmed Overview samples; no sampled frame exceeded 500 ms. This is a small static-scene improvement, not a substitute for operational aircraft or the portfolio gate. The Overview remains dominated by empty apron, environment dressing and density are insufficient, and Equipment Yard GSE still reads stylized rather than production quality.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 display aircraft and non-colliding rounded pad in packaged runtime | PASS as static scenery subgate | `goal53-static-display-pad-rounded-cw-full-capture-index-20261127.json`; `goal53-static-display-pad-rounded-cw-20261127-airport-overview.png` |
+| Original fixed views and live simulator state | PASS | 12 views at 1920 × 1200 in the package capture index |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 47.1–61.6; 59.4–61.2; zero |
+| Release simulator/safety regression | PASS | 232/232 in `goal53-static-display-pad-rounded-cw-ctest-result-20261127.json` |
+| Airport-wide composition, production GSE and three-view portfolio | FAIL | direct packaged Overview, Equipment Yard and service-view review |
+| Simulator authority, safety, AirportDesign geometry, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | display-only static dressing; no simulator or scenario edits |
+| Goal 53 complete / human asset action required | NO / NO | visual gates remain open; continue autonomous work |
+
+Package, per-view runtime evidence and hashes: `evidence/goal53/runtime/goal53-static-display-pad-rounded-cw-full-capture-index-20261127.json`. The capture is a working-tree package built from the base commit plus the scoped viewer change recorded in this continuation.

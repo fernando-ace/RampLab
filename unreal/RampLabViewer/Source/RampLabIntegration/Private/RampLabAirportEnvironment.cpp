@@ -160,6 +160,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalCargoHangar(
         TEXT("/Game/Goal53/Environment/SM_RampLabCargoHangar.SM_RampLabCargoHangar"));
     OriginalCargoHangarMesh = OriginalCargoHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayTurboprop(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner.SM_CC0RegionalTurbopropAirliner"));
+    StaticDisplayTurbopropMesh = StaticDisplayTurboprop.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> GseDepotCanopy(
         TEXT("/Game/Goal53/Environment/SM_RampLabGseDepotCanopy.SM_RampLabGseDepotCanopy"));
     GseDepotCanopyMesh = GseDepotCanopy.Object;
@@ -1942,6 +1945,67 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         ToLocal({165.0, 552.0}, GroundOffsetCm), FVector::OneVector);
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false"));
+                }
+                if (StaticDisplayTurbopropMesh != nullptr) {
+                    const double GroundOffsetCm = -StaticDisplayTurbopropMesh->GetBoundingBox().Min.Z + 3.0;
+                    // This rounded display pad is static and non-colliding; it
+                    // adds no surface, route, support area, or authority to the
+                    // simulator's AirportDesign.
+                    auto* DisplayPad = NewObject<UProceduralMeshComponent>(this,
+                        TEXT("DemoVisualOnlyMaintenanceDisplayPad"));
+                    DisplayPad->SetupAttachment(SceneRoot);
+                    DisplayPad->SetMobility(EComponentMobility::Static);
+                    DisplayPad->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    DisplayPad->SetCastShadow(false);
+                    TArray<FVector> PadVertices{FVector::ZeroVector};
+                    TArray<FVector> PadNormals{FVector::UpVector};
+                    TArray<FVector2D> PadUvs{FVector2D(0.5, 0.5)};
+                    TArray<FColor> PadColors{FColor::White};
+                    TArray<FProcMeshTangent> PadTangents{FProcMeshTangent(FVector::ForwardVector, false)};
+                    TArray<int32> PadTriangles;
+                    constexpr double PadHalfWidthCm = 4000.0;
+                    constexpr double PadHalfLengthCm = 3500.0;
+                    constexpr double PadCornerRadiusCm = 450.0;
+                    constexpr int32 PadCornerSegments = 6;
+                    struct FDisplayPadCorner { FVector2D Center; double StartDegrees; double EndDegrees; };
+                    const FDisplayPadCorner PadCorners[] = {
+                        {FVector2D(PadHalfWidthCm - PadCornerRadiusCm, PadHalfLengthCm - PadCornerRadiusCm), 0.0, 90.0},
+                        {FVector2D(-PadHalfWidthCm + PadCornerRadiusCm, PadHalfLengthCm - PadCornerRadiusCm), 90.0, 180.0},
+                        {FVector2D(-PadHalfWidthCm + PadCornerRadiusCm, -PadHalfLengthCm + PadCornerRadiusCm), 180.0, 270.0},
+                        {FVector2D(PadHalfWidthCm - PadCornerRadiusCm, -PadHalfLengthCm + PadCornerRadiusCm), 270.0, 360.0},
+                    };
+                    for (const auto& Corner : PadCorners) {
+                        for (int32 Segment = 0; Segment <= PadCornerSegments; ++Segment) {
+                            const double Alpha = static_cast<double>(Segment) / PadCornerSegments;
+                            const double Angle = FMath::DegreesToRadians(
+                                FMath::Lerp(Corner.StartDegrees, Corner.EndDegrees, Alpha));
+                            const double X = Corner.Center.X + PadCornerRadiusCm * FMath::Cos(Angle);
+                            const double Y = Corner.Center.Y + PadCornerRadiusCm * FMath::Sin(Angle);
+                            PadVertices.Emplace(X, Y, 0.0);
+                            PadNormals.Add(FVector::UpVector);
+                            PadUvs.Emplace(X / 1000.0, Y / 1000.0);
+                            PadColors.Add(FColor::White);
+                            PadTangents.Emplace(FVector::ForwardVector, false);
+                        }
+                    }
+                    const int32 PadPerimeterCount = PadVertices.Num() - 1;
+                    for (int32 Vertex = 0; Vertex < PadPerimeterCount; ++Vertex) {
+                        PadTriangles.Add(0);
+                        PadTriangles.Add(((Vertex + 1) % PadPerimeterCount) + 1);
+                        PadTriangles.Add(Vertex + 1);
+                    }
+                    DisplayPad->CreateMeshSection(0, PadVertices, PadTriangles, PadNormals,
+                        PadUvs, PadColors, PadTangents, false);
+                    DisplayPad->SetMaterial(0, Apron);
+                    const FRampLabAirportPlacement DisplayPadPlacement = FRampLabAirportPlacement::Load();
+                    DisplayPad->SetWorldLocation(ToLocal({300.0, 590.0},
+                        DisplayPadPlacement.OperationalLayerHeightCm + 0.5));
+                    DisplayPad->RegisterComponent();
+                    StaticGeometry.Add(DisplayPad);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceAircraft"), StaticDisplayTurbopropMesh,
+                        ToLocal({300.0, 590.0}, GroundOffsetCm), FVector::OneVector, -90.0f);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only display: pad=80x70m local_x_m=300 local_y_m=590; aircraft=SM_CC0RegionalTurbopropAirliner yaw_deg=-90 collision=false simulator_entity=false airport_design_surface=false"));
                 }
 
                 // Static airport dressing is deliberately clear of every
