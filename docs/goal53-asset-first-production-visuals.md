@@ -3503,3 +3503,24 @@ The CC0 aircraft Interchange issue is resolved for the current static-mesh viewe
 | Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-aircraft-livery-variants-final-assessment-20261128.json`.
+
+### Continuation — CC0 fuselage shell finishes — 2026-11-28
+
+The previous Taxi capture showed that the first stable-entity palette changed only small trim/accent slots, leaving most CC0 aircraft shells white. Inspecting the public CC0 GLB materials confirmed that the airframes use a broad `shell` slot. I extended the viewer-only adapter to assign one of four light, fleet-coordinated shell finishes (`azure`, `copper`, `forest`, `slate`) alongside the existing trim/accent, only for Goal53 CC0 static meshes. The material-slot mapping does not touch glazing, navigation lights, metal, engines, or the dedicated AMVLab A320 slate livery. Aircraft transforms and all operational state continue to come from simulator snapshots. The source milestone is commit `5491bab` (`visuals: tint synthetic aircraft fuselages`).
+
+The Editor target and Cesium-enabled Win64 Development package passed. The original packaged suite captured all 12 fixed 1920×1200 views with live simulator state. Taxi logs confirm ID 1 remains on the dedicated A320 path and IDs 2–5 select the four shell/trim palettes. Direct review shows a modest color separation improvement, while the aircraft still lack sufficient detailed surfaces and realistic presentation to pass the original aircraft gate. The Overview still has large unused apron/terrain areas, and the GSE and airport composition gates remain open.
+
+Fixed-view FPS measured 42.5–51.7, failing the unchanged ≥45 FPS gate. Warmed Overview measured 46.8, 46.1, 48.0 and 48.9 FPS, passing ≥45; no sampled frame exceeded 500 ms. Release CTest 232/232 is carried forward from the immediately preceding viewer-only validation because no simulator, scenario, or safety code changed.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Four distinct CC0 shell finishes in packaged runtime | PASS as a color-variation subgate | Packaged Taxi image and stable-ID log entries |
+| Editor and Cesium-enabled packaged Game build | PASS | `goal53-aircraft-shell-liveries-editor-build-20261128.log`; `goal53-aircraft-shell-liveries-package-20261128.log` |
+| Original fixed suite, 12 views, live state, 1920×1200 | PASS for evidence acquisition | `goal53-aircraft-shell-liveries-full-capture-index-20261128.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | FAIL / PASS / PASS | 42.5–51.7; 46.1–48.9; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232; authority and safety sources unchanged |
+| Production aircraft/GSE, airport density, three portfolio views | FAIL | Direct packaged Overview, Taxi, GSE-focused, Low-angle and Cinematic review |
+| Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | CesiumForUnreal 2.29.1 enabled; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-aircraft-shell-liveries-assessment-20261128.json`.

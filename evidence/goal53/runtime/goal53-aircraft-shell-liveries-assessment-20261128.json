@@ -1,0 +1,89 @@
+{
+  "goal": "53",
+  "candidate": "cc0-aircraft-shell-livery-variants",
+  "result": "INCOMPLETE",
+  "source_commit": "5491bab",
+  "build": {
+    "editor": "PASS",
+    "editor_log": "evidence/goal53/runtime/goal53-aircraft-shell-liveries-editor-build-20261128.log",
+    "packaged_game": "PASS",
+    "package_log": "evidence/goal53/runtime/goal53-aircraft-shell-liveries-package-20261128.log",
+    "runtime": "Packaged Win64 Development game",
+    "cesium_plugin": "CesiumForUnreal 2.29.1",
+    "package_path": "artifacts/goal53-aircraft-shell-liveries-20261128/Windows/RampLabViewer.exe"
+  },
+  "capture": {
+    "index": "evidence/goal53/runtime/goal53-aircraft-shell-liveries-full-capture-index-20261128.json",
+    "index_sha256": "2F926091B2553469B42EEE46D94874CFC1A6207D94F670F921675B6996253C06",
+    "required_views": 12,
+    "captured_views": 12,
+    "all_1920x1200": true,
+    "all_have_live_simulation_state": true,
+    "reviewed_images": {
+      "airport-overview": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-airport-overview.png",
+        "sha256": "FA034A509A2A42AED9333AAE9EF83D1EDDE5697AD7CE2AE2F03BBABBF5921D38"
+      },
+      "apron-operation": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-apron-operation.png",
+        "sha256": "05B7704344FBA3EFA7041A383D5F3F6560FEB8E501A99CBF4D0AC9695CD502C0"
+      },
+      "taxi-operation": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-taxi-operation.png",
+        "sha256": "4C8B31F1C3E6599F67D517460F069C2ABF3C90998F775160DC18E026AE536431"
+      },
+      "low-angle-aircraft": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-low-angle-aircraft.png",
+        "sha256": "9913A71F5AC5BA24F66076BEB30F0DC60CFA8DBFA87A140A23B9D7302EA1CDDB"
+      },
+      "gse-focused": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-gse-focused.png",
+        "sha256": "CED84AA096EE4BC98253A4C94F742C87717DFBE53D36325FE314269BF3E7A575"
+      },
+      "cinematic-hero": {
+        "path": "evidence/goal53/after/goal53-aircraft-shell-liveries-cinematic-hero.png",
+        "sha256": "3B875D368376B69B4B5B606851CCC2075D407E1C831C6039F150954C091F759D"
+      }
+    }
+  },
+  "visual_change": {
+    "mapping": "Stable simulator entity ID selects one of four light shell finishes plus its matching trim/accent color for Goal53 CC0 static aircraft. Slot matching is limited to shell/trim/accent/livery. Glass, nav lights, engine and metal materials are untouched. Dedicated AMVLab A320 path remains unchanged.",
+    "runtime_log_evidence": "Packaged Taxi log reports ID 1 retained AMVLabA320 slate livery; IDs 2-5 map to copper, forest, slate, azure CC0 shells and accents.",
+    "visual_subgate": "PARTIAL: color separation is visible in Taxi; shell tint does not address simplified geometry, weak close detail, or overall aircraft realism."
+  },
+  "performance": {
+    "fixed_view_fps_min": 42.5,
+    "fixed_view_fps_max": 51.7,
+    "minimum_required_fps": 45,
+    "fixed_view_gate_passed": false,
+    "warmed_overview_samples_fps": [
+      46.8,
+      46.1,
+      48.0,
+      48.9
+    ],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms_zero": true
+  },
+  "regression": {
+    "release_ctest": "232/232 PASS, carried forward from immediately preceding viewer-only validation",
+    "ctest_log": "evidence/goal53/runtime/goal53-motion-blur-clear-simulator-ctest-20261128.log",
+    "simulator_or_scenario_sources_changed": false,
+    "safety_validation_changed": false,
+    "simulator_authority_preserved": true
+  },
+  "acceptance": {
+    "airport_wide_density_and_composition": "FAIL",
+    "production_aircraft_and_gse": "FAIL",
+    "three_portfolio_views": "FAIL",
+    "reason": [
+      "Direct packaged Overview still shows large empty pavement and sparse surrounding airport massing.",
+      "Aircraft remain below the production visual bar despite tinted shells; ground-equipment forms remain repetitive/simplified.",
+      "Fixed-view FPS minimum 42.5 is below the unchanged 45 FPS gate."
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal_complete": false
+  }
+}
