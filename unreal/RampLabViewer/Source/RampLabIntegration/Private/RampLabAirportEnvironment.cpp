@@ -705,15 +705,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double InsetX = FMath::Min(35.0, (MaxX - MinX) * 0.08);
                     const double InsetY = FMath::Min(12.0, (MaxY - MinY) * 0.1);
                     const double MastGroundZ = -ApronLightMastMesh->GetBoundingBox().Min.Z + 2.0;
+                    // Keep the four apron floodlights on the perimeter while
+                    // shifting the two west-edge masts east. Their former
+                    // corners sat directly in the A1 service sightline.
+                    const airside::Point2d MastPositions[] = {
+                        {MinX + InsetX + 100.0, MinY + InsetY},
+                        {MinX + InsetX + 140.0, MaxY - InsetY},
+                        {MaxX - InsetX, MinY + InsetY},
+                        {MaxX - InsetX, MaxY - InsetY},
+                    };
                     int32 MastIndex = 0;
-                    for (const double X : {MinX + InsetX, MaxX - InsetX}) {
-                        for (const double Y : {MinY + InsetY, MaxY - InsetY}) {
-                            AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
-                                ApronLightMastMesh, ToLocal({X, Y}, MastGroundZ), FVector::OneVector);
-                        }
+                    for (const auto& Position : MastPositions) {
+                        AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
+                            ApronLightMastMesh, ToLocal(Position, MastGroundZ), FVector::OneVector);
                     }
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_LIGHT_MASTS count=%d apron_bounds_m=(%.1f,%.1f)-(%.1f,%.1f)"),
+                        TEXT("GOAL53_APRON_LIGHT_MASTS count=%d apron_bounds_m=(%.1f,%.1f)-(%.1f,%.1f) west_edge_shifts_m=100,140 collision=false"),
                         MastIndex, MinX, MinY, MaxX, MaxY);
                 }
 
