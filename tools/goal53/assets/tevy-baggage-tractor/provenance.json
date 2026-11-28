@@ -72,5 +72,5 @@
     "unreal_asset": "/Game/Goal53/GSE/SM_TevyStaticBaggageTrain",
     "placement": "One static equipment bay inside simulator-authored GSE depot; no collision, simulator identity, route, or operational participation."
   },
-  "review_status": "Static three-LOD display train imported and packaged using existing project PBR assets; live articulated GSE remains snapshot-driven. Latest package captured 12 views. Warmed Overview passed at 46.9-49.4 FPS with zero >500 ms frames; the cold Overview sample was 37.9 FPS, so the fixed-view floor fails. Airport-wide and production-GSE visual gates remain incomplete; no human asset action is required at this point."
+  "review_status": "Static three-LOD display train imported and packaged using committed project PBR assets; live articulated GSE remains snapshot-driven. The clean-checkout package captured all 12 views. Fixed-view FPS ranged 39.1-47.0; warmed Overview ranged 44.8-48.8, leaving both FPS gates below threshold in some samples; no frame exceeded 500 ms. Airport-wide and production-GSE visual gates remain incomplete; no human asset action is required at this point."
 }
