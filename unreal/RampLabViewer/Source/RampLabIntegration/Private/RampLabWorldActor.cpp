@@ -246,6 +246,12 @@ void ARampLabWorldActor::BeginPlay()
         CreateMaterial(FLinearColor(0.09f, 0.24f, 0.16f)),
         CreateMaterial(FLinearColor(0.18f, 0.26f, 0.33f)),
     };
+    AircraftShellVariants = {
+        CreateMaterial(FLinearColor(0.70f, 0.82f, 0.94f)),
+        CreateMaterial(FLinearColor(0.94f, 0.76f, 0.66f)),
+        CreateMaterial(FLinearColor(0.68f, 0.86f, 0.73f)),
+        CreateMaterial(FLinearColor(0.68f, 0.77f, 0.88f)),
+    };
     FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
     FuelHoseMaterial = CreateMaterial(FLinearColor(0.070f, 0.063f, 0.048f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
@@ -498,6 +504,8 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         const TCHAR* AccentName = LiveryVariant == 1U ? TEXT("copper")
             : LiveryVariant == 2U ? TEXT("forest")
             : LiveryVariant == 3U ? TEXT("slate") : TEXT("azure");
+        TObjectPtr<UMaterialInstanceDynamic> AircraftShellForEntity = AircraftShellVariants.IsValidIndex(LiveryVariant)
+            ? AircraftShellVariants[LiveryVariant] : AircraftMaterial;
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
             bHasDedicatedModel ? SelectedAircraftMesh : SphereMesh.Get());
         Actor->SetActorScale3D(bHasDedicatedModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
@@ -522,14 +530,16 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
             for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
                 const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString().ToLower();
-                if (SlotName.Contains(TEXT("trim")) || SlotName.Contains(TEXT("accent"))
+                if (SlotName.Contains(TEXT("shell"))) {
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, AircraftShellForEntity);
+                } else if (SlotName.Contains(TEXT("trim")) || SlotName.Contains(TEXT("accent"))
                     || SlotName.Contains(TEXT("livery"))) {
                     Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, AircraftAccentForEntity);
                 }
             }
             UE_LOG(LogRampLab, Display,
-                TEXT("Synthetic aircraft livery: id=%u accent=%s; stable-entity presentation only, simulator type and authority unchanged"),
-                Aircraft.id.value(), AccentName);
+                TEXT("Synthetic aircraft livery: id=%u shell=%s accent=%s; stable-entity presentation only, simulator type and authority unchanged"),
+                Aircraft.id.value(), AccentName, AccentName);
         } else if (!bHasDedicatedModel) {
             Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         }

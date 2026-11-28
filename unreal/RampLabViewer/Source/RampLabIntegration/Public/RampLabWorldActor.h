@@ -95,6 +95,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftGlassMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> AircraftAccentMaterial;
     UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> AircraftAccentVariants;
+    UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> AircraftShellVariants;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FuelMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> FuelHoseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> BaggageMaterial;
