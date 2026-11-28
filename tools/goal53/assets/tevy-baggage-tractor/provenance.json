@@ -7,6 +7,11 @@
   "spend_usd": 0,
   "source_sha256": "15f59f862360e5e78dbc42f328df1a519fb54453ea1238bc414f65fd3d6d607a",
   "source_bytes": 2819204,
+  "source_lods": [
+    {"level": 0, "url": "https://tevy.dev/models/baggage-tractor/v1/lod0.glb", "triangles": 66584, "bytes": 2819204, "sha256": "15f59f862360e5e78dbc42f328df1a519fb54453ea1238bc414f65fd3d6d607a"},
+    {"level": 1, "url": "https://tevy.dev/models/baggage-tractor/v1/lod1.glb", "triangles": 18494, "bytes": 962356, "sha256": "c0a16046effc860ccf352481ccc8f182a4ebad8a6c840965d19f11d66b14132f"},
+    {"level": 2, "url": "https://tevy.dev/models/baggage-tractor/v1/lod2.glb", "triangles": 10176, "bytes": 259620, "sha256": "693b92d1d97eaf9938e0172b0669d9a106e0796065d3f66466872293131ed101"}
+  ],
   "source_geometry": {
     "triangle_count": 66584,
     "declared_dimensions_m": [1.66, 2.03, 13.24],
@@ -20,9 +25,19 @@
     "tyre_color.png": "2ee0496d09eaa63c491a987d21950f06e317aedf6dac1b5e4a5e98ac632573ce"
   },
   "conversion": {
-    "source_route": "meshopt + quantization decode, Basis KTX2 to PNG, Blender 5.2.3 hierarchy extraction to four static FBX assets, Unreal 5.8.3 Python import",
+    "source_route": "meshopt + quantization decode, Basis KTX2 conversion, Blender 5.2.3 named-part extraction into four static FBX LODGroups with pivot-baked geometry and normalized material identities, Unreal 5.8.3 native FBX static-mesh LOD import",
     "materials": "Project-owned Unreal PBR materials bind source body base color, normal, roughness, and tire base color maps; matching existing project enamel/metal/glass instances bind remaining slots.",
     "simulator_authority": "Viewer-side presentation adapter only. C++ snapshot remains authoritative; KAUO status unchanged."
   },
-  "review_status": "Import successful; packaged runtime visual review pending. Does not establish Goal 53 acceptance."
+  "imported_lods": {
+    "levels": 3,
+    "part_triangles_by_asset_lod0_lod1_lod2": {
+      "TevyBaggageTractor": [17108, 5250, 4020],
+      "TevyBaggageCart1": [16296, 4234, 2040],
+      "TevyBaggageCart2": [16431, 4364, 2052],
+      "TevyBaggageCart3": [16563, 4462, 2064]
+    },
+    "unreal_material_slots": {"tractor": 9, "each_cart": 6}
+  },
+  "review_status": "Three source-derived static-mesh LODs imported successfully with normalized material slots. Packaged runtime and performance verification pending; does not establish Goal 53 acceptance."
 }

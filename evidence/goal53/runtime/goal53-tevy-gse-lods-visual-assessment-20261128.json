@@ -1,0 +1,68 @@
+{
+  "status": "INCOMPLETE",
+  "source_commit_before_changes": "0aa8ab8ee70db91c3f3d4cdfcdef524016e57cc6",
+  "working_tree_build": true,
+  "package_index": "evidence/goal53/runtime/goal53-tevy-gse-lods-full-capture-index-20261128.json",
+  "build_log": "evidence/goal53/runtime/goal53-tevy-gse-lods-package-20261128.log",
+  "asset_import_log": "evidence/goal53/runtime/goal53-tevy-gse-lod-groups-import-20261128.log",
+  "lod_inspection_log": "evidence/goal53/runtime/goal53-tevy-gse-lod-inspection-20261128.log",
+  "asset_provenance": "tools/goal53/assets/tevy-baggage-tractor/provenance.json",
+  "visual_review": {
+    "evidence_type": "actual packaged Win64 Development runtime screenshots",
+    "resolution": "1920x1200",
+    "fixed_views_reviewed": [
+      "airport-overview",
+      "apron-operation",
+      "active-aircraft-service",
+      "taxi-operation",
+      "runway-environment",
+      "low-angle-aircraft",
+      "gse-focused",
+      "cinematic-hero"
+    ],
+    "tevy_baggage_lod_subgate": "PASS: four static meshes each contain three publisher-derived LODs with stable PBR material slots; the packaged GSE-focused view displays recognizable tractors and carts.",
+    "airport_wide_composition": "FAIL: overview and apron remain sparse with broad pavement, low-density environment dressing, and simplified airport context.",
+    "production_gse_portfolio": "FAIL overall: the baggage train is materially improved, but other visible GSE and the airport-wide equipment composition do not satisfy the original portfolio bar.",
+    "aircraft_and_three_view_portfolio": "FAIL: aircraft and airport presentation remain below the original strict visual acceptance standard.",
+    "overall_visual_gate": "FAIL"
+  },
+  "performance": {
+    "reference_fps_min": 29.8,
+    "reference_fps_max": 41.8,
+    "reference_fps_gate": "FAIL: unchanged minimum is 45 FPS",
+    "warmed_overview_fps": [
+      39.2,
+      40.7,
+      41.2,
+      41.7
+    ],
+    "warmed_overview_gate": "FAIL: one or more samples below unchanged 45 FPS minimum",
+    "frames_over_500ms": 0,
+    "same_session_lod0_control": {
+      "package": "artifacts/goal53-tevy-gse-20261128/Windows/RampLabViewer.exe",
+      "view": "airport-overview",
+      "fps_samples": [
+        36.3
+      ],
+      "capture_log": "evidence/goal53/runtime/goal53-tevy-gse-lod0-control-20261128-airport-overview.log",
+      "interpretation": "Control also failed during the same session; these measurements do not isolate the new LOD import as the cause of the observed FPS shortfall."
+    },
+    "new_package_followup_overview_fps": [
+      39.2,
+      40.9
+    ],
+    "followup_capture_log": "evidence/goal53/runtime/goal53-tevy-gse-lods-followup-20261128-airport-overview.log"
+  },
+  "simulator_regression": {
+    "ctest_log": "evidence/goal53/simulator-ctest-2026-11-28.log",
+    "release_tests_passed": 232,
+    "release_tests_total": 232,
+    "result": "PASS in preceding viewer-only iteration; this iteration changed only viewer asset import/presentation and evidence."
+  },
+  "cesium_plugin": "Project-local CesiumForUnreal was available and included in the packaged build; no account interaction was used.",
+  "simulator_authority": "C++ simulator snapshots remain authoritative; viewer-side static baggage assets and path-history articulation only.",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "human_asset_action_required": false,
+  "goal_complete": false
+}

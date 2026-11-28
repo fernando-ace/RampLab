@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged-runtime review is indexed at `evidence/goal53/runtime/goal53-tevy-gse-full-capture-index-20261128.json` and assessed in `evidence/goal53/runtime/goal53-tevy-gse-visual-assessment-20261128.json`. The CC0 Tevy baggage tractor and three-cart set now renders as snapshot-driven static meshes with source PBR maps and visible articulation. All 12 unchanged 1920×1200 views contain live simulator state. Reference FPS is 41.4–51.0 (FAIL against the unchanged ≥45 gate); warmed Overview is 48.5–51.2 (PASS) and no sampled frame exceeded 500 ms. Release CTest passes 232/232. The airport-wide composition, production GSE portfolio, aircraft detail, and three-view portfolio still fail the unchanged visual bar. CesiumForUnreal and the FBX static-mesh conversion path are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged-runtime review is indexed at `evidence/goal53/runtime/goal53-tevy-gse-lods-full-capture-index-20261128.json` and assessed below. All 12 unchanged 1920×1200 views contain live simulator state. This iteration imports three publisher-provided static-mesh LODs for the CC0 Tevy tractor and carts, with normalized material slots. Reference FPS is 29.8–41.8 and warmed Overview is 39.2–41.7, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. A same-session LOD0 control Overview measured 36.3 FPS, so the new package did not isolate the cause of the current FPS shortfall. The airport-wide composition, production GSE portfolio, aircraft detail, and three-view portfolio still fail the unchanged visual bar. Release CTest remains 232/232 from the preceding viewer-only iteration. CesiumForUnreal and the FBX static-mesh conversion path are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — CC0 Tevy baggage-train import and packaged evaluation — 2026-11-28
 
@@ -23,6 +23,25 @@ Reference samples were 41.4–51.0 FPS, so the unchanged ≥45 FPS gate fails; t
 | Airport-wide density, production GSE portfolio, aircraft detail, three-view visual bar | FAIL | direct packaged Overview, Apron, Equipment Yard, Ramp Level, and Taxi review |
 | Simulator authority, safety checks, camera/threshold criteria, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-only adapter; unchanged tests and fixed suite |
 | Goal 53 complete / human asset action required | NO / NO | original visual and fixed FPS gates remain unmet; continue autonomous work |
+
+### Continuation — native CC0 baggage-train LOD groups and packaged validation — 2026-11-28
+
+The publisher's LOD1 and LOD2 were verified by hash alongside LOD0 and converted into native FBX LOD groups in Blender. Unreal 5.8's built-in FBX static-mesh import created three LODs on the tractor and all carts; a commandlet inspection confirms render triangle counts of 17,108 / 5,250 / 4,020 for the tractor and about 16,300 / 4,200 / 2,050 for each cart. Material names are normalized before export so Unreal retains the same nine tractor slots and six cart slots across LODs. The import pipeline, source hashes, converted triangle counts, and per-package inspection are recorded in `tools/goal53/assets/tevy-baggage-tractor/` and the `goal53-tevy-gse-lod-*20261128.log` evidence.
+
+The Cesium-enabled packaged Game and Editor targets built successfully. The fixed-view capture suite again produced 12/12 live-state images at 1920×1200. The GSE-focused package view confirms recognizable, textured tractor and trailer forms; the actual Overview and Apron images remain sparse, and the runway/terrain/terminal composition still does not meet the original visual gate. The performance suite measured 29.8–41.8 FPS; warmed Overview measured 39.2–41.7, failing the original ≥45 requirement. A subsequent overview sample on the new package measured 39.2 and 40.9 FPS. As a control, the previous LOD0 package measured 36.3 FPS in the same session; therefore these captures demonstrate a current machine/package FPS failure but do not establish that the LOD import caused it. No sampled frame exceeded 500 ms. Inspection confirms three imported levels and auto-computed LOD screen sizes. KAUO remains `DATA_BLOCKED`, the C++ simulator remains authoritative, and spend remains $0.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Public CC0 source LOD0/1/2 and reproducible native FBX LOD-group conversion | PASS as asset pipeline subgate | Tevy `README.md`, `provenance.json`, export script, import log |
+| Three imported LODs and stable PBR slot sets on tractor and three carts | PASS | `goal53-tevy-gse-lod-groups-import-20261128.log`; `goal53-tevy-gse-lod-inspection-20261128.log` |
+| Cesium-enabled packaged Game/Editor build; 12 unchanged live-state views | PASS | `goal53-tevy-gse-lods-package-20261128.log`; `goal53-tevy-gse-lods-full-capture-index-20261128.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45 | FAIL / FAIL | fixed 29.8–41.8; warmed 39.2–41.7; same-session LOD0 control Overview 36.3 |
+| Frames over 500 ms | PASS | zero across fixed and warmed views |
+| Airport-wide production visual acceptance | FAIL | packaged Overview, Apron, and GSE-focused images; empty pavement and simplified environment remain |
+| Simulator authority, safety, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-side static assets only; no simulator/scenario changes or account/spend actions |
+| Goal 53 complete / human asset action required | NO / NO | visual and measured FPS gates remain unmet; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-tevy-gse-lods-visual-assessment-20261128.json`.
 
 ### Continuation — CC0 campus-edge groves and current worktree package review — 2026-11-27
 

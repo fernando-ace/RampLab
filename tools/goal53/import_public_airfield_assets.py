@@ -77,8 +77,9 @@ for source_name,asset_name,dest in items:
  else:
   lod_source=original_gse/'lods'/(source_name+'.fbx')
   source=(lod_source if is_original_gse and lod_source.is_file() else original_gse/(source_name+'.fbx')) if is_original_gse else fbx/(source_name+'.fbx')
-  has_source_lods=is_original_gse and lod_source.is_file() or source_name in {
-   'regional-turboprop-airliner','TwinTurbopropCommuter','RegionalJetAirliner','MidsizeBusinessJet'}
+ has_source_lods=is_original_gse and lod_source.is_file() or source_name in {
+  'regional-turboprop-airliner','TwinTurbopropCommuter','RegionalJetAirliner','MidsizeBusinessJet',
+  'TevyBaggageTractor','TevyBaggageCart1','TevyBaggageCart2','TevyBaggageCart3'}
  if not source.is_file(): raise FileNotFoundError(str(source))
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
