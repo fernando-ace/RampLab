@@ -53,6 +53,10 @@ items=[
  ('SM_RampLabBeltLoader','SM_RampLabBeltLoader','/Game/Goal53/GSE'),
  ('SM_RampLabPushbackTractor','SM_RampLabPushbackTractor','/Game/Goal53/GSE'),
  ('SM_RampLabFuelServiceTruck','SM_RampLabFuelServiceTruck','/Game/Goal53/GSE'),
+ ('TevyBaggageTractor','SM_TevyBaggageTractor','/Game/Goal53/GSE'),
+ ('TevyBaggageCart1','SM_TevyBaggageCart1','/Game/Goal53/GSE'),
+ ('TevyBaggageCart2','SM_TevyBaggageCart2','/Game/Goal53/GSE'),
+ ('TevyBaggageCart3','SM_TevyBaggageCart3','/Game/Goal53/GSE'),
  ('gse-depot-canopy','SM_RampLabGseDepotCanopy','/Game/Goal53/Environment'),
 ]
 command_line=unreal.SystemLibrary.get_command_line()
@@ -79,8 +83,8 @@ for source_name,asset_name,dest in items:
  options=unreal.FbxImportUI()
  options.set_editor_property('import_mesh',True)
  options.set_editor_property('import_as_skeletal',False)
- options.set_editor_property('import_materials',True)
- options.set_editor_property('import_textures',True)
+ options.set_editor_property('import_materials',not source_name.startswith('TevyBaggage'))
+ options.set_editor_property('import_textures',not source_name.startswith('TevyBaggage'))
  options.set_editor_property('mesh_type_to_import',unreal.FBXImportType.FBXIT_STATIC_MESH)
  mesh_data=options.get_editor_property('static_mesh_import_data')
  mesh_data.set_editor_property('combine_meshes',True)
@@ -106,6 +110,85 @@ for source_name,asset_name,dest in items:
  asset_path=dest+'/'+asset_name
  mesh=unreal.EditorAssetLibrary.load_asset(asset_path)
  if not mesh: raise RuntimeError('Static mesh import failed: '+asset_path)
+ if source_name=='TevyBaggageTractor':
+  # The FBX SDK importer reports an invalid translator for the embedded PNGs
+  # emitted by Blender from the source KTX2 images. Import those same PNG
+  # payloads explicitly and wire native project materials to the named slots.
+  texture_dir=root/'tools/goal53/assets/tevy-baggage-tractor/textures'
+  textures={}
+  for name in ('body_color','nrm0','rough0','tyre_color'):
+   path=texture_dir/(name+'.png')
+   task=unreal.AssetImportTask()
+   task.set_editor_property('filename',str(path))
+   task.set_editor_property('destination_path','/Game/Goal53/GSE/Tevy')
+   task.set_editor_property('destination_name','T_Tevy_'+name)
+   task.set_editor_property('automated',True)
+   task.set_editor_property('replace_existing',True)
+   task.set_editor_property('save',True)
+   unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+   texture=unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/T_Tevy_'+name)
+   if not texture: raise RuntimeError('Tevy texture import failed: '+name)
+   if name in ('nrm0','rough0'): texture.set_editor_property('srgb',False)
+   unreal.EditorAssetLibrary.save_asset('/Game/Goal53/GSE/Tevy/T_Tevy_'+name,only_if_is_dirty=False)
+   textures[name]=texture
+  def make_textured_material(name,albedo,normal=None,rough=None):
+   material=unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/'+name)
+   if not material:
+    material=unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+     name,'/Game/Goal53/GSE/Tevy',unreal.Material,unreal.MaterialFactoryNew())
+   color=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionTextureSample,-400,0)
+   color.set_editor_property('texture',albedo)
+   unreal.MaterialEditingLibrary.connect_material_property(color,'RGB',unreal.MaterialProperty.MP_BASE_COLOR)
+   if normal:
+    node=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionTextureSample,-400,180)
+    node.set_editor_property('texture',normal)
+    unreal.MaterialEditingLibrary.connect_material_property(node,'RGB',unreal.MaterialProperty.MP_NORMAL)
+   if rough:
+    node=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionTextureSample,-400,360)
+    node.set_editor_property('texture',rough)
+    unreal.MaterialEditingLibrary.connect_material_property(node,'R',unreal.MaterialProperty.MP_ROUGHNESS)
+   unreal.MaterialEditingLibrary.recompile_material(material)
+   unreal.EditorAssetLibrary.save_asset('/Game/Goal53/GSE/Tevy/'+name,only_if_is_dirty=False)
+   return material
+  body=make_textured_material('M_TevyBody',textures['body_color'],textures['nrm0'],textures['rough0'])
+  tyre=make_textured_material('M_TevyTyre',textures['tyre_color'])
+  material_map={
+   'body':body,'tyre':tyre,
+   'red':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel'),
+   'beacon':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels'),
+   'lamp':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_led_lens'),
+   'screen':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass'),
+   'mirror':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+   'rim':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy'),
+   'bolt':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+  }
+  slots=list(mesh.get_editor_property('static_materials'))
+  for slot in slots:
+   key=str(slot.get_editor_property('material_slot_name')).lower().split('_')[-1]
+   selected=material_map.get(key,body)
+   if not selected: raise RuntimeError('Missing project PBR material for Tevy slot '+key)
+   slot.set_editor_property('material_interface',selected)
+  mesh.set_editor_property('static_materials',slots)
+  unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
+  unreal.log('GOAL53_TEVY_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
+ elif source_name.startswith('TevyBaggageCart'):
+  material_map={
+   'body':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyBody'),
+   'tyre':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/Tevy/M_TevyTyre'),
+   'red':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel'),
+   'beacon':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels'),
+   'rim':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy'),
+   'bolt':unreal.EditorAssetLibrary.load_asset('/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel'),
+  }
+  slots=list(mesh.get_editor_property('static_materials'))
+  for slot in slots:
+   key=str(slot.get_editor_property('material_slot_name')).lower().split('_')[-1]
+   selected=material_map.get(key,material_map['body'])
+   if not selected: raise RuntimeError('Missing project PBR material for Tevy cart slot '+key)
+   slot.set_editor_property('material_interface',selected)
+  mesh.set_editor_property('static_materials',slots)
+  unreal.EditorAssetLibrary.save_asset(asset_path,only_if_is_dirty=False)
+  unreal.log('GOAL53_TEVY_PBR_BOUND '+json.dumps({'asset':asset_path,'slots':[str(s.get_editor_property('material_slot_name')) for s in slots]}))
  if is_original_gse:
   # FBX replace imports can create fresh source materials and detach the
   # project-owned PBR instances. Rebind by the stable authored slot identity.

@@ -29,6 +29,7 @@ CMakeUserPresets.json
 
 # Unreal generated state and build output
 /Intermediate/
+tools/goal53/assets/tevy-baggage-tractor/Intermediate/
 unreal/**/Binaries/
 unreal/**/DerivedDataCache/
 unreal/**/Intermediate/

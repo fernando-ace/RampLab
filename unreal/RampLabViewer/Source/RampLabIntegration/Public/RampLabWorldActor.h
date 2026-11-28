@@ -70,6 +70,10 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant1Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant2Mesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageCartVariant3Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageTractorMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart1Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart2Mesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> TevyBaggageCart3Mesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> BaseMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadOpenMaterial;
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> RoadClosedMaterial;

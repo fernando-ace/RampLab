@@ -1,0 +1,53 @@
+{
+  "status": "INCOMPLETE",
+  "source_commit_before_changes": "fd8004d61322eef881306e6aa2ddeedc3992ce28",
+  "working_tree_build": true,
+  "package_index": "evidence/goal53/runtime/goal53-tevy-gse-full-capture-index-20261128.json",
+  "supplemental_equipment_detail_index": "evidence/goal53/runtime/goal53-tevy-gse-detail-index-20261128.json",
+  "build_log": "evidence/goal53/runtime/goal53-tevy-gse-package-20261128.log",
+  "asset_import_log": "evidence/goal53/runtime/goal53-tevy-gse-import-final-20261127.log",
+  "asset_provenance": "tools/goal53/assets/tevy-baggage-tractor/provenance.json",
+  "visual_review": {
+    "evidence_type": "actual packaged Win64 Development runtime screenshots",
+    "resolution": "1920x1200",
+    "fixed_views_reviewed": [
+      "airport-overview",
+      "apron-operation",
+      "active-aircraft-service",
+      "taxi-operation",
+      "low-angle-aircraft",
+      "gse-focused"
+    ],
+    "supplemental_views_reviewed": ["equipment-detail"],
+    "tevy_baggage_asset_subgate": "PASS: four source-derived static meshes import with PBR maps, appear in packaged runtime, and log simulator-snapshot-driven trailer articulation while turning.",
+    "airport_wide_composition": "FAIL: large open pavement and terrain, sparse apron occupancy, and distant terminal/context remain visually dominant.",
+    "production_gse_portfolio": "FAIL: baggage tractor and three carts improve materially, but remaining visible vehicle categories and broader equipment composition do not meet the production-quality portfolio bar.",
+    "aircraft_and_three_view_portfolio": "FAIL: close aircraft and taxi views retain simplified forms/detail; the overall three-view set remains below the original bar.",
+    "overall_visual_gate": "FAIL"
+  },
+  "performance": {
+    "reference_fps_min": 41.4,
+    "reference_fps_max": 51.0,
+    "reference_fps_gate": "FAIL: unchanged minimum is 45 FPS",
+    "warmed_overview_fps": [48.5, 50.9, 51.2, 51.1],
+    "warmed_overview_gate": "PASS: all samples meet unchanged 45 FPS minimum",
+    "frames_over_500ms": 0,
+    "three_low_reference_views": {
+      "airport-overview": 41.4,
+      "active-aircraft-service_min": 43.3,
+      "taxi-operation_min": 41.9
+    }
+  },
+  "simulator_regression": {
+    "ctest_log": "evidence/goal53/simulator-ctest-2026-11-28.log",
+    "release_tests_passed": 232,
+    "release_tests_total": 232,
+    "result": "PASS"
+  },
+  "cesium_plugin": "Project-local CesiumForUnreal 2.29.1 was available and included in the packaged build without account interaction.",
+  "simulator_authority": "C++ simulator snapshots remain authoritative; viewer-only baggage mesh selection and path-history articulation; no operational behavior changes.",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "human_asset_action_required": false,
+  "goal_complete": false
+}

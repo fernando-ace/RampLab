@@ -1,5 +1,7 @@
 # Goal 53 external asset source
 
+- Tevy Baggage Tractor and Carts: CC0 1.0 Universal per publisher; direct public LOD0 GLB acquired without account or spend. Source hash, 4 decoded source texture hashes, license, pivots, reproducible meshopt/KTX2-to-FBX conversion, and Unreal PBR material import are documented in `tevy-baggage-tractor/README.md` and `tevy-baggage-tractor/provenance.json`. Four separate static meshes are snapshot-driven for synthetic Demo Airport baggage vehicles. Packaged acceptance remains pending.
+
 - Asset: Narrow Body Twinjet Airliner, Aircraft Fleet and Airfield pack, 3DAssets.dev.
 - Direct model: https://cdn.3dassets.dev/assets/32591/v1/model.glb
 - Source listing: https://3dassets.dev/assets/narrow-body-twinjet-airliner-aircraft-fleet-and-airfield

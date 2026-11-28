@@ -176,6 +176,18 @@ ARampLabWorldActor::ARampLabWorldActor()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant3(
         TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.SM_RampLabBaggageTrailer_Variant3"));
     BaggageCartVariant3Mesh = BaggageCartVariant3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractor(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageTractor.SM_TevyBaggageTractor"));
+    TevyBaggageTractorMesh = TevyTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart1(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart1.SM_TevyBaggageCart1"));
+    TevyBaggageCart1Mesh = TevyCart1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart2(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart2.SM_TevyBaggageCart2"));
+    TevyBaggageCart2Mesh = TevyCart2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart3(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart3.SM_TevyBaggageCart3"));
+    TevyBaggageCart3Mesh = TevyCart3.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -569,7 +581,10 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
     for (const auto& Vehicle : Snapshot.vehicles) {
         if (VehicleActors.Contains(Vehicle.id.value())) continue;
         const bool bFuel = Vehicle.type == airside::ServiceType::Fueling;
-        UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get() : BaggageServiceVehicleMesh.Get();
+        const bool bTevyBaggage = bDemoAirport && Vehicle.type == airside::ServiceType::Baggage
+            && TevyBaggageTractorMesh != nullptr;
+        UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get()
+            : (bTevyBaggage ? TevyBaggageTractorMesh.Get() : BaggageServiceVehicleMesh.Get());
         const bool bHasDedicatedMesh = DedicatedMesh != nullptr;
         auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), bHasDedicatedMesh ? DedicatedMesh : CubeMesh.Get());
         if (!bFuel && bHasDedicatedMesh) {
@@ -579,7 +594,8 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         }
         Actor->SetActorScale3D(bHasDedicatedMesh ? FVector::OneVector
             : (bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f)));
-        if (bHasDedicatedMesh && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+        if (bHasDedicatedMesh && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"))
+            && !DedicatedMesh->GetPathName().Contains(TEXT("SM_TevyBaggageTractor")))
             Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         if (bHasDedicatedMesh) {
@@ -626,7 +642,9 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
         }
         UStaticMesh* CartVariants[] = {
-            BaggageCartVariant1Mesh.Get(), BaggageCartVariant2Mesh.Get(), BaggageCartVariant3Mesh.Get()};
+            bTevyBaggage ? TevyBaggageCart1Mesh.Get() : BaggageCartVariant1Mesh.Get(),
+            bTevyBaggage ? TevyBaggageCart2Mesh.Get() : BaggageCartVariant2Mesh.Get(),
+            bTevyBaggage ? TevyBaggageCart3Mesh.Get() : BaggageCartVariant3Mesh.Get()};
         const bool bHasBaggageCartMesh = BaggageCartMesh != nullptr
             || CartVariants[0] != nullptr || CartVariants[1] != nullptr || CartVariants[2] != nullptr;
         if (!bFuel && bHasBaggageCartMesh) {
@@ -637,7 +655,8 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 if (CartMesh == nullptr) continue;
                 auto* Cart = CreateMirrorActor(TEXT("BaggageCart"), Vehicle.id.value(), CartMesh);
                 Cart->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                Cart->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+                if (!bTevyBaggage)
+                    Cart->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
                 Carts.Add(Cart);
             }
             VehicleCartActors.Add(Vehicle.id.value(), MoveTemp(Carts));
@@ -821,6 +840,8 @@ void ARampLabWorldActor::ReconcileAutonomy(const airside::autonomy::AutonomySnap
 
 void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, float DeltaSeconds)
 {
+    const bool bDemoAirport = Snapshot.airport_design.has_value()
+        && Snapshot.airport_design->name == "RampLab Demo Airport";
     for (const auto& Road : Snapshot.roads) {
         if (UStaticMeshComponent* Mesh = RoadMeshes.FindRef(Road.id.value()).Get()) {
             const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
@@ -1039,7 +1060,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const bool bOriginalRampLabTractor = CurrentVehicleMesh != nullptr
             && (CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor"))
                 || CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor_Variant1")));
-        const float VehicleGroundOffsetCm = bOriginalRampLabTractor
+        const bool bTevyVehicle = CurrentVehicleMesh != nullptr
+            && CurrentVehicleMesh->GetPathName().Contains(TEXT("SM_TevyBaggageTractor"));
+        const float VehicleGroundOffsetCm = (bOriginalRampLabTractor || bTevyVehicle)
             ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
             : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
         const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
@@ -1112,7 +1135,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                         LastReportSeconds = RuntimeWallSeconds;
                     }
                 }
-                CartPathPosition.Z += -BaggageCartMesh->GetBoundingBox().Min.Z + 4.0f;
+                const UStaticMesh* CartMesh = Cart->GetStaticMeshComponent()->GetStaticMesh();
+                CartPathPosition.Z += (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
                 Cart->SetActorLocation(CartPathPosition);
                 Cart->SetActorRotation(FRotator(0.0f, CartPathYaw, 0.0f));
             }
