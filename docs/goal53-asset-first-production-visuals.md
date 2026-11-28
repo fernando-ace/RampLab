@@ -3401,3 +3401,21 @@ Direct inspection shows the fixed Overview remains dominated by a large, sparsel
 | Release simulator/safety CTest | PASS | 232/232 |
 | Strict visual gate / Goal 53 complete | FAIL / NO | Sparse Overview, stylized GSE/aircraft, fewer than three portfolio-ready views |
 | Human asset action required / spend | NO / $0 | Continue autonomous generation and integration |
+
+### Continuation — region-scale synthetic turf variation — 2026-11-28
+
+I added a reproducible V6 terrain material candidate using the already imported Poly Haven Sparse Grass CC0 PBR maps. Two lower-frequency noise octaves create broad regional color variation while adding no texture samples. The airport and landside access corridor retain their simulator-aligned level profile; only the collision-free synthetic surroundings use the terrain variation. Source generation and import are recorded in `tools/goal53/create_demo_terrain_fields_v6.py` and `tools/goal53/assets/pavement/terrain-fields-v6/unreal-import.json`.
+
+The Cesium-enabled packaged Win64 Development runtime captured all 12 original fixed views at 1920 × 1200 with live simulation state, plus warmed Overview. Fixed-view FPS ranged from 42.2 to 48.5; warmed Overview samples were 43.9, 47.3, 46.9 and 47.9 FPS. Both unchanged ≥45 FPS gates fail; no sampled frame exceeded 500 ms. Release CTest 232/232 was carried forward from the immediately preceding terrain-only change; this iteration changed viewer material presentation only. Package and capture provenance, hashes, measurements, and the machine-readable assessment are in `evidence/goal53/runtime/goal53-terrain-fields-v6-full-capture-index-20261128.json` and `goal53-terrain-fields-v6-assessment-20261128.json`.
+
+Direct inspection of the actual packaged Overview confirms somewhat greener surroundings and modest regional variation. The broad apron still dominates the composition, the apron remains sparse, and aircraft/GSE close views remain below the requested production bar. This is a limited landscape-material subgate, not an airport-wide visual pass. The existing locally restored CesiumForUnreal dependency builds without account interaction. The CC0 aircraft remains supported by the reproducible Blender-to-FBX static import adapter; this avoids the Interchange skeletal-hierarchy mismatch while keeping the simulator authoritative. Original GSE generation, permissive supporting assets, and documented provenance remain available for further autonomous work. KAUO remains `DATA_BLOCKED`; spend is $0.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Cesium-enabled packaged Win64 runtime and unchanged 12-view suite | PASS for evidence acquisition | Package log and full capture index; 12 live-state 1920 × 1200 views |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / FAIL / PASS | 42.2–48.5; 43.9–47.9; zero |
+| Release simulator/safety CTest | PASS, carried forward | 232/232 in `goal53-field-edge-relief-ctest-20261128.log`; no simulator or safety source changed |
+| Terrain variation | PARTIAL | Packaged Overview shows modest regional variation |
+| Airport composition, production aircraft/GSE, three portfolio views | FAIL | Direct packaged Overview, Apron, Equipment Yard, service, and aircraft views |
+| Simulator authority, safety, geometry, cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material change only; original camera suite and requirements unchanged |
+| Goal 53 complete / human asset action required | NO / NO | Visual and FPS gates remain open; continue autonomous work |
