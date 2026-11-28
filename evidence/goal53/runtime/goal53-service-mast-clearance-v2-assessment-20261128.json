@@ -1,0 +1,58 @@
+{
+  "source_commit": "6dd2f30d839939bfa845944914839037049827b9",
+  "candidate": "service mast clearance v2",
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-service-mast-clearance-v2-20261128/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-service-mast-clearance-v2-full-capture-index-20261128.json",
+  "capture_index_sha256": "E1AF04B2F06240F7F0E4834C4250706CEF6AA3E8F86AAAC26D5547CC75C6388E",
+  "editor_build": {
+    "path": "evidence/goal53/runtime/goal53-service-mast-clearance-v2-editor-build-20261128.log",
+    "sha256": "D5BFAE1DC4C7C6D9AAE86048629030E0CD4409EE8305F99B245FFD98C2F725E7",
+    "result": "Succeeded"
+  },
+  "game_package_build": {
+    "path": "evidence/goal53/runtime/goal53-service-mast-clearance-v2-package-20261128.log",
+    "sha256": "6285C9B9E19DAA072C0450334E57783AF4096AD32B2AC83ABE1EB8511217D596",
+    "result": "BUILD SUCCESSFUL"
+  },
+  "runtime_suite": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 44.8,
+    "reference_fps_max": 51.6,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      47.6,
+      51.0,
+      51.9,
+      52.6
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "active_service_mast_obstruction": "PASS: shifted perimeter floodlights no longer cross the aircraft/service silhouette in the fixed Follow Vehicle capture.",
+    "airport_overview_density": "FAIL: large empty apron and open turf dominate; terminal and hangars remain distant and small.",
+    "apron_surface": "FAIL: repeated surface pattern remains apparent.",
+    "aircraft": "FAIL: generic aircraft body remains visually simplified in close and wide views.",
+    "gse": "PARTIAL: original baggage tractor and three-cart train are recognizable in close-up; wide-view scale and remaining equipment classes do not pass.",
+    "portfolio_views": "FAIL: package captures are valid runtime evidence, but the scene is not yet portfolio quality."
+  },
+  "simulator_regression": {
+    "changed_sources": "Unreal presentation only; no C++ simulator, scenario, routing, or safety source changed.",
+    "last_release_ctest": "232/232 in prior viewer-only milestone; see docs report history and goal53-field-albedo CTest log."
+  },
+  "authority_and_constraints": {
+    "simulator_authoritative": true,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium_plugin": "locally available, version 2.29.1; enabled",
+    "spend_usd": 0,
+    "camera_and_acceptance_thresholds_changed": false
+  },
+  "overall_goal53": "INCOMPLETE: visual gate fails and fixed-view FPS minimum is 44.8 (<45)."
+}

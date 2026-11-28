@@ -1,6 +1,23 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite uses viewer commit `d128434` and capture-harness commit `a1fa9a8`. The unchanged 12 fixed 1920×1200 views captured live simulator state at 46.2–51.1 FPS; warmed Overview sampled 48.7–51.7 FPS, with zero sampled frames over 500 ms. The active-service view now reaches the real AX101 fueling phase at simulation second 141, using the same Follow Vehicle camera at 1× playback. The performance requirements pass, but direct review still fails the strict visual gate: the Overview remains apron-dominated, GSE is stylized, and a light mast intrudes into the service composition. The full capture and payload hashes are indexed in `evidence/goal53/runtime/goal53-daylight-service140-full-assessment-20261128.json`. Release CTest passed 232/232 serially immediately before the viewer-only lighting and capture-timing changes; simulator/scenario/safety sources remain untouched. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged candidate source is `6dd2f30`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS sampled 44.8–51.6 (the unchanged ≥45 gate fails by the minimum sample); warmed Overview passed at 47.6–52.6, and no sampled frame exceeded 500 ms. The active AX101 service view at sim second 141 no longer has the west-edge floodlight mast crossing the aircraft/service composition. The airport Overview still fails visual acceptance: the apron is broad and sparse, pavement repetition remains obvious, and aircraft/GSE are not portfolio-quality at the required distances. Full package, image and log hashes are indexed in `evidence/goal53/runtime/goal53-service-mast-clearance-v2-assessment-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+
+### Continuation — clear floodlights from the active-service view — 2026-11-28
+
+The packaged service capture showed a west-perimeter floodlight mast cutting through the aircraft and service equipment. I shifted the two west-edge mast locations along the synthetic apron perimeter (100 m and 140 m east, respectively), with no change to operational footprints or collision. The full Cesium-enabled Win64 package built successfully and the unchanged 12-view suite captured live state. The corrected AX101 active-service frame uses the original Follow Vehicle camera at normal playback and shows the mast clear of the aircraft/service silhouette.
+
+This visual subgate passes, but it does not solve the wider scene. Direct review of the fixed Overview still shows a vast, sparsely populated apron, visible surface repetition, and distant underscaled infrastructure. The aircraft remains generic at low and wide camera distances; the GSE-focused image makes the baggage train recognizable but the wider GSE portfolio remains limited. Fixed FPS sampled 44.8–51.6, narrowly failing the unchanged ≥45 gate; warmed Overview passed at 47.6, 51.0, 51.9, and 52.6 FPS. No sampled frame exceeded 500 ms. Both Editor and Game targets built, the package contains CesiumForUnreal 2.29.1, and KAUO remains `DATA_BLOCKED`.
+
+Evidence: `evidence/goal53/runtime/goal53-service-mast-clearance-v2-assessment-20261128.json`, the linked 12-view capture index, the Editor/Game build logs, and 13 packaged-runtime PNGs under `evidence/goal53/after/`. The machine-readable report records payload hashes and the direct visual assessment. Overall visual acceptance and fixed FPS remain failed; Goal 53 remains incomplete and no human asset action is currently required.
+
+| Acceptance area | Result |
+|---|---|
+| Cesium-enabled Editor and Game builds; packaged 12-view live-state capture | PASS |
+| Active service mast clearance at original camera and 1× playback | PASS |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; >500 ms frame samples | FAIL / PASS / PASS |
+| Airport density, continuous-looking apron, aircraft and portfolio-level visual quality | FAIL |
+| Simulator authority, safety/scenario sources, camera/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED |
+| Goal 53 complete / human asset action required | NO / NO |
 
 ### Continuation — original electric belt loader and GSE material compatibility — 2026-11-28
 
