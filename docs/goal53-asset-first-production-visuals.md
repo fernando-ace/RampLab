@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged candidate is commit `d128434`, which raises the daylight sun angle and captured skylight fill. Its unchanged 12 fixed 1920×1200 views captured live simulator state at 46.1–51.4 FPS; warmed Overview sampled 49.6–51.7 FPS, with zero sampled frames over 500 ms. The performance requirements pass, but direct review still fails the strict visual gate: the fixed Overview remains apron-dominated, the GSE remains stylized, and the aircraft and airport-wide composition do not meet the portfolio-quality bar. The full capture and payload hashes are indexed in `evidence/goal53/runtime/goal53-daylight-fill-full-assessment-20261128.json`. Release CTest passed 232/232 serially immediately before this viewer-only lighting change; simulator/scenario/safety sources remain untouched. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full packaged suite uses viewer commit `d128434` and capture-harness commit `a1fa9a8`. The unchanged 12 fixed 1920×1200 views captured live simulator state at 46.2–51.1 FPS; warmed Overview sampled 48.7–51.7 FPS, with zero sampled frames over 500 ms. The active-service view now reaches the real AX101 fueling phase at simulation second 141, using the same Follow Vehicle camera at 1× playback. The performance requirements pass, but direct review still fails the strict visual gate: the Overview remains apron-dominated, GSE is stylized, and a light mast intrudes into the service composition. The full capture and payload hashes are indexed in `evidence/goal53/runtime/goal53-daylight-service140-full-assessment-20261128.json`. Release CTest passed 232/232 serially immediately before the viewer-only lighting and capture-timing changes; simulator/scenario/safety sources remain untouched. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — original electric belt loader and GSE material compatibility — 2026-11-28
 
@@ -3232,3 +3232,22 @@ Direct packaged-runtime comparison shows somewhat better readability on the GSE'
 | Goal 53 complete / human asset action required | NO / NO | strict visual gate remains failed; continue autonomous work |
 
 Machine-readable assessment, package payload hashes and all 13 image/log hashes are in `evidence/goal53/runtime/goal53-daylight-fill-full-assessment-20261128.json`; the supplementary close-up index is `evidence/goal53/runtime/goal53-daylight-fill-detail-capture-20261128.json`.
+
+### Continuation — capture the actual AX101 service window — 2026-11-28
+
+Reviewing the full-service runtime state exposed an evidence-timing issue: the fixed `active-aircraft-service` view waited 85 seconds at normal playback and captured the plane at the stand before its vehicle service phase. Prior logs showed the AX101 association later in the timeline, so I changed only that view's screenshot delay to 140 seconds. The Follow Vehicle preset, camera pose, 1× playback, simulator, scenario and acceptance requirements are unchanged. The capture-harness fix is commit `a1fa9a8`.
+
+The packaged capture at simulation second 141 records the authoritative task sequence: AX101 Fueling dispatched to `FuelTruck-1`, CabinCleaning completed, Fueling started, and the viewer emitted `Goal 52 fuel hose visual active: vehicle_id=1 aircraft=AX101`. The 1920 × 1200 image now contains the actual live service phase. A foreground apron-light mast still intrudes into the view and masks part of the composition; I will address that visual obstruction separately without changing the camera.
+
+I reran the full unchanged 12-view suite and warmed Overview from the same packaged Game. Every view has live simulator state. Fixed-view FPS was 46.2–51.1, warmed Overview samples were 48.7, 51.7, 49.4 and 50.6, and no sampled frame exceeded 500 ms. The Unreal package did not change for this capture-harness-only correction. Release CTest remains 232/232 from the immediately preceding viewer-only candidate; no simulator/safety source changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Active AX101 service state and fueling visuals in the unchanged Follow Vehicle view at 1× | PASS as a live-state capture subgate; foreground mast remains a visual defect | `goal53-daylight-service140-full-20261128-active-aircraft-service.png`; adjacent log includes dispatch, fueling start and active hose |
+| Original 12 live-state 1920 × 1200 captures | PASS for evidence acquisition | `goal53-daylight-service140-full-capture-index-20261128.json`; 12 indexed PNG/log pairs |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS / PASS / PASS | 46.2–51.1; 48.7–51.7; zero |
+| Simulator authority, scenario/safety, geometry, camera pose/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | capture timing only; package payload unchanged |
+| Airport composition and strict visual gate | FAIL | apron remains sparse; service shot has foreground mast; GSE/aircraft are not yet portfolio quality |
+| Goal 53 complete / human asset action required | NO / NO | continue autonomous visual refinement |
+
+Full capture, package, screenshot and log hashes are in `evidence/goal53/runtime/goal53-daylight-service140-full-assessment-20261128.json`.

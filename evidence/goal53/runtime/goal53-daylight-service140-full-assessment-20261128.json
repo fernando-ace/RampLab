@@ -1,0 +1,81 @@
+{
+  "goal": "53",
+  "capture_harness_commit": "a1fa9a847b34944467fc09d21e8eb5f3f389b073",
+  "packaged_viewer_source_commit": "d12843457d2c869554e474940fd2fefd5f4793a4",
+  "runtime": "Cesium-enabled packaged Win64 Development game",
+  "package": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366607872,
+      "sha256": "9CE534C60410AED8FD16B615E34309BC17E5F779F05E1180C3F4CB7B827407FF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "E3CC940E777CD05B471EF13360ACB0F9EDE425E6738B76EC550218E6BE93047A"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 247081248,
+      "sha256": "758CA391B27DAE48128206DEDE4E906B8DCC2B3CB1C77849202FC1932F2B96CF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236850,
+      "sha256": "E75C99CE7E6CC0EE314B04046A2D371B39164CF71088D87379D464B3CD4C88FC"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-daylight-fill-package-20261128.log",
+    "sha256": "8C0F88D14C73CE5520A406D0C7EEA41CD44D7F592EE092CB688DA2BFF4C9457C"
+  },
+  "capture_index": "evidence/goal53/runtime/goal53-daylight-service140-full-capture-index-20261128.json",
+  "performance": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.2,
+    "reference_fps_max": 51.1,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      48.7,
+      51.7,
+      49.4,
+      50.6
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "active_service_confirmation": {
+    "view": "active-aircraft-service",
+    "live_simulation_state_seconds": 141,
+    "same_follow_vehicle_camera": true,
+    "playback_speed": 1.0,
+    "ax101_fueling_dispatched": true,
+    "ax101_fueling_started": true,
+    "fuel_hose_visual_active": true,
+    "simulator_state_line": "[2026.11.28-11.15.33:218][212]LogRampLab: Display: Goal 52 screenshot state: simulation_seconds=141 aircraft=[AX101:3@G1,AR401:0@G4,AR502:0@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+    "frames_over_500ms_zero": true
+  },
+  "visual_review": {
+    "service_activity": "PASS: actual simulator-authoritative AX101 fueling is visible at the unchanged Follow Vehicle camera and 1x playback.",
+    "camera_obstruction": "FAIL: an apron light mast intrudes into the foreground and masks part of the service composition.",
+    "airport_overview": "FAIL: apron-dominated and sparse.",
+    "gse_aircraft_portfolio_visual_gate": "FAIL"
+  },
+  "simulator_authority_changed": false,
+  "scenario_or_safety_sources_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_camera_pose_or_acceptance_thresholds_changed": false,
+  "capture_delay_changed_to_reach_real_service_phase": true,
+  "cesium_enabled": true,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}
