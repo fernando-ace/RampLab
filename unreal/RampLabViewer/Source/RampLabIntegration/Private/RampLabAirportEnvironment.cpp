@@ -2063,14 +2063,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                int32 BoxInstanceCount = 0;
+                for (const FAirportBoxInstanceBatch& Batch : BoxInstanceBatches) {
+                    if (Batch.Component != nullptr) BoxInstanceCount += Batch.Component->GetInstanceCount();
+                }
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
                     FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
                     FuelStorageTankCount, ParkingStallCount, ParkingCarCount,
-                    RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount);
+                    RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount,
+                    BoxInstanceBatches.Num(), BoxInstanceCount);
                 return;
             }
         }
@@ -2319,18 +2324,33 @@ void ARampLabAirportEnvironment::AddRotatedBox(
     bool bCastShadow)
 {
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
-    const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
-    auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
-    Mesh->SetupAttachment(SceneRoot);
-    Mesh->SetStaticMesh(CubeMesh);
-    Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
-    Mesh->SetWorldRotation(Rotation);
-    Mesh->SetWorldScale3D(SizeMeters / 1.0);
-    Mesh->SetMaterial(0, Material);
-    Mesh->SetCastShadow(bCastShadow);
-    Mesh->RegisterComponent();
-    StaticGeometry.Add(Mesh);
+    UInstancedStaticMeshComponent* Batch = nullptr;
+    for (const FAirportBoxInstanceBatch& Existing : BoxInstanceBatches) {
+        if (Existing.Material == Material && Existing.bCastShadow == bCastShadow) {
+            Batch = Existing.Component;
+            break;
+        }
+    }
+    if (Batch == nullptr) {
+        const int32 BatchIndex = BoxInstanceBatches.Num();
+        const FName ComponentName = *FString::Printf(TEXT("DemoAirportBoxBatch_%03d"), BatchIndex);
+        Batch = NewObject<UInstancedStaticMeshComponent>(this, ComponentName);
+        Batch->SetupAttachment(SceneRoot);
+        Batch->SetStaticMesh(CubeMesh);
+        Batch->SetMobility(EComponentMobility::Static);
+        Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Batch->SetMaterial(0, Material);
+        Batch->SetCastShadow(bCastShadow);
+        Batch->RegisterComponent();
+        StaticGeometry.Add(Batch);
+        BoxInstanceBatches.Add({Material, Batch, bCastShadow});
+    }
+
+    const FTransform WorldTransform(
+        Rotation,
+        LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm),
+        SizeMeters);
+    Batch->AddInstance(WorldTransform, true);
 }
 
 void ARampLabAirportEnvironment::AddStaticAsset(

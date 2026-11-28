@@ -13,9 +13,17 @@ class UMaterialInterface;
 class UPrimitiveComponent;
 class USceneComponent;
 class UStaticMesh;
+class UInstancedStaticMeshComponent;
 class UTexture2D;
 class UStaticMeshComponent;
 class UTextRenderComponent;
+
+struct FAirportBoxInstanceBatch
+{
+    UMaterialInterface* Material{nullptr};
+    UInstancedStaticMeshComponent* Component{nullptr};
+    bool bCastShadow{false};
+};
 
 UCLASS()
 class RAMPLABINTEGRATION_API URampLabIonRasterOverlay final : public UCesiumIonRasterOverlay
@@ -109,6 +117,7 @@ private:
     UPROPERTY() TObjectPtr<UCesiumIonServer> IonServer;
     UPROPERTY() TObjectPtr<ACesium3DTileset> Terrain;
     UPROPERTY() TArray<TObjectPtr<UPrimitiveComponent>> StaticGeometry;
+    TArray<FAirportBoxInstanceBatch> BoxInstanceBatches;
     UPROPERTY() TArray<TObjectPtr<UTextRenderComponent>> AirportMarkings;
     bool bCesiumConnected{false};
     FString CesiumStatus{TEXT("Not initialized")};
