@@ -81,6 +81,7 @@ def build_master(textures: dict[str, unreal.Texture2D]) -> unreal.Material:
         "M_GSE_SurfaceDetail", DEST, unreal.Material, unreal.MaterialFactoryNew())
     if not material:
         raise RuntimeError("Could not create GSE surface material")
+    material.set_editor_property("used_with_instanced_static_meshes", True)
 
     editing = unreal.MaterialEditingLibrary
 
@@ -177,6 +178,7 @@ def glazing_parent(opaque_parent: unreal.Material) -> unreal.Material:
         raise RuntimeError(f"Could not create dedicated GSE glazing parent: {path}")
     parent.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
     parent.set_editor_property("two_sided", True)
+    parent.set_editor_property("used_with_instanced_static_meshes", True)
     opacity = unreal.MaterialEditingLibrary.create_material_expression(
         parent, unreal.MaterialExpressionScalarParameter, 1120, 1500)
     opacity.set_editor_property("parameter_name", "GSEGlassOpacity")

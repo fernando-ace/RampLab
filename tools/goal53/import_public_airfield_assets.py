@@ -142,6 +142,7 @@ for source_name,asset_name,dest in items:
    if not material:
     material=unreal.AssetToolsHelpers.get_asset_tools().create_asset(
      name,'/Game/Goal53/GSE/Tevy',unreal.Material,unreal.MaterialFactoryNew())
+   material.set_editor_property('used_with_instanced_static_meshes',True)
    color=unreal.MaterialEditingLibrary.create_material_expression(material,unreal.MaterialExpressionTextureSample,-400,0)
    color.set_editor_property('texture',albedo)
    unreal.MaterialEditingLibrary.connect_material_property(color,'RGB',unreal.MaterialProperty.MP_BASE_COLOR)
