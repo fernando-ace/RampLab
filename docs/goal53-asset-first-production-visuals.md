@@ -3481,3 +3481,25 @@ Fixed-view FPS ranged from 39.2 to 51.1, so the existing ≥45 FPS gate fails. T
 | Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-gse-trailer-variant3-sidecurtain-assessment-20261128.json`.
+### Continuation — stable-entity synthetic aircraft accent variants — 2026-11-28
+
+I added four restrained viewer-side paint accents (azure, copper, forest, slate) for the imported synthetic Demo Airport aircraft, selected deterministically from stable simulator entity IDs and assigned only to existing livery/trim/accent material slots. The dedicated AMVLab A320 slate livery remains on its existing path. This changes no simulator type, position, heading, movement, service decision, or snapshot; it is a material presentation adapter only. The source milestone is commit `8f3bb12` (`visuals: vary synthetic aircraft accents`).
+
+The corrected Unreal Editor target build passed, and the Cesium-enabled 2.29.1 Win64 Development package completed successfully. The original 12-view packaged suite captured live simulator state at 1920×1200 in every fixed view. The Taxi capture/log reports accent selections for aircraft IDs 2–5 while keeping ID 1 on the dedicated AMVLab livery. Direct inspection confirms restrained aircraft color separation, but the imported airframes remain simplified and this does not clear the aircraft production-quality gate. The Equipment Yard image shows the project-authored tractor/trailer set and visible mixed-color luggage; repeated equipment and the open yard still do not meet the production GSE or airport composition gates. The fixed Overview remains apron-dominated with broad empty pavement and scattered small buildings; fewer than three views meet the portfolio bar.
+
+Observed fixed-view FPS was 33.1–51.8, failing the unchanged ≥45 FPS capture gate. The dedicated warmed Overview samples were 47.8, 50.2, 50.9 and 51.5 FPS; all pass ≥45. No sampled frame exceeded 500 ms. Release CTest 232/232 is carried forward from the immediately preceding viewer-only validation in `goal53-motion-blur-clear-simulator-ctest-20261128.log`; simulator/scenario/safety source did not change in this presentation-only iteration.
+
+The CC0 aircraft Interchange issue is resolved for the current static-mesh viewer route: the public rigid GLBs are deterministically flattened to static FBX, source color slots are preserved, three LOD levels are generated, and the resulting meshes import as Unreal static meshes. The provenance identifies the publisher's CC0 1.0 terms and AI-generation disclosure. Blender 5.2.3 is available locally. CesiumForUnreal 2.29.1 is present under the project Plugins directory and enabled in the `.uproject`; this build does not require account interaction. The current synthetic airport uses Cesium's local-meter path, and KAUO remains `DATA_BLOCKED`.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Viewer-side aircraft accent variation by stable entity ID | PASS as a presentation subgate | `RampLabWorldActor.cpp`; packaged Taxi runtime log and PNG |
+| Unreal Editor target; Cesium-enabled packaged Game | PASS | `goal53-aircraft-livery-variants-editor-build-final-20261128.log`; `goal53-aircraft-livery-variants-package-final-20261128.log` |
+| Original 12 fixed views, 1920×1200, live state | PASS for evidence acquisition | `goal53-aircraft-livery-variants-final-full-capture-index-20261128.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 33.1–51.8; 47.8–51.5; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232; no simulator/scenario/safety source changes |
+| Aircraft/GSE production quality, airport density, three portfolio views | FAIL | Direct packaged Taxi, Equipment Yard and Overview inspection |
+| Cesium, authority, safety, geometry, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | local plugin 2.29.1; viewer-only code; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-aircraft-livery-variants-final-assessment-20261128.json`.
