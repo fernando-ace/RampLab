@@ -61,5 +61,13 @@
     "account_or_marketplace_interaction": false
   },
   "goal53_complete": false,
-  "human_asset_action_required": false
+  "human_asset_action_required": false,
+  "evaluation_status": "SUPERSEDED_DIAGNOSTIC_ONLY",
+  "fixed_camera_gate": "NOT_VALID_FOR_ACCEPTANCE",
+  "camera_deviation": {
+    "overview_pitch_degrees": -24.0,
+    "required_baseline_pitch_degrees": -47.0,
+    "reason": "The direct package command retained the worktree-local Overview preset. Images and FPS remain diagnostic; this run is excluded from original fixed-camera acceptance."
+  },
+  "corrected_fixed_camera_evaluation": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json"
 }

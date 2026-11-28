@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-27",
+  "milestone": "denser CC0 campus-edge groves; baseline-camera validation",
+  "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
+  "source_commit": "d3bef36010a8381efd2b3ab51fb77bad0cffb7dd",
+  "working_tree_build": true,
+  "previous_trial_disposition": "The direct-package attempt used the local -24 degree Overview preset; its evidence is retained as diagnostic and excluded from fixed-camera acceptance.",
+  "camera_validation": {
+    "capture_method": "tools/goal53/package_goal53_preserving_overview_camera.ps1",
+    "overview_preset_log": "Airport Overview focus=(0,-22000)cm distance=102000cm yaw=-36 degrees pitch=-47 degrees",
+    "local_source_restored": true,
+    "restored_source_sha256": "0877D4AA05C88FF7886FF0FCA893284EB1385D818E9FD8B4D59CC4FC1316D4D7",
+    "proof_log": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-camera-restore-20261127.log"
+  },
+  "change": {
+    "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "trees_per_grove": 144,
+    "grove_count": 8,
+    "new_grove_target_instances": 1152,
+    "runtime_total_tree_instances": 2010,
+    "asset": "Poly Haven Tree Small 02 CC0 1.0; generated 10-triangle canopy impostor",
+    "collision": false,
+    "simulator_entities": false
+  },
+  "packaged_runtime": {
+    "type": "Win64 Development packaged game",
+    "package": "artifacts/goal53/dense-campus-groves-fixed-20261127/Windows/RampLabViewer.exe",
+    "capture_index": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-full-capture-index-20261127.json",
+    "build_log": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-package-20261127.log",
+    "editor_build": "PASS",
+    "game_build": "PASS",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "live_simulation_state_all_views": true
+  },
+  "performance": {
+    "reference_fps_min": 49.9,
+    "reference_fps_max": 61.9,
+    "reference_gate_45fps": "PASS",
+    "warmed_overview_fps_samples": [
+      53.3,
+      54.2,
+      55.2,
+      55.1
+    ],
+    "warmed_overview_gate_45fps": "PASS",
+    "sampled_frames_over_500ms": 0
+  },
+  "release_ctest": {
+    "result": "PASS_232_OF_232",
+    "log": "evidence/goal53/runtime/goal53-dense-campus-groves-ctest-20261127.log"
+  },
+  "visual_review": {
+    "overview": "Denser CC0 tree groups now read as small groves; large empty apron and open terrain remain dominant.",
+    "equipment_yard": "Authored tractors and carts are identifiable, but remain stylized rather than production-realistic.",
+    "aircraft": "FAIL original close-detail gate.",
+    "three_view_portfolio": "FAIL original composition gate.",
+    "overall_goal53": "INCOMPLETE"
+  },
+  "invariants": {
+    "simulator_authority": "C++ snapshot remains authoritative; trees are static presentation scenery",
+    "simulator_or_scenario_sources_changed": false,
+    "safety_and_operational_geometry_changed": false,
+    "fixed_views_or_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "account_or_marketplace_interaction": false
+  },
+  "human_asset_action_required": false,
+  "goal53_complete": false
+}
