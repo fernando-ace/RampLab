@@ -6,14 +6,19 @@ the broad public-asset importer, which also regenerates the user's livery files.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import unreal
 
 
 ROOT = Path(unreal.Paths.project_dir()).resolve().parents[1]
-SOURCE = ROOT / "Intermediate/goal53-static-fbx/amvlab-a320-with-cc0-gear.fbx"
+SOURCE = Path(os.environ.get(
+    "GOAL53_A320_SOURCE",
+    str(ROOT / "Intermediate/goal53-static-fbx/amvlab-a320-with-cc0-gear.fbx"),
+)).resolve()
 ASSET_PATH = "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear"
+GEAR_BAY_MATERIAL_PATH = "/Game/Goal53/Aircraft/shell"
 
 if not SOURCE.is_file():
     raise FileNotFoundError(SOURCE)
@@ -56,9 +61,19 @@ mesh = unreal.EditorAssetLibrary.load_asset(ASSET_PATH)
 if not mesh:
     raise RuntimeError(f"Static aircraft FBX import failed: {ASSET_PATH}")
 new_slots = list(mesh.get_editor_property("static_materials"))
-if len(new_slots) != len(materials):
-    raise RuntimeError(f"Material-slot count changed from {len(materials)} to {len(new_slots)}")
-for slot, material, name in zip(new_slots, materials, slot_names, strict=True):
+new_names = [str(slot.get_editor_property("material_slot_name")) for slot in new_slots]
+old_by_name = dict(zip(slot_names, materials, strict=True))
+if len(new_names) != len(set(new_names)):
+    raise RuntimeError(f"Refusing import with duplicate material slots: {new_names}")
+if set(new_names) != set(slot_names) | {"shell"}:
+    raise RuntimeError(
+        f"Refusing unexpected material-slot change: existing={slot_names}, candidate={new_names}"
+    )
+gear_bay_material = unreal.EditorAssetLibrary.load_asset(GEAR_BAY_MATERIAL_PATH)
+if not gear_bay_material:
+    raise RuntimeError(f"Expected existing CC0 shell material: {GEAR_BAY_MATERIAL_PATH}")
+for slot, name in zip(new_slots, new_names, strict=True):
+    material = old_by_name.get(name, gear_bay_material)
     slot.set_editor_property("material_interface", material)
     slot.set_editor_property("material_slot_name", name)
 mesh.set_editor_property("static_materials", new_slots)
@@ -74,9 +89,11 @@ result = {
     "lod_count": mesh.get_num_lods(),
     "lod_triangle_counts": [mesh.get_num_triangles(index) for index in range(mesh.get_num_lods())],
     "materials_preserved_by_index": [
-        {"index": index, "slot": slot_names[index], "asset": material.get_path_name()}
-        for index, material in enumerate(materials)
+        {"index": index, "slot": name,
+         "asset": old_by_name.get(name, gear_bay_material).get_path_name()}
+        for index, name in enumerate(new_names)
     ],
+    "added_cc0_gear_bay_material": gear_bay_material.get_path_name(),
     "import_materials": False,
     "import_textures": False,
     "static_mesh": True,

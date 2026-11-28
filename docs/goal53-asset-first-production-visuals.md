@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged candidate source is `6dd2f30`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS sampled 44.8–51.6 (the unchanged ≥45 gate fails by the minimum sample); warmed Overview passed at 47.6–52.6, and no sampled frame exceeded 500 ms. The active AX101 service view at sim second 141 no longer has the west-edge floodlight mast crossing the aircraft/service composition. The airport Overview still fails visual acceptance: the apron is broad and sparse, pavement repetition remains obvious, and aircraft/GSE are not portfolio-quality at the required distances. Full package, image and log hashes are indexed in `evidence/goal53/runtime/goal53-service-mast-clearance-v2-assessment-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged candidate is a working-tree build atop `bc31e5b`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS was 42.2–51.6 (the unchanged ≥45 gate fails); warmed Overview passed at 49.0–53.5, and no sampled frame exceeded 500 ms. The CC0 A320 gear-bay shells are present in the static mesh but remain visually indistinct at the original low-angle view. The airport Overview still fails visual acceptance: the apron is broad and sparse, pavement repetition remains obvious, and aircraft/GSE are not portfolio-quality at the required distances. Full package, image and log hashes are indexed in `evidence/goal53/runtime/goal53-a320-gear-bays-assessment-20261128.json` and `goal53-a320-gear-bays-full-capture-index-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
 
 ### Continuation — clear floodlights from the active-service view — 2026-11-28
 
@@ -3289,3 +3289,25 @@ Direct inspection of the packaged Overview, Equipment Yard and active-service ca
 | Goal 53 complete / human asset action required | NO / NO | visual acceptance gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-gse-role-mapping-assessment-20261128.json`; complete image/log and package hashes: `evidence/goal53/runtime/goal53-gse-role-mapping-full-capture-index-20261128.json`.
+
+### Continuation — A320 CC0 gear-bay shells and static import adapter — 2026-11-28
+
+The existing CC0 A320 donor integration had nine wheel/brake meshes and authored struts, but no matching gear-bay shells. I extended the reproducible Blender converter to retain all three donor CC0 `bay-*` meshes, fit the main shells together with the landing gear to Airbus' published A320 footprint, and emit the result through the existing static-FBX route. The Unreal Interchange skeletal hierarchy mismatch remains avoided: the aircraft stays a `UStaticMesh` and simulator-authored transforms remain authoritative. The narrow importer preserves the four existing livery/aircraft bindings by slot name and maps the additional donor `shell` slot to an already-imported CC0 material; it does not regenerate livery assets. The imported mesh has three LODs (25,501 / 10,213 / 3,829 triangles).
+
+Both Editor and Game targets built; the Cesium-enabled Win64 package completed. The unchanged 12-view suite captured live simulator state in all 1920 × 1200 images. Fixed-view FPS was 42.2–51.6, so the unchanged ≥45 FPS fixed-view gate fails; warmed Overview passed at 49.0, 51.7, 52.6 and 53.5 FPS. No sampled frame exceeded 500 ms. The A320 frame/bay detail was inspected directly in the packaged Ramp Level capture. The bays are present but do not yet read as convincing gear doors at this camera distance. Packaged Overview still shows large empty apron/turf areas, and direct equipment-yard review still shows stylized GSE. Thus this is an integration/aircraft-detail subgate only; airport composition, production-quality GSE/aircraft presentation, performance fixed-view threshold and three portfolio-ready views remain unmet.
+
+CesiumForUnreal 2.29.1 remains present through the project-local, reproducible public-release path under Apache-2.0, without login or account interaction. KAUO remains `DATA_BLOCKED`; this synthetic Demo Airport package uses no geographic provider. Simulator/scenario/safety sources, camera presets, acceptance thresholds and spend were unchanged; $0 spent. Release CTest remains 232/232 from the prior viewer-only milestone and was carried forward because this change is presentation/import only.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 gear-bay meshes included, fitted and imported as static geometry with three LODs | PASS as asset-import subgate | `goal53-a320-gear-bays-conversion-recheck-20261128.log`; `goal53-a320-gear-bay-import-20261128.log` |
+| Four existing aircraft materials retained; new bay slot uses existing CC0 material; livery pipeline untouched | PASS | importer result in `goal53-a320-gear-bay-import-20261128.log` |
+| Cesium-enabled Editor/Game build and packaged Win64 runtime | PASS | `goal53-a320-gear-bays-package-20261128.log`; full capture index |
+| Original 12 live-state 1920 × 1200 views | PASS for evidence acquisition | `goal53-a320-gear-bays-full-capture-index-20261128.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 42.2–51.6; 49.0–53.5; zero |
+| Aircraft detail and gear-bay silhouette at original view | FAIL | `goal53-a320-gear-bays-20261128-low-angle-aircraft.png` |
+| Airport overview density, production GSE/aircraft and three portfolio-quality views | FAIL | direct packaged Overview, Equipment Yard and aircraft/service images |
+| Simulator authority/safety, geometry, cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer asset import only; package and capture records |
+| Goal 53 complete / human asset action required | NO / NO | strict visual and one fixed-view performance gate remain open; continue autonomous work |
+
+Machine-readable review: `evidence/goal53/runtime/goal53-a320-gear-bays-assessment-20261128.json`; package payload and all capture hashes: `evidence/goal53/runtime/goal53-a320-gear-bays-full-capture-index-20261128.json`.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import math
+import os
 from pathlib import Path
 import bpy
 from mathutils import Matrix, Vector
@@ -9,7 +10,8 @@ from mathutils import Matrix, Vector
 ROOT=Path(__file__).resolve().parents[2]
 AMV=ROOT/'tools/goal53/assets/amvlab-aircraft-models/A320_nologo.glb'
 CC0=ROOT/'tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb'
-OUT=ROOT/'Intermediate/goal53-static-fbx/amvlab-a320-with-cc0-gear.fbx'
+OUT=Path(os.environ.get('GOAL53_AMV_A320_OUTPUT',
+    str(ROOT/'Intermediate/goal53-static-fbx/amvlab-a320-with-cc0-gear.fbx'))).resolve()
 OUT.parent.mkdir(parents=True,exist_ok=True)
 if not AMV.is_file() or not CC0.is_file(): raise FileNotFoundError('A320 or CC0 gear source missing')
 # Airbus A320-200 airport-planning references: 7.590 m main-gear track and
@@ -23,12 +25,14 @@ for obj in list(bpy.data.objects): bpy.data.objects.remove(obj,do_unlink=True)
 bpy.ops.import_scene.gltf(filepath=str(CC0))
 gear=[]
 for obj in list(bpy.context.scene.objects):
-    if obj.type=='MESH' and obj.name.startswith(('gear-main-right/','gear-main-left/','gear-nose/')):
+    if obj.type=='MESH' and obj.name.startswith((
+            'gear-main-right/','gear-main-left/','gear-nose/',
+            'bay-right','bay-left','bay-nose')):
         world=obj.matrix_world.copy()
         obj.parent=None
         obj.matrix_world=world
         gear.append(obj)
-if len(gear)!=9: raise RuntimeError(f'Expected nine detailed gear meshes, found {len(gear)}')
+if len(gear)!=12: raise RuntimeError(f'Expected nine detailed gear meshes and three matching bay shells, found {len(gear)}')
 for obj in list(bpy.context.scene.objects):
     if obj not in gear: bpy.data.objects.remove(obj,do_unlink=True)
 # Import the no-logo CC-BY A320 body; discard the publisher's stray helper cube.
@@ -74,7 +78,8 @@ def world_bounds_center(objects):
     return Vector(tuple((min(p[i] for p in points)+max(p[i] for p in points))*0.5
                         for i in range(3)))
 
-main_groups={side:[obj for obj in gear if obj.name.startswith(f'gear-main-{side}/')]
+main_groups={side:[obj for obj in gear if obj.name.startswith((
+                 f'gear-main-{side}/',f'bay-{side}'))]
              for side in ('right','left')}
 main_axles={side:world_bounds_center([obj for obj in group if obj.name.endswith(('/alloy','/dark'))])
             for side,group in main_groups.items()}
@@ -245,7 +250,7 @@ print('GOAL53_A320_GEAR_ADAPTER',json.dumps({
         'target_nose_to_main_wheelbase_m':A320_WHEELBASE_M,
         'measured_nose_to_main_wheelbase_m':round(measured_wheelbase,3),
         'donor_main_axle_adjustments':fit_measurements},
-    'license':'original RampLab-authored connection geometry; donor gear remains CC0'}))
+    'license':'original RampLab-authored connection geometry; donor gear and matching gear-bay shells remain CC0'}))
 # Preserve all world positions as joined mesh geometry, including original source materials.
 for obj in [*gear,*extensions,airframe]:
     world=obj.matrix_world.copy()
@@ -259,6 +264,9 @@ bpy.context.view_layer.objects.active=airframe
 bpy.ops.object.join()
 mesh=bpy.context.view_layer.objects.active
 mesh.name='LOD0_SM_AmvlabA320WithCC0Gear'
+print('GOAL53_A320_MATERIAL_SLOTS',json.dumps([
+    {'index':index,'name':material.name if material else None}
+    for index,material in enumerate(mesh.data.materials)]))
 for poly in mesh.data.polygons: poly.use_smooth=True
 lod_objects=[mesh]
 lod_stats=[{'lod':0,'triangles':len(mesh.data.polygons),'vertices':len(mesh.data.vertices)}]
@@ -290,4 +298,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links','added two authored real-time LOD meshes']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear and paired source gear-bay shells to the published A320 7.590 m main track and 12.640 m wheelbase','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links','added two authored real-time LOD meshes']}))
