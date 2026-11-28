@@ -1,0 +1,57 @@
+{
+  "source_commit": "65b3aaab8c2d648708154d58f6701ce04a2d521c",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366607872,
+      "sha256": "9CE534C60410AED8FD16B615E34309BC17E5F779F05E1180C3F4CB7B827407FF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "E3CC940E777CD05B471EF13360ACB0F9EDE425E6738B76EC550218E6BE93047A"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 247081248,
+      "sha256": "758CA391B27DAE48128206DEDE4E906B8DCC2B3CB1C77849202FC1932F2B96CF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236850,
+      "sha256": "E75C99CE7E6CC0EE314B04046A2D371B39164CF71088D87379D464B3CD4C88FC"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-daylight-fill-package-20261128.log",
+    "sha256": "8C0F88D14C73CE5520A406D0C7EEA41CD44D7F592EE092CB688DA2BFF4C9457C"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "65b3aaab8c2d648708154d58f6701ce04a2d521c",
+    "image": "evidence/goal53/after/goal53-daylight-fill-20261128-equipment-detail.png",
+    "image_sha256": "E23186D58A15A2593E19C30F45FB0B5EA11CE66D33E67560276B2CF46AC2943D",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-daylight-fill-20261128-equipment-detail.log",
+    "runtime_log_sha256": "BBA70C9438890699D993BD44A8E9850D690197B0E6FA0C1BD290A274318BB865",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      40.8
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

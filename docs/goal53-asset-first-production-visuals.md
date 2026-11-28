@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest package `d7e04a3` uses hierarchical instancing for the 2,010 static trees. Its unchanged 12 fixed 1920×1200 packaged views captured live simulator state and sampled 45.6–52.8 FPS; the 35-second warmed Overview trace sampled 47.0–48.4 FPS (GPU mean frame time 21.61 ms; median 19.99 ms), with zero sampled frames over 500 ms. The unchanged ≥45 FPS requirement now passes on this candidate, though the 45.6 FPS debug view leaves little margin. Direct review of the actual package still fails the visual gate: Overview remains pavement-dominated, the baggage equipment remains stylized, and the aircraft/airport-wide portfolio bar remains unmet. The capture and package hashes are indexed in `evidence/goal53/runtime/goal53-hism-tree-20261128-assessment.json`. Release CTest previously passed 232/232 serially; simulator/scenario sources remain untouched. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged candidate is commit `d128434`, which raises the daylight sun angle and captured skylight fill. Its unchanged 12 fixed 1920×1200 views captured live simulator state at 46.1–51.4 FPS; warmed Overview sampled 49.6–51.7 FPS, with zero sampled frames over 500 ms. The performance requirements pass, but direct review still fails the strict visual gate: the fixed Overview remains apron-dominated, the GSE remains stylized, and the aircraft and airport-wide composition do not meet the portfolio-quality bar. The full capture and payload hashes are indexed in `evidence/goal53/runtime/goal53-daylight-fill-full-assessment-20261128.json`. Release CTest passed 232/232 serially immediately before this viewer-only lighting change; simulator/scenario/safety sources remain untouched. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — original electric belt loader and GSE material compatibility — 2026-11-28
 
@@ -3211,3 +3211,24 @@ Direct review of the packaged images confirms the greener project-owned field ma
 | Goal 53 complete / human asset action required | NO / NO | strict visual gates remain open; autonomous continuation remains possible |
 
 The complete pass/fail matrix, packaged payload hashes, all screenshot/log hashes, regression result and build records are in `evidence/goal53/runtime/goal53-field-albedo-full-assessment-20261128.json`.
+
+### Continuation — daylight fill and full packaged review — 2026-11-28
+
+The prior supplemental Equipment Detail image showed deep directional shadows across the tractor and baggage trailers. I raised the fixed sun from a -38° pitch to -52° and increased the single-capture skylight intensity from 1.8 to 2.4. This is a viewer-only lighting adjustment: camera presets, airport geometry, vehicle transforms, simulator/safety sources and acceptance thresholds are unchanged. The change is committed as `d128434`.
+
+The Cesium-enabled Win64 Editor build and Development package succeeded using the baseline-camera-preserving wrapper; the protected Overview source hash was restored after packaging. I captured all 12 original fixed views plus the 35-second warmed Overview from that package at 1920 × 1200 with live simulator state. Fixed-view FPS was 46.1–51.4; warmed Overview samples were 49.6, 51.7, 51.3 and 51.7 FPS. No sampled frame exceeded 500 ms. The Release simulator/safety CTest remains 232/232 from the immediately preceding viewer-only candidate; it was not rerun because this change touched no simulator code.
+
+Direct packaged-runtime comparison shows somewhat better readability on the GSE's side panels and trailer surfaces in the supplemental Equipment Detail view (`goal53-field-albedo-detail-20261128-equipment-detail.png` before, `goal53-daylight-fill-20261128-equipment-detail.png` after). The fixed Overview is materially unchanged and remains apron-dominated, while the tractor/train, aircraft systems and wider airport composition still fail the strict visual bar. This keeps the performance gates green but is a lighting subgate only, not a Goal 53 visual pass.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Cesium-enabled Editor build and protected-camera Win64 Development package | PASS | `goal53-daylight-fill-editor-build-20261128.log`; `goal53-daylight-fill-package-20261128.log` |
+| Original 12 packaged views at 1920 × 1200 with live simulator state | PASS for evidence acquisition | `goal53-daylight-fill-full-capture-index-20261128.json`; all indexed image/log pairs |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS / PASS / PASS | 46.1–51.4; 49.6–51.7; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232 in `goal53-field-albedo-ctest-20261128.log`; no simulator/safety source changed |
+| GSE surface readability under fixed daylight | PASS as a small lighting subgate | before/after packaged Equipment Detail views; full assessment |
+| Airport-wide composition, production GSE/aircraft, three portfolio views | FAIL | direct review of unchanged fixed Overview, Equipment Yard, low-angle aircraft and Cinematic views |
+| Simulator authority, safety, operational geometry, fixed cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Unreal presentation-only lighting change |
+| Goal 53 complete / human asset action required | NO / NO | strict visual gate remains failed; continue autonomous work |
+
+Machine-readable assessment, package payload hashes and all 13 image/log hashes are in `evidence/goal53/runtime/goal53-daylight-fill-full-assessment-20261128.json`; the supplementary close-up index is `evidence/goal53/runtime/goal53-daylight-fill-detail-capture-20261128.json`.

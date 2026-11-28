@@ -1,0 +1,79 @@
+{
+  "goal": "53",
+  "candidate": "Higher daylight sun angle with increased captured skylight fill",
+  "source_commit": "d12843457d2c869554e474940fd2fefd5f4793a4",
+  "capture_source_commit": "65b3aaab8c2d648708154d58f6701ce04a2d521c",
+  "working_tree_build_at_capture": true,
+  "runtime": "Cesium-enabled packaged Win64 Development game",
+  "package": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366607872,
+      "sha256": "9CE534C60410AED8FD16B615E34309BC17E5F779F05E1180C3F4CB7B827407FF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "E3CC940E777CD05B471EF13360ACB0F9EDE425E6738B76EC550218E6BE93047A"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 247081248,
+      "sha256": "758CA391B27DAE48128206DEDE4E906B8DCC2B3CB1C77849202FC1932F2B96CF"
+    },
+    {
+      "path": "artifacts/goal53-daylight-fill-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236850,
+      "sha256": "E75C99CE7E6CC0EE314B04046A2D371B39164CF71088D87379D464B3CD4C88FC"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-daylight-fill-package-20261128.log",
+    "sha256": "8C0F88D14C73CE5520A406D0C7EEA41CD44D7F592EE092CB688DA2BFF4C9457C"
+  },
+  "editor_build_log": "evidence/goal53/runtime/goal53-daylight-fill-editor-build-20261128.log",
+  "fixed_capture_index": "evidence/goal53/runtime/goal53-daylight-fill-full-capture-index-20261128.json",
+  "supplemental_detail_capture_index": "evidence/goal53/runtime/goal53-daylight-fill-detail-capture-20261128.json",
+  "performance": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.1,
+    "reference_fps_max": 51.4,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      49.6,
+      51.7,
+      51.3,
+      51.7
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "equipment_detail": "Slightly brighter, more legible trailer and tractor side faces than the prior 1.8 skylight / lower sun-angle package; source geometry remains detailed but stylized rather than production-photo realistic.",
+    "airport_overview": "No meaningful composition change; the fixed view remains dominated by broad apron and sparse airport surround.",
+    "aircraft": "Modeled airframe remains readable; close gear/system detail and finish still fall short of the visual bar.",
+    "strict_goal53_visual_gate": "FAIL"
+  },
+  "simulation_regression": {
+    "latest_release_ctest": "232/232 passed serially in evidence/goal53/runtime/goal53-field-albedo-ctest-20261128.log",
+    "rerun_for_candidate": false,
+    "reason": "The candidate changes only Unreal daylight lighting; simulator, scenario, safety, and airport geometry sources are unchanged."
+  },
+  "unreal_editor_build": "PASS; evidence/goal53/runtime/goal53-daylight-fill-editor-build-20261128.log",
+  "cesium_enabled": true,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "simulator_authority_changed": false,
+  "scenario_or_safety_sources_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_cameras_or_thresholds_changed": false,
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}
