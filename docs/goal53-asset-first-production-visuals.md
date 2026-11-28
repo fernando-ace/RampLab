@@ -2856,3 +2856,17 @@ The corrected Cesium-enabled package built Editor and Game targets and captured 
 | Goal 53 complete / human asset action required | NO / NO | original visual gates remain failed; continue autonomously |
 
 Corrected machine-readable assessment: `evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json`. The prior custom-camera assessment is marked `SUPERSEDED_DIAGNOSTIC_ONLY`.
+
+### Working-tree asset review — 2026-11-27
+
+I also reviewed the independently packaged working-tree asset snapshot recorded in `evidence/goal53/runtime/goal53-uncommitted-asset-review-assessment-20261127.json`. It contains 12 unchanged 1920×1200 captures with live simulator state and passed the 232/232 Release CTest run. This is diagnostic evidence for that working-tree snapshot, not a replacement for the committed baseline package: its source edits were uncommitted and its exact camera readback was not recorded. Its performance gate failed (30.3–44.0 FPS over reference captures; 37.3–41.5 FPS in warmed Overview; zero sampled frames over 500 ms). Direct review confirms that the fixed Overview remains mostly empty apron/terrain, the equipment remains stylized, and the close aircraft still lacks sufficiently integrated landing-gear detail. The apron-grid subgate passes. Cesium remains enabled and no marketplace/account interaction or spend is reported. The Goal 53 visual and FPS gates remain open; no human asset action is required.
+
+| Acceptance area | Working-tree snapshot result | Evidence |
+|---|---|---|
+| 12 packaged views at 1920×1200 with live simulation state | PASS for evidence acquisition | `goal53-uncommitted-asset-review-assessment-20261127.json` |
+| Release CTest | PASS, 232/232 | `goal53-uncommitted-asset-review-ctest-20261127.log` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | FAIL / FAIL / PASS | 30.3–44.0; 37.3–41.5; zero sampled frames over 500 ms |
+| Apron grid appearance | PASS subgate | direct packaged Apron view review |
+| Airport-wide composition, production GSE, aircraft, three-view portfolio | FAIL | direct packaged Overview, Equipment Yard, Ramp Level and service-view assessment |
+| Cesium, simulator authority, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | working-tree assessment and package evidence |
+| Goal 53 complete / human asset action required | NO / NO | continue autonomous improvement; the visual and performance gates are not met |
