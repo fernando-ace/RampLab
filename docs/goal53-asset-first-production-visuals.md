@@ -3153,3 +3153,24 @@ Direct inspection of the packaged Overview, Equipment Yard, and active-service i
 | Goal 53 complete / human asset action required | NO / NO | visual gate remains open; continue autonomous work |
 
 Reproducible packaged candidate assessment: `tools/goal53/evaluate_hism_tree_runtime.py` and `evidence/goal53/runtime/goal53-hism-tree-20261128-assessment.json`.
+
+### Continuation — correct instanced apron PBR material and Tevy package review — 2026-11-28
+
+The first package of the separate CC0 Tevy baggage-train wheels exposed a rendering defect: the project-owned apron concrete master had not retained Unreal's instanced-static-mesh usage flag, so ISM apron pieces used the default material. The existing reproducible material-usage commandlet now includes that apron master alongside the existing GSE masters. Unreal recompiled and saved the master; the follow-up Cesium-enabled Win64 Development package no longer reports the apron fallback. The four material-corrected reference views and warmed Overview were captured from the packaged executable at their original 1920 × 1200 cameras. The apron remains continuous and the intended material path is active, but direct inspection does not show enough airport-wide surface/environment detail to pass the visual gate.
+
+The CC0 Tevy train is imported as separate static tractor/cart bodies and source-pivot-centered wheel meshes, using the documented FBX/LOD pipeline in `tools/goal53/assets/tevy-baggage-tractor/README.md`. The moving vehicle and each of its three cart transforms remain snapshot/path-derived in the viewer adapter; the C++ simulator remains authoritative. The fixed Equipment Yard shows the train and wheel/material detail more legibly than the former single assembled mesh, but the equipment still reads stylized and the airport overview remains mostly apron. No simulator, scenario, safety, camera, or acceptance-threshold source changed in this material fix.
+
+The corrected-material package result is a scoped diagnostic, not a full-package performance pass: Overview was 41.9 FPS, Apron 45.9, service samples 44.7–48.0, and Equipment Yard 45.9; the 35-second warmed Overview was 46.0, 48.9, 49.8 and 50.4 FPS. No sampled frame exceeded 500 ms. The preceding complete HISM/Tevy package recorded all 12 fixed views at 1920 × 1200 with live simulator state, but its fixed-view range was 35.9–50.1 FPS (gate failed); its warmed Overview was 45.0–48.6 (gate passed). The newer run was intentionally limited to the four material-sensitive views plus warmed Overview and cannot establish the full fixed-view gate. The prior HISM-only full package remains the last complete passing performance suite (45.6–52.8 fixed, 47.0–48.4 warmed, zero sampled stalls; Release CTest 232/232). A material-only viewer asset change does not establish a new simulator regression result.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Tevy CC0 static FBX bodies/wheels and imported LODs | PASS as asset-pipeline subgate | `tools/goal53/assets/tevy-baggage-tractor/README.md`; `goal53-tevy-modular-wheels-import-20261128_2.log` |
+| Apron concrete ISM material no longer falls back to default | PASS as rendering subgate | `goal53-apron-instanced-material-fix-20261128.log`; corrected packaged logs have no apron material usage warning |
+| Corrected packaged Overview/Apron/service/GSE plus warmed Overview | PASS for evidence acquisition | `goal53-pbr-ism-fix-20261128-*.png` and `goal53-pbr-ism-fix-20261128-*.log` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS for corrected subset | reference samples include 41.9 and 44.7; warmed 46.0–50.4; zero |
+| All 12 corrected fixed views/performance | NOT REASSESSED | subset package review only; prior complete HISM/Tevy candidate failed fixed-view FPS at 35.9–50.1 |
+| Airport-wide composition, production GSE, portfolio views | FAIL | corrected packaged Overview and Equipment Yard remain sparse/stylized |
+| Simulator authority, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer/material-only change; snapshot-driven transforms; package telemetry |
+| Goal 53 complete / human asset action required | NO / NO | visual and full performance acceptance remain unmet; continue autonomous work |
+
+The corrected subset package, screenshots, and per-view logs are indexed with hashes and telemetry in `evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-assessment.json`. The complete immediately preceding Tevy/HISM capture index is `evidence/goal53/runtime/goal53-tevy-hism-full-capture-index-20261128.json`.

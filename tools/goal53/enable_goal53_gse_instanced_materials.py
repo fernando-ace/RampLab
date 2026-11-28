@@ -1,4 +1,4 @@
-"""Enable shared GSE materials on the airport's instanced static meshes."""
+"""Enable shared airport display materials on instanced static meshes."""
 from __future__ import annotations
 
 import json
@@ -7,6 +7,7 @@ import unreal
 
 
 MATERIALS = (
+    "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
     "/Game/Goal53/GSE/PBR/M_GSE_SurfaceDetail",
     "/Game/Goal53/GSE/PBR/M_GSE_Glazing",
     "/Game/Goal53/GSE/Tevy/M_TevyBody",
