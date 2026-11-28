@@ -814,7 +814,7 @@ def build_loader():
     # +X points toward the aircraft cargo door.
     add(profile_prism("Welded low-deck chassis",[
         (-1.82,.39),(-1.70,.63),(-1.42,.77),(.95,.77),(1.47,.64),
-        (1.67,.48),(1.55,.37),(-1.62,.37)],0,1.20,M["darkmetal"],.045))
+        (1.67,.48),(1.55,.37),(-1.62,.37)],0,1.20,M["paint_white"],.045))
     add(box("Underframe torsion crossmember",(-.10,0,.49),(2.62,1.30,.18),M["metal"],.035))
     add(box("Front bumper and push pad",(1.62,0,.53),(.20,1.25,.23),M["darkmetal"],.05))
     for side in (-1,1):
@@ -822,25 +822,27 @@ def build_loader():
         # A single steerable rear wheel and paired drive wheels at the nose
         # distinguish the compact electric RBL-style running gear.
         x=1.00
-        wheel_arch("Loader rolled front wheel arch",x,y,.43,.34,.16,M["paint"])
+        wheel_arch("Loader rolled front wheel arch",x,y,.43,.34,.16,M["paint_white"])
         tire("Loader front pneumatic tire",x,side*.67,.43,.34,.22)
         cyl("Loader front brake hub",(x,side*.80,.43),.15,.07,M["darkmetal"],"Y",28,.008)
         cyl("Loader front alloy wheel cover",(x,side*.845,.43),.105,.035,M["metal"],"Y",28,.006)
         # Pressed side skirts, service access panel, latch and vent grille.
         add(profile_prism("Power-unit side fairing",[
             (-1.62,.57),(-1.52,.76),(-1.28,.83),(-.80,.81),(-.59,.70),
-            (-.63,.53),(-1.52,.51)],side*.58,.035,M["paint"],.018))
+            (-.63,.53),(-1.52,.51)],side*.58,.035,M["paint_white"],.018))
         add(box("Power-unit service door",(-1.14,side*.607,.68),(.43,.025,.23),M["paint_dark"],.018))
         for vent in range(6):
             add(box("Power-unit cooling louvre",(-1.34+vent*.065,side*.625,.68),
                     (.028,.012,.14),M["darkmetal"],.008))
         add(box("Service door latch",(-.86,side*.626,.68),(.035,.018,.09),M["metal"],.006))
+        raised_text("Loader fleet stencil", "RAMP OPS", (-1.17,side*.610,.67), .075,
+                    M["darkmetal"], side)
         add(box("Amber side marker",(.75,side*.63,.70),(.10,.04,.055),M["light"],.015))
         add(box("Red rear combination lamp",(-1.68,side*.63,.66),(.05,.04,.12),M["red"],.012))
         # Scissor carriage is built as paired steel arms with pinned joints,
         # diagonal braces, and paired hydraulic rams on both sides.
         y=side*.445
-        beam("Scissor arm outer",(-.55,y,.79),(.78,y,1.60),.067,M["paint"])
+        beam("Scissor arm outer",(-.55,y,.79),(.78,y,1.60),.067,M["paint_white"])
         beam("Scissor arm inner",(.78,y,.79),(-.55,y,1.60),.060,M["metal"])
         beam("Lift stabilizer brace",(-.34,y*1.06,.83),(.53,y*1.06,1.39),.035,M["darkmetal"])
         cyl("Scissor pivot sleeve",(.115,y*1.03,1.195),.115,.16,M["darkmetal"],"Y",28,.014)
@@ -907,7 +909,7 @@ def build_loader():
     # Intake roller, end drum, fold-out guides and service access platform.
     for x,z in ((belt_start_x,belt_start_z),(belt_start_x+belt_length,belt_start_z+belt_slope*belt_length)):
         cyl("Conveyor end drum",(x,0,z),.064,.84,M["darkmetal"],"Y",32,.01)
-    add(box("Wide baggage intake tray",(-.66,0,.94),(.60,1.12,.12),M["paint"],.035))
+    add(box("Wide baggage intake tray",(-.66,0,.94),(.60,1.12,.12),M["paint_white"],.035))
     for side in (-1,1):
         beam("Intake tray flare",(-.94,side*.52,.99),(-.49,side*.46,.99),.025,M["metal"])
         y=side*.71
@@ -922,7 +924,7 @@ def build_loader():
     # engine/exhaust. The loader remains static, non-operational airport dressing.
     add(profile_prism("Rear electric battery enclosure",[
         (-1.72,.76),(-1.68,1.12),(-1.54,1.22),(-1.08,1.22),
-        (-.92,1.07),(-.91,.77)],0,.88,M["paint"],.035))
+        (-.92,1.07),(-.91,.77)],0,.88,M["paint_white"],.035))
     add(box("Battery side access cover",(-1.35,-.466,.98),(.43,.024,.25),M["paint_dark"],.024))
     for rib in range(5):
         add(box("Battery cover cooling rib",(-1.49+rib*.07,-.49,.98),(.025,.018,.18),M["metal"],.006))

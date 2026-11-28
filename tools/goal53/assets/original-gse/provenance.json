@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "f528da644e9c8b107d1637fb2522be361a4b411ba2141450fcdbca63428d2121",
+  "generator_sha256": "df7791040d659af44c216c1f3ede7c46fef08c0050d6a44c2df4964721d1d91e",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -147,8 +147,8 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "SM_RampLabBeltLoader.fbx",
-      "bytes": 4700076,
-      "sha256": "453fb6f0f033c3e74f4b572c70d1a240e6b6c2674c0b1e79c57dfdb2508010e5",
+      "bytes": 5634908,
+      "sha256": "1d378a9315e9bcb89b9a71ad27d2c350c8a7ede373ea9675fabb50551f0574f9",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
       "units": "metres; +X forward, +Z up",
       "configuration": "original compact three-wheel electric belt loader with six-metre conveyor",
