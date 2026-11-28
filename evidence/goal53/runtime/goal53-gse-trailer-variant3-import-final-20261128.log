@@ -1,0 +1,166 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/RampLabViewer.uproject" -log="C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Logs\AutoSDKInfo.txt
+[2026.11.28-16.27.03:653][  0]LogInit: Display: Running engine for game: RampLabViewer
+[2026.11.28-16.27.03:653][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.11.28-16.27.03:653][  0]LogTrace: Display: Control listening on port 1985
+[2026.11.28-16.27.03:653][  0]LogTrace: Display: Unreal Insights instance detected, auto-connecting to local trace server...
+[2026.11.28-16.27.03:653][  0]LogCore: Display: Trace started (connected to trace server 127.0.0.1).
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58210709"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.3-58210709+++UE5+Release-5.8"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.3"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9974] "
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 185H"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -run=pythonscript -script=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\import_public_airfield_assets.py -Goal53Assets=SM_RampLabBaggageTrailer_Variant3 -unattended -nop4 -nosplash -nullrhi""
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : loginid="e7c0b532d8254d09879ef557116cc801"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.11.28-16.27.03:653][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading IOS ini files took 0.06 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading Linux ini files took 0.15 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading Android ini files took 0.16 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading VulkanPC ini files took 0.12 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading Mac ini files took 0.13 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading Windows ini files took 0.14 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading VisionOS ini files took 0.15 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading Unix ini files took 0.15 seconds
+[2026.11.28-16.27.03:653][  0]LogConfig: Display: Loading TVOS ini files took 0.15 seconds
+[2026.11.28-16.27.03:653][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.28-16.27.03:653][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=332MiB, MaxMemoryAvailable=79316MiB
+[2026.11.28-16.27.03:653][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.11.28-16.27.03:653][  0]LogHAL: Display: Platform has ~ 32 GB [33777467392 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.11.28-16.27.03:653][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.11.28-16.27.03:653][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Ferna\AppData\Local\UnrealBuildTool\Trace.uba with size 317b
+[2026.11.28-16.27.04:198][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.11.28-16.27.04:389][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.11.28-16.27.04:402][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.11.28-16.27.04:403][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.11.28-16.27.04:403][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.11.28-16.27.04:403][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.11.28-16.27.04:472][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.11.28-16.27.04:513][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.11.28-16.27.04:552][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.11.28-16.27.04:592][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.11.28-16.27.04:595][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.11.28-16.27.04:630][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.11.28-16.27.04:630][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.11.28-16.27.04:630][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.11.28-16.27.04:630][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.11.28-16.27.04:630][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.11.28-16.27.04:636][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.11.28-16.27.05:155][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1670 MiB)
+[2026.11.28-16.27.05:157][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.11.28-16.27.05:580][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.11.28-16.27.05:581][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.28-16.27.05:581][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.28-16.27.05:581][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.11.28-16.27.05:582][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Ferna\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 19512  --child-id Zen_19512_Startup'
+[2026.11.28-16.27.07:990][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.11.28-16.27.07:993][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.11.28-16.27.08:009][  0]LogDerivedDataCache: Display: C:/Users/Ferna/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.07ms. RandomReadSpeed=864.26MBs, RandomWriteSpeed=65.75MBs. Assigned SpeedClass 'Local'
+[2026.11.28-16.27.08:017][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.11.28-16.27.08:017][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.11.28-16.27.08:017][  0]LogShaderCompilers: Display: Using 19 local workers for shader compilation
+[2026.11.28-16.27.08:039][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.11.28-16.27.08:039][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.11.28-16.27.09:121][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.11.28-16.27.09:620][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.11.28-16.27.09:620][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.11.28-16.27.09:677][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.11.28-16.27.09:682][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.11.28-16.27.09:704][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.11.28-16.27.09:704][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.11.28-16.27.09:704][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.11.28-16.27.09:741][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.11.28-16.27.09:741][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.11.28-16.27.09:741][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.11.28-16.27.09:741][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.11.28-16.27.10:444][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.11.28-16.27.10:444][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.11.28-16.27.10:444][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.11.28-16.27.10:444][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.11.28-16.27.10:592][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.11.28-16.27.10:595][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.116 ms
+[2026.11.28-16.27.11:460][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.11.28-16.27.11:463][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.11.28-16.27.12:305][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.28-16.27.12:305][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.28-16.27.12:585][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.11.28-16.27.12:585][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.28-16.27.12:587][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.11.28-16.27.12:587][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.11.28-16.27.12:705][  0]LogAssetRegistry: Display: Asset registry cache read as 119.4 MiB from ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_3DBB1BC74A92C01AC28A76922C16DD40.bin (memory-mapped=yes)
+[2026.11.28-16.27.12:706][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.121s loading caches from ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/CachedAssetRegistry.
+[2026.11.28-16.27.12:738][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.11.28-16.27.12:818][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.11.28-16.27.13:419][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.11.28-16.27.13:741][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.11.28-16.27.13:757][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 16.217 ms
+[2026.11.28-16.27.13:757][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.11.28-16.27.13:789][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 31.659 ms (total: 47.876 ms)
+[2026.11.28-16.27.13:789][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\import_public_airfield_assets.py
+[2026.11.28-16.27.13:829][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer_Variant3.fbx]
+[2026.11.28-16.27.16:551][  0]LogInterchangeCore: Warning: The Interchange.MaxAssetPathLength value (160) is too high for the current setup.
+Content path: 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Content/'
+System max path length: 260.
+
+[2026.11.28-16.27.16:837][  0]LogStaticMesh: Display: Building static mesh SM_RampLabBaggageTrailer_Variant3 (Required Memory Estimate: 145.907345 MB)...
+[2026.11.28-16.27.18:780][  0]LogStaticMesh: Display: SM_RampLabBaggageTrailer_Variant3 has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.11.28-16.27.18:780][  0]LogStaticMesh: Display: SM_RampLabBaggageTrailer_Variant3 has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.11.28-16.27.18:843][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/Ferna/.code...ts/original-gse/lods/SM_RampLabBaggageTrailer_Variant3.fbx]
+[2026.11.28-16.27.18:861][  0]LogStaticMesh: Display: Waiting for static meshes to be ready 0/1 (/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3) ...
+[2026.11.28-16.27.19:072][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/SourceControl/UncontrolledChangelists.json
+[2026.11.28-16.27.19:178][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.11.28-16.27.19:178][  0]LogInit: Display: 
+[2026.11.28-16.27.19:178][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.11.28-16.27.19:178][  0]LogInit: Display: -----------------------------------
+[2026.11.28-16.27.19:178][  0]LogInit: Display: LogInterchangeCore: Warning: The Interchange.MaxAssetPathLength value (160) is too high for the current setup.
+Content path: 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Content/'
+System max path length: 260.
+
+[2026.11.28-16.27.19:178][  0]LogInit: Display: 
+[2026.11.28-16.27.19:178][  0]LogInit: Display: Success - 0 error(s), 1 warning(s)
+[2026.11.28-16.27.19:178][  0]LogInit: Display: 
+
+Execution of commandlet took:  5.44 seconds, PeakPhysMemoryMB=2520 MB, PeakVirtMemoryMB=2583 MB
+[2026.11.28-16.27.19:185][  0]LogNiagara: Warning: NiagaraSystem was nullptr for OverrideName "SplatInterface".
+[2026.11.28-16.27.19:313][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.11.28-16.27.19:313][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.28-16.27.19:456][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread

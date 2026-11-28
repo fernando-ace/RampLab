@@ -3440,3 +3440,24 @@ The unchanged 12-view 1920 × 1200 suite captured live simulator state in every 
 | Goal 53 complete / human asset action required | NO / NO | Visual and fixed FPS gates remain open |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-motion-blur-clear-assessment-20261128.json`.
+
+### Continuation — correct open baggage-cart load variant — 2026-11-28
+
+Reviewing the generated baggage-trailer source against the packaged Equipment Yard image exposed a generator defect: `build_cart(index)` reused `index` for the twelve canopy cross-bow segments, overwriting the variant selector before choosing the roof start. Variant 3 therefore kept the same cover position as the closed carts, contrary to the documented open-load design. I renamed the selector to `variant`, separated the bow loop counter, and added the narrow `GOAL53_REBUILD_ONLY=trailer-variant3` mode so the mesh and its LODs can be reproduced without rebuilding unrelated vehicles.
+
+Blender rebuilt the project-owned FBX and its three LOD group; Unreal imported `/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3` as a static mesh with 11 project PBR bindings. The packaged Equipment Yard capture now shows mixed-color luggage in the third cart under the farther-retracted roof. The actual packaged screenshot confirms this small GSE subgate; the broader GSE and airport scene still fall below the original production-quality visual bar. Source/import hashes, triangle counts, material bindings, and import log are recorded in `tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer_Variant3-unreal-import.json`.
+
+The Cesium-enabled Development package captured all 12 original 1920 × 1200 views with live simulation state. Fixed-view FPS ranged from 39.6 to 51.6, failing the unchanged ≥45 requirement; warmed Overview measured 49.2, 50.7, 51.7, and 51.4 FPS and passed. No sampled frame exceeded 500 ms. Release CTest remains 232/232 from the immediately preceding viewer-only package; no simulator or safety source changed. Full package and capture hashes are indexed in `evidence/goal53/runtime/goal53-gse-trailer-variant3-full-capture-index-20261128.json`.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Reproducible project-owned variant-3 generation and three LODs | PASS as asset subgate | Generator mode, FBX hashes, LOD manifest, and Blender logs |
+| Unreal import, 11 PBR slots, packaged cargo visibility | PASS as asset/integration subgate | Unreal mesh inspection, import record, and packaged Equipment Yard PNG |
+| Cesium-enabled package and unchanged 12-view live-state suite | PASS for evidence acquisition | Package log and full capture index |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 39.6–51.6; 49.2–51.7; zero |
+| Release simulator/safety regression | PASS, carried forward | 232/232; simulator and safety sources unchanged |
+| Airport-wide production visual bar and three portfolio views | FAIL | Direct packaged Overview, Apron, Equipment Yard, aircraft, service, and Cinematic review |
+| Simulator authority, safety, geometry, cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Static mesh and viewer asset only; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Visual and fixed FPS gates remain open |
+
+Machine-readable review: `evidence/goal53/runtime/goal53-gse-trailer-variant3-assessment-20261128.json`.

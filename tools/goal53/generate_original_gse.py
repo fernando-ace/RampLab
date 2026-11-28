@@ -609,7 +609,7 @@ def build_fuel_truck():
     return [obj for obj in bpy.data.objects if obj not in existing_objects]
 
 
-def build_cart(index=1):
+def build_cart(variant=1):
     existing_objects = set(bpy.data.objects)
     made=[]; add=lambda obj: made.append(obj) or obj
     # Road-going baggage cart with steel chassis, one steering axle and authentic tongue.
@@ -637,7 +637,7 @@ def build_cart(index=1):
     # The third matching cart has its roll-back cover gathered farther forward.
     # Keep the same chassis, full-height side curtains, bows, hems and roll, but
     # expose most of the load bed so cargo remains legible in the service view.
-    canopy_x0, canopy_x1 = (.30 if index == 3 else -.30), .86
+    canopy_x0, canopy_x1 = (.30 if variant == 3 else -.30), .86
     canopy_half_width = .60
     roof_edge_z, roof_crown_z = 1.075, 1.315
     bow_x = tuple(canopy_x0 + (canopy_x1 - canopy_x0) * segment
@@ -651,9 +651,9 @@ def build_cart(index=1):
 
     # Galvanized semicircular bows sit just below the fabric at each roof bay.
     for x in bow_x:
-        for index in range(12):
-            y0 = -canopy_half_width + 2.0*canopy_half_width*index/12
-            y1 = -canopy_half_width + 2.0*canopy_half_width*(index+1)/12
+        for segment in range(12):
+            y0 = -canopy_half_width + 2.0*canopy_half_width*segment/12
+            y1 = -canopy_half_width + 2.0*canopy_half_width*(segment+1)/12
             beam("Canopy galvanized roof bow",
                  (x,y0,canopy_z(y0/canopy_half_width,x,False)),
                  (x,y1,canopy_z(y1/canopy_half_width,x,False)),
@@ -696,9 +696,9 @@ def build_cart(index=1):
     # Reinforced seams follow the cross-bows. They remain sewn into the fabric
     # profile and do not float above it as detached decorative rods.
     for x in bow_x[1:-1]:
-        for index in range(12):
-            y0 = -canopy_half_width + 2.0*canopy_half_width*index/12
-            y1 = -canopy_half_width + 2.0*canopy_half_width*(index+1)/12
+        for segment in range(12):
+            y0 = -canopy_half_width + 2.0*canopy_half_width*segment/12
+            y1 = -canopy_half_width + 2.0*canopy_half_width*(segment+1)/12
             beam("Weather-cover sewn cross seam",
                  (x,y0,canopy_z(y0/canopy_half_width,x,True)+.003),
                  (x,y1,canopy_z(y1/canopy_half_width,x,True)+.003),
@@ -730,7 +730,7 @@ def build_cart(index=1):
          (-.09,-.20,.70,(.35,.38,.37),"bag_sand"),(-.13,.27,.69,(.42,.32,.38),"bag_red"),
          (-.54,-.29,.69,(.34,.36,.35),"bag_blue"),(-.51,.17,.68,(.40,.37,.39),"bag_sand")),
     )
-    for case_index,(x,y,z,dims,mat) in enumerate(loads[(index - 1) % len(loads)]):
+    for case_index,(x,y,z,dims,mat) in enumerate(loads[(variant - 1) % len(loads)]):
         sx,sy,sz=dims
         if case_index in (1, 4):
             # Mix proper soft-sided holdalls into each load. A UV sphere with
@@ -1020,6 +1020,11 @@ elif rebuild_only == "trailers":
         cart=build_cart(variant)
         name=f"SM_RampLabBaggageTrailer_Variant{variant}"
         merge_export(name,cart,OUT/(name+".fbx"),scale=(1.70,.96,1.30))
+elif rebuild_only == "trailer-variant3":
+    bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+    name="SM_RampLabBaggageTrailer_Variant3"
+    cart=build_cart(3)
+    merge_export(name,cart,OUT/(name+".fbx"),scale=(1.70,.96,1.30))
 elif rebuild_only == "loader":
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
     loader=build_loader()
@@ -1066,7 +1071,7 @@ else:
     if missing: raise FileNotFoundError("Missing reusable exports: "+", ".join(missing))
 # The preview is intentionally skipped for focused trailer rebuilds; importing
 # and rendering the full set is expensive in headless software-rendered CI.
-if rebuild_only not in ("trailers", "tractor", "open-cab-envelope", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck"):
+if rebuild_only not in ("trailers", "trailer-variant3", "tractor", "open-cab-envelope", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck"):
     review=[]
     for filename, location in (("SM_RampLabBaggageTractor.fbx",(0,0,0)),
                                ("SM_RampLabBaggageTrailer.fbx",(4.0,0,0)),
@@ -1080,7 +1085,7 @@ if rebuild_only not in ("trailers", "tractor", "open-cab-envelope", "tractor-fle
             review.append(obj)
     create_preview(review)
 print("GOAL53_ORIGINAL_GSE_EXPORTED", {"assets":11,
-      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck") else "unchanged"})
+      "preview":str(OUT/"original-gse-preview.png") if rebuild_only not in ("trailers", "trailer-variant3", "tractor", "tractor-fleet", "tractor-variants", "loader", "pushback", "fuel-truck") else "unchanged"})
 
 models=[]
 for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
