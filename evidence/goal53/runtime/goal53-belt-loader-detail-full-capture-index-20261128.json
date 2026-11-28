@@ -1,0 +1,347 @@
+{
+  "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366606336,
+      "sha256": "3DE157F37B6320CFAE93DABCC513C9A796186F656544A6072C57A42E37212951"
+    },
+    {
+      "path": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "9D606EB9937728A3026087692ED21A7B7667FE642D85049FD486648FEF733272"
+    },
+    {
+      "path": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 246577424,
+      "sha256": "80AD251E1EB2DCC873618140C6F029145BEE2CAA2C83015D0390D3BB1ABB57B7"
+    },
+    {
+      "path": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236478,
+      "sha256": "9314749364B15FDE0C1581E4B3BABB87BB74E5E11584F1987766B780ED471070"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-belt-loader-detail-r2-package-20261128.log",
+    "sha256": "49853AC965FF76F9A149362B6B08B763C013065C47EC0A1786A891BC0010E3CA"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 32.0,
+    "reference_fps_max": 40.5,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      35.2,
+      38.0,
+      37.4,
+      37.2
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-airport-overview.png",
+      "image_sha256": "080CAF11A9225745D6EDDA5032A8EA51BA58B7B32D80A76BD21EE70A4071B3FC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-airport-overview.log",
+      "runtime_log_sha256": "18F0D4AA8556C1E3FC6DF882B4B3134CDD2518E2423DC22E926C5338F6F511A8",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-apron-operation.png",
+      "image_sha256": "870BAF17EBDD9283B711EB753D176926FBD6ACC3C1E8F3A77E47D03457B2E353",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-apron-operation.log",
+      "runtime_log_sha256": "1A49C5AABF3E5BBA7E98CAD1EA445E4508AFAD3C3F8EA98C497FD35B2FDEFD24",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        33.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-active-aircraft-service.png",
+      "image_sha256": "FE9E442E52E364AD71D258D2F9AB049DED1F3821ABF0B3939E28414F8440B96F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-active-aircraft-service.log",
+      "runtime_log_sha256": "E82623146F3ACA325BA81521C818774DC9ED215565F6111E29A6A0C8100F7F31",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.2,
+        38.2,
+        38.5,
+        39.5,
+        39.5,
+        39.8,
+        40.3,
+        40.5,
+        40.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-taxi-operation.png",
+      "image_sha256": "0E00EBA94D919CBEF9E02A5ECA12622423415524377F61BB0F96BF5C8805E289",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-taxi-operation.log",
+      "runtime_log_sha256": "206577BDF45A51BFE9CB3A33E30EFD60BCC7425418AFA0765F2608C21FCB7694",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        35.8,
+        39.4,
+        40.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-runway-environment.png",
+      "image_sha256": "C9D7E0F5692B186583BF6D28002B4F69EFCEFF5A7CB7782097987A6E0FB6EB83",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-runway-environment.log",
+      "runtime_log_sha256": "A6D26175EED48BE79C5450FFE6C79C3E5007027C00B5DF15EE4F5E6EFEFE8B81",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        36.2,
+        39.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-low-angle-aircraft.png",
+      "image_sha256": "698278D54867BDAB29B8D0A2EECAAE284E8263CD5F25BD2876697B1E075AF9DB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-low-angle-aircraft.log",
+      "runtime_log_sha256": "31444A7BD202C491DD1E92B89FAB664954273AC0D1915719175C098B72A1454A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        33.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-gse-focused.png",
+      "image_sha256": "3A96498E9CCAB5D869F22ECF765C1769F0680821C9BE73BB257B47502FE41A56",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-gse-focused.log",
+      "runtime_log_sha256": "1429D182CC7F9A41DDD28BF79454EF3F2719EEA5321485F5276D5DB762138A04",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-gse-fuel-truck-active.png",
+      "image_sha256": "2F08F1DA754D590C896933EA161F92CBD709333C05CD25B2DF9F8808B45ADA31",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "D333EF50822367F90774D2C003C930654A00E78085278847B44A97FC8414F2FE",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        34.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-gse-fuel-truck-follow-side.png",
+      "image_sha256": "850BE5C9CE2CD3ABA36EE16604B9B7685AABECFAAB4AE8B5B52FB013A455BA5E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "7DFC775985E691636E8A96DD1D2ECECC5036B19F6A80B5737802DE67B9BA658D",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-cinematic-hero.png",
+      "image_sha256": "BDEF4D840C45C87FB65FC4225D9F8A45A46F477535E7410296D148F0249E56F0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-cinematic-hero.log",
+      "runtime_log_sha256": "FB761597B280E75230797C99A8B22533DC09EEA306B999C987E22F52082F8211",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-debug-mode-proof.png",
+      "image_sha256": "80616A9C81F2136ACAB71AF9FF52B68CBC9F6C43F70345F92754493B0DBCE498",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-debug-mode-proof.log",
+      "runtime_log_sha256": "5F5889998F5B3E64B5B29A762A58C45798C19F8BC974BD840193FCE5E2D697AA",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        32.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+      "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-presentation-mode-proof.png",
+      "image_sha256": "89C9F5C8131606C7A40743E6B021593711246E37F5683097836A3ABAFE6E1B38",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-presentation-mode-proof.log",
+      "runtime_log_sha256": "BB4871589A81E8DF3FEB2FD911BE6E8A55287067BCEEE709C442FBFCC0C92715",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        35.5,
+        34.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+    "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-warmed30-airport-overview.png",
+    "image_sha256": "64C47826D7F19C80CCD4FF4E77D561B65AA8B1C23748253ACE5A6100AE7522D9",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-belt-loader-detail-committed-20261128-warmed30-airport-overview.log",
+    "runtime_log_sha256": "F9764C110F5A05B76E037D4D22A2D17464D6B0AFFC820B0A63AE3BDF5B32E710",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      35.2,
+      38.0,
+      37.4,
+      37.2
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

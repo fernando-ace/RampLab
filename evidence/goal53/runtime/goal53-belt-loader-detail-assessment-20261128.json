@@ -1,0 +1,57 @@
+{
+  "goal": 53,
+  "status": "INCOMPLETE_ACTIVE",
+  "source_commit": "55cf661405affeab8a72e949cfc1023c07ddc61f",
+  "scope": "Supplementary static belt-loader framing and packaged evidence; original acceptance cameras unchanged.",
+  "package": "artifacts/goal53-belt-loader-detail-r2-20261128/Windows/RampLabViewer.exe",
+  "build_log": "evidence/goal53/runtime/goal53-belt-loader-detail-r2-package-20261128.log",
+  "capture_index": "evidence/goal53/runtime/goal53-belt-loader-detail-full-capture-index-20261128.json",
+  "supplemental_loader_capture": {
+    "camera": "Belt Loader Detail",
+    "image": "evidence/goal53/after/goal53-belt-loader-detail-committed-20261128-belt-loader-detail.png",
+    "resolution": "1920x1200",
+    "runtime_state_captured": true,
+    "mesh_review": "Conveyor, rollers, rails, chassis, hydraulic details, wheels and lamps are visible. Original project-owned asset remains simplified and below production-quality GSE bar."
+  },
+  "builds": {
+    "editor": "PASS",
+    "win64_development_game": "PASS",
+    "packaged_runtime": "PASS",
+    "cesium_for_unreal": "Project-local 2.29.1 enabled and built without account interaction",
+    "overview_camera_source_restored": true,
+    "overview_source_sha256_after_restore": "F8C6FD19D4F564F2486E041FDDD7CF9261E8FF738623DA4FE661D08419FAB347"
+  },
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_live_simulation_state": true,
+    "reference_fps_min": 32.0,
+    "reference_fps_max": 40.5,
+    "reference_fps_gate": "FAIL; unchanged requirement is >=45",
+    "warmed_overview_fps": [35.2, 38.0, 37.4, 37.2],
+    "warmed_overview_fps_gate": "FAIL; unchanged requirement is >=45",
+    "sampled_frames_over_500ms": 0,
+    "visual_gate": "FAIL",
+    "visual_deficiencies": [
+      "Fixed Overview remains dominated by broad empty apron and flat grass.",
+      "GSE Yard equipment remains visibly simplified rather than production quality.",
+      "Aircraft and airport-wide compositions do not meet the three-view portfolio bar."
+    ]
+  },
+  "release_ctest": {
+    "passed": 232,
+    "total": 232,
+    "result": "PASS",
+    "log": "evidence/goal53/runtime/goal53-original-three-wheel-belt-loader-ctest-20261128.log",
+    "simulator_or_scenario_sources_changed_in_this_continuation": false
+  },
+  "authority_and_safety": {
+    "simulator_authority_preserved": true,
+    "original_acceptance_cameras_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "human_asset_action_required": false,
+    "pushed_or_merged": false
+  }
+}

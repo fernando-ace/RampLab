@@ -3068,3 +3068,24 @@ Provenance, source and converted hashes, asset dimensions, LOD triangle counts, 
 | Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-cc0-aircraft-variants-assessment-20261127.json`.
+
+### Continuation — side-on packaged belt-loader detail view — 2026-11-28
+
+The existing supplementary Equipment Detail capture framed the parked baggage train and cropped most of the original project-owned belt loader. I added a separate `Belt Loader Detail` camera and control-panel button, anchored to the loader's existing static placement inside the simulator-authored GSE depot. The camera only changes presentation framing; the original 12 acceptance cameras and all simulator-owned transforms remain unchanged. The capture helper accepts an optional supplementary camera name and view ID while retaining its previous Equipment Detail defaults.
+
+The Cesium-enabled Win64 Development Editor and Game targets built and packaged successfully. The guarded package helper restored the original Goal 53 Overview source after build. From the packaged runtime I captured the new 1920×1200 side-on view plus the unchanged 12-view suite and warmed Overview. The new close-up makes the original loader's conveyor belt and rollers, rails, chassis, hydraulic structure, wheels and lamps inspectable. It improves evidence and framing only; the mesh still reads as a simplified original model and does not satisfy the production-GSE bar.
+
+Direct review of the fresh fixed package confirms the broad empty apron and grass still dominate the Overview; the GSE Yard contains visibly simplified equipment, and the Ramp Level aircraft view is not portfolio-ready. The fixed-view FPS gate remains failed at 32.0–40.5 FPS and warmed Overview at 35.2–38.0 FPS. No sampled frame exceeded 500 ms. The unchanged simulator Release suite passed 232/232 in `goal53-original-three-wheel-belt-loader-ctest-20261128.log`; no simulator or scenario source changed in this continuation. Cesium remains available and enabled. KAUO remains `DATA_BLOCKED`; spend is $0; no account interaction, marketplace terms, push or merge occurred.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Supplemental Belt Loader Detail camera and packaged image | PASS as presentation/evidence subgate | `goal53-belt-loader-detail-committed-index-20261128.json`; `goal53-belt-loader-detail-committed-20261128-belt-loader-detail.png` |
+| Cesium-enabled Editor/Game/package build and restored baseline Overview source | PASS | `goal53-belt-loader-detail-r2-package-20261128.log` |
+| Original 12 views at 1920×1200 with live simulation state | PASS | `goal53-belt-loader-detail-full-capture-index-20261128.json` |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | FAIL / FAIL / PASS | 32.0–40.5; 35.2–38.0; zero |
+| Release simulator regression | PASS | 232/232 in `goal53-original-three-wheel-belt-loader-ctest-20261128.log` |
+| Airport-wide density, production GSE/aircraft and three portfolio views | FAIL | direct review of fresh packaged Overview, GSE Yard and Ramp Level captures |
+| Simulator authority, safety, original acceptance cameras, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | camera-only viewer change; current packaged logs and machine-readable assessment |
+| Goal 53 complete / human asset action required | NO / NO | original visual and performance gates remain unmet; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-belt-loader-detail-assessment-20261128.json`.
