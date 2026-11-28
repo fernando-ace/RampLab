@@ -1,0 +1,57 @@
+{
+  "source_commit": "cfca231fea579ecdf4b92424bd38e51de57edb44",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366604800,
+      "sha256": "51313154D734DE02C6A0951C45200B1C02444FD7571BA74863C001FEE6A6027F"
+    },
+    {
+      "path": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "9D606EB9937728A3026087692ED21A7B7667FE642D85049FD486648FEF733272"
+    },
+    {
+      "path": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 246577424,
+      "sha256": "80AD251E1EB2DCC873618140C6F029145BEE2CAA2C83015D0390D3BB1ABB57B7"
+    },
+    {
+      "path": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236478,
+      "sha256": "9314749364B15FDE0C1581E4B3BABB87BB74E5E11584F1987766B780ED471070"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-instanced-materials-package-20261128.log",
+    "sha256": "A7B759793B1C91978E269FCC36650D7B04A18AE121C9613F16EC2198BDE249A5"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "cfca231fea579ecdf4b92424bd38e51de57edb44",
+    "image": "evidence/goal53/after/goal53-gse-instanced-materials-20261128-equipment-detail.png",
+    "image_sha256": "F9BEDE5B11F7165D74C13EF23D7D2EDD050AFF156775EA3CF151B1B179181937",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-instanced-materials-20261128-equipment-detail.log",
+    "runtime_log_sha256": "8862000F6BB691EF0481B7D1B91A64D29F2586D574302C5BF07A0CC1C3F9DEF8",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      32.4
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}
