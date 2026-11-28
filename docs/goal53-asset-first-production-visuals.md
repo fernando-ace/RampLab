@@ -2762,3 +2762,21 @@ The fixed-view FPS range was 43.8–63.8, so the unchanged reference gate fails 
 | Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous work |
 
 Machine-readable measurements and visual assessment: `evidence/goal53/runtime/goal53-motionblur-off-assessment-20261127.json`.
+
+### Continuation — compact CC0 campus groves — 2026-11-27
+
+Direct review of the prior fixed Overview showed the eight outer CC0 groves were spread thinly enough to read as isolated dots. I tightened their deterministic placement radius from 18–86 m to 10–48 m, keeping all 576 target positions, 1,434 runtime tree instances, CC0 source meshes/materials, collision settings, and design-surface/support-footprint exclusions unchanged. This alters only static scenery placement.
+
+The Cesium-enabled packaged Win64 build succeeded and captured the unchanged 12 fixed 1920×1200 views with live simulator state. The Overview now reads the outer placements more clearly as groves, a modest landscape improvement; it does not resolve the empty apron composition. Reference FPS was 50.3–61.2, warmed Overview was 51.1, 54.4, 54.6 and 54.9 FPS, and no sampled frame exceeded 500 ms. Release CTest passed 232/232. Simulator authority, safety, operational geometry, camera presets, thresholds, KAUO `DATA_BLOCKED`, and the zero-spend boundary are preserved.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Compact outer CC0 grove layout, static and collisionless | PASS as scenery subgate | source change; runtime log reports 8 groves, target 576, realized 1,434 total trees |
+| Cesium-enabled package; 12 fixed 1920×1200 live-state views | PASS | `evidence/goal53/runtime/goal53-cc0-grove-cluster-full-capture-index-20261127.json` |
+| Reference FPS ≥45; warmed Overview FPS ≥45; any frame >500 ms | PASS / PASS / PASS | 50.3–61.2; 51.1–54.9; zero over 500 ms |
+| Release CTest | PASS | 232/232 in `evidence/goal53/runtime/goal53-cc0-grove-cluster-ctest-20261127.log` |
+| Airport-wide density, production GSE/aircraft, three-view portfolio | FAIL | direct fixed packaged Overview, GSE-focused, Taxi and low-angle review |
+| Simulator authority, safety, airport geometry, fixed cameras/thresholds, KAUO status, spend | PRESERVED | static viewer dressing only; `DATA_BLOCKED`; $0 |
+| Goal 53 complete / human asset action required | NO / NO | original gates remain open; continue autonomous work |
+
+Machine-readable measurements and review: `evidence/goal53/runtime/goal53-cc0-grove-cluster-assessment-20261127.json`.

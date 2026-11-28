@@ -907,7 +907,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (uint32 Grove = 0; Grove < UE_ARRAY_COUNT(CampusGroves); ++Grove) {
                         const auto& Center = CampusGroves[Grove];
                         for (uint32 Tree = 0; Tree < TreesPerCampusGrove; ++Tree) {
-                            const double Radius = 18.0 + 68.0
+                            // Keep distant trees visually grouped at the fixed
+                            // Overview scale instead of reading as isolated dots.
+                            const double Radius = 10.0 + 38.0
                                 * FMath::Sqrt((static_cast<double>(Tree) + 0.5) / TreesPerCampusGrove);
                             const double Angle = GoldenAngleRadians * Tree + Grove * 0.71;
                             AddTree(Center.x_m + FMath::Cos(Angle) * Radius,
