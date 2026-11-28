@@ -1,6 +1,6 @@
 {
   "generator": "tools/goal53/generate_original_gse.py",
-  "generator_sha256": "25b66e3c7d070a33cf0292c27efd7b04c80547286929df72edd08dc9baa0b792",
+  "generator_sha256": "f528da644e9c8b107d1637fb2522be361a4b411ba2141450fcdbca63428d2121",
   "blender_version": "5.2.3 LTS",
   "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
   "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
@@ -147,10 +147,18 @@
     {
       "asset": "SM_RampLabBeltLoader",
       "file": "SM_RampLabBeltLoader.fbx",
-      "bytes": 2084716,
-      "sha256": "6e6fd5673ffa2e70e0393b6e3844b6147526b7825938f3db99325242f9d72fc8",
+      "bytes": 4700076,
+      "sha256": "453fb6f0f033c3e74f4b572c70d1a240e6b6c2674c0b1e79c57dfdb2508010e5",
       "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
-      "units": "metres; +X forward, +Z up"
+      "units": "metres; +X forward, +Z up",
+      "configuration": "original compact three-wheel electric belt loader with six-metre conveyor",
+      "envelope_m": [
+        7.752,
+        1.8275,
+        2.9386
+      ],
+      "working_sill_height_m": 2.68,
+      "dimension_reference": "TLD RBL public product page: three-wheel layout, six-metre boom, and up to 2.7 m doorsill; generic proportions only"
     },
     {
       "asset": "SM_RampLabPushbackTractor",

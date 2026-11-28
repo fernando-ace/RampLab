@@ -807,9 +807,11 @@ def build_cart(index=1):
 def build_loader():
     existing_objects = set(bpy.data.objects)
     made=[]; add=lambda o: made.append(o) or o
-    # Airport belt loader: low wheeled power unit, folding scissor carriage,
-    # guarded live conveyor, operator controls, and visible hydraulic hardware.
-    # Dimensions are metres; +X points toward the aircraft cargo door.
+    # Compact airport belt loader informed by the public TLD RBL configuration:
+    # three-wheel steering, stand-on tiller controls, electric power and a 6 m
+    # guarded boom reaching the regional/narrow-body 2.7 m sill envelope. All
+    # geometry and styling are independently authored. Dimensions are metres;
+    # +X points toward the aircraft cargo door.
     add(profile_prism("Welded low-deck chassis",[
         (-1.82,.39),(-1.70,.63),(-1.42,.77),(.95,.77),(1.47,.64),
         (1.67,.48),(1.55,.37),(-1.62,.37)],0,1.20,M["darkmetal"],.045))
@@ -817,12 +819,13 @@ def build_loader():
     add(box("Front bumper and push pad",(1.62,0,.53),(.20,1.25,.23),M["darkmetal"],.05))
     for side in (-1,1):
         y=side*.615
-        # Formed wheel arch lips and close-fitting fenders protect the tires.
-        for x in (-1.18,.98):
-            wheel_arch("Loader rolled wheel arch",x,y,.43,.34,.16,M["paint"])
-            tire("Loader pneumatic tire",x,side*.67,.43,.34,.22)
-            cyl("Loader brake hub",(x,side*.80,.43),.15,.07,M["darkmetal"],"Y",28,.008)
-            cyl("Loader alloy wheel cover",(x,side*.845,.43),.105,.035,M["metal"],"Y",28,.006)
+        # A single steerable rear wheel and paired drive wheels at the nose
+        # distinguish the compact electric RBL-style running gear.
+        x=1.00
+        wheel_arch("Loader rolled front wheel arch",x,y,.43,.34,.16,M["paint"])
+        tire("Loader front pneumatic tire",x,side*.67,.43,.34,.22)
+        cyl("Loader front brake hub",(x,side*.80,.43),.15,.07,M["darkmetal"],"Y",28,.008)
+        cyl("Loader front alloy wheel cover",(x,side*.845,.43),.105,.035,M["metal"],"Y",28,.006)
         # Pressed side skirts, service access panel, latch and vent grille.
         add(profile_prism("Power-unit side fairing",[
             (-1.62,.57),(-1.52,.76),(-1.28,.83),(-.80,.81),(-.59,.70),
@@ -847,26 +850,38 @@ def build_loader():
         # Hose pairs follow the lift arm and terminate at a valve block.
         beam("Hydraulic hose lower",(-.84,y*1.04,.72),(-.39,y*1.04,1.03),.012,M["rubber"])
         beam("Hydraulic hose upper",(-.39,y*1.04,1.03),(.18,y*1.04,1.39),.012,M["rubber"])
+        # A long formed boom brace transfers the conveyor load to the chassis;
+        # a paired hydraulic lift link and hard-stop pin make the extension read
+        # as a supported machine rather than a floating inclined panel.
+        beam("Extended boom load brace",(.84,y*.94,.79),(5.06,y*.94,2.34),.073,M["metal"])
+        beam("Boom lift hydraulic barrel",(.72,y*.82,.72),(1.55,y*.82,1.25),.082,M["darkmetal"])
+        beam("Boom lift polished ram",(1.55,y*.82,1.25),(2.08,y*.82,1.45),.036,M["rim"])
+        cyl("Boom hinge pin",(.84,y*1.04,.82),.092,.18,M["darkmetal"],"Y",24,.012)
+    # The rear steer wheel is centered under the battery/controls section.
+    wheel_arch("Loader centered rear wheel arch",-1.18,0,.43,.34,.16,M["paint"])
+    tire("Loader single rear pneumatic tire",-1.18,0,.43,.34,.22)
+    cyl("Loader rear steer hub",(-1.18,0,.43),.15,.25,M["darkmetal"],"Y",28,.008)
+    cyl("Loader rear alloy wheel cover",(-1.18,0,.43),.105,.27,M["metal"],"Y",28,.006)
     # The conveyor rollers span the belt; transverse ribs provide a visible
     # material cue and a real mechanical rhythm instead of a plain tilted box.
-    belt_angle=-.43
+    belt_slope=.30
+    belt_angle=-math.atan(belt_slope)
     belt_start_x=-.50
-    belt_length=1.98
-    belt_slope=.458
-    belt_start_z=1.70
+    belt_length=6.00
+    belt_start_z=.88
     belt_center_x=belt_start_x+belt_length*.5
     belt_center_z=belt_start_z+belt_slope*belt_length*.5
     belt=box("Inclined reinforced conveyor belt",(belt_center_x,0,belt_center_z),
              (belt_length,.76,.045),M["belt"],.018)
     belt.rotation_euler[1]=belt_angle; add(belt)
-    for i in range(15):
-        t=(i+.5)/15
+    for i in range(31):
+        t=(i+.5)/31
         x=belt_start_x+belt_length*t
         z=belt_start_z+belt_slope*belt_length*t
         roller=cyl("Conveyor return idler roller",(x,0,z-.085),.037,1.02,M["metal"],"Y",16,.005)
         add(roller)
-    for i in range(12):
-        t=(i+.5)/12
+    for i in range(24):
+        t=(i+.5)/24
         x=belt_start_x+belt_length*t
         z=belt_start_z+belt_slope*belt_length*t+.032
         cleat=box("Raised transverse belt cleat",(x,0,z),(.035,.73,.035),M["belt"],.008)
@@ -880,21 +895,21 @@ def build_loader():
              (belt_start_x+belt_length,y+side*.045,belt_start_z+belt_slope*belt_length+.14),.027,M["paint"])
         beam("Conveyor lower toe strip",(belt_start_x,y,belt_start_z+.12),
              (belt_start_x+belt_length,y,belt_start_z+belt_slope*belt_length+.12),.022,M["darkmetal"])
-        for t in (.12,.38,.64,.90):
+        for t in (.08,.25,.42,.59,.76,.93):
             x=belt_start_x+belt_length*t
             z=belt_start_z+belt_slope*belt_length*t
             beam("Guard rail stanchion",(x,y,z+.10),(x,y,z+.38),.022,M["paint"])
         beam("Conveyor upper handrail",(belt_start_x+.38,y,belt_start_z+belt_slope*.38+.43),
-             (belt_start_x+1.53,y,belt_start_z+belt_slope*1.53+.43),.027,M["paint"])
-        for x in (-.38,.15,.68):
+             (belt_start_x+belt_length-.38,y,belt_start_z+belt_slope*(belt_length-.38)+.43),.027,M["paint"])
+        for x in (-.38,.85,2.08,3.31,4.54):
             beam("Conveyor cross tie",(x,-.45,belt_start_z+belt_slope*(x-belt_start_x)),
                  (x,.45,belt_start_z+belt_slope*(x-belt_start_x)),.028,M["darkmetal"])
     # Intake roller, end drum, fold-out guides and service access platform.
     for x,z in ((belt_start_x,belt_start_z),(belt_start_x+belt_length,belt_start_z+belt_slope*belt_length)):
         cyl("Conveyor end drum",(x,0,z),.064,.84,M["darkmetal"],"Y",32,.01)
-    add(box("Wide baggage intake tray",(-.66,0,1.65),(.60,1.12,.12),M["paint"],.035))
+    add(box("Wide baggage intake tray",(-.66,0,.94),(.60,1.12,.12),M["paint"],.035))
     for side in (-1,1):
-        beam("Intake tray flare",(-.94,side*.52,1.70),(-.49,side*.46,1.72),.025,M["metal"])
+        beam("Intake tray flare",(-.94,side*.52,.99),(-.49,side*.46,.99),.025,M["metal"])
         y=side*.71
         add(box("Operator anti-slip platform",(-.79,y,.88),(.76,.22,.075),M["metal"],.022))
         for x in (-1.08,-.76,-.45):
@@ -903,16 +918,24 @@ def build_loader():
         beam("Platform safety rail upright",(-.48,y,.93),(-.48,y,1.39),.025,M["paint"])
         beam("Platform upper safety rail",(-1.07,y,1.39),(-.48,y,1.39),.026,M["paint"])
         beam("Platform mid safety rail",(-1.07,y,1.16),(-.48,y,1.16),.020,M["metal"])
-    # Rear power pod has a formed cover, exhaust, operating panel and visible
-    # controls; the loader remains a static non-operational airport prop.
-    add(profile_prism("Rear diesel power pod",[
+    # Sealed 48 V battery enclosure and service disconnect replace a diesel
+    # engine/exhaust. The loader remains static, non-operational airport dressing.
+    add(profile_prism("Rear electric battery enclosure",[
         (-1.72,.76),(-1.68,1.12),(-1.54,1.22),(-1.08,1.22),
         (-.92,1.07),(-.91,.77)],0,.88,M["paint"],.035))
+    add(box("Battery side access cover",(-1.35,-.466,.98),(.43,.024,.25),M["paint_dark"],.024))
+    for rib in range(5):
+        add(box("Battery cover cooling rib",(-1.49+rib*.07,-.49,.98),(.025,.018,.18),M["metal"],.006))
+    add(box("High voltage service disconnect",(-.99,-.49,.98),(.08,.04,.12),M["red"],.012))
+    add(box("Charging port surround",(-1.63,.33,.86),(.10,.08,.14),M["darkmetal"],.018))
+    cyl("Charging port cap",(-1.63,.382,.86),.045,.018,M["metal"],"Y",24,.004)
+    beam("Tiller control stem",(-1.12,.73,1.04),(-1.05,.73,1.39),.032,M["metal"])
+    beam("Operator tiller crossbar",(-1.05,.52,1.39),(-1.05,.94,1.39),.035,M["darkmetal"])
+    add(box("Tiller throttle pod",(-1.05,.92,1.42),(.18,.09,.08),M["paint_dark"],.018))
     add(box("Operator control console",(-.97,.49,1.16),(.22,.12,.26),M["darkmetal"],.022))
     for i,color in enumerate((M["light"],M["red"],M["white"])):
         add(box("Conveyor control button",(-1.03+i*.055,.56,1.19),(.035,.022,.035),color,.009))
     add(box("Emergency stop button",(-.91,.56,1.28),(.065,.035,.065),M["red"],.018))
-    cyl("Power pod exhaust stack",(-1.40,.30,1.29),.035,.30,M["darkmetal"],"Z",20,.006)
     cyl("Amber safety beacon base",(-1.48,0,1.26),.09,.035,M["darkmetal"],"Z",24,.006)
     cyl("Amber safety beacon lens",(-1.48,0,1.31),.067,.07,M["light"],"Z",24,.014)
     add(box("Hydraulic reservoir",(-.64,0,.73),(.44,.72,.30),M["metal"],.045))
@@ -1080,6 +1103,11 @@ for name in ("SM_RampLabBaggageTractor", "SM_RampLabBaggageTrailer",
         model["configuration"]="open-cab active baggage tractor"
         model["envelope_m"]=[2.985,1.44,1.60]
         model["dimension_reference"]="TLD JST Series published open-cab dimension drawing; envelope only"
+    elif name == "SM_RampLabBeltLoader":
+        model["configuration"]="original compact three-wheel electric belt loader with six-metre conveyor"
+        model["envelope_m"]=[7.752,1.8275,2.9386]
+        model["working_sill_height_m"]=2.68
+        model["dimension_reference"]="TLD RBL public product page: three-wheel layout, six-metre boom, and up to 2.7 m doorsill; generic proportions only"
     models.append(model)
 (OUT/"provenance.json").write_text(json.dumps({
     "generator":"tools/goal53/generate_original_gse.py",
