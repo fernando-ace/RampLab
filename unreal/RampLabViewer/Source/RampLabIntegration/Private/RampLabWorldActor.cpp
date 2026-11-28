@@ -1657,6 +1657,26 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         }
         CameraDistance = 1450.0f; CameraYaw = 141.0f; CameraPitch = -25.0f;
         CameraComponent->SetFieldOfView(40.0f);
+    } else if (bDemoAirport && Preset == TEXT("Belt Loader Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MaxX = MinX, MinY = Area->footprint.front().y_m;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MaxX = FMath::Max(MaxX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                }
+                // This supplementary view inspects the original project-owned
+                // static belt loader staged in the simulator-authored depot.
+                // It changes only presentation framing, not simulator state.
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5 - 29.0, MinY + 14.0}, 145.0f);
+            }
+        }
+        CameraDistance = 1200.0f; CameraYaw = 90.0f; CameraPitch = -13.0f;
+        CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
@@ -1744,7 +1764,8 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
-    if (Preset != TEXT("Equipment Detail")) CameraComponent->SetFieldOfView(48.0f);
+    if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail"))
+        CameraComponent->SetFieldOfView(48.0f);
     if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
         CameraDistance = FollowVehicleDistanceOverrideCm;
     UE_LOG(LogRampLab, Display,
