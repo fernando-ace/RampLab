@@ -3188,6 +3188,20 @@ The 12 required views are 1920×1200 and contain live simulator state. Fixed-vie
 | Simulator authority, safety, original camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | presentation-only edits and package evidence |
 | Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous improvement |
 
+### Continuation — region-scale turf variation in the packaged Overview — 2026-11-28
+
+I derived a separate V6 terrain material from the existing project-owned V5 material. It retains the same two noise nodes and the existing CC0 Sparse Grass PBR maps, moves the color wavelengths to approximately 1.43 km and 333 m, and balances the tint greener while reducing the dirt-heavy detail contribution. No texture samples or geometry were added. The reproducible Unreal material derivation and parameter record are `tools/goal53/create_demo_terrain_fields_v6.py` and `tools/goal53/assets/pavement/terrain-fields-v6/unreal-import.json`; the imported V6 material is `/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV6`.
+
+The unchanged 12-view packaged suite at 1920 × 1200 captured live simulator state in every view. Direct review shows a greener surround with somewhat more regional variation, while the airport remains sparse, the apron composition has large empty areas, and the aircraft/GSE remain below production visual quality. Fixed-view FPS ranged 42.2–48.5 and warmed Overview samples were 43.9, 47.3, 46.9, and 47.9 FPS; both unchanged ≥45 FPS gates fail. No sampled frame exceeded 500 ms. Release CTest 232/232 is carried forward from the preceding viewer-only terrain milestone because no simulator, scenario, or safety source changed. Package, screenshots, and hashes are indexed in `evidence/goal53/runtime/goal53-terrain-fields-v6-full-capture-index-20261128.json`; the assessment is `goal53-terrain-fields-v6-assessment-20261128.json`.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| 12 unchanged packaged views with live simulation at 1920 × 1200 | PASS for evidence acquisition | Full capture index and `goal53-terrain-fields-v6-20261128-*.png` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / FAIL / PASS | 42.2–48.5; 43.9–47.9; zero |
+| Airport-wide production visual gate | FAIL | Greener fields are a modest improvement; sparse apron, aircraft/GSE quality, and portfolio view bar remain unmet |
+| Simulator authority, safety, airport geometry, cameras, thresholds, KAUO status, and zero spend | PRESERVED | Viewer material only; KAUO `DATA_BLOCKED`; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Continue autonomous work; no licensing or account blocker |
+
 Machine-readable capture and assessment: `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json` and `evidence/goal53/runtime/goal53-loader-detail-balanced-assessment-20261128.json`.
 
 ### Continuation — batch static airport box dressing and focused runtime check — 2026-11-28

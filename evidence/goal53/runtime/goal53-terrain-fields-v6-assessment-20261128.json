@@ -1,0 +1,47 @@
+{
+  "goal": "53",
+  "candidate": "terrain-fields-v6",
+  "result": "INCOMPLETE",
+  "material": {
+    "source": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV5",
+    "asset": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV6",
+    "generator": "tools/goal53/create_demo_terrain_fields_v6.py",
+    "noise_wavelengths_m": [1428.6, 333.3],
+    "pbr_inputs": "Existing Poly Haven Sparse Grass CC0 base color, normal, roughness",
+    "added_texture_samples": 0,
+    "import_log": "evidence/goal53/runtime/goal53-terrain-fields-v6-import-20261128-retry.log"
+  },
+  "visual_review": {
+    "terrain": "PARTIAL: broad surround is greener and shows somewhat more regional field variation in packaged Overview.",
+    "airport_overview": "FAIL: large empty apron and sparse airport dressing remain dominant.",
+    "apron": "FAIL: service composition still leaves substantial empty pavement.",
+    "aircraft_and_gse": "FAIL: aircraft close systems and equipment presentation remain below the requested production-quality bar.",
+    "portfolio_views": "FAIL: fewer than three fixed packaged views meet the original portfolio gate."
+  },
+  "runtime": {
+    "package_log": "evidence/goal53/runtime/goal53-terrain-fields-v6-package-20261128.log",
+    "capture_index": "evidence/goal53/runtime/goal53-terrain-fields-v6-full-capture-index-20261128.json",
+    "runtime_type": "Cesium-enabled packaged Win64 Development game",
+    "resolution": "1920x1200",
+    "reference_views": 12,
+    "all_views_have_live_simulation_state": true,
+    "fixed_fps_range": [42.2, 48.5],
+    "fixed_fps_gate_minimum": 45.0,
+    "fixed_fps_gate_passed": false,
+    "warmed_overview_fps": [43.9, 47.3, 46.9, 47.9],
+    "warmed_overview_gate_passed": false,
+    "sampled_frames_over_500ms": 0,
+    "release_ctest": "232/232 carried forward from evidence/goal53/runtime/goal53-field-edge-relief-ctest-20261128.log; this is a viewer material change only"
+  },
+  "authority_and_scope": {
+    "simulator_or_scenario_sources_changed": false,
+    "safety_validation_changed": false,
+    "airport_operational_geometry_changed": false,
+    "original_cameras_or_acceptance_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false,
+  "next_work": "Continue with substantial scene and asset quality improvements; retain the strict original visual and runtime gates."
+}
