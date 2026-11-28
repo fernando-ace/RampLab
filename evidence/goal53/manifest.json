@@ -5,7 +5,7 @@
   "branch": "goal53-asset-first-production-visuals",
   "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
   "head_at_gate": "0b4c693c2dda15093586972abbbc0486d1cd644f",
-  "latest_packaged_evaluation_commit": "CC0 aerial canopy package built from working tree source commit 2623968; 12 unchanged 1920x1200 packaged views measured 51.9-62.0 reference FPS and 52.2-56.5 warmed Overview FPS, zero sampled frames over 500 ms; editor and game targets built, Release CTest passed 232/232. The top-down crown card improves overhead tree readability; airport-wide density, aircraft and production GSE gates remain failed. See evidence/goal53/runtime/goal53-aerial-canopy-assessment-20261127.json.",
+  "latest_packaged_evaluation_commit": "Denser CC0 campus-grove package built from working tree source commit 969f34ff669810aebd3bc08072995eed7714e7a4; 12 unchanged 1920x1200 packaged views measured 47.2-59.3 reference FPS and 47.3-52.5 warmed Overview FPS, zero sampled frames over 500 ms; Editor/Game build succeeded and Release CTest passed 232/232. Overview tree clusters are clearer; apron-wide density, aircraft and production GSE gates remain failed. See evidence/goal53/runtime/goal53-dense-campus-groves-assessment-20261127.json.",
   "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
   "asset_search_update": {
     "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
@@ -32,7 +32,7 @@
     "inventory_complete_before_scene_changes": true,
     "sufficient_production_assets_in_project": false,
     "disposition": "INCOMPLETE_VISUAL_GATE",
-    "reason": "The latest Cesium-enabled packaged run captures all 12 unchanged 1920x1200 views with live state and passes performance: 51.9-62.0 reference FPS, 52.2-56.5 warmed Overview FPS, zero frames over 500 ms. A CC0 top-down tree canopy card improves the steep airport Overview. The airport remains sparse and aircraft/GSE visuals remain below the original bar; no human asset action is currently required.",
+    "reason": "The latest Cesium-enabled packaged run captures all 12 unchanged 1920x1200 views with live state and passes performance: 47.2-59.3 reference FPS, 47.3-52.5 warmed Overview FPS, zero frames over 500 ms. Eight static CC0 campus groves now contain 1,152 target trees / 2,010 total runtime trees. Airport apron density, aircraft and GSE appearance remain below the original bar; no human asset action is currently required.",
     "no_scene_code_changed": false,
     "downloaded_cc0_sources": [
       "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
@@ -1200,9 +1200,9 @@
   },
   "latest_visual_evaluation": {
     "date": "2026-11-27",
-    "source_commit": "26239689c7e0b9023e04026400405991fefb8cfa",
-    "capture_index": "evidence/goal53/runtime/goal53-aerial-canopy-full-capture-index-20261127.json",
-    "assessment": "evidence/goal53/runtime/goal53-aerial-canopy-assessment-20261127.json",
+    "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+    "capture_index": "evidence/goal53/runtime/goal53-dense-campus-groves-full-capture-index-20261127.json",
+    "assessment": "evidence/goal53/runtime/goal53-dense-campus-groves-assessment-20261127.json",
     "status": "INCOMPLETE_VISUAL_GATE",
     "human_asset_action_required": false,
     "kauo_status": "DATA_BLOCKED"

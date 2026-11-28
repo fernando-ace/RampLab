@@ -902,7 +902,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         {CampusMinX - 180.0, CampusMaxY + 135.0},
                         {CampusMinX - 220.0, CampusCenterY},
                     };
-                    constexpr uint32 TreesPerCampusGrove = 72;
+                    constexpr uint32 TreesPerCampusGrove = 144;
                     constexpr double GoldenAngleRadians = 2.39996322972865332;
                     for (uint32 Grove = 0; Grove < UE_ARRAY_COUNT(CampusGroves); ++Grove) {
                         const auto& Center = CampusGroves[Grove];

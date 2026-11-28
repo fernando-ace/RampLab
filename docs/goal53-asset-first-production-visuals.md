@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged CC0 canopy-card iteration is indexed at `evidence/goal53/runtime/goal53-aerial-canopy-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-aerial-canopy-assessment-20261127.json`. The Cesium-enabled Win64 package built the Editor and Game targets and captured all 12 unchanged 1920×1200 views with live simulator state at 51.9–62.0 FPS; warmed Overview was 52.2–56.5 FPS and no sampled frame exceeded 500 ms. Release CTest passes 232/232. The overhead crowns are easier to read, while airport-wide composition, production GSE, close aircraft detail, and the three-view portfolio remain below the unchanged visual bar. CesiumForUnreal and the CC0 aircraft static-mesh path are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged CC0 campus-grove density iteration is indexed at `evidence/goal53/runtime/goal53-dense-campus-groves-full-capture-index-20261127.json` and assessed in `evidence/goal53/runtime/goal53-dense-campus-groves-assessment-20261127.json`. The Cesium-enabled Win64 package built Editor and Game targets and captured all 12 unchanged 1920×1200 views with live simulator state at 47.2–59.3 FPS; warmed Overview was 47.3–52.5 FPS and no sampled frame exceeded 500 ms. Release CTest passes 232/232. The denser CC0 groves read more clearly from the Overview, while airport-wide apron density, production GSE, close aircraft detail, and the three-view portfolio remain below the unchanged visual bar. CesiumForUnreal and the CC0 aircraft static-mesh path are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — CC0 campus-edge groves and current worktree package review — 2026-11-27
 
@@ -2818,3 +2818,22 @@ Reference captures measured 51.9–62.0 FPS; warmed Overview samples were 52.2, 
 | Goal 53 complete / human asset action required | NO / NO | continue autonomous work; no human intervention is currently needed |
 
 Machine-readable evidence and gate review: `evidence/goal53/runtime/goal53-aerial-canopy-assessment-20261127.json`.
+
+
+### Continuation — denser CC0 campus-edge groves — 2026-11-27
+
+The previous fixed Overview showed eight campus-edge tree groups still reading as isolated dots. I doubled deterministic static planting from 72 to 144 CC0 Tree Small 02 instances per grove. The runtime now reports 1,152 grove targets and 2,010 total tree instances. Existing support-footprint and design-surface exclusion checks, collision-free placement, low-poly impostor geometry and material variants remain in place. The actual packaged Overview shows more cohesive tree clusters around the fictional campus. The apron itself remains broad and sparsely dressed, and the aircraft and GSE production gates remain failed.
+
+The Cesium-enabled Win64 Development package built Editor and Game targets and captured all 12 unchanged 1920×1200 fixed views plus warmed Overview with live simulator state. Reference FPS was 47.2–59.3; warmed Overview samples were 47.3, 50.7, 51.7 and 52.5 FPS. Every unchanged 45 FPS gate passed, with zero sampled frames over 500 ms. The unchanged Release CTest suite passed 232/232. No simulator/scenario source, safety validation, operational geometry, camera or threshold changed. KAUO remains `DATA_BLOCKED`; spend is $0. The FPS headroom is narrower than the preceding capture and is recorded without claiming a performance gain.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| CC0 tree provenance, deterministic placement and excluded operational/support surfaces | PASS as scenery subgate | existing asset provenance and runtime log reports 8 groves / 1,152 targets / 2,010 total instances |
+| Cesium-enabled Editor/Game package and 12 unchanged live-state views | PASS | `goal53-dense-campus-groves-package-20261127.log`; `goal53-dense-campus-groves-full-capture-index-20261127.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 47.2–59.3; 47.3–52.5; zero |
+| Release CTest | PASS | 232/232 in `goal53-dense-campus-groves-ctest-20261127.log` |
+| Apron density, close aircraft, production GSE and portfolio visuals | FAIL | direct review of packaged Overview, Equipment Yard and Ramp Level captures |
+| Simulator authority, safety, operational geometry, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | static scenery only; no simulator/scenario edits or account/marketplace action |
+| Goal 53 complete / human asset action required | NO / NO | continue autonomous improvement; no human action currently required |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-dense-campus-groves-assessment-20261127.json`.
