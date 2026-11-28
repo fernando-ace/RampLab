@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged baseline-camera evidence is indexed at `evidence/goal53/runtime/goal53-gse-instanced-materials-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. Fixed FPS is 24.5–37.2 and warmed Overview is 33.3–34.4, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct image review confirms that the Overview remains sparse and GSE/aircraft do not yet meet the production visual gate. The new original electric belt-loader mesh imports as a 10-slot static mesh with three LODs, and the latest runtime no longer reports its missing Instanced Static Mesh material usage. Release CTest passed 232/232. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged baseline-camera evidence is indexed at `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. Fixed-view FPS is 29.7–40.6 and warmed Overview is 31.7–38.5, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct review confirms that the Overview remains sparse and airport-wide pavement/environment composition, operational aircraft and GSE do not yet meet the production/portfolio visual gate. The original electric belt loader now has aviation-white enamel and its separate camera is framed to show the complete conveyor; those are focused subgate improvements only. Release CTest passed 232/232 in the unchanged simulator baseline run. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — original electric belt loader and GSE material compatibility — 2026-11-28
 
@@ -3089,3 +3089,25 @@ Direct review of the fresh fixed package confirms the broad empty apron and gras
 | Goal 53 complete / human asset action required | NO / NO | original visual and performance gates remain unmet; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-belt-loader-detail-assessment-20261128.json`.
+
+### Continuation — aviation-white belt-loader finish and packaged fixed-view recheck — 2026-11-28
+
+I refined the original belt loader's finish to aviation-white enamel with restrained generic fleet lettering while retaining amber safety rails. I corrected the supplemental camera's per-frame distance clamp so it holds a complete side-on view of the loader and six-metre conveyor. The fixed Goal 53 camera views and simulator state are untouched. The Cesium-enabled Editor/Game/package build succeeded; the package log is `evidence/goal53/runtime/goal53-loader-detail-balanced-package-20261128.log`, and the full 12-view capture plus warmed Overview is indexed in `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json`. The index pins package payload hashes and source commit `b7c2052c04e91d91e81cf2c735b4e840b168a7ae`.
+
+I inspected the actual packaged Overview, Equipment Yard and Belt Loader Detail images. The close view now shows the whole white-and-amber loader clearly, and the depot includes more recognizable tractor/trailer silhouettes. The aircraft and vehicles remain simplified, the wide Overview is still dominated by empty apron/terrain, and the airport composition does not meet the original presentation gate. No human asset action is required: this is a failed visual gate, not an unavailable asset, license or account blocker. The unchanged acceptance cameras and thresholds remain in force.
+
+The 12 required views are 1920×1200 and contain live simulator state. Fixed-view FPS is 29.7–40.6 and warmed Overview is 31.7, 38.1, 38.3 and 38.5; both fail the original ≥45 FPS gate. No sampled frame exceeded 500 ms. Release CTest remains 232/232 in `evidence/goal53/runtime/goal53-original-three-wheel-belt-loader-ctest-20261128.log`; simulator and scenario sources were not changed in this continuation. Cesium remains installed/enabled, KAUO remains `DATA_BLOCKED`, spend remains $0, and nothing was pushed or merged.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original loader enamel/stencil and three-LOD static-mesh import | PASS as a focused asset subgate | `tools/goal53/generate_original_gse.py`; `tools/goal53/assets/original-gse/provenance.json`; `SM_RampLabBeltLoader` |
+| Supplemental complete side-on Belt Loader Detail view | PASS as a camera/evidence subgate | `evidence/goal53/after/goal53-loader-detail-balanced-committed-20261128-belt-loader-detail.png` |
+| Editor/Game/package build, Cesium enabled, guarded Overview-source restore | PASS | `goal53-loader-detail-balanced-package-20261128.log` |
+| Original 12 views at 1920×1200 with live simulator state | PASS for evidence acquisition | `goal53-loader-detail-balanced-full-capture-index-20261128.json` |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | FAIL / FAIL / PASS | 29.7–40.6; 31.7–38.5; zero |
+| Release simulator/safety regression | PASS | 232/232 in `goal53-original-three-wheel-belt-loader-ctest-20261128.log` |
+| Production aircraft/GSE, airport-wide density and portfolio views | FAIL | direct packaged Overview, Equipment Yard, low-angle and Belt Loader Detail review |
+| Simulator authority, safety, original camera gates, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | presentation-only edits and package evidence |
+| Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous improvement |
+
+Machine-readable capture and assessment: `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json` and `evidence/goal53/runtime/goal53-loader-detail-balanced-assessment-20261128.json`.
