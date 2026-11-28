@@ -17,7 +17,9 @@ MAPS = (
     ("T_GSE_CurtainNormal", False, unreal.TextureCompressionSettings.TC_NORMALMAP, "GSEMicroNormal"),
     ("T_GSE_CurtainRoughness", False, unreal.TextureCompressionSettings.TC_DEFAULT, "GSEMicroRoughness"),
 )
-CURTAIN_TINT = (0.34, 0.39, 0.40)
+# Keep coated baggage covers in a weathered graphite/slate range under the
+# bright synthetic apron lighting, while retaining the authored fabric maps.
+CURTAIN_TINT = (0.20, 0.24, 0.25)
 
 
 def sha256(path: Path) -> str:

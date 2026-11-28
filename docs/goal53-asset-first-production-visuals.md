@@ -2780,3 +2780,21 @@ The Cesium-enabled packaged Win64 build succeeded and captured the unchanged 12 
 | Goal 53 complete / human asset action required | NO / NO | original gates remain open; continue autonomous work |
 
 Machine-readable measurements and review: `evidence/goal53/runtime/goal53-cc0-grove-cluster-assessment-20261127.json`.
+
+### Continuation — slate coated-fabric finish for baggage covers — 2026-11-27
+
+The packaged GSE close-up showed the project-authored baggage curtains rendering too close to white in the bright apron lighting. I updated `tools/goal53/import_gse_curtain_fabric.py` to use a darker neutral slate tint (linear RGB 0.20, 0.24, 0.25 instead of 0.34, 0.39, 0.40), then reran its Unreal import and readback. The original procedural albedo, normal and roughness maps, geometry, seams, folds, and material bindings are retained. The change is project-owned and uses no third-party texture imagery.
+
+The Cesium-enabled packaged Win64 runtime captured all 12 unchanged fixed views at 1920×1200 with live simulator state and a supplemental packaged Equipment Detail image. Direct review shows the covered trailers now read as slate coated fabric with their seam and fold detail visible. This is a modest material improvement; overall GSE still reads stylized, and airport-wide composition remains sparse. Reference FPS was 49.2–60.0, warmed Overview was 53.1, 55.3, 55.8 and 55.8 FPS, and no sampled frame exceeded 500 ms. Release CTest passed 232/232. No simulator authority, safety checks, airport geometry, camera, threshold, KAUO status or spend boundary changed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Reproducible curtain texture/material import and Unreal readback | PASS as material subgate | `tools/goal53/import_gse_curtain_fabric.py`; `evidence/goal53/runtime/goal53-gse-curtain-slate-import-20261127.log`; generated import manifest |
+| Packaged fixed-view and supplemental detail captures | PASS as runtime evidence | `evidence/goal53/runtime/goal53-slate-curtain-full-capture-index-20261127.json`; supplemental Equipment Detail index |
+| Reference FPS ≥45; warmed Overview FPS ≥45; any frame >500 ms | PASS / PASS / PASS | 49.2–60.0; 53.1–55.8; zero over 500 ms |
+| Release CTest | PASS | 232/232 in `evidence/goal53/runtime/goal53-slate-curtain-ctest-20261127.log` |
+| Overall airport, production GSE, aircraft and three-view visual gates | FAIL | packaged Overview, GSE-focused, Equipment Detail, Taxi and low-angle views |
+| Simulator authority, safety, airport geometry, cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | material-only change; no account/marketplace interaction |
+| Goal 53 complete / human asset action required | NO / NO | original gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-slate-curtain-assessment-20261127.json`.

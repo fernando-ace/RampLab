@@ -1,0 +1,63 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "change": {
+    "source_script": "tools/goal53/import_gse_curtain_fabric.py",
+    "material_instance": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain",
+    "previous_linear_tint": [
+      0.34,
+      0.39,
+      0.4
+    ],
+    "new_linear_tint": [
+      0.2,
+      0.24,
+      0.25
+    ],
+    "maps": [
+      "T_GSE_CurtainAlbedo",
+      "T_GSE_CurtainNormal",
+      "T_GSE_CurtainRoughness"
+    ],
+    "map_provenance": "Procedurally generated, project-owned, no source imagery; tools/goal53/assets/original-gse/pbr/curtain-fabric-provenance.json"
+  },
+  "unreal_readback": "PASS; import log verifies tint and each texture binding",
+  "runtime": "Cesium-enabled packaged Win64 Development game; 12 reference views at 1920x1200 with live simulation state",
+  "capture_index": "evidence/goal53/runtime/goal53-slate-curtain-full-capture-index-20261127.json",
+  "supplemental_detail_index": "evidence/goal53/runtime/goal53-slate-curtain-detail-supplemental-index-20261127.json",
+  "performance": {
+    "reference_fps_min": 49.2,
+    "reference_fps_max": 60.0,
+    "reference_gate_passed": true,
+    "warmed_overview_fps": [
+      53.1,
+      55.3,
+      55.8,
+      55.8
+    ],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "simulation_regression": {
+    "result": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/runtime/goal53-slate-curtain-ctest-20261127.log",
+    "sha256": "ED17041D320EF60650A4390E2CCDC1098DB12EA3354FAD3ABAF197CB6E58A43F"
+  },
+  "visual_assessment": {
+    "baggage_curtain_readability": "MODEST_IMPROVEMENT; slate fabric distinguishes from trailer sidewalls and retains seam/fold detail",
+    "airport_wide_composition": "FAIL; apron remains sparse",
+    "production_gse": "FAIL overall; vehicle geometry and surface finish remain stylized",
+    "aircraft_and_three_view_portfolio": "FAIL"
+  },
+  "simulator_authority_changed": false,
+  "safety_validation_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_cameras_or_acceptance_thresholds_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_enabled": true,
+  "zero_spend": true,
+  "account_interaction": false,
+  "goal53_disposition": "ACTIVE_INCOMPLETE"
+}

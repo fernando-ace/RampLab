@@ -1,0 +1,59 @@
+{
+  "source_commit": "f2c90158de82c31d2f86c4c9072ac75c560f174c",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53/slate-curtain-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/slate-curtain-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366574080,
+      "sha256": "1BEA19F6C949D60FA66B4D32CEEAB460D5E951CFA953FDE8FCD5523690D48B3E"
+    },
+    {
+      "path": "artifacts/goal53/slate-curtain-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "3EA72429400C58E312932AFEAAC442B10E70AE8C77827D5CEEAFB0CA6D86B620"
+    },
+    {
+      "path": "artifacts/goal53/slate-curtain-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 234566176,
+      "sha256": "F407EAC7A67D6ABC5BB4957F340B710BA4E55C9C75533884F180CF5D5DFAACC2"
+    },
+    {
+      "path": "artifacts/goal53/slate-curtain-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 221893,
+      "sha256": "F3FFF172AEC62FB18ED565C11EF0BEE2F023F9E0B351BC242469E0FBE2542638"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-slate-curtain-package-20261127.log",
+    "sha256": "240D5173C9CACAA901DF846AD1E3A329879F1F38B1B8E03D23FE016ABFB8375E"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "f2c90158de82c31d2f86c4c9072ac75c560f174c",
+    "image": "evidence/goal53/after/goal53-slate-curtain-detail-20261127-equipment-detail.png",
+    "image_sha256": "93D49C091F813978C6F719D78964900B5054D79CDFE693CE386CB023E0A2CCE9",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-slate-curtain-detail-20261127-equipment-detail.log",
+    "runtime_log_sha256": "4BC916CB839F075095DAAFFEDFD6937D8762E7F5C0072E4F4671DE4C9FE8BF6F",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      57.3,
+      55.3
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}
