@@ -3192,3 +3192,22 @@ The Cesium-enabled Win64 Development Game package built successfully with the pr
 | Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
 
 Package log: `evidence/goal53/runtime/goal53-field-albedo-package-20261128.log`. The machine-readable measurements and screenshot/log SHA-256 values are in `evidence/goal53/runtime/goal53-field-albedo-20261128-assessment.json`.
+
+### Continuation — full fixed-camera review after field material change — 2026-11-28
+
+After the material iteration was committed as `c9e2fdf`, I captured the full original 12-view suite plus the 35-second warmed Overview from the matching Cesium-enabled packaged Game. All 12 reference images are 1920 × 1200 and have live simulator state. Fixed-view FPS was 45.3–52.6; warmed Overview samples were 47.7, 46.9, 48.1 and 49.5 FPS. No sampled frame exceeded 500 ms. The unchanged Release simulator/safety suite passed 232/232 serially, and `RampLabViewerEditor` built successfully. The already successful Game cook/package and current Editor build validate both Unreal targets for this source revision.
+
+Direct review of the packaged images confirms the greener project-owned field material is an improvement, while the strict visual gate remains failed. The fixed Overview still contains an apron-dominated composition with too few visible operations. The aircraft reads as a modeled airliner at the fixed low-angle distance, but its close landing gear/systems and overall presentation remain incomplete. The baggage tractor and train are recognizable but stylized. Terminal, hangars and perimeter trees help identify the fictional airport, but the surround remains flat/sparse; the Cinematic and fixed presentation views are not portfolio-ready. The pavement grid subgate passes. These captures do not pass all Goal 53 visual acceptance questions and do not make Goal 53 complete.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Cesium-enabled packaged Win64 Game; 12 unchanged fixed views at 1920 × 1200 with live state | PASS | `goal53-field-albedo-full-capture-index-20261128.json`; 12 indexed PNG/log pairs |
+| Fixed reference FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS / PASS / PASS | 45.3–52.6; 46.9–49.5; zero |
+| Unreal Editor target | PASS | `goal53-field-albedo-editor-build-20261128.log` |
+| Release simulator/safety regression | PASS | 232/232 serial in `goal53-field-albedo-ctest-20261128.log` |
+| Aircraft appearance, production-quality GSE, airport-wide density/environment, three-view portfolio | FAIL | direct packaged low-angle, Equipment Yard, Overview, Apron, service and Cinematic views |
+| Continuous apron without obvious large square grid | PASS subgate | full packaged Apron and Overview |
+| Simulator authority, safety sources, AirportDesign geometry, camera/threshold gates, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer/material-only work; package telemetry and current build/test records |
+| Goal 53 complete / human asset action required | NO / NO | strict visual gates remain open; autonomous continuation remains possible |
+
+The complete pass/fail matrix, packaged payload hashes, all screenshot/log hashes, regression result and build records are in `evidence/goal53/runtime/goal53-field-albedo-full-assessment-20261128.json`.
