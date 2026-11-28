@@ -1602,7 +1602,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         if (Controller->IsInputKeyDown(EKeys::Q)) CameraYaw -= 35.0f * DeltaSeconds;
         if (Controller->IsInputKeyDown(EKeys::E)) CameraYaw += 35.0f * DeltaSeconds;
         const float MinimumCameraDistance = AppliedCameraPreset == TEXT("Equipment Detail")
-            ? 1000.0f : FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
+            ? 1000.0f : AppliedCameraPreset == TEXT("Belt Loader Detail")
+                ? 800.0f : FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
         CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
             MinimumCameraDistance, 260000.0f);
     }
@@ -1675,7 +1676,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
                 CameraFocus = ToWorld({(MinX + MaxX) * 0.5 - 29.0, MinY + 14.0}, 145.0f);
             }
         }
-        CameraDistance = 1200.0f; CameraYaw = 0.0f; CameraPitch = -13.0f;
+        CameraDistance = 2300.0f; CameraYaw = 0.0f; CameraPitch = -13.0f;
         CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Hangar")) {
         CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
