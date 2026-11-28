@@ -1,0 +1,36 @@
+{
+  "label": "goal53-field-edge-relief-20261128",
+  "result": "INCOMPLETE",
+  "goal53_complete": false,
+  "human_asset_action_required": false,
+  "change": "Original generated synthetic terrain now blends low rolling relief outside the level airport and landside road corridor; decorative trees are placed against the matching terrain elevation.",
+  "visual_review": {
+    "airport_overview": "FAIL: broad empty apron and sparse airport dressing remain dominant.",
+    "airport_environment": "PARTIAL: subtle distant field relief is visible from the existing low aircraft view, but the world still lacks realistic environmental detail.",
+    "gse_and_aircraft": "FAIL: existing equipment and aircraft still do not meet production-quality presentation bar.",
+    "portfolio_views": "FAIL: fewer than three fixed packaged-runtime views meet the original portfolio bar.",
+    "apron_grid": "No change in this milestone; prior result retained."
+  },
+  "packaged_runtime": {
+    "index": "evidence/goal53/runtime/goal53-field-edge-relief-full-capture-index-20261128.json",
+    "build_log": "evidence/goal53/runtime/goal53-field-edge-relief-package-20261128.log",
+    "runtime": "Packaged Win64 Development game",
+    "resolution": "1920x1200",
+    "fixed_reference_views": 12,
+    "all_views_have_live_simulation_state": true,
+    "fixed_fps_range": [37.5, 50.6],
+    "fixed_fps_gate_minimum": 45.0,
+    "fixed_fps_gate_passed": false,
+    "warmed_overview_fps": [47.4, 47.1, 47.7, 47.0],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "release_ctest": "232/232 passed; evidence/goal53/runtime/goal53-field-edge-relief-ctest-20261128.log",
+    "packaged_build_contains_worktree_changes": true
+  },
+  "cesium_for_unreal": "Project-local CesiumForUnreal 2.29.1 and public pinned restore route remain available; no account interaction needed.",
+  "kauo": "DATA_BLOCKED",
+  "simulator_authority": "Preserved; no simulator/scenario/safety source or movement authority changed.",
+  "acceptance_thresholds_and_cameras": "Unchanged",
+  "spend_usd": 0,
+  "next_work": "Continue improving airport-wide scene quality and production-grade aircraft/GSE assets; preserve strict visual and packaged-runtime gates."
+}

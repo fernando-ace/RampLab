@@ -3372,3 +3372,18 @@ CesiumForUnreal 2.29.1 remains present through the project-local, reproducible p
 | Goal 53 complete / human asset action required | NO / NO | strict visual and one fixed-view performance gate remain open; continue autonomous work |
 
 Machine-readable review: `evidence/goal53/runtime/goal53-a320-gear-bays-assessment-20261128.json`; package payload and all capture hashes: `evidence/goal53/runtime/goal53-a320-gear-bays-full-capture-index-20261128.json`.
+### Continuation — rolling field edge and full packaged-runtime review — 2026-11-28
+
+I changed the original generated synthetic terrain so the airport and landside access corridor remain level while surrounding fields gain a gradual rolling profile. Decorative tree placement now uses the same elevation function, preventing trees from floating or sinking at the terrain boundary. The FBX remains a collision-free static mesh; operational airport geometry and simulator authority are unchanged. Generation/import and project ownership are recorded in `tools/goal53/assets/environment/airport-terrain-field-relief-provenance.json`.
+
+The Cesium-enabled Win64 Development package built and launched. I captured the unchanged 12 fixed Goal 53 views at 1920 × 1200 with live simulation state, plus the 35-second warmed Overview. Fixed reference samples ranged from 37.5 to 50.6 FPS, so the ≥45 FPS fixed-view requirement fails. Warmed Overview samples were 47.0–47.7 FPS and passed; no sampled frame exceeded 500 ms. Release CTest passed 232/232. Raw package, test, and screenshot evidence is indexed in `evidence/goal53/runtime/goal53-field-edge-relief-full-capture-index-20261128.json` and summarized in `goal53-field-edge-relief-assessment-20261128.json`.
+
+Direct inspection shows the fixed Overview remains dominated by a large, sparsely dressed apron. The new distant relief is visible but subtle; the aircraft and GSE remain below the production-quality visual gate, and fewer than three fixed views are portfolio-ready. This is a limited environment improvement, not completion and not grounds for `HUMAN_ASSET_ACTION_REQUIRED`: autonomous asset creation and integration remain available. CesiumForUnreal 2.29.1 is available through the existing project-local public restore path. KAUO stays `DATA_BLOCKED`, spend is $0, and all original cameras, safety gates, simulator authority, and acceptance thresholds are preserved.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| 12 packaged fixed views, 1920 × 1200, live simulation | PASS for evidence acquisition | Full capture index and `goal53-field-edge-relief-20261128-*.png` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 37.5–50.6; 47.0–47.7; zero |
+| Release simulator/safety CTest | PASS | 232/232 |
+| Strict visual gate / Goal 53 complete | FAIL / NO | Sparse Overview, stylized GSE/aircraft, fewer than three portfolio-ready views |
+| Human asset action required / spend | NO / $0 | Continue autonomous generation and integration |

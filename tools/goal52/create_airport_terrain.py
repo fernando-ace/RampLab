@@ -14,11 +14,14 @@ def smoothstep(value):
 
 
 def terrain_height(x, y):
-    # Keep all simulator-authored surfaces and the tree boundary on the same
-    # level grade. Relief begins several kilometres beyond the campus and
-    # rises gradually so the near-field does not read as a polygonal berm.
-    normalized = math.sqrt((x / 9000.0) ** 2 + (y / 7800.0) ** 2)
-    relief = smoothstep((normalized - 0.32) / 0.52)
+    # Preserve a level airport and landside access corridor, then blend rolling
+    # relief into the surrounding fields just beyond the runway ends and road.
+    # This keeps all simulator surfaces and the terminal road on grade while
+    # making the rural horizon legible from the existing low airside cameras.
+    side_distance = max(abs(x) - 900.0, 0.0)
+    end_distance = max(abs(y) - 1600.0, 0.0)
+    landscape_distance = math.hypot(side_distance, end_distance)
+    relief = smoothstep(landscape_distance / 2600.0)
     broad = math.sin(x * 0.00024 + 1.1 * math.cos(y * 0.00016))
     broad *= math.cos(y * 0.00021 + 0.7 * math.sin(x * 0.00012))
     secondary = math.sin((x + y * 0.58) * 0.00068 + 0.6)

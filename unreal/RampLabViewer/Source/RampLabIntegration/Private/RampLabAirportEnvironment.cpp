@@ -37,10 +37,31 @@
 #include "UObject/ConstructorHelpers.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace {
 
 struct FCesiumTokenResolution { FString Token; FString Source; };
+
+double DemoAirportTerrainHeightMeters(double X, double Y)
+{
+    const double SideDistance = std::max(std::abs(X) - 900.0, 0.0);
+    const double EndDistance = std::max(std::abs(Y) - 1600.0, 0.0);
+    const double LandscapeDistance = std::hypot(SideDistance, EndDistance);
+    const double ReliefT = FMath::Clamp(LandscapeDistance / 2600.0, 0.0, 1.0);
+    const double Relief = ReliefT * ReliefT * (3.0 - 2.0 * ReliefT);
+    const double Broad = std::sin(X * 0.00024 + 1.1 * std::cos(Y * 0.00016))
+        * std::cos(Y * 0.00021 + 0.7 * std::sin(X * 0.00012));
+    const double Secondary = std::sin((X + Y * 0.58) * 0.00068 + 0.6)
+        * std::cos((Y - X * 0.34) * 0.00058);
+    const double Fine = std::sin((X - Y * 0.31) * 0.00135 + 0.8)
+        * std::cos((Y + X * 0.27) * 0.0011);
+    const double Elevation = std::max(5.0, 82.0 + Broad * 50.0 + Secondary * 20.0 + Fine * 8.0);
+    const double EdgeX = 1.0 - FMath::Clamp((std::abs(X) / 30000.0 - 0.82) / 0.18, 0.0, 1.0);
+    const double EdgeY = 1.0 - FMath::Clamp((std::abs(Y) / 25000.0 - 0.82) / 0.18, 0.0, 1.0);
+    const auto SmoothEdge = [](double Value) { return Value * Value * (3.0 - 2.0 * Value); };
+    return Relief * Elevation * SmoothEdge(EdgeX) * SmoothEdge(EdgeY);
+}
 
 FString ReadTokenFromFile(const FString& Path)
 {
@@ -843,7 +864,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     const airside::Point2d Point{X, Y};
                     if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
-                    const FVector Ground = ToLocal({X, Y});
+                    const FVector Ground = ToLocal({X, Y},
+                        DemoAirportTerrainHeightMeters(X, Y) * 100.0 - 115.0);
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
                     const float TreeScale = bUsingPolyHavenTree ? 2.0f : 1.0f;
                     const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
