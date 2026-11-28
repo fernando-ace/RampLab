@@ -95,9 +95,9 @@ def frame_stats(path: Path) -> dict[str, float]:
 
 
 def main() -> None:
-    source_commit = __import__("subprocess").check_output(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-    ).strip()
+    trace_index_path = RUNTIME / f"{TRACE_LABEL}-index.json"
+    trace_index = json.loads(trace_index_path.read_text(encoding="utf-8"))
+    source_commit = trace_index["source_commit"]
     views = [runtime_view(view_id, camera, source_commit) for view_id, camera in VIEWS]
     fps = [sample for view in views for sample in view["fps_samples_observed"]]
     stalls = [sample for view in views for sample in view["frames_over_500ms_samples"]]
@@ -112,8 +112,6 @@ def main() -> None:
     if not tree_count or "tree_instance_component=HISM" not in telemetry or not box_counts:
         raise RuntimeError("Expected tree/box instance telemetry is missing")
 
-    trace_index_path = RUNTIME / f"{TRACE_LABEL}-index.json"
-    trace_index = json.loads(trace_index_path.read_text(encoding="utf-8"))
     trace_path = ROOT / trace_index["trace"]
     gpu = frame_stats(RUNTIME / f"{TRACE_LABEL}-gpu-warm-stats.csv")
     cpu = frame_stats(RUNTIME / f"{TRACE_LABEL}-cpu-warm-stats.csv")
@@ -141,7 +139,7 @@ def main() -> None:
         "trace": {
             "path": rel(trace_path),
             "sha256": trace_index["trace_sha256"],
-            "bytes": trace_path.stat().st_size,
+            "bytes": trace_index["trace_size_bytes"],
             "image": trace_index["image"],
             "capture_seconds": trace_index["recording_seconds"],
             "warm_interval_seconds": [15, 34],
