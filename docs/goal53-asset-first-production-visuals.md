@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged baseline-camera evidence is indexed at `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. Fixed-view FPS is 29.7–40.6 and warmed Overview is 31.7–38.5, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct review confirms that the Overview remains sparse and airport-wide pavement/environment composition, operational aircraft and GSE do not yet meet the production/portfolio visual gate. The original electric belt loader now has aviation-white enamel and its separate camera is framed to show the complete conveyor; those are focused subgate improvements only. Release CTest passed 232/232 in the unchanged simulator baseline run. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest full fixed-camera package evidence is indexed at `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json`: 12 unchanged 1920×1200 views with live simulator state, 29.7–40.6 FPS and warmed Overview 31.7–38.5 FPS, both below the unchanged ≥45 gate; no sampled frame exceeded 500 ms. A newer static-box-instancing package captured four fixed views and still measured only 26.0–40.7 FPS, so it does not establish a performance pass; its overview/apron/GSE images remain visually unchanged and fail the airport-wide production/portfolio gate. That change batches 52 non-operational box details into 12 instanced components without changing their transforms, materials, shadows or simulator inputs. Release CTest passed 232/232 in a serial Release run. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route are locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
 
 ### Continuation — original electric belt loader and GSE material compatibility — 2026-11-28
 
@@ -3111,3 +3111,24 @@ The 12 required views are 1920×1200 and contain live simulator state. Fixed-vie
 | Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous improvement |
 
 Machine-readable capture and assessment: `evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json` and `evidence/goal53/runtime/goal53-loader-detail-balanced-assessment-20261128.json`.
+
+### Continuation — batch static airport box dressing and focused runtime check — 2026-11-28
+
+The airport environment builder had created one `UStaticMeshComponent` for every decorative box, even where multiple boxes shared the same mesh, material instance and shadow behavior. I changed only this non-operational cube dressing to reuse static `UInstancedStaticMeshComponent` batches keyed by material and shadow state. Each box retains its original world transform, material assignment, shadow flag and no-collision behavior. Runtime telemetry now reports the aggregate box instance and batch counts. The packaged synthetic airport reports 52 boxes in 12 matching batches, eliminating 40 separate box components while retaining all 52 visual instances.
+
+The Unreal Editor target and Cesium-enabled Win64 Development package both built successfully. The package helper restored the protected Goal 53 Overview camera source to SHA-256 `4F2DEE051459D4DD30FB2BD16724F09300280A5EF14F246B522A73C66711AAD4`. Four actual packaged views—Overview, Apron, Active Aircraft Service and Equipment Yard—were captured at 1920×1200 with live simulator state. Direct comparison shows the scene composition and visual deficiencies are unchanged. The overview remains sparse and GSE remains simplified; this batching is an implementation optimization, not a visual-quality pass.
+
+The focused packaged FPS samples span 26.0–40.7, below the unchanged ≥45 requirement, with zero sampled frames over 500 ms. This partial probe does not include all 12 fixed views or a warmed Overview and is explicitly not the full acceptance suite. Release CTest passed 232/232 serially in 122.37 seconds. A first parallel `-j 4` attempt hit one shared-temporary-YAML collision in `ScenarioLoaderTest.LoadsExtendedGroundServiceEquipmentTypes` (`goal53-box-batching-ctest-20261128.log`); the isolated rerun and complete serial suite both passed (`goal53-box-batching-ctest-scenario-loader-isolated-20261128.log`, `goal53-box-batching-ctest-serial-20261128.log`), so the failure was a parallel test-file race rather than a simulator regression. No simulator or scenario code changed. The full Goal 53 visual and performance gates remain failed.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Static box dressing instanced without changing visible transforms/materials/shadows | PASS as a render-scene subgate | `goal53-static-box-batching-assessment-20261128.json`; runtime reports 52 instances / 12 batches |
+| Editor, Cesium-enabled Game/package build and protected camera source restoration | PASS | `goal53-box-batching-editor-build-20261128.log`; `goal53-static-box-batching-package-20261128.log` |
+| Four focused package captures at 1920×1200 with live state | PASS for diagnostic capture | `goal53-static-box-batching-assessment-20261128.json` and adjacent PNGs/logs |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45 | FAIL / NOT MEASURED for this candidate | focused subset 26.0–40.7; no warmed sample |
+| Release simulator/safety regression | PASS | 232/232 serial in `goal53-box-batching-ctest-serial-20261128.log` |
+| Airport-wide composition, production aircraft/GSE, portfolio views | FAIL | direct packaged Overview, Apron and Equipment Yard review |
+| Simulator authority, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | scenery component batching only; Release regression and package evidence |
+| Goal 53 complete / human asset action required | NO / NO | acceptance gates remain open; continue autonomous improvement |
+
+Reproducible focused assessment: `tools/goal53/evaluate_static_box_batching_runtime.py`.
