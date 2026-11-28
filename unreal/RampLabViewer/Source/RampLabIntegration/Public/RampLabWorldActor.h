@@ -58,6 +58,9 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> SphereMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> RegionalAircraftMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> AmvlabA320WithCc0GearMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0TwinTurbopropCommuterMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0RegionalJetAirlinerMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> Cc0MidsizeBusinessJetMesh;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryAmberMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryForestMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiverySlateMaterial;

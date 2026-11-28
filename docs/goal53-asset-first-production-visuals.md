@@ -2931,3 +2931,24 @@ The full capture has 12/12 live-state views at 1920×1200. Reference FPS was 55.
 | Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-open-cargo-trailer-assessment-20261127.json`.
+
+### Continuation — publicly downloadable CC0 aircraft static-mesh variants — 2026-11-27
+
+To evaluate whether the discovered public CC0 set could add useful fleet variety without compromising the static-mesh runtime contract, I fetched three source GLBs directly from the publisher CDN, verified pinned SHA-256 hashes, flattened the rigid hierarchies through Blender 5.2.3, generated two decimated LODs per mesh, imported them through the existing FBX static-mesh route, and assigned a stable-ID presentation palette in the Demo Airport viewer. The synthetic simulator still owns every aircraft's identity, transform, timing and movement; no simulator aircraft type is inferred. KAUO's prior model-selection behavior is retained.
+
+The Win64 Development editor/game package built and captured all 12 unchanged fixed views at 1920×1200 with live simulator state. Reference FPS was 51.7–64.0; warmed Overview samples were 62.2, 63.3, 63.3 and 60.7 FPS; no sampled frame exceeded 500 ms. The imported meshes load as static meshes with preserved material slots and LODs. Direct inspection of the actual packaged Overview, taxi, active-service, low-angle and equipment views shows that the variants increase visible silhouette variety without improving the overall visual standard enough to pass the aircraft/portfolio gate. Their publisher-disclosed AI-generated geometry remains visibly simplified at close range. The fixed Overview continues to be dominated by empty apron/terrain; the GSE remains below production quality. This is a verified public-asset acquisition and FBX/Unreal pipeline subgate, not completion or a human asset blocker.
+
+Provenance, source and converted hashes, asset dimensions, LOD triangle counts, and import procedure are recorded in `tools/goal53/assets/cc0-aircraft-visual-variants/README.md` and `provenance.json`. The executable-independent screenshots and per-view logs are indexed in `evidence/goal53/runtime/goal53-cc0-aircraft-variants-full-capture-index-20261127.json`; package build log is `evidence/goal53/runtime/goal53-cc0-aircraft-variants-package-20261127.log`. Release CTest passed 232/232 in 254.54 seconds (`evidence/goal53/runtime/goal53-cc0-aircraft-variants-ctest-result-20261127.json`).
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Public CC0 acquisition, pinned hashes, Blender flatten/LOD generation and static FBX import | PASS as reproducible asset-pipeline subgate | `tools/goal53/assets/cc0-aircraft-visual-variants/provenance.json`; importer and converter scripts |
+| Cesium-enabled packaged Win64 runtime and 12 unchanged live-state views | PASS | `goal53-cc0-aircraft-variants-package-20261127.log`; `goal53-cc0-aircraft-variants-full-capture-index-20261127.json` |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 51.7–64.0; 60.7–63.3; zero |
+| Release simulator/safety regression | PASS | 232/232, 254.54 seconds |
+| Aircraft variety in taxi view | IMPROVED SUBGATE; source models not production quality | packaged taxi and Overview screenshots |
+| Airport composition, production GSE, portfolio-ready views | FAIL | direct packaged Overview, GSE-focused, service and cinematic screenshots |
+| Simulator authority, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | source diff, package logs and capture index |
+| Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-cc0-aircraft-variants-assessment-20261127.json`.

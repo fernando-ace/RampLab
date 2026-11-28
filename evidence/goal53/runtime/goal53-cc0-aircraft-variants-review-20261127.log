@@ -1,0 +1,109 @@
+21:36:12 | INFO: Data are loaded, start creating Blender stuff
+21:36:12 | INFO: Blender create Mesh node twin-turboprop-commuter_0
+21:36:13 | INFO: Blender create Mesh node aileron-right
+21:36:13 | INFO: Blender create Mesh node aileron-left
+21:36:13 | INFO: Blender create Mesh node flap-right
+21:36:13 | INFO: Blender create Mesh node flap-left
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_5
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_6
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_7
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_8
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_9
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_10
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_11
+21:36:13 | INFO: Blender create Mesh node rudder
+21:36:13 | INFO: Blender create Mesh node elevator
+21:36:13 | INFO: Blender create Mesh node prop-right
+21:36:13 | INFO: Blender create Mesh node prop-left
+21:36:13 | INFO: Blender create Mesh node wheel-main-right/dark
+21:36:13 | INFO: Blender create Mesh node wheel-main-right/alloy
+21:36:13 | INFO: Blender create Mesh node wheel-main-left/dark
+21:36:13 | INFO: Blender create Mesh node wheel-main-left/alloy
+21:36:13 | INFO: Blender create Mesh node wheel-nose/dark
+21:36:13 | INFO: Blender create Mesh node wheel-nose/alloy
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_22
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_23
+21:36:13 | INFO: Blender create Mesh node twin-turboprop-commuter_24
+21:36:13 | INFO: Blender create Mesh node airstair/shell
+21:36:13 | INFO: Blender create Mesh node airstair/steel
+21:36:13 | INFO: glTF import finished in 0.63s
+00:13.891  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-twin-turboprop-commuter-preview.png'
+GOAL53_AIRCRAFT_REVIEW C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\cc0-aircraft-visual-variants\twin-turboprop-commuter.glb dims_m [19.960861206054688, 16.865135192871094, 4.5099358558654785] meshes 27 out C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-twin-turboprop-commuter-preview.png
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
+21:36:40 | INFO: Data are loaded, start creating Blender stuff
+21:36:40 | INFO: Blender create Mesh node regional-jet_0
+21:36:41 | INFO: Blender create Mesh node regional-jet_1
+21:36:41 | INFO: Blender create Mesh node aileron-right
+21:36:41 | INFO: Blender create Mesh node aileron-left
+21:36:41 | INFO: Blender create Mesh node flap-right
+21:36:41 | INFO: Blender create Mesh node flap-left
+21:36:41 | INFO: Blender create Mesh node regional-jet_6
+21:36:41 | INFO: Blender create Mesh node regional-jet_7
+21:36:41 | INFO: Blender create Mesh node regional-jet_8
+21:36:41 | INFO: Blender create Mesh node regional-jet_9
+21:36:41 | INFO: Blender create Mesh node regional-jet_10
+21:36:41 | INFO: Blender create Mesh node regional-jet_11
+21:36:41 | INFO: Blender create Mesh node rudder
+21:36:41 | INFO: Blender create Mesh node elevator
+21:36:41 | INFO: Blender create Mesh node gear-main-right/steel
+21:36:41 | INFO: Blender create Mesh node gear-main-right/alloy
+21:36:41 | INFO: Blender create Mesh node gear-main-right/dark
+21:36:41 | INFO: Blender create Mesh node bay-right
+21:36:41 | INFO: Blender create Mesh node gear-main-left/steel
+21:36:41 | INFO: Blender create Mesh node gear-main-left/alloy
+21:36:41 | INFO: Blender create Mesh node gear-main-left/dark
+21:36:41 | INFO: Blender create Mesh node bay-left
+21:36:41 | INFO: Blender create Mesh node gear-nose/steel
+21:36:41 | INFO: Blender create Mesh node gear-nose/alloy
+21:36:41 | INFO: Blender create Mesh node gear-nose/dark
+21:36:41 | INFO: Blender create Mesh node bay-nose
+21:36:41 | INFO: Blender create Mesh node regional-jet_26
+21:36:41 | INFO: Blender create Mesh node regional-jet_27
+21:36:41 | INFO: Blender create Mesh node airstair/shell
+21:36:41 | INFO: Blender create Mesh node airstair/steel
+21:36:41 | INFO: glTF import finished in 0.92s
+00:14.141  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-regional-jet-airliner-preview.png'
+GOAL53_AIRCRAFT_REVIEW C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\cc0-aircraft-visual-variants\regional-jet-airliner.glb dims_m [26.360862731933594, 33.25999069213867, 8.3189115524292] meshes 30 out C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-regional-jet-airliner-preview.png
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
+21:36:55 | INFO: Data are loaded, start creating Blender stuff
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_0
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_1
+21:36:55 | INFO: Blender create Mesh node aileron-right
+21:36:55 | INFO: Blender create Mesh node aileron-left
+21:36:55 | INFO: Blender create Mesh node flap-right
+21:36:55 | INFO: Blender create Mesh node flap-left
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_6
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_7
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_8
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_9
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_10
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_11
+21:36:55 | INFO: Blender create Mesh node rudder
+21:36:55 | INFO: Blender create Mesh node elevator
+21:36:55 | INFO: Blender create Mesh node gear-main-right/steel
+21:36:55 | INFO: Blender create Mesh node gear-main-right/alloy
+21:36:55 | INFO: Blender create Mesh node gear-main-right/dark
+21:36:55 | INFO: Blender create Mesh node bay-right
+21:36:55 | INFO: Blender create Mesh node gear-main-left/steel
+21:36:55 | INFO: Blender create Mesh node gear-main-left/alloy
+21:36:55 | INFO: Blender create Mesh node gear-main-left/dark
+21:36:55 | INFO: Blender create Mesh node bay-left
+21:36:55 | INFO: Blender create Mesh node gear-nose/steel
+21:36:55 | INFO: Blender create Mesh node gear-nose/alloy
+21:36:55 | INFO: Blender create Mesh node gear-nose/dark
+21:36:55 | INFO: Blender create Mesh node bay-nose
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_26
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_27
+21:36:55 | INFO: Blender create Mesh node midsize-business-jet_28
+21:36:55 | INFO: Blender create Mesh node airstair/shell
+21:36:55 | INFO: Blender create Mesh node airstair/steel
+21:36:55 | INFO: glTF import finished in 0.76s
+00:13.359  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-midsize-business-jet-preview.png'
+GOAL53_AIRCRAFT_REVIEW C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\cc0-aircraft-visual-variants\midsize-business-jet.glb dims_m [19.560863494873047, 21.69906997680664, 5.951950550079346] meshes 31 out C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\candidates\cc0-midsize-business-jet-preview.png
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

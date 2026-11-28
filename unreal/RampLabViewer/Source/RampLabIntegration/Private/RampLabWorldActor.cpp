@@ -142,6 +142,15 @@ ARampLabWorldActor::ARampLabWorldActor()
     RegionalAircraftMesh = RegionalJet.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> AmvlabA320(TEXT("/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.SM_AmvlabA320WithCC0Gear"));
     AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TwinTurboprop(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0TwinTurbopropCommuter.SM_CC0TwinTurbopropCommuter"));
+    Cc0TwinTurbopropCommuterMesh = TwinTurboprop.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJetAirliner(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalJetAirliner.SM_CC0RegionalJetAirliner"));
+    Cc0RegionalJetAirlinerMesh = RegionalJetAirliner.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> MidsizeBusinessJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0MidsizeBusinessJet.SM_CC0MidsizeBusinessJet"));
+    Cc0MidsizeBusinessJetMesh = MidsizeBusinessJet.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryAmber(
         TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Amber.M_AmvlabA320Livery_Amber"));
     AircraftLiveryAmberMaterial = AircraftLiveryAmber.Object;
@@ -424,21 +433,34 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
 
     for (const auto& Aircraft : Snapshot.aircraft) {
         if (AircraftActors.Contains(Aircraft.id.value())) continue;
-        // The synthetic snapshot has no authoritative aircraft type. Keep its
-        // viewer fleet on the well-formed logo-free A320 mesh and vary only the
-        // generic paint scheme. KAUO retains its existing model selection.
-        const bool bUseAmvlabVariant = AmvlabA320WithCc0GearMesh != nullptr
-            && (bDemoAirport || Aircraft.id.value() % 2U == 0U);
-        UStaticMesh* SelectedAircraftMesh = bUseAmvlabVariant
-            ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
-        const bool bHasRegionalModel = SelectedAircraftMesh != nullptr;
+        // The synthetic snapshot has no authoritative aircraft type. Choose a
+        // deterministic presentation mesh by stable entity ID only; this adds
+        // no aircraft-type fact or operational decision. KAUO keeps its model.
+        const uint32 PresentationVariant = bDemoAirport
+            ? (Aircraft.id.value() - 1U) % 5U
+            : (Aircraft.id.value() % 2U == 0U ? 0U : 1U);
+        const bool bUseAmvlabVariant = PresentationVariant == 0U
+            && AmvlabA320WithCc0GearMesh != nullptr;
+        UStaticMesh* PresentationVariants[] = {
+            AmvlabA320WithCc0GearMesh.Get(),
+            RegionalAircraftMesh.Get(),
+            Cc0TwinTurbopropCommuterMesh.Get(),
+            Cc0RegionalJetAirlinerMesh.Get(),
+            Cc0MidsizeBusinessJetMesh.Get(),
+        };
+        UStaticMesh* SelectedAircraftMesh = PresentationVariants[PresentationVariant];
+        if (SelectedAircraftMesh == nullptr) {
+            SelectedAircraftMesh = AmvlabA320WithCc0GearMesh != nullptr
+                ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
+        }
+        const bool bHasDedicatedModel = SelectedAircraftMesh != nullptr;
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
-            bHasRegionalModel ? SelectedAircraftMesh : SphereMesh.Get());
-        Actor->SetActorScale3D(bHasRegionalModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
-        if (bHasRegionalModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+            bHasDedicatedModel ? SelectedAircraftMesh : SphereMesh.Get());
+        Actor->SetActorScale3D(bHasDedicatedModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
+        if (bHasDedicatedModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
             Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        if (!bUseAmvlabVariant && bHasRegionalModel
+        if (!bUseAmvlabVariant && bHasDedicatedModel
             && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
             const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
             for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
@@ -450,7 +472,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                         ? AircraftGearMaterial : AircraftMaterial;
                 Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
             }
-        } else if (!bUseAmvlabVariant) {
+        } else if (!bHasDedicatedModel) {
             Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         }
         if (bUseAmvlabVariant) {
@@ -470,15 +492,20 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             if (LiveryMaterial != nullptr)
                 Actor->GetStaticMeshComponent()->SetMaterial(0, LiveryMaterial);
             UE_LOG(LogRampLab, Display,
-                TEXT("Synthetic aircraft visual variant: id=%u flight=%s mesh=AMVLabA320 livery=%s; simulator snapshot remains authoritative"),
-                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), LiveryName);
+                TEXT("Synthetic aircraft presentation: id=%u flight=%s mesh=AMVLabA320 livery=%s model_variant=%u; snapshot remains authoritative and no simulator type is inferred"),
+                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), LiveryName, PresentationVariant);
+        } else if (bDemoAirport && bHasDedicatedModel) {
+            UE_LOG(LogRampLab, Display,
+                TEXT("Synthetic aircraft presentation: id=%u flight=%s mesh=%s model_variant=%u; snapshot remains authoritative and no simulator type is inferred"),
+                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()),
+                *SelectedAircraftMesh->GetName(), PresentationVariant);
         }
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
         Label->SetText(FText::FromString(UTF8_TO_TCHAR(Aircraft.flight_number.c_str())));
         AircraftLabels.Add(Aircraft.id.value(), Label);
-        if (bHasRegionalModel) continue;
+        if (bHasDedicatedModel) continue;
 
         auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), SphereMesh);
         Wings->SetActorScale3D(FVector(6.0f, 35.0f, 0.20f));
