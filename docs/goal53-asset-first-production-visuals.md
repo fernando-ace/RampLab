@@ -3419,3 +3419,24 @@ Direct inspection of the actual packaged Overview confirms somewhat greener surr
 | Airport composition, production aircraft/GSE, three portfolio views | FAIL | Direct packaged Overview, Apron, Equipment Yard, service, and aircraft views |
 | Simulator authority, safety, geometry, cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer material change only; original camera suite and requirements unchanged |
 | Goal 53 complete / human asset action required | NO / NO | Visual and FPS gates remain open; continue autonomous work |
+
+### Continuation — high-speed replay detail and full packaged review — 2026-11-28
+
+The fixed Taxi replay runs at 20× simulation speed and the prior packaged view visibly smeared aircraft details. I set the existing viewer camera's motion-blur amount to zero, without changing camera transforms, replay speed, simulator movement, or scene geometry. The Cesium-enabled Win64 Development package built successfully with the protected local Overview camera restored and hash-verified.
+
+The packaged Taxi image shows sharper windows, wing edges, and landing gear than the V6 comparison. Direct review of Overview, Apron, Equipment Yard, aircraft, active service, and Cinematic confirms that this presentation change does not bring the remaining scene to the production-quality bar: the Overview remains apron-dominated and fewer than three fixed views are portfolio-ready. This is a rendering-quality subgate only.
+
+The unchanged 12-view 1920 × 1200 suite captured live simulator state in every view. Fixed FPS ranged from 38.1 to 50.4, failing the unchanged ≥45 gate; warmed Overview samples were 46.4, 47.8, 46.8, and 47.8 FPS, passing. No sampled frame exceeded 500 ms. I reran Release CTest and all 232 tests passed. The build, full capture index, screenshot/log hashes, reproducible assessment generator, and CTest log are recorded under `evidence/goal53/runtime/goal53-motion-blur-clear-*` and `evidence/goal53/after/goal53-motion-blur-clear-*.png`.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Protected-camera Cesium-enabled packaged Game build | PASS | `goal53-motion-blur-clear-package-20261128.log`; restored camera SHA-256 in assessment |
+| Original 12 fixed views with live state at 1920 × 1200 | PASS for evidence acquisition | `goal53-motion-blur-clear-full-capture-index-20261128.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL / PASS / PASS | 38.1–50.4; 46.4–47.8; zero |
+| Release simulator/safety regression | PASS | `goal53-motion-blur-clear-simulator-ctest-20261128.log`; 232/232 |
+| High-speed Taxi detail readability | PARTIAL | Direct packaged Taxi comparison; sharper aircraft details, but simplified models remain |
+| Airport composition, production aircraft/GSE, three portfolio views | FAIL | Direct packaged Overview, Apron, Equipment Yard, service, and Cinematic review |
+| Simulator authority, safety, operational geometry, cameras/thresholds, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Camera post-process only; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Visual and fixed FPS gates remain open |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-motion-blur-clear-assessment-20261128.json`.

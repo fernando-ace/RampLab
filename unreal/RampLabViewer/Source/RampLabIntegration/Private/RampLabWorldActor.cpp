@@ -125,6 +125,11 @@ ARampLabWorldActor::ARampLabWorldActor()
     CameraComponent->SetProjectionMode(ECameraProjectionMode::Perspective);
     CameraComponent->SetFieldOfView(48.0f);
     CameraComponent->PostProcessBlendWeight = 1.0f;
+    // Preserve fine aircraft and GSE detail in the fixed high-speed replay
+    // cameras. Unreal's default object/camera motion blur smears these meshes
+    // when the deterministic viewer follows simulator-authored movement.
+    CameraComponent->PostProcessSettings.bOverride_MotionBlurAmount = true;
+    CameraComponent->PostProcessSettings.MotionBlurAmount = 0.0f;
     CameraComponent->PostProcessSettings.bOverride_AutoExposureMinBrightness = true;
     CameraComponent->PostProcessSettings.bOverride_AutoExposureMaxBrightness = true;
     CameraComponent->PostProcessSettings.AutoExposureMinBrightness = 1.0f;
