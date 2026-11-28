@@ -35,7 +35,7 @@ void ARampLabDemoGameMode::BeginPlay()
     auto* Viewer = GetWorld()->SpawnActor<ARampLabWorldActor>();
     GetWorld()->SpawnActor<ARampLabAirportEnvironment>();
     GetWorld()->SpawnActor<ASkyAtmosphere>();
-    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-38.0f, -35.0f, 0.0f))) {
+    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-52.0f, -35.0f, 0.0f))) {
         auto* SunComponent = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
         SunComponent->SetMobility(EComponentMobility::Movable);
         SunComponent->SetIntensity(3.0f);
@@ -46,7 +46,9 @@ void ARampLabDemoGameMode::BeginPlay()
     if (auto* Sky = GetWorld()->SpawnActor<ASkyLight>()) {
         auto* SkyComponent = Sky->GetLightComponent();
         SkyComponent->SetMobility(EComponentMobility::Movable);
-        SkyComponent->SetIntensity(1.8f);
+        // Raise broad ambient fill so open-cab GSE, aircraft gear and building
+        // elevations remain legible beneath the fixed daylight sun direction.
+        SkyComponent->SetIntensity(2.4f);
         // Demo Airport has a fixed sun and no dynamic weather or time of day.
         // Capture the authored sky once rather than rendering a real-time
         // cubemap update every frame on the integrated-GPU target.
