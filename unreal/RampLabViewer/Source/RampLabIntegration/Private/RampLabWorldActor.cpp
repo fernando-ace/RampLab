@@ -687,6 +687,9 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 Component->SetMobility(EComponentMobility::Movable);
                 Component->SetStaticMesh(WheelMeshes[Group]);
                 Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                // The parent vehicle/cart body supplies the contact shadow;
+                // wheel-only shadows add many small casters to the mobile scene.
+                Component->SetCastShadow(false);
                 Component->SetHiddenInGame(true);
                 Component->RegisterComponent();
                 Wheels.Add(Component);
@@ -1127,6 +1130,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), DeltaSeconds, 5.0f);
             Actor->SetActorRotation(Smooth);
         }
+        const auto RollingWheelTransform = [](const FQuat& BaseRotation, const FVector& Origin,
+                const FVector& LocalOffset, float Degrees) {
+            const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
+            const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
+            return FTransform(BaseRotation * Spin, Location, FVector::OneVector);
+        };
         if (bTevyVehicle) {
             float& RollDegrees = BaggageVehicleWheelRollDegrees.FindOrAdd(Vehicle.id.value());
             if (const FVector* Previous = BaggageVehiclePreviousRenderedPositions.Find(Vehicle.id.value())) {
@@ -1136,14 +1145,6 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             }
             BaggageVehiclePreviousRenderedPositions.Add(Vehicle.id.value(), RenderPosition);
             const FQuat VehicleYaw = Smooth.Quaternion();
-            const auto SetRollingWheel = [](UInstancedStaticMeshComponent* Wheels, int32 InstanceIndex,
-                    const FQuat& BaseRotation, const FVector& Origin, const FVector& LocalOffset, float Degrees) {
-                if (Wheels == nullptr) return;
-                const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
-                const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
-                Wheels->UpdateInstanceTransform(InstanceIndex,
-                    FTransform(BaseRotation * Spin, Location, FVector::OneVector), true, false, true);
-            };
             if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
                 const FVector TractorOffsets[] = {
                     FVector(100.0f, 60.0f, 30.0f), FVector(100.0f, -60.0f, 30.0f),
@@ -1151,11 +1152,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 const int32 GroupOffsets[2][2] = {{0, 2}, {1, 3}};
                 for (int32 Group = 0; Group < 2; ++Group) {
                     if (!Wheels->IsValidIndex(Group) || !(*Wheels)[Group]) continue;
+                    TArray<FTransform, TInlineAllocator<2>> Transforms;
                     for (int32 Axle = 0; Axle < 2; ++Axle)
-                        SetRollingWheel((*Wheels)[Group], Axle, VehicleYaw, RenderPosition,
-                            TractorOffsets[GroupOffsets[Group][Axle]], RollDegrees);
+                        Transforms.Add(RollingWheelTransform(VehicleYaw, RenderPosition,
+                            TractorOffsets[GroupOffsets[Group][Axle]], RollDegrees));
+                    (*Wheels)[Group]->BatchUpdateInstancesTransforms(0, Transforms, true, true, true);
                     (*Wheels)[Group]->SetHiddenInGame(false);
-                    (*Wheels)[Group]->MarkRenderStateDirty();
                 }
             }
         }
@@ -1238,15 +1240,6 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                         CartRollDegrees[CartIndex] -= TravelCm / 20.6f * (180.0f / PI);
                     PreviousCartPositions[CartIndex] = CartPathPosition;
                     if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
-                        const auto SetRollingCartWheel = [](UInstancedStaticMeshComponent* WheelGroup,
-                                int32 InstanceIndex, const FQuat& BaseRotation, const FVector& Origin,
-                                const FVector& LocalOffset, float Degrees) {
-                            if (WheelGroup == nullptr) return;
-                            const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
-                            const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
-                            WheelGroup->UpdateInstanceTransform(InstanceIndex,
-                                FTransform(BaseRotation * Spin, Location, FVector::OneVector), true, false, true);
-                        };
                         const FVector CartOffsets[] = {
                             FVector(85.0f, 55.7f, 20.0f), FVector(85.0f, -55.7f, 20.0f),
                             FVector(-85.0f, 55.7f, 20.0f), FVector(-85.0f, -55.7f, 20.0f)};
@@ -1256,12 +1249,14 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                             if (!Wheels->IsValidIndex(ComponentIndex) || !(*Wheels)[ComponentIndex]) continue;
                             const int32 Side = Group == 0 ? 0 : 1;
                             const int32 InstanceOffset = CartIndex * 2;
-                            SetRollingCartWheel((*Wheels)[ComponentIndex], InstanceOffset, CartYaw,
-                                CartPathPosition, CartOffsets[Side], CartRollDegrees[CartIndex]);
-                            SetRollingCartWheel((*Wheels)[ComponentIndex], InstanceOffset + 1, CartYaw,
-                                CartPathPosition, CartOffsets[Side + 2], CartRollDegrees[CartIndex]);
+                            TArray<FTransform, TInlineAllocator<2>> Transforms;
+                            Transforms.Add(RollingWheelTransform(CartYaw, CartPathPosition,
+                                CartOffsets[Side], CartRollDegrees[CartIndex]));
+                            Transforms.Add(RollingWheelTransform(CartYaw, CartPathPosition,
+                                CartOffsets[Side + 2], CartRollDegrees[CartIndex]));
+                            (*Wheels)[ComponentIndex]->BatchUpdateInstancesTransforms(
+                                InstanceOffset, Transforms, true, true, true);
                             (*Wheels)[ComponentIndex]->SetHiddenInGame(false);
-                            (*Wheels)[ComponentIndex]->MarkRenderStateDirty();
                         }
                     }
                 }

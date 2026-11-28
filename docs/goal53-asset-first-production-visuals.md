@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest valid baseline-camera runtime evidence is indexed at `evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. The CC0 Tevy tractor and carts now import with separate three-LOD body and axle-pivot wheel meshes; the viewer groups wheels into four instanced components and derives roll from the simulator-snapshot path. Reference FPS is 27.5–44.7 and warmed Overview is 38.7–43.2, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct packaged Overview and GSE review confirms the existing airport-wide sparsity remains a visual-gate failure. Release CTest passed 232/232. CesiumForUnreal and the FBX static-mesh conversion path remain locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest baseline-camera runtime evidence is indexed at `evidence/goal53/runtime/goal53-tevy-wheel-batched-full-capture-index-20261128.json`. All 12 unchanged 1920×1200 views contain live simulator state. The CC0 Tevy tractor and carts have separate three-LOD body and axle-pivot wheel meshes; wheel transforms now update in batches, with wheels retaining snapshot-derived motion and the vehicle bodies retaining shadows. Reference FPS is 28.7–43.8 and warmed Overview is 39.4–41.4, both FAIL against the unchanged ≥45 gate; no sampled frame exceeded 500 ms. Direct packaged Overview and GSE review confirms the airport-wide sparsity and stylized equipment remain visual-gate failures. Release CTest passed 232/232. CesiumForUnreal and the FBX static-mesh conversion path remain locally available; KAUO remains `DATA_BLOCKED`; spend is $0 and no account interaction was used.
+
+### Continuation — batch snapshot-driven wheel updates — 2026-11-28
+
+To reduce per-frame overhead from the new movable wheel groups, I replaced individual `UpdateInstanceTransform` calls plus explicit component dirtying with Unreal 5.8's `BatchUpdateInstancesTransforms` for each tractor/cart wheel group. The wheel meshes no longer cast separate shadows; the vehicle and cart bodies remain the shadow casters. Wheel rotation and placement continue to derive from the smoothed simulator-snapshot path; no simulator-side movement or authority changed.
+
+Both the Win64 Editor and Game targets compiled, and the Cesium-enabled Development package succeeded through the baseline-camera-preserving build helper. The actual packaged executable captured all 12 original views plus warmed Overview at 1920×1200 with live simulator state and observed trailer articulation. Fixed-view FPS was 28.7–43.8; warmed Overview samples were 39.4, 40.3, 41.4, and 40.8. These remain below the unchanged ≥45 gate, so the batching/shadow change did not recover required performance. No sampled frame exceeded 500 ms. Release CTest passed 232/232 in 116.92 seconds.
+
+Image review shows no meaningful airport-wide improvement: the fixed Overview still contains broad empty apron and terrain, while the GSE close-up remains visibly stylized and below production quality. This is a viewer-render-path optimization subgate only. It is not evidence of Goal 53 visual or FPS acceptance, and further visual and performance work remains necessary. Package/capture details: `evidence/goal53/runtime/goal53-tevy-wheel-batched-package-20261128.log` and `goal53-tevy-wheel-batched-full-capture-index-20261128.json`; machine assessment: `goal53-tevy-wheel-batched-assessment-20261128.json`.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Editor and Game compile; Cesium-enabled Win64 package | PASS | `goal53-tevy-wheel-batched-package-20261128.log` |
+| 12 unchanged packaged views, 1920×1200, live state | PASS for evidence acquisition | `goal53-tevy-wheel-batched-full-capture-index-20261128.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45 | FAIL / FAIL | fixed 28.7–43.8; warmed 39.4–41.4 |
+| Sampled frames over 500 ms | PASS | zero in all fixed and warmed views |
+| Release simulator/safety regression | PASS | 232/232, 116.92 seconds |
+| Airport density, production GSE, portfolio visual bar | FAIL | direct packaged Overview, Apron, Equipment Yard and Cinematic review |
+| Simulator authority, C++ scenario, safety, camera/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | viewer-only change; no operational changes |
+| Goal 53 complete / human asset action required | NO / NO | original visual and performance gates remain unmet; continue autonomously |
 
 ### Continuation — CC0 source-authored wheel pivots and snapshot-derived roll — 2026-11-28
 
