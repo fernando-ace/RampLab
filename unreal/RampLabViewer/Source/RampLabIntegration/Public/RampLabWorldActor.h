@@ -157,5 +157,6 @@ private:
     bool bPerformanceReported{false};
     bool bAutonomyTopologyBuilt{false};
     double LastAutonomyTrailSampleTime{-1.0};
+    double LastSurfaceRouteDrawWallSeconds{-1.0};
     TArray<FVector> AutonomyTrail;
 };

@@ -1,6 +1,23 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged Win64 candidate is a working-tree build atop `7f03ee4`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS was 41.8–54.8 (the unchanged ≥45 gate fails); warmed Overview passed at 45.2–49.6, and no sampled frame exceeded 500 ms. A three-aircraft, collisionless static display lineup using the existing CC0 regional jet, business jet, and turboprop meshes adds campus variety, but the original fixed Overview remains broad and sparse. Aircraft read credibly in the apron/low-angle images; the GSE yard is recognizable but remains stylized, and the airport/three-image portfolio gate fails. The complete package, 13 images and logs are indexed in `evidence/goal53/runtime/goal53-maintenance-display-lineup-assessment-20261128.json` and `goal53-maintenance-display-lineup-full-capture-index-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged Win64 candidate is a working-tree build atop `fb8fa70`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS is now 46.3–53.7 (the unchanged ≥45 gate passes); warmed Overview passed at 47.3–52.1, and no sampled frame exceeded 500 ms. This clears the prior debug-view FPS miss by throttling repeated route-overlay redraws while preserving visible route lines. The three-aircraft, collisionless static display lineup adds campus variety, but the fixed Overview remains broad and sparse. Aircraft read credibly in apron/low-angle images; the GSE yard is recognizable but remains stylized, and the airport/three-image portfolio gate still fails. Package, 13 images and logs are indexed in `evidence/goal53/runtime/goal53-debug-route-overlay-assessment-20261128.json` and `goal53-debug-route-overlay-full-capture-index-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+
+### Continuation — keep debug routes visible with lower redraw overhead — 2026-11-28
+
+The preceding package missed the fixed-view FPS floor only in the debug proof: 41.8 FPS there, compared with 45.6 FPS in presentation mode at the same camera. `Reconcile` was issuing dynamic `DrawDebugLine` calls for every aircraft route on every rendered frame. I now refresh that overlay at 10 Hz and keep each line alive for 0.15 seconds, preserving continuous visible routes and debug labels without changing camera, resolution, settings, simulator updates, or acceptance thresholds.
+
+Both Editor and Game targets built and the Cesium-enabled Win64 package succeeded. Direct packaged review confirms the cyan route lines remain visible in the debug screenshot. The unchanged 12-view suite captured 12/12 live-state views at 1920×1200 plus warmed Overview. Fixed-view FPS was 46.3–53.7; the debug proof improved from 41.8 to 47.7 FPS. Warmed Overview recorded 47.3, 51.0, 51.5, and 52.1 FPS. No sampled frame exceeded 500 ms. Direct review of Overview, Equipment Yard, and low-angle aircraft captures still fails the Goal 53 visual gate: the apron/terrain remain broad and sparse, the GSE models remain stylized, and three portfolio-ready views are not yet achieved. Machine assessment: `evidence/goal53/runtime/goal53-debug-route-overlay-assessment-20261128.json`; package index: `evidence/goal53/runtime/goal53-debug-route-overlay-full-capture-index-20261128.json`.
+
+| Acceptance area | Result |
+|---|---|
+| Editor/Game build and Cesium-enabled packaged runtime | PASS |
+| Original 12 live-state views plus warmed Overview at 1920×1200 | PASS for evidence acquisition |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | PASS (46.3–53.7) / PASS (47.3–52.1) / PASS (zero) |
+| Debug route overlay visibility | PASS; cyan route lines remain visible, debug proof 47.7 FPS |
+| Airport density, production GSE, three portfolio-ready views | FAIL |
+| Simulator regression | 232/232 carried forward from prior viewer-only milestone; no simulator/scenario changes |
+| Simulator authority, KAUO `DATA_BLOCKED`, zero spend | PRESERVED |
+| Goal 53 complete / human asset action required | NO / NO |
 
 ### Continuation — CC0 static aircraft display lineup and packaged review — 2026-11-28
 

@@ -904,6 +904,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
 {
     const bool bDemoAirport = Snapshot.airport_design.has_value()
         && Snapshot.airport_design->name == "RampLab Demo Airport";
+    const bool bShowSurfaceRoutes = bDebugVisualization
+        || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
+    const double WorldTimeSeconds = GetWorld() == nullptr ? 0.0 : GetWorld()->GetTimeSeconds();
+    const bool bDrawSurfaceRouteOverlayNow = bShowSurfaceRoutes
+        && (LastSurfaceRouteDrawWallSeconds < 0.0 || WorldTimeSeconds - LastSurfaceRouteDrawWallSeconds >= 0.10);
+    if (bDrawSurfaceRouteOverlayNow) LastSurfaceRouteDrawWallSeconds = WorldTimeSeconds;
     for (const auto& Road : Snapshot.roads) {
         if (UStaticMeshComponent* Mesh = RoadMeshes.FindRef(Road.id.value()).Get()) {
             const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
@@ -1012,13 +1018,13 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             : UTF8_TO_TCHAR(Aircraft.surface_state.c_str());
         Label->SetText(FText::FromString(FString::Printf(TEXT("%s  /  %s"),
             UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), *SurfaceState)));
-        if (Aircraft.surface_route.size() > 1 && (bDebugVisualization || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes")))) {
+        if (Aircraft.surface_route.size() > 1 && bDrawSurfaceRouteOverlayNow) {
             const FColor RouteColor = Aircraft.surface_state == "WaitingForTraffic" ? FColor::Yellow : FColor::Cyan;
             for (std::size_t RouteIndex = 1; RouteIndex < Aircraft.surface_route.size(); ++RouteIndex) {
                 const auto FromNode = std::ranges::find(Snapshot.road_nodes, Aircraft.surface_route[RouteIndex - 1], &airside::RoadNodeSnapshot::id);
                 const auto ToNode = std::ranges::find(Snapshot.road_nodes, Aircraft.surface_route[RouteIndex], &airside::RoadNodeSnapshot::id);
                 if (FromNode != Snapshot.road_nodes.end() && ToNode != Snapshot.road_nodes.end())
-                    DrawDebugLine(GetWorld(), ToWorld(FromNode->position_m, 20.0f), ToWorld(ToNode->position_m, 20.0f), RouteColor, false, 0.05f, 0, 8.0f);
+                    DrawDebugLine(GetWorld(), ToWorld(FromNode->position_m, 20.0f), ToWorld(ToNode->position_m, 20.0f), RouteColor, false, 0.15f, 0, 8.0f);
             }
         }
         // Operational state belongs in labels and the debug view. Keep the

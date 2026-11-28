@@ -1,0 +1,58 @@
+{
+  "source_commit": "fb8fa709631328090bfb52e57b7273701c09e20d",
+  "working_tree_build": true,
+  "candidate": "10 Hz dynamic surface-route overlay refresh with unchanged visible debug output",
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-debug-route-overlay-20261128/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-debug-route-overlay-full-capture-index-20261128.json",
+  "implementation": {
+    "file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+    "overlay_refresh_hz": 10,
+    "debug_line_lifetime_seconds": 0.15,
+    "debug_labels_preserved": true,
+    "simulator_snapshot_or_authority_changed": false
+  },
+  "builds": {
+    "editor": "Succeeded",
+    "game": "Succeeded",
+    "package_log": "evidence/goal53/runtime/goal53-debug-route-overlay-package-20261128.log",
+    "cesium_for_unreal": "2.29.1 project-local plugin enabled"
+  },
+  "runtime_suite": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.3,
+    "reference_fps_max": 53.7,
+    "reference_fps_gate": "PASS: unchanged minimum 45 FPS requirement met in all views",
+    "previous_debug_view_fps": 41.8,
+    "current_debug_view_fps": 47.7,
+    "warmed_overview_fps_samples": [47.3, 51.0, 51.5, 52.1],
+    "warmed_overview_fps_gate": "PASS",
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "debug_route_overlay": "PASS: cyan route lines remain visible in packaged debug-mode capture",
+    "airport_overview": "FAIL: apron and grass remain broad and sparse",
+    "aircraft": "Credible at apron/low-angle distance; full portfolio gate remains open",
+    "gse": "Recognizable in Equipment Yard but still stylized and below production-quality acceptance",
+    "three_portfolio_ready_views": "FAIL",
+    "overall_goal53_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_or_scenario_sources_changed": false,
+    "latest_release_ctest": "232/232 carried forward from prior viewer-only milestone; not rerun for debug rendering optimization"
+  },
+  "authority_and_constraints": {
+    "simulator_snapshot_transforms_authoritative": true,
+    "viewer_added_operational_movement": false,
+    "camera_presets_or_acceptance_thresholds_changed": false,
+    "cesium_dependency_requires_human_action": false,
+    "kauo_geometry_or_data_status_changed": false,
+    "spend_usd": 0
+  },
+  "overall_goal53": "INCOMPLETE: airport composition, production-quality GSE/airport visuals, and three portfolio-ready views remain open."
+}
