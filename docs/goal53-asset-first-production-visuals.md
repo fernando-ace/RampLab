@@ -2910,3 +2910,24 @@ I built a fresh Cesium-enabled Win64 Development package and captured all 12 unc
 | Goal 53 complete / human asset action required | NO / NO | visual gates remain open; continue autonomous work |
 
 Package, per-view runtime evidence and hashes: `evidence/goal53/runtime/goal53-static-display-pad-rounded-cw-full-capture-index-20261127.json`. The capture is a working-tree package built from the base commit plus the scoped viewer change recorded in this continuation.
+
+### Continuation — varied baggage-trailer cargo exposure — 2026-11-27
+
+The fixed packaged Equipment Detail view showed that the three matching carts' continuous covers obscured most of their distinct luggage loads. I updated the project-owned trailer generator so variant 3 gathers its cover at the forward third while retaining the matched chassis, full-height curtains, bows, seams, roll, and snapshot-driven moving transforms. The resulting covered / partly covered / openly loaded sequence makes more cargo legible in the original fixed close-up. The change is intentionally limited; it does not turn the simplified GSE set into production-quality equipment.
+
+I regenerated the source trailer family and the variant 3 LOD, refreshed its provenance and LOD manifest, filtered-imported variant 3 through the project's FBX static-mesh/PBR-preserving route, built a new Cesium-enabled Win64 Development package, and captured all 12 unchanged Goal 53 views from the packaged executable. Direct image review confirms the cargo improvement. The fixed overview still reads as a broad, nearly empty apron, and GSE shapes/materials still miss the original production bar. The visual gates remain failed.
+
+The full capture has 12/12 live-state views at 1920×1200. Reference FPS was 55.6–65.6; warmed Overview samples were 60.7, 60.8, 59.8, and 59.9 FPS; no sampled frame exceeded 500 ms. Release CTest passed 232/232 in 225.51 seconds. No simulator or scenario source, authority, safety validation, operational geometry, camera preset, or threshold changed. Cesium remains enabled; KAUO remains `DATA_BLOCKED`; spend is $0.
+
+| Acceptance area | Result | Evidence |
+|---|---|---|
+| Original generator source, static-mesh import and preserved PBR slots | PASS as asset-pipeline subgate | `tools/goal53/generate_original_gse.py`; `goal53-open-cargo-trailer-import-20261127.log`; `tools/goal53/assets/original-gse/README.md` |
+| Cargo legibility in packaged Equipment Detail | IMPROVED, not a production-GSE pass | `evidence/goal53/after/goal53-open-cargo-trailer-20261127-equipment-detail.png` and `...-gse-focused.png` |
+| Cesium-enabled package and 12 unchanged live-state views | PASS | `goal53-open-cargo-trailer-package-20261127.log`; `goal53-open-cargo-trailer-full-capture-index-20261127.json` |
+| Fixed FPS ≥45; warmed Overview FPS ≥45; frames >500 ms | PASS / PASS / PASS | 55.6–65.6; 59.8–60.8; zero |
+| Release simulator and safety regression | PASS | 232/232, 225.51 seconds |
+| Airport density/composition, production GSE and portfolio views | FAIL | direct packaged Overview and Equipment Detail review |
+| Simulator authority, safety, fixed cameras/thresholds, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | package/capture evidence; no simulator/scenario changes or account/marketplace activity |
+| Goal 53 complete / human asset action required | NO / NO | original visual gates remain open; continue autonomous work |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-open-cargo-trailer-assessment-20261127.json`.

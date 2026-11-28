@@ -634,10 +634,14 @@ def build_cart(index=1):
     # roll-back canopy with real bows and hems rather than a flat lid: the
     # forward two-thirds stays covered while the open rear still exposes the
     # luggage load for legibility in the apron and equipment views.
-    canopy_x0, canopy_x1 = -.30, .86
+    # The third matching cart has its roll-back cover gathered farther forward.
+    # Keep the same chassis, full-height side curtains, bows, hems and roll, but
+    # expose most of the load bed so cargo remains legible in the service view.
+    canopy_x0, canopy_x1 = (.30 if index == 3 else -.30), .86
     canopy_half_width = .60
     roof_edge_z, roof_crown_z = 1.075, 1.315
-    bow_x = (canopy_x0, .08, .46, canopy_x1)
+    bow_x = tuple(canopy_x0 + (canopy_x1 - canopy_x0) * segment
+                  for segment in (0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0))
 
     def canopy_z(y_fraction, x, sag=True):
         across = 1.0 - abs(y_fraction) ** 2.0

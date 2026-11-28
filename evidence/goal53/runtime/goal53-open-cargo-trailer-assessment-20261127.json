@@ -1,0 +1,41 @@
+{
+  "label": "goal53-open-cargo-trailer-20261127",
+  "package": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer.exe",
+  "full_capture_index": "evidence/goal53/runtime/goal53-open-cargo-trailer-full-capture-index-20261127.json",
+  "visual_delta": "Trailer variant 3's cover roll is gathered at the forward third, exposing more of its distinct luggage load while preserving the matching chassis and curtains.",
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "resolution": "1920x1200",
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 55.6,
+    "reference_fps_max": 65.6,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [60.7, 60.8, 59.8, 59.9],
+    "warmed_overview_fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "zero_long_frame_gate_passed": true
+  },
+  "visual_acceptance": {
+    "baggage_load_legibility": "improved in the fixed Equipment Detail view",
+    "production_quality_gse": "FAIL",
+    "airport_overview_density_and_composition": "FAIL",
+    "portfolio_view_set": "FAIL",
+    "goal53_complete": false
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "simulator_and_scenario_sources_changed": false,
+    "fixed_cameras_and_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "account_or_marketplace_interaction": false
+  },
+  "simulator_regression": {
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure",
+    "result": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "total_seconds": 225.51
+  }
+}

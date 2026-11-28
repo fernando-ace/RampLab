@@ -180,25 +180,25 @@
     {
       "asset": "SM_RampLabBaggageTrailer_Variant3",
       "file": "tools\\goal53\\assets\\original-gse\\lods\\SM_RampLabBaggageTrailer_Variant3.fbx",
-      "bytes": 8223692,
-      "sha256": "46c726600f08d9889d8b473f543cf694eead92bcc15b1bd77c7cd967917266f3",
+      "bytes": 8201580,
+      "sha256": "429225a193ec857e5584b49c116cdf679da25b639425d79d12da849acb0224fb",
       "lods": [
         {
           "lod": 0,
-          "polygons": 43086,
-          "vertices": 41045
+          "polygons": 42950,
+          "vertices": 40917
         },
         {
           "lod": 1,
           "target_triangle_ratio": 0.32,
-          "polygons": 16281,
-          "vertices": 13599
+          "polygons": 16249,
+          "vertices": 13558
         },
         {
           "lod": 2,
           "target_triangle_ratio": 0.1,
-          "polygons": 5976,
-          "vertices": 4720
+          "polygons": 5977,
+          "vertices": 4707
         }
       ]
     },

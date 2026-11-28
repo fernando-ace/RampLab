@@ -1,0 +1,59 @@
+{
+  "source_commit": "49e95f672c5c85d2b0f331c57ae57f991fbcf522",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366578688,
+      "sha256": "251BDBDA01BFC09E9A667D089ED5A8AB3AF0E36783879167F792D1D89D2AECEE"
+    },
+    {
+      "path": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "ABA36B1008BADA55BC54800C0B6F8175C9D7333ADEF7E2101DE77A25526B57A0"
+    },
+    {
+      "path": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 237081216,
+      "sha256": "BD20A991D6A8C12F1747EEDA5AD07D9675C3E7F684B876D07E8EB9FF9B881868"
+    },
+    {
+      "path": "artifacts/goal53/open-cargo-trailer-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 224666,
+      "sha256": "00092FA70966D56B2AB100F6CDCACEE5D6919F7AF9E0C0B559E6D3CAA97A4C32"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-open-cargo-trailer-package-20261127.log",
+    "sha256": "74B2C87A460165850ADBCB77B068C36D619F576BA7D6DEB16F6F2C8BA85A690F"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "49e95f672c5c85d2b0f331c57ae57f991fbcf522",
+    "image": "evidence/goal53/after/goal53-open-cargo-trailer-20261127-equipment-detail.png",
+    "image_sha256": "B37854ED020DFDC59442CD8DA69114E613DF773FEF944F5963A3E49EB578A113",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-open-cargo-trailer-20261127-equipment-detail.log",
+    "runtime_log_sha256": "EB80840E6D285FE511FCC013AF3F77B19B66A490414C921821A6FFC5DFA55DD3",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      54.8,
+      56.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}
