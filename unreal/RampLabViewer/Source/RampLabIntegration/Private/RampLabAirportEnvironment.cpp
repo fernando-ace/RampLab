@@ -164,6 +164,12 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayTurboprop(
         TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner.SM_CC0RegionalTurbopropAirliner"));
     StaticDisplayTurbopropMesh = StaticDisplayTurboprop.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayRegionalJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalJetAirliner.SM_CC0RegionalJetAirliner"));
+    StaticDisplayRegionalJetMesh = StaticDisplayRegionalJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayBusinessJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0MidsizeBusinessJet.SM_CC0MidsizeBusinessJet"));
+    StaticDisplayBusinessJetMesh = StaticDisplayBusinessJet.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> GseDepotCanopy(
         TEXT("/Game/Goal53/Environment/SM_RampLabGseDepotCanopy.SM_RampLabGseDepotCanopy"));
     GseDepotCanopyMesh = GseDepotCanopy.Object;
@@ -1957,7 +1963,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         TEXT("Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false"));
                 }
                 if (StaticDisplayTurbopropMesh != nullptr) {
-                    const double GroundOffsetCm = -StaticDisplayTurbopropMesh->GetBoundingBox().Min.Z + 3.0;
+                    const auto DisplayAircraftGroundOffset = [](UStaticMesh* Mesh) {
+                        return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
+                    };
                     // This rounded display pad is static and non-colliding; it
                     // adds no surface, route, support area, or authority to the
                     // simulator's AirportDesign.
@@ -1973,7 +1981,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TArray<FColor> PadColors{FColor::White};
                     TArray<FProcMeshTangent> PadTangents{FProcMeshTangent(FVector::ForwardVector, false)};
                     TArray<int32> PadTriangles;
-                    constexpr double PadHalfWidthCm = 4000.0;
+                    constexpr double PadHalfWidthCm = 4500.0;
                     constexpr double PadHalfLengthCm = 3500.0;
                     constexpr double PadCornerRadiusCm = 450.0;
                     constexpr int32 PadCornerSegments = 6;
@@ -2012,10 +2020,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         DisplayPadPlacement.OperationalLayerHeightCm + 0.5));
                     DisplayPad->RegisterComponent();
                     StaticGeometry.Add(DisplayPad);
-                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceAircraft"), StaticDisplayTurbopropMesh,
-                        ToLocal({300.0, 590.0}, GroundOffsetCm), FVector::OneVector, -90.0f);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceRegionalJet"), StaticDisplayRegionalJetMesh,
+                        ToLocal({274.0, 590.0}, DisplayAircraftGroundOffset(StaticDisplayRegionalJetMesh)),
+                        FVector::OneVector, -90.0f);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceBusinessJet"), StaticDisplayBusinessJetMesh,
+                        ToLocal({303.5, 590.0}, DisplayAircraftGroundOffset(StaticDisplayBusinessJetMesh)),
+                        FVector::OneVector, -90.0f);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceTurboprop"), StaticDisplayTurbopropMesh,
+                        ToLocal({330.0, 590.0}, DisplayAircraftGroundOffset(StaticDisplayTurbopropMesh)),
+                        FVector::OneVector, -90.0f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("Synthetic campus visual-only display: pad=80x70m local_x_m=300 local_y_m=590; aircraft=SM_CC0RegionalTurbopropAirliner yaw_deg=-90 collision=false simulator_entity=false airport_design_surface=false"));
+                        TEXT("Synthetic campus visual-only maintenance display: pad=90x70m center_local_x_m=300 center_local_y_m=590 aircraft=SM_CC0RegionalJetAirliner,SM_CC0MidsizeBusinessJet,SM_CC0RegionalTurbopropAirliner yaw_deg=0 collision=false simulator_entities=false airport_design_surface=false"));
                 }
 
                 // Static airport dressing is deliberately clear of every

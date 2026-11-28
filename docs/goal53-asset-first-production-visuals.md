@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** Latest packaged candidate is a working-tree build atop `bc31e5b`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS was 42.2–51.6 (the unchanged ≥45 gate fails); warmed Overview passed at 49.0–53.5, and no sampled frame exceeded 500 ms. The CC0 A320 gear-bay shells are present in the static mesh but remain visually indistinct at the original low-angle view. The airport Overview still fails visual acceptance: the apron is broad and sparse, pavement repetition remains obvious, and aircraft/GSE are not portfolio-quality at the required distances. Full package, image and log hashes are indexed in `evidence/goal53/runtime/goal53-a320-gear-bays-assessment-20261128.json` and `goal53-a320-gear-bays-full-capture-index-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged Win64 candidate is a working-tree build atop `7f03ee4`, with 12/12 unchanged live-state views at 1920×1200. Fixed-view FPS was 41.8–54.8 (the unchanged ≥45 gate fails); warmed Overview passed at 45.2–49.6, and no sampled frame exceeded 500 ms. A three-aircraft, collisionless static display lineup using the existing CC0 regional jet, business jet, and turboprop meshes adds campus variety, but the original fixed Overview remains broad and sparse. Aircraft read credibly in the apron/low-angle images; the GSE yard is recognizable but remains stylized, and the airport/three-image portfolio gate fails. The complete package, 13 images and logs are indexed in `evidence/goal53/runtime/goal53-maintenance-display-lineup-assessment-20261128.json` and `goal53-maintenance-display-lineup-full-capture-index-20261128.json`. The latest Release CTest result remains 232/232 from the prior viewer-only milestone; no simulator, scenario, routing, or safety source changed here. CesiumForUnreal 2.29.1 and the CC0 aircraft-to-FBX static-mesh route remain available; KAUO is `DATA_BLOCKED`; spend is $0.
+
+### Continuation — CC0 static aircraft display lineup and packaged review — 2026-11-28
+
+I used the existing CC0 regional jet and business jet meshes alongside the existing CC0 turboprop on the already-defined synthetic campus maintenance display pad. The pad is visual-only, has no collision, creates no AirportDesign surface or route, and adds no simulator entities. The three aircraft are arranged as a static display, rather than presented as active traffic. The source assets retain their provenance and CC0 1.0 licensing records under `tools/goal53/assets/cc0-aircraft-visual-variants/`.
+
+The Cesium-enabled Editor and Game targets built, and the guarded Win64 package completed successfully with the accepted baseline Overview camera during packaging; the helper restored the pre-existing local camera source byte-for-byte. The packaged executable captured all 12 unchanged views plus the warmed Overview at 1920×1200 with simulation state. Direct review confirms the lineup is visible on the campus pad, but too small in the fixed Overview to materially fill the airport composition. The Overview still has broad empty apron and grass; the original GSE remains recognizable in Equipment Yard but is not at the required production quality. The aircraft remains the strongest asset category, though all three portfolio views still do not pass the full visual bar.
+
+Fixed-view FPS was 41.8–54.8, so the unchanged ≥45 requirement fails; warmed Overview was 45.2, 47.0, 49.0, and 49.6 FPS. Zero sampled frames exceeded 500 ms. The latest Release simulator/safety CTest result remains 232/232 from the preceding viewer-only change; no simulator or scenario sources changed. Machine assessment: `evidence/goal53/runtime/goal53-maintenance-display-lineup-assessment-20261128.json`; package index: `evidence/goal53/runtime/goal53-maintenance-display-lineup-full-capture-index-20261128.json`.
+
+| Acceptance area | Result |
+|---|---|
+| Cesium-enabled Editor/Game build and packaged runtime | PASS |
+| 12 unchanged live-state views plus warmed Overview at 1920×1200 | PASS for evidence acquisition |
+| Fixed-view FPS ≥45; warmed Overview FPS ≥45; sampled frames >500 ms | FAIL (41.8 minimum) / PASS (45.2–49.6) / PASS (zero) |
+| Aircraft lineup and campus pad | PASS as visual-only static scenery; insufficient to pass airport composition |
+| Airport density, continuous apron, production GSE, three portfolio-ready views | FAIL |
+| Simulator regression | 232/232 carried forward from prior viewer-only milestone; no simulator/scenario changes |
+| Simulator authority, KAUO `DATA_BLOCKED`, zero spend | PRESERVED |
+| Goal 53 complete / human asset action required | NO / NO |
 
 ### Continuation — clear floodlights from the active-service view — 2026-11-28
 
