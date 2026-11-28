@@ -1,0 +1,35 @@
+{
+  "trace": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\evidence\\goal53\\runtime\\goal53-hism-tree-insights-20261128-airport-overview.utrace",
+  "trace_sha256": "ACD20EF96BDBAFF40E8E58A5D42733FADB85E4CA784A4122FE5015BFD8A2F73D",
+  "insights_executable": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealInsights.exe",
+  "warm_interval_seconds": [
+    15,
+    34
+  ],
+  "exports": {
+    "goal53-hism-tree-insights-20261128-threads.csv": {
+      "sha256": "9A58667E0E984FE76346FB959898B324E26422D7C648F8ED8BC3A142F008B718",
+      "size_bytes": 2443
+    },
+    "goal53-hism-tree-insights-20261128-timers.csv": {
+      "sha256": "4431F042BD7F41FF8B2E54E9AB35ABEEF158C1019A32013C7EEBBCA5BB8DBD45",
+      "size_bytes": 553681
+    },
+    "goal53-hism-tree-insights-20261128-cpu-warm-stats.csv": {
+      "sha256": "3CC210A2D0C5E20E28066B74468FFCC3CEC5792C6D23EEECF1D6E7734934BFEF",
+      "size_bytes": 38951
+    },
+    "goal53-hism-tree-insights-20261128-gpu-warm-stats.csv": {
+      "sha256": "0E94DEE5F5B191C20C8C6B10548B1CC7142858690B1AA25B40AF1AD905FB3C89",
+      "size_bytes": 12106
+    },
+    "goal53-hism-tree-insights-20261128-analysis.log": {
+      "sha256": "38FFD0A66CBFBE1F02B164DC3BD48C5A9F0E7F6CEBFE7A93F0EE599CAA12BDB2",
+      "size_bytes": 50121
+    },
+    "goal53-hism-tree-insights-20261128-exports.rsp": {
+      "sha256": "DB3B4797002B3038B61D6BDFC1230A563D5937ED4681BC8B49956E34FF2DD60C",
+      "size_bytes": 912
+    }
+  }
+}
