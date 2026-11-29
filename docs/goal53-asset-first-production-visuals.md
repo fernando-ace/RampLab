@@ -3524,3 +3524,21 @@ Fixed-view FPS measured 42.5–51.7, failing the unchanged ≥45 FPS gate. Warme
 | Goal 53 complete / human asset action required | NO / NO | Original visual and fixed FPS gates remain open; continue autonomous work |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-aircraft-shell-liveries-assessment-20261128.json`.
+
+### Continuation — packaged A320 repetition/performance experiment — 2026-11-29
+
+To address the remaining close-view aircraft quality gap, I tested the more detailed, attribution-documented AMVLab A320 on a second stable Demo Airport entity, retaining its existing primary A320 and three CC0 static aircraft variants. Editor and packaged Game builds succeeded. I captured live packaged Taxi, Overview, and low-angle views at 1920×1200 and inspected the images directly. The A320's fuselage, windows, wing edges, engine and gear detail read more clearly than the CC0 narrow-body, but assigning it twice made same-airframe repetition more conspicuous. The airport still reads as broad paved space with sparse apron activity and oversized background building massing.
+
+The targeted FPS samples were 45.5, 44.4 and 40.4 in Taxi, 41.5 in Overview, and 29.3 in the low-angle view; no sampled frame exceeded 500 ms. This does not satisfy the unchanged 45 FPS requirement. I reverted only the experimental second-A320 selection, preserving the existing primary A320 and CC0 fleet mappings. The package remains evidence of the experiment, not the retained source state. The full fixed-view suite was not repeated for this rejected experiment; the most recent committed full-suite and warm-view results remain as documented above. Simulator/safety regression remains carried forward at 232/232 because no simulator or safety source changed.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Editor and packaged Game build | PASS | `goal53-amvlab-a320-doubled-livery-editor-build-20261128.log`; `goal53-amvlab-a320-doubled-livery-package-20261128.log` |
+| Targeted live packaged Taxi, Overview, and low-angle captures | PASS for experiment review | `goal53-amvlab-a320-doubled-livery-assessment-20261129.json` and three PNGs |
+| Fixed-view FPS ≥45 | FAIL | Targeted samples 29.3–45.5 FPS; no >500 ms frame |
+| Second A320 mapping retained | NO | More detail, but extra fleet repetition and unacceptable low-angle FPS |
+| Airport-wide visual gate and three portfolio views | FAIL | Direct Overview and low-angle review; broad sparse pavement and weak composition remain |
+| Simulator authority, Cesium, safety, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer-only stable-ID experiment; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Acceptance gate remains unmet; autonomous work continues |
+
+Machine-readable assessment: `evidence/goal53/runtime/goal53-amvlab-a320-doubled-livery-assessment-20261129.json`.
