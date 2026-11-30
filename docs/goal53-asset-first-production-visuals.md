@@ -3577,3 +3577,7 @@ The view recorded 49.1 FPS in its one telemetry sample and zero frames over 500 
 | Goal 53 complete / human asset action required | NO / NO | Density, production-quality dressing, portfolio visual gate and fixed-view performance remain open |
 
 The tighter optional-view evidence is indexed at `evidence/goal53/runtime/goal53-portfolio-overview-v2-capture-20261129.json`.
+
+### Continuation — current-tree simulator/safety regression — 2026-11-29
+
+I reran the existing Release CTest suite against the current worktree after the presentation-camera changes: 232/232 passed in 263.44 seconds. The simulator, scenario, and safety sources were not modified by these camera iterations. Exact output: `evidence/goal53/runtime/goal53-portfolio-overview-v2-simulator-ctest-release-20261129.log`.
