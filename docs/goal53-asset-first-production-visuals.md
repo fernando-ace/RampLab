@@ -3560,3 +3560,20 @@ The supplemental capture logged two FPS samples, 51.7 and 51.0, with zero sample
 | Goal 53 complete / human asset action required | NO / NO | Visual acceptance remains unmet; asset-first work continues |
 
 The capture is supplementary and does not alter the required fixed-view report: `evidence/goal53/runtime/goal53-portfolio-overview-capture-20261129.json`.
+
+### Continuation — tighter packaged airport composition review — 2026-11-29
+
+Direct review of the first supplementary image showed the full airport context but left the terminal and aircraft small. I tightened only the new `Portfolio Overview` camera, from 980 m to 680 m; original Overview and required preset positions remain unchanged. I rebuilt the Editor and Win64 Development package and captured the tighter view in the packaged Game. The terminal frontage, maintenance hangars, one live aircraft, apron and runway now occupy more of the frame. The actual packaged screenshot is still visibly stylized, and the apron remains sparsely occupied with tiny GSE at this overview distance. The airport-wide production bar therefore remains unmet.
+
+The view recorded 49.1 FPS in its one telemetry sample and zero frames over 500 ms; this single optional-view observation does not satisfy the multi-sample fixed or warmed performance gates. The package SHA-256 is in the capture record, which now also records the actual packaged runtime binary hash rather than only the identical launcher hash. The original capture manifest and camera presets were not modified.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Editor build and packaged Game build after tighter camera edit | PASS | `goal53-portfolio-overview-v2-editor-build-20261129.log`; `goal53-portfolio-overview-v2-package-20261129.log` |
+| Packaged, live-state, 1920×1200 supplemental camera capture | PASS as composition experiment | `goal53-portfolio-overview-v2-capture-20261129.json` and PNG |
+| Optional-view FPS / frames >500 ms | 49.1 FPS single sample / zero | Capture record and runtime log; no full performance-gate claim |
+| Original view set and airport-wide visual acceptance | PRESERVED / FAIL | Original set unchanged; direct v2 Overview review |
+| Simulator authority, safety, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Presentation-only camera adjustment; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Density, production-quality dressing, portfolio visual gate and fixed-view performance remain open |
+
+The tighter optional-view evidence is indexed at `evidence/goal53/runtime/goal53-portfolio-overview-v2-capture-20261129.json`.

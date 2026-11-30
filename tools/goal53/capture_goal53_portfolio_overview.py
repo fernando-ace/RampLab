@@ -8,9 +8,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = ROOT / "artifacts/goal53-portfolio-overview-20261129/Windows/RampLabViewer.exe"
-LABEL = "goal53-portfolio-overview-20261129"
-SOURCE_COMMIT = "b2d1103"
+PACKAGE = ROOT / "artifacts/goal53-portfolio-overview-v2-20261129/Windows/RampLabViewer.exe"
+LABEL = "goal53-portfolio-overview-v2-20261129"
+SOURCE_COMMIT = "9af1b9f"
 
 
 def main() -> None:
@@ -35,11 +35,12 @@ def main() -> None:
         "source_commit": SOURCE_COMMIT,
         "working_tree_changes": [
             "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
-            "unreal/RampLabViewer/Source/RampLabIntegration/Private/SRampLabControlPanel.cpp",
         ],
         "runtime": "Packaged Win64 Development game",
         "package": str(PACKAGE.relative_to(ROOT)).replace("\\", "/"),
         "package_sha256": module["sha"](PACKAGE),
+        "runtime_binary": str(module["GAME"].relative_to(ROOT)).replace("\\", "/"),
+        "runtime_binary_sha256": module["sha"](module["GAME"]),
         "capture": result,
         "summary": {
             "supplemental_view_only": True,
@@ -52,7 +53,7 @@ def main() -> None:
             and all(value == 0 for value in result["frames_over_500ms_samples"]),
         },
     }
-    output = ROOT / "evidence/goal53/runtime/goal53-portfolio-overview-capture-20261129.json"
+    output = ROOT / "evidence/goal53/runtime/goal53-portfolio-overview-v2-capture-20261129.json"
     output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(record, indent=2))
 
