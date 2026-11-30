@@ -1,0 +1,74 @@
+{
+  "goal": "53",
+  "candidate": "automatic_lod_for_static_tevy_depot_train",
+  "status": "REJECTED_REVERTED",
+  "source_commit": "ec5fa1d6ef5afb7b0459b6f306b0caea89664a70",
+  "working_tree_build": true,
+  "source_change": {
+    "file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "sha256_during_experiment": "B341E8F7867B96A3ACE7C4EA288F348AD6757EBC67D4142419CE6BFDF4CE3164",
+    "change": "Removed SetForcedLodModel(3) from the static depot train. Compiled and packaged, then reverted after no visible Yard benefit and performance regression.",
+    "current_source_sha256": "E20C3DFD932F5E567F25D4C223340F6AAE6DE2DCD0045E96BC8C8C7F9ABA4B9B",
+    "current_source_has_forced_lod2": true,
+    "simulator_authority_changed": false,
+    "airport_operational_geometry_changed": false,
+    "camera_presets_or_thresholds_changed": false
+  },
+  "package_index": "evidence/goal53/runtime/goal53-auto-lod-yard-detail-final-full-capture-index-20261129.json",
+  "package_build_log": "evidence/goal53/runtime/goal53-auto-lod-yard-detail-final-package-20261129.log",
+  "package_binary_sha256": "B89F18FF0CF66154BB0AC8731A87AEE6FFB180F9E212383F4CF6F5DF57C2E02C",
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 22.5,
+    "reference_fps_max": 62.6,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      31.8,
+      32.4,
+      37.3,
+      39.0
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "comparison": {
+    "control_index": "evidence/goal53/runtime/goal53-auto-lod-yard-detail-full-capture-index-20261129.json",
+    "control_source_has_forced_lod2": true,
+    "control_fixed_fps_min_max": [
+      48.2,
+      59.9
+    ],
+    "control_warmed_overview_fps": [
+      52.4,
+      55.3,
+      55.3,
+      52.7
+    ],
+    "yard_control_image": "evidence/goal53/after/goal53-auto-lod-yard-detail-20261129-gse-focused.png",
+    "yard_candidate_image": "evidence/goal53/after/goal53-auto-lod-yard-detail-final-20261129-gse-focused.png",
+    "mean_absolute_rgb_delta": [
+      0.362,
+      0.381,
+      0.431
+    ],
+    "interpretation": "No material visual change; image delta is negligible."
+  },
+  "visual_review": {
+    "airport_wide_composition": "FAIL",
+    "production_gse": "FAIL",
+    "aircraft_portfolio": "FAIL",
+    "three_view_portfolio": "FAIL"
+  },
+  "regressions": {
+    "release_ctest": "232/232 carried forward from preceding simulator/safety regression; presentation-only experiment",
+    "zero_spend": true,
+    "KAUO": "DATA_BLOCKED"
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}
