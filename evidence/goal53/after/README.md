@@ -2,6 +2,10 @@
 
 `../runtime/goal53-auto-lod-yard-detail-full-capture-index-20261129.json` is the forced-LOD2 control package: fixed-view FPS 48.2–59.9 and warmed Overview 52.4–55.3. The actual automatic-LOD experiment is `../runtime/goal53-auto-lod-yard-detail-final-full-capture-index-20261129.json`: fixed-view FPS 22.5–62.6 and warmed Overview 31.8–39.0, failing both unchanged 45 FPS gates. Neither Yard image shows a material detail improvement. The source change was reverted. See `../runtime/goal53-auto-lod-yard-detail-final-assessment-20261129.json`.
 
+# 2026-11-29 forced LOD1 experiment
+
+`../runtime/goal53-yard-lod1-full-capture-index-20261129.json` records a 12-view live-state packaged run with the static depot train forced to LOD1. Fixed FPS is 41.4–51.2 and warmed Overview 42.2–48.4, so both original performance gates fail. The supplementary Equipment Detail sample was 40.3 FPS and did not visibly improve the asset. The source was reverted to the LOD2 control. See `../runtime/goal53-yard-lod1-assessment-20261129.json`.
+
 # Current 2026-11-29 packaged verification
 
 `../runtime/goal53-current-full-suite-20261129-index.json` indexes the latest unchanged 12-view package run and warmed Overview. All views contain live simulator state at 1920×1200. Fixed FPS is 48.2–58.9, warmed Overview FPS is 53.7–57.7, and all sampled frames-over-500ms values are zero. Performance gates pass for this package/run. This does not pass Goal 53 overall: direct packaged review finds the airport composition sparse and close GSE/aircraft visibly stylized; the three-view portfolio gate remains failed. The visual assessment is retained at `../runtime/goal53-current-full-suite-20261129-assessment.json`.

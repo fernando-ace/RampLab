@@ -1,0 +1,71 @@
+{
+  "goal": "53",
+  "candidate": "forced_lod1_for_static_tevy_depot_train",
+  "status": "REJECTED_REVERTED",
+  "source_commit": "111c2c3430377a30e48551c6dc27c9182ce9b152",
+  "working_tree_build": true,
+  "source_change": {
+    "file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "sha256_during_experiment": "498A167D409CE334F9B78951EEACFF7D039739515FA81D2E40826CBED5F9E5F3",
+    "change": "Changed only the parked static Tevy display train from forced LOD2 (SetForcedLodModel(3)) to forced LOD1 (SetForcedLodModel(2)). Reverted after performance and visual review.",
+    "current_source_sha256": "E20C3DFD932F5E567F25D4C223340F6AAE6DE2DCD0045E96BC8C8C7F9ABA4B9B",
+    "simulator_authority_changed": false,
+    "airport_operational_geometry_changed": false,
+    "original_cameras_or_acceptance_thresholds_changed": false
+  },
+  "package_index": "evidence/goal53/runtime/goal53-yard-lod1-full-capture-index-20261129.json",
+  "package_build_log": "evidence/goal53/runtime/goal53-yard-lod1-package-20261129.log",
+  "package_binary_sha256": "B7F45B6EC609C6A4766505C12CB4DAB3AFC48E8F2A7B9A9B4EDE5E1F0D6CE45B",
+  "build": {
+    "cesium_enabled": true,
+    "result": "PASS",
+    "packaged_win64_development": true
+  },
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 41.4,
+    "reference_fps_max": 51.2,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      48.4,
+      42.2,
+      43.3,
+      44.6
+    ],
+    "warmed_overview_min_fps": 42.2,
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "supplemental_equipment_detail": {
+    "index": "evidence/goal53/runtime/goal53-yard-lod1-equipment-detail-index-20261129.json",
+    "image": "evidence/goal53/after/goal53-yard-lod1-equipment-detail-20261129-equipment-detail.png",
+    "fps_samples": [
+      40.3
+    ],
+    "frames_over_500ms": [
+      0
+    ],
+    "finding": "The capture has no visible detail gain for the static Tevy train; it mainly frames the project-owned tractor and belt loader with extensive empty pavement."
+  },
+  "visual_review": {
+    "airport_wide_composition": "FAIL",
+    "production_gse": "FAIL",
+    "aircraft_portfolio": "FAIL",
+    "three_view_portfolio": "FAIL",
+    "yard_detail": "No appreciable detail improvement at the unchanged Yard camera; equipment detail view is poorly composed and the static train is outside its useful close framing.",
+    "evidence_image": "evidence/goal53/after/goal53-yard-lod1-20261129-gse-focused.png"
+  },
+  "comparison_control": "evidence/goal53/runtime/goal53-auto-lod-yard-detail-full-capture-index-20261129.json",
+  "regressions": {
+    "release_ctest": "232/232 carried forward; no simulator/scenario/safety code changed",
+    "zero_spend": true,
+    "KAUO": "DATA_BLOCKED"
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}

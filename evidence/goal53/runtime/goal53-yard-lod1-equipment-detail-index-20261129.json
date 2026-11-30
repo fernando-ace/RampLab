@@ -1,0 +1,57 @@
+{
+  "source_commit": "111c2c3430377a30e48551c6dc27c9182ce9b152",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53-yard-lod1-20261129/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-yard-lod1-20261129/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366616064,
+      "sha256": "B7F45B6EC609C6A4766505C12CB4DAB3AFC48E8F2A7B9A9B4EDE5E1F0D6CE45B"
+    },
+    {
+      "path": "artifacts/goal53-yard-lod1-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "6C6731B684079BB42B3AEACCBD2EC51A6ED9B4753BD74AF6C678E3905D73F42F"
+    },
+    {
+      "path": "artifacts/goal53-yard-lod1-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 249014656,
+      "sha256": "55D18E8F01A709684A7DF477070DB86015B7268050F5EF22EF3C074AB4A0C4EF"
+    },
+    {
+      "path": "artifacts/goal53-yard-lod1-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 238305,
+      "sha256": "212CAC1A0D6CC7D75FCE8DC89FEE552608CE27F2941DA5EA53DCA54DFFA1DE10"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-yard-lod1-package-20261129.log",
+    "sha256": "7F6B9424D87CE3E9C9216D1ED006D46CDBD41D902E5CEA062124964EA0027C03"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "111c2c3430377a30e48551c6dc27c9182ce9b152",
+    "image": "evidence/goal53/after/goal53-yard-lod1-equipment-detail-20261129-equipment-detail.png",
+    "image_sha256": "7EB8383ACCFCA0A54B003C36297D5DE6E4FD80CA97415EFF9257FC1228DAF317",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-yard-lod1-equipment-detail-20261129-equipment-detail.log",
+    "runtime_log_sha256": "517F3E194C2DB4E0CBDD65DD32D383BFC0437B737F360C99EFB7DBA5B26AE180",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      40.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}
