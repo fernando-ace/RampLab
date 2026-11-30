@@ -1,0 +1,54 @@
+{
+  "source_commit": "f4c3984",
+  "capture_index": "evidence\\goal53\\runtime\\goal53-current-full-suite-20261129-index.json",
+  "runtime_binary_sha256": "24E234173D174B18E52978EA7AD927476D064A37BD31275287EBC7939AD45D04",
+  "visual_review": {
+    "airport_wide_composition": "FAIL",
+    "production_gse": "FAIL",
+    "aircraft_portfolio": "FAIL",
+    "three_view_portfolio": "FAIL",
+    "directly_reviewed_images": [
+      "evidence/goal53/after/goal53-current-full-suite-20261129-airport-overview.png",
+      "evidence/goal53/after/goal53-current-full-suite-20261129-gse-focused.png",
+      "evidence/goal53/after/goal53-current-full-suite-20261129-low-angle-aircraft.png",
+      "evidence/goal53/after/goal53-current-full-suite-20261129-cinematic-hero.png"
+    ],
+    "findings": [
+      "Overview remains dominated by expansive empty apron and sparse airport context.",
+      "Baggage equipment is readable and articulated but retains stylized model proportions/materials.",
+      "Aircraft and surrounding apron context do not meet production portfolio visual quality.",
+      "The required three portfolio-quality runtime views are not established."
+    ]
+  },
+  "performance": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 48.2,
+    "reference_fps_max": 58.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      53.7,
+      56.9,
+      57.1,
+      57.7
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "other_gates": {
+    "KAUO": "DATA_BLOCKED",
+    "simulator_authority": "unchanged; viewer transforms derive from simulator snapshots",
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "limitations": [
+    "GPU/CPU stat commands were issued but no verifiable Unreal profile artifact or on-screen stat output was captured.",
+    "Release CTest 232/232 is carried forward from the immediately preceding regression commit; no simulator/scenario/safety source changed in this continuation."
+  ]
+}

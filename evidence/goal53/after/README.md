@@ -1,3 +1,7 @@
+# Current 2026-11-29 packaged verification
+
+`../runtime/goal53-current-full-suite-20261129-index.json` indexes the latest unchanged 12-view package run and warmed Overview. All views contain live simulator state at 1920×1200. Fixed FPS is 48.2–58.9, warmed Overview FPS is 53.7–57.7, and all sampled frames-over-500ms values are zero. Performance gates pass for this package/run. This does not pass Goal 53 overall: direct packaged review finds the airport composition sparse and close GSE/aircraft visibly stylized; the three-view portfolio gate remains failed. The visual assessment is retained at `../runtime/goal53-current-full-suite-20261129-assessment.json`.
+
 # Goal 53 packaged-runtime captures
 
 Latest CC0 GSE iteration is `goal53-tevy-gse-full-capture-index-20261128.json` with supplemental `goal53-tevy-gse-detail-index-20261128.json`. The actual packaged Win64 runtime shows the Tevy baggage tractor and three matching carts in the Equipment Yard and Equipment Detail views; runtime logs confirm trailer articulation from simulator path history. This passes the asset integration subgate, not Goal 53 overall: the overview/apron are still sparse, other GSE and aircraft visual quality remain below the production bar, and the fixed-view FPS gate fails at 41.4–51.0. See `../runtime/goal53-tevy-gse-visual-assessment-20261128.json`.
