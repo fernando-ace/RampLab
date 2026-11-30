@@ -1,0 +1,44 @@
+{
+  "source_commit": "b2d1103",
+  "working_tree_changes": [
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/SRampLabControlPanel.cpp"
+  ],
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-portfolio-overview-20261129/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "capture": {
+    "id": "portfolio-overview",
+    "camera": "Portfolio Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "b2d1103",
+    "image": "evidence/goal53/after/goal53-portfolio-overview-20261129-portfolio-overview.png",
+    "image_sha256": "DF009657536B9BEF6F7C044D3AD019E6494F9CF3C032E80F2B193C214FB47D90",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-portfolio-overview-20261129-portfolio-overview.log",
+    "runtime_log_sha256": "7F598C805167917FCB2EEBFE8536BA1C47EDA6EF773EED30785C67E8C8907C4D",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      51.7,
+      51.0
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  },
+  "summary": {
+    "supplemental_view_only": true,
+    "original_reference_views_unchanged": true,
+    "resolution_1920x1200": true,
+    "live_simulator_state": true,
+    "sampled_fps": [
+      51.7,
+      51.0
+    ],
+    "all_samples_at_least_45_fps": true,
+    "zero_sampled_frames_over_500ms": true
+  }
+}

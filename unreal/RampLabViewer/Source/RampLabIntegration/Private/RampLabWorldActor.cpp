@@ -1672,6 +1672,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
+    } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
+        CameraFocus = ToWorld({-180.0, 250.0}, 420.0f); CameraDistance = 98000.0f;
+        CameraYaw = -36.0f; CameraPitch = -16.0f;
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {

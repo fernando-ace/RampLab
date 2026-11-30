@@ -153,6 +153,12 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     + SHorizontalBox::Slot().AutoWidth()
                     [ SNew(SButton).Text(FText::FromString(TEXT("Landside"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Landside"))) ]
                 ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().AutoWidth()
+                    [ SNew(SButton).Text(FText::FromString(TEXT("Portfolio Overview"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Portfolio Overview"))) ]
+                ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
                 [ SNew(STextBlock).Text(FText::FromString(TEXT("F3  ·  Presentation / Debug"))).ColorAndOpacity(FLinearColor(0.68f, 0.75f, 0.78f)) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)

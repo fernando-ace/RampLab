@@ -3542,3 +3542,21 @@ The targeted FPS samples were 45.5, 44.4 and 40.4 in Taxi, 41.5 in Overview, and
 | Goal 53 complete / human asset action required | NO / NO | Acceptance gate remains unmet; autonomous work continues |
 
 Machine-readable assessment: `evidence/goal53/runtime/goal53-amvlab-a320-doubled-livery-assessment-20261129.json`.
+
+### Continuation — supplemental oblique portfolio camera — 2026-11-29
+
+The fixed Overview captures at the protected original angle show airport-wide layout but flatten the terminal and hangars. I added a separate `Portfolio Overview` preset and control-panel button, retaining the original Overview and every required capture preset. The supplementary camera uses the same synthetic airport and live simulator snapshot; it adds no entities or operational decisions. Editor build and the Cesium-enabled Win64 Development package succeeded. The package captured the new preset at 1920×1200 with live state. Direct inspection shows a more legible oblique relationship between terminal, hangars, apron and runway, but the apron still occupies a broad sparse area and the distant trees remain visibly stylized. This is a presentation composition improvement only; it does not pass the original airport-wide visual gate.
+
+The supplemental capture logged two FPS samples, 51.7 and 51.0, with zero sampled frames over 500 ms. Those samples are evidence for this single optional view, not a replacement for the warmed Overview or original fixed-view requirements. The new preset does not change simulator authority, geometry, camera thresholds, the existing capture suite, Cesium behavior, or KAUO's `DATA_BLOCKED` status; spend remains $0.
+
+| Goal 53 gate | Result | Evidence |
+|---|---|---|
+| Editor target and Cesium-enabled packaged Game | PASS | `goal53-portfolio-overview-editor-build-20261129.log`; `goal53-portfolio-overview-package-20261129.log` |
+| Supplemental camera, live packaged runtime, 1920×1200 | PASS as presentation subgate | `goal53-portfolio-overview-capture-20261129.json`; packaged PNG and runtime log |
+| Original camera views and fixed capture manifest | PRESERVED | Separate preset; standard capture script/manifest unchanged |
+| Optional-view FPS samples; frames >500 ms | 51.7, 51.0; zero | Two samples from optional view only; original thresholds unchanged |
+| Airport-wide production visual gate, apron density, three portfolio views | FAIL | Direct supplemental Overview inspection; broad sparsely dressed pavement and stylized distant trees remain |
+| Simulator authority, safety, Cesium, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | Viewer camera only; $0 |
+| Goal 53 complete / human asset action required | NO / NO | Visual acceptance remains unmet; asset-first work continues |
+
+The capture is supplementary and does not alter the required fixed-view report: `evidence/goal53/runtime/goal53-portfolio-overview-capture-20261129.json`.
