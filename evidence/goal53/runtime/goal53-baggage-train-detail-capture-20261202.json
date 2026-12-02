@@ -1,0 +1,57 @@
+{
+  "source_commit": "f18e84728521b226c0f8c2431549be08448b2d25",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366616064,
+      "sha256": "551D821139E7973B15CD505F3D8CAAC68B78C455B734D8051DE97885E2A22BEC"
+    },
+    {
+      "path": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "6C6731B684079BB42B3AEACCBD2EC51A6ED9B4753BD74AF6C678E3905D73F42F"
+    },
+    {
+      "path": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 249014656,
+      "sha256": "55D18E8F01A709684A7DF477070DB86015B7268050F5EF22EF3C074AB4A0C4EF"
+    },
+    {
+      "path": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 238305,
+      "sha256": "212CAC1A0D6CC7D75FCE8DC89FEE552608CE27F2941DA5EA53DCA54DFFA1DE10"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-baggage-train-detail-package-20261129.log",
+    "sha256": "B822C3CE225C7CCA15C92ABE44251BEF9568693AA56C5434173690134D5BA2F1"
+  },
+  "supplemental_view": {
+    "id": "baggage-train-detail",
+    "camera": "Baggage Train Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "f18e84728521b226c0f8c2431549be08448b2d25",
+    "image": "evidence/goal53/after/goal53-baggage-train-detail-20261202-baggage-train-detail.png",
+    "image_sha256": "1E9E30A0FECF94CA2AC6EA56F47948724CAB4692F70B802CBC8C6FFCFF73F930",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-baggage-train-detail-20261202-baggage-train-detail.log",
+    "runtime_log_sha256": "C76671D8C3D457490D9485B9B71F85D391A1FE7766C70CC06B17027CA37B497C",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      47.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

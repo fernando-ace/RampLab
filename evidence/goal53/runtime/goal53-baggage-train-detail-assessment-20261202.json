@@ -1,0 +1,41 @@
+{
+  "goal": "53",
+  "candidate": "supplemental_side_on_baggage_train_detail_camera",
+  "status": "PACKAGED_SUPPLEMENTAL_VIEW_CAPTURED",
+  "source_commit": "f18e84728521b226c0f8c2431549be08448b2d25",
+  "working_tree_build": true,
+  "source_change": {
+    "file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+    "change": "Added a separate Baggage Train Detail preset framing the existing static airport GSE row. No existing camera preset or capture view was changed.",
+    "simulator_authority_changed": false,
+    "airport_operational_geometry_changed": false,
+    "original_cameras_or_acceptance_thresholds_changed": false
+  },
+  "package_index": "evidence/goal53/runtime/goal53-baggage-train-detail-capture-20261202.json",
+  "package_build_log": "evidence/goal53/runtime/goal53-baggage-train-detail-package-20261129.log",
+  "package_sha256": "551D821139E7973B15CD505F3D8CAAC68B78C455B734D8051DE97885E2A22BEC",
+  "capture": {
+    "image": "evidence/goal53/after/goal53-baggage-train-detail-20261202-baggage-train-detail.png",
+    "resolution": "1920x1200",
+    "simulation_state_captured": true,
+    "fps_samples": [
+      47.3
+    ],
+    "frames_over_500ms": [
+      0
+    ]
+  },
+  "visual_review": {
+    "equipment_legibility": "PASS as a supplemental side view of the staged tractor, baggage carts and belt loader",
+    "production_quality": "FAIL: assets remain stylized, large empty apron and simplified grass/horizon remain visible",
+    "airport_wide_visual_gate": "NOT ASSESSED BY THIS SUPPLEMENTAL CAPTURE",
+    "original_12_view_suite": "UNCHANGED; this single view does not replace or pass it"
+  },
+  "regressions": {
+    "release_ctest": "232/232 carried forward; no simulator/scenario/safety source changed",
+    "zero_spend": true,
+    "KAUO": "DATA_BLOCKED"
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}

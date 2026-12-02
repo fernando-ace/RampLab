@@ -1714,6 +1714,26 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         }
         CameraDistance = 1450.0f; CameraYaw = 141.0f; CameraPitch = -25.0f;
         CameraComponent->SetFieldOfView(40.0f);
+    } else if (bDemoAirport && Preset == TEXT("Baggage Train Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MinY = Area->footprint.front().y_m;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                }
+                // Frame the existing static baggage train from its long side,
+                // keeping the tractor and all three coupled carts in view.
+                // This is a supplemental camera and does not create or move
+                // an operational simulator entity.
+                CameraFocus = ToWorld({MinX + 8.0, MinY + 14.0}, 140.0f);
+            }
+        }
+        CameraDistance = 1900.0f; CameraYaw = 180.0f; CameraPitch = -10.0f;
+        CameraComponent->SetFieldOfView(40.0f);
     } else if (bDemoAirport && Preset == TEXT("Belt Loader Detail")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
