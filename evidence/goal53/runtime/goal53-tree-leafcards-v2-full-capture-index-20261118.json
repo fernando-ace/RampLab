@@ -1,0 +1,330 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-tree-leafcards-v2-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tree-leafcards-v2-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366535680,
+      "sha256": "31295A0E13356DED27FCABBC8A3802ADE864BB38E6C2D7916211B7856BC8D36B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tree-leafcards-v2-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "612597F11D06B2BA11C33AFA796A907CA6A68D845C5C948FEA8EE4372D7B1A36"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tree-leafcards-v2-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 190206272,
+      "sha256": "478F5DA541D4EF2E568FAB3177AAAB6511C4B640609434F9501C3F6A6720C35B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-tree-leafcards-v2-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 181609,
+      "sha256": "6C575EDA963EEDE3A75857C7E4518381E9EA590002C4BB3B2C2E88DB04D0B55E"
+    }
+  ],
+  "build_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-package-20261118.log",
+  "build_log_sha256": "20318D2A6190BE43D469F7DA32C1F33834E9055026EB2F6E7322DE1FCEE6308E",
+  "import_log": "evidence/goal53/runtime/goal53-leafcard-tree-import-v2-20261118.log",
+  "import_log_sha256": "D5F5FD3E8E85B4C69BDDE63DF4B53DB6FD0C908619B7FC74BE06B853E493ADF1",
+  "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+  "working_tree_note": "Built on source commit 33ac759; this package includes the tree generator/LOD/import/runtime edits documented in this record and the worktree state at packaging time. Existing unrelated worktree changes were preserved and are not part of the scoped Goal 53 commit.",
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "reference_fps_min": 33.9,
+    "reference_fps_max": 55.8,
+    "all_reference_samples_at_least_45_fps": false,
+    "warmed_overview_fps_samples": [
+      56.6,
+      57.2,
+      57.8,
+      58.1
+    ],
+    "warmed_overview_min_fps": 56.6,
+    "warmed_overview_requirement_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_acceptance": "FAIL: Direct review of packaged Overview, Active Service, Runway Environment, and GSE Focused views found dotted far-tree crowns, large empty/disconnected apron and terrain, and stylized aircraft/GSE; original airport-wide and three-view portfolio gates remain unmet.",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-airport-overview.png",
+      "image_sha256": "5C4E69CD3A4CA2792DCC030289B25787945105D32D38B5C5C2FB4A037B00E777",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-airport-overview.log",
+      "runtime_log_sha256": "9356134F7115A3A7291390C2B3B4E0B9BE2A905F23251CD81277F92CFF97C075",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        33.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-apron-operation.png",
+      "image_sha256": "282623E1DDBEEC43F9A720FACA76D40600F6F08E020328790ABEA116B6184060",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-apron-operation.log",
+      "runtime_log_sha256": "B4309F69B6ADCEEFB7ECEBFBDDAFBA0DB1E6923B08E6000904B7C1AAF3DE0897",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-active-aircraft-service.png",
+      "image_sha256": "03C1ED2E22B343C883E2ACE454E2980322A68B73759EB8860007C4146BE92603",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "FF04776D3D9FC3CA01F0C204AE03028AD588F656ADD31AB7C5A02FF54E455F8F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-taxi-operation.png",
+      "image_sha256": "1A1CCA4A224B8F1F1E58369677A9A9D7352DC16ED0547D712CDAFD5745920421",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-taxi-operation.log",
+      "runtime_log_sha256": "8B8BA138A61744AEA813718F0398AD19CCE34C7F331F2913730E8C130E92CED9",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.6,
+        49.0,
+        49.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-runway-environment.png",
+      "image_sha256": "74AFA97E04F7EC666E560541E1DEE9A3FDD59A80B2DC61F31B20EC10E0744FDC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-runway-environment.log",
+      "runtime_log_sha256": "D66A75263C61C8FB9962FA546D4C7473F501F0B8714F5711CE6D1D3D4A389337",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.0,
+        47.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-low-angle-aircraft.png",
+      "image_sha256": "7C183A80E3A66022EBA9BAB9AD2FF4D869C09BCED11EC270B22A7C932D6B0CE5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "B8082E514E68E85262FDCFDFF7824FE1B3FFFF7BC307F5040B01B193D4FFEEA5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-gse-focused.png",
+      "image_sha256": "484CC7A576429B9870E36162AF7D555ED3DFC49F12679A339BCED1920B479510",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-gse-focused.log",
+      "runtime_log_sha256": "2130316006475D52916C1080BB319A44E2DD973AF2A8A38036A892E1AAF9155F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "3C0EE042177C35227BA35A55AA113A6D51882428E9EFEF015A06E8F03CDBDCF1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "108D232C1989BCCFE6F6572D8FC4CF827D9D86300A33772246AC9A6E76FDE1ED",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "6BCF6217F1671D31757023CEFABC486C33D65561B0474BB802C56743642B519E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "7815B4DEC3C8D88B5AA068538500C5F359D2B8F4563E162F25FB39B9EAFA1F76",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-cinematic-hero.png",
+      "image_sha256": "DB1621D605A0B6318A1D42845D32E773631C9AE49737F5D0431CDACDD8628200",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "D67E0D884068C41E0FE11DAF6EC1D9E22B26041B4DF53BA74EFD8187D5E1D3AD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-debug-mode-proof.png",
+      "image_sha256": "64D51DE7A6740F98EE36DFE4CC5AA43F4825411B23F8ED0712156B4DB2590184",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "261A8FF1B67C66E2DD0F47A4994222584102DEE3CC99F00752FC0420229CE596",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+      "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-presentation-mode-proof.png",
+      "image_sha256": "EC16DCEBF9A644533FEA2915E06926CB6DA2ABB9940BB37A680F6C66A0BD6CF8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "1D7AB62496727A2C27A1CC93D726DAC779AB0916013272CC02AEC0A67BA4A46B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_30_second_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "33ac75956136c95069c6717c69824543870e4cad",
+    "image": "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-warmed30-airport-overview.png",
+    "image_sha256": "5B3C2F7151132B8167E0AE26D5E1F932D6B9387BFD8F8384355286852A175B59",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tree-leafcards-v2-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "DB3C4F21A96F8976C3B6F20219284DF09F855F8D993349BEA7A1E74783AF768B",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      56.6,
+      57.2,
+      57.8,
+      58.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "direct_visual_review": {
+    "status": "FAIL",
+    "reviewed_images": [
+      "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-airport-overview.png",
+      "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-runway-environment.png",
+      "evidence/goal53/after/goal53-tree-leafcards-v2-20261118-gse-focused.png"
+    ],
+    "findings": [
+      "Airport overview remains dominated by large empty terrain and a disconnected pale apron.",
+      "Far LOD trees read as thin, dotted crowns.",
+      "Aircraft and GSE remain below the production visual bar."
+    ],
+    "import_warning": "Static-mesh import still reports degenerate tangent bases and nearly zero normals."
+  }
+}

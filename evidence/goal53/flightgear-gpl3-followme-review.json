@@ -1,0 +1,42 @@
+{
+  "asset": "FlightGear GroundServices follow-me van",
+  "source_repository": "https://github.com/thomass171/GroundServices",
+  "source_revision": "3c217f2d163e2921a999dbc5a6f8e2d2984690f7",
+  "source_path": "Models/GroundServices/Followme/followme.ac and referenced image files",
+  "license": "GNU GPL version 3; the full repository license is retained beside the source",
+  "access": "Public raw GitHub downloads; no account, marketplace, purchase, or terms flow",
+  "upstream_credits": "CREDITS thanks all FlightGear project contributors but does not identify the follow-me model author individually",
+  "disposition": "REJECTED_FOR_GOAL53_INTEGRATION",
+  "assessment": "Native AC3D import confirms two separate source Cone meshes about 7.2 m across. Hiding those and replacing the black/yellow checker texture in the review yields a recognizable white utility minivan, but it has no authored airside livery and does not meet the production close-view bar. The simulator has no follow-me service class, so adding it as operational GSE or static service-vehicle dressing would violate the brief. It was not integrated.",
+  "native_importer": {
+    "repository": "https://github.com/NikolaiVChr/Blender-AC3D",
+    "branch": "4.3",
+    "revision": "cf7fc194c547bc96486dc1c5147371e642143037",
+    "license": "GNU GPL version 2 or later",
+    "runtime": "Blender 5.2.3; importer ran from ignored Intermediate files without modifying the Blender user installation",
+    "visible_van_geometry": {"triangles": 7808, "dimensions_m": [3.796, 1.894, 1.957]},
+    "source_cone_meshes": [
+      {"name": "Cone", "dimensions_m": [7.239, 5.517, 2.423]},
+      {"name": "Cone-texture", "dimensions_m": [7.276, 5.536, 2.447]}
+    ]
+  },
+  "review_adjustments_only": [
+    "Hide Cone and Cone-texture meshes",
+    "Replace the followmeoutside checker image connection with neutral gray for a legibility check"
+  ],
+  "initial_converter_preview": "evidence/goal53/asset-research-review/flightgear-gpl3-followme-review.png",
+  "review_image": "evidence/goal53/asset-research-review/flightgear-gpl3-followme-native-review.png",
+  "review_image_sha256": "5B0508FF6694902D4EFB82803E943A6787B6CAD7A4FCCF58D3A643E1DFBED852",
+  "source_file_hashes": {
+    "CREDITS": "9466545ADA89C18D26FA98B78BB03197353808E8DCC61CBBD244B0D8D8B0AFE9",
+    "followme.ac": "224BB80F04C94C12353AB8E412C8F5A0AC68A598102AAF4FEDB3292C27BDCBC1",
+    "followmeinterior.png": "CF623E277AEBC0929D4C4845EBF345972319A82267D22A1A377C9AB3DC9247CD",
+    "followmeoutside.png": "244E6AE63779BDBFB0F8B68893E78DC72A79382FBB6FB74C35BF90E6B1D23882",
+    "followmewheel.png": "8633BA751D7137487661E9B7A2F07173599E0DD2BC7F15857270694D3E028F5E",
+    "LICENSE": "589ED823E9A84C56FEB95AC58E7CF384626B9CBF4FDA2A907BC36E103DE1BAD2",
+    "Messages/blanco.png": "4A87F4FC885CD9AB4249E4946F30E81F926497F0597BBD0AC12A743632514F2F"
+  },
+  "review_tool": "Blender 5.2.3 and public FlightGear Blender-AC3D importer; review-only gray material and hidden oversized source meshes are documented above",
+  "review_script": "tools/goal53/review_flightgear_followme_native.py",
+  "importer_download": "https://github.com/NikolaiVChr/Blender-AC3D/tree/cf7fc194c547bc96486dc1c5147371e642143037/io_scene_ac3d"
+}

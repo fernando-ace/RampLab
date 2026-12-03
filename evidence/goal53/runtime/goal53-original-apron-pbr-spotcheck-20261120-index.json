@@ -1,0 +1,58 @@
+{
+  "source_commit": "47a026edf7228eb25841ecaa5df2af492e02de72",
+  "working_tree_build": true,
+  "runtime": "Fresh packaged Win64 Development game",
+  "package": "artifacts/goal53/original-apron-pbr-20261120/Windows/RampLabViewer.exe",
+  "build_log": "evidence/goal53/runtime/goal53-original-apron-pbr-package-20261120.log",
+  "material_change": "The apron uses the project-authored seamless concrete albedo, CC0 normal/roughness detail, and macro variation. All PBR channels sample shared world XY coordinates; the apron projection is 0.0012 UV per cm (about 8.3 m per texture repeat).",
+  "simulator_authority_changed": false,
+  "safety_checks_changed": false,
+  "airport_geometry_changed": false,
+  "camera_preset_definitions_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "47a026edf7228eb25841ecaa5df2af492e02de72",
+      "image": "evidence/goal53/after/goal53-original-apron-pbr-spotcheck-20261120-airport-overview.png",
+      "image_sha256": "BDED3FFC669496083163E3991B12A8DF616E56F5B22B8A4AE887DA8483D54C39",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-apron-pbr-spotcheck-20261120-airport-overview.log",
+      "runtime_log_sha256": "3A4597EE14968255D183F078E00CB570D5296407955F98F1B4D01C03937BE322",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.9,
+        54.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "47a026edf7228eb25841ecaa5df2af492e02de72",
+      "image": "evidence/goal53/after/goal53-original-apron-pbr-spotcheck-20261120-apron-operation.png",
+      "image_sha256": "A933CB422248AA32E424E48AC8738034152DAE8E56275B166BD899FA7CA6CBD8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-apron-pbr-spotcheck-20261120-apron-operation.log",
+      "runtime_log_sha256": "858181224D9BE2C3E35ACC34B249240C654FFEC331E4A958CB2FA8B328C995FF",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

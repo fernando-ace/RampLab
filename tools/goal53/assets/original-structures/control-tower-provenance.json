@@ -1,0 +1,36 @@
+{
+  "name": "RampLab Synthetic Airport Control Tower",
+  "generator": "tools/goal53/generate_original_control_tower.py",
+  "license": "Original project-authored geometry and materials; no third-party assets or marks",
+  "units": "metres in Blender; centimetres in FBX export",
+  "nominal_dimensions_m": [
+    9.0,
+    8.2,
+    26.8
+  ],
+  "mesh_objects_joined": 199,
+  "triangle_count": 40172,
+  "material_slots": [
+    "Tower | precast edge",
+    "Tower | coated structural steel",
+    "Tower | mineral concrete",
+    "Tower | weathered roof membrane",
+    "Tower | blue-gray laminated glazing",
+    "Tower | aviation white marking",
+    "Tower | obstruction beacon"
+  ],
+  "fbx": "tools/goal53/assets/original-structures/SM_RampLabControlTower.fbx",
+  "fbx_sha256": "F5DBF1D3A8BD708F126F465BBBC301A588782D43DE57707E7193BEDB5A8771C2",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabControlTower",
+    "source_fbx_sha256": "F5DBF1D3A8BD708F126F465BBBC301A588782D43DE57707E7193BEDB5A8771C2",
+    "imported_static_mesh": true,
+    "lod_count": 1,
+    "bounds_extent_cm": [
+      450.0000305175781,
+      425.0000305175781,
+      1341.2498779296875
+    ],
+    "collision": "disabled; decorative viewer-only scenery"
+  }
+}

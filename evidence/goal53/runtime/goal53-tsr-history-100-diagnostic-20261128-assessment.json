@@ -1,0 +1,24 @@
+{
+  "goal": 53,
+  "purpose": "Packaged runtime diagnostic for Unreal TSR history resolution",
+  "acceptance_capture": false,
+  "package": "artifacts/goal53-tevy-wheel-batched-20261128/Windows/RampLabViewer.exe",
+  "source_commit": "16f1d2db3f089d5857b2d98d04ed2caa30eb5266",
+  "output_resolution": "1920x1200",
+  "command_line_override": "r.TSR.History.ScreenPercentage 100",
+  "runtime_log_confirms_override": true,
+  "project_configuration_changed": false,
+  "samples_fps": [29.1, 30.1, 30.8],
+  "frames_over_500ms": 0,
+  "visual_review": {
+    "material_difference_vs_baseline": false,
+    "airport_overview_density": "FAIL",
+    "goal53_visual_acceptance": "FAIL"
+  },
+  "interpretation": "This single diagnostic run does not prove a controlled performance regression or improvement. It shows no measured FPS recovery from the TSR history override. The override is not adopted as a project configuration change.",
+  "screenshot": "evidence/goal53/after/goal53-tsr-history-100-diagnostic-20261128-airport-overview.png",
+  "runtime_log": "evidence/goal53/runtime/goal53-tsr-history-100-diagnostic-20261128-airport-overview.log",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "completion_eligible": false
+}

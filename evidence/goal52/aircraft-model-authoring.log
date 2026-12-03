@@ -1,0 +1,10 @@
+C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\tools\goal52\create_regional_jet.py:181: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+00:15.391  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Saved\Goal52\RegionalJetPreview.png'
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal52-production-quality-airport-visuals\\RampLab\\tools\\goal52\\assets\\SM_GenericRegionalJet.fbx'
+export finished in 0.0121 sec.
+GOAL52_AIRCRAFT_EXPORT C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\tools\goal52\assets\SM_GenericRegionalJet.fbx vertices 6418 faces 5832
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender qui

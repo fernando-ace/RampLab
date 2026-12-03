@@ -1,0 +1,34 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fence-lift086-saved-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "playback_speed": 1,
+  "camera": "Follow Vehicle",
+  "image": "evidence/goal53/after/goal53-service-follow-1x-20261117.png",
+  "image_sha256": "F0BA0ADDEEF4AAE545911A9A56A03CB0ED766E2F87380F671A375108BA2594B3",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-service-follow-1x-20261117.log",
+  "runtime_log_sha256": "1B340685819720A77A6F022C400057E7CC427C1FCB12C183E8A97FEF1DDABD6E",
+  "live_simulator_state": "Goal 52 screenshot state: simulation_seconds=73 aircraft=[AX101:3@G1,AR401:0@G4,AR502:0@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+  "fps_samples": [
+    46.1,
+    47.3,
+    47.2,
+    47.9,
+    47.6,
+    47.6,
+    47.8,
+    47.7
+  ],
+  "sampled_frames_over_500ms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "capture_note": "Supplementary same-camera service view at 1x playback; does not replace the unchanged 12-view acceptance suite."
+}

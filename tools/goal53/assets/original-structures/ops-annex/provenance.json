@@ -1,0 +1,91 @@
+{
+  "asset": "SM_RampLabAirsideOpsAnnex",
+  "generator": "tools/goal53/generate_original_ops_annex.py",
+  "source_file": "SM_RampLabAirsideOpsAnnex.fbx",
+  "source_bytes": 3228556,
+  "source_sha256": "cbc703e86fdd9191074c2edffcb7f32356310e6d62f90dffde3def6bbf3ea57f",
+  "generator_sha256": "bcab8037434dc7040442617a697c430e1bdc2d6607bb9dacd628df71a6a86a2e",
+  "blender_version": "5.2.3 LTS",
+  "units": "metres; +X long axis, +Y apron/service facade, +Z up",
+  "license": "Original RampLab project-authored geometry and material definitions; no third-party geometry, textures, logos, or copied drawings.",
+  "references": [
+    {
+      "source": "https://www.tld-group.com/products/baggage-tractors/jet-16/",
+      "use": "Industrial airport-vehicle/service-bay context; no branding, image, or geometry copied."
+    },
+    {
+      "source": "https://www.mulag.de/en/ground-support-equipment/products/towing-tractors/comet-4d/",
+      "use": "Published airport workshop/product support context; no branding, image, or geometry copied."
+    }
+  ],
+  "dimensions_m": [
+    74.6,
+    35.29,
+    17.77
+  ],
+  "mesh_vertices": 36716,
+  "mesh_polygons": 36528,
+  "material_slots": [
+    "Ops Annex | sealed cast concrete plinth",
+    "Ops Annex | blue-grey insulated standing seam",
+    "Ops Annex | zinc-grey secondary panels",
+    "Ops Annex | structural graphite steel",
+    "Ops Annex | insulated sectional service doors",
+    "Ops Annex | anodized aluminium trim",
+    "Ops Annex | neutral low-e glazing",
+    "Ops Annex | safety amber equipment paint",
+    "Ops Annex | pre-weathered zinc roof",
+    "Ops Annex | exterior LED diffuser"
+  ],
+  "preview": "ops-annex-preview.png",
+  "lod_pipeline": {
+    "generator": "tools/goal53/prepare_original_ops_annex_lods.py",
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "file": "tools/goal53/assets/original-structures/ops-annex/lods/SM_RampLabAirsideOpsAnnex.fbx",
+    "bytes": 6212668,
+    "sha256": "c44c350134a7e7a8d743e753f3e1182304bfe92af8a8f5c871ffcc94f3ef8ca8",
+    "lods": [
+      {
+        "lod": 0,
+        "polygons": 36528,
+        "vertices": 36716
+      },
+      {
+        "lod": 1,
+        "target_polygon_ratio": 0.44,
+        "polygons": 18151,
+        "vertices": 17036
+      },
+      {
+        "lod": 2,
+        "target_polygon_ratio": 0.18,
+        "polygons": 8208,
+        "vertices": 7808
+      }
+    ]
+  },
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabAirsideOpsAnnex",
+    "source": "tools/goal53/assets/original-structures/ops-annex/lods/SM_RampLabAirsideOpsAnnex.fbx",
+    "source_sha256": "c44c350134a7e7a8d743e753f3e1182304bfe92af8a8f5c871ffcc94f3ef8ca8",
+    "lod_count": 3,
+    "material_slots": [
+      "Ops_Annex___sealed_cast_concrete_plinth",
+      "Ops_Annex___blue-grey_insulated_standing_seam",
+      "Ops_Annex___zinc-grey_secondary_panels",
+      "Ops_Annex___structural_graphite_steel",
+      "Ops_Annex___insulated_sectional_service_doors",
+      "Ops_Annex___anodized_aluminium_trim",
+      "Ops_Annex___neutral_low-e_glazing",
+      "Ops_Annex___safety_amber_equipment_paint",
+      "Ops_Annex___pre-weathered_zinc_roof",
+      "Ops_Annex___exterior_LED_diffuser"
+    ],
+    "bounds_extent_cm": [
+      3730.0,
+      1764.4999389648438,
+      888.5001842034981
+    ],
+    "collision": "disabled on runtime component"
+  }
+}

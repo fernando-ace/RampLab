@@ -1,0 +1,37 @@
+{
+  "generator": "tools/goal53/update_original_gse_enamel_materials.py",
+  "finish": "painted steel enamel as a dielectric coating",
+  "materials": [
+    {
+      "asset": "/Game/Goal53/GSE/PBR/MI_gse_safety_amber_enamel",
+      "metallic": 0.03,
+      "roughness": 0.42,
+      "roughness_parameter": 0.4883720930232558
+    },
+    {
+      "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels",
+      "metallic": 0.03,
+      "roughness": 0.48,
+      "roughness_parameter": 0.5581395348837209
+    },
+    {
+      "asset": "/Game/Goal53/GSE/PBR/MI_gse_airline_services_blue_enamel",
+      "metallic": 0.04,
+      "roughness": 0.42,
+      "roughness_parameter": 0.4883720930232558
+    },
+    {
+      "asset": "/Game/Goal53/GSE/PBR/MI_gse_aviation_white_enamel",
+      "metallic": 0.03,
+      "roughness": 0.4,
+      "roughness_parameter": 0.4651162790697675
+    },
+    {
+      "asset": "/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel",
+      "metallic": 0.04,
+      "roughness": 0.42,
+      "roughness_parameter": 0.4883720930232558
+    }
+  ],
+  "scope": "five original GSE enamel material instances only"
+}

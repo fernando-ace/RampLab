@@ -1,0 +1,61 @@
+{
+  "source_commit": "21a0cdbc17ed08f9643aa36592b4eef70ca811b6",
+  "working_tree_build": false,
+  "change": "Final clean-checkout validation of the committed CC0 static Tevy baggage train display, with the static instance forced to source LOD2.",
+  "asset": {
+    "license": "CC0 1.0 Universal as stated by publisher",
+    "unreal_asset": "/Game/Goal53/GSE/SM_TevyStaticBaggageTrain",
+    "lod_triangles": [
+      66398,
+      18310,
+      10176
+    ],
+    "material_slots": 9,
+    "static_scenery_only": true,
+    "active_train_snapshot_driven": true
+  },
+  "builds": {
+    "editor": "PASS",
+    "game": "PASS",
+    "package": "artifacts/goal53-tevy-static-train-final-20261128/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-tevy-static-train-final-20261128-package-20261128.log",
+    "cesium_for_unreal": "2.29.1 project-local and enabled"
+  },
+  "runtime": {
+    "capture_index": "evidence/goal53/runtime/goal53-tevy-static-train-final-20261128-full-capture-index-20261128.json",
+    "views_required": 12,
+    "views_captured": 12,
+    "all_1920x1200": true,
+    "all_include_simulation_state": true,
+    "fixed_fps_min": 39.1,
+    "fixed_fps_max": 47.0,
+    "fixed_view_gate": "FAIL (<45 FPS samples in multiple views)",
+    "warmed_overview_fps": [
+      44.8,
+      47.7,
+      48.4,
+      48.8
+    ],
+    "warmed_overview_gate": "FAIL (44.8 FPS sample below 45)",
+    "frames_over_500ms": "zero"
+  },
+  "visual_review": {
+    "airport_overview": "FAIL: broad sparse apron and turf dominate",
+    "gse": "FAIL: equipment yard remains stylized; no production-level uplift",
+    "three_portfolio_ready_views": "FAIL",
+    "overall_goal53_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_scenario_safety_sources_changed": false,
+    "release_ctest": "232/232 carried forward from prior viewer-only milestone; not rerun for this static presentation asset"
+  },
+  "authority_and_constraints": {
+    "snapshot_transforms_authoritative": true,
+    "viewer_added_operational_decisions": false,
+    "original_cameras_and_thresholds_changed": false,
+    "cesium_human_action_required": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "overall_goal53": "INCOMPLETE: production GSE quality, airport composition, three portfolio views, and both fixed-view and warmed FPS gates remain open."
+}

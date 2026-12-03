@@ -1,0 +1,30 @@
+{
+  "asset": "FlightGear GroundServices Volvo airport fuel truck",
+  "source_repository": "https://github.com/thomass171/GroundServices",
+  "source_revision": "3c217f2d163e2921a999dbc5a6f8e2d2984690f7",
+  "source_path": "Models/GroundServices/FuelTruck/",
+  "license": "GNU GPL version 3; full repository license and upstream CREDITS retained beside the source asset",
+  "attribution": "Upstream CREDITS: Gabriel (and maybe other) for the Volvo fuel truck.",
+  "source_files": {
+    "Fuel_Truck_Short_VolvoFM.ac": "A360098B6DA8818F8D54689A3DD6E52202AC5D2E4F7CB036ED757E0FEF537B2A",
+    "Fuel_Truck_Short_VolvoFM.png": "D99DC8E9228D383CF339B71180AFEC56FA8CDBAF944B6ED8E4001809E59A08A2",
+    "Fuel_Truck_Short_VolvoFM_cargo.png": "98CC397CA76487E9E8A5F8511ECC97F586364013720BCD1FB0B5A13ECAC60AB2",
+    "Fuel_Truck_Short_VolvoFM.xml": "35E1469BA39742A8568AAB1D615C79DDA0893917F8BBABF702D334DA5C24C0AC",
+    "LICENSE": "53927BD0B739D38C87A0A82236FD9B070C2DFFF11C0C119BE50372005D5047AD",
+    "CREDITS": "709B86DB7D6BE11219F230820AA9AF62DA9E863325AAA10457C01AC10F5B7C91"
+  },
+  "conversion": {
+    "tool": "Blender 5.2.3",
+    "converter": "tools/goal53/convert_ac3d_candidate.py",
+    "texture_handling": "Preserves per-object AC3D texture assignments for both supplied texture atlases",
+    "orientation": "AC3D Y-up source converted to the UE-compatible Z-up FBX orientation",
+    "static_mesh_triangles": 3955,
+    "unreal_dimensions_m": [8.128, 10.156, 3.388],
+    "unreal_asset": "/Game/Goal53/GSE/SM_GPL3VolvoFuelTruck",
+    "material_slots": 2,
+    "runtime_role": "Mesh only for simulator-authored Fueling vehicles; static geometry and presentation materials do not author service state or transforms",
+    "review_image": "evidence/goal53/asset-research-review/flightgear-groundservices-candidates.png",
+    "review_image_sha256": "BCA17742EAB95AF0E76B96C3150B99328A405F356B892CB74A48BBFB1AF8172F",
+    "unreal_import_log": "evidence/goal53/import-flightgear-gpl3-volvo-fuel-truck.log"
+  }
+}

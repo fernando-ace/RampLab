@@ -1,0 +1,53 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "change": {
+    "source_script": "tools/goal53/create_demo_terrain_fields_v5.py",
+    "material_source": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV4",
+    "material": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV5",
+    "noise_scales_original": [0.00008, 0.0003],
+    "noise_wavelengths_original_m": [125.0, 33.3],
+    "noise_scales_v5": [0.000015, 0.00006],
+    "noise_wavelengths_v5_m": [666.7, 166.7],
+    "texture_samples_added": 0,
+    "inherited_cc0_pbr_inputs": "Poly Haven Sparse Grass base-color, normal and roughness from V4",
+    "v3_v4_modified": false
+  },
+  "runtime": "Cesium-enabled packaged Win64 Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-terrain-fields-v5-full-capture-index-20261127.json",
+  "reference_views": 12,
+  "all_reference_views_1920x1200": true,
+  "all_reference_views_have_simulation_state": true,
+  "performance": {
+    "reference_fps_min": 45.1,
+    "reference_fps_max": 54.0,
+    "reference_gate_passed": true,
+    "warmed_overview_fps": [51.2, 54.0, 54.7, 55.3],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "simulation_regression": {
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure -j 1",
+    "result": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/runtime/goal53-terrain-fields-v5-ctest-20261127.log"
+  },
+  "visual_assessment": {
+    "terrain_field_variation": "MODEST_IMPROVEMENT",
+    "airport_wide_composition": "FAIL; apron remains sparse and dominates the Overview",
+    "production_gse": "FAIL; fixed Equipment Yard remains stylized",
+    "credible_close_aircraft": "FAIL; close systems and undercarriage remain incomplete",
+    "three_view_portfolio": "FAIL",
+    "apron_grid_subgate": "PASS"
+  },
+  "simulator_authority_changed": false,
+  "safety_validation_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_cameras_or_acceptance_thresholds_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_enabled": true,
+  "zero_spend": true,
+  "account_interaction": false,
+  "goal53_disposition": "ACTIVE_INCOMPLETE"
+}

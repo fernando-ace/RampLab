@@ -1,0 +1,180 @@
+{
+  "generator": "tools/goal53/generate_original_gse.py",
+  "generator_sha256": "22fac9e2f5e4cebd9ea3305dbfe68e060febee98a82ece869773d19f48388d11",
+  "blender_version": "5.2.3 LTS",
+  "asset_rights": "Original RampLab project-authored geometry and material definitions. No external models, textures, brand marks, or copied drawings.",
+  "reference_use": "Non-redistributed visual and dimensional references informed proportions only.",
+  "references": [
+    {
+      "title": "Airport Passenger Terminal Planning and Design, ACRP Report 25, Vol. 1",
+      "url": "https://crp.trb.org/acrpwebresource2/wp-content/themes/acrp-child/documents/005/original/acrp_rpt_025v1.pdf",
+      "use": "Published baggage tug and cart scale ranges."
+    },
+    {
+      "title": "SPS BW-06 baggage cart data sheet",
+      "url": "https://sps.aero/wp-content/uploads/2025/10/BW-06_DataSheet_SPS_2025_GSE_11.pdf",
+      "use": "Cart/trailer proportions, tow-bar and conspicuity details."
+    },
+    {
+      "title": "SPS BW-05 baggage cargo cart data sheet",
+      "url": "https://sps.aero/wp-content/uploads/2025/10/BW-05_DataSheet_SPS_2025_GSE_12.pdf",
+      "use": "Road-going cart envelope, tow-bar, four-wheel layout, and side-canvas reference."
+    },
+    {
+      "title": "TLD JET-16 baggage tractor",
+      "url": "https://www.tld-group.com/products/baggage-tractors/jet-16/",
+      "use": "Official product photographs and broad tractor form/proportion cues; no visual material copied."
+    },
+    {
+      "title": "TLD JST Series airport cargo and baggage tractor brochure",
+      "url": "https://sbiaa.org/wp-content/uploads/2025/07/2024-05-22-Packet.pdf",
+      "use": "Published 2.985 x 1.44 x 1.60 m open-cab envelope and general mechanical proportions; geometry is independently authored."
+    },
+    {
+      "title": "MULAG Comet 4 D towing tractor product overview",
+      "url": "https://www.mulag.de/fileadmin/content/media/01_flughafenfahrzeuge/produkte/mulag_gbf_product_overview_dok0219_447en.pdf",
+      "use": "Official closed-cab baggage tractor reference and approximate 3.13 x 1.65 x 2.29 m envelope; no image, geometry, brand, or trade dress copied."
+    },
+    {
+      "title": "TUG Endurance baggage tractor sell sheet",
+      "url": "https://textrongse.txtsv.com/sites/default/files/_images/content/GSE_TUG_Endurance_Sell_Sheet.pdf",
+      "use": "Open-cab with hip-guard configuration as a precedent for the exposed operator station; no image, geometry, brand, or trade dress copied."
+    },
+    {
+      "title": "AES-GSE TLD NBL belt loader",
+      "url": "https://www.aes-gse.com/our-services/gse-fleet/nbl-11/",
+      "use": "Belt-loader equipment configuration and safety details."
+    },
+    {
+      "title": "Aircraft refueller equipment layouts and 10,000-gallon tanker reference",
+      "url": "https://www.aviationpros.com/ground-support-worldwide/gse/fueling-equipment-accessories/article/21162381/a-customizable-fueling-experience",
+      "use": "Tank/chassis proportions, multiple axles, raised service deck, hose and refuelling-equipment placement. No model, image, brand, or trade dress copied."
+    }
+  ],
+  "assets": [
+    {
+      "asset": "SM_RampLabBaggageTractor",
+      "file": "SM_RampLabBaggageTractor.fbx",
+      "bytes": 5445004,
+      "sha256": "c17fe0965bb3c7cfe7e428a8e6499cb336548b5cf0dba836596c53f3b326a6ca",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up",
+      "configuration": "open-cab active baggage tractor",
+      "envelope_m": [
+        2.985,
+        1.44,
+        1.6
+      ],
+      "dimension_reference": "TLD JST Series published open-cab dimension drawing; envelope only"
+    },
+    {
+      "asset": "SM_RampLabBaggageTrailer",
+      "file": "SM_RampLabBaggageTrailer.fbx",
+      "bytes": 5179164,
+      "sha256": "f4a02c6f08a6a88b925f6fb7f7d248e8ae614f856e0d3d7f850453dfd0a51bf9",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabBaggageTractor_Variant1",
+      "file": "SM_RampLabBaggageTractor_Variant1.fbx",
+      "bytes": 5404108,
+      "sha256": "f7ab10c9fe395c1ead463c6a8f181300cb20d1dfa7a23fd4871d530f4b122dea",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up",
+      "configuration": "closed-cab static depot fleet tractor",
+      "envelope_m": [
+        3.131,
+        1.649,
+        2.292
+      ],
+      "dimension_reference": "MULAG Comet 4 D official approximate product dimensions; proportions only"
+    },
+    {
+      "asset": "SM_RampLabBaggageTractor_Variant2",
+      "file": "SM_RampLabBaggageTractor_Variant2.fbx",
+      "bytes": 5960828,
+      "sha256": "536ec51148cbb34ec62e9ac6748f3771114936d86ce3e64b190a56174083f833",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up",
+      "configuration": "closed-cab static depot fleet tractor",
+      "envelope_m": [
+        3.131,
+        1.649,
+        2.292
+      ],
+      "dimension_reference": "MULAG Comet 4 D official approximate product dimensions; proportions only"
+    },
+    {
+      "asset": "SM_RampLabBaggageTractor_Variant3",
+      "file": "SM_RampLabBaggageTractor_Variant3.fbx",
+      "bytes": 5752652,
+      "sha256": "ec86e9e5abf048593ede52ea14e5a2881c8437143609a898c5221db2a8d34fca",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up",
+      "configuration": "closed-cab static depot fleet tractor",
+      "envelope_m": [
+        3.131,
+        1.649,
+        2.292
+      ],
+      "dimension_reference": "MULAG Comet 4 D official approximate product dimensions; proportions only"
+    },
+    {
+      "asset": "SM_RampLabBaggageTrailer_Variant1",
+      "file": "SM_RampLabBaggageTrailer_Variant1.fbx",
+      "bytes": 5179116,
+      "sha256": "b9f44c19e624feff3f8a19dcc681d659626a7d68025f2fcc74a50d64bdbe5521",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabBaggageTrailer_Variant2",
+      "file": "SM_RampLabBaggageTrailer_Variant2.fbx",
+      "bytes": 5178860,
+      "sha256": "4cd0456c142f6db10a22f6f2bce747a84f3be0c2c2b0cd860b3c269ec09eb712",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabBaggageTrailer_Variant3",
+      "file": "SM_RampLabBaggageTrailer_Variant3.fbx",
+      "bytes": 5214172,
+      "sha256": "8dc84cd91da2fbfec10d63a458eeaaa21fe36125c812b62f3892813674b5e890",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabBeltLoader",
+      "file": "SM_RampLabBeltLoader.fbx",
+      "bytes": 5634908,
+      "sha256": "1d378a9315e9bcb89b9a71ad27d2c350c8a7ede373ea9675fabb50551f0574f9",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up",
+      "configuration": "original compact three-wheel electric belt loader with six-metre conveyor",
+      "envelope_m": [
+        7.752,
+        1.8275,
+        2.9386
+      ],
+      "working_sill_height_m": 2.68,
+      "dimension_reference": "TLD RBL public product page: three-wheel layout, six-metre boom, and up to 2.7 m doorsill; generic proportions only"
+    },
+    {
+      "asset": "SM_RampLabPushbackTractor",
+      "file": "SM_RampLabPushbackTractor.fbx",
+      "bytes": 5451788,
+      "sha256": "d6592aac163710ec072d8888e26829def2319b6746b5a0499709f0871cbcaee7",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    },
+    {
+      "asset": "SM_RampLabFuelServiceTruck",
+      "file": "SM_RampLabFuelServiceTruck.fbx",
+      "bytes": 6741724,
+      "sha256": "2b30ff3f147b63b9445ffaacbda012d7b6022fa5dd08589bfb8261c5d3571a4c",
+      "license": "Original project-owned geometry and materials; no third-party mesh or texture.",
+      "units": "metres; +X forward, +Z up"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ public class RampLabIntegration : ModuleRules
             "Core", "CoreUObject", "Engine", "CesiumRuntime", "InputCore", "Slate", "SlateCore",
             "Sockets", "Networking", "Json"
         });
+        PrivateDependencyModuleNames.Add("ProceduralMeshComponent");
 
         string RepositoryRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "..", ".."));
         string CoreBuild = Path.Combine(RepositoryRoot, "build-unreal-core-v143");
@@ -31,6 +32,9 @@ public class RampLabIntegration : ModuleRules
         RuntimeDependencies.Add(
             "$(TargetOutputDir)/Scenarios/baseline.yaml",
             Path.Combine(RepositoryRoot, "scenarios", "baseline.yaml"));
+        RuntimeDependencies.Add(
+            "$(TargetOutputDir)/Scenarios/ramplab_demo_airport.yaml",
+            Path.Combine(RepositoryRoot, "scenarios", "ramplab_demo_airport.yaml"));
         RuntimeDependencies.Add(
             "$(TargetOutputDir)/Scenarios/high_capacity.yaml",
             Path.Combine(RepositoryRoot, "scenarios", "high_capacity.yaml"));

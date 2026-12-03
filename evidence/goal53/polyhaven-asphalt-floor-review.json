@@ -1,0 +1,13 @@
+{
+  "name": "Asphalt Floor",
+  "creator": "Poly Haven",
+  "source": "https://polyhaven.com/a/asphalt_floor",
+  "license": "CC0 1.0",
+  "download_method": "direct public Poly Haven CDN, no account",
+  "resolution": "2K diffuse JPG",
+  "source_file": "tools/goal53/assets/pavement/asphalt_floor/asphalt_floor_diff_2k.jpg",
+  "bytes": 4789685,
+  "sha256": "BDBA2751C9E6EA3B9822438AD60B638F53BF1DE7743AC8F396C2D9F19E8B0916",
+  "assessment": "Reviewed as a pavement candidate. Its source shows coarse prominent aggregate; not integrated because the currently captured apron already reads too coarse and the material swap would not address the required GSE gap.",
+  "integrated": false
+}

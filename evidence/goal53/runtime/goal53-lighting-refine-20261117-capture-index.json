@@ -1,0 +1,83 @@
+{
+  "source_commit": "ee2d29a654b6e35d71a62ca11799b79c520b8c63",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_artifacts": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer/Content/Paks/global.ucas",
+      "sha256": "A5E558F01C7CE41E2886C88EEA3436305368282AC5FB0EECDB6A9EDB9C3EEB62"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer/Content/Paks/global.utoc",
+      "sha256": "DB6BA1CF052FFE116C1047F42FE1091A02A87B97505AFA15BCC13AFC93EE6643"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "sha256": "371CAFC495BDA9DFD79218A78FCE1330BA64609CD24685E5052F3BAC47B18B60"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "sha256": "9DB7841DFC7EE514F1B53B93DBA234896CABD03B5BC26943B8CE55DBFAA788CB"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-lighting-refine-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "sha256": "778D97A61363CA5CEC9F1C1B3523507D4C657DD1876B6F4BDFA1352AA14F1FAB"
+    }
+  ],
+  "build_logs": [
+    {
+      "path": "evidence/goal53/runtime/goal53-lighting-refine-editor-build.log",
+      "sha256": "672D0B3390AF1BEEB5E1F64808E2BCECD51CBED21DCC971F68C0B90DABBF11FC"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-lighting-refine-game-build.log",
+      "sha256": "5A1A9DE88792FD258C869EAC45AF33229FA2696DE1E04F264E52C0EE79F6851A"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-lighting-refine-package.log",
+      "sha256": "2F6887515C4E4271055A7CB222612A8BCCA97159B96C6FC5D36F89F4A9B9F0A1"
+    }
+  ],
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ee2d29a654b6e35d71a62ca11799b79c520b8c63",
+      "image": "evidence/goal53/after/goal53-lighting-refine-20261117-airport-overview.png",
+      "image_sha256": "145B17E0800764A287FB2C43EF8FCD1E24E57F80948AC98BC692A0E5434094AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-lighting-refine-20261117-airport-overview.log",
+      "runtime_log_sha256": "1264D159D2E1F5156966ADD7E9D94631B8782DEE2060C7EDBB04CA318AEE83FB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ee2d29a654b6e35d71a62ca11799b79c520b8c63",
+      "image": "evidence/goal53/after/goal53-lighting-refine-20261117-gse-focused.png",
+      "image_sha256": "48B08B60593B2489C71974E5B0CC1E8536EA8742EF93CCAEA74F32595607FBE9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-lighting-refine-20261117-gse-focused.log",
+      "runtime_log_sha256": "11F12E0B23A6C7DE0EE214E9D1EA1CF3A28C24DDF4F16141F7E26B90E844ACCF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "scope": "Targeted overview and GSE lighting spotcheck; full Goal 53 camera suite not reevaluated."
+}

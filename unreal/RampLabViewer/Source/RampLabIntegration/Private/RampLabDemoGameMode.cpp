@@ -2,17 +2,21 @@
 
 #include "RampLabSimulationSubsystem.h"
 #include "RampLabAirportEnvironment.h"
+#include "RampLabIntegration.h"
 #include "RampLabWorldActor.h"
 
 #include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Engine/GameInstance.h"
+#include "Engine/ExponentialHeightFog.h"
 #include "Engine/World.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
+#include "HAL/IConsoleManager.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
@@ -31,19 +35,47 @@ void ARampLabDemoGameMode::BeginPlay()
     auto* Viewer = GetWorld()->SpawnActor<ARampLabWorldActor>();
     GetWorld()->SpawnActor<ARampLabAirportEnvironment>();
     GetWorld()->SpawnActor<ASkyAtmosphere>();
-    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-55.0f, -35.0f, 0.0f))) {
+    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-52.0f, -35.0f, 0.0f))) {
         auto* SunComponent = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
         SunComponent->SetMobility(EComponentMobility::Movable);
         SunComponent->SetIntensity(3.0f);
+        SunComponent->SetLightColor(FLinearColor(1.0f, 0.94f, 0.84f));
         SunComponent->SetCastShadows(true);
         SunComponent->SetAtmosphereSunLight(true);
     }
     if (auto* Sky = GetWorld()->SpawnActor<ASkyLight>()) {
-        Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
-        Sky->GetLightComponent()->SetIntensity(1.1f);
-        Sky->GetLightComponent()->SetRealTimeCapture(true);
+        auto* SkyComponent = Sky->GetLightComponent();
+        SkyComponent->SetMobility(EComponentMobility::Movable);
+        // Raise broad ambient fill so open-cab GSE, aircraft gear and building
+        // elevations remain legible beneath the fixed daylight sun direction.
+        SkyComponent->SetIntensity(2.4f);
+        // Demo Airport has a fixed sun and no dynamic weather or time of day.
+        // Capture the authored sky once rather than rendering a real-time
+        // cubemap update every frame on the integrated-GPU target.
+        SkyComponent->SetRealTimeCapture(false);
+        SkyComponent->RecaptureSky();
+        UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport sky capture: realtime=false captured_once=true"));
     }
     if (auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>()) {
+        if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
+            && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
+            // Keep the synthetic airport at native output resolution. The previous
+            // 60% internal scale blurred vehicle, aircraft, and pavement details;
+            // current TAA GPU cost allows the fixed 1920x1200 views to render natively.
+            if (auto* ScreenPercentage = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) {
+                ScreenPercentage->Set(100.0f, ECVF_SetByCode);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=100 output_resolution_preserved=true"));
+            }
+            if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
+                auto* Fog = Haze->GetComponent();
+                Fog->SetFogDensity(0.001f);
+                Fog->SetFogHeightFalloff(0.2f);
+                Fog->SetFogInscatteringColor(FLinearColor(0.74f, 0.81f, 0.9f));
+                Fog->SetFogMaxOpacity(0.18f);
+                Fog->SetStartDistance(60000.0f);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport distance haze enabled: density=0.001 start=600m max_opacity=0.18"));
+            }
+        }
         if (FParse::Param(FCommandLine::Get(), TEXT("RampLabHideControlPanel")))
             Subsystem->InitializeViewer();
         else

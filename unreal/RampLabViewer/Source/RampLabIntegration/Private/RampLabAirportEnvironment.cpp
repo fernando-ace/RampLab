@@ -10,12 +10,17 @@
 #include "CesiumIonServer.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
+#include "ProceduralMeshComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
+#include "GeomTools.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "TimerManager.h"
@@ -32,10 +37,31 @@
 #include "UObject/ConstructorHelpers.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace {
 
 struct FCesiumTokenResolution { FString Token; FString Source; };
+
+double DemoAirportTerrainHeightMeters(double X, double Y)
+{
+    const double SideDistance = std::max(std::abs(X) - 900.0, 0.0);
+    const double EndDistance = std::max(std::abs(Y) - 1600.0, 0.0);
+    const double LandscapeDistance = std::hypot(SideDistance, EndDistance);
+    const double ReliefT = FMath::Clamp(LandscapeDistance / 2600.0, 0.0, 1.0);
+    const double Relief = ReliefT * ReliefT * (3.0 - 2.0 * ReliefT);
+    const double Broad = std::sin(X * 0.00024 + 1.1 * std::cos(Y * 0.00016))
+        * std::cos(Y * 0.00021 + 0.7 * std::sin(X * 0.00012));
+    const double Secondary = std::sin((X + Y * 0.58) * 0.00068 + 0.6)
+        * std::cos((Y - X * 0.34) * 0.00058);
+    const double Fine = std::sin((X - Y * 0.31) * 0.00135 + 0.8)
+        * std::cos((Y + X * 0.27) * 0.0011);
+    const double Elevation = std::max(5.0, 82.0 + Broad * 50.0 + Secondary * 20.0 + Fine * 8.0);
+    const double EdgeX = 1.0 - FMath::Clamp((std::abs(X) / 30000.0 - 0.82) / 0.18, 0.0, 1.0);
+    const double EdgeY = 1.0 - FMath::Clamp((std::abs(Y) / 25000.0 - 0.82) / 0.18, 0.0, 1.0);
+    const auto SmoothEdge = [](double Value) { return Value * Value * (3.0 - 2.0 * Value); };
+    return Relief * Elevation * SmoothEdge(EdgeX) * SmoothEdge(EdgeY);
+}
 
 FString ReadTokenFromFile(const FString& Path)
 {
@@ -114,11 +140,186 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
 {
     PrimaryActorTick.bCanEverTick = false;
     SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("AirportEnvironmentRoot"));
+    SceneRoot->SetMobility(EComponentMobility::Static);
     RootComponent = SceneRoot;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     CubeMesh = Cube.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cylinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    CylinderMesh = Cylinder.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
+    ConeMesh = Cone.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    SphereMesh = Sphere.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> PolyHavenTree(
+        TEXT("/Game/Goal53/Environment/SM_PolyHavenTreeSmall02Impostor.SM_PolyHavenTreeSmall02Impostor"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTreeLod(
+        TEXT("/Game/RampLab/Environment/SM_BroadleafTreeLOD.SM_BroadleafTreeLOD"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
+        TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
+    BroadleafTreeMesh = PolyHavenTree.Succeeded() ? PolyHavenTree.Object
+        : (BroadleafTreeLod.Succeeded() ? BroadleafTreeLod.Object : BroadleafTree.Object);
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyA(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_A.MI_PolyHavenTreeCanopy_A"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyB(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_B.MI_PolyHavenTreeCanopy_B"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyC(
+        TEXT("/Game/Goal53/Environment/MI_PolyHavenTreeCanopy_C.MI_PolyHavenTreeCanopy_C"));
+    if (TreeCanopyA.Succeeded() && TreeCanopyB.Succeeded() && TreeCanopyC.Succeeded()) {
+        BroadleafTreeMaterials = {TreeCanopyA.Object, TreeCanopyB.Object, TreeCanopyC.Object};
+    }
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> DemoTerrain(
+        TEXT("/Game/RampLab/Environment/SM_DemoAirportTerrain.SM_DemoAirportTerrain"));
+    DemoAirportTerrainMesh = DemoTerrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Hangar(
+        TEXT("/Game/Goal53/Environment/SM_CC0AircraftHangar.SM_CC0AircraftHangar"));
+    Cc0AircraftHangarMesh = Cc0Hangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
+        TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
+    OriginalMaintenanceHangarMesh = OriginalHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalOpsAnnex(
+        TEXT("/Game/Goal53/Environment/SM_RampLabAirsideOpsAnnex.SM_RampLabAirsideOpsAnnex"));
+    OriginalAirsideOpsAnnexMesh = OriginalOpsAnnex.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalCargoHangar(
+        TEXT("/Game/Goal53/Environment/SM_RampLabCargoHangar.SM_RampLabCargoHangar"));
+    OriginalCargoHangarMesh = OriginalCargoHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayTurboprop(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner.SM_CC0RegionalTurbopropAirliner"));
+    StaticDisplayTurbopropMesh = StaticDisplayTurboprop.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayRegionalJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalJetAirliner.SM_CC0RegionalJetAirliner"));
+    StaticDisplayRegionalJetMesh = StaticDisplayRegionalJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> StaticDisplayBusinessJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0MidsizeBusinessJet.SM_CC0MidsizeBusinessJet"));
+    StaticDisplayBusinessJetMesh = StaticDisplayBusinessJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> GseDepotCanopy(
+        TEXT("/Game/Goal53/Environment/SM_RampLabGseDepotCanopy.SM_RampLabGseDepotCanopy"));
+    GseDepotCanopyMesh = GseDepotCanopy.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalTerminal(
+        TEXT("/Game/Goal53/Environment/SM_RampLabFboTerminal.SM_RampLabFboTerminal"));
+    OriginalFboTerminalMesh = OriginalTerminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarSilver(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarSilver.SM_RampLabParkedCarSilver"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBlue(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarBlue.SM_RampLabParkedCarBlue"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBurgundy(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarBurgundy.SM_RampLabParkedCarBurgundy"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarGraphite(
+        TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarGraphite.SM_RampLabParkedCarGraphite"));
+    TerminalParkedCarMeshes = {ParkedCarSilver.Object, ParkedCarBlue.Object,
+        ParkedCarBurgundy.Object, ParkedCarGraphite.Object};
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Terminal(
+        TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminal.SM_CC0AirportTerminal"));
+    Cc0AirportTerminalMesh = Cc0Terminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0TerminalNoBridges(
+        TEXT("/Game/Goal53/Environment/SM_CC0AirportTerminalNoBridges.SM_CC0AirportTerminalNoBridges"));
+    Cc0AirportTerminalNoBridgesMesh = Cc0TerminalNoBridges.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Fence(
+        TEXT("/Game/Goal53/Environment/SM_CC0FenceBay.SM_CC0FenceBay"));
+    Cc0FenceBayMesh = Cc0Fence.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0PolyHavenFencePanel(
+        TEXT("/Game/Goal53/Environment/SM_CC0PolyHavenFencePanel.SM_CC0PolyHavenFencePanel"));
+    Cc0PolyHavenFencePanelMesh = Cc0PolyHavenFencePanel.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0Gpu(
+        TEXT("/Game/Goal53/GSE/SM_CC0GroundPowerUnit.SM_CC0GroundPowerUnit"));
+    Cc0GroundPowerUnitMesh = Cc0Gpu.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BaggageTug(
+        TEXT("/Game/Goal53/GSE/SM_CC0BaggageTug.SM_CC0BaggageTug"));
+    Cc0BaggageTugMesh = Cc0BaggageTug.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BaggageCart(
+        TEXT("/Game/Goal53/GSE/SM_CC0BaggageCart.SM_CC0BaggageCart"));
+    Cc0BaggageCartMesh = Cc0BaggageCart.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2GoldhofertPushback(
+        TEXT("/Game/Goal53/GSE/SM_GPL2GoldhofertPushback.SM_GPL2GoldhofertPushback"));
+    Gpl2GoldhofertPushbackMesh = Gpl2GoldhofertPushback.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2CateringTruck(
+        TEXT("/Game/Goal53/GSE/SM_GPL2CateringTruck.SM_GPL2CateringTruck"));
+    Gpl2CateringTruckMesh = Gpl2CateringTruck.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Gpl2BaggageCartTrain(
+        TEXT("/Game/Goal53/GSE/SM_GPL2BaggageCartTrain.SM_GPL2BaggageCartTrain"));
+    Gpl2BaggageCartTrainMesh = Gpl2BaggageCartTrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor.SM_RampLabBaggageTractor"));
+    RampLabBaggageTractorMesh = RampLabBaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyStaticBaggageTrain(
+        TEXT("/Game/Goal53/GSE/SM_TevyStaticBaggageTrain.SM_TevyStaticBaggageTrain"));
+    TevyStaticBaggageTrainMesh = TevyStaticBaggageTrain.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
+    RampLabBaggageTractorVariant1Mesh = RampLabBaggageTractorVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2.SM_RampLabBaggageTractor_Variant2"));
+    RampLabBaggageTractorVariant2Mesh = RampLabBaggageTractorVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTractorVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3.SM_RampLabBaggageTractor_Variant3"));
+    RampLabBaggageTractorVariant3Mesh = RampLabBaggageTractorVariant3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailer(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
+    RampLabBaggageTrailerMesh = RampLabBaggageTrailer.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1.SM_RampLabBaggageTrailer_Variant1"));
+    RampLabBaggageTrailerVariant1Mesh = RampLabBaggageTrailerVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2.SM_RampLabBaggageTrailer_Variant2"));
+    RampLabBaggageTrailerVariant2Mesh = RampLabBaggageTrailerVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBaggageTrailerVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.SM_RampLabBaggageTrailer_Variant3"));
+    RampLabBaggageTrailerVariant3Mesh = RampLabBaggageTrailerVariant3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabBeltLoader(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBeltLoader.SM_RampLabBeltLoader"));
+    RampLabBeltLoaderMesh = RampLabBeltLoader.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabPushbackTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabPushbackTractor.SM_RampLabPushbackTractor"));
+    RampLabPushbackTractorMesh = RampLabPushbackTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RampLabFuelServiceTruck(
+        TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
+    RampLabFuelServiceTruckMesh = RampLabFuelServiceTruck.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Cc0BulkFuel(
+        TEXT("/Game/Goal53/Environment/SM_CC0BulkFuelStore.SM_CC0BulkFuelStore"));
+    Cc0BulkFuelStoreMesh = Cc0BulkFuel.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ControlTower(
+        TEXT("/Game/Goal53/Environment/SM_RampLabControlTower.SM_RampLabControlTower"));
+    ControlTowerMesh = ControlTower.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ApronLightMast(
+        TEXT("/Game/Goal53/Environment/SM_RampLabApronLightMast.SM_RampLabApronLightMast"));
+    ApronLightMastMesh = ApronLightMast.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CcByWindsock(
+        TEXT("/Game/Goal53/Environment/SM_PolyforkWindsock.SM_PolyforkWindsock"));
+    CcByWindsockMesh = CcByWindsock.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> SurfaceMaterial(TEXT("/Game/RampLab/Materials/M_AirportSurfacePbr.M_AirportSurfacePbr"));
+    PavementMaterial = SurfaceMaterial.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ApronConcrete(
+        TEXT("/Game/Goal53/Materials/M_RampLabApronConcretePBR.M_RampLabApronConcretePBR"));
+    ApronConcreteMaterial = ApronConcrete.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AsphaltSurface(
+        TEXT("/Game/RampLab/Materials/M_AirportAsphaltColorProjected.M_AirportAsphaltColorProjected"));
+    AsphaltColorMaterial = AsphaltSurface.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV6.M_DemoAirportTerrainFieldsV6"));
+    DemoTerrainMaterial = TerrainSurface.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
+        TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
+    HangarFacadeMaterial = HangarFacade.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> FboFacadeConcrete(
+        TEXT("/Game/Goal53/Materials/FboFacade/M_RampLabFboFacadeConcrete.M_RampLabFboFacadeConcrete"));
+    FboFacadeConcreteMaterial = FboFacadeConcrete.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
+        TEXT("/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete/T_RampLabConcreteAlbedo.T_RampLabConcreteAlbedo"));
+    ConcreteTexture = Concrete.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
+        TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
+    AsphaltTexture = Asphalt.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> Grass(TEXT("/Game/RampLab/Textures/T_AirportGrass_Field.T_AirportGrass_Field"));
+    GrassTexture = Grass.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> SparseGrassDiffuse(
+        TEXT("/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_diff_2k.sparse_grass_diff_2k"));
+    SparseGrassDiffuseTexture = SparseGrassDiffuse.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> SparseGrassNormal(
+        TEXT("/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_nor_gl_2k.sparse_grass_nor_gl_2k"));
+    SparseGrassNormalTexture = SparseGrassNormal.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> SparseGrassRoughness(
+        TEXT("/Game/Goal53/Materials/Pavement/sparse_grass/sparse_grass_rough_2k.sparse_grass_rough_2k"));
+    SparseGrassRoughnessTexture = SparseGrassRoughness.Object;
 }
 
 void ARampLabAirportEnvironment::BeginPlay()
@@ -139,39 +340,58 @@ void ARampLabAirportEnvironment::BeginPlay()
     FString ScreenshotPath;
     FString ScreenshotCameraPreset = TEXT("KAUO Overview");
     double ScreenshotDelaySeconds = 35.0;
+    double ScreenshotSettleSeconds = 2.0;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), ScreenshotCameraPreset);
+    ScreenshotCameraPreset.ReplaceInline(TEXT("\""), TEXT(""));
     FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotDelaySeconds="), ScreenshotDelaySeconds);
     if (!FMath::IsFinite(ScreenshotDelaySeconds) || ScreenshotDelaySeconds < 0.0) {
         UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotDelaySeconds override: %.3f"), ScreenshotDelaySeconds);
         ScreenshotDelaySeconds = 35.0;
     }
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotSettleSeconds="), ScreenshotSettleSeconds);
+    if (!FMath::IsFinite(ScreenshotSettleSeconds) || ScreenshotSettleSeconds < 0.0) {
+        UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotSettleSeconds override: %.3f"), ScreenshotSettleSeconds);
+        ScreenshotSettleSeconds = 2.0;
+    }
     if (FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshot="), ScreenshotPath) && !ScreenshotPath.IsEmpty()) {
         const FString ScreenshotDirectory = FPaths::GetPath(ScreenshotPath);
         if (!ScreenshotDirectory.IsEmpty()) IFileManager::Get().MakeDirectory(*ScreenshotDirectory, true);
         FTimerHandle ScreenshotTimer;
-        GetWorld()->GetTimerManager().SetTimer(ScreenshotTimer, FTimerDelegate::CreateLambda([ScreenshotPath, ScreenshotCameraPreset]() {
+        GetWorld()->GetTimerManager().SetTimer(ScreenshotTimer, FTimerDelegate::CreateLambda([ScreenshotPath, ScreenshotCameraPreset, ScreenshotSettleSeconds]() {
             if (auto* World = GEngine == nullptr ? nullptr : GEngine->GetCurrentPlayWorld()) {
                 if (auto* GameInstance = World->GetGameInstance()) {
                     if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
                         Subsystem->SetCameraPreset(ScreenshotCameraPreset);
-                        if (const auto* Snapshot = Subsystem->GetSnapshot()) {
-                            FString AircraftStates;
-                            for (const auto& Aircraft : Snapshot->aircraft) {
-                                if (!AircraftStates.IsEmpty()) AircraftStates += TEXT(",");
-                                AircraftStates += FString::Printf(TEXT("%s:%d@G%u"),
-                                    UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), static_cast<int32>(Aircraft.state),
-                                    Aircraft.assigned_gate.value());
-                            }
-                            UE_LOG(LogRampLab, Display, TEXT("Goal 51 screenshot state: simulation_seconds=%lld aircraft=[%s]"),
-                                Subsystem->GetPlaybackTime().count(), *AircraftStates);
-                        }
                     }
                 }
                 FTimerHandle CaptureTimer;
                 World->GetTimerManager().SetTimer(CaptureTimer, FTimerDelegate::CreateLambda([ScreenshotPath]() {
+                    if (auto* CaptureWorld = GEngine == nullptr ? nullptr : GEngine->GetCurrentPlayWorld()) {
+                        if (auto* GameInstance = CaptureWorld->GetGameInstance()) {
+                            if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
+                                if (const auto* Snapshot = Subsystem->GetSnapshot()) {
+                                    FString AircraftStates;
+                                    for (const auto& Aircraft : Snapshot->aircraft) {
+                                        if (!AircraftStates.IsEmpty()) AircraftStates += TEXT(",");
+                                        AircraftStates += FString::Printf(TEXT("%s:%d@G%u"),
+                                            UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), static_cast<int32>(Aircraft.state),
+                                            Aircraft.assigned_gate.value());
+                                    }
+                                    FString VehicleStates;
+                                    for (const auto& Vehicle : Snapshot->vehicles) {
+                                        if (!VehicleStates.IsEmpty()) VehicleStates += TEXT(",");
+                                        VehicleStates += FString::Printf(TEXT("%u:%d"), Vehicle.id.value(), static_cast<int32>(Vehicle.state));
+                                    }
+                                    UE_LOG(LogRampLab, Display,
+                                        TEXT("Goal 52 screenshot state: simulation_seconds=%lld aircraft=[%s] vehicles=[%s]"),
+                                        Subsystem->GetPlaybackTime().count(), *AircraftStates, *VehicleStates);
+                                }
+                            }
+                        }
+                    }
                     FScreenshotRequest::RequestScreenshot(ScreenshotPath, false, false);
-                    UE_LOG(LogRampLab, Display, TEXT("Requested delayed KAUO validation screenshot: %s"), *ScreenshotPath);
-                }), 2.0f, false);
+                    UE_LOG(LogRampLab, Display, TEXT("Requested Goal 52 reference screenshot: %s"), *ScreenshotPath);
+                }), static_cast<float>(ScreenshotSettleSeconds), false);
             }
         }), static_cast<float>(ScreenshotDelaySeconds), false);
     }
@@ -258,13 +478,125 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // The basic-shape material is lit in linear space. Keep the base values
     // deliberately restrained so automatic exposure does not wash the overlay
     // out against darker aerial imagery.
-    auto* RunwayMaterial = CreateMaterial(FLinearColor(0.055f, 0.062f, 0.067f));
-    auto* Taxiway = CreateMaterial(FLinearColor(0.075f, 0.082f, 0.078f));
-    auto* Apron = CreateMaterial(FLinearColor(0.12f, 0.13f, 0.13f));
+    auto CreatePavementMaterial = [this](UTexture2D* Texture, FLinearColor Tint,
+        FLinearColor FallbackColor, float Roughness, float Brightness) -> UMaterialInstanceDynamic* {
+        const bool bUsesWorldProjectedColor = Texture == AsphaltTexture
+            && AsphaltColorMaterial != nullptr;
+        UMaterialInterface* ParentMaterial = Texture == ConcreteTexture && ApronConcreteMaterial != nullptr
+            ? ApronConcreteMaterial.Get()
+            : (bUsesWorldProjectedColor ? AsphaltColorMaterial.Get() : PavementMaterial.Get());
+        if (ParentMaterial == nullptr || Texture == nullptr) return CreateMaterial(FallbackColor);
+        auto* Material = UMaterialInstanceDynamic::Create(ParentMaterial, this);
+        Material->SetTextureParameterValue(TEXT("SurfaceTexture"), Texture);
+        Material->SetVectorParameterValue(TEXT("ColorTint"), Tint);
+        Material->SetScalarParameterValue(TEXT("SurfaceRoughness"), Roughness);
+        Material->SetScalarParameterValue(TEXT("SurfaceBrightness"), Brightness);
+        if (bUsesWorldProjectedColor) {
+            Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.28f);
+        } else if (Texture == ConcreteTexture) {
+            Material->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FallbackColor);
+            // Albedo now uses an independent 102.4 m world-projected UV scale,
+            // while normal and roughness retain their 8.33 m detail repeat.
+            // Keep enough albedo response for realistic concrete without
+            // reintroducing the former 2 m normal-map repeat in the apron.
+            Material->SetScalarParameterValue(TEXT("SurfaceAlbedoWorldUvPerCentimeter"), 1.0f / 102400.0f);
+            Material->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.42f);
+            Material->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.12f);
+            Material->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.12f);
+            Material->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.10f);
+            UE_LOG(LogRampLab, Display,
+                TEXT("GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=8.333 macro=1.10 geometry_unchanged=true"));
+        }
+        // Pavement color uses world projection so large footprints retain the
+        // texture's physical scale; tangent-space normal maps do not match these UVs.
+        // The synthetic concrete's tangent normal and roughness maps retain
+        // their authored 8.33 m physical scale. Concrete albedo is projected
+        // independently at 102.4 m to avoid repeating the full color pattern.
+        // Keep the concrete normal/roughness frequencies at their authored
+        // 8.33 m physical scale. A later generic 2.08 m projection override
+        // made the normal-map repeat resolve as a visible square lattice in
+        // the packaged apron views, despite the independent broad albedo UV.
+        const float WorldProjectionScale = Texture == ConcreteTexture ? 0.0012f : 0.0048f;
+        Material->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), WorldProjectionScale);
+        return Material;
+    };
+    auto* RunwayMaterial = CreatePavementMaterial(AsphaltTexture, FLinearColor(0.96f, 1.02f, 1.10f),
+        FLinearColor(0.055f, 0.063f, 0.071f), 0.92f, 1.0f);
+    auto* Taxiway = CreatePavementMaterial(AsphaltTexture, FLinearColor(1.72f, 1.82f, 1.66f),
+        FLinearColor(0.095f, 0.105f, 0.091f), 0.90f, 1.0f);
+    // The synthetic apron uses a complete project-authored seamless concrete
+    // albedo, normal, and roughness set with independent macro variation.
+    auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
+        FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
+    const FLinearColor TerrainFlatColors[] = {
+        FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
+        FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),
+        FLinearColor(0.121f, 0.155f, 0.058f), FLinearColor(0.128f, 0.161f, 0.063f),
+        FLinearColor(0.121f, 0.154f, 0.057f), FLinearColor(0.111f, 0.146f, 0.05f),
+    };
+    auto* Turf = DemoTerrainMaterial != nullptr
+        ? UMaterialInstanceDynamic::Create(DemoTerrainMaterial, this)
+        : CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
+            FLinearColor(0.105f, 0.19f, 0.095f), 0.98f, 1.0f);
+    if (Turf != nullptr) {
+        if (DemoTerrainMaterial != nullptr) {
+            Turf->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.34f);
+            Turf->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.82f);
+            Turf->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture != nullptr
+                ? GrassTexture : SparseGrassDiffuseTexture);
+            Turf->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 1.16f, 0.78f));
+            Turf->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.42f);
+            Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0005f);
+            if (SparseGrassNormalTexture != nullptr) {
+                Turf->SetTextureParameterValue(TEXT("SparseGrassNormal"), SparseGrassNormalTexture);
+            }
+            if (SparseGrassRoughnessTexture != nullptr) {
+                Turf->SetTextureParameterValue(TEXT("SparseGrassRoughness"), SparseGrassRoughnessTexture);
+            }
+        } else {
+            Turf->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
+            Turf->SetVectorParameterValue(TEXT("SurfaceFlatColor"), FLinearColor(0.095f, 0.135f, 0.043f));
+            Turf->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
+        }
+    }
+    UMaterialInstanceDynamic* TerrainBandMaterials[UE_ARRAY_COUNT(TerrainFlatColors)]{};
+    TerrainBandMaterials[0] = Turf;
+    for (int32 Band = 1; Band < UE_ARRAY_COUNT(TerrainBandMaterials); ++Band) {
+        auto* BandMaterial = DemoTerrainMaterial != nullptr
+            ? UMaterialInstanceDynamic::Create(DemoTerrainMaterial, this)
+            : CreatePavementMaterial(GrassTexture, FLinearColor(0.84f, 0.86f, 0.72f),
+                TerrainFlatColors[Band], 0.98f, 1.0f);
+        if (BandMaterial != nullptr) {
+            if (DemoTerrainMaterial != nullptr) {
+                const FLinearColor Color = TerrainFlatColors[Band];
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorLow"), Color * 0.34f);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldColorHigh"), Color * 1.82f);
+                BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), GrassTexture != nullptr
+                    ? GrassTexture : SparseGrassDiffuseTexture);
+                BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor(0.84f, 1.16f, 0.78f));
+                BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.42f);
+                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.0005f);
+                if (SparseGrassNormalTexture != nullptr) {
+                    BandMaterial->SetTextureParameterValue(TEXT("SparseGrassNormal"), SparseGrassNormalTexture);
+                }
+                if (SparseGrassRoughnessTexture != nullptr) {
+                    BandMaterial->SetTextureParameterValue(TEXT("SparseGrassRoughness"), SparseGrassRoughnessTexture);
+                }
+            } else {
+                BandMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.65f);
+                BandMaterial->SetVectorParameterValue(TEXT("SurfaceFlatColor"), TerrainFlatColors[Band]);
+                BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 0.00018f);
+            }
+        }
+        TerrainBandMaterials[Band] = BandMaterial;
+    }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
     auto* BuildingRoof = CreateMaterial(FLinearColor(0.19f, 0.22f, 0.23f));
+    auto* HangarFacade = HangarFacadeMaterial != nullptr
+        ? UMaterialInstanceDynamic::Create(HangarFacadeMaterial, this) : Building;
 
     if (const auto* GameInstance = GetWorld()->GetGameInstance()) {
         if (const auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
@@ -274,38 +606,154 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 const auto ToLocal = [](airside::Point2d Point, double Z = 0.0) {
                     return FVector(Point.x_m * 100.0, -Point.y_m * 100.0, Z);
                 };
-                auto AddLocalSegment = [this, &ToLocal](const FString& Name, airside::Point2d A, airside::Point2d B,
-                    double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0) {
+                const double OperationalLayerOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                TMap<UMaterialInstanceDynamic*, UInstancedStaticMeshComponent*> AirportSegmentBatches;
+                int32 AirportSegmentInstanceCount = 0;
+                auto AddLocalSegment = [this, &ToLocal, OperationalLayerOffsetCm, &AirportSegmentBatches,
+                    &AirportSegmentInstanceCount](const FString& Name, airside::Point2d A, airside::Point2d B,
+                    double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0,
+                    double ThicknessScale = 0.12) {
                     const FVector Start = ToLocal(A, HeightCm), End = ToLocal(B, HeightCm);
                     const FVector Delta = End - Start;
-                    AddBox(Name, (Start + End) * 0.5f, FVector(Delta.Size2D() / 100.0, WidthMeters, 0.12),
-                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), Material);
+                    if (Delta.Size2D() < 1.0 || WidthMeters <= 0.0 || Material == nullptr) {
+                        UE_LOG(LogRampLab, Warning, TEXT("Skipping invalid simulator-derived airport segment '%s'"), *Name);
+                        return;
+                    }
+                    auto** Batch = AirportSegmentBatches.Find(Material);
+                    if (Batch == nullptr) {
+                        const FName BatchName(*FString::Printf(TEXT("DemoAirportSegmentBatch_%d"), AirportSegmentBatches.Num()));
+                        auto* NewBatch = NewObject<UInstancedStaticMeshComponent>(this, BatchName);
+                        NewBatch->SetupAttachment(SceneRoot);
+                        NewBatch->SetStaticMesh(CubeMesh);
+                        NewBatch->SetMobility(EComponentMobility::Static);
+                        NewBatch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        // Painted lines and flush road patches do not need to cast shadows.
+                        NewBatch->SetCastShadow(false);
+                        NewBatch->SetMaterial(0, Material);
+                        NewBatch->RegisterComponent();
+                        StaticGeometry.Add(NewBatch);
+                        Batch = &AirportSegmentBatches.Add(Material, NewBatch);
+                    }
+                    const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X));
+                    const FVector Center = (Start + End) * 0.5f + FVector(0.0, 0.0, OperationalLayerOffsetCm);
+                    (*Batch)->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Center,
+                        FVector(Delta.Size2D() / 100.0, WidthMeters, ThicknessScale)));
+                    ++AirportSegmentInstanceCount;
                 };
                 auto AddFootprint = [this](const FString& Name, const std::vector<airside::Point2d>& Points,
                     UMaterialInstanceDynamic* Material, double ZCm = 12.0) -> FVector2D {
-                    if (Points.empty()) return FVector2D::ZeroVector;
+                    if (Points.size() < 3 || Material == nullptr) return FVector2D::ZeroVector;
                     double MinX = Points.front().x_m, MaxX = MinX, MinY = Points.front().y_m, MaxY = MinY;
+                    TArray<FVector2D> Polygon;
+                    Polygon.Reserve(static_cast<int32>(Points.size()));
                     for (const auto& Point : Points) {
                         MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
                         MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                        Polygon.Emplace(Point.x_m * 100.0, -Point.y_m * 100.0);
                     }
-                    const FVector Center((MinX + MaxX) * 50.0, -(MinY + MaxY) * 50.0, ZCm);
-                    AddBox(Name, Center, FVector(MaxX - MinX, MaxY - MinY, 0.24), 0.0f, Material);
+                    const FVector2D Center((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
+                    TArray<FVector2D> WoundPolygon;
+                    FGeomTools2D::CorrectPolygonWinding(WoundPolygon, Polygon, false);
+                    TArray<FVector2D> Triangulated;
+                    const bool bTriangulated = FGeomTools2D::TriangulatePoly(Triangulated, WoundPolygon);
+                    if (!bTriangulated || Triangulated.Num() < 3 || Triangulated.Num() % 3 != 0) {
+                        UE_LOG(LogRampLab, Warning, TEXT("Footprint triangulation failed: %s vertices=%d"), *Name, WoundPolygon.Num());
+                        return Center;
+                    }
+                    const double SurfaceZ = ZCm + FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                    TArray<FVector> Vertices;
+                    TArray<int32> Triangles;
+                    TArray<FVector> Normals;
+                    TArray<FVector2D> UVs;
+                    TArray<FLinearColor> Colors;
+                    for (const FVector2D& Point : Triangulated) {
+                        const int32 VertexIndex = Vertices.Num();
+                        Vertices.Emplace(Point.X, Point.Y, SurfaceZ);
+                        Triangles.Add(VertexIndex);
+                        Normals.Emplace(0.0, 0.0, 1.0);
+                        UVs.Emplace(Point.X * 0.0048, Point.Y * 0.0048);
+                        Colors.Emplace(FLinearColor::White);
+                    }
+                    for (int32 TriangleIndex = 0; TriangleIndex < Triangles.Num(); TriangleIndex += 3) {
+                        Swap(Triangles[TriangleIndex + 1], Triangles[TriangleIndex + 2]);
+                    }
+                    auto* Surface = NewObject<UProceduralMeshComponent>(this, *FString::Printf(TEXT("%s_Polygon"), *Name));
+                    Surface->SetupAttachment(SceneRoot);
+                    Surface->SetMobility(EComponentMobility::Static);
+                    Surface->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Surface->SetCastShadow(false);
+                    Surface->CreateMeshSection_LinearColor(0, Vertices, Triangles, Normals, UVs, Colors, {}, false);
+                    Surface->SetMaterial(0, Material);
+                    Surface->RegisterComponent();
+                    StaticGeometry.Add(Surface);
                     return FVector2D((MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5);
                 };
 
-                AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(2800, 1900, 2), 0,
-                    CreateMaterial(FLinearColor(0.105f, 0.19f, 0.095f)));
-                AddBox(TEXT("DemoAirport_SouthApronVerge"), FVector(0, 37000, -2), FVector(1200, 70, 0.5), 0,
-                    CreateMaterial(FLinearColor(0.20f, 0.28f, 0.14f)));
+                if (DemoAirportTerrainMesh != nullptr) {
+                    const auto Placement = FRampLabAirportPlacement::Load();
+                    auto* TerrainGround = NewObject<UStaticMeshComponent>(this, TEXT("DemoAirportRollingTerrain"));
+                    TerrainGround->SetupAttachment(SceneRoot);
+                    TerrainGround->SetStaticMesh(DemoAirportTerrainMesh);
+                    TerrainGround->SetMobility(EComponentMobility::Static);
+                    TerrainGround->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TerrainGround->SetCastShadow(false);
+                    TerrainGround->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 115.0));
+                    TerrainGround->SetWorldScale3D(FVector::OneVector);
+                    for (int32 Slot = 0; Slot < DemoAirportTerrainMesh->GetStaticMaterials().Num(); ++Slot) {
+                        TerrainGround->SetMaterial(Slot, TerrainBandMaterials[FMath::Clamp(
+                            Slot, 0, UE_ARRAY_COUNT(TerrainBandMaterials) - 1)]);
+                    }
+                    TerrainGround->RegisterComponent();
+                    StaticGeometry.Add(TerrainGround);
+                } else {
+                    AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0, Turf);
+                }
                 auto* ShoulderMaterial = CreateMaterial(FLinearColor(0.105f, 0.112f, 0.116f));
                 for (const auto& Runway : Design.runways) {
                     const FVector A = ToLocal(Runway.threshold_09), B = ToLocal(Runway.threshold_27);
                     const FVector Delta = B - A;
                     AddBox(FString(TEXT("DemoRunwayShoulders_")) + UTF8_TO_TCHAR(Runway.id.c_str()), (A + B) * 0.5f,
                         FVector(Delta.Size2D() / 100.0, Runway.width_m + 12.0, 0.36),
-                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial);
+                        FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial, false);
                 }
+                const auto ApronRegion = std::ranges::find_if(Design.regions,
+                    [](const airside::AirportSurfaceRegion& Region) {
+                        return Region.id == "APRON" && Region.kind == "apron";
+                    });
+                if (ApronLightMastMesh != nullptr && ApronRegion != Design.regions.end()
+                    && ApronRegion->footprint.size() >= 4) {
+                    double MinX = ApronRegion->footprint.front().x_m;
+                    double MaxX = MinX;
+                    double MinY = ApronRegion->footprint.front().y_m;
+                    double MaxY = MinY;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m);
+                        MaxX = FMath::Max(MaxX, Point.x_m);
+                        MinY = FMath::Min(MinY, Point.y_m);
+                        MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    const double InsetX = FMath::Min(35.0, (MaxX - MinX) * 0.08);
+                    const double InsetY = FMath::Min(12.0, (MaxY - MinY) * 0.1);
+                    const double MastGroundZ = -ApronLightMastMesh->GetBoundingBox().Min.Z + 2.0;
+                    // Keep the four apron floodlights on the perimeter while
+                    // shifting the two west-edge masts east. Their former
+                    // corners sat directly in the A1 service sightline.
+                    const airside::Point2d MastPositions[] = {
+                        {MinX + InsetX + 100.0, MinY + InsetY},
+                        {MinX + InsetX + 140.0, MaxY - InsetY},
+                        {MaxX - InsetX, MinY + InsetY},
+                        {MaxX - InsetX, MaxY - InsetY},
+                    };
+                    int32 MastIndex = 0;
+                    for (const auto& Position : MastPositions) {
+                        AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
+                            ApronLightMastMesh, ToLocal(Position, MastGroundZ), FVector::OneVector);
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_APRON_LIGHT_MASTS count=%d apron_bounds_m=(%.1f,%.1f)-(%.1f,%.1f) west_edge_shifts_m=100,140 collision=false"),
+                        MastIndex, MinX, MinY, MaxX, MaxY);
+                }
+
                 for (const auto& Region : Design.regions) {
                     UMaterialInstanceDynamic* Surface = Region.kind == "runway" ? RunwayMaterial
                         : Region.kind == "apron" ? Apron
@@ -328,9 +776,337 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         if (bInside) return true;
                     }
+                    // Support footprints can describe structures or dedicated
+                    // service areas without duplicating a region. Keep all
+                    // static landscaping outside those simulator-authored
+                    // campus surfaces as well.
+                    for (const auto& Area : Design.support_areas) {
+                        if (Area.footprint.size() < 3) continue;
+                        bool bInside = false;
+                        for (std::size_t Current = 0, Previous = Area.footprint.size() - 1;
+                            Current < Area.footprint.size(); Previous = Current++) {
+                            const auto& A = Area.footprint[Previous];
+                            const auto& B = Area.footprint[Current];
+                            const bool bCrosses = ((A.y_m > Point.y_m) != (B.y_m > Point.y_m))
+                                && (Point.x_m < (B.x_m - A.x_m) * (Point.y_m - A.y_m)
+                                    / (B.y_m - A.y_m) + A.x_m);
+                            if (bCrosses) bInside = !bInside;
+                        }
+                        if (bInside) return true;
+                    }
+                    return false;
+                };
+                auto IsNearSupportFootprint = [&Design](airside::Point2d Point, double ClearanceMeters) {
+                    const double ClearanceSquared = ClearanceMeters * ClearanceMeters;
+                    for (const auto& Area : Design.support_areas) {
+                        if (Area.footprint.size() < 2) continue;
+                        for (std::size_t Current = 0, Previous = Area.footprint.size() - 1;
+                            Current < Area.footprint.size(); Previous = Current++) {
+                            const auto& A = Area.footprint[Previous];
+                            const auto& B = Area.footprint[Current];
+                            const double EdgeX = B.x_m - A.x_m;
+                            const double EdgeY = B.y_m - A.y_m;
+                            const double EdgeLengthSquared = EdgeX * EdgeX + EdgeY * EdgeY;
+                            const double Projection = EdgeLengthSquared > 1e-9
+                                ? FMath::Clamp(((Point.x_m - A.x_m) * EdgeX + (Point.y_m - A.y_m) * EdgeY)
+                                    / EdgeLengthSquared, 0.0, 1.0) : 0.0;
+                            const double OffsetX = Point.x_m - (A.x_m + Projection * EdgeX);
+                            const double OffsetY = Point.y_m - (A.y_m + Projection * EdgeY);
+                            if (OffsetX * OffsetX + OffsetY * OffsetY <= ClearanceSquared) return true;
+                        }
+                    }
                     return false;
                 };
 
+                // The fictional airport sits in a larger turf envelope. Add a
+                // restrained, static tree line beyond all simulator-authored
+                // surfaces to give the airport a readable boundary at overview
+                // distance. These instances have no collision or sim meaning.
+                const FLinearColor CanopyColors[] = {
+                    FLinearColor(0.055f, 0.18f, 0.060f), FLinearColor(0.068f, 0.22f, 0.074f),
+                    FLinearColor(0.078f, 0.25f, 0.086f)};
+                const auto TrunkMaterial = CreateMaterial(FLinearColor(0.16f, 0.095f, 0.055f));
+                UHierarchicalInstancedStaticMeshComponent* TreeInstances[UE_ARRAY_COUNT(CanopyColors)]{};
+                for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CanopyColors); ++Variant) {
+                    TreeInstances[Variant] = NewObject<UHierarchicalInstancedStaticMeshComponent>(
+                        this, *FString::Printf(TEXT("DemoBroadleafTrees_%d"), Variant));
+                    TreeInstances[Variant]->SetupAttachment(SceneRoot);
+                    TreeInstances[Variant]->SetStaticMesh(BroadleafTreeMesh);
+                    TreeInstances[Variant]->SetMobility(EComponentMobility::Static);
+                    TreeInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    TreeInstances[Variant]->SetCastShadow(false);
+                    if (BroadleafTreeMaterials.IsValidIndex(Variant)) {
+                        TreeInstances[Variant]->SetMaterial(0, BroadleafTreeMaterials[Variant]);
+                    } else {
+                        TreeInstances[Variant]->SetMaterial(0, TrunkMaterial);
+                        TreeInstances[Variant]->SetMaterial(1, CreateMaterial(CanopyColors[Variant]));
+                        TreeInstances[Variant]->SetMaterial(2, CreateMaterial(FLinearColor(
+                            CanopyColors[Variant].R * 0.78f,
+                            CanopyColors[Variant].G * 0.82f,
+                            CanopyColors[Variant].B * 0.78f)));
+                        TreeInstances[Variant]->SetMaterial(3, CreateMaterial(FLinearColor(
+                            FMath::Min(CanopyColors[Variant].R * 1.15f, 1.0f),
+                            FMath::Min(CanopyColors[Variant].G * 1.12f, 1.0f),
+                            FMath::Min(CanopyColors[Variant].B * 1.15f, 1.0f))));
+                    }
+                    StaticGeometry.Add(TreeInstances[Variant]);
+                }
+                int32 TreeCount = 0;
+                int32 ParkingCarCount = 0;
+                int32 ParkingStallCount = 0;
+                const bool bUsingPolyHavenTree = !BroadleafTreeMaterials.IsEmpty();
+                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal,
+                    TreeInstances, &TreeCount, bUsingPolyHavenTree](
+                    double X, double Y, uint32 Seed) {
+                    uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
+                    Pattern ^= Pattern >> 16;
+                    X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 12.0;
+                    Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
+                    const airside::Point2d Point{X, Y};
+                    if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
+                    const FVector Ground = ToLocal({X, Y},
+                        DemoAirportTerrainHeightMeters(X, Y) * 100.0 - 115.0);
+                    const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
+                    const float TreeScale = bUsingPolyHavenTree ? 2.0f : 1.0f;
+                    const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
+                    const float ScaleZ = TreeScale * (0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f);
+                    const float Yaw = static_cast<float>((Pattern >> 20) % 360u);
+                    TreeInstances[Variant]->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Ground,
+                        FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
+                    ++TreeCount;
+                };
+                // Give the fixed Overview camera a legible, irregular treeline
+                // around the fictional campus. Placement is
+                // still filtered against every simulator surface and support
+                // area, so these remain non-operational static dressing.
+                constexpr airside::Vec2 GroveCenters[] = {
+                    {-540.0, -360.0}, {540.0, -360.0},
+                    {-540.0, 360.0}, {540.0, 360.0}
+                };
+                constexpr airside::Vec2 DistantGroveCenters[] = {
+                    {-900.0, -500.0}, {900.0, -500.0},
+                    {-900.0, 950.0}, {900.0, 950.0}
+                };
+                // Retain the original near-field groves and place the extra
+                // instances beyond the campus to keep the cinematic apron clear.
+                for (uint32 TreeIndex = 0; TreeIndex < 900; ++TreeIndex) {
+                    const uint32 Seed = TreeIndex + 1;
+                    uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
+                    Pattern ^= Pattern >> 16;
+                    Pattern *= 0x45d9f3bu;
+                    Pattern ^= Pattern >> 16;
+                    const double Angle = static_cast<double>(Pattern & 0xffffu) / 65535.0 * UE_TWO_PI;
+                    const double RadialVariation = 1.0 + 0.13 * std::sin(3.0 * Angle)
+                        + 0.07 * std::cos(5.0 * Angle);
+                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0)
+                        * 260.0 * RadialVariation;
+                    const auto& Grove = TreeIndex < 450
+                        ? GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)]
+                        : DistantGroveCenters[TreeIndex % UE_ARRAY_COUNT(DistantGroveCenters)];
+                    const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
+                    const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
+                    AddTree(X, Y, Seed);
+                }
+
+                // Break up the bare rural edge with irregular groves outside
+                // the complete simulator-authored airport/campus bounds. These
+                // use the documented CC0 tree mesh and remain collisionless,
+                // visual-only instances. Filtering still excludes every
+                // operational surface and support footprint.
+                double CampusMinX = TNumericLimits<double>::Max();
+                double CampusMaxX = TNumericLimits<double>::Lowest();
+                double CampusMinY = TNumericLimits<double>::Max();
+                double CampusMaxY = TNumericLimits<double>::Lowest();
+                auto IncludeCampusFootprint = [&CampusMinX, &CampusMaxX, &CampusMinY, &CampusMaxY](
+                    const std::vector<airside::Point2d>& Footprint) {
+                    for (const auto& Point : Footprint) {
+                        CampusMinX = FMath::Min(CampusMinX, Point.x_m);
+                        CampusMaxX = FMath::Max(CampusMaxX, Point.x_m);
+                        CampusMinY = FMath::Min(CampusMinY, Point.y_m);
+                        CampusMaxY = FMath::Max(CampusMaxY, Point.y_m);
+                    }
+                };
+                for (const auto& Region : Design.regions) IncludeCampusFootprint(Region.footprint);
+                for (const auto& Area : Design.support_areas) IncludeCampusFootprint(Area.footprint);
+                if (CampusMinX < CampusMaxX && CampusMinY < CampusMaxY) {
+                    const double CampusCenterX = (CampusMinX + CampusMaxX) * 0.5;
+                    const double CampusCenterY = (CampusMinY + CampusMaxY) * 0.5;
+                    const airside::Point2d CampusGroves[] = {
+                        {CampusMinX - 180.0, CampusMinY - 135.0},
+                        {CampusCenterX, CampusMinY - 205.0},
+                        {CampusMaxX + 180.0, CampusMinY - 135.0},
+                        {CampusMaxX + 220.0, CampusCenterY},
+                        {CampusMaxX + 180.0, CampusMaxY + 135.0},
+                        {CampusCenterX, CampusMaxY + 205.0},
+                        {CampusMinX - 180.0, CampusMaxY + 135.0},
+                        {CampusMinX - 220.0, CampusCenterY},
+                    };
+                    constexpr uint32 TreesPerCampusGrove = 144;
+                    constexpr double GoldenAngleRadians = 2.39996322972865332;
+                    for (uint32 Grove = 0; Grove < UE_ARRAY_COUNT(CampusGroves); ++Grove) {
+                        const auto& Center = CampusGroves[Grove];
+                        for (uint32 Tree = 0; Tree < TreesPerCampusGrove; ++Tree) {
+                            // Keep distant trees visually grouped at the fixed
+                            // Overview scale instead of reading as isolated dots.
+                            const double Radius = 10.0 + 38.0
+                                * FMath::Sqrt((static_cast<double>(Tree) + 0.5) / TreesPerCampusGrove);
+                            const double Angle = GoldenAngleRadians * Tree + Grove * 0.71;
+                            AddTree(Center.x_m + FMath::Cos(Angle) * Radius,
+                                Center.y_m + FMath::Sin(Angle) * Radius,
+                                0x53a70000u + Grove * TreesPerCampusGrove + Tree);
+                        }
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_CC0_CAMPUS_TREE_GROVES grove_count=%d target_instances=%d bounds_m=(%.1f,%.1f)-(%.1f,%.1f) collision=false simulator_entity=false"),
+                        UE_ARRAY_COUNT(CampusGroves), UE_ARRAY_COUNT(CampusGroves) * TreesPerCampusGrove,
+                        CampusMinX, CampusMinY, CampusMaxX, CampusMaxY);
+                }
+                // Populate all static instances before registering each HISM so
+                // Unreal builds one spatial cluster tree per material variant.
+                for (UHierarchicalInstancedStaticMeshComponent* Trees : TreeInstances) {
+                    Trees->RegisterComponent();
+                }
+
+                // A small landside lot extends from the simulator-derived
+                // terminal footprint. The access pavement, paint and parked
+                // passenger cars are synthetic static dressing with no route,
+                // collision or simulator-entity meaning.
+                const auto TerminalArea = std::ranges::find_if(Design.support_areas,
+                    [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+                if (TerminalArea != Design.support_areas.end()) {
+                    double MinX = TerminalArea->footprint.front().x_m;
+                    double MaxX = MinX;
+                    double MaxY = TerminalArea->footprint.front().y_m;
+                    for (const auto& Point : TerminalArea->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m);
+                        MaxX = FMath::Max(MaxX, Point.x_m);
+                        MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    const double ParkingWidthMeters = FMath::Clamp((MaxX - MinX) * 0.62, 130.0, 170.0);
+                    const double ParkingCenterX = (MinX + MaxX) * 0.5;
+                    const double ParkingMinX = ParkingCenterX - ParkingWidthMeters * 0.5;
+                    const double ParkingMaxX = ParkingCenterX + ParkingWidthMeters * 0.5;
+                    const double ParkingMinY = MaxY + 12.0;
+                    constexpr double StallWidthMeters = 2.8;
+                    constexpr double StallDepthMeters = 5.5;
+                    constexpr double AisleWidthMeters = 6.5;
+                    const int32 StallColumns = FMath::FloorToInt(ParkingWidthMeters / StallWidthMeters);
+                    const double StallPitch = ParkingWidthMeters / StallColumns;
+                    const double ParkingDepthMeters = StallDepthMeters * 2.0 + AisleWidthMeters;
+                    const double ParkingMaxY = ParkingMinY + ParkingDepthMeters;
+                    const double ParkingCenterY = (ParkingMinY + ParkingMaxY) * 0.5;
+                    auto* ParkingSurface = CreatePavementMaterial(AsphaltTexture,
+                        FLinearColor(1.14f, 1.19f, 1.20f), FLinearColor(0.11f, 0.12f, 0.13f), 0.91f, 1.0f);
+                    AddBox(TEXT("DemoTerminalParkingLot"), ToLocal({ParkingCenterX, ParkingCenterY}, 8.0),
+                        FVector(ParkingWidthMeters, ParkingMaxY - ParkingMinY, 0.28), 0.0f, ParkingSurface);
+                    AddBox(TEXT("DemoTerminalParkingAccess"), ToLocal({ParkingCenterX, MaxY + 6.0}, 8.0),
+                        FVector(24.0, 12.0, 0.28), 0.0f, ParkingSurface);
+
+                    const double AisleMinY = ParkingMinY + StallDepthMeters;
+                    const double AisleMaxY = AisleMinY + AisleWidthMeters;
+                    for (int32 Column = 0; Column <= StallColumns; ++Column) {
+                        const double X = ParkingMinX + Column * StallPitch;
+                        AddLocalSegment(FString::Printf(TEXT("DemoParkingStallLower_%02d"), Column),
+                            {X, ParkingMinY}, {X, AisleMinY}, 0.12, Marking, 24.0);
+                        AddLocalSegment(FString::Printf(TEXT("DemoParkingStallUpper_%02d"), Column),
+                            {X, AisleMaxY}, {X, ParkingMaxY}, 0.12, Marking, 24.0);
+                    }
+                    ParkingStallCount = StallColumns * 2;
+
+                    UInstancedStaticMeshComponent* CarInstances[4]{};
+                    for (int32 Variant = 0; Variant < UE_ARRAY_COUNT(CarInstances); ++Variant) {
+                        UStaticMesh* Mesh = TerminalParkedCarMeshes.IsValidIndex(Variant)
+                            ? TerminalParkedCarMeshes[Variant].Get() : nullptr;
+                        if (Mesh == nullptr) continue;
+                        CarInstances[Variant] = NewObject<UInstancedStaticMeshComponent>(
+                            this, *FString::Printf(TEXT("DemoTerminalParkedCars_%d"), Variant));
+                        CarInstances[Variant]->SetupAttachment(SceneRoot);
+                        CarInstances[Variant]->SetStaticMesh(Mesh);
+                        CarInstances[Variant]->SetMobility(EComponentMobility::Static);
+                        CarInstances[Variant]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        CarInstances[Variant]->RegisterComponent();
+                        StaticGeometry.Add(CarInstances[Variant]);
+                    }
+                    for (int32 Row = 0; Row < 2; ++Row) {
+                        const double RowStartY = Row == 0 ? ParkingMinY : AisleMaxY;
+                        const double CarY = RowStartY + StallDepthMeters * 0.5;
+                        const float Yaw = Row == 0 ? 90.0f : -90.0f;
+                        const FRotator Rotation(0.0f, Yaw, 0.0f);
+                        for (int32 Column = 0; Column < StallColumns; Column += 2) {
+                            const double CarX = ParkingMinX + (Column + 0.5) * StallPitch;
+                            const int32 Variant = (Column * 3 + Row * 2) % UE_ARRAY_COUNT(CarInstances);
+                            if (UStaticMesh* Mesh = TerminalParkedCarMeshes.IsValidIndex(Variant)
+                                    ? TerminalParkedCarMeshes[Variant].Get() : nullptr;
+                                Mesh != nullptr && CarInstances[Variant] != nullptr) {
+                                const double GroundedZ = -Mesh->GetBoundingBox().Min.Z + 3.0;
+                                CarInstances[Variant]->AddInstance(FTransform(Rotation,
+                                    ToLocal({CarX, CarY}, GroundedZ), FVector::OneVector));
+                                ++ParkingCarCount;
+                            }
+                        }
+                    }
+
+                    // Continue the terminal parking access into the surrounding
+                    // synthetic landscape. This landside road is static visual
+                    // scenery; it is not added to simulator routing or collision.
+                    const airside::Point2d AccessRoad[] = {
+                        {ParkingCenterX, ParkingMaxY + 2.0},
+                        {ParkingCenterX + 10.0, ParkingMaxY + 90.0},
+                        {ParkingCenterX + 34.0, ParkingMaxY + 205.0},
+                        {ParkingCenterX + 38.0, ParkingMaxY + 360.0},
+                        {ParkingCenterX + 12.0, ParkingMaxY + 545.0},
+                        {ParkingCenterX - 8.0, ParkingMaxY + 770.0},
+                        {ParkingCenterX + 4.0, ParkingMaxY + 1010.0}
+                    };
+                    auto* AccessRoadSurface = CreatePavementMaterial(AsphaltTexture,
+                        FLinearColor(1.12f, 1.15f, 1.17f), FLinearColor(0.095f, 0.103f, 0.105f), 0.93f, 1.0f);
+                    for (int32 Segment = 0; Segment < UE_ARRAY_COUNT(AccessRoad) - 1; ++Segment) {
+                        const auto A = AccessRoad[Segment];
+                        const auto B = AccessRoad[Segment + 1];
+                        const double DX = B.x_m - A.x_m;
+                        const double DY = B.y_m - A.y_m;
+                        const double Length = FMath::Sqrt(DX * DX + DY * DY);
+                        if (Length < 1.0) continue;
+                        const double NormalX = -DY / Length;
+                        const double NormalY = DX / Length;
+                        AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoad_%d"), Segment),
+                            A, B, 10.0, AccessRoadSurface, 12.0);
+                        for (const double Side : {-1.0, 1.0}) {
+                            const airside::Point2d Offset{NormalX * Side * 4.9, NormalY * Side * 4.9};
+                            AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoadEdge_%d_%d"),
+                                    Segment, static_cast<int32>(Side)),
+                                {A.x_m + Offset.x_m, A.y_m + Offset.y_m},
+                                {B.x_m + Offset.x_m, B.y_m + Offset.y_m}, 0.14, Marking, 25.0);
+                        }
+                        for (double Along = 7.0; Along < Length - 4.0; Along += 19.0) {
+                            const double T0 = Along / Length;
+                            const double T1 = FMath::Min((Along + 7.0) / Length, 1.0);
+                            AddLocalSegment(FString::Printf(TEXT("DemoLandsideAccessRoadCenter_%d_%d"),
+                                    Segment, FMath::RoundToInt(Along)),
+                                {A.x_m + DX * T0, A.y_m + DY * T0},
+                                {A.x_m + DX * T1, A.y_m + DY * T1}, 0.16, TaxiMarking, 26.0);
+                        }
+                    }
+                }
+
+                auto CreateLightBatch = [this](const FName Name, const FLinearColor Color) {
+                    auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
+                    Batch->SetupAttachment(SceneRoot);
+                    Batch->SetStaticMesh(CylinderMesh);
+                    Batch->SetMobility(EComponentMobility::Static);
+                    Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Batch->SetMaterial(0, CreateMaterial(Color));
+                    Batch->RegisterComponent();
+                    return Batch;
+                };
+                auto* RunwayEdgeLights = CreateLightBatch(TEXT("DemoRunwayEdgeLights"),
+                    FLinearColor(0.86f, 0.83f, 0.68f));
+                auto* TaxiwayEdgeLights = CreateLightBatch(TEXT("DemoTaxiwayEdgeLights"),
+                    FLinearColor(0.055f, 0.25f, 0.82f));
+                auto* ServiceRoadSurface = CreatePavementMaterial(AsphaltTexture,
+                    FLinearColor(1.70f, 1.78f, 1.72f), FLinearColor(0.095f, 0.104f, 0.101f), 0.93f, 1.0f);
+                int32 RunwayLightCount = 0;
+                int32 TaxiwayLightCount = 0;
                 TSet<FString> MarkedConnections;
                 for (const auto& Road : Snapshot->roads) {
                     const uint32 Low = FMath::Min(Road.source.value(), Road.destination.value());
@@ -347,7 +1123,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     UMaterialInstanceDynamic* RoadSurface = Road.surface_type.find("taxiway") != std::string::npos
                         || Road.surface_type.find("asphalt") != std::string::npos ? Taxiway
-                        : CreateMaterial(FLinearColor(0.095f, 0.104f, 0.101f));
+                        : ServiceRoadSurface;
                     for (std::size_t Index = 1; Index < Points.size(); ++Index) {
                         const auto Start = Points[Index - 1], End = Points[Index];
                         const double DX = End.x_m - Start.x_m, DY = End.y_m - Start.y_m;
@@ -369,14 +1145,29 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const auto Start = Points[Index - 1], End = Points[Index];
                         const double Length = FMath::Sqrt(FMath::Square(End.x_m - Start.x_m) + FMath::Square(End.y_m - Start.y_m));
                         if (Length < 0.1) continue;
+                        const double UnitX = (End.x_m - Start.x_m) / Length;
+                        const double UnitY = (End.y_m - Start.y_m) / Length;
                         if (Road.aircraft_allowed || Road.crosses_runway) {
                             AddLocalSegment(TEXT("DemoTaxiCenterline"), Start, End, 0.28, Centerline, 27.0);
                         } else {
-                            const double DX = (End.x_m - Start.x_m) / Length, DY = (End.y_m - Start.y_m) / Length;
                             for (double Along = 0.0; Along < Length; Along += 24.0) {
                                 const double DashEnd = FMath::Min(Along + 11.0, Length);
-                                AddLocalSegment(TEXT("DemoServiceRoadDash"), {Start.x_m + DX * Along, Start.y_m + DY * Along},
-                                    {Start.x_m + DX * DashEnd, Start.y_m + DY * DashEnd}, 0.20, Centerline, 26.0);
+                                AddLocalSegment(TEXT("DemoServiceRoadDash"), {Start.x_m + UnitX * Along, Start.y_m + UnitY * Along},
+                                    {Start.x_m + UnitX * DashEnd, Start.y_m + UnitY * DashEnd}, 0.20, Centerline, 26.0);
+                            }
+                        }
+                        if (Road.aircraft_allowed) {
+                            const double SideX = -UnitY * Road.width_m * 0.5;
+                            const double SideY = UnitX * Road.width_m * 0.5;
+                            for (double Along = 15.0; Along < Length - 7.5; Along += 30.0) {
+                                for (const double Side : {-1.0, 1.0}) {
+                                    const airside::Point2d LightPosition{
+                                        Start.x_m + UnitX * Along + SideX * Side,
+                                        Start.y_m + UnitY * Along + SideY * Side};
+                                    TaxiwayEdgeLights->AddInstance(FTransform(FRotator::ZeroRotator,
+                                        ToLocal(LightPosition, 42.0), FVector(0.12, 0.12, 0.08)));
+                                    ++TaxiwayLightCount;
+                                }
                             }
                         }
                     }
@@ -387,6 +1178,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double HalfWidth = Runway.width_m * 0.5;
                     const double CenterX = (Runway.threshold_09.x_m + Runway.threshold_27.x_m) * 0.5;
                     const double CenterY = (Runway.threshold_09.y_m + Runway.threshold_27.y_m) * 0.5;
+                    const double RunwayDX = Runway.threshold_27.x_m - Runway.threshold_09.x_m;
+                    const double RunwayDY = Runway.threshold_27.y_m - Runway.threshold_09.y_m;
+                    const double RunwayLength = FMath::Sqrt(RunwayDX * RunwayDX + RunwayDY * RunwayDY);
+                    const double SideX = -RunwayDY / RunwayLength * HalfWidth;
+                    const double SideY = RunwayDX / RunwayLength * HalfWidth;
+                    for (double Along = 15.0; Along < RunwayLength - 7.5; Along += 30.0) {
+                        const double Fraction = Along / RunwayLength;
+                        const double X = Runway.threshold_09.x_m + RunwayDX * Fraction;
+                        const double Y = Runway.threshold_09.y_m + RunwayDY * Fraction;
+                        for (const double Side : {-1.0, 1.0}) {
+                            RunwayEdgeLights->AddInstance(FTransform(FRotator::ZeroRotator,
+                                ToLocal({X + SideX * Side, Y + SideY * Side}, 42.0),
+                                FVector(0.15, 0.15, 0.08)));
+                            ++RunwayLightCount;
+                        }
+                    }
                     AddLocalSegment(TEXT("DemoRunwayEdgeNorth"), {CenterX - HalfLength, CenterY + HalfWidth - 1.0},
                         {CenterX + HalfLength, CenterY + HalfWidth - 1.0}, 0.8, Marking, 34.0);
                     AddLocalSegment(TEXT("DemoRunwayEdgeSouth"), {CenterX - HalfLength, CenterY - HalfWidth + 1.0},
@@ -428,6 +1235,15 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                const auto HoldSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
+                const auto HoldSignPost = CreateMaterial(FLinearColor(0.12f, 0.15f, 0.15f));
+                const auto HoldSignLegend = CreateMaterial(FLinearColor(0.96f, 0.72f, 0.12f));
+                FString HoldRunwayNumber = TEXT("09");
+                if (!Design.runways.empty()) {
+                    FString Designation = UTF8_TO_TCHAR(Design.runways.front().designation.c_str());
+                    FString OppositeDesignation;
+                    Designation.Split(TEXT("/"), &HoldRunwayNumber, &OppositeDesignation);
+                }
                 for (const auto& Hold : Design.hold_points) {
                     const auto Node = std::ranges::find(Snapshot->road_nodes, Hold.node, &airside::RoadNodeSnapshot::id);
                     if (Node == Snapshot->road_nodes.end()) continue;
@@ -450,33 +1266,228 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 {Node->position_m.x_m + DX * Along + AcrossX, Node->position_m.y_m + DY * Along + AcrossY},
                                 0.45, TaxiMarking, 30.0);
                         }
+
+                        // Place a small, non-colliding runway sign outside the
+                        // taxiway edge, derived from this simulator hold point.
+                        const double SignAcross = HalfClearance + 3.0;
+                        const airside::Point2d SignPoint{
+                            Node->position_m.x_m - DX * 8.0 - DY * SignAcross,
+                            Node->position_m.y_m - DY * 8.0 + DX * SignAcross};
+                        const FVector SignLocation = ToLocal(SignPoint, 245.0);
+                        const float ApproachYaw = FMath::RadiansToDegrees(FMath::Atan2(-DY, -DX));
+                        // Face the panel back toward approaching traffic.
+                        const float SignYaw = ApproachYaw + 90.0f;
+                        const FString SignId = UTF8_TO_TCHAR(Hold.id.c_str());
+                        AddBox(TEXT("DemoHoldSignBoard_") + SignId, SignLocation,
+                            FVector(3.2, 0.18, 1.05), SignYaw, HoldSignBoard);
+                        const FVector PostLateral(-FMath::Sin(FMath::DegreesToRadians(SignYaw)) * 135.0,
+                            FMath::Cos(FMath::DegreesToRadians(SignYaw)) * 135.0, 0.0);
+                        const FVector PostLowering(0.0, 0.0, -120.0);
+                        AddBox(TEXT("DemoHoldSignPostL_") + SignId, SignLocation + PostLateral + PostLowering,
+                            FVector(0.12, 0.12, 2.45), 0.0f, HoldSignPost);
+                        AddBox(TEXT("DemoHoldSignPostR_") + SignId, SignLocation - PostLateral + PostLowering,
+                            FVector(0.12, 0.12, 2.45), 0.0f, HoldSignPost);
+                        const double SignRadians = FMath::DegreesToRadians(SignYaw);
+                        const FVector SignForward(FMath::Cos(SignRadians), FMath::Sin(SignRadians), 0.0);
+                        const FVector SignFace(-FMath::Sin(SignRadians), FMath::Cos(SignRadians), 0.0);
+                        auto AddLegendBar = [&](const TCHAR* Suffix, const FVector& Position, const FVector& Size) {
+                            AddBox(TEXT("DemoHoldSignLegend_") + SignId + Suffix,
+                                Position, Size, SignYaw, HoldSignLegend);
+                        };
+                        TMap<TCHAR, uint8> DigitMasks;
+                        DigitMasks.Add('0', 0x3f); DigitMasks.Add('1', 0x06); DigitMasks.Add('2', 0x5b);
+                        DigitMasks.Add('3', 0x4f); DigitMasks.Add('4', 0x66); DigitMasks.Add('5', 0x6d);
+                        DigitMasks.Add('6', 0x7d); DigitMasks.Add('7', 0x07); DigitMasks.Add('8', 0x7f);
+                        DigitMasks.Add('9', 0x6f);
+                        for (int32 Digit = 0; Digit < HoldRunwayNumber.Len(); ++Digit) {
+                            const TCHAR Character = HoldRunwayNumber[Digit];
+                            const uint8* Mask = DigitMasks.Find(Character);
+                            if (Mask == nullptr) continue;
+                            const double DigitX = (Digit - (HoldRunwayNumber.Len() - 1) * 0.5) * 52.0;
+                            const FVector DigitCenter = SignLocation + SignForward * DigitX + SignFace * 12.0;
+                            const FVector SegmentCenters[] = {
+                                FVector(0, 0, 25), FVector(0, 0, 0), FVector(0, 0, -25),
+                                SignForward * -18.0 + FVector(0, 0, 12), SignForward * -18.0 - FVector(0, 0, 12),
+                                SignForward * 18.0 + FVector(0, 0, 12), SignForward * 18.0 - FVector(0, 0, 12)};
+                            const FVector SegmentSizes[] = {
+                                FVector(0.38, 0.045, 0.045), FVector(0.38, 0.045, 0.045), FVector(0.38, 0.045, 0.045),
+                                FVector(0.045, 0.045, 0.16), FVector(0.045, 0.045, 0.16),
+                                FVector(0.045, 0.045, 0.16), FVector(0.045, 0.045, 0.16)};
+                            const TCHAR* SegmentNames[] = {TEXT("T"), TEXT("M"), TEXT("B"), TEXT("LU"), TEXT("LL"), TEXT("RU"), TEXT("RL")};
+                            for (int32 Segment = 0; Segment < 7; ++Segment) {
+                                if ((*Mask & (1u << Segment)) == 0) continue;
+                                AddLegendBar(*FString::Printf(TEXT("_%d_%s"), Digit, SegmentNames[Segment]),
+                                    DigitCenter + SegmentCenters[Segment], SegmentSizes[Segment]);
+                            }
+                        }
                         break;
                     }
                 }
+                auto* StandSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
+                auto* StandSignFrame = CreateMaterial(FLinearColor(0.14f, 0.17f, 0.17f));
+                UStaticMesh* StandBaggageCartVariants[] = {
+                    RampLabBaggageTrailerMesh, RampLabBaggageTrailerVariant1Mesh,
+                    RampLabBaggageTrailerVariant2Mesh, RampLabBaggageTrailerVariant3Mesh};
+                UStaticMesh* StandParkedTractorVariants[] = {
+                    RampLabBaggageTractorVariant1Mesh.Get(), RampLabBaggageTractorVariant2Mesh.Get(),
+                    RampLabBaggageTractorVariant3Mesh.Get()};
+                UStaticMesh* StandParkedTrailerVariants[] = {
+                    RampLabBaggageTrailerVariant1Mesh.Get(), RampLabBaggageTrailerVariant2Mesh.Get(),
+                    RampLabBaggageTrailerVariant3Mesh.Get()};
+                int32 StandBaggageCartIndex = 0;
+                int32 StandEquipmentBayIndex = 0;
+                int32 StandBeltLoaderCount = 0;
+                auto GroundedAssetZ = [](UStaticMesh* Mesh) {
+                    return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
+                };
                 for (const auto& Stand : Design.stands) {
                     for (std::size_t Index = 0; Index < Stand.footprint.size(); ++Index)
                         AddLocalSegment(FString(TEXT("DemoStandOutline_")) + UTF8_TO_TCHAR(Stand.id.c_str()), Stand.footprint[Index],
                             Stand.footprint[(Index + 1) % Stand.footprint.size()], 0.45, Marking, 28.0);
                     if (Stand.footprint.empty()) continue;
                     airside::Point2d Center{};
+                    double MaxY = Stand.footprint.front().y_m;
                     for (const auto& Point : Stand.footprint) { Center.x_m += Point.x_m; Center.y_m += Point.y_m; }
+                    for (const auto& Point : Stand.footprint) MaxY = FMath::Max(MaxY, Point.y_m);
                     Center.x_m /= static_cast<double>(Stand.footprint.size());
                     Center.y_m /= static_cast<double>(Stand.footprint.size());
-                    const FVector LabelPosition = ToLocal({Center.x_m, 305.0}, 45.0);
-                    auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(TEXT("DemoStand_%s"), UTF8_TO_TCHAR(Stand.id.c_str())));
-                    Label->SetupAttachment(SceneRoot);
-                    Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
-                    Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
-                    Label->SetWorldSize(600.0f);
-                    Label->SetTextRenderColor(FColor(240, 239, 222));
-                    Label->SetWorldLocation(LabelPosition);
-                    Label->SetWorldRotation(FRotator(0.0f, 180.0f, 0.0f));
-                    Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    Label->RegisterComponent();
-                    AirportMarkings.Add(Label);
+                    // Stand identifiers are fixed, collisionless gate signs
+                    // at the outer edge of each simulator-defined footprint.
+                    const FVector SignBase = ToLocal({Center.x_m, MaxY + 2.0}, 0.0);
+                    AddBox(FString(TEXT("DemoStandSignBoard_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
+                        SignBase + FVector(0, 0, 220), FVector(3.4, 0.22, 1.25), 0.0f, StandSignBoard);
+                    for (const double Side : {-1.0, 1.0})
+                        AddBox(FString::Printf(TEXT("DemoStandSignPost_%s_%d"), UTF8_TO_TCHAR(Stand.id.c_str()),
+                                static_cast<int32>(Side)),
+                            SignBase + FVector(Side * 155.0, 0, 150), FVector(0.14, 0.14, 3.0),
+                            0.0f, StandSignFrame);
+                    for (const double Side : {-1.0, 1.0}) {
+                        auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(
+                            TEXT("DemoStand_%s_Face_%d"), UTF8_TO_TCHAR(Stand.id.c_str()), static_cast<int32>(Side)));
+                        Label->SetupAttachment(SceneRoot);
+                        Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
+                        Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
+                        Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+                        Label->SetWorldSize(92.0f);
+                        Label->SetTextRenderColor(FColor(240, 239, 222));
+                        Label->SetWorldLocation(SignBase + FVector(0, Side * 15.0, 220));
+                        Label->SetWorldRotation(FRotator(0.0f, Side < 0.0 ? 180.0f : 0.0f, 0.0f));
+                        Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Label->RegisterComponent();
+                        AirportMarkings.Add(Label);
+                    }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
+
+                    // Static baggage-cart staging props sit outside the exact
+                    // simulator stand polygon on the apron's terminal side.
+                    // They have no collision and are not simulator entities.
+                    // Vary the project-owned trailer body across the five bays
+                    // so this reads as equipment storage rather than copied
+                    // active traffic.
+                    UStaticMesh* CartMesh = StandBaggageCartVariants[
+                        static_cast<uint32>(StandBaggageCartIndex) % UE_ARRAY_COUNT(StandBaggageCartVariants)];
+                    if (CartMesh != nullptr) {
+                        const FVector CartLocation = ToLocal({Center.x_m, MaxY + 9.0}, GroundedAssetZ(CartMesh));
+                        AddStaticAsset(FString(TEXT("DemoStaticStandBaggageCart_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            CartMesh, CartLocation, FVector::OneVector);
+                        ++StandBaggageCartIndex;
+                    }
+
+                    // A parked CC0 GPU accompanies each simulator-defined
+                    // stand. Keep it beyond the polygon on the apron side;
+                    // this is static scenery and does not imply a service
+                    // assignment, electrical connection, or simulator actor.
+                    if (Cc0GroundPowerUnitMesh != nullptr) {
+                        const airside::Point2d GpuPosition{Center.x_m - 17.0, MaxY + 8.0};
+                        AddStaticAsset(FString(TEXT("DemoStaticStandGroundPowerUnit_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            Cc0GroundPowerUnitMesh,
+                            ToLocal(GpuPosition, GroundedAssetZ(Cc0GroundPowerUnitMesh)),
+                            FVector::OneVector);
+                    }
+
+                    // Stage original belt loaders beside alternating stand
+                    // support bays so the apron contains a second equipment
+                    // class as static, collisionless scenery. They never
+                    // represent an assigned service or simulator vehicle.
+                    if (RampLabBeltLoaderMesh != nullptr && StandBaggageCartIndex % 2 == 0) {
+                        const double LoaderX = Center.x_m - 41.0;
+                        const double LoaderBayStartY = MaxY + 7.0;
+                        const double LoaderBayEndY = LoaderBayStartY + 12.0;
+                        for (const double Side : {-2.0, 2.0}) {
+                            AddLocalSegment(FString::Printf(TEXT("DemoStandBeltLoaderBay_%s_%s"),
+                                    UTF8_TO_TCHAR(Stand.id.c_str()), Side < 0.0 ? TEXT("L") : TEXT("R")),
+                                {LoaderX + Side, LoaderBayStartY}, {LoaderX + Side, LoaderBayEndY},
+                                0.12, Marking, 28.0);
+                        }
+                        AddLocalSegment(FString(TEXT("DemoStandBeltLoaderBayStop_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            {LoaderX - 2.0, LoaderBayEndY}, {LoaderX + 2.0, LoaderBayEndY},
+                            0.12, TaxiMarking, 28.0);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandBeltLoader_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            RampLabBeltLoaderMesh,
+                            ToLocal({LoaderX, LoaderBayStartY + 1.0},
+                                GroundedAssetZ(RampLabBeltLoaderMesh)),
+                            FVector::OneVector, 90.0f);
+                        ++StandBeltLoaderCount;
+                    }
+
+                    // Separate holding bays keep parked baggage trains inside
+                    // the authored apron, outside the stand footprints, and
+                    // clear of the simulator service-road centerlines.
+                    // These are collisionless static props, never simulator
+                    // entities, assignments, or active service vehicles.
+                    const int32 Variant = StandEquipmentBayIndex % UE_ARRAY_COUNT(StandParkedTractorVariants);
+                    UStaticMesh* ParkedTractor = StandParkedTractorVariants[Variant];
+                    UStaticMesh* FirstParkedTrailer = StandParkedTrailerVariants[Variant];
+                    UStaticMesh* SecondParkedTrailer = StandParkedTrailerVariants[(Variant + 1)
+                        % UE_ARRAY_COUNT(StandParkedTrailerVariants)];
+                    if (ParkedTractor != nullptr && FirstParkedTrailer != nullptr
+                        && SecondParkedTrailer != nullptr) {
+                        constexpr double HoldingBayOffsetX = 70.0;
+                        const double BayStartY = MaxY + 2.0;
+                        const double BayEndY = BayStartY + 22.0;
+                        for (const double Side : {-2.8, 2.8}) {
+                            AddLocalSegment(FString::Printf(TEXT("DemoStandEquipmentBay_%s_%s"),
+                                    UTF8_TO_TCHAR(Stand.id.c_str()), Side < 0.0 ? TEXT("L") : TEXT("R")),
+                                {Center.x_m + HoldingBayOffsetX + Side, BayStartY},
+                                {Center.x_m + HoldingBayOffsetX + Side, BayEndY},
+                                0.14, Marking, 28.0);
+                        }
+                        AddLocalSegment(FString(TEXT("DemoStandEquipmentBayStop_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            {Center.x_m + HoldingBayOffsetX - 2.8, BayEndY},
+                            {Center.x_m + HoldingBayOffsetX + 2.8, BayEndY},
+                            0.14, TaxiMarking, 28.0);
+                        const airside::Point2d TractorPosition{
+                            Center.x_m + HoldingBayOffsetX, BayStartY + 1.5};
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTractor_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            ParkedTractor,
+                            ToLocal(TractorPosition, GroundedAssetZ(ParkedTractor)),
+                            FVector::OneVector, -90.0f);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTrailerA_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            FirstParkedTrailer,
+                            ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.7},
+                                GroundedAssetZ(FirstParkedTrailer)),
+                            FVector::OneVector, -90.0f);
+                        AddStaticAsset(FString(TEXT("DemoStaticStandParkedBaggageTrailerB_"))
+                                + UTF8_TO_TCHAR(Stand.id.c_str()),
+                            SecondParkedTrailer,
+                            ToLocal({TractorPosition.x_m, TractorPosition.y_m + 7.7},
+                                GroundedAssetZ(SecondParkedTrailer)),
+                            FVector::OneVector, -90.0f);
+                        ++StandEquipmentBayIndex;
+                    }
                 }
+                UE_LOG(LogRampLab, Display,
+                    TEXT("Synthetic stand equipment dressing: parked_baggage_trains=%d parked_belt_loaders=%d static=true collision=false; no simulator entities added"),
+                    StandEquipmentBayIndex, StandBeltLoaderCount);
+                int32 FuelStorageTankCount = 0;
                 for (const auto& Area : Design.support_areas) {
                     if (Area.footprint.empty()) continue;
                     const FString Id = UTF8_TO_TCHAR(Area.id.c_str());
@@ -487,24 +1498,620 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         return FVector2D(MaxX - MinX, MaxY - MinY);
                     }();
                     const FVector Location(Center.X * 100.0, -Center.Y * 100.0, 500.0);
+                    if (Area.kind == "gse_depot" && RampLabBaggageTractorMesh != nullptr
+                        && RampLabBaggageTrailerMesh != nullptr && Cc0GroundPowerUnitMesh != nullptr) {
+                        // These project-owned tractor-and-dolly models are parked
+                        // inside the simulator-authored depot footprint. They are
+                        // static scenery only and never enter the entity roster.
+                        double DepotMinX = Area.footprint.front().x_m;
+                        double DepotMaxX = DepotMinX;
+                        double DepotMinY = Area.footprint.front().y_m;
+                        double DepotMaxY = DepotMinY;
+                        for (const auto& Point : Area.footprint) {
+                            DepotMinX = FMath::Min(DepotMinX, Point.x_m);
+                            DepotMaxX = FMath::Max(DepotMaxX, Point.x_m);
+                            DepotMinY = FMath::Min(DepotMinY, Point.y_m);
+                            DepotMaxY = FMath::Max(DepotMaxY, Point.y_m);
+                        }
+                        const auto GroundedZ = [](UStaticMesh* Mesh) {
+                            return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
+                        };
+                        UStaticMesh* TrailerVariants[] = {
+                            RampLabBaggageTrailerVariant1Mesh.Get(),
+                            RampLabBaggageTrailerVariant2Mesh.Get(),
+                            RampLabBaggageTrailerVariant3Mesh.Get()};
+                        UStaticMesh* TractorVariants[] = {
+                            RampLabBaggageTractorVariant1Mesh.Get(),
+                            RampLabBaggageTractorVariant2Mesh.Get(),
+                            RampLabBaggageTractorVariant3Mesh.Get()};
+                        int32 TrailerTrainIndex = 0;
+                        // Distribute the authored trains across the available
+                        // footprint width and leave a clear outside margin.
+                        // These are static scenery placements, not simulator GSE.
+                        const double DepotHalfWidth = (DepotMaxX - DepotMinX) * 0.5;
+                        const double TrainHalfSpan = FMath::Min(35.0, DepotHalfWidth - 8.0);
+                        const TArray<double> TrainOffsets = {
+                            -TrainHalfSpan, -TrainHalfSpan / 3.0,
+                            TrainHalfSpan / 3.0, TrainHalfSpan};
+                        auto AddParkedBaggageTrain = [&](double OffsetX, double TractorY) {
+                            const airside::Point2d TractorPosition{Center.X + OffsetX, TractorY};
+                            if (TrailerTrainIndex == 0 && TevyStaticBaggageTrainMesh != nullptr) {
+                                // Source-authored CC0 tractor, three carts, loaded cargo and
+                                // individual wheel geometry, flattened only for this parked
+                                // scenery instance. The operational train remains articulated
+                                // and snapshot-driven in the viewer adapter.
+                                AddStaticAsset(TEXT("DemoTevyStaticBaggageTrain"), TevyStaticBaggageTrainMesh,
+                                    ToLocal(TractorPosition, GroundedZ(TevyStaticBaggageTrainMesh)),
+                                    FVector::OneVector, -90.0f);
+                                // The parked display is scenery, so pin it to the
+                                // source LOD2. The live snapshot-driven train keeps
+                                // its independent automatic LOD selection.
+                                if (StaticGeometry.Num() > 0) {
+                                    if (auto* StaticTrainComponent = Cast<UStaticMeshComponent>(StaticGeometry.Last()))
+                                        StaticTrainComponent->SetForcedLodModel(3);
+                                }
+                            } else {
+                                UStaticMesh* TractorMesh = TractorVariants[TrailerTrainIndex % UE_ARRAY_COUNT(TractorVariants)];
+                                if (TractorMesh == nullptr) TractorMesh = RampLabBaggageTractorMesh;
+                                AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTractor_%02d"), TrailerTrainIndex + 1), TractorMesh,
+                                    ToLocal(TractorPosition, GroundedZ(TractorMesh)),
+                                    FVector::OneVector, -90.0f);
+                                for (int32 Cart = 0; Cart < 3; ++Cart) {
+                                    UStaticMesh* TrailerMesh = TrailerVariants[(Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)];
+                                    if (TrailerMesh == nullptr) TrailerMesh = RampLabBaggageTrailerMesh;
+                                    AddStaticAsset(FString::Printf(TEXT("DemoRampLabParkedBaggageTrailer_V%d"),
+                                            (Cart + TrailerTrainIndex) % UE_ARRAY_COUNT(TrailerVariants)), TrailerMesh,
+                                        ToLocal({TractorPosition.x_m, TractorPosition.y_m + 3.25 + Cart * 4.0},
+                                            GroundedZ(TrailerMesh)),
+                                        FVector::OneVector, -90.0f);
+                                }
+                            }
+                            const double BayHalfWidth = 2.75;
+                            const double BayStartY = TractorPosition.y_m - 2.5;
+                            const double BayEndY = FMath::Min(TractorPosition.y_m + 17.0, DepotMaxY - 3.0);
+                            for (const double Side : {-BayHalfWidth, BayHalfWidth}) {
+                                AddLocalSegment(FString::Printf(TEXT("DemoGseDepotTrainBaySide_%02d"), TrailerTrainIndex + 1),
+                                    {TractorPosition.x_m + Side, BayStartY},
+                                    {TractorPosition.x_m + Side, BayEndY}, 0.14, Marking, 17.0, 0.02);
+                            }
+                            AddLocalSegment(FString::Printf(TEXT("DemoGseDepotTrainBayEnd_%02d"), TrailerTrainIndex + 1),
+                                {TractorPosition.x_m - BayHalfWidth, BayEndY},
+                                {TractorPosition.x_m + BayHalfWidth, BayEndY}, 0.14, TaxiMarking, 17.0, 0.02);
+                            ++TrailerTrainIndex;
+                        };
+                        for (const double OffsetX : TrainOffsets)
+                            AddParkedBaggageTrain(OffsetX, DepotMinY + 8.0);
+
+                        // The existing 90 x 60 m synthetic depot has a clear
+                        // second parking row between the first baggage trains
+                        // and the separately parked utility equipment. These
+                        // extra trains remain static scenery inside that same
+                        // authored footprint.
+                        const double SecondRowY = DepotMinY + 24.0;
+                        if (SecondRowY + 17.0 <= DepotMaxY - 3.0) {
+                            AddParkedBaggageTrain(-TrainHalfSpan, SecondRowY);
+                            AddParkedBaggageTrain(TrainHalfSpan, SecondRowY);
+                        }
+                        for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
+                            AddStaticAsset(TEXT("DemoCC0ParkedGroundPowerUnit"), Cc0GroundPowerUnitMesh,
+                                ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
+                                FVector::OneVector);
+                        }
+                        if (Gpl2GoldhofertPushbackMesh != nullptr) {
+                            // The AC3D source and its FBX conversion are Y-up.
+                            // Roll the imported static mesh so its source
+                            // height maps to Unreal Z, then ground it from the
+                            // rotated local bounds rather than the unrotated Z
+                            // extent (which is the tug's track width).
+                            const FRotator TugRotation(0.0f, 90.0f, 90.0f);
+                            const FBox TugBounds = Gpl2GoldhofertPushbackMesh->GetBoundingBox();
+                            float TugMinimumWorldZ = TNumericLimits<float>::Max();
+                            for (int32 CornerIndex = 0; CornerIndex < 8; ++CornerIndex) {
+                                const FVector Corner(
+                                    (CornerIndex & 1) ? TugBounds.Max.X : TugBounds.Min.X,
+                                    (CornerIndex & 2) ? TugBounds.Max.Y : TugBounds.Min.Y,
+                                    (CornerIndex & 4) ? TugBounds.Max.Z : TugBounds.Min.Z);
+                                TugMinimumWorldZ = FMath::Min(TugMinimumWorldZ,
+                                    TugRotation.RotateVector(Corner).Z);
+                            }
+                            AddStaticAsset(TEXT("DemoGPL2ParkedGoldhofertPushback"), Gpl2GoldhofertPushbackMesh,
+                                ToLocal({Center.X + 26.0, DepotMinY + 12.0}, -TugMinimumWorldZ + 3.0f),
+                                FVector::OneVector, TugRotation.Yaw, TugRotation.Roll);
+                        }
+                        if (RampLabBeltLoaderMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoRampLabParkedBeltLoader"), RampLabBeltLoaderMesh,
+                                ToLocal({Center.X - 29.0, DepotMinY + 14.0}, GroundedZ(RampLabBeltLoaderMesh)),
+                                FVector::OneVector, -90.0f);
+                        }
+                        if (Gpl2CateringTruckMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoGPL2ParkedCateringTruck"), Gpl2CateringTruckMesh,
+                                ToLocal({Center.X - 29.0, DepotMinY + 46.0}), FVector::OneVector);
+                        }
+                        if (Gpl2BaggageCartTrainMesh != nullptr) {
+                            AddStaticAsset(TEXT("DemoGPL2ParkedBaggageCartTrain"), Gpl2BaggageCartTrainMesh,
+                                ToLocal({Center.X, DepotMinY + 44.0}), FVector::OneVector);
+                        }
+                        if (GseDepotCanopyMesh != nullptr) {
+                            // Open-sided static shelter occupies only the back
+                            // edge of the authored GSE pad. Parked equipment
+                            // remains visible and no collision or operational
+                            // participant is introduced.
+                            const double CanopyGroundZ = -GseDepotCanopyMesh->GetBoundingBox().Min.Z + 3.0;
+                            AddStaticAsset(TEXT("DemoRampLabGseDepotCanopy"), GseDepotCanopyMesh,
+                                ToLocal({Center.X + 12.0, DepotMaxY - 10.0}, CanopyGroundZ),
+                                FVector::OneVector);
+                        }
+                        if (Cc0PolyHavenFencePanelMesh != nullptr && Area.footprint.size() >= 4) {
+                            auto* Fence = NewObject<UInstancedStaticMeshComponent>(
+                                this, TEXT("DemoGseDepotPerimeterFence"));
+                            Fence->SetupAttachment(SceneRoot);
+                            Fence->SetStaticMesh(Cc0PolyHavenFencePanelMesh);
+                            Fence->SetForcedLodModel(3);
+                            Fence->SetMobility(EComponentMobility::Static);
+                            Fence->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                            Fence->SetCastShadow(false);
+                            Fence->RegisterComponent();
+                            StaticGeometry.Add(Fence);
+
+                            double MinX = Area.footprint.front().x_m, MaxX = MinX;
+                            double MinY = Area.footprint.front().y_m, MaxY = MinY;
+                            for (const auto& Point : Area.footprint) {
+                                MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                                MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                            }
+                            const double PanelSpanMeters = Cc0PolyHavenFencePanelMesh->GetBounds().BoxExtent.X * 0.02;
+                            const double FenceBaseZ = FRampLabAirportPlacement::Load().OperationalLayerHeightCm + 22.0;
+                            int32 FencePanelCount = 0;
+                            auto AddFenceRun = [this, Fence, PanelSpanMeters, FenceBaseZ, &FencePanelCount,
+                                &ToLocal](airside::Point2d Start, airside::Point2d End) {
+                                const double DeltaX = End.x_m - Start.x_m;
+                                const double DeltaY = End.y_m - Start.y_m;
+                                const double LengthMeters = FMath::Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
+                                if (LengthMeters <= 0.01 || PanelSpanMeters <= 0.01) return;
+                                const int32 PanelCount = FMath::Max(1,
+                                    FMath::RoundToInt(LengthMeters / PanelSpanMeters));
+                                const double InstanceSpanScale = LengthMeters / (PanelCount * PanelSpanMeters);
+                                const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(-DeltaY, DeltaX));
+                                for (int32 PanelIndex = 0; PanelIndex < PanelCount; ++PanelIndex) {
+                                    const double T = (PanelIndex + 0.5) / PanelCount;
+                                    const airside::Point2d Midpoint{
+                                        Start.x_m + DeltaX * T, Start.y_m + DeltaY * T};
+                                    Fence->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f),
+                                        ToLocal(Midpoint, FenceBaseZ), FVector(InstanceSpanScale, 1.0, 1.0)));
+                                    ++FencePanelCount;
+                                }
+                            };
+
+                            // Preserve the existing service-road entrance through both
+                            // side fences; the opening aligns with its 7 m authored width.
+                            constexpr double RoadEntranceHalfWidthMeters = 4.0;
+                            const double EntranceMinY = Center.Y - RoadEntranceHalfWidthMeters;
+                            const double EntranceMaxY = Center.Y + RoadEntranceHalfWidthMeters;
+                            AddFenceRun({MinX, MinY}, {MaxX, MinY});
+                            AddFenceRun({MinX, MaxY}, {MaxX, MaxY});
+                            AddFenceRun({MinX, MinY}, {MinX, EntranceMinY});
+                            AddFenceRun({MinX, EntranceMaxY}, {MinX, MaxY});
+                            AddFenceRun({MaxX, MinY}, {MaxX, EntranceMinY});
+                            AddFenceRun({MaxX, EntranceMaxY}, {MaxX, MaxY});
+                            UE_LOG(LogRampLab, Display,
+                                TEXT("Synthetic GSE depot CC0 fence: static_panels=%d service_road_openings=2 panel_width_m=%.2f forced_lod=2 collision=false"),
+                                FencePanelCount, PanelSpanMeters);
+                        }
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Synthetic GSE staging dressing: project_baggage_train_count=%d gpu_count=2 gpl2_goldhofert_tug=%s gpl2_catering_truck=%s gpl2_baggage_cart_train=%s area=%s open_air_depot=true static=true collision=false"),
+                            TrailerTrainIndex,
+                            Gpl2GoldhofertPushbackMesh != nullptr ? TEXT("present") : TEXT("missing"),
+                            Gpl2CateringTruckMesh != nullptr ? TEXT("present") : TEXT("missing"),
+                            Gpl2BaggageCartTrainMesh != nullptr ? TEXT("present") : TEXT("missing"),
+                            *Id);
+                        // The depot is an open-air equipment staging area. Do not
+                        // add the generic support-building proxy and roof over its
+                        // footprint; that blank wall obscures the parked equipment.
+                        continue;
+                    }
                     if (Area.kind == "fuel_staging") {
+                        if (Cc0BulkFuelStoreMesh != nullptr) {
+                            const double FuelFarmCenterY = Center.Y + 12.0;
+                            for (int32 Store = 0; Store < 3; ++Store)
+                                AddStaticAsset(TEXT("DemoCC0BulkFuelStore"), Cc0BulkFuelStoreMesh,
+                                    FVector((Center.X + (Store - 1) * 15.0) * 100.0,
+                                        -FuelFarmCenterY * 100.0, 120.0), FVector::OneVector);
+                            if (RampLabFuelServiceTruckMesh != nullptr) {
+                                AddStaticAsset(TEXT("DemoRampLabParkedFuelServiceTruck"),
+                                    RampLabFuelServiceTruckMesh,
+                                    FVector((Center.X + 25.0) * 100.0,
+                                        -(FuelFarmCenterY - 18.0) * 100.0, 157.0),
+                                    FVector::OneVector, 180.0f);
+                            }
+                            const FVector2D BermCenter(Center.X, FuelFarmCenterY);
+                            AddBox(TEXT("DemoFuelFarmBermWest"),
+                                FVector((BermCenter.X - 25.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                                FVector(0.6, 22.0, 0.7), 0.0f, Apron, false);
+                            AddBox(TEXT("DemoFuelFarmBermEast"),
+                                FVector((BermCenter.X + 25.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                                FVector(0.6, 22.0, 0.7), 0.0f, Apron, false);
+                            AddBox(TEXT("DemoFuelFarmBermNorth"),
+                                FVector(BermCenter.X * 100.0, -(BermCenter.Y + 11.0) * 100.0, 51.0),
+                                FVector(50.0, 0.6, 0.7), 0.0f, Apron, false);
+                            continue;
+                        }
+                        // The simulator-authored FUEL_STAGING footprint anchors
+                        // visual-only storage tanks; these are not simulator entities.
+                        auto* FuelTankShells = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankShells"));
+                        FuelTankShells->SetupAttachment(SceneRoot);
+                        FuelTankShells->SetStaticMesh(CylinderMesh);
+                        FuelTankShells->SetMobility(EComponentMobility::Static);
+                        FuelTankShells->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankShells->SetMaterial(0, CreateMaterial(FLinearColor(0.48f, 0.56f, 0.57f)));
+                        FuelTankShells->RegisterComponent();
+                        StaticGeometry.Add(FuelTankShells);
+
+                        auto* FuelTankRoofs = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankRoofs"));
+                        FuelTankRoofs->SetupAttachment(SceneRoot);
+                        FuelTankRoofs->SetStaticMesh(CylinderMesh);
+                        FuelTankRoofs->SetMobility(EComponentMobility::Static);
+                        FuelTankRoofs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankRoofs->SetMaterial(0, CreateMaterial(FLinearColor(0.15f, 0.19f, 0.20f)));
+                        FuelTankRoofs->RegisterComponent();
+                        StaticGeometry.Add(FuelTankRoofs);
+
+                        auto* FuelTankVents = NewObject<UInstancedStaticMeshComponent>(
+                            this, TEXT("DemoFuelStorageTankVents"));
+                        FuelTankVents->SetupAttachment(SceneRoot);
+                        FuelTankVents->SetStaticMesh(CylinderMesh);
+                        FuelTankVents->SetMobility(EComponentMobility::Static);
+                        FuelTankVents->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        FuelTankVents->SetMaterial(0, CreateMaterial(FLinearColor(0.10f, 0.13f, 0.14f)));
+                        FuelTankVents->RegisterComponent();
+                        StaticGeometry.Add(FuelTankVents);
+
+                        const double OperationalOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
+                        const double FuelFarmCenterY = Center.Y + 12.0;
+                        constexpr double TankHeightMeters = 6.0;
+                        for (int32 Tank = 0; Tank < 3; ++Tank) {
+                            const double TankX = Center.X + (Tank - 1) * 21.0;
+                            const FVector TankLocation(TankX * 100.0, -FuelFarmCenterY * 100.0,
+                                OperationalOffsetCm + 16.0 + TankHeightMeters * 50.0);
+                            FuelTankShells->AddInstance(FTransform(FRotator::ZeroRotator, TankLocation,
+                                FVector(8.4, 8.4, TankHeightMeters)));
+                            FuelTankRoofs->AddInstance(FTransform(FRotator::ZeroRotator,
+                                TankLocation + FVector(0.0, 0.0, TankHeightMeters * 50.0 - 5.0),
+                                FVector(8.15, 8.15, 0.16)));
+                            FuelTankVents->AddInstance(FTransform(FRotator::ZeroRotator,
+                                TankLocation + FVector(0.0, 0.0, TankHeightMeters * 50.0 + 32.0),
+                                FVector(0.24, 0.24, 0.64)));
+                            ++FuelStorageTankCount;
+                        }
+
+                        // Low containment walls frame the tanks while leaving the
+                        // service-road side open; they have no collision or routing role.
+                        const FVector2D BermCenter = FVector2D(Center.X, FuelFarmCenterY);
+                        AddBox(TEXT("DemoFuelFarmBermWest"),
+                            FVector((BermCenter.X - 30.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                            FVector(0.6, 26.0, 0.7), 0.0f, Apron, false);
+                        AddBox(TEXT("DemoFuelFarmBermEast"),
+                            FVector((BermCenter.X + 30.0) * 100.0, -BermCenter.Y * 100.0, 51.0),
+                            FVector(0.6, 26.0, 0.7), 0.0f, Apron, false);
+                        AddBox(TEXT("DemoFuelFarmBermNorth"),
+                            FVector(BermCenter.X * 100.0, -(BermCenter.Y + 13.0) * 100.0, 51.0),
+                            FVector(60.0, 0.6, 0.7), 0.0f, Apron, false);
+
                         for (int32 Bay = 0; Bay < 4; ++Bay) {
                             const FVector BayLocation(Center.X * 100.0 + (Bay - 1.5) * 1250.0, -Center.Y * 100.0, 48.0);
                             AddBox(TEXT("DemoFuelStagingBay"), BayLocation, FVector(9.0, 0.25, 0.12), 0.0f, Marking);
                         }
                         continue;
                     }
+                    // LocationCm and SizeMeters intentionally use different units;
+                    // convert all proportional position offsets before adding them.
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
-                    AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f, Building);
-                    AddBox(FString(TEXT("DemoBuildingRoof_")) + Id, Location + FVector(0, 0, Size.Z * 55.0),
-                        FVector(Size.X + 5.0, Size.Y + 5.0, 1.2), 0.0f, BuildingRoof);
+                    const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
+                        && (Cc0AirportTerminalNoBridgesMesh != nullptr
+                            || OriginalFboTerminalMesh != nullptr || Cc0AirportTerminalMesh != nullptr);
+                    const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
+                        && (OriginalMaintenanceHangarMesh != nullptr || Cc0AircraftHangarMesh != nullptr);
+                    UMaterialInstanceDynamic* StructureSurface =
+                        Area.kind == "maintenance_overflow" || Area.kind == "gse_depot"
+                            ? HangarFacade : Building;
+                    // A real imported structure replaces the old box proxy. Keeping
+                    // both put the detailed mesh on top of a second building-sized
+                    // slab, obscuring its lower facade and lifting it off the pad.
+                    if (!bUsesTerminalAsset && !bUsesHangarAsset)
+                        AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
+                            StructureSurface);
+                    if (Area.kind == "terminal_apron" && bUsesTerminalAsset) {
+                        // Prefer the original project-authored FBO terminal. Its
+                        // pivot is on the foundation, and its apron facade points
+                        // +Y. Derive a uniform fit from the simulator's support pad.
+                        // The CC0 hall without passenger bridges fits the synthetic
+                        // terminal support area while avoiding bridges that would
+                        // imply gate stands absent from this scenario. Its source
+                        // dimensions are 128 x 79.94 m and its materials are the
+                        // already-imported CC0 PBR set. Scale it to 90% so the
+                        // whole hall fits inside the 240 x 90 m synthetic support
+                        // area rather than the narrower proxy-building estimate.
+                        const bool bUsesDetailedCc0Hall = OriginalFboTerminalMesh == nullptr
+                            && Cc0AirportTerminalNoBridgesMesh != nullptr;
+                        UStaticMesh* TerminalMesh = OriginalFboTerminalMesh != nullptr
+                            ? OriginalFboTerminalMesh
+                            : Cc0AirportTerminalNoBridgesMesh != nullptr
+                                ? Cc0AirportTerminalNoBridgesMesh : Cc0AirportTerminalMesh;
+                        const double TerminalScale = bUsesDetailedCc0Hall
+                            ? FMath::Min((Bounds.X * 0.72) / 128.0, 0.90)
+                            : OriginalFboTerminalMesh != nullptr
+                                ? FMath::Min((Bounds.X * 0.86) / 82.0, (Bounds.Y * 0.78) / 27.0)
+                                : 0.68;
+                        AddStaticAsset(bUsesDetailedCc0Hall ? TEXT("DemoCC0AirportTerminalNoBridges")
+                                : OriginalFboTerminalMesh != nullptr
+                                    ? TEXT("DemoRampLabFboTerminal") : TEXT("DemoCC0AirportTerminal"),
+                            TerminalMesh, Location - FVector(0.0, 0.0, 500.0),
+                            FVector(TerminalScale));
+                        // Keep the existing non-colliding CC-BY tower visible
+                        // after replacing the previous branch's early continue.
+                        const FVector TowerBase = Location + FVector(
+                            Size.X * 0.72 * 100.0, Size.Y * 1.55 * 100.0, -500.0);
+                        if (ControlTowerMesh != nullptr)
+                            AddStaticAsset(TEXT("DemoRampLabControlTower"), ControlTowerMesh,
+                                TowerBase, FVector::OneVector);
+                        continue;
+                    }
+                    if (Area.kind == "maintenance_overflow") {
+                        if (Cc0AircraftHangarMesh != nullptr) {
+                            // The imported Innerscene CC0 hangar is 75 x 62 m and
+                            // centered at Z=12.5 m. The support-area proxy center is
+                            // already 5 m above the pavement, so this 7.5 m offset
+                            // places the mesh bottom on the pad without changing
+                            // simulator geometry or adding collision.
+                            AddStaticAsset(TEXT("DemoCC0AircraftHangar"), Cc0AircraftHangarMesh,
+                                Location + FVector(0.0, 0.0, 750.0), FVector::OneVector);
+                            continue;
+                        }
+                        if (OriginalMaintenanceHangarMesh != nullptr) {
+                            const double GroundOffsetCm = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(TEXT("DemoOriginalMaintenanceHangar"), OriginalMaintenanceHangarMesh,
+                                FVector(Location.X, Location.Y, GroundOffsetCm), FVector::OneVector);
+                            continue;
+                        }
+                        // The simulator's maintenance support footprint anchors a
+                        // static gabled hangar. Its roof is purely visual and adds
+                        // no operational or collision semantics.
+                        const double HalfWidthMeters = Size.Y * 0.5;
+                        const double RoofRiseMeters = 2.5;
+                        const double RoofSlopeDegrees = FMath::RadiansToDegrees(
+                            FMath::Atan2(RoofRiseMeters, HalfWidthMeters));
+                        const double RoofPanelWidthMeters = FMath::Sqrt(
+                            HalfWidthMeters * HalfWidthMeters + RoofRiseMeters * RoofRiseMeters);
+                        const double EaveHeightCm = Size.Z * 50.0;
+                        for (const double Side : {-1.0, 1.0}) {
+                            const FVector RoofLocation = Location + FVector(0.0,
+                                Side * HalfWidthMeters * 25.0,
+                                EaveHeightCm + RoofRiseMeters * 50.0);
+                            AddRotatedBox(FString::Printf(TEXT("DemoHangarRoof_%s_%d"), *Id,
+                                    Side < 0.0 ? 0 : 1),
+                                RoofLocation,
+                                FVector(Size.X + 5.0, RoofPanelWidthMeters, 0.8),
+                                FRotator(0.0, 0.0, -Side * RoofSlopeDegrees), BuildingRoof);
+                        }
+                        AddBox(TEXT("DemoHangarRidge_") + Id,
+                            Location + FVector(0.0, 0.0, EaveHeightCm + RoofRiseMeters * 100.0 + 18.0),
+                            FVector(Size.X + 7.0, 0.9, 0.35), 0.0f, BuildingRoof);
+                    } else {
+                        AddBox(FString(TEXT("DemoBuildingRoof_")) + Id, Location + FVector(0, 0, Size.Z * 55.0),
+                            FVector(Size.X + 5.0, Size.Y + 5.0, 1.2), 0.0f, BuildingRoof);
+                    }
                     if (Area.kind == "terminal_apron") {
-                        AddBox(TEXT("DemoTerminalGlazing"), Location + FVector(0, -Size.Y * 0.42, 40.0),
+                        // Local simulator north maps to negative Unreal Y; the
+                        // apron-facing terminal facade is therefore positive Y.
+                        AddBox(TEXT("DemoTerminalGlazing"), Location + FVector(0, Size.Y * 0.51 * 100.0, 40.0),
                             FVector(Size.X * 0.82, 0.6, Size.Z * 0.30), 0.0f,
-                            CreateMaterial(FLinearColor(0.18f, 0.34f, 0.39f)));
+                            CreateMaterial(FLinearColor(0.23f, 0.43f, 0.48f)));
+                        const auto Mullion = CreateMaterial(FLinearColor(0.075f, 0.13f, 0.15f));
+                        for (int32 Window = -10; Window <= 10; ++Window)
+                            AddBox(FString::Printf(TEXT("DemoTerminalMullion_%d"), Window),
+                                Location + FVector(Window * Size.X * 0.04 * 100.0, Size.Y * 0.516 * 100.0, 40.0),
+                                FVector(0.42, 0.82, Size.Z * 0.31), 0.0f, Mullion);
+                        for (int32 Rail = -1; Rail <= 1; Rail += 2)
+                            AddBox(FString::Printf(TEXT("DemoTerminalGlazingRail_%d"), Rail),
+                                Location + FVector(0.0, Size.Y * 0.525 * 100.0, 40.0 + Rail * Size.Z * 0.10 * 100.0),
+                                FVector(Size.X * 0.82, 0.84, 0.16), 0.0f, Mullion);
+                        AddBox(TEXT("DemoTerminalCanopy"), Location + FVector(0.0, Size.Y * 0.55 * 100.0, 78.0),
+                            FVector(Size.X * 0.89, 3.8, 0.42), 0.0f, CreateMaterial(FLinearColor(0.16f, 0.22f, 0.23f)));
+                        const auto CanopySupport = CreateMaterial(FLinearColor(0.27f, 0.30f, 0.30f));
+                        for (int32 Support = -3; Support <= 3; ++Support) {
+                            const double X = Support * Size.X * 0.115 * 100.0;
+                            AddBox(FString::Printf(TEXT("DemoTerminalCanopySupport_%d"), Support),
+                                Location + FVector(X, Size.Y * 0.55 * 100.0, -155.0),
+                                FVector(0.34, 0.34, 5.9), 0.0f, CanopySupport);
+                        }
+                        const auto RoofEquipment = CreateMaterial(FLinearColor(0.30f, 0.33f, 0.33f));
+                        for (int32 Unit = -2; Unit <= 2; ++Unit) {
+                            AddBox(FString::Printf(TEXT("DemoTerminalRooftopUnit_%d"), Unit),
+                                Location + FVector(Unit * Size.X * 0.17 * 100.0, -Size.Y * 0.08 * 100.0, Size.Z * 0.66 * 100.0),
+                                FVector(5.2, 3.4, 1.8), 0.0f, RoofEquipment);
+                        }
+
+                        // A compact control tower gives the fictional terminal
+                        // a readable airport silhouette in the overview. Its
+                        // placement is derived from the terminal support-area
+                        // bounds and remains collision-free scene dressing.
+                        const FVector TowerBase = Location + FVector(Size.X * 0.40 * 100.0, 0.0, Size.Z * 50.0);
+                        if (ControlTowerMesh != nullptr) {
+                            // The project-owned tower is a static, non-colliding silhouette.
+                            AddStaticAsset(TEXT("DemoRampLabControlTower"), ControlTowerMesh,
+                                TowerBase, FVector::OneVector);
+                        } else {
+                            const auto TowerWall = CreateMaterial(FLinearColor(0.30f, 0.35f, 0.36f));
+                            const auto TowerGlass = CreateMaterial(FLinearColor(0.055f, 0.17f, 0.20f));
+                            const auto TowerRoof = CreateMaterial(FLinearColor(0.10f, 0.15f, 0.16f));
+                            AddBox(TEXT("DemoTerminalTowerShaft"), TowerBase + FVector(0, 0, 1100),
+                                FVector(7.0, 7.0, 22.0), 0.0f, TowerWall);
+                            AddBox(TEXT("DemoTerminalTowerCab"), TowerBase + FVector(0, 0, 2450),
+                                FVector(13.0, 9.0, 5.0), 0.0f, TowerGlass);
+                            AddBox(TEXT("DemoTerminalTowerRoof"), TowerBase + FVector(0, 0, 2730),
+                                FVector(14.0, 10.0, 0.7), 0.0f, TowerRoof);
+                            AddBox(TEXT("DemoTerminalTowerAntenna"), TowerBase + FVector(0, 0, 3150),
+                                FVector(0.18, 0.18, 8.0), 0.0f, TowerRoof);
+                        }
+                    } else {
+                        // Repeated narrow door ribs and a high-contrast service door
+                        // give the fictional depot and maintenance sheds scale cues.
+                        const auto Door = CreateMaterial(FLinearColor(0.12f, 0.18f, 0.20f));
+                        const int32 DoorCount = Area.kind == "maintenance_overflow" ? 4 : 2;
+                        for (int32 DoorIndex = 0; DoorIndex < DoorCount; ++DoorIndex) {
+                            const double X = (DoorIndex - (DoorCount - 1) * 0.5) * Size.X * 0.22 * 100.0;
+                            const FVector DoorLocation = Location + FVector(X,
+                                -Size.Y * 0.51 * 100.0, -Size.Z * 0.155 * 100.0);
+                            AddBox(FString::Printf(TEXT("DemoServiceDoor_%s_%d"), *Id, DoorIndex),
+                                DoorLocation,
+                                FVector(Size.X * 0.19, 0.36, Size.Z * 0.69), 0.0f, Door);
+                            for (int32 Rib = 1; Rib < 5; ++Rib)
+                                AddBox(FString::Printf(TEXT("DemoServiceDoorRib_%s_%d_%d"), *Id, DoorIndex, Rib),
+                                    DoorLocation + FVector(0.0, -Size.Y * 0.006 * 100.0,
+                                        Size.Z * (Rib * 0.14 - 0.35) * 100.0),
+                                    FVector(Size.X * 0.18, 0.18, 0.12), 0.0f, BuildingRoof);
+                        }
+                        AddBox(TEXT("DemoBuildingGutter_") + Id,
+                            Location + FVector(0.0, -Size.Y * 0.49 * 100.0, Size.Z * 0.56 * 100.0),
+                            FVector(Size.X * 0.94, 0.35, 0.28), 0.0f, BuildingRoof);
                     }
                 }
+
+                // Fill the landside gap between the terminal and the simulator's
+                // maintenance pad with a project-authored hangar. This is static
+                // synthetic-airport scenery only: it has no simulator identity,
+                // route, task, collision, or operational footprint.
+                if (OriginalMaintenanceHangarMesh != nullptr) {
+                    const double GroundOffsetCm = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z;
+                    AddStaticAsset(TEXT("DemoVisualOnlySecondaryHangar"), OriginalMaintenanceHangarMesh,
+                        ToLocal({300.0, 492.0}, GroundOffsetCm), FVector::OneVector);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only hangar: asset=SM_RampLabMaintenanceHangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false"));
+                }
+                if (OriginalAirsideOpsAnnexMesh != nullptr) {
+                    const double GroundOffsetCm = -OriginalAirsideOpsAnnexMesh->GetBoundingBox().Min.Z;
+                    AddStaticAsset(TEXT("DemoVisualOnlyAirsideOpsAnnex"), OriginalAirsideOpsAnnexMesh,
+                        ToLocal({380.0, 492.0}, GroundOffsetCm), FVector::OneVector);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false"));
+                }
+                if (OriginalCargoHangarMesh != nullptr) {
+                    const double GroundOffsetCm = -OriginalCargoHangarMesh->GetBoundingBox().Min.Z;
+                    AddStaticAsset(TEXT("DemoVisualOnlyCargoHangar"), OriginalCargoHangarMesh,
+                        ToLocal({165.0, 552.0}, GroundOffsetCm), FVector::OneVector);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false"));
+                }
+                if (StaticDisplayTurbopropMesh != nullptr) {
+                    const auto DisplayAircraftGroundOffset = [](UStaticMesh* Mesh) {
+                        return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;
+                    };
+                    // This rounded display pad is static and non-colliding; it
+                    // adds no surface, route, support area, or authority to the
+                    // simulator's AirportDesign.
+                    auto* DisplayPad = NewObject<UProceduralMeshComponent>(this,
+                        TEXT("DemoVisualOnlyMaintenanceDisplayPad"));
+                    DisplayPad->SetupAttachment(SceneRoot);
+                    DisplayPad->SetMobility(EComponentMobility::Static);
+                    DisplayPad->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    DisplayPad->SetCastShadow(false);
+                    TArray<FVector> PadVertices{FVector::ZeroVector};
+                    TArray<FVector> PadNormals{FVector::UpVector};
+                    TArray<FVector2D> PadUvs{FVector2D(0.5, 0.5)};
+                    TArray<FColor> PadColors{FColor::White};
+                    TArray<FProcMeshTangent> PadTangents{FProcMeshTangent(FVector::ForwardVector, false)};
+                    TArray<int32> PadTriangles;
+                    constexpr double PadHalfWidthCm = 4500.0;
+                    constexpr double PadHalfLengthCm = 3500.0;
+                    constexpr double PadCornerRadiusCm = 450.0;
+                    constexpr int32 PadCornerSegments = 6;
+                    struct FDisplayPadCorner { FVector2D Center; double StartDegrees; double EndDegrees; };
+                    const FDisplayPadCorner PadCorners[] = {
+                        {FVector2D(PadHalfWidthCm - PadCornerRadiusCm, PadHalfLengthCm - PadCornerRadiusCm), 0.0, 90.0},
+                        {FVector2D(-PadHalfWidthCm + PadCornerRadiusCm, PadHalfLengthCm - PadCornerRadiusCm), 90.0, 180.0},
+                        {FVector2D(-PadHalfWidthCm + PadCornerRadiusCm, -PadHalfLengthCm + PadCornerRadiusCm), 180.0, 270.0},
+                        {FVector2D(PadHalfWidthCm - PadCornerRadiusCm, -PadHalfLengthCm + PadCornerRadiusCm), 270.0, 360.0},
+                    };
+                    for (const auto& Corner : PadCorners) {
+                        for (int32 Segment = 0; Segment <= PadCornerSegments; ++Segment) {
+                            const double Alpha = static_cast<double>(Segment) / PadCornerSegments;
+                            const double Angle = FMath::DegreesToRadians(
+                                FMath::Lerp(Corner.StartDegrees, Corner.EndDegrees, Alpha));
+                            const double X = Corner.Center.X + PadCornerRadiusCm * FMath::Cos(Angle);
+                            const double Y = Corner.Center.Y + PadCornerRadiusCm * FMath::Sin(Angle);
+                            PadVertices.Emplace(X, Y, 0.0);
+                            PadNormals.Add(FVector::UpVector);
+                            PadUvs.Emplace(X / 1000.0, Y / 1000.0);
+                            PadColors.Add(FColor::White);
+                            PadTangents.Emplace(FVector::ForwardVector, false);
+                        }
+                    }
+                    const int32 PadPerimeterCount = PadVertices.Num() - 1;
+                    for (int32 Vertex = 0; Vertex < PadPerimeterCount; ++Vertex) {
+                        PadTriangles.Add(0);
+                        PadTriangles.Add(((Vertex + 1) % PadPerimeterCount) + 1);
+                        PadTriangles.Add(Vertex + 1);
+                    }
+                    DisplayPad->CreateMeshSection(0, PadVertices, PadTriangles, PadNormals,
+                        PadUvs, PadColors, PadTangents, false);
+                    DisplayPad->SetMaterial(0, Apron);
+                    const FRampLabAirportPlacement DisplayPadPlacement = FRampLabAirportPlacement::Load();
+                    DisplayPad->SetWorldLocation(ToLocal({300.0, 590.0},
+                        DisplayPadPlacement.OperationalLayerHeightCm + 0.5));
+                    DisplayPad->RegisterComponent();
+                    StaticGeometry.Add(DisplayPad);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceRegionalJet"), StaticDisplayRegionalJetMesh,
+                        ToLocal({274.0, 590.0}, DisplayAircraftGroundOffset(StaticDisplayRegionalJetMesh)),
+                        FVector::OneVector, -90.0f);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceBusinessJet"), StaticDisplayBusinessJetMesh,
+                        ToLocal({303.5, 590.0}, DisplayAircraftGroundOffset(StaticDisplayBusinessJetMesh)),
+                        FVector::OneVector, -90.0f);
+                    AddStaticAsset(TEXT("DemoVisualOnlyMaintenanceTurboprop"), StaticDisplayTurbopropMesh,
+                        ToLocal({330.0, 590.0}, DisplayAircraftGroundOffset(StaticDisplayTurbopropMesh)),
+                        FVector::OneVector, -90.0f);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic campus visual-only maintenance display: pad=90x70m center_local_x_m=300 center_local_y_m=590 aircraft=SM_CC0RegionalJetAirliner,SM_CC0MidsizeBusinessJet,SM_CC0RegionalTurbopropAirliner yaw_deg=0 collision=false simulator_entities=false airport_design_surface=false"));
+                }
+
+                // Static airport dressing is deliberately clear of every
+                // simulator-authored movement surface and has no collision.
+                const auto FenceMaterial = CreateMaterial(FLinearColor(0.19f, 0.23f, 0.22f));
+                const auto FenceShadow = CreateMaterial(FLinearColor(0.10f, 0.14f, 0.14f));
+                auto* FencePosts = NewObject<UInstancedStaticMeshComponent>(this, TEXT("DemoPerimeterFencePosts"));
+                FencePosts->SetupAttachment(SceneRoot);
+                FencePosts->SetStaticMesh(CubeMesh);
+                FencePosts->SetMobility(EComponentMobility::Static);
+                FencePosts->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                FencePosts->SetMaterial(0, FenceMaterial);
+                FencePosts->RegisterComponent();
+                for (const double X : {-760.0, 760.0}) {
+                    for (double Y = -42.0; Y < 590.0; Y += 8.0) {
+                        const FVector PostLocation = ToLocal({X, Y}, 0.0) + FVector(0, 0, 110);
+                        FencePosts->AddInstance(FTransform(FRotator::ZeroRotator, PostLocation, FVector(0.12, 0.12, 2.2)));
+                    }
+                    AddBox(FString::Printf(TEXT("DemoPerimeterRailLow_%d"), static_cast<int32>(X)),
+                        ToLocal({X, 274.0}, 0.0) + FVector(0, 0, 60), FVector(0.08, 6.3, 0.08), 0.0f, FenceShadow);
+                    AddBox(FString::Printf(TEXT("DemoPerimeterRailHigh_%d"), static_cast<int32>(X)),
+                        ToLocal({X, 274.0}, 0.0) + FVector(0, 0, 165), FVector(0.08, 6.3, 0.08), 0.0f, FenceMaterial);
+                }
+
+                // A windsock and segmented mast provide a recognizable human
+                // scale landmark beside the runway without implying extra traffic.
+                const FVector SockBase = ToLocal({-670.0, 68.0}, 0.0);
+                if (CcByWindsockMesh != nullptr) {
+                    AddStaticAsset(TEXT("DemoCCBYWindsock"), CcByWindsockMesh,
+                        SockBase, FVector::OneVector, 90.0f);
+                } else {
+                    const auto SockOrange = CreateMaterial(FLinearColor(0.88f, 0.19f, 0.045f));
+                    AddBox(TEXT("DemoWindsockPole"), SockBase + FVector(0, 0, 420), FVector(0.22, 0.22, 8.4), 0.0f, FenceMaterial);
+                    AddBox(TEXT("DemoWindsockBoom"), SockBase + FVector(430, 0, 820), FVector(8.6, 0.16, 0.16), 0.0f, FenceMaterial);
+                    for (int32 Band = 0; Band < 5; ++Band)
+                        AddBox(FString::Printf(TEXT("DemoWindsockBand_%d"), Band), SockBase + FVector(900 + Band * 125, 0, 820),
+                            FVector(2.3, 0.82, 0.16), 0.0f, Band % 2 == 0 ? SockOrange : Marking);
+                }
+
                 const auto PoleMaterial = CreateMaterial(FLinearColor(0.19f, 0.21f, 0.20f));
                 const auto LampMaterial = CreateMaterial(FLinearColor(0.72f, 0.62f, 0.40f));
                 for (const double X : {-520.0, 520.0}) for (const double Y : {338.0, 450.0}) {
@@ -523,9 +2130,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Light->SetWorldLocation(PoleBase + FVector(0, -420, 1640));
                     Light->RegisterComponent();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d; local meters at 100 cm/m"),
+                int32 BoxInstanceCount = 0;
+                for (const FAirportBoxInstanceBatch& Batch : BoxInstanceBatches) {
+                    if (Batch.Component != nullptr) BoxInstanceCount += Batch.Component->GetInstanceCount();
+                }
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instance_component=HISM tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
-                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()));
+                    static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
+                    DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
+                    FencePosts->GetInstanceCount(),
+                    BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
+                    FuelStorageTankCount, ParkingStallCount, ParkingCarCount,
+                    RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount,
+                    BoxInstanceBatches.Num(), BoxInstanceCount);
                 return;
             }
         }
@@ -759,18 +2376,98 @@ void ARampLabAirportEnvironment::AddBox(
     FVector LocationCm,
     FVector SizeMeters,
     float YawDegrees,
-    UMaterialInstanceDynamic* Material)
+    UMaterialInstanceDynamic* Material,
+    bool bCastShadow)
+{
+    AddRotatedBox(Name, LocationCm, SizeMeters, FRotator(0.0, YawDegrees, 0.0), Material, bCastShadow);
+}
+
+void ARampLabAirportEnvironment::AddRotatedBox(
+    const FString& Name,
+    FVector LocationCm,
+    FVector SizeMeters,
+    FRotator Rotation,
+    UMaterialInstanceDynamic* Material,
+    bool bCastShadow)
 {
     const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
-    auto* Mesh = NewObject<UStaticMeshComponent>(this, *Name);
+    UInstancedStaticMeshComponent* Batch = nullptr;
+    for (const FAirportBoxInstanceBatch& Existing : BoxInstanceBatches) {
+        if (Existing.Material == Material && Existing.bCastShadow == bCastShadow) {
+            Batch = Existing.Component;
+            break;
+        }
+    }
+    if (Batch == nullptr) {
+        const int32 BatchIndex = BoxInstanceBatches.Num();
+        const FName ComponentName = *FString::Printf(TEXT("DemoAirportBoxBatch_%03d"), BatchIndex);
+        Batch = NewObject<UInstancedStaticMeshComponent>(this, ComponentName);
+        Batch->SetupAttachment(SceneRoot);
+        Batch->SetStaticMesh(CubeMesh);
+        Batch->SetMobility(EComponentMobility::Static);
+        Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Batch->SetMaterial(0, Material);
+        Batch->SetCastShadow(bCastShadow);
+        Batch->RegisterComponent();
+        StaticGeometry.Add(Batch);
+        BoxInstanceBatches.Add({Material, Batch, bCastShadow});
+    }
+
+    const FTransform WorldTransform(
+        Rotation,
+        LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm),
+        SizeMeters);
+    Batch->AddInstance(WorldTransform, true);
+}
+
+void ARampLabAirportEnvironment::AddStaticAsset(
+    const FString& Name, UStaticMesh* Asset, FVector LocationCm, FVector Scale,
+    float YawDegrees, float RollDegrees, float PitchDegrees)
+{
+    if (Asset == nullptr) return;
+    const FRampLabAirportPlacement Placement = FRampLabAirportPlacement::Load();
+    const FName ComponentName = MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(), *Name);
+    auto* Mesh = NewObject<UStaticMeshComponent>(this, ComponentName);
     Mesh->SetupAttachment(SceneRoot);
-    Mesh->SetStaticMesh(CubeMesh);
+    Mesh->SetStaticMesh(Asset);
+    // Static dressing uses its authored screen-size LODs. Forcing LOD0 across
+    // the wide airport views needlessly submits nearly one million extra GSE
+    // triangles; close equipment views can still select the detailed source LOD.
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    Mesh->SetWorldLocation(LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm));
-    Mesh->SetWorldRotation(FRotator(0.0, YawDegrees, 0.0));
-    Mesh->SetWorldScale3D(SizeMeters / 1.0);
-    Mesh->SetMaterial(0, Material);
+    const FVector AssetLocation = LocationCm + FVector(0.0, 0.0, Placement.OperationalLayerHeightCm);
+    const FRotator AssetRotation(PitchDegrees, YawDegrees, RollDegrees);
+    const FTransform AssetWorldTransform(AssetRotation, AssetLocation, Scale);
+    Mesh->SetRelativeTransform(AssetWorldTransform.GetRelativeTransform(SceneRoot->GetComponentTransform()));
+    Mesh->SetMobility(EComponentMobility::Static);
     Mesh->RegisterComponent();
+    if (Name == TEXT("DemoRampLabFboTerminal") && FboFacadeConcreteMaterial != nullptr) {
+        const TArray<FStaticMaterial>& Slots = Asset->GetStaticMaterials();
+        bool bBoundCladding = false;
+        bool bReplacedMissingSafetyMaterial = false;
+        for (int32 SlotIndex = 0; SlotIndex < Slots.Num(); ++SlotIndex) {
+            const FString SlotName = Slots[SlotIndex].MaterialSlotName.ToString();
+            if (SlotName.Contains(TEXT("mineral_composite_cladding"), ESearchCase::IgnoreCase)) {
+                Mesh->SetMaterial(SlotIndex, FboFacadeConcreteMaterial);
+                bBoundCladding = true;
+            } else if (SlotName.Contains(TEXT("amber_safety_marker"), ESearchCase::IgnoreCase)
+                && Asset->GetMaterial(SlotIndex) != nullptr
+                && Asset->GetMaterial(SlotIndex)->GetName() == TEXT("WorldGridMaterial")) {
+                // The terminal FBX importer leaves this authored amber slot on
+                // Unreal's checkerboard fallback. Replace the imported fallback
+                // with the source model's project-authored safety color.
+                Mesh->SetMaterial(SlotIndex, CreateMaterial(FLinearColor(0.92f, 0.46f, 0.045f)));
+                bReplacedMissingSafetyMaterial = true;
+            }
+        }
+        UE_LOG(LogRampLab, Display, TEXT("Goal 53 FBO material bindings: cladding=%s amber_fallback_replaced=%s slots=%d"),
+            bBoundCladding ? TEXT("true") : TEXT("false"),
+            bReplacedMissingSafetyMaterial ? TEXT("true") : TEXT("false"), Slots.Num());
+    }
+    if (Name.StartsWith(TEXT("DemoGPL2"))) {
+        UE_LOG(LogRampLab, Display, TEXT("Goal 53 static asset adapter: name=%s location=%s rotation=%s bounds=%s"),
+            *Name, *Mesh->GetComponentLocation().ToString(), *Mesh->GetComponentRotation().ToString(),
+            *Mesh->Bounds.BoxExtent.ToString());
+    }
     StaticGeometry.Add(Mesh);
 }
 

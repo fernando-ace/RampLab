@@ -1,0 +1,35 @@
+{
+  "source_commit": "56d1eac839648e0fd76fe7721530516cd5aa4420",
+  "texture": "Poly Haven Asphalt 02 CC0 diffuse, applied at 0.0048 world UV/cm",
+  "runtime": "packaged Win64 Development game",
+  "images": [
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-airport-overview.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-apron-operation.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-active-aircraft-service.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-taxi-operation.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-runway-environment.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-low-angle-aircraft.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-gse-focused.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-cinematic-hero.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-debug-mode-proof.png",
+    "evidence/goal53/after/goal53-cc0asphalt-56d1eac-presentation-mode-proof.png"
+  ],
+  "resolution": "1280x800",
+  "fps_samples": [
+    57.1,
+    63.4,
+    57.1,
+    64.7,
+    60.5,
+    64.1,
+    64.2,
+    50.4,
+    59.4,
+    55.5,
+    61.0
+  ],
+  "minimum_fps": 50.4,
+  "maximum_fps": 64.7,
+  "frames_over_500ms": 0,
+  "assessment": "Build and performance gate passed. Image inspection of overview, apron, and low-angle views still shows strong crack patterns and stretched pavement streaks; this texture/scale combination is rejected for the visual gate."
+}

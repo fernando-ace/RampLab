@@ -1,0 +1,50 @@
+{
+  "asset": "concrete_wall_009",
+  "source_page": "https://polyhaven.com/a/concrete_wall_009",
+  "api": "https://api.polyhaven.com/files/concrete_wall_009",
+  "license": "CC0 1.0 Universal",
+  "maps": {
+    "BaseColorTexture": {
+      "file": "tools\\goal53\\assets\\original-structures\\concrete_wall_009\\concrete_wall_009_diff_2k.jpg",
+      "sha256": "abcdc1ad41eb5cd58ba158f954cb00bae57c2eba13f90a1145f04edfc85cc617",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_009/concrete_wall_009_diff_2k.jpg",
+      "imported_asset": "/Game/Goal53/Materials/FboFacade/concrete_wall_009_diff_2k",
+      "srgb": true,
+      "compression": "default"
+    },
+    "NormalTexture": {
+      "file": "tools\\goal53\\assets\\original-structures\\concrete_wall_009\\concrete_wall_009_nor_gl_2k.jpg",
+      "sha256": "7523d077dc6d99defa5189dba3b735fce4d6ecad192009cd46eea8ed98bbbea4",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_009/concrete_wall_009_nor_gl_2k.jpg",
+      "imported_asset": "/Game/Goal53/Materials/FboFacade/concrete_wall_009_nor_gl_2k",
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+    },
+    "RoughnessTexture": {
+      "file": "tools\\goal53\\assets\\original-structures\\concrete_wall_009\\concrete_wall_009_rough_2k.jpg",
+      "sha256": "7cde841b0b3e658bcf49ef9a5f1d8d0eb17a260f797eebf3d11c8befcab091e0",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_009/concrete_wall_009_rough_2k.jpg",
+      "imported_asset": "/Game/Goal53/Materials/FboFacade/concrete_wall_009_rough_2k",
+      "srgb": false,
+      "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+    }
+  },
+  "unreal": {
+    "material": "/Game/Goal53/Materials/FboFacade/M_RampLabFboFacadeConcrete",
+    "terminal_mesh": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
+    "material_slots": [
+      "FBO___reinforced_foundation",
+      "FBO___honed_dark_stone_base",
+      "FBO___warm_mineral_composite_cladding",
+      "FBO___graphite_anodized_aluminium",
+      "FBO___light_grey_standing-seam_roof",
+      "FBO___blue-grey_insulated_curtain_wall",
+      "FBO___reflective_upper_clerestory",
+      "FBO___cedar_sunshade_slats",
+      "FBO___deep_green_sign_enamel",
+      "FBO___ivory_sign_lettering",
+      "FBO___amber_safety_marker"
+    ],
+    "binding": "viewer adapter replaces only the mineral composite cladding slot"
+  }
+}

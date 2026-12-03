@@ -1,0 +1,22 @@
+{
+  "asset": "SM_DemoAirportTerrain",
+  "ownership": "Original RampLab project-authored synthetic environment geometry",
+  "external_source": null,
+  "license": "Project-owned original work; no third-party asset or texture incorporated",
+  "generation": {
+    "script": "tools/goal52/create_airport_terrain.py",
+    "application": "Blender 5.2.3",
+    "geometry": "75,551 vertices; 75,000 faces; 60 km x 50 km field mesh",
+    "relief": "Preserves level operational airport/road corridor and blends rolling elevation into surrounding fields outside 900 m laterally and 1,600 m beyond runway ends"
+  },
+  "import": {
+    "script": "tools/goal52/import_airport_terrain.py",
+    "format": "FBX static mesh",
+    "unreal_asset": "/Game/RampLab/Environment/SM_DemoAirportTerrain",
+    "collision": "Disabled",
+    "fbx_sha256": "86BA69BC83839C5EA3EFABE775F49B79D19F749C9EE588774559909C20FA4EE8",
+    "uasset_sha256": "A4C38772D9B80CACFFA1C598CBF776404B65A81809981A9981E153F203C3569A"
+  },
+  "runtime_alignment": "RampLabAirportEnvironment.cpp mirrors the generated elevation function for decorative tree ground placement. Simulator-authored airport geometry and movement authority are unchanged.",
+  "limitations": "The original fixed Overview remains sparse and the relief is subtle at the far horizon; this asset does not pass Goal 53 visual acceptance."
+}

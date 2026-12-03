@@ -1,0 +1,19 @@
+{
+  "asset": "B737_nologo.glb",
+  "source_repository": "https://github.com/amvlab/aircraft-models",
+  "source_url": "https://raw.githubusercontent.com/amvlab/aircraft-models/main/models/B737_nologo.glb",
+  "source_license": "CC BY 4.0",
+  "license_url": "https://github.com/amvlab/aircraft-models/blob/main/LICENSE",
+  "attribution": "B737_nologo by amvlab, CC BY 4.0; changes must be indicated if modified",
+  "source_sha256": "FA1F96261AC9E29D0C7C9CE239FDE72F1109029527E1540794E237D581435D2D",
+  "source_bytes": 174108,
+  "review_method": "Blender 5.2.3 glTF import and neutral EEVEE still; not an Unreal or packaged-runtime validation",
+  "aircraft_meshes": 1,
+  "aircraft_polygons": 2670,
+  "material_slots": 1,
+  "raw_mesh_bounds_m": [37.87175, 35.73671, 11.87987],
+  "visible_landing_gear": false,
+  "review_image": "evidence/goal53/candidates/amvlab-b737-candidate-preview-20261127.png",
+  "decision": "REJECTED_FOR_INTEGRATION",
+  "reason": "License and static-FBX conversion path are suitable, but the model is much less detailed than the integrated A320 and has no visible landing gear. It does not reduce aircraft repetition without weakening apron and low-angle aircraft quality."
+}

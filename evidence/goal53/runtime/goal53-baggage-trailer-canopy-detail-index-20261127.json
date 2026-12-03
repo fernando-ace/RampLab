@@ -1,0 +1,57 @@
+{
+  "source_commit": "6014e215de6898f04e9b3547a2f2e4f5f0f37658",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53/baggage-trailer-canopy-20261127/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/baggage-trailer-canopy-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366573056,
+      "sha256": "3C4B43653E68C16AEEFA0E0C8055458DB3BFAB460D6A2D0607A21626A2210413"
+    },
+    {
+      "path": "artifacts/goal53/baggage-trailer-canopy-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "D69F9B6E7DF10551033BB66E03E6B400D666A84A3F358A3FC51AD8540F6FF441"
+    },
+    {
+      "path": "artifacts/goal53/baggage-trailer-canopy-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 234349088,
+      "sha256": "8B3D54F60D50D43B6C92FEC419DED9B7822DFE738C28334A89141A9F98AD3EFC"
+    },
+    {
+      "path": "artifacts/goal53/baggage-trailer-canopy-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 221725,
+      "sha256": "27EFF65BA7826BFFF1A3DC1062922CB247BCC637E399E21B0180C1886CE6B1C8"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-baggage-trailer-canopy-package-20261127.log",
+    "sha256": "0C7600CBFC141B624AEDE08FDDE19892318BC33A81984FB6741AC8F85D4A460B"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "6014e215de6898f04e9b3547a2f2e4f5f0f37658",
+    "image": "evidence/goal53/after/goal53-baggage-trailer-canopy-detail-20261127-equipment-detail.png",
+    "image_sha256": "EFA5ABB69B20A1405A1D87D9D15FF26982D56653C1F5F04FA359FE40092344FB",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-baggage-trailer-canopy-detail-20261127-equipment-detail.log",
+    "runtime_log_sha256": "060FF958F4FC4E39DC0729F32D1FF7C4709A203052DCE749CA684B3D1A78C71B",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      30.1
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

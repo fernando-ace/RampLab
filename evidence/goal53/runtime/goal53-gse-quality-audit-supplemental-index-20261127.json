@@ -1,0 +1,57 @@
+{
+  "source_commit": "356b11d08a99f2f484bace4f2657d8bbb3c2e903",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366570496,
+      "sha256": "A1731B6DDFEA4F4E9E1961EE58C18D3AEFB820B25FBB1D99A664D008FD704F85"
+    },
+    {
+      "path": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "D583D75DF7AA7E85D276D1ECBC3C46514E1D2D3ED12D5F2897498C6A6E5ADEE0"
+    },
+    {
+      "path": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 231190880,
+      "sha256": "0B54A0C92C9B9B6433039220E5D9D9AB4A3E537D376C8C375D65AC4FC3FAB528"
+    },
+    {
+      "path": "artifacts/goal53/apron-micro-frequency-final-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 219186,
+      "sha256": "0E0CAB35BEA0E49C26D9C6A86A05C32BD09B6BB6F5389B504CC7AA5CB7442E26"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-apron-micro-frequency-final-package-20261127.log",
+    "sha256": "F881A819FE0739DD03C0859B6C3A8EB37D02435149923D50ACB555243BC71484"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "356b11d08a99f2f484bace4f2657d8bbb3c2e903",
+    "image": "evidence/goal53/after/goal53-gse-quality-audit-20261127-equipment-detail.png",
+    "image_sha256": "488BB0C9AD31F58822BB3C815C536D15BB7DD65716EE233A559FDF32CBDD9DF2",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-quality-audit-20261127-equipment-detail.log",
+    "runtime_log_sha256": "8E16B091EE69DAB6ECBB2267105A889A0D71F8761561786B3AF34810417DD6DA",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      55.9
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

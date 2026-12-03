@@ -1,0 +1,28 @@
+{
+  "source_commit": "356b11d08a99f2f484bace4f2657d8bbb3c2e903",
+  "working_tree_build": true,
+  "package": "artifacts/goal53/equipment-detail-framing-20261127/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-equipment-detail-framing-supplemental-index-20261127.json",
+  "visual_review": {
+    "supplemental_closeup": "Improved: baggage tractor and three trailers are clear; perimeter fence remains behind rather than crossing their silhouettes",
+    "belt_loader": "Partially cropped at frame edge",
+    "production_gse": "FAIL: assets remain stylized at close range",
+    "fixed_view_gates": "Unchanged; airport-wide, production GSE, and three-view portfolio remain FAIL",
+    "overall_goal53": "FAIL; original acceptance criteria remain unchanged"
+  },
+  "performance": {
+    "supplemental_fps_samples": [45.0, 48.7],
+    "sampled_frames_over_500ms": 0,
+    "counts_toward_reference_suite": false
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "simulator_entities_added": 0,
+    "safety_checks": "unchanged",
+    "original_reference_camera_definitions": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}

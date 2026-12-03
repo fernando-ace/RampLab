@@ -1,0 +1,73 @@
+{
+  "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+  "candidate": "A320 static composite with three CC0 gear-bay shells",
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-a320-gear-bays-full-capture-index-20261128.json",
+  "asset_pipeline": {
+    "source_airframe": {
+      "asset": "tools/goal53/assets/amvlab-aircraft-models/A320_nologo.glb",
+      "license": "CC BY 4.0",
+      "sha256": "08CC60CAAFE3D0937F3E12E72C28BCB96DFDB39763AC124BCD4DA8ADAEA11AB9"
+    },
+    "donor_gear_and_bays": {
+      "asset": "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
+      "license": "CC0 1.0",
+      "sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
+      "retained_bay_meshes": ["bay-right", "bay-left", "bay-nose"]
+    },
+    "conversion_script": "tools/goal53/convert_amvlab_a320_with_cc0_gear.py",
+    "candidate_fbx_sha256": "D256609464FFDC079B48A0FA15E9FD64A54C0FC7F051FF18A938D04AE62C3DC9",
+    "unreal_import_script": "tools/goal53/import_amvlab_a320_gear_preserving_materials.py",
+    "unreal_asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+    "unreal_lods": 3,
+    "unreal_lod_triangles": [25501, 10213, 3829],
+    "existing_aircraft_materials_preserved_by_slot_name": ["01_-_Default", "steel", "alloy", "dark"],
+    "added_bay_material": "/Game/Goal53/Aircraft/shell",
+    "import_materials": false,
+    "import_textures": false,
+    "livery_assets_rewritten": false,
+    "mesh_type": "UStaticMesh"
+  },
+  "builds": {
+    "editor": "Succeeded",
+    "game": "BUILD SUCCESSFUL",
+    "log": "evidence/goal53/runtime/goal53-a320-gear-bays-package-20261128.log",
+    "cesium_for_unreal": "2.29.1 project-local plugin enabled"
+  },
+  "runtime_suite": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 42.2,
+    "reference_fps_max": 51.6,
+    "reference_fps_gate": "FAIL: unchanged minimum 45 FPS requirement missed in Overview",
+    "warmed_overview_fps_samples": [49.0, 51.7, 52.6, 53.5],
+    "warmed_overview_fps_gate": "PASS",
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "gear_bay_shells": "FAIL: included in package but not clearly recognizable as convincing gear doors from the unchanged low-angle view",
+    "aircraft": "FAIL: aircraft remains below the Goal 53 production-quality/portfolio visual bar",
+    "airport_overview": "FAIL: large empty apron and turf areas remain prominent",
+    "gse": "FAIL: equipment yard remains visibly stylized and below production-quality gate",
+    "three_portfolio_ready_views": "FAIL",
+    "overall_goal53_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_or_scenario_sources_changed": false,
+    "latest_release_ctest": "232/232 in evidence/goal53/runtime/goal53-field-albedo-ctest-20261128.log; carried forward for viewer asset import only"
+  },
+  "authority_and_constraints": {
+    "simulator_snapshot_transforms_authoritative": true,
+    "viewer_added_operational_movement": false,
+    "camera_presets_or_acceptance_thresholds_changed": false,
+    "cesium_dependency_requires_human_action": false,
+    "kauo_geometry_or_data_status_changed": false,
+    "spend_usd": 0
+  },
+  "overall_goal53": "INCOMPLETE: aircraft and airport composition, production GSE, three portfolio-ready views and one fixed-view performance gate remain open."
+}

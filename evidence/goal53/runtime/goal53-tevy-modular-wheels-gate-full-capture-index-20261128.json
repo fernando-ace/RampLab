@@ -1,0 +1,347 @@
+{
+  "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366603776,
+      "sha256": "77134960A294725EB4D095688DC85952F61470C0B024EC9CE6CF9329D117AE02"
+    },
+    {
+      "path": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "3EA450F04A63691AB245D6B2F5829E148F9AB1F1A2B4555D03B0D2C085C7ED08"
+    },
+    {
+      "path": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 246552848,
+      "sha256": "AF82433510BF87616511A59B57CE9F9A187D173FC665AC61A1E4282B1327CC90"
+    },
+    {
+      "path": "artifacts/goal53-tevy-modular-wheels-gate-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236562,
+      "sha256": "1D271B056D084DECE266CC6E4573CD215C8E9C8DC81D626B3ED7C84EF011299D"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-package-20261128.log",
+    "sha256": "8B8616AA3E15B6D3410C99BD338DF71152450B1D7B451A172C90AF42E8C2139A"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 27.5,
+    "reference_fps_max": 44.7,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      38.7,
+      42.8,
+      43.2,
+      42.6
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-airport-overview.png",
+      "image_sha256": "BD9C5AE9A4C513E305B2B387317AB6AE8C124CEE03C09E9D18E539E76BFDB38F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-airport-overview.log",
+      "runtime_log_sha256": "8E782B4E6827BBB115A1F5DA88DDC3CFD55B73D2439AE23F7E6D7ADB46D86B0B",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        27.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-apron-operation.png",
+      "image_sha256": "66E3BD4E2F7C8CED022A8C69AEB6E88C4C2B1B086435C8DBB6825C376110DADA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-apron-operation.log",
+      "runtime_log_sha256": "341DA30D9B5AEA4D02D555B2366DDF93E154F7B41607229F6C0A47B2693BAAF6",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-active-aircraft-service.png",
+      "image_sha256": "AE527A17A22C72C7E608C6B14208B9A5735488A84AE5B3A62C055D24735F63F2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-active-aircraft-service.log",
+      "runtime_log_sha256": "076E1473FFA7EB64A96D577EFFDA90B7151647A1E86F63904D1CAB09E62F6DF8",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.6,
+        40.7,
+        41.3,
+        42.3,
+        42.5,
+        42.8,
+        43.0,
+        43.1,
+        43.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-taxi-operation.png",
+      "image_sha256": "CD3651D0C30373F29605C863A2A6AAD6A1512D306917E4CE13FB0AF6DC00F766",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-taxi-operation.log",
+      "runtime_log_sha256": "CDCA4F2EF6EA1678FD439EEE5DE3A1050DAD4A711634CF3B7DB66F2B40B8408D",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.2,
+        41.8,
+        42.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-runway-environment.png",
+      "image_sha256": "64AD3E52CF93AC8209B425CD0DB93B416941F99C454138DA8AD90059AEECF55D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-runway-environment.log",
+      "runtime_log_sha256": "3DA7D46AB7C393B7EA0674DEC4397D24D27656DE3C9BD282420BED21E100DC8C",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        36.5,
+        41.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-low-angle-aircraft.png",
+      "image_sha256": "43D258B234E8728BC98EA02ED317DD51F8726F8AA8EBA5E0B6573D19DE36B0E5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-low-angle-aircraft.log",
+      "runtime_log_sha256": "99672135738118FB75FD428BEBF38E8E6E554FCCD8C7563B67D2E8D5514AE18D",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        39.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-gse-focused.png",
+      "image_sha256": "E6510C53A824815B00810583774EC3F8ECC724E80A5D2CFCDB09A939336B0E8F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-gse-focused.log",
+      "runtime_log_sha256": "7E05FA3071F44EF7E9A03530D2265C22FC024B3F7EBFFACCA4E81CD1CB68D9D5",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-gse-fuel-truck-active.png",
+      "image_sha256": "2D9918E59BCC79E4EB4006CA86C73ECF9EE48B02FBBEBCED1514962BCA92603B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "ECC965A356F1EB85B4E602B8E4C93476ED4DBA16B8ECA4B84D4DF3ED6694363A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-gse-fuel-truck-follow-side.png",
+      "image_sha256": "7895579A6FCE647CC9017CB06916B2645CEA9E42527A85AFF490BEA1E8D4EE0C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "73C30A5F1FEDCCEAE8612E250E446B876054A875C2C83C6FF2205A7FF3C0B45C",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-cinematic-hero.png",
+      "image_sha256": "5013CF093DE59A482786FF8971554785501F6BCFA0D0FAC3CDF4EA8DF391EC1D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-cinematic-hero.log",
+      "runtime_log_sha256": "B7C66D5AB3A40A68FD7E13FC835D6A1D8317FFA45678484B6F40F846D8972BDB",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-debug-mode-proof.png",
+      "image_sha256": "FD4DF45D281559F9E1567544DE3D6D0B58BF4D398604A75133A8EFEAF7FBEA8A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-debug-mode-proof.log",
+      "runtime_log_sha256": "60C8F1494DCDBC13578C205A11F7FA6822A3EB930259C65DB666F8CD98A1AEF1",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        37.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+      "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-presentation-mode-proof.png",
+      "image_sha256": "DD81FBEB23760254BC65510B5164716CD27537FB72ABECB3CB42CF7DC08D027C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-presentation-mode-proof.log",
+      "runtime_log_sha256": "8AEBD7065761B719A6DE001A94FF37D48CFD27EA0A7BCBDC9E965C2F9828783F",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.3,
+        42.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "a3c19a7997b69df084f02d5081ae18a283843dbf",
+    "image": "evidence/goal53/after/goal53-tevy-modular-wheels-gate-20261128-warmed30-airport-overview.png",
+    "image_sha256": "29DBBD2C963FBD34E535A3577BF8DFEF84E20180429FF79657D1E5F4899AD721",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-tevy-modular-wheels-gate-20261128-warmed30-airport-overview.log",
+    "runtime_log_sha256": "2FE1EF9B653A553C7B2D4123F1824F93CB0421A37685A6D1EA03C54CBD85B43C",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      38.7,
+      42.8,
+      43.2,
+      42.6
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-aircraft-livery-variants-final-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-livery-variants-final-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366534144,
+      "sha256": "6A0C7B71CB7364E8B66B3E09E8994C6A33221CD47F3467943A5D0910B4C8C3C6"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-livery-variants-final-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "AFD13A6EB428E0297DD5EFF5B7F5B76118EC3358899C9D00D81B3C092AE18A28"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-livery-variants-final-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 187494720,
+      "sha256": "665BD4B65689C8469DB5B89C1696C8D8528647CA2FCD6C8035E093E3C5FA5842"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-aircraft-livery-variants-final-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179881,
+      "sha256": "9C9F69B180C2C9B10432E742549A60333DB1956A2B2CB1C09BDDE345B08053DD"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-aircraft-livery-variants-final-package.log",
+    "sha256": "F590FD594179803DABCA1D466660D4A50963DCC6B11DF309E9F7133304337F64"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 53.5,
+    "reference_fps_max": 68.1,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      54.4,
+      54.9,
+      56.4,
+      57.4
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-airport-overview.png",
+      "image_sha256": "F15CDBA0EFA2C98DE9EBD8E842D7E4AAFABB7C989F7E922FB090EB14688A1024",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-airport-overview.log",
+      "runtime_log_sha256": "00F6F53E59570B00C7EBA236DB7EB1C67AB949523F90184F419AC028CB33F6AC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-apron-operation.png",
+      "image_sha256": "6FECF6DD81786A3193E25F59A16F0C7B1832C5B303EBABD4EAC312E93F20C282",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-apron-operation.log",
+      "runtime_log_sha256": "88DFD06E9657142949A3D94E67CD1A9217DE85E639D06964B73E3ADBB89250CE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-active-aircraft-service.png",
+      "image_sha256": "A05A644FBF1DF543DE6E37083B8CCB324E6F0702B8B23EB2897722E7DB64D6A1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-active-aircraft-service.log",
+      "runtime_log_sha256": "9A529A8C05957284AA2DEB48376DE1CD2AA01CE8D91A08EBB7C0E64486F4EFAF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-taxi-operation.png",
+      "image_sha256": "779E37AB9B88AB64D7F66DC9508435E4809219EF63AD79F61B6370E9E6BE1D9B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-taxi-operation.log",
+      "runtime_log_sha256": "DEDFD425F9A383863DD111BD40048FFE21AA7436FB670A247F192C28C3870C0C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.5,
+        56.4,
+        57.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-runway-environment.png",
+      "image_sha256": "A3006CE2B93F97421A1F9A710ADA7C4497EF79C68BD8E4A978D8BA29BE08F8D8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-runway-environment.log",
+      "runtime_log_sha256": "112A0BC7B1B494028C1048F4ED1E3E9BDF9F4346BDF8D42DE2F25D4D20B6E5CC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.4,
+        56.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png",
+      "image_sha256": "BA5EED5BCDF2EB7B94CE22DD3826F1446829F790CD1C1223AFDE7217BF539B76",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.log",
+      "runtime_log_sha256": "CB2AF4A211A263521959BE1A6F5F9856DC498CCFA3B7DE104FBF0D1B1A6D4B46",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png",
+      "image_sha256": "3D3D534128A786D85CC3BA162031E1CEDB78328F6DD48A66EFC256947879281A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-gse-focused.log",
+      "runtime_log_sha256": "D0606951236559E9DD3102D83CBA0D2003A9810B0E33119652AEAD94F578483F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-fuel-truck-active.png",
+      "image_sha256": "985E3ADF1E2D46CEF4835DAA45FB6ECE99327BE6F6674C10879D35C5989A1562",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "3E6DAAE03BE115D1F19373AD968CD90A8DBA98DF746F1440C9624C17E14C600C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-fuel-truck-follow-side.png",
+      "image_sha256": "F82A011C897967E9940146A00EDC517761E19A160BC874FC081AC71CE5F0D936",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "12A8B88AD13FD0400ECB3B4276F40552568367D7F660661A9E67306190D67931",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-cinematic-hero.png",
+      "image_sha256": "1C3D17D96DA5A4CF4B341B30322DD2657FD0940A5FB867EB2F2D68E68B2A1E4A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-cinematic-hero.log",
+      "runtime_log_sha256": "EA12EF67886B734CC9DE4BE1B950D1804F14AE973E43126C18ADEF3551CD90D0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-debug-mode-proof.png",
+      "image_sha256": "6B5CD61D50F3147A8BE99C11D5651BC682D83F38F4874409F8D89DF36D142B2F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-debug-mode-proof.log",
+      "runtime_log_sha256": "7DB149F2B16F67765592A54AD2802F6E08624F8DAD9E7879334F06B2EEE429A8",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+      "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-presentation-mode-proof.png",
+      "image_sha256": "7DC7E00B61FE64E6C299BE6E5E78AA48735790464C58DB9BFBC3ACD3BFFED0B6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-presentation-mode-proof.log",
+      "runtime_log_sha256": "1F1296EFA0FE98B25A4CEFD6C0CD269AB0E72FCF9BB340C234E41F31E4CAF267",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "abe9a9cef20f9653aea9da5574ce1bee4649cced",
+    "image": "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-warmed30-airport-overview.png",
+    "image_sha256": "F72DAC259EE5AD6F0164B54DE4068FDC01D2390B1BA100615E443172D211FF7D",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-20261117-warmed30-airport-overview.log",
+    "runtime_log_sha256": "EFD723AB90EA98492B4823ED1C48F984D6C9446F78896CA05CEE29D29D914821",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      54.4,
+      54.9,
+      56.4,
+      57.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

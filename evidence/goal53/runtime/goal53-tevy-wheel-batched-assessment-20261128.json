@@ -1,0 +1,55 @@
+{
+  "goal": 53,
+  "status": "INCOMPLETE",
+  "human_asset_action_required": false,
+  "source_commit": "562c5469113ac44e33318c704cc3a2aedbff40a0",
+  "working_tree_build": true,
+  "zero_spend": true,
+  "simulator_authority": "C++ deterministic snapshots remain authoritative; Unreal wheel placement and roll are presentation-only",
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_for_unreal": "Project-local Cesium-enabled package built successfully without account interaction",
+  "wheel_update_change": {
+    "api": "UInstancedStaticMeshComponent::BatchUpdateInstancesTransforms",
+    "wheel_only_shadows": false,
+    "vehicle_and_cart_body_shadows": true,
+    "snapshot_driven_position_and_roll": true
+  },
+  "build": {
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "packaged_win64_development": "PASS",
+    "log": "goal53-tevy-wheel-batched-package-20261128.log",
+    "overview_camera_source_restored": true,
+    "restored_source_sha256": "7A162B7D4A9BF4E1D47BEE2D8762CAF822072E1074FBF7324EF67F2FECC861E6"
+  },
+  "runtime_evidence": {
+    "package": "artifacts/goal53-tevy-wheel-batched-20261128/Windows/RampLabViewer.exe",
+    "capture_index": "goal53-tevy-wheel-batched-full-capture-index-20261128.json",
+    "reference_views_required": 12,
+    "reference_views_captured": 12,
+    "all_views_1920x1200_and_live_state": true,
+    "frames_over_500ms": 0,
+    "trailer_turn_articulation_observed": true,
+    "reference_fps_min": 28.7,
+    "reference_fps_max": 43.8,
+    "reference_gate_pass": false,
+    "warmed_overview_fps_samples": [39.4, 40.3, 41.4, 40.8],
+    "warmed_overview_gate_pass": false,
+    "visual_review": {
+      "airport_overview_density": "FAIL",
+      "production_gse": "FAIL",
+      "three_view_portfolio": "FAIL",
+      "overall_visual_acceptance": "FAIL"
+    }
+  },
+  "simulator_regression": {
+    "configuration": "Release",
+    "tests_passed": 232,
+    "tests_failed": 0,
+    "elapsed_seconds": 116.92,
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure"
+  },
+  "overall_visual_acceptance": "FAIL",
+  "performance_gate_pass": false,
+  "completion_eligible": false
+}

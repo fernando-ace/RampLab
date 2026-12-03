@@ -1,0 +1,57 @@
+{
+  "source_commit": "1757551f6848964f268fcab6a77af5518d09d06d",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-open-front-20261120/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-open-front-20261120/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366558208,
+      "sha256": "66347A1204BFD7A97C0B8EC735008019256F60D18F7CF0A5E7C8B4DC52F91F7F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-open-front-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "9361B38D5B6F42C69BA65ED053B814F6D1FE3072AD914AEA85BA5033C53A8196"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-open-front-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227146976,
+      "sha256": "C8772384E0E6766761064FDD6956F801BDDA5AF4DB868CEFBB24B03BF0CBDC4E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-open-front-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 211945,
+      "sha256": "EBAB2C735673535AE33D8F1395F58EE321452259E3E71FCBF28BEB319B4C1A87"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-open-front-package-20261120.log",
+    "sha256": "1AE28ABCB24CCF2948B3AE4CB9F1BFE23088B4E1A0FF507861C21896FC6F6DA6"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "1757551f6848964f268fcab6a77af5518d09d06d",
+    "image": "evidence/goal53/after/goal53-gse-open-front-20261120-equipment-detail.png",
+    "image_sha256": "E7423079C52113A315822F2E1B579FC01808F1CB0FC03F06930253C7F72EB8FD",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-open-front-20261120-equipment-detail.log",
+    "runtime_log_sha256": "F308F354285314076654FAA0ADFF46122E42B8CEC7BB61265067456A5591E2B6",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      50.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

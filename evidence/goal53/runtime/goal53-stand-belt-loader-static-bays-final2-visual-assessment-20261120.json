@@ -1,0 +1,54 @@
+{
+  "iteration": "stand-belt-loader-static-bays-final2",
+  "source_commit": "a58eed4449ef920b958379b00a6cc5350e79af59",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "static_scene_change": {
+    "baggage_trains": 5,
+    "belt_loaders": 2,
+    "description": "Five marked baggage holding bays contain project-owned tractor/trailer sets; two alternating stand support bays contain project-owned static belt loaders.",
+    "placement": "Derived from synthetic stand footprints; outside stand polygons and service-road centerlines, within the existing apron.",
+    "collision": false,
+    "simulator_entities_added": 0,
+    "scenario_or_operational_geometry_changed": false,
+    "runtime_log": "evidence/goal53/runtime/goal53-stand-belt-loader-static-bays-final2-20261120-airport-overview.log"
+  },
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-stand-belt-loader-static-bays-final2-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-stand-belt-loader-static-bays-final2-20261120-apron-operation.png",
+      "active_aircraft_service": "evidence/goal53/after/goal53-stand-belt-loader-static-bays-final2-20261120-active-aircraft-service.png",
+      "gse_focused": "evidence/goal53/after/goal53-stand-belt-loader-static-bays-final2-20261120-gse-focused.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-stand-belt-loader-static-bays-final2-20261120-cinematic-hero.png"
+    },
+    "belt_loader_staging_visible_in_apron_view": "PASS",
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "Two static belt loaders add a distinct equipment class in the packaged Apron view, but they are too small in Overview and do not materially improve airport composition or the Equipment Yard close view."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 58.0,
+    "reference_fps_max": 69.3,
+    "warmed_overview_fps_min": 61.6,
+    "warmed_overview_fps_max": 62.8,
+    "sampled_frames_over_500ms": 0
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "demo_airport_yaml_changed": false,
+    "camera_definitions_changed": false,
+    "static_scenery_collision": false,
+    "runtime_simulator_entities": 7,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

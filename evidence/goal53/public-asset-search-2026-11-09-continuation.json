@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-09",
+  "purpose": "Reopen the asset gate after the user's request and test further public sources without assuming human installation is necessary.",
+  "policy": "Use direct public CC0, CC-BY, or similarly clear licenses. Do not purchase assets, log in, or accept marketplace terms.",
+  "candidates": [
+    {
+      "name": "1DesignTool Airport Terminal Baggage Tug",
+      "url": "https://1designtool.com/3d/models/airport-terminal-baggage-tug",
+      "license": "1DesignTool 3D library license: free for commercial games and modification; no attribution; no standalone or model-pack redistribution.",
+      "access": "Public direct GLB URL; no sign-up stated.",
+      "specification": "1,268 triangles, 37 meshes/materials, low-poly, 3 m overall length, animated wheels/steering/beacon.",
+      "disposition": "Not integrated. The publisher explicitly classifies it as low-poly; it does not include a linked baggage-cart train or service-vehicle fleet and cannot meet the close-view production-quality requirement."
+    },
+    {
+      "name": "Low Poly Airport Pack by reodesuxz",
+      "url": "https://reodesuxz.itch.io/low-poly-airport-pack",
+      "license": "Free for personal and commercial projects; no attribution; redistribution of files is prohibited.",
+      "access": "itch.io name-your-own-price download page.",
+      "specification": "22 aircraft, vehicle, terminal, and airfield models; 3,614 triangles total; flat-shaded low-poly style.",
+      "disposition": "Not acquired. Its published total triangle count and art direction are below the required level, and its no-redistribution term is unsuitable for adding source assets to this project."
+    },
+    {
+      "name": "Airport Digital Twin by webergithub",
+      "url": "https://github.com/webergithub/airport-digital-twin",
+      "license": "MIT for repository code.",
+      "access": "Public GitHub repository.",
+      "specification": "Three.js airport scene with procedural aircraft, jet bridges, and service-vehicle choreography; repository distributes application code rather than a game-ready airport asset library.",
+      "disposition": "Not integrated. Adapting the web scene into Unreal would be a separate procedural reconstruction and does not provide the asset-first GSE, surface, and environment quality sought here."
+    },
+    {
+      "name": "Airport Baggage Conveyor Loader Truck on Fab",
+      "url": "https://www.fab.com/listings/8727dd6b-fa8a-4638-838f-8d14eb33c611",
+      "license": "Fab marketplace license selection required.",
+      "access": "Marketplace listing.",
+      "specification": "40,000 triangles and 2K PBR textures; a conveyor-loader truck, not a baggage tractor/cart train.",
+      "disposition": "Fallback only; not downloaded and no marketplace terms were accepted."
+    }
+  ],
+  "result": "No newly found public source changes the current assessment. Existing directly acquired CC0/CC-BY and public FlightGear assets cover the requested categories, but packaged close views still show low-detail GSE, sparse architecture, broad flat terrain, and pavement streaking."
+}

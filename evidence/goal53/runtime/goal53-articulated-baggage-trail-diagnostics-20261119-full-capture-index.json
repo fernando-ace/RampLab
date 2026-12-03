@@ -1,0 +1,358 @@
+{
+  "id": "goal53-articulated-baggage-trail-diagnostics-20261119",
+  "goal": "53",
+  "status": "INCOMPLETE",
+  "working_tree_build": true,
+  "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+  "tested_source_sha256": "94513FF35FA7B7EC2A838B7409611003BB063A98C072A6D9FB57C3E5CE32235E",
+  "runtime": "packaged Win64 Development game; Cesium enabled",
+  "packaged_executable": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-diagnostics-20261119/Windows/RampLabViewer.exe",
+  "resolution": "1920x1200",
+  "build_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-package-retry-20261119.log",
+  "build_log_sha256": "7F3A1CC2538BE1698A0D6164AB94E14FBD3B253B5BF079F37869C149D3CD84C5",
+  "payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-diagnostics-20261119/Windows/RampLabViewer.exe",
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+      "bytes": 171520
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-articulated-baggage-trail-diagnostics-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "sha256": "0758B1DE8EF03DEBD1C109BF7AC0E4EADB6037835A6070F9A84A9C4DCA5091B0",
+      "bytes": 10674737
+    }
+  ],
+  "fixed_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-airport-overview.png",
+      "image_sha256": "98E07DC6FFBA961250E44D0318E593037882FB3B2771621980B298A5118869F8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-airport-overview.log",
+      "runtime_log_sha256": "6CD3D309446E96F6E797AF86DED2D066D3C41FC0E4DBF249EA93A9C9D308A4AA",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 67.8,
+      "performance_fps_max": 67.8
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-apron-operation.png",
+      "image_sha256": "9C833C473D59EBA7595BC8975F3E829B7500B8C48209705FD99135548C3DAE87",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-apron-operation.log",
+      "runtime_log_sha256": "B51CAE49A56E9565CEC69726CD2088DAA91DC327C033D76E25F9114E17B334DC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 61.1,
+      "performance_fps_max": 61.1
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-active-aircraft-service.png",
+      "image_sha256": "87105BA79F2D68AD25F7E6F94BC6483155DC24283181758217B14FC311151235",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "695553E9B5445DBB67AD4D457228E77392CE3A6E6BA370C9E74A1540EB2FB6CD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.5,
+        64.1,
+        64.9,
+        64.9,
+        64.9,
+        65.0,
+        64.8,
+        64.4,
+        64.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "performance_fps_min": 63.5,
+      "performance_fps_max": 65.0
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-taxi-operation.png",
+      "image_sha256": "97D6CD3318C6CDD7AFB1856BC111EA4BE69A4975DC3217B7AFC9CA5A719A0615",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-taxi-operation.log",
+      "runtime_log_sha256": "F062E9E630F9179994964B1282BA3F8FCCA71C58EB6CF1C1685120F4502C6258",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.3,
+        60.7,
+        61.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ],
+      "performance_fps_min": 60.7,
+      "performance_fps_max": 61.8
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-runway-environment.png",
+      "image_sha256": "2B8EB1E30D03757FEA67E3F7358F9224D4591EA0EE72A3CEAC765A9241DA96F4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-runway-environment.log",
+      "runtime_log_sha256": "407C51F694E40FC4203DB3C8DAD1B8A90F4DA0BDB34B122239B0F47F6675C945",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.0,
+        59.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ],
+      "performance_fps_min": 59.0,
+      "performance_fps_max": 60.0
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-low-angle-aircraft.png",
+      "image_sha256": "0D1DB780BC48458FF5EBE791761581DEB717F78BC0DB84D0D2E1D20DC13D2E5B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "B61F5D6CFF2E5111EEB036BCB804258DE697228E02ACD57AB3530538363DD56F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 58.7,
+      "performance_fps_max": 58.7
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-gse-focused.png",
+      "image_sha256": "B913F5CE0FF0F1942415CC22D9EB3C3C8599136101413F084C74C24EE13CDA0F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-gse-focused.log",
+      "runtime_log_sha256": "18B6C03FEA1B9E654AA3B1DDB48C2364F9E50161DD2BA0EF98D0D684DC029DAD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 60.8,
+      "performance_fps_max": 60.8
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "C228A5A2BBED67034074E41AD5ED645C79A4302DCA8ECE1574248DFCCF98C156",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "B69F63E9B5D51774112B8AE3765A74B87BCD81909B1176D40321F375103AB24C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 60.9,
+      "performance_fps_max": 60.9
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "A6DC647861E6A52B88032D5BC77726419A3AF908ACCE7489B4FF3BCCB01D2E8E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "0DD5ADF6960B3FAD3D04038CF27439CEC9CC5E9A4673AD9BAEEFAE8EB2B217C5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 62.6,
+      "performance_fps_max": 62.6
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-cinematic-hero.png",
+      "image_sha256": "0D700CB16758FAD63D3C4A66C28ABA0980924BCC3214D92F10F7141F99DA5691",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "1664BD87A969DAF27D1DE442B2957AE107A78CA9D48ED10F4EEB31F34BF8DF98",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 58.6,
+      "performance_fps_max": 58.6
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-debug-mode-proof.png",
+      "image_sha256": "76C188C355DC2C2E9F86D4E7E9945E29EF4BF563AA844FE5EEB3FC0A9DE2EA52",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "BAD0A34BEA9CA38FA65AF548584D19DE4DEAC7A7A5E81144E9F1778EF820B9E7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 59.0,
+      "performance_fps_max": 59.0
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+      "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-presentation-mode-proof.png",
+      "image_sha256": "0CFAB1C2F425343D0524B921085F00B881D98DB70D6A4D6A7DEA96B4EB03C2AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "C8FE0250950823476B0C61766BC38F02476DD4F2095DD5F2A9D97943E171FC77",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "performance_fps_min": 61.0,
+      "performance_fps_max": 61.0
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "c2bfeae47b66ee8219a7ca07a88c41a78ff26387",
+    "image": "evidence/goal53/after/goal53-articulated-baggage-trail-diagnostics-20261119-warmed30-airport-overview.png",
+    "image_sha256": "446A38A6D9E5B398609677939253F22C3BB873A3DD611AE4EC6C8749BC96FCF9",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-diagnostics-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "79DE292B962C722242F68C353F9DF700C8E775F9FE6ABA30C377CD7B1C9E5750",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      75.0,
+      75.5,
+      75.8,
+      72.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "performance_fps_min": 72.4,
+    "performance_fps_max": 75.8
+  },
+  "performance_summary": {
+    "fixed_view_fps_min": 58.6,
+    "fixed_view_fps_max": 67.8,
+    "warmed_overview_fps": [
+      75.0,
+      75.5,
+      75.8,
+      72.4
+    ],
+    "max_frames_over_500ms": 0
+  },
+  "articulation_runtime_observation": {
+    "runtime_log": "evidence/goal53/runtime/goal53-articulated-baggage-trail-close-turn-realtime-20261119-baggage-trail-close-turn-realtime.log",
+    "vehicle_id": 2,
+    "cart_index": 0,
+    "simulation_seconds": 114,
+    "heading_delta_degrees": 33.11,
+    "minimum_reported_threshold_degrees": 2.0,
+    "note": "Packaged viewer diagnostic confirms cart heading diverges from tractor heading during an active turn; visual perspective makes angle subtle in the screenshot."
+  },
+  "visual_acceptance": {
+    "airport_wide": "FAIL",
+    "production_quality_gse": "FAIL",
+    "three_view_portfolio": "FAIL",
+    "reason": "The fixed Overview remains sparse with a large uniform apron; GSE-focused view still reads stylized and occupies a small part of the yard; fewer than three fixed views meet portfolio quality."
+  },
+  "simulator_authority": "preserved; viewer-only snapshot-path adapter and diagnostics",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "protected_runtime_manifest_restored_sha256": "A1EC281826A1DCBC678C138DB67B8829D2838551939818762844856E90C4831B"
+}

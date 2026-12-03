@@ -1,0 +1,10 @@
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\generate_original_hangar.py:26: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:18.562  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\assets\original-structures\original-hangar-preview.png'
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-structures\\SM_RampLabMaintenanceHangar.fbx'
+export finished in 0.1210 sec.
+GOAL53_ORIGINAL_HANGAR_EXPORTED {"asset": "SM_RampLabMaintenanceHangar", "generator": "tools/goal53/generate_original_hangar.py", "file": "SM_RampLabMaintenanceHangar.fbx", "bytes": 939548, "sha256": "5eb6f82733e346c381a79d9723a0df021ba8ab014ff31e97cdad519e5e1e4311", "blender_version": "5.2.3 LTS", "license": "Original RampLab project-authored geometry and material definitions. No third-party mesh, texture, logo, or copied drawing.", "units": "metres; +X long axis, +Y apron-facing facade, +Z up", "design_reference": "Dimensions and components are an original composite informed by public ACRP terminal-planning literature and manufacturer hangar photographs; no reference image is redistributed.", "preview": "original-hangar-preview.png"}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

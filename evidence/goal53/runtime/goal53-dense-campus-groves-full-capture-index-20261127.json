@@ -1,0 +1,345 @@
+{
+  "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366574080,
+      "sha256": "DD3927CFD21B522C858B7F1058F01917B4BCD1E0470723A6CB099B1123887BAB"
+    },
+    {
+      "path": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "4E35C0E4F9AE73816D5306B2FF4969C183D28059FEFC4DFB1B5DFF9E378C426A"
+    },
+    {
+      "path": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 234658336,
+      "sha256": "9450B12C0D63980AC4AC4CECAD17FD41115D6EC9702E03C9F8996C78022A7230"
+    },
+    {
+      "path": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 221849,
+      "sha256": "600DAF0E5154F8573B524AC40785761CBA9C5FBF66895373942D39EC007112E3"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-dense-campus-groves-package-20261127.log",
+    "sha256": "D5521AE94A573F603FA4557A9E11D856694E250EAD2A046F2BA907D9C4A54384"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 47.2,
+    "reference_fps_max": 59.3,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      47.3,
+      50.7,
+      51.7,
+      52.5
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-airport-overview.png",
+      "image_sha256": "5A7992E4593EE3C680BCA7FDCD800DF49B6E29162571C4FBC20BC8DF245BAD57",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-airport-overview.log",
+      "runtime_log_sha256": "8CE4A5F0F68E150DD7CF7D19022E3D9DDB1088D915C5D87B4685944AEF53908E",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-apron-operation.png",
+      "image_sha256": "E033D7DA56C182E5FE171D6135E59DB5EF1DBCD0F58658E8BF154B2376FF7270",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-apron-operation.log",
+      "runtime_log_sha256": "B078FDEA3E29A5FA10F462F16C7645D368C935F9636DC97C3ACB692994ECA796",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-active-aircraft-service.png",
+      "image_sha256": "FE34CB0AFDF3F6BEE9E2C8F9BC706F3572F3397D58213683A1D25EA8DF7061C4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-active-aircraft-service.log",
+      "runtime_log_sha256": "6C0649D2DBBB80E9AF7F7358F10FD44944AC14A77C77473054E5C63D256D395F",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.9,
+        58.3,
+        58.8,
+        59.0,
+        59.1,
+        59.2,
+        59.2,
+        59.3,
+        59.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-taxi-operation.png",
+      "image_sha256": "F8D2FF640F1530D672C7E2CBE5C6E71BA336C80492984973C3F1369D56F006F7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-taxi-operation.log",
+      "runtime_log_sha256": "DB188FF4C7FE287BB0E92300D155CF3ED69D2E14AFC73EB5440CD6114BCC8F9A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.0,
+        57.6,
+        58.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-runway-environment.png",
+      "image_sha256": "64294B8886CDA03F9743ED182933FBB1DEE449F09BBA938B540D50D8C6931CA9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-runway-environment.log",
+      "runtime_log_sha256": "6DBA1E5FDDF91E04E68AF6D5F2FF8C4CFA7607FCED2781224F426AF51D1A44AA",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.9,
+        52.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-low-angle-aircraft.png",
+      "image_sha256": "2CA038D34F6E5DE6C5FD9D5AB06F48ED119A0CA546616698A68398661EE8ECAF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-low-angle-aircraft.log",
+      "runtime_log_sha256": "2A90860BBA83AFE9DB4E8DDDF60A9E525DC0BE33B03297D470D5D68A7DA58B6A",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-gse-focused.png",
+      "image_sha256": "CCD85AA58C0FB543F590F4C897DE0297B8CE3E147770A98D93D9AB65A0FAAA53",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-gse-focused.log",
+      "runtime_log_sha256": "C8E4937A98087901DEF5B3408F246733FE7157734ED51A2C61ED90065D5C1F6C",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-gse-fuel-truck-active.png",
+      "image_sha256": "8831A00AC91215A30072F50C2A8C2BDA1B252E733C1F7F77CCA0209D48A9FE8D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "EEF1E8AFAA0BF2343B0B49B7B26127D363222673454EC504AC35869CF62C284F",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-gse-fuel-truck-follow-side.png",
+      "image_sha256": "2E17582EB4F786457DEF3AB83D117071A4EA1D6B213D12CDF01BF607B53546C8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "CF0C044092DFA2E51CA9A2B2772207A1E5AA3773BB49FAD5820F5521D0420087",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-cinematic-hero.png",
+      "image_sha256": "01818FBB567A78EE2A0FB2A83BA58A69045C50E6345EE79A2959AA250226096D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-cinematic-hero.log",
+      "runtime_log_sha256": "E24C281E32E3DF05074BF0238AFA5086275424CCC5D6448DF48B65D4D540C538",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-debug-mode-proof.png",
+      "image_sha256": "1C98AA23BCAAB6B643D7A8E850E3B0C7395249DB533B243B3D63FDB32FBF20C8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-debug-mode-proof.log",
+      "runtime_log_sha256": "610087BF67C427077B9DEFB4096BD806F3AFE2ACA18B364CDD99B7A8DDA1A803",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+      "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-presentation-mode-proof.png",
+      "image_sha256": "9ED4BFB0176AF64F6750E163219A327F1845BB8A4426D804948E1CE8508BD03C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-presentation-mode-proof.log",
+      "runtime_log_sha256": "E28DE1AE48C3783138537ACDEAED78EE36CDB5F40F3B194F47E088999BD1F016",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+    "image": "evidence/goal53/after/goal53-dense-campus-groves-20261127-warmed30-airport-overview.png",
+    "image_sha256": "B721D8079407DDBADA97E33D72BDA2175DC85164C2A5F66B734AFD096BD548AA",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-dense-campus-groves-20261127-warmed30-airport-overview.log",
+    "runtime_log_sha256": "7A3035BB61147017C96AD409EF5F8555DACC2BBF5E13E3BA74F231B849CDA26B",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      47.3,
+      50.7,
+      51.7,
+      52.5
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

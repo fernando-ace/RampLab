@@ -1,0 +1,186 @@
+{
+  "packUrl": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
+  "checkedAtUtc": "2026-11-09T23:22:56Z",
+  "aiDisclosure": "The source pack marks all 62 models as made with Claude Fable 5.1.",
+  "packLicense": "CC0 1.0 Universal",
+  "packManifestUrl": "https://3dassets.dev/api/v1/packs/airport-terminal-and-ground-operations",
+  "assets": [
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26059/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-cart-d2d6b9bd",
+      "assetId": "26059",
+      "integrated": true,
+      "sha256": "B274BAAA13D23A1F79C58DC6E041CFD2FC97E88F772684F1E91710626D4CFE2B",
+      "title": "Baggage Cart (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Curtain-sided baggage cart: a low deck on four road wheels with a steered front turntable, corner posts carrying side and end panels, a flat roof with a rain lip and a named drawbar with a coupling eye. Carts couple nose to tail behind a baggage tug to form a train. Dimensions 2.50 x 2.02 x 3.07 m (X x Y x Z). Origin at the footprint centre on the ground, the drawbar toward +Z. Wheels and drawbar are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-rear-right at [1.060, 0.320, -1.215]; wheel-rear-right-steel at [1.060, 0.320, -1.215]; wheel-rear-left at [-1.060, 0.320, -1.215]; wheel-rear-left-steel at [-1.060, 0.320, -1.215]; wheel-front-right at [1.060, 0.320, 0.505]; wheel-front-right-steel at [1.060, 0.320, 0.505]; wheel-front-left at [-1.060, 0.320, 0.505]; wheel-front-left-steel at [-1.060, 0.320, 0.505]; drawbar at [0.000, 0.340, 0.505]; drawbar-charcoal at [0.000, 0.340, 0.505]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll and tilt. No skinning. No collision or navigation data.",
+      "file": "baggage-cart.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "assetId": "26062",
+      "integrated": true,
+      "sha256": "24B5047B9B12929F91863B28BC8262B850B34381CE56179C5988AA7D7A98F230",
+      "title": "Baggage Tug (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Ramp baggage tractor: a low ballasted chassis with an amber bonnet and dash, an open operator station with a seat and named steering wheel, a four post canopy with a beacon, working lights and a rear tow hitch on named road wheels. Original generic design with no operator identity, insignia, lettering or livery. Dimensions 1.76 x 2.36 x 3.14 m (X x Y x Z). Origin at the footprint centre on the ground, driving toward +Z. Wheels and steering wheel are named nodes. Metres, +Y up, +Z front. Named pivot nodes: steering-wheel at [0.000, 1.500, 0.230]; wheel-front-right at [0.720, 0.360, 0.970]; wheel-front-right-steel at [0.720, 0.360, 0.970]; wheel-front-left at [-0.720, 0.360, 0.970]; wheel-front-left-steel at [-0.720, 0.360, 0.970]; wheel-rear-right at [0.720, 0.360, -0.830]; wheel-rear-right-steel at [0.720, 0.360, -0.830]; wheel-rear-left at [-0.720, 0.360, -0.830]; wheel-rear-left-steel at [-0.720, 0.360, -0.830]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: steer and wheel-roll. No skinning. No collision or navigation data.",
+      "file": "baggage-tug.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26063/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-pushback-tug-92c14e4b",
+      "assetId": "26063",
+      "integrated": false,
+      "sha256": "484E91A298AC7A2DCD00F773956BDE1955FD4820EB8599C3C271CF85D31F4921",
+      "title": "Pushback Tug (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Conventional aircraft pushback tug: a heavy low ballasted body with a chevron nose bumper, a raised glazed cab with roof lamps and a beacon, mirror arms, tow hitches at both ends and four wide road wheels on named nodes. Original generic design with no operator identity, insignia, lettering or livery. The nose deck is left clear for the towbar. Dimensions 2.76 x 2.53 x 5.32 m (X x Y x Z). Origin at the footprint centre on the ground, the working nose toward +Z. Wheels are named nodes with axle-centre pivots. Metres, +Y up, +Z front. Named pivot nodes: wheel-front-right at [1.140, 0.500, 1.410]; wheel-front-right-steel at [1.140, 0.500, 1.410]; wheel-front-left at [-1.140, 0.500, 1.410]; wheel-front-left-steel at [-1.140, 0.500, 1.410]; wheel-rear-right at [1.140, 0.500, -1.390]; wheel-rear-right-steel at [1.140, 0.500, -1.390]; wheel-rear-left at [-1.140, 0.500, -1.390]; wheel-rear-left-steel at [-1.140, 0.500, -1.390]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll. No skinning. No collision or navigation data.",
+      "file": "pushback-tug.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26066/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-catering-truck-5050d392",
+      "assetId": "26066",
+      "integrated": false,
+      "sha256": "6894A804364F0D54A25263075CE65F8A1C1367DEC72E01B6F9A92BF15C7E617C",
+      "title": "Catering Truck (Airport Terminal and Ground Operations)",
+      "sourceDescription": "High lift catering truck: a three axle chassis with a glazed cab, a four leg scissor stack on a named pivot and an insulated box body on a named node, raised to door height with a front loading platform, roller door opening and safety rails. Original generic design with no operator identity or livery. The body is posed at full lift reaching toward open air. Dimensions 2.56 x 6.06 x 7.40 m (X x Y x Z). Origin at the footprint centre on the ground, the cab and platform toward +Z. Wheels, scissor and body are named nodes. Metres, +Y up, +Z front. Named pivot nodes: scissor at [0.000, 1.180, -0.600]; scissor-charcoal at [0.000, 1.180, -0.600]; body at [0.000, 3.580, -0.600]; body-shell at [0.000, 3.580, -0.600]; body-navy at [0.000, 3.580, -0.600]; body-steel at [0.000, 3.580, -0.600]; body-amber at [0.000, 3.580, -0.600]; wheel-front-right at [1.060, 0.460, 2.400]; wheel-front-right-steel at [1.060, 0.460, 2.400]; wheel-front-left at [-1.060, 0.460, 2.400]; wheel-front-left-steel at [-1.060, 0.460, 2.400]; wheel-rear-right at [1.060, 0.460, -1.700]; wheel-rear-right-steel at [1.060, 0.460, -1.700]; wheel-rear-left at [-1.060, 0.460, -1.700]; wheel-rear-left-steel at [-1.060, 0.460, -1.700]; wheel-tag-right at [1.060, 0.460, -2.800]; wheel-tag-right-steel at [1.060, 0.460, -2.800]; wheel-tag-left at [-1.060, 0.460, -2.800]; wheel-tag-left-steel at [-1.060, 0.460, -2.800]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: open, close and wheel-roll. No skinning. No collision or navigation data.",
+      "file": "catering-truck.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26069/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-fuel-bowser-f9e4337c",
+      "assetId": "26069",
+      "integrated": false,
+      "sha256": "B44F0EEDA9F6935F6F15A5A4D224F402053A4DC4C2C940420092BF42A1FB11F4",
+      "title": "Fuel Bowser (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Apron refuelling bowser: a three axle tanker with a glazed amber cab, an elliptical barrel with rolling hoops, a top walkway with rails and a fill hatch, and a rear pumping cabinet with twin hose reels, a meter panel and a chevron bumper. Original generic design with no operator identity, product marking or livery. Dimensions 2.40 x 3.61 x 8.14 m (X x Y x Z). Origin at the footprint centre on the ground, the cab toward +Z. Wheels are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-front-right at [1.020, 0.480, 2.770]; wheel-front-right-steel at [1.020, 0.480, 2.770]; wheel-front-left at [-1.020, 0.480, 2.770]; wheel-front-left-steel at [-1.020, 0.480, 2.770]; wheel-rear-right at [1.020, 0.480, -1.330]; wheel-rear-right-steel at [1.020, 0.480, -1.330]; wheel-rear-left at [-1.020, 0.480, -1.330]; wheel-rear-left-steel at [-1.020, 0.480, -1.330]; wheel-tag-right at [1.020, 0.480, -2.430]; wheel-tag-right-steel at [1.020, 0.480, -2.430]; wheel-tag-left at [-1.020, 0.480, -2.430]; wheel-tag-left-steel at [-1.020, 0.480, -2.430]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll. No skinning. No collision or navigation data.",
+      "file": "fuel-bowser.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26067/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-potable-water-t-b35b2c10",
+      "assetId": "26067",
+      "integrated": false,
+      "sha256": "5A60937919493C906BA9A6B928A8EE7F4576DEEC43DB77E2B79EF0149BDA2103",
+      "title": "Potable Water Truck (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Potable water service truck: a two axle chassis with a glazed cab, a horizontal stainless barrel with a top fill hatch, a pump and hose cabinet, a rear coupling box and a small railed working platform. Original generic design with no operator identity or livery. Dimensions 2.04 x 2.92 x 5.78 m (X x Y x Z). Origin at the footprint centre on the ground, the cab toward +Z. Wheels are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-front-right at [0.860, 0.400, 1.790]; wheel-front-right-steel at [0.860, 0.400, 1.790]; wheel-front-left at [-0.860, 0.400, 1.790]; wheel-front-left-steel at [-0.860, 0.400, 1.790]; wheel-rear-right at [0.860, 0.400, -1.810]; wheel-rear-right-steel at [0.860, 0.400, -1.810]; wheel-rear-left at [-0.860, 0.400, -1.810]; wheel-rear-left-steel at [-0.860, 0.400, -1.810]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll. No skinning. No collision or navigation data.",
+      "file": "potable-water-truck.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26068/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-lavatory-servic-64db5c37",
+      "assetId": "26068",
+      "integrated": false,
+      "sha256": "180A387BA6A05CAF9A520F5FB86F5342AE04D9940CA7CD37C3FAB6341A2756F5",
+      "title": "Lavatory Service Truck (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Lavatory service truck on the same chassis: the barrel is replaced by a boxed waste tank with a capped roof, a rear service panel, a large flush hose reel and a suction hose stowed across the tail. Dimensions 2.04 x 2.92 x 5.78 m (X x Y x Z). Origin at the footprint centre on the ground, the cab toward +Z. Wheels are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-front-right at [0.860, 0.400, 1.790]; wheel-front-right-steel at [0.860, 0.400, 1.790]; wheel-front-left at [-0.860, 0.400, 1.790]; wheel-front-left-steel at [-0.860, 0.400, 1.790]; wheel-rear-right at [0.860, 0.400, -1.810]; wheel-rear-right-steel at [0.860, 0.400, -1.810]; wheel-rear-left at [-0.860, 0.400, -1.810]; wheel-rear-left-steel at [-0.860, 0.400, -1.810]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll. No skinning. No collision or navigation data. Functional variant of potable-water-truck.",
+      "file": "lavatory-service-truck.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26070/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-ground-power-un-296561a2",
+      "assetId": "26070",
+      "integrated": false,
+      "sha256": "1AE8E48EEC403309B262DD6BDD8B9233326B342CA9B0970F9B80F62E9E4C1239",
+      "title": "Ground Power Unit (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Towable diesel ground power unit: a sound attenuated canopy with louvred vents, an exhaust stack and beacon, a control panel with a status screen, an output cable reel with a coiled lead, two road wheels, a jockey wheel and a named drawbar. Original generic design with no operator identity or livery. Dimensions 1.58 x 2.58 x 3.98 m (X x Y x Z). Origin at the footprint centre on the ground, the drawbar toward +Z. Wheels and drawbar are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-right at [0.660, 0.300, -1.041]; wheel-right-steel at [0.660, 0.300, -1.041]; wheel-left at [-0.660, 0.300, -1.041]; wheel-left-steel at [-0.660, 0.300, -1.041]; drawbar at [0.000, 0.420, 0.859]; drawbar-charcoal at [0.000, 0.420, 0.859]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll and tilt. No skinning. No collision or navigation data.",
+      "file": "ground-power-unit.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26072/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-air-start-unit-6d1d8590",
+      "assetId": "26072",
+      "integrated": false,
+      "sha256": "317C17EE3107DC18E0D3035932EF177BB2A48C8A7BFE7E9BD9C17E7214AA64F3",
+      "title": "Air Start Unit (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Towable air start unit: a low turbine housing with louvred sides, an exhaust stack with a rain cap, a control panel, a large coiled delivery duct with reinforcing bands on the front deck, two road wheels, a jockey wheel and a named drawbar. Original generic design with no operator identity or livery. Dimensions 1.81 x 2.82 x 4.73 m (X x Y x Z). Origin at the footprint centre on the ground, the drawbar toward +Z. Wheels and drawbar are named nodes. Metres, +Y up, +Z front. Named pivot nodes: wheel-right at [0.745, 0.280, -1.466]; wheel-right-steel at [0.745, 0.280, -1.466]; wheel-left at [-0.775, 0.280, -1.466]; wheel-left-steel at [-0.775, 0.280, -1.466]; drawbar at [-0.015, 0.400, 1.234]; drawbar-charcoal at [-0.015, 0.400, 1.234]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: wheel-roll and tilt. No skinning. No collision or navigation data.",
+      "file": "air-start-unit.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26071/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-passenger-air-s-27d68bc0",
+      "assetId": "26071",
+      "integrated": false,
+      "sha256": "81DA98228733706709F09CB71169BAC1EA18B8D8ECA88D8AEDC72984C692D6BC",
+      "title": "Passenger Air Stairs (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Self-propelled passenger air stairs: a chassis with an amber engine bay and canopied driving position, and a twelve tread flight on a named lift pivot carrying a railed top platform under a canopy roof. Original generic design with no operator identity or livery. The top platform is modelled reaching out over open air. Dimensions 2.22 x 4.72 x 7.14 m (X x Y x Z). Origin at the footprint centre on the ground, the stairs climbing toward +Z. Wheels and the stair flight are named nodes. Metres, +Y up, +Z front. Named pivot nodes: stair-flight at [0.000, 0.800, -1.670]; stair-flight-charcoal at [0.000, 0.800, -1.670]; stair-flight-amber at [0.000, 0.800, -1.670]; stair-flight-shell at [0.000, 0.800, -1.670]; stair-flight-navy at [0.000, 0.800, -1.670]; wheel-rear-right at [0.940, 0.400, -2.870]; wheel-rear-right-steel at [0.940, 0.400, -2.870]; wheel-rear-left at [-0.940, 0.400, -2.870]; wheel-rear-left-steel at [-0.940, 0.400, -2.870]; wheel-front-right at [0.940, 0.400, 0.830]; wheel-front-right-steel at [0.940, 0.400, 0.830]; wheel-front-left at [-0.940, 0.400, 0.830]; wheel-front-left-steel at [-0.940, 0.400, 0.830]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: tilt and wheel-roll. No skinning. No collision or navigation data.",
+      "file": "passenger-air-stairs.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26074/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-apron-bus-81db436a",
+      "assetId": "26074",
+      "integrated": false,
+      "sha256": "A5BE10D1EBEA09D5D45BC87390A77D3E7F8C51D7C5BEB85EC0953ADA7BAB6D31",
+      "title": "Apron Bus (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Low floor apron transfer bus: a wide flat sided body with a deep window band, twin plug doors on named pivots, a destination panel, a driving position with a named steering wheel, interior stanchion seats and three axles of named road wheels. Original generic design with no operator identity, insignia, lettering or livery. Dimensions 2.71 x 3.42 x 11.73 m (X x Y x Z). Origin at the footprint centre on the ground, the front toward +Z. Wheels, doors and the steering wheel are named nodes. Metres, +Y up, +Z front. Named pivot nodes: door-front at [1.272, 0.000, 4.585]; door-front-glass at [1.272, 0.000, 4.585]; door-front-amber at [1.272, 0.000, 4.585]; door-rear at [1.272, 0.000, 0.085]; door-rear-glass at [1.272, 0.000, 0.085]; door-rear-amber at [1.272, 0.000, 0.085]; steering-wheel at [-0.928, 1.400, 4.485]; wheel-front-right at [1.112, 0.500, 3.885]; wheel-front-right-steel at [1.112, 0.500, 3.885]; wheel-front-left at [-1.167, 0.500, 3.885]; wheel-front-left-steel at [-1.167, 0.500, 3.885]; wheel-rear-right at [1.112, 0.500, -3.215]; wheel-rear-right-steel at [1.112, 0.500, -3.215]; wheel-rear-left at [-1.167, 0.500, -3.215]; wheel-rear-left-steel at [-1.167, 0.500, -3.215]; wheel-tag-right at [1.112, 0.500, -4.515]; wheel-tag-right-steel at [1.112, 0.500, -4.515]; wheel-tag-left at [-1.167, 0.500, -4.515]; wheel-tag-left-steel at [-1.167, 0.500, -4.515]. Airside stylized palette of eight flat colours, no textures required. Rigid node-transform clips: open, close, steer and wheel-roll. No skinning. No collision or navigation data.",
+      "file": "apron-bus.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26087/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-control-tower-a2c4e9cd",
+      "assetId": "26087",
+      "integrated": false,
+      "sha256": "0EC3B7F30509FE1320CA0B2C3E86B0F0E9609740571552D89D08C82A6CB1305E",
+      "title": "Control Tower (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Airfield control tower: a two storey glazed base block with an entrance canopy, a tapered shaft carrying a spiral stair band, and an outward-raked glazed cab with mullions, a service gallery with railings, roof antennas and a mast light. Original generic design with no airport identity, name or insignia. Dimensions 14.40 x 29.32 x 11.80 m (X x Y x Z). Origin at the base footprint centre on the ground, the entrance toward +Z. Metres, +Y up, +Z front. Airside stylized palette of eight flat colours, no textures required. Static geometry; no rig, collision or navigation data.",
+      "file": "control-tower.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26088/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-hangar-frontage-e5cd7337",
+      "assetId": "26088",
+      "integrated": false,
+      "sha256": "ECC5225B3C0ECBA5E38AF76D095F439B08CB4189DB9A9940758BF9D9EB7392D6",
+      "title": "Hangar Frontage (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Maintenance hangar frontage: a gabled shed with a real bored door opening, six folding door leaves with glazed upper panels, a coloured header band, a threshold strip, side walls and a ribbed roof deck. Original generic design with no operator identity, lettering or livery. Modelled as a frontage: the shed is closed on all four sides but only sixteen metres deep. Dimensions 26.00 x 10.50 x 16.97 m (X x Y x Z). Origin at the building footprint centre on the ground, the doors facing +Z. Metres, +Y up, +Z front. Airside stylized palette of eight flat colours, no textures required. Static geometry; no rig, collision or navigation data.",
+      "file": "hangar-frontage.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26089/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-gse-store-448b06c6",
+      "assetId": "26089",
+      "integrated": false,
+      "sha256": "2D39A0B10EBA91E4077655B54A9B9B91B40A0C9B744754C7E1CE2FD0D57E7C87",
+      "title": "GSE Store (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Ground equipment store: a three bay open-fronted shed on a paved slab, with piers between the bays, a mono-pitch ribbed roof with a coloured fascia and edge rail, racking along the back wall, bay markings and a wall display. Dimensions 14.40 x 5.54 x 8.60 m (X x Y x Z). Origin at the footprint centre on the ground, the open bays facing +Z. Metres, +Y up, +Z front. Airside stylized palette of eight flat colours, no textures required. Static geometry; no rig, collision or navigation data.",
+      "file": "gse-store.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26091/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-perimeter-fence-f8a14e9f",
+      "assetId": "26091",
+      "integrated": false,
+      "sha256": "680AC8F36B3198BB948572B5A35E4D7D6F4A592A822B268B7DEACA28A7531B5C",
+      "title": "Perimeter Fence Run (Airport Terminal and Ground Operations)",
+      "sourceDescription": "Eight metre airfield perimeter fence bay: three posts on cast pads carrying a mesh panel with vertical wires and three line rails, angled top arms with three strand wires and a blank warning plate. Bays butt end to end along X; posts are shared at the joins. Dimensions 8.34 x 3.43 x 0.61 m (X x Y x Z). Origin at the bay centre on the ground, the fence running along X and the top arms leaning toward +Z. Metres, +Y up, +Z front. Airside stylized palette of eight flat colours, no textures required. Static geometry; no rig, collision or navigation data.",
+      "file": "perimeter-fence-run.glb"
+    },
+    {
+      "license": "CC0 1.0 Universal",
+      "modelUrl": "https://cdn.3dassets.dev/assets/26095/v1/model.glb",
+      "assetUrl": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-airfield-suppor-ba4d912e",
+      "assetId": "26095",
+      "integrated": false,
+      "sha256": "05D26A3DC5A4EC5CAD715FADB24AE6C3BC553E5F376702319C290731E6C0A80E",
+      "title": "Airfield Support Compound (Airport Terminal and Ground Operations)",
+      "sourceDescription": "The landside edge of an airfield: a control tower overlooking a maintenance hangar frontage, a three bay ground equipment store with its fleet parked on the bays, a two storey crew building, and a fenced compound closed by a sliding gate with a guard kiosk. Floodlight masts, taxiway signage and an apron paving apron tie the compound to the movement area.",
+      "file": "airfield-support-compound.glb"
+    }
+  ],
+  "contributor": "3D Assets / 3dassets.dev"
+}

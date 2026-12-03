@@ -1,0 +1,41 @@
+{
+  "capture_index": "evidence/goal53/runtime/goal53-gse-depot-canopy-full-capture-index-20261119.json",
+  "package_label": "goal53-gse-depot-canopy-full",
+  "reviewed_views": [
+    "airport-overview",
+    "gse-focused",
+    "cinematic-hero",
+    "apron-operation"
+  ],
+  "review_method": "Direct inspection of screenshots captured from the packaged Win64 Development runtime.",
+  "findings": {
+    "canopy_visible_in_fixed_equipment_yard": true,
+    "canopy_contextual_improvement": true,
+    "airport_overview_sparse_apron_and_terrain": true,
+    "equipment_yard_large_unoccupied_pavement": true,
+    "production_quality_gse_gate_passed": false,
+    "airport_wide_visual_gate_passed": false,
+    "three_view_portfolio_gate_passed": false,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "performance": {
+    "reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_live_simulation_state": true,
+    "reference_fps_min": 63.0,
+    "reference_fps_max": 79.3,
+    "warmed_overview_fps": [67.1, 67.3, 68.0, 68.4],
+    "sampled_frames_over_500ms": 0,
+    "existing_performance_gates_passed": true
+  },
+  "boundaries": {
+    "cesium_enabled": true,
+    "simulator_authority_changed": false,
+    "safety_checks_changed": false,
+    "fixed_camera_suite_changed": false,
+    "acceptance_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  }
+}

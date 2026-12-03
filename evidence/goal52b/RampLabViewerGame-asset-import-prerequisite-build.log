@@ -1,0 +1,149 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RampLabViewer Win64 Development -Project=C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -WaitMutex -NoHotReload -MaxParallelActions=4
+Log file: C:\Users\Ferna\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaStorageServer - Previous run was not gracefully shutdown. Reparsing cas directory C:\ProgramData\Epic\UnrealBuildAccelerator\cas\ to check for added/missing/corrupt files (Saved 2026-11-04 14:13:32)
+UbaStorageServer - Validated storage (size 0b) in 1ms
+Invalidating makefile for RampLabViewer (DefaultEngine.ini modified)
+UbaServer - Listening on 0.0.0.0:1345
+Building RampLabViewer...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from CesiumRuntime unity file: CalcBounds.cpp, Cesium3DTileset.cpp, Cesium3DTilesetLifecycleEventReceiver.cpp, Cesium3DTilesetRoot.cpp, CesiumActors.cpp, CesiumAzureMapsRasterOverlay.cpp, CesiumBingMapsRasterOverlay.cpp, CesiumBoundingVolumeComponent.cpp, CesiumCamera.cpp, CesiumCameraManager.cpp, CesiumCartographicPolygon.cpp, CesiumCompat.cpp, CesiumCreditSystem.cpp, CesiumCreditSystemBPLoader.cpp, CesiumCustomVersion.cpp, CesiumDebugColorizeTilesRasterOverlay.cpp, CesiumEllipsoid.cpp, CesiumEllipsoidFunctions.cpp, CesiumEncodedMetadataUtility.cpp, CesiumFeatureIdAttribute.cpp, CesiumFeatureIdSet.cpp, CesiumFeatureIdTexture.cpp, CesiumFeaturesMetadataComponent.cpp, CesiumFlyToComponent.cpp, CesiumGaussianSplatDataInterface.cpp, CesiumGaussianSplatSubsystem.cpp, CesiumGeocoderServiceBlueprintLibrary.cpp, CesiumGeoJsonDocument.cpp, CesiumGeoJsonDocumentRasterOverlay.cpp, CesiumGeoJsonObject.cpp, CesiumGeoJsonObjectIterator.cpp, CesiumGeoreference.cpp, CesiumGlobeAnchorComponent.cpp, CesiumGlobeAnchoredActorComponent.cpp, CesiumGltfComponent.cpp, CesiumGltfGaussianSplatComponent.cpp, CesiumGltfInstancedComponent.cpp, CesiumGltfLinesComponent.cpp, CesiumGltfLinesSceneProxy.cpp, CesiumGltfPointsComponent.cpp, CesiumGltfPointsSceneProxy.cpp, CesiumGltfPrimitiveComponent.cpp, CesiumGltfPrimitiveEdges.cpp, CesiumGltfTextures.cpp, CesiumGltfVoxelComponent.cpp, CesiumGoogleMapTilesRasterOverlay.cpp, CesiumIonRasterOverlay.cpp, CesiumIonServer.cpp, CesiumLifetime.cpp, CesiumMaterialUserData.cpp, CesiumMetadataComponent.cpp, CesiumMetadataEncodingDetails.cpp, CesiumMetadataEnum.cpp, CesiumMetadataPickingBlueprintLibrary.cpp, CesiumMetadataPrimitive.cpp, CesiumMetadataUtilityBlueprintLibrary.cpp, CesiumMetadataValue.cpp, CesiumMetadataValueType.cpp, CesiumModelMetadata.cpp, CesiumOriginShiftComponent.cpp, CesiumPointAttenuationVertexFactory.cpp, CesiumPolygonRasterOverlay.cpp, CesiumPrimitive.cpp, CesiumPrimitiveFeatures.cpp, CesiumPrimitiveMetadata.cpp, CesiumPropertyArray.cpp, CesiumPropertyArrayBlueprintLibrary.cpp, CesiumPropertyAttribute.cpp, CesiumPropertyAttributeProperty.cpp, CesiumPropertyTable.cpp, CesiumPropertyTableProperty.cpp, CesiumPropertyTexture.cpp, CesiumPropertyTextureProperty.cpp, CesiumRasterOverlay.cpp, CesiumRuntime.cpp, CesiumRuntimeSettings.cpp, CesiumSampleHeightMostDetailedAsyncAction.cpp, CesiumSubLevelComponent.cpp, CesiumSubLevelSwitcherComponent.cpp, CesiumSunSky.cpp, CesiumTextureResource.cpp, CesiumTextureUtility.cpp, CesiumTile.cpp, CesiumTileExcluder.cpp, CesiumTileExcluderAdapter.cpp, CesiumTileMapServiceRasterOverlay.cpp, CesiumTransforms.cpp, CesiumUrlTemplateRasterOverlay.cpp, CesiumVectorStyle.cpp, CesiumVectorTilesRasterOverlay.cpp, CesiumViewExtension.cpp, CesiumVoxelMetadataComponent.cpp, CesiumVoxelRendererComponent.cpp, CesiumWebMapServiceRasterOverlay.cpp, CesiumWebMapTileServiceRasterOverlay.cpp, CesiumWgs84Ellipsoid.cpp, EncodedFeaturesMetadata.cpp, EncodedMetadataConversions.cpp, ExtensionImageAssetUnreal.cpp, GenerateMaterialUtility.cpp, GeoTransforms.cpp, GlmLogging.cpp, GlobeAwareDefaultPawn.cpp, ScreenCreditsWidget.cpp, SpdlogUnrealLoggerSink.cpp, UnrealAssetAccessor.cpp, UnrealMetadataConversions.cpp, UnrealPrepareRendererResources.cpp, UnrealTaskProcessor.cpp, VecMath.cpp, VoxelMegatextures.cpp, VoxelOctree.cpp, Cesium3DTileset.spec.cpp, CesiumCameraManager.spec.cpp, CesiumFeatureIdAttribute.spec.cpp, CesiumFeatureIdSet.spec.cpp, CesiumFeatureIdTexture.spec.cpp, CesiumGeoJsonDocument.spec.cpp, CesiumGeoreference.spec.cpp, CesiumGlobeAnchor.spec.cpp, CesiumGltfSpecUtility.cpp, CesiumLoadTestCore.cpp, CesiumMetadataPickingBlueprintLibrary.spec.cpp, CesiumMetadataValue.spec.cpp, CesiumOriginShiftComponent.spec.cpp, CesiumPrimitiveFeatures.spec.cpp, CesiumPropertyArray.spec.cpp, CesiumPropertyAttribute.spec.cpp, CesiumPropertyAttributeProperty.spec.cpp, CesiumPropertyTable.spec.cpp, CesiumPropertyTableProperty.spec.cpp, CesiumPropertyTexture.spec.cpp, CesiumPropertyTextureProperty.spec.cpp, CesiumSceneGeneration.cpp, CesiumTestHelpers.cpp, CesiumTextureUtility.spec.cpp, GeoTransforms.spec.cpp, GlobeAwareDefaultPawn.spec.cpp, GooglePhotorealistic3dTilesLoad.perf.cpp, GoogleTilesTestSetup.cpp, SampleHeightMostDetailed.perf.cpp, SampleHeightMostDetailed.spec.cpp, SampleTilesetsLoad.perf.cpp, SubLevels.spec.cpp, TestRegionPolygons.cpp, TileLoadingSoakTest.cpp, UnrealAssetAccessor.spec.cpp, UnrealMetadataConversions.spec.cpp, VecMath.spec.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 111 action(s)
+  CPU 16 physical cores, 22 logical cores
+  Memory 31.46 GB physical, 51.08 GB/60.87 GB committed
+  UBA Storage capacity 40 GB
+UbaSessionServer - Killed process CesiumGltfVoxelComponent.cpp (Compile [x64]) (27ms) - Low on memory (64.2gb/65.4gb). Kill threshold is 62.1gb
+UbaSessionServer - Killed process CesiumGltfTextures.cpp (Compile [x64]) (216ms) - Low on memory (62.1gb/65.4gb). Kill threshold is 62.1gb
+[1/111] Compile Resource [x64] RampLabViewer-Default.rc2
+[2/111] Compile [x64] CesiumGltfSpecUtility.cpp
+[3/111] Compile [x64] CesiumGltfPrimitiveEdges.cpp
+[4/111] Compile [x64] CesiumGltfTextures.cpp
+[5/111] Compile [x64] CesiumGltfVoxelComponent.cpp
+[6/111] Compile [x64] CesiumGoogleMapTilesRasterOverlay.cpp
+[7/111] Compile [x64] CesiumIonRasterOverlay.cpp
+[8/111] Compile [x64] CesiumIonServer.cpp
+[9/111] Compile [x64] CesiumLifetime.cpp
+[10/111] Compile [x64] CesiumLoadTestCore.cpp
+[11/111] Compile [x64] CesiumMaterialUserData.cpp
+[12/111] Compile [x64] CesiumMetadataComponent.cpp
+[13/111] Compile [x64] CesiumMetadataEncodingDetails.cpp
+[14/111] Compile [x64] CesiumMetadataEnum.cpp
+[15/111] Compile [x64] CesiumMetadataPickingBlueprintLibrary.cpp
+[16/111] Compile [x64] CesiumMetadataPickingBlueprintLibrary.spec.cpp
+[17/111] Compile [x64] CesiumMetadataPrimitive.cpp
+[18/111] Compile [x64] CesiumMetadataUtilityBlueprintLibrary.cpp
+[19/111] Compile [x64] CesiumMetadataValue.cpp
+[20/111] Compile [x64] CesiumMetadataValue.spec.cpp
+[21/111] Compile [x64] CesiumMetadataValueType.cpp
+[22/111] Compile [x64] CesiumModelMetadata.cpp
+[23/111] Compile [x64] CesiumOriginShiftComponent.cpp
+[24/111] Compile [x64] CesiumOriginShiftComponent.spec.cpp
+[25/111] Compile [x64] CesiumPointAttenuationVertexFactory.cpp
+[26/111] Compile [x64] CesiumPolygonRasterOverlay.cpp
+[27/111] Compile [x64] CesiumPrimitive.cpp
+[28/111] Compile [x64] CesiumPrimitiveFeatures.cpp
+[29/111] Compile [x64] CesiumPrimitiveFeatures.spec.cpp
+[30/111] Compile [x64] CesiumPrimitiveMetadata.cpp
+[31/111] Compile [x64] CesiumPropertyArray.cpp
+[32/111] Compile [x64] CesiumPropertyArray.spec.cpp
+[33/111] Compile [x64] CesiumPropertyArrayBlueprintLibrary.cpp
+[34/111] Compile [x64] CesiumPropertyAttribute.cpp
+[35/111] Compile [x64] CesiumPropertyAttribute.spec.cpp
+[36/111] Compile [x64] CesiumPropertyAttributeProperty.cpp
+[37/111] Compile [x64] CesiumPropertyAttributeProperty.spec.cpp
+[38/111] Compile [x64] CesiumPropertyTable.cpp
+[39/111] Compile [x64] CesiumPropertyTable.spec.cpp
+[40/111] Compile [x64] CesiumPropertyTableProperty.cpp
+[41/111] Compile [x64] CesiumPropertyTableProperty.spec.cpp
+[42/111] Compile [x64] CesiumPropertyTexture.cpp
+[43/111] Compile [x64] CesiumPropertyTexture.spec.cpp
+[44/111] Compile [x64] CesiumPropertyTextureProperty.cpp
+[45/111] Compile [x64] CesiumPropertyTextureProperty.spec.cpp
+[46/111] Compile [x64] CesiumRasterOverlay.cpp
+[47/111] Compile [x64] CesiumRuntime.cpp
+[48/111] Compile [x64] CesiumRuntimeSettings.cpp
+[49/111] Compile [x64] CesiumSampleHeightMostDetailedAsyncAction.cpp
+[50/111] Compile [x64] CesiumSceneGeneration.cpp
+[51/111] Compile [x64] CesiumSubLevelComponent.cpp
+[52/111] Compile [x64] CesiumSubLevelSwitcherComponent.cpp
+[53/111] Compile [x64] CesiumSunSky.cpp
+[54/111] Compile [x64] CesiumTestHelpers.cpp
+[55/111] Compile [x64] CesiumTextureResource.cpp
+C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\unreal\RampLabViewer\Plugins\CesiumForUnreal\Source\CesiumRuntime\Private\CesiumTextureResource.cpp(769,31): warning C4996: 'RHICreateTexture': RHICreateTexture with an implied immediate command list is deprecated - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+  FTextureRHIRef rhiTexture = RHICreateTexture(createDesc);
+                              ^
+C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\unreal\RampLabViewer\Plugins\CesiumForUnreal\Source\CesiumRuntime\Private\CesiumTextureResource.cpp(834,12): warning C4996: 'RHICreateTexture': RHICreateTexture with an implied immediate command list is deprecated - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+    return RHICreateTexture(
+           ^
+C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\unreal\RampLabViewer\Plugins\CesiumForUnreal\Source\CesiumRuntime\Private\CesiumTextureResource.cpp(847,10): warning C4996: 'RHICreateTexture': RHICreateTexture with an implied immediate command list is deprecated - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+  return RHICreateTexture(
+         ^
+[56/111] Compile [x64] CesiumTextureUtility.cpp
+[57/111] Compile [x64] CesiumTextureUtility.spec.cpp
+[58/111] Compile [x64] CesiumTile.cpp
+[59/111] Compile [x64] CesiumTileExcluder.cpp
+[60/111] Compile [x64] CesiumTileExcluderAdapter.cpp
+[61/111] Compile [x64] CesiumTileMapServiceRasterOverlay.cpp
+[62/111] Compile [x64] CesiumTransforms.cpp
+[63/111] Compile [x64] CesiumUrlTemplateRasterOverlay.cpp
+[64/111] Compile [x64] CesiumVectorStyle.cpp
+[65/111] Compile [x64] CesiumVectorTilesRasterOverlay.cpp
+[66/111] Compile [x64] CesiumViewExtension.cpp
+[67/111] Compile [x64] CesiumVoxelMetadataComponent.cpp
+[68/111] Compile [x64] CesiumVoxelRendererComponent.cpp
+[69/111] Compile [x64] CesiumWebMapServiceRasterOverlay.cpp
+[70/111] Compile [x64] CesiumWebMapTileServiceRasterOverlay.cpp
+[71/111] Compile [x64] CesiumWgs84Ellipsoid.cpp
+[72/111] Compile [x64] EncodedFeaturesMetadata.cpp
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\MaterialTypes.h(5): warning C4996: Materials/MaterialParameters.h Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+[73/111] Compile [x64] EncodedMetadataConversions.cpp
+[74/111] Compile [x64] ExtensionImageAssetUnreal.cpp
+[75/111] Compile [x64] GenerateMaterialUtility.cpp
+[76/111] Compile [x64] GeoTransforms.cpp
+[77/111] Compile [x64] GeoTransforms.spec.cpp
+[78/111] Compile [x64] GlmLogging.cpp
+[79/111] Compile [x64] GlobeAwareDefaultPawn.cpp
+[80/111] Compile [x64] GlobeAwareDefaultPawn.spec.cpp
+[81/111] Compile [x64] GooglePhotorealistic3dTilesLoad.perf.cpp
+[82/111] Compile [x64] GoogleTilesTestSetup.cpp
+[83/111] Compile [x64] Module.CesiumRuntime.cpp
+[84/111] Compile [x64] SampleHeightMostDetailed.perf.cpp
+[85/111] Compile [x64] SampleHeightMostDetailed.spec.cpp
+[86/111] Compile [x64] SampleTilesetsLoad.perf.cpp
+[87/111] Compile [x64] ScreenCreditsWidget.cpp
+[88/111] Compile [x64] SpdlogUnrealLoggerSink.cpp
+[89/111] Compile [x64] SubLevels.spec.cpp
+[90/111] Compile [x64] TestRegionPolygons.cpp
+[91/111] Compile [x64] TileLoadingSoakTest.cpp
+[92/111] Compile [x64] UnrealAssetAccessor.cpp
+[93/111] Compile [x64] UnrealAssetAccessor.spec.cpp
+[94/111] Compile [x64] UnrealMetadataConversions.cpp
+[95/111] Compile [x64] UnrealMetadataConversions.spec.cpp
+[96/111] Compile [x64] UnrealPrepareRendererResources.cpp
+[97/111] Compile [x64] UnrealTaskProcessor.cpp
+[98/111] Compile [x64] VecMath.cpp
+[99/111] Compile [x64] VecMath.spec.cpp
+[100/111] Compile [x64] VoxelMegatextures.cpp
+[101/111] Compile [x64] VoxelOctree.cpp
+[102/111] Compile [x64] RampLabAirportEnvironment.cpp
+[103/111] Compile [x64] RampLabAirportPlacement.cpp
+[104/111] Compile [x64] RampLabDemoGameMode.cpp
+[105/111] Compile [x64] RampLabIntegration.cpp
+[106/111] Compile [x64] RampLabSensors.cpp
+[107/111] Compile [x64] RampLabSimulationSubsystem.cpp
+[108/111] Compile [x64] RampLabWorldActor.cpp
+[109/111] Compile [x64] SRampLabControlPanel.cpp
+[110/111] Link [x64] RampLabViewer.exe
+[111/111] WriteMetadata RampLabViewer.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 1062.65 seconds
+Output binary: C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\unreal\RampLabViewer\Binaries\Win64\RampLabViewer.exe
+
+Result: Succeeded
+Total execution time: 1081.22 seconds
+Trace written to file C:\Users\Ferna\AppData\Local\UnrealBuildTool\Trace.uba with size 109.8kb

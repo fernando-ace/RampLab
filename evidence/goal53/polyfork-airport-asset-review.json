@@ -1,0 +1,91 @@
+{
+  "assets": [
+    {
+      "name": "Control Tower",
+      "page": "https://polyfork.dev/asset/control-tower-c95a65",
+      "file": "tools/goal53/assets/polyfork-airport-ccby/control-tower-c95a65.glb",
+      "dimensions_m": [
+        12.0,
+        12.0,
+        45.5
+      ],
+      "mesh_objects": 1,
+      "triangles": 1752,
+      "materials": [
+        "Material_0"
+      ],
+      "license": "CC BY 4.0",
+      "sha256": "7EDB2A101A3FFB3FD25F3F39576D2D60FEA37094BDA06AF01FF3A2DF24BF7650",
+      "download_url": "https://polyfork.dev/cdn/control-tower-c95a65.glb",
+      "disposition": "Imported as non-colliding scenery"
+    },
+    {
+      "name": "Windsock",
+      "page": "https://polyfork.dev/asset/windsock-d5df79",
+      "file": "tools/goal53/assets/polyfork-airport-ccby/windsock-d5df79.glb",
+      "dimensions_m": [
+        0.9,
+        4.5146,
+        6.33
+      ],
+      "mesh_objects": 1,
+      "triangles": 744,
+      "materials": [
+        "Material_0.001"
+      ],
+      "license": "CC BY 4.0",
+      "sha256": "50FD45BF1D5B2251A4301D4F69BEF374258EC795415804365794BD8CA3906028",
+      "download_url": "https://polyfork.dev/cdn/windsock-d5df79.glb",
+      "disposition": "Imported as non-colliding scenery"
+    },
+    {
+      "name": "Runway Guard Light",
+      "page": "https://polyfork.dev/asset/runway-guard-light-5a6541",
+      "file": "tools/goal53/assets/polyfork-airport-ccby/runway-guard-light-5a6541.glb",
+      "dimensions_m": [
+        0.95,
+        0.61,
+        1.45
+      ],
+      "mesh_objects": 1,
+      "triangles": 588,
+      "materials": [
+        "Material_0.002"
+      ],
+      "license": "CC BY 4.0",
+      "sha256": "AB47919DE748E43DD60DD86E9269DC0550E0CD4132819DC4E332A3B02D729503",
+      "download_url": "https://polyfork.dev/cdn/runway-guard-light-5a6541.glb",
+      "disposition": "Reviewed; not integrated in this scene pass"
+    },
+    {
+      "name": "Ground Power Unit",
+      "page": "https://polyfork.dev/asset/ground-power-unit-326361",
+      "file": "tools/goal53/assets/polyfork-airport-ccby/ground-power-unit-326361.glb",
+      "dimensions_m": [
+        2.34,
+        4.47,
+        2.54
+      ],
+      "mesh_objects": 1,
+      "triangles": 2128,
+      "materials": [
+        "Material_0.003"
+      ],
+      "license": "CC BY 4.0",
+      "sha256": "D3AFFFA543B185213BE5B8D1663B08F08D7551E0601B70E7DA348AE20A60CFB1",
+      "download_url": "https://polyfork.dev/cdn/ground-power-unit-326361.glb",
+      "disposition": "Reviewed; not integrated in this scene pass"
+    }
+  ],
+  "publisher_license_page": "https://polyfork.dev/licensing",
+  "review_image": "evidence/goal53/candidates/polyfork-airport-ccby-review.png",
+  "conversion": {
+    "tool": "Blender 5.2.3",
+    "fbx_outputs": {
+      "polyfork-control-tower-c95a65.fbx": "A09B37EA0726EFF5C05978C1B55FD6A6820D51EEA597B5CF8B40D5C0D654A611",
+      "polyfork-windsock-d5df79.fbx": "E766EE2A393E7934F00A96E93697E1DCAA4567D96D81BCF1432EC5C3F484B6B6"
+    },
+    "unreal_import_log": "evidence/goal53/import-polyfork-airport-assets.log",
+    "editor_build_log": "evidence/goal53/build-polyfork-airport-assets-editor.log"
+  }
+}

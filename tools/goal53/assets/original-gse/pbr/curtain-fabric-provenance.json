@@ -1,0 +1,25 @@
+{
+  "generator": "tools/goal53/generate_gse_curtain_fabric.py",
+  "rights": "Original deterministic project-authored maps; no source imagery or third-party texture data.",
+  "material": "Coated baggage-curtain PVC: broad mottling, pressed-bay weld seams, directional fabric relief and distinct roughness.",
+  "resolution": "1024x1024",
+  "tileable": true,
+  "periodic_frequency_rule": "All procedural harmonics use integer tile frequencies.",
+  "maps": [
+    {
+      "file": "T_GSE_CurtainAlbedo.png",
+      "bytes": 199785,
+      "sha256": "7BBB01C8724DC5B0255EA789306CBF14392F7324B35F3DA432DA1A7588E8941D"
+    },
+    {
+      "file": "T_GSE_CurtainNormal.png",
+      "bytes": 136902,
+      "sha256": "481FCD34158E28C700F36B638EEA4121528EFB6578EEA441C0CB132D96EFE4C8"
+    },
+    {
+      "file": "T_GSE_CurtainRoughness.png",
+      "bytes": 232648,
+      "sha256": "855ED5FC218B9F3D459CFF13A51F14DD447C2B65B438E89EC5DDA59C1A24B5DC"
+    }
+  ]
+}

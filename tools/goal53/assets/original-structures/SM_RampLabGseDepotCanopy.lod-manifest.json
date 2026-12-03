@@ -1,0 +1,28 @@
+{
+  "asset": "SM_RampLabGseDepotCanopy",
+  "source": "tools/goal53/assets/original-structures/SM_RampLabGseDepotCanopy.fbx",
+  "lod_file": "tools/goal53/assets/original-structures/lods/SM_RampLabGseDepotCanopy.fbx",
+  "lod_bytes": 726476,
+  "lod_sha256": "4ECDFED50B5CBED711F443C724036F7B545574995603962B24F9CAC7D221AADA",
+  "lods": [
+    {
+      "lod": 0,
+      "polygons": 9194,
+      "vertices": 9752
+    },
+    {
+      "lod": 1,
+      "target_triangle_ratio": 0.35,
+      "polygons": 4325,
+      "vertices": 3666
+    },
+    {
+      "lod": 2,
+      "target_triangle_ratio": 0.12,
+      "polygons": 1157,
+      "vertices": 1513
+    }
+  ],
+  "generator": "tools/goal53/prepare_gse_depot_canopy_lods.py",
+  "generator_sha256": "AC60D39492E65CACA9A520144FB060372EEF28702F920F6E80DB58816CF8D58F"
+}

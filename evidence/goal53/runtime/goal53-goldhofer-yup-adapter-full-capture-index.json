@@ -1,0 +1,322 @@
+{
+  "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-goldhofer-yup-adapter-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-goldhofer-yup-adapter-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366533120,
+      "sha256": "BA1D699436EDE662F601E0D5F9E1810D68354880D690C7CFAFC6F71908423DB0"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-goldhofer-yup-adapter-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "9732F0CC444212E2F8F6B6515B69D30A46C9BC60C5DF49B9DC9EEF421651F017"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-goldhofer-yup-adapter-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 187451664,
+      "sha256": "F10AEA909C7226EC9A9C14100CBA9B131C56F9C4EEC90705141043E5D53E83BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-goldhofer-yup-adapter-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 180629,
+      "sha256": "251D2367FB4604989922C433A229A37B0271EABBC164E9A719C011FBF62BE1D7"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-goldhofer-yup-adapter-package.log",
+    "sha256": "D720BF873193BD78FE9B8AFB262AA6076BA7D757877004C00EA77FBA9A851003"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.2,
+    "reference_fps_max": 59.8,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      58.9,
+      59.0,
+      58.4,
+      58.5
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-airport-overview.png",
+      "image_sha256": "84BA5720358670D81550F48DFDF8E211B7A3FB27C80978BB5121A5A8D9392704",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-airport-overview.log",
+      "runtime_log_sha256": "FF5D0951EF75CC906CF1DC5AAAD0F5C244A990E310E93BBB241F853AEC2C05F0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-apron-operation.png",
+      "image_sha256": "C1AE749B67DB5C1505A8AF4BBEB0C3A99F0416BFEA2E7E8FEDB38417F1BCD212",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-apron-operation.log",
+      "runtime_log_sha256": "DBE0BA185A33A511773C5CE3B15AACA7681ED581E403A9ECD28881BAE7FFF4EF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-active-aircraft-service.png",
+      "image_sha256": "715AAE5EDF0D64C80037839729AEE12F8B709C77A20B66C303141586371FA15F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "41A6C78F800A6F4471C7E880A789F23501D4C59E9BC050833FFFEB0ECFDDDE13",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-taxi-operation.png",
+      "image_sha256": "70FC7E969AA1B98C2641246221C94F7CC3939D13A9B3D06FD77035AFEBA3BDB7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-taxi-operation.log",
+      "runtime_log_sha256": "865A9EDD0AAF6EE4A4202651735EA06D70A4AC64B6B2E3A9798CF4FC626B8D66",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.0,
+        55.0,
+        56.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-runway-environment.png",
+      "image_sha256": "78AB3DD78C04D9568BAAFDD90EB4F34533E47A7B4532C5E526BB46B01D5829D7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-runway-environment.log",
+      "runtime_log_sha256": "D3622F4F3C64DB5E4F7D214A5847175FF3FBFD944B60587AB22B2AE18AE681AE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.0,
+        55.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-low-angle-aircraft.png",
+      "image_sha256": "754B78F0DC68E4AC6FC88A48D4B2249057B58762D1A8A3E0BD9A259B3C75A7AC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "26B76F68876EE80A374EDDDB1814CA18B6027EC1CF3F95933DEDC97AE2F5616A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-gse-focused.png",
+      "image_sha256": "F24499546934AC0E1DC0A70965409719A972C269D9CB0878E713023FD5BA48B7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-gse-focused.log",
+      "runtime_log_sha256": "CC29AE882E61EE299F9079BDBAE72440670CB9F792B65BE1AC6DD81EB3AADA8C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "B84CC7AC799127F395F0D82CB84F9B3ADA091B2308DF88AFEF62B2D6C52C768A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "E0178D24F332EBF64B0CEDF4EC2E551A0151B2F684A409A8DC251FC32A030375",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "A565656F1729621DFB6B3A9BA1B8605B24690514A4BBF269370D3D8437DFEEC3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "D3B73787C427B7FDB70B8BC4412EBB3915A910F78C1961556503977771DF57C5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-cinematic-hero.png",
+      "image_sha256": "2F801CE379027AB629CBEE4FFA6EF224F8780627EC43517FD453D4C2B4B97FF9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "962B62081CC491D8049F660F0347BF248EE02AE7DC9DA38C6279A02013E863D0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-debug-mode-proof.png",
+      "image_sha256": "D3B40CE4AC286CCD52814FA6FEDB977A5ED71A05DBB478CB97B004E4F70C6457",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "31000011D770ED7DC674F0DCDE1CC94EF37F62152B0EC0974A5576861DA45B69",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.2,
+        54.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+      "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-presentation-mode-proof.png",
+      "image_sha256": "61064B85EBDAF8B55095F3997D769B01FDEAF7F49EF110E5C53B7C201C4B44B4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "6FB7AABF2B5C9505F8D0A0D8DACD9F464E221A36556745AFA0C25BC3FFB606CF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.8,
+        57.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "6a8185a3b8fa19321ef0110d82f0eef102815245",
+    "image": "evidence/goal53/after/goldhofer-yup-adapter-20261118-warmed30-airport-overview.png",
+    "image_sha256": "841B60E5BF751500547B2BA907EC3EEB19F7BF78552A2A7B3EB50596BA21F85E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goldhofer-yup-adapter-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "5B3DF89F981EB01881A51AA19BC0244A380DCBBFD0C838C2C91A6B89068328E9",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      58.9,
+      59.0,
+      58.4,
+      58.5
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "working_tree_changes": [
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp"
+  ]
+}

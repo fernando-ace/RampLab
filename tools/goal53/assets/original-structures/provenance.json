@@ -1,0 +1,49 @@
+{
+  "asset": "SM_RampLabMaintenanceHangar",
+  "generator": "tools/goal53/generate_original_hangar.py",
+  "file": "SM_RampLabMaintenanceHangar.fbx",
+  "bytes": 1032252,
+  "sha256": "8e439116fe54afc28a45d9b8bd737a5198c69cd5dcd7cf6ba3160a6b25c9dcf2",
+  "blender_version": "5.2.3 LTS",
+  "license": "Original RampLab project-authored geometry and material definitions. No third-party mesh, texture, logo, or copied drawing.",
+  "units": "metres; +X long axis, +Y apron-facing facade, +Z up",
+  "design_reference": "Dimensions and components are an original composite informed by public ACRP terminal-planning literature and manufacturer hangar photographs; no reference image is redistributed.",
+  "preview": "original-hangar-preview.png",
+  "lod_pipeline": {
+    "generator": "tools/goal53/prepare_original_hangar_lods.py",
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabMaintenanceHangar.fbx",
+    "bytes": 2122652,
+    "sha256": "5acc1e94959a7ae435335239562966dc4d1ef2e66cddffd07996612b97365acf",
+    "lods": [
+      {
+        "lod": 0,
+        "polygons": 33200,
+        "vertices": 34685
+      },
+      {
+        "lod": 1,
+        "target_triangle_ratio": 0.55,
+        "polygons": 19479,
+        "vertices": 19453
+      },
+      {
+        "lod": 2,
+        "target_triangle_ratio": 0.25,
+        "polygons": 12099,
+        "vertices": 9366
+      }
+    ]
+  },
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabMaintenanceHangar",
+    "source": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabMaintenanceHangar.fbx",
+    "lod_count": 3,
+    "material_slots": 10,
+    "bounds_extent_cm": [
+      3057.5,
+      3410.0001220703125,
+      1615.0009870529175
+    ]
+  }
+}

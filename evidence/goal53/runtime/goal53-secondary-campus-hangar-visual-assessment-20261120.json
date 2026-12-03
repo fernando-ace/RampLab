@@ -1,0 +1,69 @@
+{
+  "iteration": "secondary-campus-hangar-20261120",
+  "source_commit": "00c4e3700e096e03697aaf5d46deb3a861c1c615",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game with local CesiumForUnreal plugin",
+  "editor_build_log": "evidence/goal53/runtime/goal53-secondary-campus-hangar-editor-build-20261120.log",
+  "package_build_log": "evidence/goal53/runtime/goal53-secondary-campus-hangar-package-20261120.log",
+  "first_capture_index": "evidence/goal53/runtime/goal53-secondary-campus-hangar-full-capture-index-20261120.json",
+  "repeat_capture_index": "evidence/goal53/runtime/goal53-secondary-campus-hangar-repeat-full-capture-index-20261120.json",
+  "asset_change": {
+    "mesh": "/Game/Goal53/Environment/SM_RampLabMaintenanceHangar",
+    "source": "tools/goal53/assets/original-structures/",
+    "rights": "Original RampLab project-authored mesh and materials; no third-party geometry, texture, logo, or copied drawing.",
+    "lods": 3,
+    "lod0_polygons": 33200,
+    "material_slots": 10,
+    "placement_local_m": [300.0, 492.0],
+    "placement_rule": "Synthetic RampLab Demo Airport only; outside simulator movement surfaces and support pads.",
+    "operational_semantics": "Static visual scenery; no collision, simulator identity, task, route, movement, or operational footprint.",
+    "startup_log": "evidence/goal53/runtime/goal53-secondary-campus-hangar-repeat-20261120-airport-overview.log"
+  },
+  "repeat_performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 50.7,
+    "reference_fps_max": 58.8,
+    "warmed_overview_fps_min": 54.6,
+    "warmed_overview_fps_max": 59.5,
+    "sampled_frames_over_500ms": 0,
+    "gate": "PASS on repeat"
+  },
+  "initial_capture": {
+    "reference_fps_min": 31.5,
+    "warmed_overview_fps_min": 60.0,
+    "sampled_frames_over_500ms": 0,
+    "gate": "FAIL; retained and not used to claim the repeat passed"
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "tests_passed": 232,
+    "tests_total": 232,
+    "log": "evidence/goal53/runtime/goal53-secondary-campus-hangar-simulator-ctest-release-20261120.log"
+  },
+  "visual_review": {
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "notes": "The second hangar improves the landside campus silhouette, but the fixed Overview remains dominated by empty apron and terrain. The service camera partly hides the active tractor under the aircraft wing. The Equipment Yard shows detailed but stylized GSE, below the production-realistic bar.",
+    "reviewed_images": [
+      "evidence/goal53/after/goal53-secondary-campus-hangar-repeat-20261120-airport-overview.png",
+      "evidence/goal53/after/goal53-secondary-campus-hangar-repeat-20261120-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-secondary-campus-hangar-repeat-20261120-gse-focused.png",
+      "evidence/goal53/after/goal53-secondary-campus-hangar-repeat-20261120-cinematic-hero.png"
+    ],
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "scenario_sources_changed": false,
+    "safety_checks_changed": false,
+    "airport_geometry_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

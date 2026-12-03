@@ -1,0 +1,36 @@
+{
+  "generator": "tools/goal53/prepare_broadleaf_tree_lods.py",
+  "provenance": {
+    "asset_type": "original procedural project asset",
+    "authoring_generator": "tools/goal52/create_broadleaf_tree.py",
+    "license": "Original RampLab project-generated geometry; no third-party mesh, texture, or branding inputs.",
+    "blender_version": "5.2.3 LTS"
+  },
+  "source": "tools/goal52/assets/SM_BroadleafTreeLOD.fbx",
+  "source_sha256": "5D8994D838735CF6030E9364D56D3DE5DEF8E2DA42F6ED4DE288422541054323",
+  "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+  "asset_name": "SM_BroadleafTreeLOD",
+  "file": "tools/goal53/assets/SM_BroadleafTree_LODs.fbx",
+  "bytes": 5237388,
+  "sha256": "60EA6DA02CF4373A2D80CF7F174401B1AA9D90B2D7BB61308AE1D80B70746FF6",
+  "lods": [
+    {
+      "lod": 0,
+      "faces": 58802,
+      "vertices": 73348
+    },
+    {
+      "lod": 1,
+      "target_face_ratio": 0.1,
+      "faces": 6057,
+      "vertices": 34732
+    },
+    {
+      "lod": 2,
+      "target_face_ratio": 0.05,
+      "faces": 3027,
+      "vertices": 31702
+    }
+  ],
+  "pivot": "source origin (0,0,0)"
+}

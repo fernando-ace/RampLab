@@ -7,6 +7,8 @@
 #include "airside/integration/visualization.hpp"
 
 #include "Components/SceneComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/InputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -33,6 +35,22 @@
 #include <cmath>
 
 namespace {
+
+const airside::ServiceTaskSnapshot* FindActiveAssignedService(
+    const airside::SimulationSnapshot& Snapshot, airside::AircraftId AircraftId,
+    std::optional<airside::ServiceType> RequiredType = std::nullopt,
+    std::optional<airside::VehicleId> RequiredVehicle = std::nullopt)
+{
+    const auto Turnaround = std::ranges::find(Snapshot.turnarounds, AircraftId,
+        &airside::TurnaroundSnapshot::aircraft);
+    if (Turnaround == Snapshot.turnarounds.end()) return nullptr;
+    const auto Service = std::ranges::find_if(Turnaround->tasks, [&](const auto& Task) {
+        return Task.assigned_vehicle && Task.started_at && !Task.completed_at
+            && (!RequiredType || Task.type == *RequiredType)
+            && (!RequiredVehicle || *Task.assigned_vehicle == *RequiredVehicle);
+    });
+    return Service == Turnaround->tasks.end() ? nullptr : &*Service;
+}
 
 const airside::RoadNodeSnapshot* FindNode(const airside::SimulationSnapshot& Snapshot, airside::NodeId Id)
 {
@@ -72,6 +90,28 @@ bool IsDemoAirport(const URampLabSimulationSubsystem* Subsystem)
         && Snapshot->airport_design->name == "RampLab Demo Airport";
 }
 
+bool SampleBaggageTrailPose(const TArray<FVector>& Trail, float DistanceBehindCm,
+    FVector& OutPosition, float& OutYawDegrees)
+{
+    if (Trail.Num() < 2 || DistanceBehindCm < 0.0f) return false;
+
+    float RemainingDistance = DistanceBehindCm;
+    for (int32 NewerIndex = Trail.Num() - 1; NewerIndex > 0; --NewerIndex) {
+        const FVector& Newer = Trail[NewerIndex];
+        const FVector& Older = Trail[NewerIndex - 1];
+        const FVector Segment = (Newer - Older).GetSafeNormal2D();
+        const float SegmentLength = FVector::Dist2D(Newer, Older);
+        if (SegmentLength < 0.1f) continue;
+        if (RemainingDistance <= SegmentLength) {
+            OutPosition = FMath::Lerp(Newer, Older, RemainingDistance / SegmentLength);
+            OutYawDegrees = FMath::RadiansToDegrees(FMath::Atan2(Segment.Y, Segment.X));
+            return true;
+        }
+        RemainingDistance -= SegmentLength;
+    }
+    return false;
+}
+
 }  // namespace
 
 ARampLabWorldActor::ARampLabWorldActor()
@@ -85,6 +125,11 @@ ARampLabWorldActor::ARampLabWorldActor()
     CameraComponent->SetProjectionMode(ECameraProjectionMode::Perspective);
     CameraComponent->SetFieldOfView(48.0f);
     CameraComponent->PostProcessBlendWeight = 1.0f;
+    // Preserve fine aircraft and GSE detail in the fixed high-speed replay
+    // cameras. Unreal's default object/camera motion blur smears these meshes
+    // when the deterministic viewer follows simulator-authored movement.
+    CameraComponent->PostProcessSettings.bOverride_MotionBlurAmount = true;
+    CameraComponent->PostProcessSettings.MotionBlurAmount = 0.0f;
     CameraComponent->PostProcessSettings.bOverride_AutoExposureMinBrightness = true;
     CameraComponent->PostProcessSettings.bOverride_AutoExposureMaxBrightness = true;
     CameraComponent->PostProcessSettings.AutoExposureMinBrightness = 1.0f;
@@ -96,6 +141,73 @@ ARampLabWorldActor::ARampLabWorldActor()
     CylinderMesh = Cylinder.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cone(TEXT("/Engine/BasicShapes/Cone.Cone"));
     ConeMesh = Cone.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    SphereMesh = Sphere.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJet(TEXT("/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner.SM_CC0NarrowBodyAirliner"));
+    RegionalAircraftMesh = RegionalJet.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> AmvlabA320(TEXT("/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.SM_AmvlabA320WithCC0Gear"));
+    AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TwinTurboprop(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0TwinTurbopropCommuter.SM_CC0TwinTurbopropCommuter"));
+    Cc0TwinTurbopropCommuterMesh = TwinTurboprop.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalJetAirliner(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0RegionalJetAirliner.SM_CC0RegionalJetAirliner"));
+    Cc0RegionalJetAirlinerMesh = RegionalJetAirliner.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> MidsizeBusinessJet(
+        TEXT("/Game/Goal53/Aircraft/SM_CC0MidsizeBusinessJet.SM_CC0MidsizeBusinessJet"));
+    Cc0MidsizeBusinessJetMesh = MidsizeBusinessJet.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryAmber(
+        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Amber.M_AmvlabA320Livery_Amber"));
+    AircraftLiveryAmberMaterial = AircraftLiveryAmber.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryForest(
+        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Forest.M_AmvlabA320Livery_Forest"));
+    AircraftLiveryForestMaterial = AircraftLiveryForest.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiverySlate(
+        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Slate.M_AmvlabA320Livery_Slate"));
+    AircraftLiverySlateMaterial = AircraftLiverySlate.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
+    FuelServiceVehicleMesh = FuelTruck.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1"));
+    BaggageServiceVehicleMesh = BaggageTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> PushbackTractor(
+        TEXT("/Game/Goal53/GSE/SM_RampLabPushbackTractor.SM_RampLabPushbackTractor"));
+    PushbackServiceVehicleMesh = PushbackTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCart(TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer.SM_RampLabBaggageTrailer"));
+    BaggageCartMesh = BaggageCart.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant1(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1.SM_RampLabBaggageTrailer_Variant1"));
+    BaggageCartVariant1Mesh = BaggageCartVariant1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant2(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2.SM_RampLabBaggageTrailer_Variant2"));
+    BaggageCartVariant2Mesh = BaggageCartVariant2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaggageCartVariant3(
+        TEXT("/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3.SM_RampLabBaggageTrailer_Variant3"));
+    BaggageCartVariant3Mesh = BaggageCartVariant3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractor(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageTractor.SM_TevyBaggageTractor"));
+    TevyBaggageTractorMesh = TevyTractor.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart1(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart1.SM_TevyBaggageCart1"));
+    TevyBaggageCart1Mesh = TevyCart1.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart2(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart2.SM_TevyBaggageCart2"));
+    TevyBaggageCart2Mesh = TevyCart2.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCart3(
+        TEXT("/Game/Goal53/GSE/SM_TevyBaggageCart3.SM_TevyBaggageCart3"));
+    TevyBaggageCart3Mesh = TevyCart3.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractorWheelLeft(
+        TEXT("/Game/Goal53/GSE/SM_TevyTractorWheelLeft.SM_TevyTractorWheelLeft"));
+    TevyTractorWheelLeftMesh = TevyTractorWheelLeft.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyTractorWheelRight(
+        TEXT("/Game/Goal53/GSE/SM_TevyTractorWheelRight.SM_TevyTractorWheelRight"));
+    TevyTractorWheelRightMesh = TevyTractorWheelRight.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCartWheelLeft(
+        TEXT("/Game/Goal53/GSE/SM_TevyCartWheelLeft.SM_TevyCartWheelLeft"));
+    TevyCartWheelLeftMesh = TevyCartWheelLeft.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TevyCartWheelRight(
+        TEXT("/Game/Goal53/GSE/SM_TevyCartWheelRight.SM_TevyCartWheelRight"));
+    TevyCartWheelRightMesh = TevyCartWheelRight.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
     BaseMaterial = BasicMaterial.Object;
 }
@@ -104,6 +216,13 @@ void ARampLabWorldActor::BeginPlay()
 {
     Super::BeginPlay();
     Placement = FRampLabAirportPlacement::Load();
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleId="), FollowVehicleIdOverride);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleDistanceCm="), FollowVehicleDistanceOverrideCm);
+    if (!FMath::IsFinite(FollowVehicleDistanceOverrideCm)
+        || FollowVehicleDistanceOverrideCm < 1500.0f
+        || FollowVehicleDistanceOverrideCm > 260000.0f) {
+        FollowVehicleDistanceOverrideCm = 0.0f;
+    }
     RoadOpenMaterial = CreateMaterial(FLinearColor(0.015f, 0.020f, 0.024f));
     RoadClosedMaterial = CreateMaterial(FLinearColor(0.36f, 0.008f, 0.004f));
     ActiveRouteMaterial = CreateMaterial(FLinearColor(0.008f, 0.18f, 0.34f));
@@ -116,16 +235,45 @@ void ARampLabWorldActor::BeginPlay()
     AutonomyMaterial = CreateMaterial(FLinearColor(0.92f, 0.37f, 0.035f));
     GnssMaterial = CreateMaterial(FLinearColor(0.02f, 0.76f, 0.94f));
     ObstacleMaterial = CreateMaterial(FLinearColor(0.62f, 0.045f, 0.025f));
-    AircraftMaterial = CreateMaterial(FLinearColor(0.72f, 0.77f, 0.82f));
+    AircraftMaterial = CreateMaterial(FLinearColor(0.82f, 0.85f, 0.86f));
+    AircraftEngineMaterial = CreateMaterial(FLinearColor(0.20f, 0.24f, 0.27f));
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
-    AircraftWaitingMaterial = CreateMaterial(FLinearColor(0.76f, 0.80f, 0.84f));
-    AircraftReadyMaterial = CreateMaterial(FLinearColor(0.025f, 0.24f, 0.055f));
-    FuelMaterial = CreateMaterial(FLinearColor(0.42f, 0.075f, 0.004f));
+    AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
+    AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
+    AircraftAccentVariants = {
+        AircraftAccentMaterial,
+        CreateMaterial(FLinearColor(0.32f, 0.11f, 0.045f)),
+        CreateMaterial(FLinearColor(0.09f, 0.24f, 0.16f)),
+        CreateMaterial(FLinearColor(0.18f, 0.26f, 0.33f)),
+    };
+    AircraftShellVariants = {
+        CreateMaterial(FLinearColor(0.70f, 0.82f, 0.94f)),
+        CreateMaterial(FLinearColor(0.94f, 0.76f, 0.66f)),
+        CreateMaterial(FLinearColor(0.68f, 0.86f, 0.73f)),
+        CreateMaterial(FLinearColor(0.68f, 0.77f, 0.88f)),
+    };
+    FuelMaterial = CreateMaterial(FLinearColor(0.62f, 0.12f, 0.012f));
+    FuelHoseMaterial = CreateMaterial(FLinearColor(0.070f, 0.063f, 0.048f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
+    bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     ApplyCameraPreset(bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
+    if (auto* Controller = GetWorld()->GetFirstPlayerController()) {
+        EnableInput(Controller);
+        if (InputComponent != nullptr)
+            InputComponent->BindKey(EKeys::F3, IE_Pressed, this, &ARampLabWorldActor::ToggleDebugVisualization);
+    }
+}
+
+void ARampLabWorldActor::ToggleDebugVisualization()
+{
+    bDebugVisualization = !bDebugVisualization;
+    ClearTopology();
+    bTopologyBuilt = false;
+    UE_LOG(LogRampLab, Display, TEXT("Visualization mode: %s (F3 toggles)"),
+        bDebugVisualization ? TEXT("DEBUG") : TEXT("PRESENTATION"));
 }
 
 void ARampLabWorldActor::Tick(float DeltaSeconds)
@@ -270,7 +418,7 @@ void ARampLabWorldActor::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult
 void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapshot)
 {
     const bool bDemoAirport = Snapshot.airport_design.has_value() && Snapshot.airport_design->name == "RampLab Demo Airport";
-    const bool bShowRoutes = FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
+    const bool bShowRoutes = bDebugVisualization || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
     for (const auto& Road : Snapshot.roads) {
         if (bDemoAirport && !bShowRoutes) continue;
         if (RoadMeshes.Contains(Road.id.value())) continue;
@@ -329,14 +477,105 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
 
     for (const auto& Aircraft : Snapshot.aircraft) {
         if (AircraftActors.Contains(Aircraft.id.value())) continue;
-        auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(), CylinderMesh);
-        Actor->SetActorScale3D(FVector(3.2f, 3.2f, 34.0f));
-        Actor->SetActorRotation(FRotator(90.0f, 0.0f, 0.0f));
-        Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        // The synthetic snapshot has no authoritative aircraft type. Choose a
+        // deterministic presentation mesh by stable entity ID only; this adds
+        // no aircraft-type fact or operational decision. KAUO keeps its model.
+        const uint32 PresentationVariant = bDemoAirport
+            ? (Aircraft.id.value() - 1U) % 5U
+            : (Aircraft.id.value() % 2U == 0U ? 0U : 1U);
+        const bool bUseAmvlabVariant = PresentationVariant == 0U
+            && AmvlabA320WithCc0GearMesh != nullptr;
+        UStaticMesh* PresentationVariants[] = {
+            AmvlabA320WithCc0GearMesh.Get(),
+            RegionalAircraftMesh.Get(),
+            Cc0TwinTurbopropCommuterMesh.Get(),
+            Cc0RegionalJetAirlinerMesh.Get(),
+            Cc0MidsizeBusinessJetMesh.Get(),
+        };
+        UStaticMesh* SelectedAircraftMesh = PresentationVariants[PresentationVariant];
+        if (SelectedAircraftMesh == nullptr) {
+            SelectedAircraftMesh = AmvlabA320WithCc0GearMesh != nullptr
+                ? AmvlabA320WithCc0GearMesh.Get() : RegionalAircraftMesh.Get();
+        }
+        const bool bHasDedicatedModel = SelectedAircraftMesh != nullptr;
+        const uint32 LiveryVariant = (Aircraft.id.value() - 1U) % 4U;
+        TObjectPtr<UMaterialInstanceDynamic> AircraftAccentForEntity = AircraftAccentVariants.IsValidIndex(LiveryVariant)
+            ? AircraftAccentVariants[LiveryVariant] : AircraftAccentMaterial;
+        const TCHAR* AccentName = LiveryVariant == 1U ? TEXT("copper")
+            : LiveryVariant == 2U ? TEXT("forest")
+            : LiveryVariant == 3U ? TEXT("slate") : TEXT("azure");
+        TObjectPtr<UMaterialInstanceDynamic> AircraftShellForEntity = AircraftShellVariants.IsValidIndex(LiveryVariant)
+            ? AircraftShellVariants[LiveryVariant] : AircraftMaterial;
+        auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
+            bHasDedicatedModel ? SelectedAircraftMesh : SphereMesh.Get());
+        Actor->SetActorScale3D(bHasDedicatedModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
+        if (bHasDedicatedModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
+            Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+        Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        if (!bUseAmvlabVariant && bHasDedicatedModel
+            && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
+            const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
+            for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
+                const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
+                UMaterialInstanceDynamic* SlotMaterial = SlotName.Contains(TEXT("Glass")) ? AircraftGlassMaterial
+                    : (SlotName.Contains(TEXT("Livery")) || SlotName.Contains(TEXT("Trim"))
+                        || SlotName.Contains(TEXT("Accent"))) ? AircraftAccentForEntity
+                    : SlotName.Contains(TEXT("Engine")) ? AircraftEngineMaterial
+                    : (SlotName.Contains(TEXT("Tire")) || SlotName.Contains(TEXT("LandingGear")))
+                        ? AircraftGearMaterial : AircraftMaterial;
+                Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
+            }
+        } else if (bHasDedicatedModel && !bUseAmvlabVariant
+            && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"))) {
+            const auto& Slots = SelectedAircraftMesh->GetStaticMaterials();
+            for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
+                const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString().ToLower();
+                if (SlotName.Contains(TEXT("shell"))) {
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, AircraftShellForEntity);
+                } else if (SlotName.Contains(TEXT("trim")) || SlotName.Contains(TEXT("accent"))
+                    || SlotName.Contains(TEXT("livery"))) {
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, AircraftAccentForEntity);
+                }
+            }
+            UE_LOG(LogRampLab, Display,
+                TEXT("Synthetic aircraft livery: id=%u shell=%s accent=%s; stable-entity presentation only, simulator type and authority unchanged"),
+                Aircraft.id.value(), AccentName, AccentName);
+        } else if (!bHasDedicatedModel) {
+            Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        }
+        if (bUseAmvlabVariant) {
+            const TCHAR* LiveryName = TEXT("azure");
+            UMaterialInterface* LiveryMaterial = nullptr;
+            if (LiveryVariant == 1U) {
+                LiveryName = TEXT("amber");
+                LiveryMaterial = AircraftLiveryAmberMaterial;
+            } else if (LiveryVariant == 2U) {
+                LiveryName = TEXT("forest");
+                LiveryMaterial = AircraftLiveryForestMaterial;
+            } else if (LiveryVariant == 0U) {
+                LiveryName = TEXT("slate");
+                LiveryMaterial = AircraftLiverySlateMaterial;
+            }
+            if (LiveryMaterial != nullptr)
+                Actor->GetStaticMeshComponent()->SetMaterial(0, LiveryMaterial);
+            UE_LOG(LogRampLab, Display,
+                TEXT("Synthetic aircraft presentation: id=%u flight=%s mesh=AMVLabA320 livery=%s model_variant=%u; snapshot remains authoritative and no simulator type is inferred"),
+                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), LiveryName, PresentationVariant);
+        } else if (bDemoAirport && bHasDedicatedModel) {
+            UE_LOG(LogRampLab, Display,
+                TEXT("Synthetic aircraft presentation: id=%u flight=%s mesh=%s model_variant=%u; snapshot remains authoritative and no simulator type is inferred"),
+                Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()),
+                *SelectedAircraftMesh->GetName(), PresentationVariant);
+        }
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
-        auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), CubeMesh);
-        Wings->SetActorScale3D(FVector(6.2f, 35.0f, 0.22f));
+        auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
+        Label->SetText(FText::FromString(UTF8_TO_TCHAR(Aircraft.flight_number.c_str())));
+        AircraftLabels.Add(Aircraft.id.value(), Label);
+        if (bHasDedicatedModel) continue;
+
+        auto* Wings = CreateMirrorActor(TEXT("AircraftWings"), Aircraft.id.value(), SphereMesh);
+        Wings->SetActorScale3D(FVector(6.0f, 35.0f, 0.20f));
         Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
         AircraftWingActors.Add(Aircraft.id.value(), Wings);
 
@@ -350,8 +589,8 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         };
         AddAircraftPart(TEXT("AircraftTailplane"), CubeMesh, FVector(4.5f, 11.5f, 0.18f));
         AddAircraftPart(TEXT("AircraftFin"), ConeMesh, FVector(1.5f, 0.38f, 2.2f));
-        AddAircraftPart(TEXT("AircraftEngineL"), CylinderMesh, FVector(0.72f, 0.72f, 4.5f));
-        AddAircraftPart(TEXT("AircraftEngineR"), CylinderMesh, FVector(0.72f, 0.72f, 4.5f));
+        AddAircraftPart(TEXT("AircraftEngineL"), CylinderMesh, FVector(1.60f, 1.60f, 4.2f));
+        AddAircraftPart(TEXT("AircraftEngineR"), CylinderMesh, FVector(1.60f, 1.60f, 4.2f));
         AddAircraftPart(TEXT("AircraftNose"), ConeMesh, FVector(1.15f, 1.15f, 3.8f));
         AddAircraftPart(TEXT("AircraftTailCone"), ConeMesh, FVector(1.05f, 1.05f, 2.4f));
         for (int32 Gear = 0; Gear < 3; ++Gear) {
@@ -362,44 +601,161 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             auto* GearStrut = AddAircraftPart(TEXT("AircraftLandingStrut"), CubeMesh, FVector(0.14f, 0.14f, Strut == 2 ? 3.0f : 3.4f));
             GearStrut->GetStaticMeshComponent()->SetMaterial(0, AircraftGearMaterial);
         }
+        for (int32 Side = 0; Side < 2; ++Side) {
+            auto* CockpitGlass = AddAircraftPart(TEXT("AircraftCockpitGlass"), CubeMesh, FVector(1.8f, 0.2f, 0.65f));
+            CockpitGlass->GetStaticMeshComponent()->SetMaterial(0, AircraftGlassMaterial);
+            auto* Livery = AddAircraftPart(TEXT("AircraftLiveryStripe"), CubeMesh, FVector(12.0f, 0.07f, 0.12f));
+            Livery->GetStaticMeshComponent()->SetMaterial(0, AircraftAccentMaterial);
+        }
+        if (Details.IsValidIndex(1)) Details[1]->GetStaticMeshComponent()->SetMaterial(0, AircraftAccentMaterial);
+        for (int32 Engine = 2; Engine <= 3 && Details.IsValidIndex(Engine); ++Engine)
+            Details[Engine]->GetStaticMeshComponent()->SetMaterial(0, AircraftEngineMaterial);
         AircraftDetailActors.Add(Aircraft.id.value(), MoveTemp(Details));
 
-        auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
-        Label->SetText(FText::FromString(UTF8_TO_TCHAR(Aircraft.flight_number.c_str())));
-        AircraftLabels.Add(Aircraft.id.value(), Label);
+        auto* CabinWindows = NewObject<UInstancedStaticMeshComponent>(this,
+            *FString::Printf(TEXT("AircraftCabinWindows_%u_G%u"), Aircraft.id.value(), TopologyGeneration));
+        CabinWindows->SetupAttachment(SceneRoot);
+        CabinWindows->SetStaticMesh(CubeMesh);
+        CabinWindows->SetMobility(EComponentMobility::Movable);
+        CabinWindows->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        CabinWindows->SetMaterial(0, AircraftGlassMaterial);
+        CabinWindows->RegisterComponent();
+        for (int32 Side = 0; Side < 2; ++Side) {
+            const float SideSign = Side == 0 ? -1.0f : 1.0f;
+            for (int32 Window = 0; Window < 10; ++Window) {
+                const float Longitudinal = 1100.0f - Window * 210.0f;
+                const FVector LocalOffset(Longitudinal, SideSign * 152.0f, 68.0f);
+                CabinWindows->AddInstance(FTransform(FRotator::ZeroRotator, LocalOffset,
+                    FVector(0.32f, 0.08f, 0.28f)));
+            }
+        }
+        AircraftCabinWindows.Add(Aircraft.id.value(), CabinWindows);
+
     }
 
     for (const auto& Vehicle : Snapshot.vehicles) {
         if (VehicleActors.Contains(Vehicle.id.value())) continue;
-        auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), CubeMesh);
         const bool bFuel = Vehicle.type == airside::ServiceType::Fueling;
-        Actor->SetActorScale3D(bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f));
-        Actor->GetStaticMeshComponent()->SetMaterial(0, bFuel ? FuelMaterial : BaggageMaterial);
-        VehicleActors.Add(Vehicle.id.value(), Actor);
-
-        auto* Detail = CreateMirrorActor(TEXT("VehicleDetail"), Vehicle.id.value(), bFuel ? CylinderMesh : CubeMesh);
-        Detail->SetActorScale3D(bFuel ? FVector(1.45f, 1.45f, 5.2f) : FVector(3.2f, 2.0f, 1.2f));
-        if (bFuel) Detail->SetActorRotation(FRotator(90.0f, 0.0f, 0.0f));
-        Detail->GetStaticMeshComponent()->SetMaterial(0, bFuel ? AircraftMaterial : BaggageMaterial);
-        VehicleDetailActors.Add(Vehicle.id.value(), Detail);
-
-        TArray<TObjectPtr<AStaticMeshActor>> Accessories;
-        auto AddVehiclePart = [this, &Accessories, &Vehicle](const FString& Part, UStaticMesh* Mesh, FVector Scale, const FLinearColor& Color) {
-            auto* Accessory = CreateMirrorActor(Part, Vehicle.id.value(), Mesh);
-            Accessory->SetActorScale3D(Scale);
-            Accessory->GetStaticMeshComponent()->SetMaterial(0, CreateMaterial(Color));
-            Accessories.Add(Accessory);
-            return Accessory;
-        };
-        AddVehiclePart(TEXT("VehicleCab"), CubeMesh, FVector(2.4f, 2.2f, 1.8f), FLinearColor(0.72f, 0.75f, 0.72f));
-        AddVehiclePart(TEXT("VehicleGlass"), CubeMesh, FVector(1.35f, 2.05f, 0.72f), FLinearColor(0.11f, 0.24f, 0.28f));
-        for (int32 Wheel = 0; Wheel < 4; ++Wheel)
-            AddVehiclePart(TEXT("VehicleWheel"), CylinderMesh, FVector(0.42f, 0.42f, 0.34f), FLinearColor(0.018f, 0.020f, 0.022f));
-        if (!bFuel) {
-            AddVehiclePart(TEXT("BaggageCartWheelL"), CylinderMesh, FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
-            AddVehiclePart(TEXT("BaggageCartWheelR"), CylinderMesh, FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
+        const bool bBaggage = Vehicle.type == airside::ServiceType::Baggage
+            || Vehicle.type == airside::ServiceType::BaggageLoad;
+        const bool bPushback = Vehicle.type == airside::ServiceType::Pushback;
+        const bool bTevyBaggage = bDemoAirport && bBaggage
+            && TevyBaggageTractorMesh != nullptr;
+        UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get()
+            : (bPushback ? PushbackServiceVehicleMesh.Get()
+                : (bTevyBaggage ? TevyBaggageTractorMesh.Get() : BaggageServiceVehicleMesh.Get()));
+        const bool bHasDedicatedMesh = DedicatedMesh != nullptr;
+        auto* Actor = CreateMirrorActor(TEXT("Vehicle"), Vehicle.id.value(), bHasDedicatedMesh ? DedicatedMesh : CubeMesh.Get());
+        if ((bBaggage || bPushback) && bHasDedicatedMesh) {
+            UE_LOG(LogRampLab, Display,
+                TEXT("Simulator-driven %s vehicle id=%u uses project-owned GSE mesh=%s; transforms remain snapshot-driven"),
+                bPushback ? TEXT("pushback") : TEXT("baggage"), Vehicle.id.value(), *DedicatedMesh->GetPathName());
         }
-        VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
+        Actor->SetActorScale3D(bHasDedicatedMesh ? FVector::OneVector
+            : (bFuel ? FVector(9.0f, 3.1f, 1.0f) : FVector(3.5f, 2.0f, 1.2f)));
+        if (bHasDedicatedMesh && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"))
+            && !DedicatedMesh->GetPathName().Contains(TEXT("SM_TevyBaggageTractor")))
+            Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+        Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        if (bHasDedicatedMesh) {
+            if (DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
+                const auto& Slots = DedicatedMesh->GetStaticMaterials();
+                for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
+                    const FString SlotName = Slots[MaterialIndex].MaterialSlotName.ToString();
+                    UMaterialInterface* SlotMaterial = bFuel ? FuelMaterial.Get() : BaggageMaterial.Get();
+                    if (SlotName.Contains(TEXT("Glass"))) SlotMaterial = AircraftGlassMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Rubber"))) SlotMaterial = AircraftGearMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Metal")) || SlotName.Contains(TEXT("Aluminum"))) SlotMaterial = AircraftEngineMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Tank"))) SlotMaterial = AircraftEngineMaterial.Get();
+                    else if (SlotName.Contains(TEXT("Safety")) || SlotName.Contains(TEXT("Luggage"))) SlotMaterial = FuelMaterial.Get();
+                    Actor->GetStaticMeshComponent()->SetMaterial(MaterialIndex, SlotMaterial);
+                }
+            }
+        } else {
+            Actor->GetStaticMeshComponent()->SetMaterial(0, bFuel ? FuelMaterial : BaggageMaterial);
+            auto* Detail = CreateMirrorActor(TEXT("VehicleDetail"), Vehicle.id.value(), bFuel ? CylinderMesh.Get() : CubeMesh.Get());
+            Detail->SetActorScale3D(bFuel ? FVector(1.45f, 1.45f, 5.2f) : FVector(3.2f, 2.0f, 1.2f));
+            if (bFuel) Detail->SetActorRotation(FRotator(90.0f, 0.0f, 0.0f));
+            Detail->GetStaticMeshComponent()->SetMaterial(0, bFuel ? AircraftMaterial : BaggageMaterial);
+            VehicleDetailActors.Add(Vehicle.id.value(), Detail);
+
+            TArray<TObjectPtr<AStaticMeshActor>> Accessories;
+            auto AddVehiclePart = [this, &Accessories, &Vehicle](const FString& Part, UStaticMesh* Mesh, FVector Scale, const FLinearColor& Color) {
+                auto* Accessory = CreateMirrorActor(Part, Vehicle.id.value(), Mesh);
+                Accessory->SetActorScale3D(Scale);
+                Accessory->GetStaticMeshComponent()->SetMaterial(0, CreateMaterial(Color));
+                Accessories.Add(Accessory);
+                return Accessory;
+            };
+            AddVehiclePart(TEXT("VehicleCab"), CubeMesh.Get(), FVector(2.4f, 2.2f, 1.8f), FLinearColor(0.72f, 0.75f, 0.72f));
+            AddVehiclePart(TEXT("VehicleGlass"), CubeMesh.Get(), FVector(1.35f, 2.05f, 0.72f), FLinearColor(0.11f, 0.24f, 0.28f));
+            for (int32 Wheel = 0; Wheel < 4; ++Wheel)
+                AddVehiclePart(TEXT("VehicleWheel"), CylinderMesh.Get(), FVector(0.42f, 0.42f, 0.34f), FLinearColor(0.018f, 0.020f, 0.022f));
+            if (!bFuel) {
+                AddVehiclePart(TEXT("BaggageCartWheelL"), CylinderMesh.Get(), FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
+                AddVehiclePart(TEXT("BaggageCartWheelR"), CylinderMesh.Get(), FVector(0.38f, 0.38f, 0.30f), FLinearColor(0.018f, 0.020f, 0.022f));
+            } else {
+                AddVehiclePart(TEXT("FuelTankSafetyBandL"), CubeMesh.Get(), FVector(3.3f, 0.08f, 0.18f), FLinearColor(0.98f, 0.58f, 0.045f));
+                AddVehiclePart(TEXT("FuelTankSafetyBandR"), CubeMesh.Get(), FVector(3.3f, 0.08f, 0.18f), FLinearColor(0.98f, 0.58f, 0.045f));
+            }
+            VehicleAccessoryActors.Add(Vehicle.id.value(), MoveTemp(Accessories));
+        }
+        UStaticMesh* CartVariants[] = {
+            bTevyBaggage ? TevyBaggageCart1Mesh.Get() : BaggageCartVariant1Mesh.Get(),
+            bTevyBaggage ? TevyBaggageCart2Mesh.Get() : BaggageCartVariant2Mesh.Get(),
+            bTevyBaggage ? TevyBaggageCart3Mesh.Get() : BaggageCartVariant3Mesh.Get()};
+        const bool bHasBaggageCartMesh = BaggageCartMesh != nullptr
+            || CartVariants[0] != nullptr || CartVariants[1] != nullptr || CartVariants[2] != nullptr;
+        if (bBaggage && bHasBaggageCartMesh) {
+            TArray<AStaticMeshActor*> Carts;
+            for (int32 CartIndex = 0; CartIndex < 3; ++CartIndex) {
+                UStaticMesh* CartMesh = CartVariants[CartIndex] != nullptr
+                    ? CartVariants[CartIndex] : BaggageCartMesh.Get();
+                if (CartMesh == nullptr) continue;
+                auto* Cart = CreateMirrorActor(TEXT("BaggageCart"), Vehicle.id.value(), CartMesh);
+                Cart->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                if (!bTevyBaggage)
+                    Cart->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+                Carts.Add(Cart);
+            }
+            VehicleCartActors.Add(Vehicle.id.value(), MoveTemp(Carts));
+        }
+        if (bTevyBaggage && TevyTractorWheelLeftMesh != nullptr
+            && TevyTractorWheelRightMesh != nullptr && TevyCartWheelLeftMesh != nullptr
+            && TevyCartWheelRightMesh != nullptr) {
+            TArray<UInstancedStaticMeshComponent*> Wheels;
+            UStaticMesh* WheelMeshes[] = {TevyTractorWheelLeftMesh.Get(),
+                TevyTractorWheelRightMesh.Get(), TevyCartWheelLeftMesh.Get(), TevyCartWheelRightMesh.Get()};
+            const TCHAR* WheelNames[] = {TEXT("TractorLeft"), TEXT("TractorRight"), TEXT("CartLeft"), TEXT("CartRight")};
+            for (int32 Group = 0; Group < UE_ARRAY_COUNT(WheelMeshes); ++Group) {
+                auto* Component = NewObject<UInstancedStaticMeshComponent>(this,
+                    *FString::Printf(TEXT("Tevy%sWheels_%u_G%u"), WheelNames[Group], Vehicle.id.value(), TopologyGeneration));
+                Component->SetupAttachment(SceneRoot);
+                Component->SetMobility(EComponentMobility::Movable);
+                Component->SetStaticMesh(WheelMeshes[Group]);
+                Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                // The parent vehicle/cart body supplies the contact shadow;
+                // wheel-only shadows add many small casters to the mobile scene.
+                Component->SetCastShadow(false);
+                Component->SetHiddenInGame(true);
+                Component->RegisterComponent();
+                Wheels.Add(Component);
+            }
+            for (int32 WheelIndex = 0; WheelIndex < 2; ++WheelIndex) {
+                Wheels[0]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                Wheels[1]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+            }
+            if (const TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
+                for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
+                    for (int32 WheelIndex = 0; WheelIndex < 2; ++WheelIndex) {
+                        Wheels[2]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                        Wheels[3]->AddInstance(FTransform(FRotator::ZeroRotator, FVector(0.0f, 0.0f, -100000.0f)));
+                    }
+                }
+            }
+            VehicleWheelComponents.Add(Vehicle.id.value(), MoveTemp(Wheels));
+        }
+        VehicleActors.Add(Vehicle.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("VehicleLabel"), Vehicle.id.value());
         VehicleLabels.Add(Vehicle.id.value(), Label);
@@ -425,10 +781,14 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : GateActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->Destroy();
+    for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : AircraftDetailActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleAccessoryActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
+    for (auto& Pair : VehicleCartActors) for (auto& Cart : Pair.Value) if (Cart) Cart->Destroy();
+    for (auto& Pair : VehicleWheelComponents) for (auto& Wheel : Pair.Value) if (Wheel) Wheel->DestroyComponent();
+    for (auto& Pair : VehicleServiceHoseActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : FleetVehicleLabels) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : FleetVehicleActors) if (Pair.Value) Pair.Value->Destroy();
     RoadMeshes.Empty();
@@ -441,10 +801,20 @@ void ARampLabWorldActor::ClearTopology()
     GateActors.Empty();
     AircraftActors.Empty();
     AircraftWingActors.Empty();
+    AircraftCabinWindows.Empty();
     AircraftDetailActors.Empty();
     VehicleActors.Empty();
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
+    VehicleCartActors.Empty();
+    VehicleWheelComponents.Empty();
+    BaggageVehicleTrails.Empty();
+    BaggageVehicleArticulationLogSeconds.Empty();
+    BaggageVehiclePreviousRenderedPositions.Empty();
+    BaggageVehicleWheelRollDegrees.Empty();
+    BaggageCartPreviousRenderedPositions.Empty();
+    BaggageCartWheelRollDegrees.Empty();
+    VehicleServiceHoseActors.Empty();
     FleetVehicleLabels.Empty(); FleetVehicleActors.Empty();
     if (AutonomyVehicleActor) AutonomyVehicleActor->Destroy();
     if (GnssMarkerActor) GnssMarkerActor->Destroy();
@@ -463,8 +833,11 @@ void ARampLabWorldActor::BuildAutonomyTopology(const airside::autonomy::Autonomy
 {
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
+    for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->SetHiddenInGame(true);
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
+    for (auto& Pair : VehicleWheelComponents) for (auto& Wheel : Pair.Value)
+        if (Wheel) Wheel->SetHiddenInGame(true);
     for (auto& Pair : AircraftLabels) if (Pair.Value) Pair.Value->SetVisibility(false);
     for (auto& Pair : VehicleLabels) if (Pair.Value) Pair.Value->SetVisibility(false);
     AutonomyVehicleActor = CreateMirrorActor(TEXT("AutonomyTug"), 900001, CubeMesh);
@@ -569,6 +942,14 @@ void ARampLabWorldActor::ReconcileAutonomy(const airside::autonomy::AutonomySnap
 
 void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, float DeltaSeconds)
 {
+    const bool bDemoAirport = Snapshot.airport_design.has_value()
+        && Snapshot.airport_design->name == "RampLab Demo Airport";
+    const bool bShowSurfaceRoutes = bDebugVisualization
+        || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"));
+    const double WorldTimeSeconds = GetWorld() == nullptr ? 0.0 : GetWorld()->GetTimeSeconds();
+    const bool bDrawSurfaceRouteOverlayNow = bShowSurfaceRoutes
+        && (LastSurfaceRouteDrawWallSeconds < 0.0 || WorldTimeSeconds - LastSurfaceRouteDrawWallSeconds >= 0.10);
+    if (bDrawSurfaceRouteOverlayNow) LastSurfaceRouteDrawWallSeconds = WorldTimeSeconds;
     for (const auto& Road : Snapshot.roads) {
         if (UStaticMeshComponent* Mesh = RoadMeshes.FindRef(Road.id.value()).Get()) {
             const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
@@ -601,34 +982,46 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         AStaticMeshActor* Actor = AircraftActors.FindRef(Aircraft.id.value()).Get();
         AStaticMeshActor* Wings = AircraftWingActors.FindRef(Aircraft.id.value()).Get();
         UTextRenderComponent* Label = AircraftLabels.FindRef(Aircraft.id.value()).Get();
-        if (Actor == nullptr || Wings == nullptr || Label == nullptr) continue;
+        UInstancedStaticMeshComponent* CabinWindows = AircraftCabinWindows.FindRef(Aircraft.id.value()).Get();
+        if (Actor == nullptr || Label == nullptr) continue;
         const bool bVisible = Aircraft.state != airside::AircraftState::Scheduled && Aircraft.state != airside::AircraftState::Departed;
         Actor->SetActorHiddenInGame(!bVisible);
-        Wings->SetActorHiddenInGame(!bVisible);
+        if (Wings != nullptr) Wings->SetActorHiddenInGame(!bVisible);
+        if (CabinWindows != nullptr) CabinWindows->SetHiddenInGame(!bVisible);
         TArray<AStaticMeshActor*>& Details = AircraftDetailActors.FindOrAdd(Aircraft.id.value());
         for (auto& DetailPart : Details) if (DetailPart) DetailPart->SetActorHiddenInGame(!bVisible);
-        Label->SetVisibility(bVisible);
+        Label->SetVisibility(bVisible && bDebugVisualization);
         if (!bVisible) continue;
 
         const auto Gate = std::ranges::find(Snapshot.gates, Aircraft.assigned_gate, &airside::GateSnapshot::id);
         if (Gate == Snapshot.gates.end()) continue;
         const airside::Vec2 StandPosition = Aircraft.surface_position_m.value_or(
             airside::Vec2{Gate->position_m.x_m - 14.0, Gate->position_m.y_m});
-        const FVector TargetPosition = ToWorld(StandPosition, 430.0f);
+        const UStaticMesh* CurrentAircraftMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
+        const bool bUsesImportedAircraft = CurrentAircraftMesh != nullptr
+            && CurrentAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
+        const float AircraftGroundOffsetCm = bUsesImportedAircraft
+            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 22.0f : 430.0f;
+        const FVector TargetPosition = ToWorld(StandPosition, AircraftGroundOffsetCm);
         const airside::Vec2 HeadingPoint{
             StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
             StandPosition.y_m + std::sin(Aircraft.surface_heading_rad)};
         const FVector WorldForward = ToWorld(HeadingPoint) - ToWorld(StandPosition);
         const float WorldYaw = FMath::RadiansToDegrees(FMath::Atan2(WorldForward.Y, WorldForward.X));
         const FRotator PlanRotation(0.0f, WorldYaw, 0.0f);
-        const FRotator FuselageTarget(90.0f, WorldYaw, 0.0f);
+        const FRotator FuselageTarget = PlanRotation;
         const FVector Position = (Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate")
             ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, DeltaSeconds, 4.0f) : TargetPosition;
         const FRotator FuselageRotation = FMath::RInterpTo(Actor->GetActorRotation(), FuselageTarget, DeltaSeconds, 4.0f);
         Actor->SetActorLocation(Position);
-        Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
         Actor->SetActorRotation(FuselageRotation);
-        Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, DeltaSeconds, 4.0f));
+        if (Wings != nullptr) {
+            Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
+            Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, DeltaSeconds, 4.0f));
+        }
+        if (CabinWindows != nullptr)
+            CabinWindows->SetWorldTransform(FTransform(FuselageRotation, Position, FVector::OneVector));
+        if (Wings == nullptr || CabinWindows == nullptr) continue;
         auto SetAircraftPart = [&Details, &Position, DeltaSeconds](int32 Index, FVector Offset, FRotator Rotation) {
             if (Details.IsValidIndex(Index) && Details[Index]) {
                 Details[Index]->SetActorLocation(Position + Offset);
@@ -639,8 +1032,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         SetAircraftPart(0, TailOffset + FVector(0.0f, 0.0f, -30.0f), PlanRotation);
         SetAircraftPart(1, TailOffset + FVector(0.0f, 0.0f, 180.0f), PlanRotation);
         const FRotator EngineRotation(90.0f, WorldYaw, 0.0f);
-        SetAircraftPart(2, PlanRotation.RotateVector(FVector(170.0f, -570.0f, -65.0f)), EngineRotation);
-        SetAircraftPart(3, PlanRotation.RotateVector(FVector(170.0f, 570.0f, -65.0f)), EngineRotation);
+        constexpr float EngineX = 170.0f;
+        constexpr float EngineOffsetY = 690.0f;
+        constexpr float EngineOffsetZ = -195.0f;
+        SetAircraftPart(2, PlanRotation.RotateVector(FVector(EngineX, -EngineOffsetY, EngineOffsetZ)), EngineRotation);
+        SetAircraftPart(3, PlanRotation.RotateVector(FVector(EngineX, EngineOffsetY, EngineOffsetZ)), EngineRotation);
         SetAircraftPart(4, PlanRotation.RotateVector(FVector(1580.0f, 0.0f, 0.0f)), EngineRotation);
         SetAircraftPart(5, PlanRotation.RotateVector(FVector(-1580.0f, 0.0f, 0.0f)), FRotator(90.0f, WorldYaw + 180.0f, 0.0f));
         const FVector MainGearLeft(-180.0f, -300.0f, -408.0f);
@@ -652,26 +1048,40 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         SetAircraftPart(9, PlanRotation.RotateVector(FVector(MainGearLeft.X, MainGearLeft.Y, -238.0f)), PlanRotation);
         SetAircraftPart(10, PlanRotation.RotateVector(FVector(MainGearRight.X, MainGearRight.Y, -238.0f)), PlanRotation);
         SetAircraftPart(11, PlanRotation.RotateVector(FVector(NoseGear.X, NoseGear.Y, -265.0f)), PlanRotation);
+        for (int32 Side = 0; Side < 2; ++Side) {
+            const float SideSign = Side == 0 ? -1.0f : 1.0f;
+            SetAircraftPart(12 + Side, PlanRotation.RotateVector(FVector(1260.0f, SideSign * 164.0f, 76.0f)), PlanRotation);
+            SetAircraftPart(14 + Side, PlanRotation.RotateVector(FVector(-80.0f, SideSign * 164.0f, -42.0f)), PlanRotation);
+        }
         Label->SetWorldLocation(Position + FVector(0.0f, 0.0f, 1350.0f));
         const FString SurfaceState = Aircraft.surface_state.empty() ? AircraftStateText(Aircraft.state)
             : UTF8_TO_TCHAR(Aircraft.surface_state.c_str());
         Label->SetText(FText::FromString(FString::Printf(TEXT("%s  /  %s"),
             UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), *SurfaceState)));
-        if (Aircraft.surface_route.size() > 1 && FParse::Param(FCommandLine::Get(), TEXT("RampLabShowRoutes"))) {
+        if (Aircraft.surface_route.size() > 1 && bDrawSurfaceRouteOverlayNow) {
             const FColor RouteColor = Aircraft.surface_state == "WaitingForTraffic" ? FColor::Yellow : FColor::Cyan;
             for (std::size_t RouteIndex = 1; RouteIndex < Aircraft.surface_route.size(); ++RouteIndex) {
                 const auto FromNode = std::ranges::find(Snapshot.road_nodes, Aircraft.surface_route[RouteIndex - 1], &airside::RoadNodeSnapshot::id);
                 const auto ToNode = std::ranges::find(Snapshot.road_nodes, Aircraft.surface_route[RouteIndex], &airside::RoadNodeSnapshot::id);
                 if (FromNode != Snapshot.road_nodes.end() && ToNode != Snapshot.road_nodes.end())
-                    DrawDebugLine(GetWorld(), ToWorld(FromNode->position_m, 20.0f), ToWorld(ToNode->position_m, 20.0f), RouteColor, false, 0.05f, 0, 8.0f);
+                    DrawDebugLine(GetWorld(), ToWorld(FromNode->position_m, 20.0f), ToWorld(ToNode->position_m, 20.0f), RouteColor, false, 0.15f, 0, 8.0f);
             }
         }
-        UMaterialInstanceDynamic* StateMaterial = Aircraft.state == airside::AircraftState::ReadyForPushback
-            ? AircraftReadyMaterial
-            : (Aircraft.state == airside::AircraftState::WaitingForServices ? AircraftWaitingMaterial : AircraftMaterial);
-        Actor->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
-        Wings->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
-        for (auto& DetailPart : Details) if (DetailPart) DetailPart->GetStaticMeshComponent()->SetMaterial(0, StateMaterial);
+        // Operational state belongs in labels and the debug view. Keep the
+        // presentation aircraft livery stable as the simulator state changes.
+        if (Actor->GetStaticMeshComponent()->GetStaticMesh() == nullptr
+            || Actor->GetStaticMeshComponent()->GetStaticMesh()->GetPathName().StartsWith(TEXT("/Game/RampLab/")))
+            Actor->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        Wings->GetStaticMeshComponent()->SetMaterial(0, AircraftMaterial);
+        for (int32 PartIndex = 0; PartIndex < Details.Num(); ++PartIndex) {
+            if (!Details[PartIndex]) continue;
+            UMaterialInterface* PartMaterial = AircraftMaterial;
+            if (PartIndex >= 6 && PartIndex < 12) PartMaterial = AircraftGearMaterial.Get();
+            else if (PartIndex == 1 || PartIndex == 13 || PartIndex == 15) PartMaterial = AircraftAccentMaterial.Get();
+            else if (PartIndex == 2 || PartIndex == 3) PartMaterial = AircraftEngineMaterial.Get();
+            else if (PartIndex == 12 || PartIndex == 14) PartMaterial = AircraftGlassMaterial.Get();
+            Details[PartIndex]->GetStaticMeshComponent()->SetMaterial(0, PartMaterial);
+        }
     }
 
     const auto* GameInstance = GetGameInstance();
@@ -681,7 +1091,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         AStaticMeshActor* Actor = VehicleActors.FindRef(Vehicle.id.value()).Get();
         AStaticMeshActor* Detail = VehicleDetailActors.FindRef(Vehicle.id.value()).Get();
         UTextRenderComponent* Label = VehicleLabels.FindRef(Vehicle.id.value()).Get();
-        if (Actor == nullptr || Detail == nullptr || Label == nullptr) continue;
+        if (Actor == nullptr || Label == nullptr) continue;
 
         airside::Vec2 PositionMeters{};
         bool bFound = false;
@@ -709,22 +1119,36 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
 
         bool bPresentationServicePosition = false;
         TOptional<airside::Vec2> ServiceFacingTarget;
+        const airside::AircraftSnapshot* ServiceAircraft = nullptr;
         if (Vehicle.state == airside::VehicleState::Servicing && Vehicle.assigned_aircraft) {
-            const auto Aircraft = std::ranges::find(Snapshot.aircraft, *Vehicle.assigned_aircraft, &airside::AircraftSnapshot::id);
-            if (Aircraft != Snapshot.aircraft.end()) {
-                const auto Gate = std::ranges::find(Snapshot.gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
-                const airside::Vec2 Center = Aircraft->surface_position_m.value_or(
+            const auto Assigned = std::ranges::find(Snapshot.aircraft, *Vehicle.assigned_aircraft, &airside::AircraftSnapshot::id);
+            if (Assigned != Snapshot.aircraft.end()) ServiceAircraft = &*Assigned;
+        }
+        if (ServiceAircraft == nullptr) {
+            for (const auto& Candidate : Snapshot.aircraft) {
+                const auto* ActiveTask = FindActiveAssignedService(
+                    Snapshot, Candidate.id, Vehicle.type, Vehicle.id);
+                if (ActiveTask != nullptr) {
+                    ServiceAircraft = &Candidate;
+                    break;
+                }
+            }
+        }
+        if (ServiceAircraft != nullptr) {
+                const auto Gate = std::ranges::find(Snapshot.gates, ServiceAircraft->assigned_gate, &airside::GateSnapshot::id);
+                const airside::Vec2 Center = ServiceAircraft->surface_position_m.value_or(
                     Gate == Snapshot.gates.end() ? airside::Vec2{} : Gate->position_m);
-                const double Heading = Aircraft->surface_heading_rad;
+                const double Heading = ServiceAircraft->surface_heading_rad;
                 const double ForwardX = std::cos(Heading), ForwardY = std::sin(Heading);
                 const double SideX = -ForwardY, SideY = ForwardX;
-                const double Along = Vehicle.type == airside::ServiceType::Fueling ? 1.0 : -8.0;
-                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 9.0 : -7.0;
+                const double Along = Vehicle.type == airside::ServiceType::Fueling ? 5.0 : -8.0;
+                // Keep the visual-only tanker beyond the regional jet's wing
+                // silhouette so active fueling reads clearly from ramp cameras.
+                const double Across = Vehicle.type == airside::ServiceType::Fueling ? 24.0 : -12.0;
                 PositionMeters = {Center.x_m + ForwardX * Along + SideX * Across,
                     Center.y_m + ForwardY * Along + SideY * Across};
                 ServiceFacingTarget = Center;
                 bPresentationServicePosition = true;
-            }
         }
 
         const double Heading = Vehicle.observed_heading_rad.value_or(0.0);
@@ -738,7 +1162,19 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         if (!bPresentationServicePosition && (!Vehicle.journey || Vehicle.observed_heading_rad))
             TargetYaw = FMath::RadiansToDegrees(FMath::Atan2(VehicleForward.Y, VehicleForward.X));
 
-        const FVector Position = ToWorld(PositionMeters, 85.0f);
+        const UStaticMesh* CurrentVehicleMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
+        const bool bUsesImportedVehicle = CurrentVehicleMesh != nullptr
+            && CurrentVehicleMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
+        const bool bOriginalRampLabTractor = CurrentVehicleMesh != nullptr
+            && (CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor"))
+                || CurrentVehicleMesh->GetPathName().EndsWith(TEXT("SM_RampLabBaggageTractor_Variant1")));
+        const bool bTevyVehicle = CurrentVehicleMesh != nullptr
+            && CurrentVehicleMesh->GetPathName().Contains(TEXT("SM_TevyBaggageTractor"));
+        const float VehicleGroundOffsetCm = bTevyVehicle
+            ? 4.0f : bOriginalRampLabTractor
+                ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 4.0f
+            : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
+        const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
             ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, DeltaSeconds, 5.0f);
         Actor->SetActorLocation(RenderPosition);
@@ -747,30 +1183,235 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), DeltaSeconds, 5.0f);
             Actor->SetActorRotation(Smooth);
         }
-        const bool bFuelVehicle = Vehicle.type == airside::ServiceType::Fueling;
-        const FVector RearOrTank = bFuelVehicle ? RenderPosition + FVector(0.0f, 0.0f, 135.0f)
-            : RenderPosition + Smooth.RotateVector(FVector(-360.0f, 0.0f, 10.0f));
-        Detail->SetActorLocation(RearOrTank);
-        Detail->SetActorRotation(bFuelVehicle ? FRotator(90.0f, Smooth.Yaw, 0.0f) : Smooth);
-        TArray<AStaticMeshActor*>& Accessories = VehicleAccessoryActors.FindOrAdd(Vehicle.id.value());
-        const FVector Cab = RenderPosition + Smooth.RotateVector(FVector(90.0f, 0.0f, 105.0f));
-        const FVector Glass = RenderPosition + Smooth.RotateVector(FVector(165.0f, 0.0f, 130.0f));
-        if (Accessories.IsValidIndex(0) && Accessories[0]) { Accessories[0]->SetActorLocation(Cab); Accessories[0]->SetActorRotation(Smooth); }
-        if (Accessories.IsValidIndex(1) && Accessories[1]) { Accessories[1]->SetActorLocation(Glass); Accessories[1]->SetActorRotation(Smooth); }
-        for (int32 Wheel = 0; Wheel < 4; ++Wheel) {
-            if (!Accessories.IsValidIndex(Wheel + 2) || !Accessories[Wheel + 2]) continue;
-            const float Longitudinal = Wheel < 2 ? 215.0f : -205.0f;
-            const float Lateral = (Wheel % 2 == 0 ? -1.0f : 1.0f) * 120.0f;
-            Accessories[Wheel + 2]->SetActorLocation(RenderPosition + Smooth.RotateVector(FVector(Longitudinal, Lateral, -64.0f)));
-            Accessories[Wheel + 2]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
+        const auto RollingWheelTransform = [](const FQuat& BaseRotation, const FVector& Origin,
+                const FVector& LocalOffset, float Degrees) {
+            const FVector Location = Origin + BaseRotation.RotateVector(LocalOffset);
+            const FQuat Spin(FVector::RightVector, FMath::DegreesToRadians(Degrees));
+            return FTransform(BaseRotation * Spin, Location, FVector::OneVector);
+        };
+        if (bTevyVehicle) {
+            float& RollDegrees = BaggageVehicleWheelRollDegrees.FindOrAdd(Vehicle.id.value());
+            if (const FVector* Previous = BaggageVehiclePreviousRenderedPositions.Find(Vehicle.id.value())) {
+                const float TravelCm = FVector::Dist2D(*Previous, RenderPosition);
+                if (TravelCm <= 2500.0f)
+                    RollDegrees -= TravelCm / 31.2f * (180.0f / PI);
+            }
+            BaggageVehiclePreviousRenderedPositions.Add(Vehicle.id.value(), RenderPosition);
+            const FQuat VehicleYaw = Smooth.Quaternion();
+            if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
+                const FVector TractorOffsets[] = {
+                    FVector(100.0f, 60.0f, 30.0f), FVector(100.0f, -60.0f, 30.0f),
+                    FVector(-78.0f, 60.0f, 30.0f), FVector(-78.0f, -60.0f, 30.0f)};
+                const int32 GroupOffsets[2][2] = {{0, 2}, {1, 3}};
+                for (int32 Group = 0; Group < 2; ++Group) {
+                    if (!Wheels->IsValidIndex(Group) || !(*Wheels)[Group]) continue;
+                    TArray<FTransform, TInlineAllocator<2>> Transforms;
+                    for (int32 Axle = 0; Axle < 2; ++Axle)
+                        Transforms.Add(RollingWheelTransform(VehicleYaw, RenderPosition,
+                            TractorOffsets[GroupOffsets[Group][Axle]], RollDegrees));
+                    (*Wheels)[Group]->BatchUpdateInstancesTransforms(0, Transforms, true, true, true);
+                    (*Wheels)[Group]->SetHiddenInGame(false);
+                }
+            }
         }
-        if (!bFuelVehicle) for (int32 Wheel = 0; Wheel < 2; ++Wheel) {
-            const int32 Index = Wheel + 6;
-            if (!Accessories.IsValidIndex(Index) || !Accessories[Index]) continue;
-            const float Side = Wheel == 0 ? -85.0f : 85.0f;
-            Accessories[Index]->SetActorLocation(RenderPosition + Smooth.RotateVector(FVector(-490.0f, Side, -60.0f)));
-            Accessories[Index]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
+        if (TArray<AStaticMeshActor*>* Carts = VehicleCartActors.Find(Vehicle.id.value())) {
+            // These are mesh-local drawbar and receiver attachment points from
+            // the project-owned GSE source: tractor rear eye x=-1.68 m,
+            // trailer front drawbar x=+1.57 m, and rear receiver x=-1.42 m.
+            // Place each cart from those authored coupling points so the
+            // snapshot-driven tug and its presentation-only train read as a
+            // connected assembly without changing simulator transforms.
+            constexpr float TractorRearCouplingX = -168.0f;
+            constexpr float TrailerDrawbarCouplingX = 157.0f;
+            constexpr float TrailerReceiverCouplingX = -142.0f;
+            constexpr float TractorToFirstTrailerCm =
+                TractorRearCouplingX - TrailerDrawbarCouplingX;
+            constexpr float TrailerToTrailerSpacingCm =
+                TrailerReceiverCouplingX - TrailerDrawbarCouplingX;
+            // Keep a bounded history of the tractor's rendered, snapshot-driven
+            // path. Trailer transforms sample this path at their coupling
+            // distances, so they articulate through turns without inventing
+            // simulator movement or operational decisions in the viewer.
+            TArray<FVector>& Trail = BaggageVehicleTrails.FindOrAdd(Vehicle.id.value());
+            if (Trail.IsEmpty()) {
+                const FVector Forward = Smooth.Vector();
+                for (int32 Step = 48; Step >= 0; --Step)
+                    Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+            } else if (FVector::Dist2D(Trail.Last(), RenderPosition) >= 25.0f) {
+                const float JumpDistance = FVector::Dist2D(Trail.Last(), RenderPosition);
+                if (JumpDistance > 2500.0f) {
+                    Trail.Reset();
+                    const FVector Forward = Smooth.Vector();
+                    for (int32 Step = 48; Step >= 0; --Step)
+                        Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+                } else {
+                    Trail.Add(RenderPosition);
+                }
+            }
+            while (Trail.Num() > 2 && FVector::Dist2D(Trail[0], Trail.Last()) > 1400.0f)
+                Trail.RemoveAt(0, 1, EAllowShrinking::No);
+            TArray<FVector>& PreviousCartPositions = BaggageCartPreviousRenderedPositions.FindOrAdd(Vehicle.id.value());
+            TArray<float>& CartRollDegrees = BaggageCartWheelRollDegrees.FindOrAdd(Vehicle.id.value());
+            if (PreviousCartPositions.Num() != Carts->Num()) {
+                PreviousCartPositions.Init(FVector::ZeroVector, Carts->Num());
+                CartRollDegrees.Init(0.0f, Carts->Num());
+            }
+            for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
+                AStaticMeshActor* Cart = (*Carts)[CartIndex];
+                if (Cart == nullptr) continue;
+                const float DistanceBehindCm = -TractorToFirstTrailerCm
+                    - CartIndex * TrailerToTrailerSpacingCm;
+                FVector CartPathPosition;
+                float CartPathYaw = Smooth.Yaw;
+                const bool bHasTrailPose = SampleBaggageTrailPose(
+                    Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
+                if (!bHasTrailPose) {
+                    CartPathPosition = RenderPosition + Smooth.RotateVector(
+                        FVector(-DistanceBehindCm, 0.0f, 0.0f));
+                }
+                const float ArticulationDegrees = FMath::Abs(
+                    FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
+                if (bHasTrailPose && ArticulationDegrees >= 2.0f) {
+                    double& LastReportSeconds = BaggageVehicleArticulationLogSeconds.FindOrAdd(Vehicle.id.value());
+                    if (RuntimeWallSeconds - LastReportSeconds >= 1.0) {
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Goal53 baggage trailer articulation: vehicle_id=%u cart_index=%d sim_seconds=%.2f heading_delta_degrees=%.2f"),
+                            Vehicle.id.value(), CartIndex,
+                            static_cast<double>(Snapshot.simulation_time.count()), ArticulationDegrees);
+                        LastReportSeconds = RuntimeWallSeconds;
+                    }
+                }
+                const UStaticMesh* CartMesh = Cart->GetStaticMeshComponent()->GetStaticMesh();
+                CartPathPosition.Z += bTevyVehicle ? 4.0f
+                    : (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
+                Cart->SetActorLocation(CartPathPosition);
+                Cart->SetActorRotation(FRotator(0.0f, CartPathYaw, 0.0f));
+                if (bTevyVehicle) {
+                    const float TravelCm = PreviousCartPositions[CartIndex].IsNearlyZero()
+                        ? 0.0f : FVector::Dist2D(PreviousCartPositions[CartIndex], CartPathPosition);
+                    if (TravelCm <= 2500.0f)
+                        CartRollDegrees[CartIndex] -= TravelCm / 20.6f * (180.0f / PI);
+                    PreviousCartPositions[CartIndex] = CartPathPosition;
+                    if (TArray<UInstancedStaticMeshComponent*>* Wheels = VehicleWheelComponents.Find(Vehicle.id.value())) {
+                        const FVector CartOffsets[] = {
+                            FVector(85.0f, 55.7f, 20.0f), FVector(85.0f, -55.7f, 20.0f),
+                            FVector(-85.0f, 55.7f, 20.0f), FVector(-85.0f, -55.7f, 20.0f)};
+                        const FQuat CartYaw = FRotator(0.0f, CartPathYaw, 0.0f).Quaternion();
+                        for (int32 Group = 0; Group < 2; ++Group) {
+                            const int32 ComponentIndex = Group + 2;
+                            if (!Wheels->IsValidIndex(ComponentIndex) || !(*Wheels)[ComponentIndex]) continue;
+                            const int32 Side = Group == 0 ? 0 : 1;
+                            const int32 InstanceOffset = CartIndex * 2;
+                            TArray<FTransform, TInlineAllocator<2>> Transforms;
+                            Transforms.Add(RollingWheelTransform(CartYaw, CartPathPosition,
+                                CartOffsets[Side], CartRollDegrees[CartIndex]));
+                            Transforms.Add(RollingWheelTransform(CartYaw, CartPathPosition,
+                                CartOffsets[Side + 2], CartRollDegrees[CartIndex]));
+                            (*Wheels)[ComponentIndex]->BatchUpdateInstancesTransforms(
+                                InstanceOffset, Transforms, true, true, true);
+                            (*Wheels)[ComponentIndex]->SetHiddenInGame(false);
+                        }
+                    }
+                }
+            }
         }
+        if (Detail != nullptr) {
+            const bool bFuelVehicle = Vehicle.type == airside::ServiceType::Fueling;
+            const FVector RearOrTank = bFuelVehicle ? RenderPosition + FVector(0.0f, 0.0f, 135.0f)
+                : RenderPosition + Smooth.RotateVector(FVector(-360.0f, 0.0f, 10.0f));
+            Detail->SetActorLocation(RearOrTank);
+            Detail->SetActorRotation(bFuelVehicle ? FRotator(90.0f, Smooth.Yaw, 0.0f) : Smooth);
+            TArray<AStaticMeshActor*>& Accessories = VehicleAccessoryActors.FindOrAdd(Vehicle.id.value());
+            const FVector Cab = RenderPosition + Smooth.RotateVector(FVector(90.0f, 0.0f, 105.0f));
+            const FVector Glass = RenderPosition + Smooth.RotateVector(FVector(165.0f, 0.0f, 130.0f));
+            if (Accessories.IsValidIndex(0) && Accessories[0]) { Accessories[0]->SetActorLocation(Cab); Accessories[0]->SetActorRotation(Smooth); }
+            if (Accessories.IsValidIndex(1) && Accessories[1]) { Accessories[1]->SetActorLocation(Glass); Accessories[1]->SetActorRotation(Smooth); }
+            for (int32 Wheel = 0; Wheel < 4; ++Wheel) {
+                if (!Accessories.IsValidIndex(Wheel + 2) || !Accessories[Wheel + 2]) continue;
+                const float Longitudinal = Wheel < 2 ? 215.0f : -205.0f;
+                const float Lateral = (Wheel % 2 == 0 ? -1.0f : 1.0f) * 120.0f;
+                Accessories[Wheel + 2]->SetActorLocation(RenderPosition + Smooth.RotateVector(FVector(Longitudinal, Lateral, -64.0f)));
+                Accessories[Wheel + 2]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
+            }
+            if (bFuelVehicle) {
+                for (int32 SideIndex = 0; SideIndex < 2; ++SideIndex) {
+                    const int32 Index = SideIndex + 6;
+                    if (!Accessories.IsValidIndex(Index) || !Accessories[Index]) continue;
+                    const float Side = SideIndex == 0 ? -145.0f : 145.0f;
+                    Accessories[Index]->SetActorLocation(RearOrTank + Smooth.RotateVector(FVector(0.0f, Side, 0.0f)));
+                    Accessories[Index]->SetActorRotation(Smooth);
+                }
+            } else for (int32 Wheel = 0; Wheel < 2; ++Wheel) {
+                const int32 Index = Wheel + 6;
+                if (!Accessories.IsValidIndex(Index) || !Accessories[Index]) continue;
+                const float Side = Wheel == 0 ? -85.0f : 85.0f;
+                Accessories[Index]->SetActorLocation(RenderPosition + Smooth.RotateVector(FVector(-490.0f, Side, -60.0f)));
+                Accessories[Index]->SetActorRotation(FRotator(90.0f, Smooth.Yaw, 0.0f));
+            }
+        }
+
+        TArray<AStaticMeshActor*>& HoseSegments = VehicleServiceHoseActors.FindOrAdd(Vehicle.id.value());
+        const bool bHasActiveFuelTask = Vehicle.type == airside::ServiceType::Fueling
+            && ServiceAircraft != nullptr
+            && FindActiveAssignedService(Snapshot, ServiceAircraft->id,
+                airside::ServiceType::Fueling, Vehicle.id) != nullptr;
+        AStaticMeshActor* ServiceAircraftActor = bHasActiveFuelTask
+            ? AircraftActors.FindRef(ServiceAircraft->id.value()).Get() : nullptr;
+        if (ServiceAircraftActor != nullptr) {
+            constexpr int32 HoseSegmentCount = 12;
+            const bool bCreatingHoseSegments = HoseSegments.Num() < HoseSegmentCount;
+            while (HoseSegments.Num() < HoseSegmentCount) {
+                AStaticMeshActor* Segment = CreateMirrorActor(TEXT("FuelHose"), Vehicle.id.value(), CylinderMesh);
+                Segment->GetStaticMeshComponent()->SetMaterial(0, FuelHoseMaterial);
+                HoseSegments.Add(Segment);
+            }
+            if (bCreatingHoseSegments) {
+                UE_LOG(LogRampLab, Display,
+                    TEXT("Goal 52 fuel hose visual active: vehicle_id=%u aircraft=%s"),
+                    Vehicle.id.value(), UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()));
+            }
+
+            const FTransform AircraftTransform = ServiceAircraftActor->GetActorTransform();
+            const FVector AircraftLocalVehicle = AircraftTransform.InverseTransformPosition(RenderPosition);
+            const float AircraftSide = AircraftLocalVehicle.Y >= 0.0f ? 1.0f : -1.0f;
+            const FVector TruckCoupling = RenderPosition + Smooth.RotateVector(FVector(-110.0f, -145.0f, 128.0f));
+            const FVector TruckHoseLow = RenderPosition + Smooth.RotateVector(FVector(90.0f, -145.0f, 72.0f));
+            const FVector AircraftCoupling = AircraftTransform.TransformPosition(
+                FVector(-80.0f, AircraftSide * 620.0f, -155.0f));
+            const FVector Span = AircraftCoupling - TruckHoseLow;
+            FVector ControlTowardAircraft = AircraftCoupling - Span.GetSafeNormal() * 180.0f;
+            FVector ControlTowardGround = TruckHoseLow;
+            const float HoseSurfaceZ = RenderPosition.Z + CurrentVehicleMesh->GetBoundingBox().Min.Z + 12.0f;
+            ControlTowardGround.Z = HoseSurfaceZ;
+            ControlTowardAircraft.Z = HoseSurfaceZ;
+            FVector HosePoints[HoseSegmentCount + 1];
+            for (int32 PointIndex = 0; PointIndex <= HoseSegmentCount; ++PointIndex) {
+                const float T = static_cast<float>(PointIndex) / HoseSegmentCount;
+                const float OneMinusT = 1.0f - T;
+                HosePoints[PointIndex] =
+                    TruckCoupling * (OneMinusT * OneMinusT * OneMinusT)
+                    + ControlTowardGround * (3.0f * OneMinusT * OneMinusT * T)
+                    + ControlTowardAircraft * (3.0f * OneMinusT * T * T)
+                    + AircraftCoupling * (T * T * T);
+                HosePoints[PointIndex].Z = FMath::Max(HosePoints[PointIndex].Z, HoseSurfaceZ);
+            }
+
+            for (int32 SegmentIndex = 0; SegmentIndex < HoseSegmentCount; ++SegmentIndex) {
+                AStaticMeshActor* Segment = HoseSegments[SegmentIndex];
+                if (Segment == nullptr) continue;
+                const FVector Delta = HosePoints[SegmentIndex + 1] - HosePoints[SegmentIndex];
+                const float Length = Delta.Size();
+                Segment->SetActorHiddenInGame(false);
+                Segment->SetActorLocation((HosePoints[SegmentIndex] + HosePoints[SegmentIndex + 1]) * 0.5f);
+                Segment->SetActorRotation(Length > KINDA_SMALL_NUMBER
+                    ? FRotationMatrix::MakeFromZ(Delta / Length).Rotator() : FRotator::ZeroRotator);
+                Segment->SetActorScale3D(FVector(0.065f, 0.065f, Length / 100.0f));
+            }
+        } else {
+            for (AStaticMeshActor* Segment : HoseSegments)
+                if (Segment != nullptr) Segment->SetActorHiddenInGame(true);
+        }
+
         Label->SetWorldLocation(RenderPosition + FVector(0.0f, 0.0f, 240.0f));
         Label->SetText(FText::FromString(FString::Printf(
             TEXT("%s - %s"), UTF8_TO_TCHAR(Vehicle.name.c_str()),
@@ -814,6 +1455,7 @@ UTextRenderComponent* ARampLabWorldActor::CreateLabel(const FString& Prefix, uin
     Label->SetWorldSize(190.0f);
     Label->SetTextRenderColor(FColor::White);
     Label->SetWorldRotation(FRotator(0.0f, 0.0f, 0.0f));
+    Label->SetVisibility(bDebugVisualization);
     Label->RegisterComponent();
     return Label;
 }
@@ -897,9 +1539,12 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     const auto* Subsystem = GetGameInstance() == nullptr ? nullptr : GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     if (Subsystem != nullptr && AppliedCameraPreset != Subsystem->GetCameraPreset()) ApplyCameraPreset(Subsystem->GetCameraPreset());
 
-    if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft") || AppliedCameraPreset == TEXT("Follow Vehicle"))) {
+    if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
+        || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Cinematic")
+        || AppliedCameraPreset == TEXT("Ramp Level"))) {
         const auto* Snapshot = Subsystem->GetSnapshot();
-        if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Aircraft")) {
+        if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
+            || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("Ramp Level"))) {
             auto Aircraft = std::ranges::find(Snapshot->aircraft, Subsystem->GetSelectedEntityId(),
                 [](const auto& Item) { return Item.id.value(); });
             if (Aircraft == Snapshot->aircraft.end() || Aircraft->state == airside::AircraftState::Scheduled
@@ -910,15 +1555,92 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             if (Aircraft != Snapshot->aircraft.end()) {
                 const auto Gate = std::ranges::find(Snapshot->gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
                 const auto Position = Aircraft->surface_position_m.value_or(Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
-                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, 180.0f), DeltaSeconds, 3.0f);
+                const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
+                const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
+                const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : 180.0f);
+                const float FollowSpeed = bCinematic || bRampLevel ? 2.0f : 3.0f;
+                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, FocusHeightCm), DeltaSeconds, FollowSpeed);
             }
         } else if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Vehicle")) {
-            auto Vehicle = std::ranges::find(Snapshot->vehicles, Subsystem->GetSelectedEntityId(),
-                [](const auto& Item) { return Item.id.value(); });
-            if (Vehicle == Snapshot->vehicles.end() || !Vehicle->observed_position_m)
-                Vehicle = std::ranges::find_if(Snapshot->vehicles, [](const auto& Item) { return Item.observed_position_m.has_value(); });
-            if (Vehicle != Snapshot->vehicles.end())
-                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 3.0f);
+            auto Vehicle = Snapshot->vehicles.end();
+            const airside::AircraftSnapshot* ServiceAircraft = nullptr;
+            if (FollowVehicleIdOverride != 0) {
+                Vehicle = std::ranges::find(Snapshot->vehicles, FollowVehicleIdOverride,
+                    [](const auto& Item) { return Item.id.value(); });
+                if (Vehicle != Snapshot->vehicles.end()) {
+                    for (const auto& Aircraft : Snapshot->aircraft) {
+                        const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                        if (ActiveService != nullptr && ActiveService->assigned_vehicle == Vehicle->id) {
+                            ServiceAircraft = &Aircraft;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end()) {
+                for (const auto& Aircraft : Snapshot->aircraft) {
+                    const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                    if (ActiveService == nullptr) continue;
+                    Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveService->assigned_vehicle,
+                        [](const auto& Item) { return Item.id; });
+                    if (Vehicle != Snapshot->vehicles.end()) {
+                        ServiceAircraft = &Aircraft;
+                        break;
+                    }
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end())
+                Vehicle = std::ranges::find(Snapshot->vehicles, Subsystem->GetSelectedEntityId(),
+                    [](const auto& Item) { return Item.id.value(); });
+            if (Vehicle == Snapshot->vehicles.end())
+                Vehicle = std::ranges::find_if(Snapshot->vehicles, [](const auto& Item) {
+                    return Item.assigned_aircraft.has_value() || Item.journey.has_value() || Item.observed_position_m.has_value();
+                });
+            if (Vehicle == Snapshot->vehicles.end() && !Snapshot->vehicles.empty()) Vehicle = Snapshot->vehicles.begin();
+            if (Vehicle != Snapshot->vehicles.end()) {
+                FVector VehicleWorldPosition = FVector::ZeroVector;
+                if (AStaticMeshActor* VehicleActor = VehicleActors.FindRef(Vehicle->id.value()).Get()) {
+                    VehicleWorldPosition = VehicleActor->GetActorLocation();
+                    CameraFocus = FMath::VInterpTo(CameraFocus, VehicleActor->GetActorLocation() + FVector(0.0f, 0.0f, 85.0f), DeltaSeconds, 5.0f);
+                } else if (Vehicle->observed_position_m) {
+                    VehicleWorldPosition = ToWorld(*Vehicle->observed_position_m, 160.0f);
+                    CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 5.0f);
+                }
+
+                // Prefer the vehicle assigned to an active simulator service,
+                // then view it from the service side of the aircraft.
+                const bool bVehicleOnlyFocus = FParse::Param(
+                    FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
+                if (ServiceAircraft != nullptr && !bVehicleOnlyFocus) {
+                    const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
+                        &airside::GateSnapshot::id);
+                    const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
+                        Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                    const FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                    CameraFocus = FMath::VInterpTo(CameraFocus,
+                        (VehicleWorldPosition + AircraftWorldPosition) * 0.5f, DeltaSeconds, 5.0f);
+                    const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
+                    if (!VehicleFromAircraft.IsNearlyZero()) {
+                        const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                        CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                    }
+                }
+                static double LastCameraDiagnosticSeconds = -100.0;
+                if (FParse::Param(FCommandLine::Get(), TEXT("RampLabCameraDiagnostics"))) {
+                    const double Now = GetWorld()->GetTimeSeconds();
+                    if (Now - LastCameraDiagnosticSeconds >= 1.0) {
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Goal52 Follow Vehicle probe: vehicle_id=%d target_override=%s focus_only=%s active_service_aircraft=%s vehicle_world=%s focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+                            Vehicle == Snapshot->vehicles.end() ? -1 : static_cast<int32>(Vehicle->id.value()),
+                            FollowVehicleIdOverride == 0 ? TEXT("none") : *FString::FromInt(FollowVehicleIdOverride),
+                            bVehicleOnlyFocus ? TEXT("true") : TEXT("false"),
+                            ServiceAircraft == nullptr ? TEXT("none") : UTF8_TO_TCHAR(ServiceAircraft->flight_number.c_str()),
+                            *VehicleWorldPosition.ToCompactString(), *CameraFocus.ToCompactString(),
+                            CameraDistance, CameraYaw, CameraPitch);
+                        LastCameraDiagnosticSeconds = Now;
+                    }
+                }
+            }
         }
     }
 
@@ -932,7 +1654,11 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         if (Controller->IsInputKeyDown(EKeys::A)) CameraFocus -= Right * Move;
         if (Controller->IsInputKeyDown(EKeys::Q)) CameraYaw -= 35.0f * DeltaSeconds;
         if (Controller->IsInputKeyDown(EKeys::E)) CameraYaw += 35.0f * DeltaSeconds;
-        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f, 12000.0f, 260000.0f);
+        const float MinimumCameraDistance = AppliedCameraPreset == TEXT("Equipment Detail")
+            ? 1000.0f : AppliedCameraPreset == TEXT("Belt Loader Detail")
+                ? 800.0f : FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
+        CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
+            MinimumCameraDistance, 260000.0f);
     }
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     CameraComponent->SetWorldRotation(Rotation);
@@ -945,19 +1671,155 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
-        CameraFocus = ToWorld({0.0, 150.0}, 0.0f); CameraDistance = 184000.0f; CameraYaw = -36.0f; CameraPitch = -66.0f;
+        CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
+    } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
+        CameraFocus = ToWorld({-180.0, 250.0}, 420.0f); CameraDistance = 68000.0f;
+        CameraYaw = -36.0f; CameraPitch = -16.0f;
+    } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MaxX = MinX;
+                double MinY = Area->footprint.front().y_m, MaxY = MinY;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5, MinY + 8.0}, 120.0f);
+            }
+        }
+        CameraDistance = 4000.0f; CameraYaw = -35.0f; CameraPitch = -20.0f;
+    } else if (bDemoAirport && Preset == TEXT("Equipment Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MinY = Area->footprint.front().y_m;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                }
+                // Put this supplementary presentation camera inside the
+                // simulator-defined depot, on the open side of the first
+                // statically staged train. The prior outside-fence angle let
+                // the perimeter mesh cross the tractor and trailer silhouettes.
+                // No reference camera or simulator entity is changed.
+                const double TrainCenterX = MinX + 10.0;
+                const double TrainCenterY = MinY + 15.0;
+                CameraFocus = ToWorld({TrainCenterX, TrainCenterY}, 145.0f);
+            }
+        }
+        CameraDistance = 1450.0f; CameraYaw = 141.0f; CameraPitch = -25.0f;
+        CameraComponent->SetFieldOfView(40.0f);
+    } else if (bDemoAirport && Preset == TEXT("Baggage Train Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MinY = Area->footprint.front().y_m;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                }
+                // Frame the existing static baggage train from its long side,
+                // keeping the tractor and all three coupled carts in view.
+                // This is a supplemental camera and does not create or move
+                // an operational simulator entity.
+                CameraFocus = ToWorld({MinX + 8.0, MinY + 14.0}, 140.0f);
+            }
+        }
+        CameraDistance = 1900.0f; CameraYaw = 180.0f; CameraPitch = -10.0f;
+        CameraComponent->SetFieldOfView(40.0f);
+    } else if (bDemoAirport && Preset == TEXT("Belt Loader Detail")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "gse_depot" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MaxX = MinX, MinY = Area->footprint.front().y_m;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MaxX = FMath::Max(MaxX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                }
+                // This supplementary view inspects the original project-owned
+                // static belt loader staged in the simulator-authored depot.
+                // It changes only presentation framing, not simulator state.
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5 - 29.0, MinY + 14.0}, 145.0f);
+            }
+        }
+        CameraDistance = 2300.0f; CameraYaw = 0.0f; CameraPitch = -13.0f;
+        CameraComponent->SetFieldOfView(40.0f);
+    } else if (bDemoAirport && Preset == TEXT("Hangar")) {
+        CameraFocus = ToWorld({600.0, 520.0}, 350.0f);
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto Area = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Support) { return Support.kind == "maintenance_overflow" && !Support.footprint.empty(); });
+            if (Area != Snapshot->airport_design->support_areas.end()) {
+                double MinX = Area->footprint.front().x_m, MaxX = MinX;
+                double MinY = Area->footprint.front().y_m, MaxY = MinY;
+                for (const auto& Point : Area->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MaxX = FMath::Max(MaxX, Point.x_m);
+                    MinY = FMath::Min(MinY, Point.y_m);
+                    MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5, (MinY + MaxY) * 0.5}, 350.0f);
+            }
+        }
+        CameraDistance = 12500.0f; CameraYaw = -38.0f; CameraPitch = -18.0f;
+    } else if (bDemoAirport && Preset == TEXT("Landside")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto TerminalArea = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+            if (TerminalArea != Snapshot->airport_design->support_areas.end()) {
+                double MinX = TerminalArea->footprint.front().x_m, MaxX = MinX, MaxY = TerminalArea->footprint.front().y_m;
+                for (const auto& Point : TerminalArea->footprint) {
+                    MinX = FMath::Min(MinX, Point.x_m);
+                    MaxX = FMath::Max(MaxX, Point.x_m);
+                    MaxY = FMath::Max(MaxY, Point.y_m);
+                }
+                CameraFocus = ToWorld({(MinX + MaxX) * 0.5, MaxY + 34.0}, 120.0f);
+            }
+        }
+        CameraDistance = 28000.0f; CameraYaw = 58.0f; CameraPitch = -35.0f;
     } else if (bDemoAirport && Preset == TEXT("Apron")) {
-        CameraFocus = ToWorld({0.0, 380.0}, 0.0f); CameraDistance = 100000.0f; CameraYaw = -27.0f; CameraPitch = -57.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 10500.0f; CameraYaw = -42.0f; CameraPitch = -19.0f;
     } else if (bDemoAirport && (Preset == TEXT("Ramp") || Preset == TEXT("Ramp Level"))) {
-        CameraFocus = ToWorld({300.0, 270.0}, 350.0f); CameraDistance = 35000.0f; CameraYaw = -22.0f; CameraPitch = -53.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 250.0f); CameraDistance = 5200.0f; CameraYaw = -30.0f; CameraPitch = -6.0f;
+    } else if (bDemoAirport && Preset == TEXT("Operations")) {
+        CameraFocus = ToWorld({0.0, 80.0}, 120.0f); CameraDistance = 87000.0f; CameraYaw = -25.0f; CameraPitch = -37.0f;
+    } else if (bDemoAirport && Preset == TEXT("Hold Short")) {
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()
+            && !Snapshot->airport_design->runways.empty()) {
+            const auto& Runway = Snapshot->airport_design->runways.front();
+            CameraFocus = ToWorld(Runway.threshold_09, 120.0f);
+            const auto HoldNode = std::ranges::find(Snapshot->road_nodes, Runway.departure_hold_node,
+                &airside::RoadNodeSnapshot::id);
+            if (HoldNode != Snapshot->road_nodes.end()) CameraFocus = ToWorld(HoldNode->position_m, 120.0f);
+        } else {
+            CameraFocus = ToWorld({0.0, 0.0}, 120.0f);
+        }
+        CameraDistance = 2500.0f; CameraYaw = 0.0f; CameraPitch = -10.0f;
+    } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
+        CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 5600.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
-        CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 154000.0f; CameraYaw = -90.0f; CameraPitch = -76.0f;
+        CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 82000.0f; CameraYaw = -90.0f; CameraPitch = -40.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {
         CameraFocus = ToWorld({-200.0, 270.0}, 0.0f); CameraDistance = 26000.0f; CameraYaw = -30.0f; CameraPitch = -42.0f;
+    } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
+        CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
-        CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 20000.0f; CameraYaw = -35.0f; CameraPitch = -48.0f;
+        CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
-        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 24000.0f; CameraYaw = -35.0f; CameraPitch = -48.0f;
+        CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 10500.0f; CameraYaw = 325.0f; CameraPitch = -12.0f;
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {
@@ -979,6 +1841,13 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
+    if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail"))
+        CameraComponent->SetFieldOfView(48.0f);
+    if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
+        CameraDistance = FollowVehicleDistanceOverrideCm;
+    UE_LOG(LogRampLab, Display,
+        TEXT("Camera preset applied: name='%s' focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
+        *Preset, *CameraFocus.ToCompactString(), CameraDistance, CameraYaw, CameraPitch);
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     CameraComponent->SetWorldRotation(Rotation);
     CameraComponent->SetWorldLocation(CameraFocus - Rotation.Vector() * CameraDistance);

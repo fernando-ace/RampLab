@@ -1,0 +1,56 @@
+{
+  "source_commit": "7d08b0bfb56b533af3bcdd13f403636b52272673",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-glazing-translucent-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-glazing-translucent-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366542336,
+      "sha256": "B08E46A3F46C67C56F310B9597E51258AB11839B1E1775D48B2B2850478114F4"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-glazing-translucent-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10674737,
+      "sha256": "60F1E1D0E30C7FFC1471706236B22786A6F8DE599BDC12BDACE88B03061EF831"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-glazing-translucent-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 216997760,
+      "sha256": "77BA3BA2DF01602076023B21D1055AA0EFB9B71A5ADDE41AD86B58530DEA74DF"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-glazing-translucent-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 202063,
+      "sha256": "2E7E0551BD3EF501C8442427E70074ED1D1BD7F49480C60A04DC633C9B469B70"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-glazing-translucent-package-20261119.log",
+    "sha256": "37BDA24002DA5D769A85B267C6F2053459D1D4585DF30B256AF2F0044E30975D"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "7d08b0bfb56b533af3bcdd13f403636b52272673",
+    "image": "evidence/goal53/after/translucent-gse-glazing-20261119-equipment-detail.png",
+    "image_sha256": "8DE4D9966A6D0FED31E7C94ABFAF624D2E84A14E43623978562E167D092FC4BC",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/translucent-gse-glazing-20261119-equipment-detail.log",
+    "runtime_log_sha256": "D5B848D70E80CFDDFC2F35AD7167690CF09FF78C5B6CD2177FCEA487DD330B5E",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      61.6
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

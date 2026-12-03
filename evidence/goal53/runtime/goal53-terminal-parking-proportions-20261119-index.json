@@ -1,0 +1,333 @@
+{
+  "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-terminal-parking-proportions-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-parking-proportions-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366557696,
+      "sha256": "87304C900D22D0D77DF962281BCDF6CE7FE1E64700346F20BB89D7C374CA6733"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-parking-proportions-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "047DDD9EDF107B7686ADB8C1581342DEEF310C25D1A8DD048E1C7BDD0EC70AEE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-parking-proportions-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227437792,
+      "sha256": "FE5F9CF9F06AA111A9106E8C169B4B2586BDF35F5664D5CA2304654802A22C49"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-terminal-parking-proportions-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 212078,
+      "sha256": "993F3E35B37BA35D50B77A343E23F63AC22FF0F3C7B269A13DA11384E4E0851A"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-terminal-parking-proportions-package-20261119.log",
+    "sha256": "CDA5CC371DC978E3C88A1A753AB72B51A74AA0BA6C67EE3BE2B21F5F673AC104"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 60.0,
+    "reference_fps_max": 77.4,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      62.5,
+      63.8,
+      64.6,
+      64.9
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-airport-overview.png",
+      "image_sha256": "DED85C6C13E55240B52E5BD59C607BFA199B91C820981FA2A14A180160910924",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-airport-overview.log",
+      "runtime_log_sha256": "2654AD6659A83F7FC91045A0C0BB9CCADB09D9C99724CCC6FEC831079896B25C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-apron-operation.png",
+      "image_sha256": "03D163B805AEEFCAD2813E2D28AF91DFA38A819DF51F198A60DEDF8CA5C4D586",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-apron-operation.log",
+      "runtime_log_sha256": "74B8D7A71A95C1A685CBDFE589E0C5E6AC037C5D624493F805C58CCF7F39D847",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-active-aircraft-service.png",
+      "image_sha256": "9A433068C8D1574E907480EC1EAD20A34A25BB036A367CE7BA1843C326BCD935",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "19D967B47FF26581646303A7B360AB254EBF9390E802A64F3FD1E76ABCBF6688",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        70.3,
+        75.9,
+        77.2,
+        77.4,
+        76.7,
+        76.3,
+        75.9,
+        75.6,
+        75.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-taxi-operation.png",
+      "image_sha256": "CA814840B6C4BE733F36CD894DE6FE5CF2C1584F34D2729DFD317B4C51A41DEE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-taxi-operation.log",
+      "runtime_log_sha256": "76E086A92FB580176D812E36EF15D3B8D25368BEB8C590E1DA581A799F2ABDA2",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.2,
+        66.6,
+        67.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-runway-environment.png",
+      "image_sha256": "46193DCA5BEF1CE4152DB037828D7AFC64BAB34819B581F88D1B82F009F75917",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-runway-environment.log",
+      "runtime_log_sha256": "A17D8BC12955EA88B6F075121E948B966A7AFA36FCD2F5E3244D10A87C8D1720",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.5,
+        67.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-low-angle-aircraft.png",
+      "image_sha256": "E29A1C67D2F738C5D19FC53134A2D78EAB1662002A77BD98F4FE69CD0A6E9054",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "3EEB285954BE5FC9E42E93D104798664AEE8FF7C7EE7B1B75871B3CE31F793A0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-gse-focused.png",
+      "image_sha256": "DA1D80E9CBDCE9561826CF6730DEC71D3997CC9C84B17F856E4165EA51A94E3C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-gse-focused.log",
+      "runtime_log_sha256": "12F0F319DEA7E3E30298900DE96A5B9CDAB8EACC14E21C26CEDAC549A8495E2C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "8CCFFD45DA9956D2D343CCEBE5D13784F59FE6D942A05F174E69B3DA9E47B14A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "658E24A69900167AB7A75AC5CF30563F6A17EB020BEBC5A2079A6A9327DD6B8F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "7A94EB99463F03B3D5775491E770AE05322C77EA2ECAB08D84148B2A92D678A2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "8976FF5E41196CF2BCF290811464309419408AD7EBC8EBEE84A83C8549936B64",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-cinematic-hero.png",
+      "image_sha256": "E2F2FFB8BA5FD0F511FE7323E369EE806CEF86D9B83CE90C0996BF15D3FB808E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "FB10A479E50F6FDD664EE2D47B12A540DCBE7C014FDBAC45C9B7074188072F32",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-debug-mode-proof.png",
+      "image_sha256": "A6776C4862C3D641ACA838DFB4B35527D59B8D5473943D25ADD6BFDF245023CE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "4C22CFE9C7839EDA3EDAD859E0A2887F309C19321EA3B6D3AA3E415B205C198A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+      "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-presentation-mode-proof.png",
+      "image_sha256": "52FBF5AEE142DC377B5DCDB96B376D5F6BEA71103D48C6207773EB3F807B2970",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "923EA8C0C109BB1BBE6E6F72B4552F076457EF3BF44AE64800A07DFD65CA77A7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.9,
+        60.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "06e332ed3edb873eb1fc106b5fbd3cbebca994d1",
+    "image": "evidence/goal53/after/goal53-terminal-parking-proportions-20261119-warmed30-airport-overview.png",
+    "image_sha256": "E672AA69AB1DE4DE9159C09F8DB3A99A8448678AF8480A38D1595B843161CF3B",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-terminal-parking-proportions-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "8BCDF535B75818F3B808A2BF206B09FA815436506E9EC466D51BA916705DC581",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      62.5,
+      63.8,
+      64.6,
+      64.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

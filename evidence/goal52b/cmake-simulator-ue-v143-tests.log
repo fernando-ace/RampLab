@@ -1,0 +1,573 @@
+Running main() from C:\Users\Ferna\.codex\worktrees\goal52b-visual-quality-recovery\RampLab\build-goal52b-ue-v143\_deps\googletest-src\googletest\src\gtest_main.cc
+[==========] Running 231 tests from 35 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from EventQueueTest
+[ RUN      ] EventQueueTest.ProcessesEventsChronologically
+[       OK ] EventQueueTest.ProcessesEventsChronologically (0 ms)
+[ RUN      ] EventQueueTest.PreservesInsertionOrderForTies
+[       OK ] EventQueueTest.PreservesInsertionOrderForTies (0 ms)
+[ RUN      ] EventQueueTest.EmptyQueueIsSafe
+[       OK ] EventQueueTest.EmptyQueueIsSafe (0 ms)
+[ RUN      ] EventQueueTest.EventsCanBeScheduledAfterProcessingBegins
+[       OK ] EventQueueTest.EventsCanBeScheduledAfterProcessingBegins (0 ms)
+[----------] 4 tests from EventQueueTest (0 ms total)
+
+[----------] 2 tests from EventStreamTest
+[ RUN      ] EventStreamTest.EmitsOrderedTypedLifecycleRecordsWithEntityIds
+[       OK ] EventStreamTest.EmitsOrderedTypedLifecycleRecordsWithEntityIds (10 ms)
+[ RUN      ] EventStreamTest.RegisteringMultipleSinksDoesNotChangeDomainResult
+[       OK ] EventStreamTest.RegisteringMultipleSinksDoesNotChangeDomainResult (2 ms)
+[----------] 2 tests from EventStreamTest (12 ms total)
+
+[----------] 4 tests from SnapshotTest
+[ RUN      ] SnapshotTest.CapturesActiveAircraftGateAndTimedMultiSegmentRoutes
+[       OK ] SnapshotTest.CapturesActiveAircraftGateAndTimedMultiSegmentRoutes (0 ms)
+[ RUN      ] SnapshotTest.IsIndependentOfLaterSimulationMutationAndReflectsRoadClosure
+[       OK ] SnapshotTest.IsIndependentOfLaterSimulationMutationAndReflectsRoadClosure (0 ms)
+[ RUN      ] SnapshotTest.FinalSnapshotContainsDepartedAircraftIdleVehiclesAndAvailableGates
+[       OK ] SnapshotTest.FinalSnapshotContainsDepartedAircraftIdleVehiclesAndAvailableGates (2 ms)
+[ RUN      ] SnapshotTest.RepeatedSnapshotGenerationDoesNotMutateSimulation
+[       OK ] SnapshotTest.RepeatedSnapshotGenerationDoesNotMutateSimulation (1 ms)
+[----------] 4 tests from SnapshotTest (5 ms total)
+
+[----------] 4 tests from VisualizationTest
+[ RUN      ] VisualizationTest.ConvertsMetersWithOneCentralTransform
+[       OK ] VisualizationTest.ConvertsMetersWithOneCentralTransform (0 ms)
+[ RUN      ] VisualizationTest.InterpolatesAcrossCompleteMultiSegmentJourney
+[       OK ] VisualizationTest.InterpolatesAcrossCompleteMultiSegmentJourney (0 ms)
+[ RUN      ] VisualizationTest.ClampsBeforeDepartureAndAtExactDestination
+[       OK ] VisualizationTest.ClampsBeforeDepartureAndAtExactDestination (0 ms)
+[ RUN      ] VisualizationTest.RejectsMissingOrMalformedJourneyData
+[       OK ] VisualizationTest.RejectsMissingOrMalformedJourneyData (0 ms)
+[----------] 4 tests from VisualizationTest (0 ms total)
+
+[----------] 13 tests from ScenarioLoaderTest
+[ RUN      ] ScenarioLoaderTest.LoadsExternalBaselineAndDefaultSeed
+[       OK ] ScenarioLoaderTest.LoadsExternalBaselineAndDefaultSeed (0 ms)
+[ RUN      ] ScenarioLoaderTest.AllowsOnlyCapabilitiesUsedByTheScenario
+[       OK ] ScenarioLoaderTest.AllowsOnlyCapabilitiesUsedByTheScenario (3 ms)
+[ RUN      ] ScenarioLoaderTest.AllowsArrivalOnlyScenarioWithoutServiceVehicles
+[       OK ] ScenarioLoaderTest.AllowsArrivalOnlyScenarioWithoutServiceVehicles (16 ms)
+[ RUN      ] ScenarioLoaderTest.LoadsIntegratedArrivalTurnaroundOperation
+[       OK ] ScenarioLoaderTest.LoadsIntegratedArrivalTurnaroundOperation (18 ms)
+[ RUN      ] ScenarioLoaderTest.LoadsExtendedGroundServiceEquipmentTypes
+[       OK ] ScenarioLoaderTest.LoadsExtendedGroundServiceEquipmentTypes (21 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsDuplicateIds
+[       OK ] ScenarioLoaderTest.RejectsDuplicateIds (21 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsMissingReferencedNode
+[       OK ] ScenarioLoaderTest.RejectsMissingReferencedNode (13 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsAircraftReferencingNonexistentGate
+[       OK ] ScenarioLoaderTest.RejectsAircraftReferencingNonexistentGate (13 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsInvalidEdgeAndDuration
+[       OK ] ScenarioLoaderTest.RejectsInvalidEdgeAndDuration (24 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsInvalidVehicleSpeedAndRoadEvent
+[       OK ] ScenarioLoaderTest.RejectsInvalidVehicleSpeedAndRoadEvent (10 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsUnreachableRoutesAndInvalidTimestamps
+[       OK ] ScenarioLoaderTest.RejectsUnreachableRoutesAndInvalidTimestamps (15 ms)
+[ RUN      ] ScenarioLoaderTest.RejectsMalformedYaml
+[       OK ] ScenarioLoaderTest.RejectsMalformedYaml (11 ms)
+[ RUN      ] ScenarioLoaderTest.CommandLineSeedOverridesScenarioDefault
+[       OK ] ScenarioLoaderTest.CommandLineSeedOverridesScenarioDefault (3 ms)
+[----------] 13 tests from ScenarioLoaderTest (174 ms total)
+
+[----------] 8 tests from AStarTest
+[ RUN      ] AStarTest.FindsShortestAvailableRoute
+[       OK ] AStarTest.FindsShortestAvailableRoute (0 ms)
+[ RUN      ] AStarTest.DisabledEdgeCausesReroute
+[       OK ] AStarTest.DisabledEdgeCausesReroute (0 ms)
+[ RUN      ] AStarTest.ReportsUnreachableDestination
+[       OK ] AStarTest.ReportsUnreachableDestination (0 ms)
+[ RUN      ] AStarTest.EqualCostPathSelectionIsDeterministic
+[       OK ] AStarTest.EqualCostPathSelectionIsDeterministic (0 ms)
+[ RUN      ] AStarTest.OneWayEdgesCanOnlyBeTraversedFromTheirConfiguredOrigin
+[       OK ] AStarTest.OneWayEdgesCanOnlyBeTraversedFromTheirConfiguredOrigin (0 ms)
+[ RUN      ] AStarTest.CandidateRoutesAreBoundedDeterministicAndExcludeClosedEdges
+[       OK ] AStarTest.CandidateRoutesAreBoundedDeterministicAndExcludeClosedEdges (0 ms)
+[ RUN      ] AStarTest.MovementClassFiltersEdgesAndInterpolatesTheCenterline
+[       OK ] AStarTest.MovementClassFiltersEdgesAndInterpolatesTheCenterline (0 ms)
+[ RUN      ] AStarTest.RejectsIncompleteOrNonFiniteCenterlines
+[       OK ] AStarTest.RejectsIncompleteOrNonFiniteCenterlines (0 ms)
+[----------] 8 tests from AStarTest (0 ms total)
+
+[----------] 3 tests from AircraftStateTest
+[ RUN      ] AircraftStateTest.FollowsExplicitValidTransitions
+[       OK ] AircraftStateTest.FollowsExplicitValidTransitions (0 ms)
+[ RUN      ] AircraftStateTest.RejectsInvalidTransitionAndPrematureDeparture
+[       OK ] AircraftStateTest.RejectsInvalidTransitionAndPrematureDeparture (0 ms)
+[ RUN      ] AircraftStateTest.BecomesReadyOnlyAfterEveryRequiredService
+[       OK ] AircraftStateTest.BecomesReadyOnlyAfterEveryRequiredService (0 ms)
+[----------] 3 tests from AircraftStateTest (0 ms total)
+
+[----------] 2 tests from VehicleStateTest
+[ RUN      ] VehicleStateTest.ExecutesAssignmentServiceAndReturnLifecycle
+[       OK ] VehicleStateTest.ExecutesAssignmentServiceAndReturnLifecycle (0 ms)
+[ RUN      ] VehicleStateTest.RejectsStartingServiceWhileIdle
+[       OK ] VehicleStateTest.RejectsStartingServiceWhileIdle (0 ms)
+[----------] 2 tests from VehicleStateTest (0 ms total)
+
+[----------] 24 tests from OperationalAgentPolicyTests
+[ RUN      ] OperationalAgentPolicyTests.ScriptedPolicyReplansOnInvalidationAndKeepsSafeNoRouteBlocked
+[       OK ] OperationalAgentPolicyTests.ScriptedPolicyReplansOnInvalidationAndKeepsSafeNoRouteBlocked (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.AdaptivePolicyUsesThresholdAndCooldownBeforeCongestionReplan
+[       OK ] OperationalAgentPolicyTests.AdaptivePolicyUsesThresholdAndCooldownBeforeCongestionReplan (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.AdaptivePolicyChoosesLowerScoringRouteBeforeAClosureOrBlockage
+[       OK ] OperationalAgentPolicyTests.AdaptivePolicyChoosesLowerScoringRouteBeforeAClosureOrBlockage (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.WaitCandidateIncludesContinuationTaxiCost
+[       OK ] OperationalAgentPolicyTests.WaitCandidateIncludesContinuationTaxiCost (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.AdaptiveCandidateTieBreakUsesStableCandidateOrder
+[       OK ] OperationalAgentPolicyTests.AdaptiveCandidateTieBreakUsesStableCandidateOrder (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.ClosureReplanIsImmediateAndPolicyOutputIsDeterministic
+[       OK ] OperationalAgentPolicyTests.ClosureReplanIsImmediateAndPolicyOutputIsDeterministic (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.ObjectiveCompletionAndDestinationChangesAreExplicit
+[       OK ] OperationalAgentPolicyTests.ObjectiveCompletionAndDestinationChangesAreExplicit (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.AutonomyModeParsingIsStableAndRejectsUnknownModes
+[       OK ] OperationalAgentPolicyTests.AutonomyModeParsingIsStableAndRejectsUnknownModes (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CostAwareCounterfactualRejectsWastefulDetourAndAcceptsWorthwhileOne
+[       OK ] OperationalAgentPolicyTests.CostAwareCounterfactualRejectsWastefulDetourAndAcceptsWorthwhileOne (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CostAwareWaitAgeAndPriorityCanProtectAnOlderAircraft
+[       OK ] OperationalAgentPolicyTests.CostAwareWaitAgeAndPriorityCanProtectAnOlderAircraft (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CostAwareCandidateCostCannotMakeAnInfeasibleRouteWin
+[       OK ] OperationalAgentPolicyTests.CostAwareCandidateCostCannotMakeAnInfeasibleRouteWin (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CostAwareCostCannotTradeAwayBoundedObjectiveCompletion
+[       OK ] OperationalAgentPolicyTests.CostAwareCostCannotTradeAwayBoundedObjectiveCompletion (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CostAwareCompleteCostTiesKeepCandidateEnumerationOrder
+[       OK ] OperationalAgentPolicyTests.CostAwareCompleteCostTiesKeepCandidateEnumerationOrder (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.SyntheticDownstreamOutcomeCanOverrideLocallyCheapestRoute
+[       OK ] OperationalAgentPolicyTests.SyntheticDownstreamOutcomeCanOverrideLocallyCheapestRoute (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CounterfactualRejectsUnsafeAndUsesStableOrderForExactTies
+[       OK ] OperationalAgentPolicyTests.CounterfactualRejectsUnsafeAndUsesStableOrderForExactTies (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.RollingHorizonPolicyPrefersAPathThatAvoidsForecastEdgeOverlap
+[       OK ] OperationalAgentPolicyTests.RollingHorizonPolicyPrefersAPathThatAvoidsForecastEdgeOverlap (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.RollingHorizonImmediatelyReplansAfterClosureAndKeepsSafeFallback
+[       OK ] OperationalAgentPolicyTests.RollingHorizonImmediatelyReplansAfterClosureAndKeepsSafeFallback (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSystemCost
+[       OK ] OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSystemCost (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedPolicyUsesStableCandidateOrderOnSystemCostTie
+[       OK ] OperationalAgentPolicyTests.CoordinatedPolicyUsesStableCandidateOrderOnSystemCostTie (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedPolicyDoesNotTreatWaitAsZeroSystemCost
+[       OK ] OperationalAgentPolicyTests.CoordinatedPolicyDoesNotTreatWaitAsZeroSystemCost (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSharedSystemCost
+[       OK ] OperationalAgentPolicyTests.CoordinatedPolicyCanTradeLocalCostForLowerSharedSystemCost (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedCostDecisionAndExplanationAreStable
+[       OK ] OperationalAgentPolicyTests.CoordinatedCostDecisionAndExplanationAreStable (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinatedPolicyCanTemporarilyHoldForLowerSharedCost
+[       OK ] OperationalAgentPolicyTests.CoordinatedPolicyCanTemporarilyHoldForLowerSharedCost (0 ms)
+[ RUN      ] OperationalAgentPolicyTests.CoordinationPriorityUsesWaitThenObjectivePriorityThenStableId
+[       OK ] OperationalAgentPolicyTests.CoordinationPriorityUsesWaitThenObjectivePriorityThenStableId (0 ms)
+[----------] 24 tests from OperationalAgentPolicyTests (0 ms total)
+
+[----------] 6 tests from ResourcePoolTest
+[ RUN      ] ResourcePoolTest.AssignsAvailableResourceImmediately
+[       OK ] ResourcePoolTest.AssignsAvailableResourceImmediately (0 ms)
+[ RUN      ] ResourcePoolTest.QueuesRequestWhenResourceIsUnavailable
+[       OK ] ResourcePoolTest.QueuesRequestWhenResourceIsUnavailable (0 ms)
+[ RUN      ] ResourcePoolTest.AssignsOldestWaitingRequestOnRelease
+[       OK ] ResourcePoolTest.AssignsOldestWaitingRequestOnRelease (0 ms)
+[ RUN      ] ResourcePoolTest.ReturnsResourceToAvailablePoolAfterQueueDrains
+[       OK ] ResourcePoolTest.ReturnsResourceToAvailablePoolAfterQueueDrains (0 ms)
+[ RUN      ] ResourcePoolTest.DuplicateRequestDoesNotEnterQueueTwice
+[       OK ] ResourcePoolTest.DuplicateRequestDoesNotEnterQueueTwice (0 ms)
+[ RUN      ] ResourcePoolTest.DeadlinePriorityAndSimulationTimeAgingHaveStableTieBreaks
+[       OK ] ResourcePoolTest.DeadlinePriorityAndSimulationTimeAgingHaveStableTieBreaks (0 ms)
+[----------] 6 tests from ResourcePoolTest (0 ms total)
+
+[----------] 10 tests from TurnaroundTest
+[ RUN      ] TurnaroundTest.IndependentTasksOverlapAndDependenciesWaitForPrerequisites
+[       OK ] TurnaroundTest.IndependentTasksOverlapAndDependenciesWaitForPrerequisites (219 ms)
+[ RUN      ] TurnaroundTest.ResourceContentionCompletesAllAircraftDeterministically
+[       OK ] TurnaroundTest.ResourceContentionCompletesAllAircraftDeterministically (1594 ms)
+[ RUN      ] TurnaroundTest.StaggeredFlightBankCompletesThreeIndependentAircraftSafely
+[       OK ] TurnaroundTest.StaggeredFlightBankCompletesThreeIndependentAircraftSafely (6991 ms)
+[ RUN      ] TurnaroundTest.MultiAircraftTaskDurationDisruptionDelaysDeterministicallyWithoutCollisions
+[       OK ] TurnaroundTest.MultiAircraftTaskDurationDisruptionDelaysDeterministicallyWithoutCollisions (6409 ms)
+[ RUN      ] TurnaroundTest.FlightBankReassignsOutagedVehicleSafelyAndDeterministically
+[       OK ] TurnaroundTest.FlightBankReassignsOutagedVehicleSafelyAndDeterministically (14242 ms)
+[ RUN      ] TurnaroundTest.RuntimeVehicleOutageEntersDeterministicEventStream
+[       OK ] TurnaroundTest.RuntimeVehicleOutageEntersDeterministicEventStream (124102 ms)
+[ RUN      ] TurnaroundTest.RuntimeVehicleOutageRejectsUnknownVehicle
+[       OK ] TurnaroundTest.RuntimeVehicleOutageRejectsUnknownVehicle (16 ms)
+[ RUN      ] TurnaroundTest.DisruptionReplansAndChangesEstimatedReadyTimeWithoutReset
+[       OK ] TurnaroundTest.DisruptionReplansAndChangesEstimatedReadyTimeWithoutReset (1088 ms)
+[ RUN      ] TurnaroundTest.UnrecoverableFleetOutageFailsSafelyWithoutDeparting
+[       OK ] TurnaroundTest.UnrecoverableFleetOutageFailsSafelyWithoutDeparting (6386 ms)
+[ RUN      ] TurnaroundTest.ScenarioLoaderRejectsCyclicTaskDependencies
+[       OK ] TurnaroundTest.ScenarioLoaderRejectsCyclicTaskDependencies (17 ms)
+[----------] 10 tests from TurnaroundTest (161071 ms total)
+
+[----------] 3 tests from DemoAirportTest
+[ RUN      ] DemoAirportTest.LoaderKeepsFictionalGeometryAndOperationalMetadata
+[       OK ] DemoAirportTest.LoaderKeepsFictionalGeometryAndOperationalMetadata (12 ms)
+[ RUN      ] DemoAirportTest.LoadedGraphHasTypedConnectivityForAircraftAndGse
+[       OK ] DemoAirportTest.LoadedGraphHasTypedConnectivityForAircraftAndGse (19 ms)
+[ RUN      ] DemoAirportTest.CanonicalFiveAircraftRunCompletesSafelyAndRepeatsExactly
+[       OK ] DemoAirportTest.CanonicalFiveAircraftRunCompletesSafelyAndRepeatsExactly (22786 ms)
+[----------] 3 tests from DemoAirportTest (22819 ms total)
+
+[----------] 25 tests from SurfaceTrafficTest
+[ RUN      ] SurfaceTrafficTest.ControlCoordinatesPushbackTaxiContentionAndRunwayQueue
+[       OK ] SurfaceTrafficTest.ControlCoordinatesPushbackTaxiContentionAndRunwayQueue (441 ms)
+[ RUN      ] SurfaceTrafficTest.MovementEventsCarryAuthoritativePoseAndStableEntityIdentity
+[       OK ] SurfaceTrafficTest.MovementEventsCarryAuthoritativePoseAndStableEntityIdentity (408 ms)
+[ RUN      ] SurfaceTrafficTest.RoutesAroundStationaryGroundVehicleBeforeEnteringEdge
+[       OK ] SurfaceTrafficTest.RoutesAroundStationaryGroundVehicleBeforeEnteringEdge (3 ms)
+[ RUN      ] SurfaceTrafficTest.ArrivalTurnaroundContinuesThroughPushbackAndDeparture
+[       OK ] SurfaceTrafficTest.ArrivalTurnaroundContinuesThroughPushbackAndDeparture (1 ms)
+[ RUN      ] SurfaceTrafficTest.StationaryDepartureQueueSkipsToNextScheduledOperation
+[       OK ] SurfaceTrafficTest.StationaryDepartureQueueSkipsToNextScheduledOperation (1 ms)
+[ RUN      ] SurfaceTrafficTest.ClosureInvalidatesRouteAndReroutesWithoutBlockingDeparture
+[       OK ] SurfaceTrafficTest.ClosureInvalidatesRouteAndReroutesWithoutBlockingDeparture (814 ms)
+[ RUN      ] SurfaceTrafficTest.AdaptiveAgentsReplanDeterministicallyAndCompleteAfterScheduledClosure
+[       OK ] SurfaceTrafficTest.AdaptiveAgentsReplanDeterministicallyAndCompleteAfterScheduledClosure (821 ms)
+[ RUN      ] SurfaceTrafficTest.CoordinatedPolicyHandlesClosureWithoutBypassingSafetyOrLosingDeterminism
+[       OK ] SurfaceTrafficTest.CoordinatedPolicyHandlesClosureWithoutBypassingSafetyOrLosingDeterminism (812 ms)
+[ RUN      ] SurfaceTrafficTest.RollingHorizonPolicyProducesDeterministicSafeForecastTrace
+[       OK ] SurfaceTrafficTest.RollingHorizonPolicyProducesDeterministicSafeForecastTrace (727 ms)
+[ RUN      ] SurfaceTrafficTest.CounterfactualRolloutsAreIsolatedAndReplayDeterministically
+[       OK ] SurfaceTrafficTest.CounterfactualRolloutsAreIsolatedAndReplayDeterministically (629 ms)
+[ RUN      ] SurfaceTrafficTest.SyntheticBottleneckRolloutCanTradeTaxiDistanceForLessDownstreamWait
+[       OK ] SurfaceTrafficTest.SyntheticBottleneckRolloutCanTradeTaxiDistanceForLessDownstreamWait (292 ms)
+[ RUN      ] SurfaceTrafficTest.CostAwareFixturesRejectWastefulAcceptWorthwhileAndProtectAgedWaiter
+[       OK ] SurfaceTrafficTest.CostAwareFixturesRejectWastefulAcceptWorthwhileAndProtectAgedWaiter (874 ms)
+[ RUN      ] SurfaceTrafficTest.AdaptiveRouteChoiceUsesForecastCongestionAndRecordsOutcome
+[       OK ] SurfaceTrafficTest.AdaptiveRouteChoiceUsesForecastCongestionAndRecordsOutcome (602 ms)
+[ RUN      ] SurfaceTrafficTest.CoordinatedChoiceReducesTaxiTimeOnSyntheticSharedRouteContention
+[       OK ] SurfaceTrafficTest.CoordinatedChoiceReducesTaxiTimeOnSyntheticSharedRouteContention (1909 ms)
+[ RUN      ] SurfaceTrafficTest.OperatorClosureIsObservedAndRecordedByAffectedAgent
+[       OK ] SurfaceTrafficTest.OperatorClosureIsObservedAndRecordedByAffectedAgent (319 ms)
+[ RUN      ] SurfaceTrafficTest.RepeatedSeedProducesIdenticalSurfaceEventsAndMetrics
+[       OK ] SurfaceTrafficTest.RepeatedSeedProducesIdenticalSurfaceEventsAndMetrics (658 ms)
+[ RUN      ] SurfaceTrafficTest.SeedsFortyTwoThroughFortyFourMatchSerialAndParallelExperiments
+[       OK ] SurfaceTrafficTest.SeedsFortyTwoThroughFortyFourMatchSerialAndParallelExperiments (1342 ms)
+[ RUN      ] SurfaceTrafficTest.MixedRunwaySeedsFortyTwoThroughFortyFourMatchSerialAndParallel
+[       OK ] SurfaceTrafficTest.MixedRunwaySeedsFortyTwoThroughFortyFourMatchSerialAndParallel (1670 ms)
+[ RUN      ] SurfaceTrafficTest.IntegratedLifecycleSeedsFortyTwoThroughFortyFourMatchSerialAndParallel
+[       OK ] SurfaceTrafficTest.IntegratedLifecycleSeedsFortyTwoThroughFortyFourMatchSerialAndParallel (4579 ms)
+[ RUN      ] SurfaceTrafficTest.DisconnectedDepartureHandoffSafelyFailsAtGate
+[       OK ] SurfaceTrafficTest.DisconnectedDepartureHandoffSafelyFailsAtGate (424 ms)
+[ RUN      ] SurfaceTrafficTest.MixedArrivalDisruptionCompletesInboundAndOutboundAircraft
+[       OK ] SurfaceTrafficTest.MixedArrivalDisruptionCompletesInboundAndOutboundAircraft (486 ms)
+[ RUN      ] SurfaceTrafficTest.ControlMixedTrafficUsesSharedRunwayAndReleasesEveryOperation
+[       OK ] SurfaceTrafficTest.ControlMixedTrafficUsesSharedRunwayAndReleasesEveryOperation (437 ms)
+[ RUN      ] SurfaceTrafficTest.SimultaneousArrivalRequestsUseStableAircraftIdTieBreakAndRepeatExactly
+[       OK ] SurfaceTrafficTest.SimultaneousArrivalRequestsUseStableAircraftIdTieBreakAndRepeatExactly (828 ms)
+[ RUN      ] SurfaceTrafficTest.ArrivalWithNoReachableTaxiRouteFailsSafelyWithReason
+[       OK ] SurfaceTrafficTest.ArrivalWithNoReachableTaxiRouteFailsSafelyWithReason (379 ms)
+[ RUN      ] SurfaceTrafficTest.CollisionDetectorsPreserveHoldAndCollisionThresholds
+[       OK ] SurfaceTrafficTest.CollisionDetectorsPreserveHoldAndCollisionThresholds (0 ms)
+[----------] 25 tests from SurfaceTrafficTest (19468 ms total)
+
+[----------] 1 test from MetricsTest
+[ RUN      ] MetricsTest.CalculatesTurnaroundDelayWaitingAndUtilization
+[       OK ] MetricsTest.CalculatesTurnaroundDelayWaitingAndUtilization (0 ms)
+[----------] 1 test from MetricsTest (0 ms total)
+
+[----------] 4 tests from ExperimentDefinitionTest
+[ RUN      ] ExperimentDefinitionTest.GeneratesStableCartesianProductAndIds
+[       OK ] ExperimentDefinitionTest.GeneratesStableCartesianProductAndIds (0 ms)
+[ RUN      ] ExperimentDefinitionTest.ExpandsSeedsAndReplicationsDeterministically
+[       OK ] ExperimentDefinitionTest.ExpandsSeedsAndReplicationsDeterministically (0 ms)
+[ RUN      ] ExperimentDefinitionTest.RejectsInvalidDefinitionsAndOverrideValues
+[       OK ] ExperimentDefinitionTest.RejectsInvalidDefinitionsAndOverrideValues (1 ms)
+[ RUN      ] ExperimentDefinitionTest.AppliesTypedOverridesWithoutMutatingBaseScenario
+[       OK ] ExperimentDefinitionTest.AppliesTypedOverridesWithoutMutatingBaseScenario (0 ms)
+[----------] 4 tests from ExperimentDefinitionTest (1 ms total)
+
+[----------] 4 tests from ExperimentLoaderTest
+[ RUN      ] ExperimentLoaderTest.LoadsValidatedFileSeedRangeAndTypedParameters
+[       OK ] ExperimentLoaderTest.LoadsValidatedFileSeedRangeAndTypedParameters (18 ms)
+[ RUN      ] ExperimentLoaderTest.SupportsSingleSeedListAndReplications
+[       OK ] ExperimentLoaderTest.SupportsSingleSeedListAndReplications (35 ms)
+[ RUN      ] ExperimentLoaderTest.RejectsMissingScenarioInvalidWorkersAndSeedRange
+[       OK ] ExperimentLoaderTest.RejectsMissingScenarioInvalidWorkersAndSeedRange (53 ms)
+[ RUN      ] ExperimentLoaderTest.RejectsUnknownParameterAndMalformedYaml
+[       OK ] ExperimentLoaderTest.RejectsUnknownParameterAndMalformedYaml (29 ms)
+[----------] 4 tests from ExperimentLoaderTest (137 ms total)
+
+[----------] 4 tests from ExperimentExecutorTest
+[ RUN      ] ExperimentExecutorTest.ExecutesEveryRunExactlyOnceWithDeterministicOrdering
+[       OK ] ExperimentExecutorTest.ExecutesEveryRunExactlyOnceWithDeterministicOrdering (3 ms)
+[ RUN      ] ExperimentExecutorTest.OneAndMultipleWorkersProduceIdenticalSimulationResultsRepeatedly
+[       OK ] ExperimentExecutorTest.OneAndMultipleWorkersProduceIdenticalSimulationResultsRepeatedly (11 ms)
+[ RUN      ] ExperimentExecutorTest.BaselineAndHighCapacitySeed42MatchKnownMetrics
+[       OK ] ExperimentExecutorTest.BaselineAndHighCapacitySeed42MatchKnownMetrics (4 ms)
+[ RUN      ] ExperimentExecutorTest.DiscardPolicyDoesNotRetainEventHistory
+[       OK ] ExperimentExecutorTest.DiscardPolicyDoesNotRetainEventHistory (1 ms)
+[----------] 4 tests from ExperimentExecutorTest (20 ms total)
+
+[----------] 4 tests from ExperimentStatisticsTest
+[ RUN      ] ExperimentStatisticsTest.CalculatesStablePopulationStatisticsAndNearestRankPercentiles
+[       OK ] ExperimentStatisticsTest.CalculatesStablePopulationStatisticsAndNearestRankPercentiles (0 ms)
+[ RUN      ] ExperimentStatisticsTest.MedianAveragesTwoMiddleValues
+[       OK ] ExperimentStatisticsTest.MedianAveragesTwoMiddleValues (0 ms)
+[ RUN      ] ExperimentStatisticsTest.RejectsEmptyInput
+[       OK ] ExperimentStatisticsTest.RejectsEmptyInput (0 ms)
+[ RUN      ] ExperimentStatisticsTest.AggregatesDelayProbabilityPerCase
+[       OK ] ExperimentStatisticsTest.AggregatesDelayProbabilityPerCase (0 ms)
+[----------] 4 tests from ExperimentStatisticsTest (0 ms total)
+
+[----------] 9 tests from FleetTest
+[ RUN      ] FleetTest.ThreeVehiclesShareClockAndResolveCompetingTrafficSafely
+[       OK ] FleetTest.ThreeVehiclesShareClockAndResolveCompetingTrafficSafely (29 ms)
+[ RUN      ] FleetTest.SameSeedProducesIdenticalFleetEventAndMetricDigest
+[       OK ] FleetTest.SameSeedProducesIdenticalFleetEventAndMetricDigest (127 ms)
+[ RUN      ] FleetTest.AggregateMetricsMatchVehicleResultsAndCommonCompletionHorizon
+[       OK ] FleetTest.AggregateMetricsMatchVehicleResultsAndCommonCompletionHorizon (48 ms)
+[ RUN      ] FleetTest.WaitForDependenciesExposeBlockerResourceAndSimulationDuration
+[       OK ] FleetTest.WaitForDependenciesExposeBlockerResourceAndSimulationDuration (49 ms)
+[ RUN      ] FleetTest.DifferentSeedsChangeStochasticVehicleTrajectories
+[       OK ] FleetTest.DifferentSeedsChangeStochasticVehicleTrajectories (81 ms)
+[ RUN      ] FleetTest.IndependentSafetyValidatorDetectsOverlappingVehicles
+[       OK ] FleetTest.IndependentSafetyValidatorDetectsOverlappingVehicles (1 ms)
+[ RUN      ] FleetTest.FaultedMemberRetainsPerVehicleFaultMetrics
+[       OK ] FleetTest.FaultedMemberRetainsPerVehicleFaultMetrics (58 ms)
+[ RUN      ] FleetTest.VehicleIdentifiersMustBeUnique
+[       OK ] FleetTest.VehicleIdentifiersMustBeUnique (4 ms)
+[ RUN      ] FleetTest.ScenarioLoadsThreeMissionsAndConfiguredFault
+[       OK ] FleetTest.ScenarioLoadsThreeMissionsAndConfiguredFault (2 ms)
+[----------] 9 tests from FleetTest (404 ms total)
+
+[----------] 7 tests from FleetScenarioTest
+[ RUN      ] FleetScenarioTest.IndependentTrafficCompletesWithoutReservations
+[       OK ] FleetScenarioTest.IndependentTrafficCompletesWithoutReservations (24 ms)
+[ RUN      ] FleetScenarioTest.SharedSegmentMergeWaitsThenCompletesWithoutCollision
+[       OK ] FleetScenarioTest.SharedSegmentMergeWaitsThenCompletesWithoutCollision (50 ms)
+[ RUN      ] FleetScenarioTest.OpposingVehiclesReserveNarrowEdgeBeforeLeavingHoldingBays
+[       OK ] FleetScenarioTest.OpposingVehiclesReserveNarrowEdgeBeforeLeavingHoldingBays (26 ms)
+[ RUN      ] FleetScenarioTest.DynamicClosureReplansBeforeVehicleCanEnterClosedEdge
+[       OK ] FleetScenarioTest.DynamicClosureReplansBeforeVehicleCanEnterClosedEdge (19 ms)
+[ RUN      ] FleetScenarioTest.EightVehicleOpposingCorridorsCompleteWithoutCollisions
+[       OK ] FleetScenarioTest.EightVehicleOpposingCorridorsCompleteWithoutCollisions (170 ms)
+[ RUN      ] FleetScenarioTest.ThreeVehicleWaitForCycleTriggersPersistentRecovery
+[       OK ] FleetScenarioTest.ThreeVehicleWaitForCycleTriggersPersistentRecovery (23 ms)
+[ RUN      ] FleetScenarioTest.UnrecoverableCycleFailsSafelyWithoutRetryLoop
+[       OK ] FleetScenarioTest.UnrecoverableCycleFailsSafelyWithoutRetryLoop (3 ms)
+[----------] 7 tests from FleetScenarioTest (318 ms total)
+
+[----------] 6 tests from FleetExperimentTest
+[ RUN      ] FleetExperimentTest.DynamicRoadChangesAreIdenticalAcrossSerialAndParallelWorkers
+[       OK ] FleetExperimentTest.DynamicRoadChangesAreIdenticalAcrossSerialAndParallelWorkers (209 ms)
+[ RUN      ] FleetExperimentTest.ThreeVehicleDeadlockRecoveryIsIdenticalAcrossSerialAndParallelWorkers
+[       OK ] FleetExperimentTest.ThreeVehicleDeadlockRecoveryIsIdenticalAcrossSerialAndParallelWorkers (115 ms)
+[ RUN      ] FleetExperimentTest.EightVehicleCongestionIsIdenticalAcrossSerialAndParallelWorkers
+[       OK ] FleetExperimentTest.EightVehicleCongestionIsIdenticalAcrossSerialAndParallelWorkers (1705 ms)
+[ RUN      ] FleetExperimentTest.SerialAndParallelFleetResultsAreIdentical
+[       OK ] FleetExperimentTest.SerialAndParallelFleetResultsAreIdentical (1149 ms)
+[ RUN      ] FleetExperimentTest.OpposingEdgeFleetResultsMatchSerialAndParallelExactly
+[       OK ] FleetExperimentTest.OpposingEdgeFleetResultsMatchSerialAndParallelExactly (304 ms)
+[ RUN      ] FleetExperimentTest.DynamicDispatchMatchesSerialParallelAndIndependentRuns
+[       OK ] FleetExperimentTest.DynamicDispatchMatchesSerialParallelAndIndependentRuns (1430 ms)
+[----------] 6 tests from FleetExperimentTest (4916 ms total)
+
+[----------] 1 test from FleetRecoveryTest
+[ RUN      ] FleetRecoveryTest.RetreatUsesRecordedPathWhenControllerRoundsWaypointCorner
+[       OK ] FleetRecoveryTest.RetreatUsesRecordedPathWhenControllerRoundsWaypointCorner (0 ms)
+[----------] 1 test from FleetRecoveryTest (0 ms total)
+
+[----------] 5 tests from FleetReservationTest
+[ RUN      ] FleetReservationTest.SameTimestampUsesPriorityThenVehicleId
+[       OK ] FleetReservationTest.SameTimestampUsesPriorityThenVehicleId (0 ms)
+[ RUN      ] FleetReservationTest.RequestsQueueAndReleaseTransfersExclusiveOwnership
+[       OK ] FleetReservationTest.RequestsQueueAndReleaseTransfersExclusiveOwnership (0 ms)
+[ RUN      ] FleetReservationTest.CancelledStaleWaiterDoesNotReceiveReleasedResource
+[       OK ] FleetReservationTest.CancelledStaleWaiterDoesNotReceiveReleasedResource (0 ms)
+[ RUN      ] FleetReservationTest.PruningStaleWaiterPreservesActiveWaiterOrdering
+[       OK ] FleetReservationTest.PruningStaleWaiterPreservesActiveWaiterOrdering (0 ms)
+[ RUN      ] FleetReservationTest.OlderWaiterCannotBeStarvedByLaterHighPriorityRequest
+[       OK ] FleetReservationTest.OlderWaiterCannotBeStarvedByLaterHighPriorityRequest (0 ms)
+[----------] 5 tests from FleetReservationTest (0 ms total)
+
+[----------] 5 tests from FleetDeadlockTest
+[ RUN      ] FleetDeadlockTest.DetectsEveryVehicleInCycleButNotVehiclesMerelyBlockedByIt
+[       OK ] FleetDeadlockTest.DetectsEveryVehicleInCycleButNotVehiclesMerelyBlockedByIt (1 ms)
+[ RUN      ] FleetDeadlockTest.DetectsTwoAndFourVehicleCyclesInStableOrder
+[       OK ] FleetDeadlockTest.DetectsTwoAndFourVehicleCyclesInStableOrder (0 ms)
+[ RUN      ] FleetDeadlockTest.FailedRetreatVehicleIsIdentifiedWhenItBlocksAnotherVehicle
+[       OK ] FleetDeadlockTest.FailedRetreatVehicleIsIdentifiedWhenItBlocksAnotherVehicle (0 ms)
+[ RUN      ] FleetDeadlockTest.LivenessThresholdExcludesIntentionalServiceWaits
+[       OK ] FleetDeadlockTest.LivenessThresholdExcludesIntentionalServiceWaits (0 ms)
+[ RUN      ] FleetDeadlockTest.SelectsYieldVehicleByPriorityWaitThenStableId
+[       OK ] FleetDeadlockTest.SelectsYieldVehicleByPriorityWaitThenStableId (0 ms)
+[----------] 5 tests from FleetDeadlockTest (1 ms total)
+
+[----------] 1 test from FleetDispatcherScenarioTest
+[ RUN      ] FleetDispatcherScenarioTest.LoadsVehicleCapabilitiesAndDynamicallyReleasedServiceRequests
+[       OK ] FleetDispatcherScenarioTest.LoadsVehicleCapabilitiesAndDynamicallyReleasedServiceRequests (2 ms)
+[----------] 1 test from FleetDispatcherScenarioTest (2 ms total)
+
+[----------] 4 tests from FleetDispatcherIntegrationTest
+[ RUN      ] FleetDispatcherIntegrationTest.DynamicScenarioCompletesWithoutCollisionOrLeakedReservations
+[       OK ] FleetDispatcherIntegrationTest.DynamicScenarioCompletesWithoutCollisionOrLeakedReservations (273 ms)
+[ RUN      ] FleetDispatcherIntegrationTest.AgingScenarioServesHighPriorityFirstAndPromotesOldWork
+[       OK ] FleetDispatcherIntegrationTest.AgingScenarioServesHighPriorityFirstAndPromotesOldWork (8 ms)
+[ RUN      ] FleetDispatcherIntegrationTest.UnavailableVehicleReassignsTaskAndBackupCompletesSafely
+[       OK ] FleetDispatcherIntegrationTest.UnavailableVehicleReassignsTaskAndBackupCompletesSafely (72 ms)
+[ RUN      ] FleetDispatcherIntegrationTest.DependencyUnlockedRequestUsesLiveReservationsAndCollisionChecks
+[       OK ] FleetDispatcherIntegrationTest.DependencyUnlockedRequestUsesLiveReservationsAndCollisionChecks (41 ms)
+[----------] 4 tests from FleetDispatcherIntegrationTest (396 ms total)
+
+[----------] 8 tests from FleetDispatcherTest
+[ RUN      ] FleetDispatcherTest.ChoosesLowestAvailableRouteCostAndUsesStableIdForExactTies
+[       OK ] FleetDispatcherTest.ChoosesLowestAvailableRouteCostAndUsesStableIdForExactTies (0 ms)
+[ RUN      ] FleetDispatcherTest.CapabilityFilteringPrecedesDistance
+[       OK ] FleetDispatcherTest.CapabilityFilteringPrecedesDistance (0 ms)
+[ RUN      ] FleetDispatcherTest.RequestsReleaseAtSimulationTimeAndAssignmentsAreDeterministic
+[       OK ] FleetDispatcherTest.RequestsReleaseAtSimulationTimeAndAssignmentsAreDeterministic (0 ms)
+[ RUN      ] FleetDispatcherTest.PrioritySelectsWorkFirstAndAgingEventuallyPromotesOldRequests
+[       OK ] FleetDispatcherTest.PrioritySelectsWorkFirstAndAgingEventuallyPromotesOldRequests (0 ms)
+[ RUN      ] FleetDispatcherTest.VehicleUnavailabilityRequeuesAndReassignsWithoutChangingProgress
+[       OK ] FleetDispatcherTest.VehicleUnavailabilityRequeuesAndReassignsWithoutChangingProgress (0 ms)
+[ RUN      ] FleetDispatcherTest.BusyDegradedUnavailableAndRecoveringVehiclesAreNotCandidates
+[       OK ] FleetDispatcherTest.BusyDegradedUnavailableAndRecoveringVehiclesAreNotCandidates (0 ms)
+[ RUN      ] FleetDispatcherTest.ClosedRoadMakesCandidateRouteUnavailableAndTerminalStatesAreValidated
+[       OK ] FleetDispatcherTest.ClosedRoadMakesCandidateRouteUnavailableAndTerminalStatesAreValidated (0 ms)
+[ RUN      ] FleetDispatcherTest.AcceptsDependencyUnlockedRequestsAndOnlyReplansQueuedWork
+[       OK ] FleetDispatcherTest.AcceptsDependencyUnlockedRequestsAndOnlyReplansQueuedWork (0 ms)
+[----------] 8 tests from FleetDispatcherTest (0 ms total)
+
+[----------] 3 tests from SensorClockTest
+[ RUN      ] SensorClockTest.PhaseAndSequencesUseSimulationTime
+[       OK ] SensorClockTest.PhaseAndSequencesUseSimulationTime (0 ms)
+[ RUN      ] SensorClockTest.SeededJitterAndPacketLossRepeatExactly
+[       OK ] SensorClockTest.SeededJitterAndPacketLossRepeatExactly (0 ms)
+[ RUN      ] SensorClockTest.InvalidAndStaleObservationsAreExplicit
+[       OK ] SensorClockTest.InvalidAndStaleObservationsAreExplicit (0 ms)
+[----------] 3 tests from SensorClockTest (0 ms total)
+
+[----------] 1 test from SensorRecorderTest
+[ RUN      ] SensorRecorderTest.WritesMachineReadableRecordsAndStableDigest
+[       OK ] SensorRecorderTest.WritesMachineReadableRecordsAndStableDigest (0 ms)
+[----------] 1 test from SensorRecorderTest (0 ms total)
+
+[----------] 8 tests from SimulationTest
+[ RUN      ] SimulationTest.ExposesNextEventTimeWithoutAdvancing
+[       OK ] SimulationTest.ExposesNextEventTimeWithoutAdvancing (1 ms)
+[ RUN      ] SimulationTest.ResourceContentionCreatesWaitingAndDepartureDelay
+[       OK ] SimulationTest.ResourceContentionCreatesWaitingAndDepartureDelay (1 ms)
+[ RUN      ] SimulationTest.EveryAircraftCompletesServicesBeforeDeparture
+[       OK ] SimulationTest.EveryAircraftCompletesServicesBeforeDeparture (1 ms)
+[ RUN      ] SimulationTest.SameSeedProducesIdenticalDomainResults
+[       OK ] SimulationTest.SameSeedProducesIdenticalDomainResults (3 ms)
+[ RUN      ] SimulationTest.ExternalHighCapacityScenarioChangesContentionResults
+[       OK ] SimulationTest.ExternalHighCapacityScenarioChangesContentionResults (3 ms)
+[ RUN      ] SimulationTest.RoadClosureReroutesLaterVehicleDispatch
+[       OK ] SimulationTest.RoadClosureReroutesLaterVehicleDispatch (2 ms)
+[ RUN      ] SimulationTest.RuntimeSurfaceClosureIsOrderedAndDeterministic
+[       OK ] SimulationTest.RuntimeSurfaceClosureIsOrderedAndDeterministic (3 ms)
+[ RUN      ] SimulationTest.RuntimeSurfaceClosureRejectsUnknownEdges
+[       OK ] SimulationTest.RuntimeSurfaceClosureRejectsUnknownEdges (1 ms)
+[----------] 8 tests from SimulationTest (18 ms total)
+
+[----------] 18 tests from AutonomyTest
+[ RUN      ] AutonomyTest.AStarRouteBecomesAirportLocalWaypoints
+[       OK ] AutonomyTest.AStarRouteBecomesAirportLocalWaypoints (1 ms)
+[ RUN      ] AutonomyTest.SensorExtrinsicsAndCameraTimingLoadFromScenario
+[       OK ] AutonomyTest.SensorExtrinsicsAndCameraTimingLoadFromScenario (2 ms)
+[ RUN      ] AutonomyTest.CameraMetadataRecordingIsDeterministicAndContainsNoPixelPayload
+[       OK ] AutonomyTest.CameraMetadataRecordingIsDeterministicAndContainsNoPixelPayload (96 ms)
+[ RUN      ] AutonomyTest.CameraMetadataLatencyUsesSimulationTime
+[       OK ] AutonomyTest.CameraMetadataLatencyUsesSimulationTime (2 ms)
+[ RUN      ] AutonomyTest.IncrementalSnapshotSeparatesTruthFromSensorValues
+[       OK ] AutonomyTest.IncrementalSnapshotSeparatesTruthFromSensorValues (1 ms)
+[ RUN      ] AutonomyTest.ExplicitReverseCommandMovesBackwardWithBoundedVehicleMotion
+[       OK ] AutonomyTest.ExplicitReverseCommandMovesBackwardWithBoundedVehicleMotion (2 ms)
+[ RUN      ] AutonomyTest.SensorRatesAreIndependentAndTimestampsUseSimulationTime
+[       OK ] AutonomyTest.SensorRatesAreIndependentAndTimestampsUseSimulationTime (2 ms)
+[ RUN      ] AutonomyTest.RepeatedSeedRecordsIdenticalDeliveredObservationStream
+[       OK ] AutonomyTest.RepeatedSeedRecordsIdenticalDeliveredObservationStream (6 ms)
+[ RUN      ] AutonomyTest.SameSeedProducesIdenticalClosedLoopDigestAndState
+[       OK ] AutonomyTest.SameSeedProducesIdenticalClosedLoopDigestAndState (18 ms)
+[ RUN      ] AutonomyTest.DifferentSeedsChangeSensorAndTrajectoryDigest
+[       OK ] AutonomyTest.DifferentSeedsChangeSensorAndTrajectoryDigest (18 ms)
+[ RUN      ] AutonomyTest.LegacyLocalizationModeIsDeterministicForSeed42
+[       OK ] AutonomyTest.LegacyLocalizationModeIsDeterministicForSeed42 (14 ms)
+[ RUN      ] AutonomyTest.CircleLidarReportsNearestHitAndMaximumRange
+[       OK ] AutonomyTest.CircleLidarReportsNearestHitAndMaximumRange (2 ms)
+[ RUN      ] AutonomyTest.LidarRotatesAndTranslatesWithVehicle
+[       OK ] AutonomyTest.LidarRotatesAndTranslatesWithVehicle (3 ms)
+[ RUN      ] AutonomyTest.SensorNoiseIsDeterministicAndDifferentSeedsVary
+[       OK ] AutonomyTest.SensorNoiseIsDeterministicAndDifferentSeedsVary (7 ms)
+[ RUN      ] AutonomyTest.VehicleEnforcesSpeedAndYawLimits
+[       OK ] AutonomyTest.VehicleEnforcesSpeedAndYawLimits (2 ms)
+[ RUN      ] AutonomyTest.LidarSafetyStopsBeforePhysicalCollision
+[       OK ] AutonomyTest.LidarSafetyStopsBeforePhysicalCollision (1 ms)
+[ RUN      ] AutonomyTest.IndependentCollisionSystemRecordsImpact
+[       OK ] AutonomyTest.IndependentCollisionSystemRecordsImpact (1 ms)
+[ RUN      ] AutonomyTest.OptionalTrajectoryRecordingHasGroundTruthAndObservationColumns
+[       OK ] AutonomyTest.OptionalTrajectoryRecordingHasGroundTruthAndObservationColumns (34 ms)
+[----------] 18 tests from AutonomyTest (221 ms total)
+
+[----------] 15 tests from StateEstimatorTest
+[ RUN      ] StateEstimatorTest.InitializesOnlyFromGnssAndMaintainsFiniteCovariance
+[       OK ] StateEstimatorTest.InitializesOnlyFromGnssAndMaintainsFiniteCovariance (0 ms)
+[ RUN      ] StateEstimatorTest.WheelIncrementIsIntegratedOnceAcrossVariableMeasurementIntervals
+[       OK ] StateEstimatorTest.WheelIncrementIsIntegratedOnceAcrossVariableMeasurementIntervals (0 ms)
+[ RUN      ] StateEstimatorTest.TurningPredictionAndYawWrappingRemainBounded
+[       OK ] StateEstimatorTest.TurningPredictionAndYawWrappingRemainBounded (0 ms)
+[ RUN      ] StateEstimatorTest.GatesOutlyingGnssAndRejectsStaleTimestamps
+[       OK ] StateEstimatorTest.GatesOutlyingGnssAndRejectsStaleTimestamps (0 ms)
+[ RUN      ] StateEstimatorTest.PositionCovarianceGrowsWithoutAbsoluteFixAndContractsWhenFixReturns
+[       OK ] StateEstimatorTest.PositionCovarianceGrowsWithoutAbsoluteFixAndContractsWhenFixReturns (0 ms)
+[ RUN      ] StateEstimatorTest.RejectsMalformedConfiguration
+[       OK ] StateEstimatorTest.RejectsMalformedConfiguration (0 ms)
+[ RUN      ] StateEstimatorTest.WheelHealthStartsNominalAndIgnoresOneTransientDisagreement
+[       OK ] StateEstimatorTest.WheelHealthStartsNominalAndIgnoresOneTransientDisagreement (0 ms)
+[ RUN      ] StateEstimatorTest.SustainedWheelScaleErrorDegradesAndDownweightsThenRecovers
+[       OK ] StateEstimatorTest.SustainedWheelScaleErrorDegradesAndDownweightsThenRecovers (0 ms)
+[ RUN      ] StateEstimatorTest.RepeatedConsistentGnssReacquiresWithBoundedCorrectionsAndSafetyHealth
+[       OK ] StateEstimatorTest.RepeatedConsistentGnssReacquiresWithBoundedCorrectionsAndSafetyHealth (0 ms)
+[ RUN      ] StateEstimatorTest.InconsistentMovingGnssCandidatesCannotConfirmRecovery
+[       OK ] StateEstimatorTest.InconsistentMovingGnssCandidatesCannotConfirmRecovery (0 ms)
+[ RUN      ] StateEstimatorTest.IsolatedGnssOutlierDoesNotStartReacquisition
+[       OK ] StateEstimatorTest.IsolatedGnssOutlierDoesNotStartReacquisition (0 ms)
+[ RUN      ] StateEstimatorTest.RemainsUninitializedUntilPositionAndHeadingAreAvailable
+[       OK ] StateEstimatorTest.RemainsUninitializedUntilPositionAndHeadingAreAvailable (0 ms)
+[ RUN      ] StateEstimatorTest.WheelSlipFlowsThroughOdometrySpeedAndImuDropoutUsesOdometryHeading
+[       OK ] StateEstimatorTest.WheelSlipFlowsThroughOdometrySpeedAndImuDropoutUsesOdometryHeading (0 ms)
+[ RUN      ] StateEstimatorTest.CovarianceStaysFiniteSymmetricAndNonnegativeAcrossRepeatedUpdates
+[       OK ] StateEstimatorTest.CovarianceStaysFiniteSymmetricAndNonnegativeAcrossRepeatedUpdates (0 ms)
+[ RUN      ] StateEstimatorTest.RepeatedSameMeasurementSequenceProducesIdenticalState
+[       OK ] StateEstimatorTest.RepeatedSameMeasurementSequenceProducesIdenticalState (0 ms)
+[----------] 15 tests from StateEstimatorTest (1 ms total)
+
+[----------] 11 tests from AutonomyFaultTest
+[ RUN      ] AutonomyFaultTest.GnssDropoutHonorsHalfOpenSimulationIntervalAndRecordsEvents
+[       OK ] AutonomyFaultTest.GnssDropoutHonorsHalfOpenSimulationIntervalAndRecordsEvents (9 ms)
+[ RUN      ] AutonomyFaultTest.LidarRangeLimitAndAngularMaskOnlyRemoveInformation
+[       OK ] AutonomyFaultTest.LidarRangeLimitAndAngularMaskOnlyRemoveInformation (4 ms)
+[ RUN      ] AutonomyFaultTest.GnssBiasIsAppliedOnceToEachNewMeasurement
+[       OK ] AutonomyFaultTest.GnssBiasIsAppliedOnceToEachNewMeasurement (1 ms)
+[ RUN      ] AutonomyFaultTest.AddedGnssNoiseUsesFaultSeedAndUpdatesReportedAccuracy
+[       OK ] AutonomyFaultTest.AddedGnssNoiseUsesFaultSeedAndUpdatesReportedAccuracy (5 ms)
+[ RUN      ] AutonomyFaultTest.ImuBiasAndWheelSlipAlterOnlyMeasurements
+[       OK ] AutonomyFaultTest.ImuBiasAndWheelSlipAlterOnlyMeasurements (2 ms)
+[ RUN      ] AutonomyFaultTest.PacketLossSequenceUsesDedicatedFaultSeed
+[       OK ] AutonomyFaultTest.PacketLossSequenceUsesDedicatedFaultSeed (6 ms)
+[ RUN      ] AutonomyFaultTest.DelayedAndBurstLossFaultsRecordDeterministicMetrics
+[       OK ] AutonomyFaultTest.DelayedAndBurstLossFaultsRecordDeterministicMetrics (1 ms)
+[ RUN      ] AutonomyFaultTest.DelayHoldsMeasurementUntilItsSimulationDeliveryTime
+[       OK ] AutonomyFaultTest.DelayHoldsMeasurementUntilItsSimulationDeliveryTime (1 ms)
+[ RUN      ] AutonomyFaultTest.ProlongedLidarLossTriggersControlledStopWithoutCollision
+[       OK ] AutonomyFaultTest.ProlongedLidarLossTriggersControlledStopWithoutCollision (1 ms)
+[ RUN      ] AutonomyFaultTest.BriefGnssLossEntersDegradedModeButUsesDeadReckoning
+[       OK ] AutonomyFaultTest.BriefGnssLossEntersDegradedModeButUsesDeadReckoning (2 ms)
+[ RUN      ] AutonomyFaultTest.LongLocalizationLossTransitionsUnsafeStopsAndRecovers
+[       OK ] AutonomyFaultTest.LongLocalizationLossTransitionsUnsafeStopsAndRecovers (11 ms)
+[----------] 11 tests from AutonomyFaultTest (49 ms total)
+
+[----------] 3 tests from AutonomyExperimentTest
+[ RUN      ] AutonomyExperimentTest.SerialAndParallelRunsHaveStableOrdinalAndIdenticalResults
+[       OK ] AutonomyExperimentTest.SerialAndParallelRunsHaveStableOrdinalAndIdenticalResults (80 ms)
+[ RUN      ] AutonomyExperimentTest.WorkerFailurePropagatesToCaller
+[       OK ] AutonomyExperimentTest.WorkerFailurePropagatesToCaller (2 ms)
+[ RUN      ] AutonomyExperimentTest.Goal9DiagnosticsAreIdenticalAcrossSerialAndParallelRuns
+[       OK ] AutonomyExperimentTest.Goal9DiagnosticsAreIdenticalAcrossSerialAndParallelRuns (55 ms)
+[----------] 3 tests from AutonomyExperimentTest (138 ms total)
+
+[----------] 1 test from AutonomyFaultYamlTest
+[ RUN      ] AutonomyFaultYamlTest.LoadsFaultSchemaAndRejectsMalformedIntervals
+[       OK ] AutonomyFaultYamlTest.LoadsFaultSchemaAndRejectsMalformedIntervals (47 ms)
+[----------] 1 test from AutonomyFaultYamlTest (47 ms total)
+
+[----------] Global test environment tear-down
+[==========] 231 tests from 35 test suites ran. (210230 ms total)
+[  PASSED  ] 231 tests.

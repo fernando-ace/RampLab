@@ -1,0 +1,57 @@
+{
+  "source_commit": "a8a74643a0848b0a04d4aa7fc6b760bc3c1a5b0e",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-cab-controls-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-cab-controls-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366558208,
+      "sha256": "75BCE7397555E7755BCCE11602F479F3E1CE51AB18C70CAD7F4366C1FF30969E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-cab-controls-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "C8E5E79763914363C52C184D19CD4208CEFA545AE2B81FE50410EB97E391F6F9"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-cab-controls-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227116256,
+      "sha256": "D4571338261AC7CD7DF66D98D7EAA09852DEE20A48E7C67DC74596FB1BB7BBE4"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-gse-cab-controls-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 211921,
+      "sha256": "8523C762E251EEEDDD4E1B77A4E856632812ADBB1B709C381FA580D1E1F62948"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-gse-cab-controls-package-20261119.log",
+    "sha256": "C8F7FA91EE57A3ABDD6BBAC7241531151FE235FCBDC613FB180B235C884FEEC3"
+  },
+  "supplemental_view": {
+    "id": "equipment-detail",
+    "camera": "Equipment Detail",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "a8a74643a0848b0a04d4aa7fc6b760bc3c1a5b0e",
+    "image": "evidence/goal53/after/goal53-gse-cab-controls-20261119-equipment-detail.png",
+    "image_sha256": "AF94CBBE42468BD2BD49FEFC06F282442F62836567205BDA93D685B7D4620539",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-gse-cab-controls-20261119-equipment-detail.log",
+    "runtime_log_sha256": "52C9D944E263BC114F303DA811AFD61C411322E3602C54644D9542BB1A1AD042",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      58.6
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "acceptance_scope": "supplemental only; unchanged 12-view reference suite remains authoritative",
+  "zero_spend": true,
+  "kauo_status": "DATA_BLOCKED"
+}

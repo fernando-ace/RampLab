@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-27",
+  "milestone": "A320 landing-gear plan fit and static-mesh LODs",
+  "source_commit": "217900ef1067ba2713f7dfa5a90948172190560a",
+  "working_tree_build": true,
+  "zero_spend": true,
+  "human_asset_action_required": false,
+  "aircraft_asset": {
+    "airframe": "AMVLab A320_nologo.glb",
+    "airframe_license": "CC BY 4.0",
+    "landing_gear_donor": "3DAssets.dev narrow-body twinjet",
+    "landing_gear_license": "CC0 1.0",
+    "unreal_representation": "Static mesh; Interchange skeletal hierarchy avoided via Blender FBX",
+    "material_slots_preserved": 4,
+    "lod_count": 3,
+    "triangle_counts": [
+      25465,
+      10198,
+      3824
+    ],
+    "plan_fit": {
+      "reference": "Airbus A320-200 Aircraft Characteristics — Airport and Maintenance Planning",
+      "url": "https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A320_20250715.pdf",
+      "target_main_track_m": 7.59,
+      "measured_main_track_m": 7.59,
+      "target_nose_to_main_wheelbase_m": 12.64,
+      "measured_nose_to_main_wheelbase_m": 12.64
+    }
+  },
+  "packaged_runtime": {
+    "package": "artifacts/goal53/a320-gear-lods-20261127/Windows/RampLabViewer.exe",
+    "capture_index": "evidence/goal53/runtime/goal53-a320-gear-lods-full-capture-index-20261127.json",
+    "resolution": "1920x1200",
+    "fixed_views_captured": "12/12",
+    "all_views_have_simulation_state": true,
+    "reference_fps_min": 41.0,
+    "reference_fps_max": 54.0,
+    "reference_fps_gate": "FAIL",
+    "warmed_overview_fps": [
+      51.6,
+      53.5,
+      54.2,
+      53.7
+    ],
+    "warmed_overview_gate": "PASS",
+    "sampled_frames_over_500ms": 0,
+    "packaged_cesium_enabled": true
+  },
+  "simulator_regression": {
+    "ctest_run": 232,
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/runtime/goal53-a320-footprint-ctest-20261127.log",
+    "simulator_and_scenario_sources_changed": false,
+    "simulator_authority_preserved": true,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "visual_review": {
+    "low_angle_aircraft": "FAIL overall; landing gear track and wheelbase now match published plan data and are visible under the wings. Main gear-bay doors and close system detailing remain inadequate.",
+    "airport_overview": "FAIL; fixed view remains dominated by empty apron and terrain.",
+    "production_gse": "FAIL; recognizable equipment remains stylized.",
+    "apron_grid": "PASS_SUBGATE",
+    "portfolio_three_views": "FAIL"
+  },
+  "acceptance_matrix": {
+    "aircraft_at_required_distances": "FAIL; footprint subgate improved",
+    "gse_quality": "FAIL",
+    "airport_density_and_composition": "FAIL",
+    "continuous_apron": "PASS_SUBGATE",
+    "cesium_packaged_game": "PASS",
+    "reference_fps_ge_45": "FAIL",
+    "warmed_overview_fps_ge_45": "PASS",
+    "no_frames_over_500ms": "PASS",
+    "ctest": "PASS_232_OF_232",
+    "goal53_complete": false
+  }
+}

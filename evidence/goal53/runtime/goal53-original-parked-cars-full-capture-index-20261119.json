@@ -1,0 +1,335 @@
+{
+  "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-original-parked-cars-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-parked-cars-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366543872,
+      "sha256": "FC4AC797FAFA919764D6C249AD75BDA288ED8E0101C6D221CA4B5E79C60B7BDC"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-parked-cars-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10674737,
+      "sha256": "04A0C4BF4D506D2908C8301E291E6B2371059E3B350F45AE4380DB4EFD99E235"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-parked-cars-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 223483104,
+      "sha256": "3C7FA00703A3E5ABAEAE4234FB54CC7516EBCB90EC1B11D635E834F49A5A4ABF"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-parked-cars-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 209762,
+      "sha256": "8379DC03913CA2D562078A526A4356254294324C27811D88D52E580420A986BE"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-original-parked-cars-package-20261119.log",
+    "sha256": "3BD407E6C6C080B635139D6B7E576E7526DC580CF0CCBBA02BE53AFA72A607D1"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 62.7,
+    "reference_fps_max": 72.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      70.4,
+      68.0,
+      68.1,
+      68.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-airport-overview.png",
+      "image_sha256": "67BB30D068CBE9D168A95C4B7D31420F91CB21974ACC4CD759E0DA0332206721",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-airport-overview.log",
+      "runtime_log_sha256": "2DEAC29FA8E9A05A38C462A40349E3405E9458DDE40469E8FE5321F7993BC902",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-apron-operation.png",
+      "image_sha256": "4C04E55A0CF97B6BD9344645DADC0EAD23969010A3E0EEBD6038CB3FAB621EDD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-apron-operation.log",
+      "runtime_log_sha256": "E5653D6D1FA20D40943C6600C6FF4A5AFD47743FAD34E9533E4AB6CE7AACE28E",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-active-aircraft-service.png",
+      "image_sha256": "835D69EE3AC603A9E383924D546729F676CFBB9A8CAC97848519C6BD9C0D859D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "1BF37771F7C0B71706F6C2E569FAE9E48B342202F9753EEEECEB46BA8FDAB4D3",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.7,
+        70.1,
+        70.4,
+        70.4,
+        70.3,
+        70.2,
+        70.3,
+        70.4,
+        70.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-taxi-operation.png",
+      "image_sha256": "4353FFDDEE96F66336E1ACD5B50A2AD11940E1C9BCBB1DDDDF3888A6179416E3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-taxi-operation.log",
+      "runtime_log_sha256": "9158003058610343539EB6A762FE9E9DFB8FF91D59155B7FA793F7761E3D33E7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.0,
+        72.2,
+        72.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-runway-environment.png",
+      "image_sha256": "373D59435815B1BE0E318A61F688CB7A222C3BB3A2F771EEB692FAFA2223D2F7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-runway-environment.log",
+      "runtime_log_sha256": "7CA57524786E8CFD01C1677D865F4D4CFEEAD58881BF0B26C6D80F7ECADB11E0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.5,
+        67.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-low-angle-aircraft.png",
+      "image_sha256": "F640DE0234BD8B3FF284DDDB525F396E1AEC46F84A7FDD6247996F9C2B57224E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "A6B7601452D4B0000FDB2C8240CB22C3DE98D45B19BFCCFD9F8ECBC001BD5956",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        69.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-gse-focused.png",
+      "image_sha256": "C779CCA9A623C31BD96C08482318704A275E7DDED4DA7064782EB0A2AB35D100",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-gse-focused.log",
+      "runtime_log_sha256": "E66BE8F5B2904E2163E7D0A3DB74059E47710A3FDFEEFB2C93D7A75012C0F276",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "D6BE271AE57256371103625864ABE37570E397C7E9078BC47D851BF0E279FF37",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "F80C87FF74796E78BF0B69F9F21B41EA2C614DDE5CCC7E4913A92EBFC472F214",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "99837E63935A9B9A3AB94101CC566C49F876238C67056940F6772425344862E6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "F82431D845692786947EFFCBA5655E72CF5B7C3D2366F52037A73F7344C646D2",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-cinematic-hero.png",
+      "image_sha256": "CC2B673D09B0B8C3E6168805064912DE3E154FC228BE28305DE8A1FEB51F7380",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "EE9AE912937A389475744B19C683644091F76AB6DC84A9E62265665B1DBC7E7A",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        70.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-debug-mode-proof.png",
+      "image_sha256": "9578337BC65834599F881C9B7F44D03C4D8E42B7F85495603AA5D54C02D8E99F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "09D9B8FE04FC2637A010AAFCF066E96D22F9A1F66CECC524FDD6EFEB96B2CCDF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.1,
+        62.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+      "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-presentation-mode-proof.png",
+      "image_sha256": "EF6E8450762AFF0C27AA1C73B45515254E9E75AF90970A8CF69FF17B70169122",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "21D5D8A1B31F1EED5848ACB3CFF2126C5D9F86CC898C6FCE5CC96F4961123858",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.8,
+        64.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "58c0294581d23d515a67d3fe4c4845521f6d7f13",
+    "image": "evidence/goal53/after/goal53-original-parked-cars-20261119-warmed30-airport-overview.png",
+    "image_sha256": "8F5CEB97A93228079C4BBA1CF57C4D49A8CC89590296F39ADE704D1B800A7C58",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-original-parked-cars-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "AD967EBBD6768E3B765F07D30866FF0012854B015564A10E8E3CEC7FDFFA9423",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      70.4,
+      68.0,
+      68.1,
+      68.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

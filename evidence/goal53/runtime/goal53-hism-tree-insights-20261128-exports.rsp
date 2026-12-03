@@ -1,0 +1,4 @@
+TimingInsights.ExportThreads "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/evidence/goal53/runtime/goal53-hism-tree-insights-20261128-threads.csv"
+TimingInsights.ExportTimers "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/evidence/goal53/runtime/goal53-hism-tree-insights-20261128-timers.csv"
+TimingInsights.ExportTimerStatistics "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/evidence/goal53/runtime/goal53-hism-tree-insights-20261128-cpu-warm-stats.csv" -startTime=15 -endTime=34 -sortBy=TotalInclusiveTime -maxTimerCount=300
+TimingInsights.ExportTimerStatistics "C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/evidence/goal53/runtime/goal53-hism-tree-insights-20261128-gpu-warm-stats.csv" -threads="GPU*" -startTime=15 -endTime=34 -sortBy=TotalInclusiveTime -maxTimerCount=300

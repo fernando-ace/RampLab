@@ -1,0 +1,23 @@
+15:04:53 | INFO: Data are loaded, start creating Blender stuff
+15:04:53 | INFO: Blender create Mesh node airport-terminal_body
+15:04:53 | INFO: Blender create Mesh node airport-terminal_details
+15:04:53 | INFO: Blender create Mesh node airport-terminal_facade
+15:04:53 | INFO: glTF import finished in 0.05s
+00:08.485  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\asset-research-review\grab3d-airport-terminal-review.png'
+GRAB3D_TERMINAL_REVIEW {
+  "source": "https://grab3d.com/models/buildings/airport-terminal/",
+  "license": "CC0 1.0",
+  "dimensions_m": [
+    39.9,
+    33.179,
+    27.2
+  ],
+  "triangles": 11268,
+  "mesh_objects": 3,
+  "material_count": 13,
+  "sha256": "56F6CC1B1500A4FA8F4ADECD78DBA81B6A9C2B245AA958267726E2BC5EDDB025"
+}
+
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

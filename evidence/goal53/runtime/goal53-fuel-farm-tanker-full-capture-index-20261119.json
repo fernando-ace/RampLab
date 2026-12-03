@@ -1,0 +1,317 @@
+{
+  "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fuel-farm-tanker-package-20261118/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-farm-tanker-package-20261118/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366540288,
+      "sha256": "81FC83813DAF80DB6A880D11E7637A32BDA780C21B79B58561561EAD438E48E7"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-farm-tanker-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "BB7B0CD46BD88CB2D4F40D14A9AFDBB94080D8E79838DDABEE526D429A096839"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-farm-tanker-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "F912A3A5558F49766CE87253AE626A313A86C959C1336451AE0779883EF01A2E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fuel-farm-tanker-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "12D06C8BA1575B67697888F027D5500613CB71F7937E4555EE119E03070721AC"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fuel-farm-tanker-package-20261118.log",
+    "sha256": "F9895C28F134A473B2FA2FD959E2914801889C8A774901E7950D8830B58C29AF"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 40.0,
+    "reference_fps_max": 62.9,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      48.3,
+      47.6,
+      48.5,
+      48.3
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-airport-overview.png",
+      "image_sha256": "4D6BF63C5CB4D5FC128323D6F24EDC4808095B304F27947FA90926A7D5E35D45",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-airport-overview.log",
+      "runtime_log_sha256": "EFB976928BC2C5A46EC16DA3052B66AD598DC6104517D5076EF17132FACA790D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        52.3,
+        56.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-apron-operation.png",
+      "image_sha256": "BC1D19C62DC790424CFC9B76CB0AA29A3C5F1FF2EE2FA9A5DDA68CB40A324D85",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-apron-operation.log",
+      "runtime_log_sha256": "3E26DAAEBC14667FFE937F495C3D221F0C839170A276F6A4B3BC90BA4395A0F1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        56.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-active-aircraft-service.png",
+      "image_sha256": "07B1CFBC66145665F06772F57F3A9DD86006DACAD11AA537CF17681408EECDC2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "6EE985A81CB0D1651AEE4730F3626D69B5340FF3DB35FE668DED725CB0FF4AF1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        59.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-taxi-operation.png",
+      "image_sha256": "7BADCB9E840CABA136D023B12720D70B41336BE3F1EAE78ECC9F2D316F1566F2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-taxi-operation.log",
+      "runtime_log_sha256": "D614BDCCB09CBC054463A6D3E0B79E496D19F501D0BE5ADDC46FAAE9288DCD89",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.1,
+        62.6,
+        62.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-runway-environment.png",
+      "image_sha256": "17E05BDAF3A0397B7E2E0C6F119F91DA7DC0FCC97DCB2A4A1506A00829198EB2",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-runway-environment.log",
+      "runtime_log_sha256": "70BA9C4066730BA45A7DC8BFF644795BDE83C8E0EB7F35182F48F21D1896A065",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.1,
+        60.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-low-angle-aircraft.png",
+      "image_sha256": "8F257E37ADD984365F33A144B6E7B5CAC441670C1688A7BE6A211136DFB195B9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "5C7FDA15278852A38B5A165B73F75A464834464D1FDF2FD177C5D23185874BB7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-gse-focused.png",
+      "image_sha256": "4FAF270B955B614C6CA6B6A2E8BBD931F670B94559B0E547F175B19D1C5824DD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-gse-focused.log",
+      "runtime_log_sha256": "BE04F367B3A37D7D10972C5C3D29655B0F81900B797EB8D6976000AAAE344DC0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "86E9507DED5D22AF29C832D5E5250B2C9279E9954255EBBF24D97EF67E0ACADF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "5EC56BDE1B71DB36B5EA8C065555BDFA7F0A12FD042EC95A031A972532B8D3D6",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "5A43A3DB92039CD8BCE3585CD35FE895475F81C03871CA719640C71801EEFB69",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "E1D226A3FEC2EDE253EA4CE031004A343E63ED0D249D498BB34BA26217AF1BD2",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-cinematic-hero.png",
+      "image_sha256": "8A29EEA265C3D4B06396917AC7799F38E21692AED843C2BFCC82D619F0DB30FB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "86B1D558EE824D51BC2FAA80C3A55B978A837DFDED46664FD9AC36E93CE40055",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-debug-mode-proof.png",
+      "image_sha256": "4EA0F5911FA66ECAFDF1AF38B53A497DC3318F046C25A6A2F9C3ED47F75514EE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "ADC0A9496E209C7A1F16079DFAAAB391E10AFE9E2B25C62C2FD62BC0D29582DB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+      "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-presentation-mode-proof.png",
+      "image_sha256": "B5484580A760304732085216849BA467C43D69179D52FF5BFB68FE52120CAF9B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "E35292E0060ED4E1C32DFA72280573A6E34F7AB0723F8ADC8C5D8FD11D0A1080",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "7639a8c754a77d81ccd46a736ec72e7aec7fe542",
+    "image": "evidence/goal53/after/goal53-fuel-farm-tanker-20261119-warmed30-airport-overview.png",
+    "image_sha256": "1806E42D7F601648709E692A844438650F1B5318E53DBB005CF33C3B7184AEB5",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-fuel-farm-tanker-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "06766F6DAAF67CA6F0C55BDB2C1948C6BB2CECC0AE217C27E3B2AEA39804F0A8",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      48.3,
+      47.6,
+      48.5,
+      48.3
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

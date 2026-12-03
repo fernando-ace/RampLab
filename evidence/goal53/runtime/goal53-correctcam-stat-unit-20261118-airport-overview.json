@@ -1,0 +1,26 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-moving-trailer-variants-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_source_commit": "18f4db39864df938ecef4c26e6241298772a709e",
+  "capture_harness_source_commit": "d6f3ca806cecce3d6170a59d799334a75c376350",
+  "camera": "Airport Overview",
+  "image": "evidence/goal53/after/goal53-correctcam-stat-unit-20261118-airport-overview.png",
+  "image_sha256": "A1282C872E8CD86797FA05A81D27FD20CA68923F8AB972EF6D5B169739D0A3DC",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-correctcam-stat-unit-20261118-airport-overview.log",
+  "runtime_log_sha256": "6A60BBA6B487CCFE2E1CD481F366571BAC111AC0F0D294212CFD555B1C27AF1B",
+  "live_simulator_state": "simulation_seconds=96",
+  "playback_speed": 10,
+  "stat_command": "stat unit",
+  "stat_overlay_visible": false,
+  "fps_samples": [
+    42.9,
+    35.4
+  ],
+  "sampled_frames_over_500ms": [
+    0,
+    0
+  ],
+  "capture_scope": "Supplementary clean-process startup performance spotcheck; not the warmed-view or full-suite acceptance result."
+}

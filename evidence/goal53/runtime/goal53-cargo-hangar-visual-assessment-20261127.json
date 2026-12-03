@@ -1,0 +1,31 @@
+{
+  "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+  "working_tree_build": true,
+  "package": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-cargo-hangar-full-capture-index-20261127.json",
+  "visual_review": {
+    "campus_composition": "PASS as a limited subgate: the new cargo hall is visible between the FBO and existing hangars in the unchanged Airport Overview",
+    "airport_overview": "FAIL: the wide apron remains pavement-dominated with sparse static activity",
+    "production_gse": "FAIL: the fixed Equipment Yard capture still shows stylized equipment",
+    "aircraft_and_three_view_portfolio": "FAIL: the packaged Cinematic aircraft and surrounding campus do not meet the original presentation bar",
+    "apron_grid": "PASS as a fixed-view subgate from the prior Fourier material build; the current run retains that material",
+    "overall_goal53": "FAIL; original visual acceptance criteria remain unchanged"
+  },
+  "performance": {
+    "reference_views": 12,
+    "reference_fps_range": [46.3, 66.5],
+    "warmed_overview_fps_samples": [50.2, 46.5, 45.8, 46.4],
+    "fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": "unchanged",
+    "airport_geometry": "synthetic visual-only asset added; simulator-authored design and KAUO geometry unchanged",
+    "fixed_cameras_and_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}

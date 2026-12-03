@@ -1,0 +1,54 @@
+{
+  "milestone": "original FBO standing-seam roof and photovoltaic dressing",
+  "date": "2026-11-20",
+  "source": {
+    "generator": "tools/goal53/generate_original_terminal.py",
+    "asset": "tools/goal53/assets/original-structures/SM_RampLabFboTerminal.fbx",
+    "fbx_sha256": "64e0031d0f9bf429897b74c6465243ec33115cdfe736ff3746801fb4bd9d29da",
+    "lod_fbx": "tools/goal53/assets/original-structures/lods/SM_RampLabFboTerminal.fbx",
+    "lod_fbx_sha256": "340b2de25ed427090ee13ae1aa5cf3936f65fa746562587fc058bfd597bb7575",
+    "asset_provenance": "tools/goal53/assets/original-structures/terminal-provenance.json",
+    "license": "Original RampLab geometry and material definitions; no third-party geometry, images, texture pixels, brands, or copied drawings.",
+    "geometry": {
+      "standing_seams": "One efficient folded-profile mesh; 130 raised seams across the main roof field",
+      "photovoltaics": "Two low-profile arrays, 6 x 4 modules each, with original glass, aluminium frames, and cell separators",
+      "lod_polygons": [37465, 24514, 12123],
+      "unreal_lods": 3,
+      "unreal_material_slots": 14
+    },
+    "reproducibility_note": "Repeated Blender runs preserve the same LOD polygon and vertex counts, but FBX serialized hashes vary due exporter metadata/IDs; every final file hash is recorded in terminal-provenance.json and verified against Unreal import readback."
+  },
+  "runtime": {
+    "import_log": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-import-20261120.log",
+    "package": "artifacts/goal53/terminal-roof-detail-final-20261120/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-package-20261120.log",
+    "capture_index": "evidence/goal53/runtime/goal53-terminal-roof-detail-final-full-capture-index-20261120.json",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "simulation_state_in_all_views": true,
+    "reference_fps": [48.2, 57.2],
+    "warmed_overview_fps": [57.2, 61.0],
+    "frames_over_500ms": 0,
+    "performance_gate": "PASS"
+  },
+  "visual_assessment": {
+    "baseline_overview": "evidence/goal53/after/goal53-original-apron-pbr-repeat-20261120-airport-overview.png",
+    "packaged_overview": "evidence/goal53/after/goal53-terminal-roof-detail-final-20261120-airport-overview.png",
+    "packaged_cinematic": "evidence/goal53/after/goal53-terminal-roof-detail-final-20261120-cinematic-hero.png",
+    "fbo_roof_detail_subgate": "PASS; two photovoltaic fields are visible in the fixed Overview and standing seams are visible on the packaged Cinematic view",
+    "airport_wide_composition_gate": "FAIL; overall scene still has large unoccupied ground/apron regions and sparse building context",
+    "production_gse_gate": "FAIL; direct packaged Equipment Yard view still reads as stylized equipment",
+    "three_view_portfolio_gate": "FAIL"
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": true,
+    "airport_geometry_and_fixed_cameras": true,
+    "reference_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium_enabled_package": true,
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  }
+}

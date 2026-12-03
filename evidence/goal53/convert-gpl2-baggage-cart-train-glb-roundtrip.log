@@ -1,0 +1,67 @@
+Imported bagagge: vertices=194 triangles=336 texture=baggage_trailer_bags.png
+Imported bagagge remorque: vertices=790 triangles=1312 texture=baggage_trailer.png
+Imported bagagge remorque.001: vertices=790 triangles=1312 texture=baggage_trailer.png
+Imported bagagge remorque.002: vertices=790 triangles=1312 texture=baggage_trailer.png
+Imported bagagge remorque.003: vertices=790 triangles=1312 texture=baggage_trailer.png
+Imported bagagge remorque.004: vertices=790 triangles=1312 texture=baggage_trailer.png
+Imported bagagge remorque.005: vertices=734 triangles=1244 texture=baggage_trailer.png
+Imported bagagge remorque.006: vertices=184 triangles=224 texture=container_trailer.png
+Imported bagagge.001: vertices=194 triangles=336 texture=baggage_trailer_bags.png
+Imported bagagge.002: vertices=194 triangles=336 texture=baggage_trailer_bags.png
+Imported bagagge.003: vertices=194 triangles=336 texture=baggage_trailer_bags.png
+Imported bagagge.004: vertices=194 triangles=336 texture=baggage_trailer_bags.png
+Imported bagagge.005: vertices=16 triangles=28 texture=container_AKH.png
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+10:30:54 | INFO: Starting glTF 2.0 export
+10:30:54 | INFO: Extracting primitive: bagagge
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.001
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.002
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.003
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.004
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.005
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge remorque.006
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge.001
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge.002
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge.003
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge.004
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Extracting primitive: bagagge.005
+10:30:54 | INFO: Primitives created: 1
+10:30:54 | INFO: Finished glTF 2.0 export in 0.199690580368042 s
+
+10:30:55 | INFO: Data are loaded, start creating Blender stuff
+10:30:55 | INFO: Blender create Mesh node bagagge
+10:30:55 | INFO: Blender create Mesh node bagagge remorque
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.001
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.002
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.003
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.004
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.005
+10:30:55 | INFO: Blender create Mesh node bagagge remorque.006
+10:30:55 | INFO: Blender create Mesh node bagagge.001
+10:30:55 | INFO: Blender create Mesh node bagagge.002
+10:30:55 | INFO: Blender create Mesh node bagagge.003
+10:30:55 | INFO: Blender create Mesh node bagagge.004
+10:30:55 | INFO: Blender create Mesh node bagagge.005
+10:30:55 | INFO: glTF import finished in 0.07s
+CENTER_GROUND_ORIGIN center=(-2.383325,29.863810,-5.477490)
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\flightgear-gpl2-baggage-cart-train.fbx'
+export finished in 0.0483 sec.
+FBX=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\Intermediate\goal53-static-fbx\flightgear-gpl2-baggage-cart-train.fbx triangles=9736
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

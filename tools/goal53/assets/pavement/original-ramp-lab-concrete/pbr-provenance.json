@@ -1,0 +1,31 @@
+{
+  "asset_set": "original RampLab apron concrete PBR",
+  "generator": "tools/goal53/generate_apron_pbr_maps.py",
+  "seed": 53017,
+  "maps": [
+    {
+      "path": "tools/goal53/assets/pavement/original-ramp-lab-concrete/normal.png",
+      "bytes": 2119580,
+      "sha256": "0A5DF80C397FBC29C60FABC9C4A9B62FABE853017E1BF233E910A89334DBBFC0",
+      "license": "Original RampLab project-owned procedural texture; no third-party source pixels.",
+      "method": "Seamless tangent-style normal derived from multi-scale periodic concrete-height noise; restrained aggregate relief.",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "tileable": true
+    },
+    {
+      "path": "tools/goal53/assets/pavement/original-ramp-lab-concrete/roughness.png",
+      "bytes": 325019,
+      "sha256": "1BE6810067E47CB7890601ED533D2E5F5340169F09D1C19E93B6233B09FAA729",
+      "license": "Original RampLab project-owned procedural texture; no third-party source pixels.",
+      "method": "Seamless multi-scale periodic roughness variation around matte cast concrete.",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "tileable": true
+    }
+  ]
+}

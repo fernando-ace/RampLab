@@ -1,0 +1,11 @@
+{
+  "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure",
+  "configuration": "Release",
+  "result": "PASS",
+  "passed": 232,
+  "failed": 0,
+  "elapsed_seconds": 254.54,
+  "captured_at_local_date": "2026-11-27",
+  "related_package": "goal53-cc0-aircraft-variants-20261127",
+  "note": "The CTest process completed with 232/232 passing. The result summary is recorded here; the multi-minute console stream was not redirected to a raw log."
+}

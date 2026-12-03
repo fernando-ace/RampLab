@@ -1,0 +1,89 @@
+{
+  "source_commit": "ca237b8",
+  "working_tree_build_note": "Viewer uses the Poly Haven CC0 Sparse Grass PBR maps through terrain material V4. Pre-existing local camera/config state was present at build time. Simulator and scenario sources are unchanged.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-sparse-grass-pbr-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "content_package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-sparse-grass-pbr-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366523904,
+      "sha256": "3BB028B550B6DB1416DBA8E761A32E486F1AA4FBD2AD04E57774DC357FA537EA"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-sparse-grass-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "064334F804C03D241A670194B3A898D2F76EA0B2EDD1956EE62266FCD178B262"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-sparse-grass-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 181663040,
+      "sha256": "870E3AE5DEE51BD99D74F5E606664C696F9042426B077A2C2948C4ED1DBC51E0"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-sparse-grass-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 175378,
+      "sha256": "815EE1E4A8D555F7769284E76EB508D4B67F68B0EC6B4556CDEE881FEAC5AC27"
+    }
+  ],
+  "build_log": "evidence/goal53/runtime/goal53-sparse-grass-pbr-package.log",
+  "material": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV4",
+  "source_asset": "tools/goal53/assets/pavement/sparse_grass/provenance.json",
+  "summary": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_sample_count": 3,
+    "fps_min": 46.3,
+    "fps_max": 49.4,
+    "all_spotcheck_samples_at_least_45_fps": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "airport_wide_visual_gate_passed": false,
+    "full_12_view_gate_replaced": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": "Earthy texture variation improves the grass surface, but the airport overview remains sparse and pavement breaks remain obvious.",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ca237b8",
+      "image": "evidence/goal53/after/goal53-sparse-grass-pbr-airport-overview.png",
+      "image_sha256": "12C6382AF97780BE78BBF83D7839AFC7379A641A6225D3C65087F00532B4EE3D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-sparse-grass-pbr-airport-overview.log",
+      "runtime_log_sha256": "B5D31D66071B46B6495E57712D51F3070B832C7AC80A3A396D531279D0067A72",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.3,
+        48.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ca237b8",
+      "image": "evidence/goal53/after/goal53-sparse-grass-pbr-apron-operation.png",
+      "image_sha256": "C2805EEF6526F7798837BA9C1C4888C63209E5CB5079E8E2A664C0F8D0450CCE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-sparse-grass-pbr-apron-operation.log",
+      "runtime_log_sha256": "A26C200E2AD1A79F9C5360C7E3471467CB69B6C5630A404BED37CEF826201BBC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "source_commit": "f6c9a6c45f9866d2185d0cc91135ab5a8f721fd5",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-apron-macro-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "capture": {
+    "id": "mature-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 20.0,
+    "source_commit": "f6c9a6c45f9866d2185d0cc91135ab5a8f721fd5",
+    "image": "evidence/goal53/after/goal53-apron-macro-mature-mature-airport-overview.png",
+    "image_sha256": "E7786E912F2F6C781D1AF5D671548AF62D25AE4368551035F0D9945D3E8EE8A8",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-apron-macro-mature-mature-airport-overview.log",
+    "runtime_log_sha256": "C2A54C15EB77CCF6A0131950BD2CEB20928352F8B7FBB63D2F28F99BE8E9501B",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      48.2,
+      46.8,
+      47.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0
+    ]
+  },
+  "simulator_state": "simulation_seconds=510 aircraft=[AX101:4@G1,AR401:1@G4,AR502:1@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+  "summary": {
+    "resolution_1920x1200": true,
+    "live_state_captured": true,
+    "fps_min": 46.8,
+    "fps_max": 48.2,
+    "all_samples_at_least_45_fps": true,
+    "all_sampled_frames_over_500ms_zero": true
+  },
+  "scope": "Supplementary mature-state view; does not replace or rewrite the required 12-view suite."
+}

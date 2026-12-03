@@ -1,0 +1,44 @@
+{
+  "source_commit": "5ae775e0f541efb0081ef37c855041ef6df56ea6",
+  "candidate": "service-class-to-GSE viewer adapter",
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-gse-role-mapping-20261128/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-gse-role-mapping-full-capture-index-20261128.json",
+  "builds": {
+    "editor": {"result": "Succeeded", "log": "evidence/goal53/runtime/goal53-gse-role-mapping-editor-build-20261128.log"},
+    "game_package": {"result": "BUILD SUCCESSFUL", "log": "evidence/goal53/runtime/goal53-gse-role-mapping-package-20261128.log"}
+  },
+  "runtime_suite": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.5,
+    "reference_fps_max": 53.8,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [48.8, 50.6, 51.9, 52.6],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "airport_overview_density": "FAIL: apron and turf dominate; most stands have no visible airport activity.",
+    "equipment_yard": "FAIL: baggage equipment is recognizable but still stylized and below the original production-quality gate.",
+    "aircraft_and_service": "FAIL: modelled aircraft and valid live fueling phase are visible, but the wide composition and service-equipment presentation remain below the portfolio gate.",
+    "pushback_asset_adapter": "COMPILED_AND_PACKAGED_NOT_EXERCISED: the packaged baseline has only fueling and baggage vehicles; no ServiceType::Pushback actor is present to capture.",
+    "overall_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_or_scenario_sources_changed": false,
+    "latest_release_ctest": "232/232 in evidence/goal53/runtime/goal53-field-albedo-ctest-20261128.log; not rerun for this Unreal-only adapter change"
+  },
+  "authority_and_constraints": {
+    "snapshot_position_and_heading_authoritative": true,
+    "viewer_added_operational_movement": false,
+    "original_cameras_and_thresholds_changed": false,
+    "cesium_enabled": true,
+    "human_asset_action_required": false
+  },
+  "overall_goal53": "INCOMPLETE: airport-wide composition, production GSE/aircraft and portfolio visual gates remain open."
+}

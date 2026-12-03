@@ -1,0 +1,88 @@
+{
+  "publisher": "3DAssets.dev",
+  "source_pack": "Aircraft Fleet and Airfield",
+  "source_pack_url": "https://3dassets.dev/packs/aircraft-fleet-and-airfield",
+  "license": {
+    "name": "CC0 1.0 Universal",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "publisher_attribution_required": false
+  },
+  "publisher_ai_disclosure": {
+    "ai_generated": true,
+    "ai_model": "Claude Opus 5",
+    "note": "Publisher disclosure retained as provenance; it is not treated as a quality guarantee."
+  },
+  "acquisition": "tools/goal53/assets/cc0-aircraft-visual-variants/download_assets.py",
+  "conversion": {
+    "script": "tools/goal53/convert_cc0_aircraft_visual_variants_to_fbx.py",
+    "blender": "5.2.3 LTS",
+    "operation": "Join rigid meshes into one static mesh, preserve source color-material slots, generate decimated LOD1/LOD2 at 0.35/0.12 triangle ratios, export FBX for Unreal static-mesh import.",
+    "skeletal_hierarchy_or_animation_imported": false
+  },
+  "assets": [
+    {
+      "title": "Twin Turboprop Commuter",
+      "source_url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3",
+      "direct_download_url": "https://cdn.3dassets.dev/assets/32585/v1/model.glb",
+      "filename": "twin-turboprop-commuter.glb",
+      "source_bytes": 1643624,
+      "source_sha256": "065E4DAA34514EE75733210AF3EC2D76EE37D96862FA0FC4477A91463A958B5C",
+      "publisher_mesh_count": 27,
+      "publisher_material_slots": 11,
+      "publisher_textures": 0,
+      "publisher_triangles": 46346,
+      "publisher_size_m_xyz_y_up": [19.961, 4.431, 16.865],
+      "blender_size_m_xyz_z_up": [19.961, 16.865, 4.431],
+      "project_mesh": "SM_CC0TwinTurbopropCommuter",
+      "fbx_intermediate": "Intermediate/goal53-static-fbx/TwinTurbopropCommuter.fbx",
+      "fbx_bytes": 3683900,
+      "fbx_sha256": "1587DAA4AA848A7F2903F9971EF793E282B1EFCCA48EA3992B9BB897F1FFBED9",
+      "lod_triangles": [46346, 16221, 5561],
+      "review_preview": "evidence/goal53/candidates/cc0-twin-turboprop-commuter-preview.png"
+    },
+    {
+      "title": "Regional Jet Airliner",
+      "source_url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-regional-jet-cbdafd5d",
+      "direct_download_url": "https://cdn.3dassets.dev/assets/32588/v1/model.glb",
+      "filename": "regional-jet-airliner.glb",
+      "source_bytes": 2792872,
+      "source_sha256": "B019187247DA4576ED516355025DBB4F385976662A3EF0EB2024D117DE7A6B90",
+      "publisher_mesh_count": 30,
+      "publisher_material_slots": 10,
+      "publisher_textures": 0,
+      "publisher_triangles": 66904,
+      "publisher_size_m_xyz_y_up": [26.361, 8.319, 33.26],
+      "blender_size_m_xyz_z_up": [26.361, 33.26, 8.319],
+      "project_mesh": "SM_CC0RegionalJetAirliner",
+      "fbx_intermediate": "Intermediate/goal53-static-fbx/RegionalJetAirliner.fbx",
+      "fbx_bytes": 5057180,
+      "fbx_sha256": "665C2822871982B0F41FBC706385DA3B47CCF57F042177F80F7FC2600BA245F8",
+      "lod_triangles": [66904, 23416, 8028],
+      "review_preview": "evidence/goal53/candidates/cc0-regional-jet-airliner-preview.png"
+    },
+    {
+      "title": "Midsize Business Jet",
+      "source_url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-midsize-business-jet-eb74e396",
+      "direct_download_url": "https://cdn.3dassets.dev/assets/32590/v1/model.glb",
+      "filename": "midsize-business-jet.glb",
+      "source_bytes": 2026868,
+      "source_sha256": "C597F4642C0255FAEC15183F70AC0AF995E68066E8CEAA88FAA631B042968ABE",
+      "publisher_mesh_count": 31,
+      "publisher_material_slots": 11,
+      "publisher_textures": 0,
+      "publisher_triangles": 52392,
+      "publisher_size_m_xyz_y_up": [19.561, 5.952, 21.699],
+      "blender_size_m_xyz_z_up": [19.561, 21.699, 5.952],
+      "project_mesh": "SM_CC0MidsizeBusinessJet",
+      "fbx_intermediate": "Intermediate/goal53-static-fbx/MidsizeBusinessJet.fbx",
+      "fbx_bytes": 4078604,
+      "fbx_sha256": "87F315667AA6B4CDC0A5787E5176CBDF421820D06092A8DA8D41CE8FBBE316F6",
+      "lod_triangles": [52392, 18337, 6287],
+      "review_preview": "evidence/goal53/candidates/cc0-midsize-business-jet-preview.png"
+    }
+  ],
+  "presentation_mapping": {
+    "policy": "For the synthetic Demo Airport only, cycle the static display mesh by stable simulator entity ID. This assignment does not become a simulator aircraft-type field and does not affect operations.",
+    "kauo_behavior_changed": false
+  }
+}

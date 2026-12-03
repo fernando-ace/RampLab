@@ -1,0 +1,69 @@
+{
+  "reviewed_at": "2026-11-19",
+  "review_method": "Direct inspection of PNGs captured from the scoped packaged Win64 Development runtime; not Blender renders or editor screenshots.",
+  "capture_index": "evidence/goal53/runtime/goal53-gse-tractor-variants-scoped-full-capture-index-20261119.json",
+  "visual_gates": {
+    "airport_wide_quality": {
+      "result": "FAIL",
+      "reason": "Overview remains dominated by unoccupied apron and terrain; airport infrastructure occupies a small portion of the frame."
+    },
+    "production_quality_gse": {
+      "result": "FAIL",
+      "reason": "Equipment Yard is still sparse and the GSE reads as stylized at the unchanged reference camera. New tractor paints reduce identical parked finishes but do not change this."
+    },
+    "three_portfolio_quality_views": {
+      "result": "FAIL",
+      "reason": "Fewer than three captured views meet the original portfolio quality bar."
+    }
+  },
+  "runtime_gates": {
+    "reference_views": "12/12, 1920x1200, live simulator state",
+    "reference_fps": {
+      "minimum": 60.1,
+      "maximum": 71.9,
+      "threshold": 45.0,
+      "result": "PASS"
+    },
+    "warmed_overview_fps": {
+      "minimum": 68.0,
+      "maximum": 68.4,
+      "threshold": 45.0,
+      "result": "PASS"
+    },
+    "sampled_frames_over_500ms_zero": true,
+    "simulator_ctest": {
+      "passed": 232,
+      "total": 232,
+      "seconds": 91.92
+    },
+    "zero_spend": true,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "reviewed_images": [
+    {
+      "view": "airport-overview",
+      "path": "evidence/goal53/after/goal53-gse-tractor-variants-scoped-20261119-airport-overview.png",
+      "sha256": "DCB6E5F74BB01A086B16F21C68F96549AD38144ED2AF0D4252753D1E80F72E9C"
+    },
+    {
+      "view": "apron-operation",
+      "path": "evidence/goal53/after/goal53-gse-tractor-variants-scoped-20261119-apron-operation.png",
+      "sha256": "D0AF363CC5091068994013EDF116C7BEE774B44B57E1B824DDCC8AA3B75DEDD8"
+    },
+    {
+      "view": "gse-focused",
+      "path": "evidence/goal53/after/goal53-gse-tractor-variants-scoped-20261119-gse-focused.png",
+      "sha256": "E3187BB8CF00137775A4F62C180E29A1C1CBCA74D31EBBE7CE01E1E7BC3648F5"
+    },
+    {
+      "view": "cinematic-hero",
+      "path": "evidence/goal53/after/goal53-gse-tractor-variants-scoped-20261119-cinematic-hero.png",
+      "sha256": "AE287AD1C0813BC2FE5375D2C3C0E9D6B26F51E41F2D23A57B4FA560AF8D925A"
+    },
+    {
+      "view": "active-aircraft-service",
+      "path": "evidence/goal53/after/goal53-gse-tractor-variants-scoped-20261119-active-aircraft-service.png",
+      "sha256": "0D1A28349A89D7F1609E44D5BA3AB5E95BDEAF53D9779A03FC952D08139971BA"
+    }
+  ]
+}

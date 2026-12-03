@@ -1,0 +1,24 @@
+{
+  "status": "APRON_CONTRAST_IMPROVED_SPOTCHECK_ONLY_GOAL53_GATES_FAIL",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-pbr-contrast-capture-index.json",
+  "summary": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "fps_sample_count": 3,
+    "fps_min": 43.7,
+    "fps_max": 48.7,
+    "all_samples_at_least_45_fps": false,
+    "all_sampled_frames_over_500ms_zero": true
+  },
+  "visual_review": {
+    "apron_grid": "The inspected synthetic apron shows continuous concrete without the earlier prominent square grid.",
+    "pavement_material": "Raising the CC0 albedo blend to 55% adds visible fine aggregate texture; broad-scale wear and patch variation remain limited.",
+    "airport_composition": "FAIL; the packaged overview still has broad empty areas and sparse airport infrastructure.",
+    "portfolio_quality": "FAIL; this two-view spotcheck does not satisfy the three-view portfolio gate.",
+    "human_asset_action_required": false
+  },
+  "simulator_authority": "Viewer-side apron material parameter only; simulator geometry, identity, routing, movement, and scenario sources are unchanged.",
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_for_unreal": "Available locally, version 2.29.1, Apache-2.0"
+}

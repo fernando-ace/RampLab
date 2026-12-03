@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "goal": "RampLab Goal 53 asset-first production visual overhaul",
+  "status": "INCOMPLETE_VISUAL_GATE",
+  "branch": "goal53-asset-first-production-visuals",
+  "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
+  "head_at_gate": "0b4c693c2dda15093586972abbbc0486d1cd644f",
+  "latest_packaged_evaluation_commit": "Baseline-camera CC0 grove-density package built from working tree source commit d3bef36010a8381efd2b3ab51fb77bad0cffb7dd; 12 original 1920x1200 packaged views measured 49.9-61.9 reference FPS and 53.3-55.2 warmed Overview FPS, zero frames over 500 ms; Editor/Game build succeeded and Release CTest passed 232/232. The earlier direct-camera trial is diagnostic only. Overview tree groves are clearer, while apron, aircraft and production GSE gates remain failed. See evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json.",
+  "latest_asset_search": "evidence/goal53/public-asset-search-followup-baggage-tug-2026-11-17.json",
+  "asset_search_update": {
+    "source_review": "evidence/goal53/public-asset-search-2026-11-09-round2.json",
+    "source_license": "CC-BY-4.0",
+    "assets_acquired": [
+      "Polyfork control tower",
+      "Polyfork windsock",
+      "Polyfork runway guard light",
+      "Polyfork ground power unit"
+    ],
+    "imported": [
+      "Polyfork control tower",
+      "Polyfork windsock"
+    ],
+    "disposition": "CC-BY airport props and CC0 terminal/hangar/vehicle/material assets were acquired, evaluated and partially integrated. New Polyfork tower/windsock imports and 1280x800 packaged captures did not meet the original visual gate. Additional direct-access candidates were noncommercial, low-poly/stylized, authentication-gated, or marketplace/terms-gated. Full search and reason for the minimum asset handoff are in public-asset-search-2026-11-09-round2.json."
+  },
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false,
+  "asset_gate": {
+    "inventory_complete_before_scene_changes": true,
+    "sufficient_production_assets_in_project": false,
+    "disposition": "INCOMPLETE_VISUAL_GATE",
+    "reason": "The latest baseline-camera Cesium-enabled package captures all 12 original 1920x1200 views with live state and passes unchanged performance: 49.9-61.9 reference FPS; 53.3-55.2 warmed Overview FPS; zero frames over 500 ms. The guarded package restored the local camera source hash byte-for-byte. Denser static CC0 campus groves improve overview readability; apron, aircraft and GSE visuals still fail the original bar. No human asset action is currently required.",
+    "no_scene_code_changed": false,
+    "downloaded_cc0_sources": [
+      "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
+      "tools/goal53/assets/innerscene-airport-terminal.glb",
+      "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner-static.fbx",
+      "tools/goal53/assets/aircraft-hangar-innerscene-cc0.glb",
+      "tools/goal53/assets/environment/modular_chainlink_fence/",
+      "tools/goal53/assets/environment/concrete_road_barrier/",
+      "tools/goal53/assets/environment/industrial_storage_cart/",
+      "tools/goal53/assets/pavement/asphalt_02/",
+      "tools/goal53/assets/pavement/concrete_floor_01/",
+      "tools/goal53/assets/innerscene-airport-terminal.glb",
+      "tools/goal53/assets/3dassets-airfield/",
+      "tools/goal53/assets/baggage-gse-cc0/",
+      "tools/goal53/assets/environment/modular_chainlink_fence/"
+    ],
+    "no_external_asset_downloaded_or_licensed": false,
+    "no_marketplace_purchase_or_license_acceptance": true,
+    "latest_runtime_captures": "evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json",
+    "human_action_required": false,
+    "minimum_human_action": null,
+    "simulator_authority_preserved": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "lod_import_verified": true,
+    "aircraft_livery_variants": {
+      "source_license": "CC BY 4.0",
+      "source_attribution": "A320_nologo by amvlab, CC BY 4.0; changes made",
+      "generator": "tools/goal53/generate_aircraft_livery_variants.py",
+      "import_script": "tools/goal53/import_aircraft_livery_variants.py",
+      "provenance": "tools/goal53/assets/amvlab-aircraft-models/liveries/provenance.json",
+      "runtime_selection": "Stable simulator aircraft ID selects azure, amber, or forest paint; no type, movement, or operational state is inferred",
+      "evaluation": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json",
+      "visual_gate": "FAIL"
+    },
+    "airport_grove_inset": {
+      "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+      "asset": "Existing project-owned broadleaf mesh; no new license",
+      "placement": "Four decorative grove centers moved inward; simulator surface and support-area filters unchanged",
+      "instance_budget": 450,
+      "runtime_evaluation": "evidence/goal53/runtime/goal53-grove-inset-evaluation.json",
+      "capture_index": "evidence/goal53/runtime/goal53-grove-inset-full-capture-index.json",
+      "visual_gate": "INCOMPLETE; overview context improved, overall gate remains failed"
+    },
+    "terminal_checker_pattern_resolved": false,
+    "fbo_amber_slot_fallback_repaired": true
+  },
+  "asset_inventory": {
+    "project_content_file_count": 20,
+    "project_content_files": [
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
+        "bytes": 292899,
+        "sha256": "21224A10ECB37A0C3085262014B4DBAFF09E7D1C69CB45C04B6074AF5E25DAC3"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
+        "bytes": 367650,
+        "sha256": "F5DCD52D83033423F92965218DDC376B2CAEF8ED5286D7A4367237D2E9F0DAD5"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Environment/SM_DemoAirportTerrain.uasset",
+        "bytes": 1839398,
+        "sha256": "353EEA6DF7213CD282117BF286A977F98A67575AC323C13F33267D0D515FD752"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Materials/M_AirportSurfacePbr.uasset",
+        "bytes": 12316,
+        "sha256": "2157106D581BD6EE36B926C61C4C26D988E1ADA17518A5ACA1C38E467374035D"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportHangarFacade.uasset",
+        "bytes": 6333,
+        "sha256": "1EA52553C7659FD220D60969A2E017A0E7E4122B34BD4B6F3AF772DC1069F991"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFields.uasset",
+        "bytes": 7907,
+        "sha256": "03EDD57E43B19990037C9A7941C68EF383F2A00C9F86F0A96314DF169EF85978"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFieldsV2.uasset",
+        "bytes": 10581,
+        "sha256": "01F8103E5405A6F3C5DADDAF0D1B958B011E57290E9316A7A997AC23FA326289"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFieldsV3.uasset",
+        "bytes": 14847,
+        "sha256": "6328B7B4CECC6D9B3E6569212763FBA19036CF4EE86BAD35F3D24E001B858D8D"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png",
+        "bytes": 3497558,
+        "sha256": "63ADE2F767C45881C940D9020E7069DA076A43FED9ADC9D35811327D42832A3C"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.uasset",
+        "bytes": 3504106,
+        "sha256": "FBB0661D3CA7ACE55DF9F4F20366B65D73061E6C5535F50FAF0A7B9DCF34974A"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png",
+        "bytes": 2882481,
+        "sha256": "C66058711B5B5D5377075789EA5DB7AA9E845723F85FE506A8564A3166CD3687"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.uasset",
+        "bytes": 2929344,
+        "sha256": "45B42F015DBB94ACADADCABCB3BB3C821D574E870D9FB261E15512B3509211EB"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.png",
+        "bytes": 2847583,
+        "sha256": "F7B9FB4BF9E093EAE15673EB90CF3721EAE26393B18FAB8EED483541D60E52BC"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.uasset",
+        "bytes": 2623881,
+        "sha256": "CA891F7707637FEC3A80537733E2F11A607482302C103A547C176123D0A2A58E"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png",
+        "bytes": 3249918,
+        "sha256": "287422D8DA21A792F1EAD12B402B23357DD2DF1D79888D7B54589CB35FC95094"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.uasset",
+        "bytes": 2955581,
+        "sha256": "6C91032A9E5BC74AF583A746A360759E227CBCF225D655C35EBC9BF8DC45F014"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.png",
+        "bytes": 2036653,
+        "sha256": "275E4F49CCC2A0AE926726B3D7F8922635A985F8387074F59F98EF1D86EB69F0"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.uasset",
+        "bytes": 1973765,
+        "sha256": "7FCA7989A773A5480CCBBC6E769C381CDB44725AE5F08790047DBCAC9ACF4345"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_BaggageTractor.uasset",
+        "bytes": 226509,
+        "sha256": "78B082C963F98306B2A1F16E12F1167F4C5EAC9B31C00FA6B9319B35150FF8B5"
+      },
+      {
+        "path": "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_FuelServiceTruck.uasset",
+        "bytes": 187981,
+        "sha256": "C36C84656B5856EF5EC7A0730CBD5C3D325BCB65A521D9CC1FEB609552938A8F"
+      }
+    ],
+    "classifications": [
+      {
+        "candidate": "SM_GenericRegionalJet",
+        "path": "unreal/RampLabViewer/Content/RampLab/Aircraft/SM_GenericRegionalJet.uasset",
+        "classification": "PLACEHOLDER_ONLY",
+        "provenance": "Project-owned procedural Blender generators tools/goal52/create_regional_jet.py and tools/goal52b/create_regional_jet.py; FBX source tools/goal52b/assets/SM_GenericRegionalJet_G52B_v1.fbx.",
+        "license_status": "No third-party asset license; project-owned generated source.",
+        "assessment": "Visible silhouette/detail remain generic at overview, apron, and cinematic distances."
+      },
+      {
+        "candidate": "SM_BaggageTractor and SM_FuelServiceTruck",
+        "paths": [
+          "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_BaggageTractor.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Vehicles/SM_FuelServiceTruck.uasset"
+        ],
+        "classification": "PLACEHOLDER_ONLY",
+        "provenance": "Project-owned procedural Blender generators tools/goal52/create_ground_service_vehicles.py and tools/goal52b/create_ground_service_vehicles.py.",
+        "license_status": "No third-party asset license; project-owned generated source.",
+        "assessment": "GSE-yard runtime image still reads as a box tractor and simple carts; tanker detail is not legible at apron distance."
+      },
+      {
+        "candidate": "SM_BroadleafTree",
+        "path": "unreal/RampLabViewer/Content/RampLab/Environment/SM_BroadleafTree.uasset",
+        "classification": "PLACEHOLDER_ONLY",
+        "provenance": "Project-owned procedural Blender asset; tools/goal52/create_broadleaf_tree.py.",
+        "license_status": "No third-party asset license; project-owned generated source.",
+        "assessment": "One stylized repeated tree form; no varied vegetation set."
+      },
+      {
+        "candidate": "SM_DemoAirportTerrain",
+        "path": "unreal/RampLabViewer/Content/RampLab/Environment/SM_DemoAirportTerrain.uasset",
+        "classification": "PLACEHOLDER_ONLY",
+        "provenance": "Project-owned procedural Blender asset; tools/goal52/create_airport_terrain.py.",
+        "license_status": "No third-party asset license; project-owned generated source.",
+        "assessment": "Broad flat terrain does not create believable airport edge or distant environment."
+      },
+      {
+        "candidate": "Airport surface material and asphalt/concrete/grass textures",
+        "paths": [
+          "unreal/RampLabViewer/Content/RampLab/Materials/M_AirportSurfacePbr.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass.png",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportGrass_Field.png"
+        ],
+        "classification": "USABLE_WITH_MODIFICATION",
+        "provenance": "Project-owned surface material pipeline. Goal52B asphalt/concrete source albedos have OpenAI image-generation provenance recorded in evidence/goal52b/manifest.json; no external model content.",
+        "license_status": "Project-owned/generated; preserve source provenance.",
+        "assessment": "Useful starting maps, but captured apron remains grid-like and terrain remains flat/repetitive."
+      },
+      {
+        "candidate": "Hangar facade material/texture",
+        "paths": [
+          "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportHangarFacade.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Textures/T_HangarMetalFacade.png"
+        ],
+        "classification": "USABLE_WITH_MODIFICATION",
+        "provenance": "Project-authored material/texture pipeline.",
+        "license_status": "Project-owned/generated; no third-party content identified.",
+        "assessment": "Facade material has no matching structural building mesh; it cannot replace the primitive terminal/hangar forms by itself."
+      },
+      {
+        "candidate": "Terrain field material iterations",
+        "paths": [
+          "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFields.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFieldsV2.uasset",
+          "unreal/RampLabViewer/Content/RampLab/Materials/M_DemoAirportTerrainFieldsV3.uasset"
+        ],
+        "classification": "USABLE_WITH_MODIFICATION",
+        "provenance": "Project-authored material iterations.",
+        "license_status": "Project-owned; no third-party content identified.",
+        "assessment": "Materials only; no production landscape/foliage set."
+      },
+      {
+        "candidate": "Terminal, hangars, support/fuel structures, fence, parking, road dressing, runway/taxiway signs/lights, cones/chocks and service props",
+        "path": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+        "classification": "PLACEHOLDER_ONLY",
+        "provenance": "Project-authored runtime component assembly from boxes/cylinders/instanced simple meshes.",
+        "license_status": "Project-authored code/geometry.",
+        "assessment": "Some placements derive from simulator-authored synthetic design data; preserve those anchors, replace their primitive art after assets are supplied."
+      },
+      {
+        "candidate": "Data-derived surface markings and lighting positions",
+        "path": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+        "classification": "USABLE_WITH_MODIFICATION",
+        "provenance": "Runtime placements based on simulator geometry.",
+        "license_status": "Project-authored.",
+        "assessment": "Preserve geometric placement/permissions; appearance lacks authored decal/fixture quality."
+      },
+      {
+        "candidate": "Production decal library, authored airport architecture kit, complete GSE fleet, aircraft liveries, high-quality foliage set",
+        "paths": [],
+        "classification": "UNUSABLE",
+        "provenance": "No project candidate found in committed Unreal Content.",
+        "license_status": "Not applicable; no candidate present.",
+        "assessment": "Missing art categories required for the Goal53 quality target."
+      }
+    ]
+  },
+  "external_asset_candidates": [
+    {
+      "name": "Airliner",
+      "creator": "Volodymyr Stepaniuk",
+      "url": "https://www.fab.com/listings/ba890d10-9c74-4b5f-a257-555ec0f6fa35",
+      "categories": [
+        "operational aircraft"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "interior/cockpit",
+        "landing gear",
+        "separate flaps",
+        "customizable material colors",
+        "game budgets"
+      ],
+      "published_rating": "4.6/5 from 11 ratings",
+      "listing_ai_flag": "No",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab license selector and Buy/Add-to-cart controls are shown; exact selected license and price were not visible in this audit.",
+      "human_action": "Inspect gallery and scale fit; select/accept a source-bearing license and download if chosen; do not retain its example flight/demo behavior."
+    },
+    {
+      "name": "Airport Ground Support Vehicles Vol. 1: Baggage Tractor, Carts, Fuel, De-icing",
+      "creator": "RollingCat 3D",
+      "url": "https://www.fab.com/listings/3a1f0950-aba6-45d7-a2f6-3ffc32213224",
+      "categories": [
+        "baggage tractor",
+        "baggage carts",
+        "fuel/refueller",
+        "de-icing",
+        "belt loader"
+      ],
+      "formats": [
+        "FBX",
+        "GLB",
+        "Blender 5.2"
+      ],
+      "listing_claims": [
+        "nine real-scale assets",
+        "three LODs per model",
+        "baked 2K PBR maps"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "No",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab license selector and Buy/Add-to-cart controls are shown; exact selected license and price were not visible in this audit.",
+      "human_action": "Inspect included source and model detail; choose a license and download if selected; import as visual-only entities mapped to existing simulator identities/transforms."
+    },
+    {
+      "name": "Airport Environment",
+      "creator": "Vojtech Vejtasa",
+      "url": "https://www.fab.com/listings/1e39cfe5-0a5d-4789-b5f2-b5ba2f8feca1",
+      "categories": [
+        "airport environment",
+        "hangars",
+        "control tower",
+        "runway parts",
+        "decor",
+        "foliage",
+        "vehicles"
+      ],
+      "formats": [
+        "Unreal Engine 5.2",
+        "FBX",
+        "Blender"
+      ],
+      "listing_claims": [
+        "116 3D assets",
+        "290 PBR textures",
+        "10 hangars",
+        "78 decorations",
+        "21 runway parts",
+        "3 foliage",
+        "4 vehicles"
+      ],
+      "published_rating": "1.0/5 from 1 rating",
+      "listing_ai_flag": "No",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab license selector and Buy/Add-to-cart controls are shown; exact selected license and price were not visible in this audit.",
+      "human_action": "Review gallery and package; page does not explicitly list a terminal/FBO, and its single 1-star rating makes direct preview essential; check UE5.8 import before purchase/download."
+    },
+    {
+      "name": "International Airport Modular Environment Kit",
+      "creator": "Rifteverse 3D Studios",
+      "url": "https://www.fab.com/listings/fc62fc34-a752-442f-900e-3e0df2f80287",
+      "categories": [
+        "terminal modules",
+        "hangar",
+        "tower",
+        "road/runway/taxiway modules",
+        "fences/signs",
+        "props",
+        "foliage",
+        "vehicles"
+      ],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
+      "listing_claims": [
+        "50 modular assets across terminal, infrastructure, props and vehicles"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "Yes",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab license selector and Buy/Add-to-cart controls are shown; exact selected license and price were not visible in this audit.",
+      "human_action": "Alternate broad environment candidate; inspect quality, texture maps/LOD and AI disclosure before selecting."
+    },
+    {
+      "name": "Airport Terminal Environment",
+      "creator": "VIS-Games",
+      "url": "https://www.fab.com/listings/7c4a1f78-102c-4011-b9d3-c588691fed7a",
+      "categories": [
+        "terminal interior",
+        "signage",
+        "terminal props"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "terminal approximately 130\u00e2\u20ac\u201c200 m by 16 m high",
+        "594 Blueprints including 156 signage variations"
+      ],
+      "published_rating": "1.0/5 from 1 rating",
+      "listing_ai_flag": "Yes",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab license selector and Buy/Add-to-cart controls are shown; exact selected license and price were not visible in this audit.",
+      "human_action": "Optional terminal candidate only; inspect exterior suitability, project size and gallery before selecting."
+    },
+    {
+      "name": "Airbus A320-200",
+      "creator": "Dlourine (Sketchfab)",
+      "url": "https://sketchfab.com/3d-models/airbus-a320-200-02470bf974e645f78f5d9385a333e9e0",
+      "categories": [
+        "commercial aircraft free alternative"
+      ],
+      "formats": [
+        "Blender/Sketchfab downloadable asset"
+      ],
+      "listing_claims": [
+        "738,000 triangles",
+        "creator describes it as a detailed Blender model"
+      ],
+      "published_rating": "Not recorded in this audit",
+      "listing_ai_flag": "Not recorded",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Listing identifies CC Attribution; creator/source credit is required. Sketchfab says downloads require an authenticated account.",
+      "human_action": "Free alternative to inspect; no published LOD/game-budget/PBR evidence was found, so do not accept as production-ready without preview and optimization review."
+    },
+    {
+      "name": "Commercial Long-Range Aircraft",
+      "creator": "attben",
+      "url": "https://www.fab.com/listings/c7c90f53-50b8-4df2-8d29-9a45daf3be4e",
+      "categories": [
+        "commercial airliner"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "PBR materials",
+        "rigged and animated",
+        "animation blueprint",
+        "three tintable fictitious liveries",
+        "no interior"
+      ],
+      "published_rating": "4.6/5 from 35 ratings",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free and offers Add to Library; current account terms and claim/download still require human review.",
+      "human_action": "Preview at existing 31.8 m simulator scale; human must add to library/download and inspect available license terms before use."
+    },
+    {
+      "name": "temperate Vegetation: Foliage Collection",
+      "creator": "Project Nature",
+      "url": "https://www.fab.com/listings/6a5ae8db-d80f-4b23-b276-87da390cfe56",
+      "categories": [
+        "temperate foliage",
+        "grasses",
+        "ground plants",
+        "flowers",
+        "landscape material"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "277 foliage clusters"
+      ],
+      "published_rating": "4.6/5 from 70 ratings",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free and offers Add to Library; account-specific terms and download require human review.",
+      "human_action": "Inspect species/style and runtime performance; human must claim and download if selected."
+    },
+    {
+      "name": "Fennebuth Material Pack 1",
+      "creator": "Fennebuth",
+      "url": "https://www.fab.com/listings/8965ae39-e070-42cf-82b0-f7dd4d82dcda",
+      "categories": [
+        "asphalt materials",
+        "concrete materials"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "free",
+        "tileable 2K/4K maps",
+        "normal, ORM and height maps"
+      ],
+      "published_rating": "Not recorded in this audit",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Listing is free; account-specific terms and download require human review.",
+      "human_action": "Inspect maps and license; cannot by itself remove the apron slab grid or supply environment geometry."
+    },
+    {
+      "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
+      "creator": "Rikhi Studio",
+      "url": "https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918",
+      "categories": [
+        "airport GSE",
+        "vehicles",
+        "airport props"
+      ],
+      "formats": [
+        "Unity",
+        "FBX",
+        "Blender"
+      ],
+      "listing_claims": [
+        "30 vehicles and props",
+        "includes tractor, carts and fuel equipment"
+      ],
+      "published_rating": "Not recorded in this audit",
+      "listing_ai_flag": "Yes",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Current price and selectable license not visible in this audit.",
+      "human_action": "Lower-priority alternative; inspect source quality and license; Unity-focused delivery and AI-assisted disclosure make the RollingCat package a stronger GSE candidate."
+    },
+    {
+      "name": "Narrow Body Twinjet Airliner (Aircraft Fleet and Airfield pack)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/narrow-body-twinjet-airliner-aircraft-fleet-and-airfield",
+      "download_url": "https://cdn.3dassets.dev/assets/32591/v1/model.glb",
+      "categories": [
+        "production narrow-body aircraft"
+      ],
+      "formats": [
+        "GLB; Unreal Engine 5 importable"
+      ],
+      "listing_claims": [
+        "68,780 triangles",
+        "34.561 m fuselage length",
+        "CC0 1.0 Universal"
+      ],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes, all pack files report AI-generated with Claude Opus 5",
+      "classification": "USABLE_WITH_MODIFICATION",
+      "license_and_price": "CC0 1.0 Universal; direct download does not require marketplace login or license acceptance.",
+      "human_action": "None for access. Blender-to-FBX static-mesh import was proven in an isolated UE project; target-project import, visual fit, and runtime proof remain open.",
+      "local_source": "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner.glb",
+      "sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
+      "observed_visual_assessment": "Preview shows shaped fuselage, cockpit glazing, engines and landing gear with a very light default livery. Do not use the full pack scene: its previews are bright, low-detail and grid-heavy."
+    },
+    {
+      "name": "Aviation Fuel Bowser (Aircraft Fleet and Airfield)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8",
+      "download_url": "https://cdn.3dassets.dev/assets/32825/v1/model.glb",
+      "categories": [
+        "aviation fuel bowser"
+      ],
+      "formats": [
+        "GLB; Blender 5.2.3 previewed"
+      ],
+      "listing_claims": [
+        "5,730 triangles",
+        "2.57 x 2.425 x 6.201 m",
+        "9 materials",
+        "CC0 1.0",
+        "flat colors with no texture maps"
+      ],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes; contributor-reported Claude Opus 5",
+      "classification": "UNUSABLE",
+      "license_and_price": "CC0 1.0 Universal; public direct download, no account or license acceptance required.",
+      "human_action": "No access action. Rejected for the Goal53 production GSE bar after direct Blender render review: simple, lightly faceted white tank, blocky cab and chassis, and no surface textures.",
+      "local_source": "tools/goal53/assets/cc0-aviation-fuel-bowser-rejected.glb",
+      "sha256": "D9EA120F55B31E1D56F52FB0178F3F8D295E8EF7A7BEFABB4492B4A8E3890637",
+      "preview": "evidence/goal53/candidates/aviation-fuel-bowser-rejected.png",
+      "preview_bytes": 1183967,
+      "preview_sha256": "2F178E9BF360AF5843E0B6ABE11C99663C468B58CEA1F4B78C0F75C2DA55FF0B",
+      "observed_visual_assessment": "Blender review preview shows correct tanker silhouette and service details but lacks the shape fidelity and material detail needed to lift the current GSE presentation. Candidate review only, not UE runtime evidence."
+    },
+    {
+      "name": "Airport Terminal and Ground Operations",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/packs/airport-terminal-and-ground-operations",
+      "categories": [
+        "GSE",
+        "airport buildings",
+        "terminal props",
+        "surface markings"
+      ],
+      "formats": [
+        "62 GLB models; Unreal Engine 5 importable"
+      ],
+      "listing_claims": [
+        "CC0 1.0 Universal",
+        "108,576 triangles across pack",
+        "baggage tug, fuel bowser, carts, hangar, crew building, tower, fencing and apron tiles"
+      ],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Yes, all 62 files report AI-generated with Claude Fable 5.1",
+      "classification": "UNUSABLE",
+      "license_and_price": "CC0 1.0 Universal; direct download does not require marketplace login or license acceptance.",
+      "human_action": "None for access. Rejected for Goal 53 after visual preview: bright eight-colour low-detail management-simulation style and scored 8 m apron grid do not meet the presentation-quality target."
+    },
+    {
+      "name": "ThreeDee Airport Asset Pack",
+      "creator": "OrangeWhip",
+      "url": "https://www.fab.com/listings/a7db39b2-55ae-4698-a73e-165a4f651ca3",
+      "categories": [
+        "baggage and ground-support equipment",
+        "airport props",
+        "background terminal and aircraft"
+      ],
+      "formats": [
+        "Unreal Engine"
+      ],
+      "listing_claims": [
+        "focuses on ground-handling assets for VR and first-person views",
+        "listing warns terminal and aircraft are low-detail backdrop assets"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "No",
+      "classification": "LICENSE_UNKNOWN",
+      "license_and_price": "Fab shows Buy now/Add to cart and a license selector; current price and available terms were not visible.",
+      "human_action": "Human must inspect gallery, terms and project fit, then claim/download through Fab if selected. Promising GSE candidate only; do not rely on its background terminal/aircraft."
+    },
+    {
+      "name": "Airport Terminal (Innerscene 3D Parts Library)",
+      "creator": "Innerscene",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/airport-terminal-dac2ab00",
+      "download_url": "https://files.innerscene.com/library/airport-terminal-dac2ab00/d22cf33afb433ed6a155/airport-terminal.glb",
+      "categories": [
+        "terminal building",
+        "passenger boarding bridges"
+      ],
+      "formats": [
+        "GLB; converted and previewed with Blender 5.2.3"
+      ],
+      "listing_claims": [
+        "128.0 x 114.7 x 25.1 m",
+        "18 mesh objects",
+        "CC0 public domain",
+        "no attribution required"
+      ],
+      "published_rating": "Not listed",
+      "listing_ai_flag": "Not stated on source page",
+      "classification": "USABLE_WITH_MODIFICATION",
+      "license_and_price": "Source page states CC0/public domain and commercial use; direct file download required no account or license acceptance.",
+      "human_action": "No access action. Review as a single terminal candidate; it does not supply the wider airport prop, foliage, or hangar set and has not been imported into the target project.",
+      "local_source": "tools/goal53/assets/innerscene-airport-terminal.glb",
+      "sha256": "B30A9C4499AF68E317A79D390E5D3747AA76E318D2389E0076416B2530CE7D80",
+      "local_source_bytes": 14622408,
+      "preview": "evidence/goal53/candidates/innerscene-terminal-preview.png",
+      "preview_bytes": 620463,
+      "preview_sha256": "C9D851294BEA3696C3CA82F7DE76F696FC546CDBE95223677B14387FA93E965D",
+      "observed_visual_assessment": "Blender render shows a large modern terminal with glazed facade, curved roof, and three passenger bridges; render is candidate review only, not runtime evidence."
+    },
+    {
+      "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
+      "creator": "Rikhi Studio",
+      "url": "https://www.fab.com/listings/d0d64637-7511-4e6b-be1d-0d448491a918",
+      "categories": [
+        "baggage tractor and carts",
+        "fuel bowser",
+        "de-icing vehicle",
+        "airport props"
+      ],
+      "formats": [
+        "Unity package",
+        "FBX",
+        "Blender source ZIP"
+      ],
+      "listing_claims": [
+        "30 asset sets",
+        "90 FBX models across three authored LODs",
+        "2048px PBR texture maps",
+        "no native Unreal project"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "Yes; publisher-directed AI-assisted workflow",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selectable terms were not exposed in this audit.",
+      "human_action": "No login, license selection, acceptance, or download. Human review required before acquisition."
+    },
+    {
+      "name": "Airport Baggage Tug",
+      "creator": "AIPRINTGEN",
+      "url": "https://aiprintgen.com/3d-models/realistic-airport-baggage-tug-3d-model-03f628",
+      "categories": [
+        "airport baggage tug"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "listing_claims": [
+        "free optimized model",
+        "full quality GLB about 40.2 MB for one credit after registration",
+        "PBR material profile"
+      ],
+      "published_rating": "Not reviewed for this audit",
+      "listing_ai_flag": "Generated model platform",
+      "classification": "UNVERIFIED_HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Usage terms not verified; full quality requires registration and one credit.",
+      "human_action": "No registration or download. Listing reports triangle count, dimensions, file version, and usage terms as unverified."
+    },
+    {
+      "name": "Baggage Tug (Airport Terminal and Ground Operations)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-baggage-tug-0d9eba83",
+      "download_url": "https://cdn.3dassets.dev/assets/26062/v1/model.glb",
+      "categories": [
+        "baggage tractor"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "listing_claims": [
+        "1,016 triangles",
+        "1.76 x 2.36 x 3.14 m",
+        "five materials",
+        "CC0 1.0",
+        "AI generated"
+      ],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Low-poly model in the bright eight-colour airport management-simulation pack; insufficient detail for the Goal 53 apron and cinematic cameras. Pack's grid-based art direction was already rejected.",
+      "local_source": null
+    },
+    {
+      "name": "Pushback tractor (Airport Terminal set)",
+      "creator": "1DesignTool / StoicSoft",
+      "url": "https://1designtool.com/3d/models/airport-terminal-pushback-tractor",
+      "download_url": "https://assets.stoicsoft.com/1designtool/3d/models/airport-terminal-pushback-tractor/5955d5111b/model.glb",
+      "categories": [
+        "pushback tractor"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "listing_claims": [
+        "1,300 triangles",
+        "38 meshes/materials",
+        "2.7 x 2.7 x 6.4 m",
+        "commercial use permitted",
+        "low-poly",
+        "AI-generated"
+      ],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Listing identifies the model as low-poly with opaque glazing and a highly faceted silhouette; below the required production presentation bar. Not downloaded.",
+      "local_source": null
+    },
+    {
+      "name": "Airfield Support Compound (Airport Terminal and Ground Operations)",
+      "creator": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets/airport-terminal-and-ground-operations-airfield-suppor-ba4d912e",
+      "categories": [
+        "hangar",
+        "equipment store",
+        "crew building",
+        "fence",
+        "gate kiosk",
+        "tower"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "listing_claims": [
+        "CC0 1.0",
+        "AI-generated",
+        "part of the 62-model Airport Terminal and Ground Operations pack"
+      ],
+      "classification": "UNUSABLE",
+      "observed_visual_assessment": "Provides useful categories but is part of the same bright, stylized management-simulation pack with an eight-metre apron grid; not a production-quality coherent environment replacement.",
+      "local_source": null
+    },
+    {
+      "name": "Airport Apron & Hangar - Modular Environment Kit",
+      "creator": "PK2711",
+      "url": "https://www.fab.com/listings/b9926264-cd2a-4e0f-b59a-55cb7962544f",
+      "categories": [
+        "regional jet",
+        "baggage tractor and cart",
+        "pushback tug",
+        "fuel and catering vehicles",
+        "GPU",
+        "airstair",
+        "hangars",
+        "terminal facade",
+        "signs",
+        "lights",
+        "apron and taxiway"
+      ],
+      "formats": [
+        "Blender",
+        "GLB",
+        "FBX"
+      ],
+      "listing_claims": [
+        "30 modular meshes",
+        "55,038 triangles for one of each",
+        "shared 2K PBR textures",
+        "real-world scale",
+        "AI-assisted original design",
+        "not tested in Unreal or Unity",
+        "static meshes without Blueprints",
+        "no lightmap UVs",
+        "8 m apron grid modules"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "Yes",
+      "classification": "PROMISING_HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human must inspect gallery and package contents and review the selected license. No login, selection, acceptance, purchase, or download performed."
+    },
+    {
+      "name": "Airport Environment Pack",
+      "creator": "Vojtech Vejtasa",
+      "url": "https://www.fab.com/listings/1e39cfe5-0a5d-4789-b5f2-b5ba2f8feca1",
+      "categories": [
+        "hangars",
+        "tower",
+        "runway pieces",
+        "decorations",
+        "foliage",
+        "vehicles"
+      ],
+      "formats": [
+        "Unreal Engine 5.2",
+        "FBX",
+        "Blender"
+      ],
+      "listing_claims": [
+        "116 assets",
+        "290 PBR textures at 2K-4K",
+        "10 hangars",
+        "78 decorations",
+        "21 runway parts",
+        "3 foliage assets",
+        "4 vehicles",
+        "terminal/FBO not explicitly enumerated"
+      ],
+      "published_rating": "1.0/5 from one rating",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human should inspect gallery/package contents and confirm terminal/FBO fit and the selected license. No account or license action performed."
+    },
+    {
+      "name": "Airport Baggage Cart (438)",
+      "creator": "fade2black",
+      "url": "https://www.fab.com/listings/0ad3a434-cc31-4798-a661-8dfe1696f1d1",
+      "categories": [
+        "baggage cart"
+      ],
+      "formats": [
+        "Unreal Engine",
+        "FBX",
+        "OBJ",
+        "GLB"
+      ],
+      "listing_claims": [
+        "4,326 triangles",
+        "4K PBR textures",
+        "real-world scale",
+        "commercial asset listing"
+      ],
+      "published_rating": "No rating shown",
+      "listing_ai_flag": "No",
+      "classification": "HUMAN_REVIEW_REQUIRED",
+      "license_and_price": "Fab requires license selection; price and selected terms not reviewed.",
+      "human_action": "Human license and visual review required. No account or license action performed."
+    },
+    {
+      "name": "Poly Haven Asphalt 02 and Concrete Floor 01",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/asphalt_02; https://polyhaven.com/a/concrete_floor_01",
+      "categories": [
+        "apron pavement",
+        "service pavement",
+        "materials"
+      ],
+      "formats": [
+        "JPG",
+        "OpenEXR"
+      ],
+      "listing_claims": [
+        "CC0 1.0",
+        "2K base-color, normal, and roughness maps"
+      ],
+      "classification": "ACQUIRED_PENDING_IMPORT_AND_VISUAL_REVIEW",
+      "license_and_price": "Public CC0 downloads; no account or payment required. API MD5 and local SHA-256 recorded in evidence/goal53/polyhaven-pavement-assets.json."
+    },
+    {
+      "name": "Modular Chainlink Fence",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/modular_chainlink_fence",
+      "categories": [
+        "fencing",
+        "airport perimeter"
+      ],
+      "formats": [
+        "GLTF",
+        "BIN",
+        "JPG"
+      ],
+      "listing_claims": [
+        "CC0 1.0",
+        "downloadable mesh with 1K texture dependencies"
+      ],
+      "classification": "ACQUIRED_PENDING_VISUAL_REVIEW",
+      "license_and_price": "Public CC0; file-level API MD5 and local SHA-256 in evidence/goal53/polyhaven-environment-assets.json."
+    },
+    {
+      "name": "Concrete Road Barrier",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/concrete_road_barrier",
+      "categories": [
+        "airport props",
+        "barriers"
+      ],
+      "formats": [
+        "GLTF",
+        "BIN",
+        "JPG"
+      ],
+      "listing_claims": [
+        "CC0 1.0",
+        "downloadable textured model"
+      ],
+      "classification": "ACQUIRED_PENDING_VISUAL_REVIEW",
+      "license_and_price": "Public CC0; file-level API MD5 and local SHA-256 in evidence/goal53/polyhaven-environment-assets.json."
+    },
+    {
+      "name": "Industrial Storage Cart",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/industrial_storage_cart",
+      "categories": [
+        "service props",
+        "cart"
+      ],
+      "formats": [
+        "GLTF",
+        "BIN",
+        "JPG"
+      ],
+      "listing_claims": [
+        "CC0 1.0",
+        "downloadable textured model"
+      ],
+      "classification": "ACQUIRED_PENDING_VISUAL_REVIEW",
+      "license_and_price": "Public CC0; file-level API MD5 and local SHA-256 in evidence/goal53/polyhaven-environment-assets.json. Not presumed to be airport baggage GSE."
+    },
+    {
+      "name": "Aircraft Hangar",
+      "creator": "Innerscene",
+      "url": "https://www.innerscene.com/tools/library/3d-parts/aircraft-hangar-67cccf91",
+      "categories": [
+        "maintenance hangar",
+        "airport exterior",
+        "floodlights"
+      ],
+      "formats": [
+        "GLB"
+      ],
+      "listing_claims": [
+        "Original model explicitly CC0",
+        "75 x 62.2 x 25 m",
+        "corrugated steel hangar, sliding doors, rooflights, side annex"
+      ],
+      "classification": "ACQUIRED_PENDING_IMPORT_AND_VISUAL_REVIEW",
+      "license_and_price": "Free direct download, no login. SHA-256 and download provenance in evidence/goal53/innerscene-aircraft-hangar.json."
+    },
+    {
+      "name": "Airport Ground Support Equipment - 30 Vehicles & Props",
+      "creator": "Rikhi Studio",
+      "url": "https://rikhiidol86-lgtm.itch.io/airport-ground-support-equipment",
+      "categories": [
+        "baggage tractor",
+        "baggage carts",
+        "fuel bowser",
+        "de-icing",
+        "GSE",
+        "apron props"
+      ],
+      "formats": [
+        "FBX",
+        "Blender",
+        "PNG"
+      ],
+      "listing_claims": [
+        "90 FBX LOD files",
+        "241 mostly 2K PBR texture maps",
+        "editable Blender sources",
+        "commercial use with modification and incorporated distribution"
+      ],
+      "classification": "REJECTED_PAID_FALLBACK",
+      "license_and_price": "Publisher requires purchase at or above $29.99. Explicit license terms do not override user instruction not to purchase. No account or transaction performed."
+    },
+    {
+      "name": "Asphalt Floor",
+      "creator": "Poly Haven",
+      "url": "https://polyhaven.com/a/asphalt_floor",
+      "license": "CC0 1.0",
+      "resolution": "2K diffuse JPG",
+      "source_file": "tools/goal53/assets/pavement/asphalt_floor/asphalt_floor_diff_2k.jpg",
+      "sha256": "BDBA2751C9E6EA3B9822438AD60B638F53BF1DE7743AC8F396C2D9F19E8B0916",
+      "classification": "PUBLIC_CC0_CANDIDATE_NOT_INTEGRATED",
+      "assessment": "Source preview has coarse visible aggregate and does not address the missing GSE category; retained only as reviewed candidate."
+    },
+    {
+      "name": "Airport Fuel Truck",
+      "creator": "Tim K. via 3D Warehouse",
+      "url": "https://embed-3dwarehouse-classic.sketchup.com/model/c433aa2ae94de36e92dd8154d7e0933a/Airport-Fuel-Truck",
+      "classification": "EXCLUDED_TERMS_ACCEPTANCE_REQUIRED",
+      "assessment": "Listing reports 33,057 polygons and 37 materials, but access/use is governed by 3D Warehouse terms. Not downloaded because doing so would require accepting terms on the user behalf."
+    }
+  ],
+  "fab_license_reference": {
+    "url": "https://www.fab.com/eula?lang=en",
+    "note": "Official Fab Standard License summary permits modification/incorporation and project distribution with the asset included, prohibits standalone redistribution, and says credit is not required under that license. This does not prove a particular listing is currently licensed under that option; human must confirm selected terms."
+  },
+  "asset_import_probe": {
+    "status": "TARGET_STATIC_MESH_IMPORT_SUCCEEDED",
+    "engine": "Unreal Engine 5.8.3",
+    "target_project_import": "Succeeded in the Goal53 project after recovering CesiumForUnreal 2.29.1; converted aircraft imported as UStaticMesh.",
+    "isolated_import": "GLB parsed in temporary no-Cesium project; default Interchange created a SkeletalMesh hierarchy and animation assets rather than the single UStaticMesh used by the current RampLab actor",
+    "static_mesh_options_attempted": "InterchangeGenericAssetsPipeline static-mesh settings passed through AssetImportTask; importer continued producing SkeletalMesh outputs",
+    "blender_fbx_conversion_probe": {
+      "status": "CONVERSION_SUCCESS_IN_GOAL53_WORKTREE",
+      "conversion": "tools/goal53/convert_cc0_aircraft_to_fbx.py imports GLB in Blender 5.2.3, joins mesh parts preserving 11 materials, exports one static FBX",
+      "output": "tools/goal53/assets/3dassets-narrow-body-twinjet-airliner-static.fbx",
+      "bytes": 2804812,
+      "dimensions_m": [
+        34.5608635,
+        39.3859863,
+        10.1225941
+      ],
+      "isolated_unreal_import": "Target project imported one UStaticMesh with 11 material slots."
+    },
+    "visual_gate": "ASSESSED_IN_PACKAGED_RUNTIME; quality gate failed",
+    "next_step": "Continue autonomous original GSE and synthetic airport-scene asset work, then validate through the unchanged packaged-runtime gates. Human intervention is only a fallback if a specific permission, payment, licensing, or local capability boundary is proven unavoidable."
+  },
+  "before_images": [
+    {
+      "id": "overview",
+      "image": "evidence/goal53/before/goal52b-overview.png",
+      "source_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-overview.png",
+      "resolution": "1280x800",
+      "bytes": 1319272,
+      "sha256": "3F0A1DBF08737D3549A4055D1404D4B8D9E1080A4101108AC0131AD296C43655",
+      "assessment": "high-angle whole-airport; sparse aprons and broad surface grid"
+    },
+    {
+      "id": "active-service",
+      "image": "evidence/goal53/before/goal52b-active-service.png",
+      "source_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-active-service.png",
+      "resolution": "1280x800",
+      "bytes": 1500768,
+      "sha256": "C9ABF1DBAC320024A4AE6A1E000C05E0273CE2D431849DCBE2606D6FA04A7021",
+      "assessment": "active fueling state; generic airframe and primitive GSE"
+    },
+    {
+      "id": "equipment-yard",
+      "image": "evidence/goal53/before/goal52b-equipment-yard.png",
+      "source_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-equipment-yard.png",
+      "resolution": "1280x800",
+      "bytes": 1325820,
+      "sha256": "B8C041E1FE4A60E4F37960DEA355AC858760460F42E85A74FC26C8B7A97E608C",
+      "assessment": "boxy static baggage tractor/cart train"
+    },
+    {
+      "id": "taxiing",
+      "image": "evidence/goal53/before/goal52b-taxiing.png",
+      "source_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-taxiing.png",
+      "resolution": "1280x800",
+      "bytes": 1144353,
+      "sha256": "B102814EEA89C9ED483E82E469A44B5EA3EF045E5B6981FAFE9CBAB7173E2997",
+      "assessment": "repeated generic aircraft and narrow corridor"
+    },
+    {
+      "id": "presentation",
+      "image": "evidence/goal53/before/goal52b-presentation.png",
+      "source_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-presentation.png",
+      "resolution": "1280x800",
+      "bytes": 1509715,
+      "sha256": "8FD6D534AF59FB39454D5C7295013AFACC121C5D923399742A38B46F060A958D",
+      "assessment": "clean presentation view; sparse apron and primitive scenery"
+    }
+  ],
+  "after_images": [],
+  "runtime_evidence": {
+    "inherited_goal52b_pack": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-reference-pack.json",
+    "inherited_goal52b_pack_sha256": "8E61A168F8936CD81B9DB557DA50489877DD10C1E89C4C35239058101E666511",
+    "inherited_goal52b_runtime": "Cooked Unreal Game packaged runtime, UE 5.8.3; 1280x800; eight views.",
+    "inherited_goal52b_sampled_fps": {
+      "min": 45.3,
+      "max": 55.0,
+      "samples": 66,
+      "frames_over_500ms": 0
+    },
+    "inherited_evidence_is_not_goal53_after_proof": true,
+    "minimum_sampled_fps": 48.9,
+    "maximum_sampled_fps": 59.6,
+    "frames_over_500ms": 0,
+    "capture_resolution_requested": "1920x1200",
+    "capture_resolution_observed": "1920x1200",
+    "goal53_packaged_runtime": "SUCCEEDED",
+    "after_screenshots": [
+      "evidence/goal53/after/goal53-follow-override-full-20261118-airport-overview.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-apron-operation.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-taxi-operation.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-runway-environment.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-low-angle-aircraft.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-focused.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-fuel-truck-active.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-gse-fuel-truck-follow-side.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-cinematic-hero.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-debug-mode-proof.png",
+      "evidence/goal53/after/goal53-follow-override-full-20261118-presentation-mode-proof.png"
+    ],
+    "seed50_deterministic": true,
+    "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
+    "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
+    "latest_full_suite_index": "evidence/goal53/runtime/goal53-dielectric-gse-paint-full-capture-index-20261120.json",
+    "latest_warmed_overview_fps": [
+      54.4,
+      58.2,
+      59.6,
+      60.4
+    ],
+    "simulator_regression": "232/232 passed serially in Release, 93.49 seconds",
+    "latest_livery_variant_screenshots": [
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-airport-overview.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-taxi-operation.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png"
+    ],
+    "latest_visual_assessment": "evidence/goal53/runtime/goal53-dielectric-gse-paint-visual-assessment-20261120.json"
+  },
+  "unreal_builds": {
+    "goal53_status": "EDITOR_AND_PACKAGED_GAME_SUCCEEDED",
+    "inherited_goal52b_editor": "SUCCEEDED",
+    "inherited_goal52b_game": "SUCCEEDED",
+    "inherited_goal52b_packaged_runtime": "SUCCEEDED",
+    "cesium_plugin": {
+      "official_public_installer": "unreal/RampLabViewer/Scripts/InstallCesium.ps1",
+      "license": "Apache-2.0",
+      "source": "Existing local Goal 21 sibling-worktree installation",
+      "version": "2.29.1",
+      "source_worktree_modified": false
+    }
+  },
+  "simulator_regression": {
+    "goal53_status": "232/232 passed serially in Release, 93.49 seconds; latest run goal53-aircraft-livery-variants-simulator-ctest.log",
+    "inherited_goal52b_ctest": "232/232 passed",
+    "inherited_goal52b_direct_tests": "231/231 passed",
+    "inherited_goal52b_seed50_runs_identical": true,
+    "inherited_goal52b_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
+    "inherited_goal52b_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6"
+  },
+  "human_action_required": false,
+  "asset_import": {
+    "terminal_path": "/Game/Goal53/Environment/SM_CC0AirportTerminal",
+    "engine": "Unreal Engine 5.8.3",
+    "aircraft_material_slots": 11,
+    "baggage_import_log": "evidence/goal53/import-public-baggage-gse.log",
+    "aircraft_path": "/Game/Goal53/Aircraft/SM_CC0NarrowBodyAirliner",
+    "import_log": "evidence/goal53/import-public-airfield-assets-2.log",
+    "candidate_baggage_cart_path": "/Game/Goal53/GSE/SM_CC0BaggageCart",
+    "status": "TARGET_IMPORT_SUCCEEDED",
+    "hangar_path": "/Game/Goal53/Environment/SM_CC0AircraftHangar",
+    "candidate_baggage_tug_path": "/Game/Goal53/GSE/SM_CC0BaggageTug",
+    "warning": "Interchange path length configuration warning",
+    "errors": 0,
+    "imported_meshes": 17,
+    "aircraft_static_mesh": true
+  },
+  "evaluated_runtime_commit": "05c24d2dbd255158d4c854f6f086fded36ac94d9",
+  "minimum_human_action": null,
+  "resume": "Goal 53 remains active in this worktree and can continue immediately; no human asset, account, or installation action is required. The visual gate and portfolio bar still need to pass.",
+  "procedural_concrete": {
+    "source": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
+    "provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
+    "license": "Original project-owned procedural image",
+    "sha256": "E52CAEF5BE17B3B0ECA9F6C8B3EAD6D1E5BFA2773AB741EB2818E4BB4AAC8D7E",
+    "runtime_status": "Imported and used by packaged synthetic apron; visual gate still fails"
+  },
+  "latest_visual_evaluation": {
+    "date": "2026-11-27",
+    "source_commit": "d3bef36010a8381efd2b3ab51fb77bad0cffb7dd",
+    "capture_index": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-full-capture-index-20261127.json",
+    "assessment": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json",
+    "status": "INCOMPLETE_VISUAL_GATE",
+    "human_asset_action_required": false,
+    "kauo_status": "DATA_BLOCKED"
+  },
+  "original_gse_refinement": {
+    "generator": "tools/goal53/generate_original_gse.py",
+    "source_sha256": "74DA5E12E08120B2B1CCE7655862AA90F7117242B7704A58C0A8DE4E51072860",
+    "imported_lods": 3,
+    "runtime_assessment": "silhouette improved, production-quality visual gate still fails"
+  },
+  "original_hangar_refinement": {
+    "asset": "SM_RampLabMaintenanceHangar",
+    "generator": "tools/goal53/generate_original_hangar.py",
+    "lod_generator": "tools/goal53/prepare_original_hangar_lods.py",
+    "import_script": "tools/goal53/import_original_hangar.py",
+    "source_fbx": "tools/goal53/assets/original-structures/SM_RampLabMaintenanceHangar.fbx",
+    "license": "Original project-authored geometry/materials; no copied meshes, textures, logos, or drawings.",
+    "lods": 3,
+    "material_slots": 10,
+    "package": "unreal/RampLabViewer/Intermediate/goal53-original-hangar-closed-gable-package/Windows/RampLabViewer.exe",
+    "evaluation": "evidence/goal53/runtime/goal53-original-hangar-evaluation.json",
+    "visual_gate": "FAIL",
+    "performance_gate": "FAIL"
+  },
+  "focused_followup_candidate_disposition": "The only new focused baggage-tug listing was rejected: explicitly low-poly 1,268 triangles and model-file redistribution restriction; no download. No human asset action is required.",
+  "static_asset_transform_adapter": {
+    "evaluation": "evidence/goal53/runtime/goal53-static-transform-adapter-evaluation.json",
+    "package": "unreal/RampLabViewer/Intermediate/goal53-static-transform-adapter-package/Windows/RampLabViewer.exe",
+    "targeted_views": [
+      "evidence/goal53/after/goal53-static-transform-adapter-20261117-airport-overview.png",
+      "evidence/goal53/after/goal53-static-transform-adapter-20261117-gse-focused.png"
+    ],
+    "mobility_warnings": 0,
+    "fps_range": [
+      50.1,
+      56.1
+    ],
+    "visual_gate": "FAIL",
+    "human_action_required": false
+  }
+}

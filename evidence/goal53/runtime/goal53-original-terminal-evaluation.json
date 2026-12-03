@@ -1,0 +1,39 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES",
+  "source_commit": "2ac6ca0104c85a729f6793929015f22157d8c4d8",
+  "runtime": "packaged Win64 Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-original-terminal-capture-index.json",
+  "asset_manifest": "tools/goal53/assets/original-structures/terminal-provenance.json",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "sampled_fps_min": 35.8,
+    "sampled_fps_max": 41.9,
+    "all_reference_samples_at_least_45_fps": false
+  },
+  "visual_review": {
+    "terminal_asset_visible_in_airport_overview": true,
+    "airport_wide_visual_gate_passed": false,
+    "remaining_deficiencies": [
+      "large isolated pavement slabs and broad empty apron areas",
+      "sparse terminal-side environment and landscape dressing",
+      "aircraft livery and service-equipment close-view quality remain below the bar"
+    ]
+  },
+  "acceptance": {
+    "original_fbo_terminal_generated_and_imported_as_static_mesh": true,
+    "three_lods_and_ten_material_slots_imported": true,
+    "terminal_uses_simulator_authored_synthetic_support_area": true,
+    "45_fps_requirement_passed": false,
+    "airport_wide_production_visual_bar_passed": false,
+    "goal_complete": false
+  }
+}

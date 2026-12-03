@@ -1,0 +1,18 @@
+Imported Cube_0_0: vertices=24 triangles=30 texture=fbo-sign.png
+Imported Cube_0_1: vertices=61 triangles=103 texture=fbo.png
+Imported Cube.001: vertices=8 triangles=10 texture=None
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+13:51:24 | INFO: Starting glTF 2.0 export
+13:51:24 | INFO: Extracting primitive: Cube.001
+13:51:24 | INFO: Primitives created: 1
+13:51:24 | INFO: Extracting primitive: Cube_0_0
+13:51:24 | INFO: Primitives created: 1
+13:51:24 | INFO: Extracting primitive: Cube_0_1
+13:51:24 | INFO: Primitives created: 2
+13:51:24 | INFO: Finished glTF 2.0 export in 0.20436310768127441 s
+
+GLB=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\Intermediate\goal53-static-fbx\fbo.glb
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

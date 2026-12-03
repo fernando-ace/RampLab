@@ -1,0 +1,5 @@
+FBX version: 7400
+FUEL_TRUCK_BOUNDS {"objects": 1, "triangles": 132984, "dimensions": [8.425, 2.17, 3.1877], "bounds": [[-4.03, -1.085, -0.0157], [4.395, 1.085, 3.172]], "materials": ["GSE | LED lens", "GSE | airline services blue enamel", "GSE | aviation white enamel", "GSE | brushed galvanized steel", "GSE | chassis graphite", "GSE | molded tire rubber", "GSE | reflective safety tape", "GSE | safety red enamel", "GSE | smoked laminated glass", "GSE | tail lamp", "GSE | wheel alloy"]}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

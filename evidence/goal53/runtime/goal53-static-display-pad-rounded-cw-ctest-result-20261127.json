@@ -1,0 +1,9 @@
+{
+  "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure",
+  "result": "passed",
+  "passed": 232,
+  "failed": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 250.32,
+  "scope": "unchanged deterministic simulator and safety regression suite; no simulator source changed in this milestone"
+}

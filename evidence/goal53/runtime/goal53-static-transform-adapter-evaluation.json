@@ -1,0 +1,69 @@
+{
+  "status": "STATIC_ADAPTER_RUNTIME_CHECK_PASS_VISUAL_GATE_INCOMPLETE",
+  "source_commit": "b6024b2a6293d0a1a5bf27bc449106ddc80dfe0b",
+  "working_tree_build": true,
+  "asset_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "change": "Set each static scenery component relative transform before changing mobility to Static and registering it; removed world-space and post-registration transform writes.",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "protected_overview_camera_source_sha256": "4ED9CBD570B13099FC834C71C5AFF89E6F74B58EA82202A985368109E8A9FBF7",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-static-transform-adapter-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "build_log": "evidence/goal53/runtime/goal53-static-transform-adapter-package.log",
+  "build_log_sha256": "760C8E4D9C32E27A06CD6585036AD04C94FA6D30E71919EFB9F36314ED6CA526",
+  "runtime_checks": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "all_sampled_fps_at_least_45": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "static_asset_mobility_warnings": 0,
+    "three_GPL2_static_adapter_transforms_match_prior_package": true,
+    "simulator_regression_run_for_viewer_only_transform_change": false
+  },
+  "visual_gate": {
+    "airport_wide_production_gate": "FAIL",
+    "production_GSE_gate": "FAIL",
+    "three_portfolio_quality_views": "FAIL",
+    "assessment": "This corrects static scenery placement warnings without changing composition. The Overview still has large empty apron and field areas; Equipment Yard still has broad empty paving and the GSE scene remains below the production visual gate."
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "image": "evidence/goal53/after/goal53-static-transform-adapter-20261117-airport-overview.png",
+      "image_sha256": "CD0D55631294584CFD0AD034539C7B26786A0BB3B649520FECB98DBA9A4BD0AD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-static-transform-adapter-20261117-airport-overview.log",
+      "runtime_log_sha256": "B83445DA777AF034C1E740C70F5316E555C680519FCC27E320AD79E956B6607D",
+      "live_simulator_state": true,
+      "fps_samples": [
+        56.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "static_asset_mobility_warnings": 0
+    },
+    {
+      "id": "gse-focused",
+      "image": "evidence/goal53/after/goal53-static-transform-adapter-20261117-gse-focused.png",
+      "image_sha256": "947501AA89F0E8BA8CE3B081FC4A56EECFC6603107934756EACC020B1EA08131",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-static-transform-adapter-20261117-gse-focused.log",
+      "runtime_log_sha256": "5A8DD577F0DBAC153255E7DB201843D9EDBBC934DF3AA6339441A1CEAC392DCC",
+      "live_simulator_state": true,
+      "fps_samples": [
+        50.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "static_asset_mobility_warnings": 0
+    }
+  ],
+  "goal_complete": false,
+  "human_action_required": false
+}

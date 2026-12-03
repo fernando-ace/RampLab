@@ -1,0 +1,36 @@
+{
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "d7e04a31189610aee7ad72c92e9f680a079975f7",
+  "camera": "Airport Overview",
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "recording_seconds": 35.92,
+  "executable": "artifacts/goal53-hism-tree-visibility-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "executable_sha256": "3717730A73D6AFA64160D0ADE2D4740A2EE3DFE736BD80E1A7519732E90F3035",
+  "image": "evidence/goal53/after/goal53-hism-tree-insights-20261128-airport-overview.png",
+  "image_sha256": "251820B849B3799C59F16434715480B79140A7DD5C543408DB52B82DDDF2A4A5",
+  "runtime_log": "evidence/goal53/runtime/goal53-hism-tree-insights-20261128-airport-overview.log",
+  "runtime_log_sha256": "C9B8DD618DA0A8C3A16A32F2FA9276C226DCE7696B9EC41D4043D497B255BE64",
+  "trace": "evidence/goal53/runtime/goal53-hism-tree-insights-20261128-airport-overview.utrace",
+  "trace_sha256": "ACD20EF96BDBAFF40E8E58A5D42733FADB85E4CA784A4122FE5015BFD8A2F73D",
+  "trace_size_bytes": 155655904,
+  "fps_samples_observed": [
+    48.4,
+    47.6,
+    47.0
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0
+  ],
+  "simulation_state_captured": true,
+  "trace_channels": [
+    "cpu",
+    "gpu",
+    "frame",
+    "log",
+    "bookmark"
+  ],
+  "exec_cvars": null
+}

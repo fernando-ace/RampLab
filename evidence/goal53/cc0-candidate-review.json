@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-11-09",
+  "review_purpose": "Resume no-account permissive asset search for Goal 53 aircraft and GSE gaps",
+  "candidates": [
+    {
+      "name": "Regional Jet Airliner",
+      "publisher": "3DAssets.dev",
+      "listing": "https://3dassets.dev/assets/transport-collection-hd-regional-airliner-835b9681",
+      "direct_source": "https://cdn.3dassets.dev/assets/18702/v1/model.glb",
+      "license": "CC0 1.0 Universal, as stated by publisher",
+      "account_or_license_acceptance_required": false,
+      "source_file": "tools/goal53/assets/cc0-candidate-review/regional-airliner.glb",
+      "source_sha256": "AB646AFEE822F10CB09FC9275AFCEA3C8AE133BC2BE694F053DDDC465BAF32B8",
+      "blender_review": {
+        "tool": "Blender 5.2.3 LTS",
+        "mesh_objects": 13,
+        "triangles": 11528,
+        "dimensions_m": [22.87, 26.73, 6.685],
+        "image": "evidence/goal53/candidates/cc0-new-regional-airliner.png",
+        "image_sha256": "AA17842BEC63C68FAB000748FE494508469C32B68D4614455A411199D70D0FF0"
+      },
+      "disposition": "REJECTED_FOR_INTEGRATION",
+      "reason": "The isolated form and material read are less detailed than the already-integrated 68,780-triangle CC0 airliner and do not improve the packaged aircraft close view."
+    },
+    {
+      "name": "Business Jet",
+      "publisher": "Innerscene 3D Parts Library",
+      "listing": "https://www.innerscene.com/tools/library/3d-parts/business-jet-c2aaa000",
+      "direct_source": "https://files.innerscene.com/library/business-jet-c2aaa000/ab1ae44f50bd8c2588dc/business-jet.glb",
+      "license": "Original Innerscene model, CC0/public domain per listing",
+      "account_or_license_acceptance_required": false,
+      "source_file": "tools/goal53/assets/cc0-candidate-review/innerscene-business-jet.glb",
+      "source_sha256": "34615D7D44BC4679A847985BAF5B96F17B06F55E6665337675BD7D0B7DC3C034",
+      "blender_review": {
+        "tool": "Blender 5.2.3 LTS",
+        "mesh_objects": 12,
+        "triangles": 72612,
+        "dimensions_m": [21.048, 20.75, 5.657],
+        "image": "evidence/goal53/candidates/cc0-innerscene-business-jet.png",
+        "image_sha256": "F59A97D94BC218C0AB7714B3F96FCA6A9BA988F0DC181F1568941E673CED731C"
+      },
+      "disposition": "REVIEWED_NOT_IMPORTED",
+      "reason": "Detailed generic business jet, but its 20.75 m fuselage is not a scale match for the existing approximately 34.56 m regional airliner; aircraft geometry alone does not close the airport/GSE visual gaps."
+    },
+    {
+      "name": "Aircraft Tug With Tow Bar",
+      "publisher": "3DAssets.dev",
+      "listing": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-aircraft-tug-2c52813e",
+      "direct_source": "https://cdn.3dassets.dev/assets/32834/v1/model.glb",
+      "license": "CC0 1.0 Universal, as stated by publisher",
+      "account_or_license_acceptance_required": false,
+      "source_file": "tools/goal53/assets/3dassets-airfield/aircraft-tug-with-tow-bar.glb",
+      "source_sha256": "5CEF344B921C6FC2CFA8E206AB7644C8E85C4C1BC7ABE667EE93AD89C4CC95AC",
+      "duplicate_download_removed": true,
+      "blender_review_image": "evidence/goal53/candidates/cc0-new-aircraft-tug.png",
+      "blender_review_image_sha256": "0BE77A8774E71DB3C1855D1E1AA6C59F0CFA42631F8C53AE6AFD75ECF70F9C8E",
+      "disposition": "ALREADY_ACQUIRED_AND_REVIEWED",
+      "reason": "The direct download is byte-identical to the CC0 tug already acquired. Its simple flat-color geometry was already considered insufficient for the close-view production GSE bar."
+    }
+  ],
+  "no_marketplace_account_or_license_acceptance": true,
+  "no_purchase": true
+}

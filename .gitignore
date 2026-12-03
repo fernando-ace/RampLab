@@ -28,10 +28,13 @@ CMakeUserPresets.json
 *.pdb
 
 # Unreal generated state and build output
+/Intermediate/
+tools/goal53/assets/tevy-baggage-tractor/Intermediate/
 unreal/**/Binaries/
 unreal/**/DerivedDataCache/
 unreal/**/Intermediate/
 unreal/**/Saved/
+unreal/**/Build/
 unreal/**/*.sln
 
 # Project-local Cesium dependency and credentials

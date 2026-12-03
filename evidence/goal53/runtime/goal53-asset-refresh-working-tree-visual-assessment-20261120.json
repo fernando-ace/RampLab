@@ -1,0 +1,45 @@
+{
+  "iteration": "asset-refresh-working-tree-20261120",
+  "source_commit": "f42019414733ed8692babba5dc15c5cb570c6a38",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-asset-refresh-working-tree-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-apron-operation.png",
+      "active_aircraft_service": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-active-aircraft-service.png",
+      "gse_focused": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-gse-focused.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-cinematic-hero.png",
+      "taxi_operation": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-taxi-operation.png",
+      "gse_fuel_truck_active": "evidence/goal53/after/goal53-asset-refresh-working-tree-20261120-gse-fuel-truck-active.png"
+    },
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "The Overview still presents a sparse campus: terminal and apron are separated by broad empty terrain, apron stands and vehicles are tiny at this fixed camera, and the runway occupies a narrow edge of the composition. Apron and service views show a recognizable aircraft and distinct equipment but leave large areas of uniform pavement around the activity. The depot close view has a large empty foreground, while the parked vehicles remain visually stylized at this scale. The cinematic view remains a cyan aircraft over plain green terrain with the terminal distant. Current working-tree asset/material edits do not materially improve the fixed-view visual gates."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 48.8,
+    "reference_fps_max": 63.8,
+    "warmed_overview_fps_min": 56.4,
+    "warmed_overview_fps_max": 60.4,
+    "sampled_frames_over_500ms": 0,
+    "performance_gates": "PASS for this package run"
+  },
+  "architecture": {
+    "package_includes_uncommitted_worktree_changes": true,
+    "simulator_sources_changed_by_this_diagnostic": false,
+    "simulator_safety_checks_changed_by_this_diagnostic": false,
+    "demo_airport_yaml_changed_by_this_diagnostic": false,
+    "camera_definitions_changed_by_this_diagnostic": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

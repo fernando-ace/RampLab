@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-27",
+  "milestone": "denser CC0 campus-edge groves",
+  "base_commit": "6fcafbf90dcfa9b34af2d402a0a7e4fed7b69926",
+  "source_commit": "969f34ff669810aebd3bc08072995eed7714e7a4",
+  "working_tree_build": true,
+  "change": {
+    "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "trees_per_grove": 144,
+    "grove_count": 8,
+    "new_grove_target_instances": 1152,
+    "runtime_total_tree_instances": 2010,
+    "asset": "Poly Haven Tree Small 02 CC0 1.0; existing generated 10-triangle canopy impostor",
+    "collision": false,
+    "simulator_entities": false,
+    "placement": "deterministic; outside simulator-authored design surfaces and support footprints"
+  },
+  "packaged_runtime": {
+    "type": "Win64 Development packaged game",
+    "package": "artifacts/goal53/dense-campus-groves-20261127/Windows/RampLabViewer.exe",
+    "capture_index": "evidence/goal53/runtime/goal53-dense-campus-groves-full-capture-index-20261127.json",
+    "build_log": "evidence/goal53/runtime/goal53-dense-campus-groves-package-20261127.log",
+    "editor_build": "PASS",
+    "game_build": "PASS",
+    "views": 12,
+    "resolution": "1920x1200",
+    "live_simulation_state_all_views": true
+  },
+  "performance": {
+    "reference_fps_min": 47.2,
+    "reference_fps_max": 59.3,
+    "reference_gate_45fps": "PASS",
+    "warmed_overview_fps_samples": [
+      47.3,
+      50.7,
+      51.7,
+      52.5
+    ],
+    "warmed_overview_gate_45fps": "PASS",
+    "sampled_frames_over_500ms": 0
+  },
+  "release_ctest": {
+    "result": "PASS_232_OF_232",
+    "log": "evidence/goal53/runtime/goal53-dense-campus-groves-ctest-20261127.log"
+  },
+  "visual_review": {
+    "overview": "Improved: denser clusters read as small groves around the campus. The broad apron and most open terrain still dominate the fixed view.",
+    "runway_environment": "The groves remain clear of simulator surfaces; no misplaced tree/card observed in the inspected packaged ground-level view.",
+    "airport_density": "FAIL overall; the apron is still sparsely dressed.",
+    "aircraft": "FAIL production visual gate; close systems and surface detail remain incomplete.",
+    "gse": "FAIL production visual gate; recognizable authored shapes still read stylized.",
+    "portfolio": "FAIL; fewer than three views meet the original public-demo bar."
+  },
+  "invariants": {
+    "simulator_authority": "C++ snapshot remains authoritative; tree meshes are static presentation scenery",
+    "simulator_or_scenario_sources_changed": false,
+    "safety_and_operational_geometry_changed": false,
+    "fixed_camera_views_and_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "account_or_marketplace_interaction": false
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false,
+  "evaluation_status": "SUPERSEDED_DIAGNOSTIC_ONLY",
+  "fixed_camera_gate": "NOT_VALID_FOR_ACCEPTANCE",
+  "camera_deviation": {
+    "overview_pitch_degrees": -24.0,
+    "required_baseline_pitch_degrees": -47.0,
+    "reason": "The direct package command retained the worktree-local Overview preset. Images and FPS remain diagnostic; this run is excluded from original fixed-camera acceptance."
+  },
+  "corrected_fixed_camera_evaluation": "evidence/goal53/runtime/goal53-dense-campus-groves-fixed-assessment-20261127.json"
+}

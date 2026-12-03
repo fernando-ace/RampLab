@@ -1,0 +1,39 @@
+{
+  "asset": "Sparse Grass",
+  "publisher": "Poly Haven",
+  "author": "Amal Kumar",
+  "source_page": "https://polyhaven.com/a/sparse_grass",
+  "metadata_api": "https://api.polyhaven.com/files/sparse_grass",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://polyhaven.com/license",
+  "attribution_required": false,
+  "physical_width_m": 2.0,
+  "downloaded_utc_date": "2026-11-16",
+  "account_or_terms_acceptance": false,
+  "maps": [
+    {
+      "role": "base_color",
+      "file": "sparse_grass_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+      "bytes": 3733797,
+      "api_md5": "b181e9c61bae87c1bb9b14eecd767d65",
+      "sha256": "3B655DE96161164BF2324E136B3409AD8417C9F94750BC008E9C93EE507C2FAC"
+    },
+    {
+      "role": "normal_opengl",
+      "file": "sparse_grass_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
+      "bytes": 5892473,
+      "api_md5": "8ec54ff3b639e6e044ea83792d7c49b0",
+      "sha256": "5539A5913653A106A4E8A699A1D288F0B41907775B5FB36156EF5BE2E937718B"
+    },
+    {
+      "role": "roughness",
+      "file": "sparse_grass_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_rough_2k.jpg",
+      "bytes": 1729786,
+      "api_md5": "446cbe6254b1b210de44ef7c53da6204",
+      "sha256": "B023F187999956449B5F25DF19F4EAAE1C891F474E0A599B23D986118FE706D7"
+    }
+  ]
+}

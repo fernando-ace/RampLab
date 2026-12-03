@@ -1,0 +1,20 @@
+{
+  "status": "FOCUSED_SPOTCHECK_ONLY",
+  "source_commit": "a40e82ba7ce298617872b6c8afc724e8e6564d4f",
+  "capture_index": "evidence/goal53/runtime/goal53-concrete-projection-00012-contrast-capture-index.json",
+  "summary": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "sampled_fps_min": 35.4,
+    "sampled_fps_max": 37.1,
+    "all_samples_at_least_45_fps": false
+  },
+  "visual_review": {
+    "slab_scale_texture_repeat_reduced": true,
+    "apron_material_is_still_simple": true,
+    "airport_wide_visual_gate_evaluated": false,
+    "goal_complete": false
+  }
+}

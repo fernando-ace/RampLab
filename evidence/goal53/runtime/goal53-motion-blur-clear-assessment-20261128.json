@@ -1,0 +1,57 @@
+{
+  "goal": "53",
+  "candidate": "motion-blur-clear",
+  "result": "INCOMPLETE",
+  "rendering_change": {
+    "camera": "existing RampLabWorldActor camera",
+    "motion_blur_override": 0.0,
+    "purpose": "reduce high-speed replay smearing without changing camera or simulator movement",
+    "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp"
+  },
+  "visual_review": {
+    "taxi_aircraft_detail": "PARTIAL: packaged Taxi view has sharper windows, wing edges and landing gear than the V6 comparison; visible asset forms remain simplified.",
+    "airport_overview": "FAIL: broad apron and sparse airport dressing remain dominant.",
+    "production_aircraft_gse": "FAIL: aircraft and equipment remain below the requested production-quality bar.",
+    "three_view_portfolio": "FAIL: fewer than three fixed packaged views meet the original portfolio gate."
+  },
+  "runtime": {
+    "package_log": "evidence/goal53/runtime/goal53-motion-blur-clear-package-20261128.log",
+    "package_log_sha256": "07040564B10B5226FB42ACE042C4CE5207BCF52CE46F71A86C7B2E8719FAF9DC",
+    "protected_overview_camera_restored": true,
+    "camera_source_sha256_after_build": "4CAE6EF04D82F19F0640BA0E6C8611F1F157ABBEF70EA0FC0828269CA08F795B",
+    "capture_index": "evidence/goal53/runtime/goal53-motion-blur-clear-full-capture-index-20261128.json",
+    "capture_index_sha256": "B9C8B6AA28BAB9CB58D7D10124755AD77A7EB05F63C303EA46FA0C16AED34C78",
+    "runtime_type": "Packaged Win64 Development game",
+    "resolution": "1920x1200",
+    "reference_views": 12,
+    "all_views_have_live_simulation_state": true,
+    "fixed_fps_range": [
+      38.1,
+      50.4
+    ],
+    "fixed_fps_gate_minimum": 45.0,
+    "fixed_fps_gate_passed": false,
+    "warmed_overview_fps": [
+      46.4,
+      47.8,
+      46.8,
+      47.8
+    ],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms_zero": true,
+    "release_ctest": "232/232",
+    "ctest_log": "evidence/goal53/runtime/goal53-motion-blur-clear-simulator-ctest-20261128.log",
+    "ctest_log_sha256": "94D91A1AA2C93A9A783AE1C6EAE5730AAE754F751333121052D3FDE74CC9A8D7"
+  },
+  "authority_and_scope": {
+    "simulator_or_scenario_sources_changed": false,
+    "safety_validation_changed": false,
+    "airport_operational_geometry_changed": false,
+    "original_cameras_or_acceptance_thresholds_changed": false,
+    "cesium_enabled": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}

@@ -1,0 +1,77 @@
+{
+  "goal": "53",
+  "status": "INCOMPLETE",
+  "human_asset_action_required": false,
+  "source_commit": "b7c2052c04e91d91e81cf2c735b4e840b168a7ae",
+  "package": "artifacts/goal53-loader-detail-balanced-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-loader-detail-balanced-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366606336,
+      "sha256": "5AA4F1246D7AA636C83161998D06A103D5A1947AB0A983E3CD9F7B427F6AFC6F"
+    },
+    {
+      "path": "artifacts/goal53-loader-detail-balanced-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "E3CC940E777CD05B471EF13360ACB0F9EDE425E6738B76EC550218E6BE93047A"
+    },
+    {
+      "path": "artifacts/goal53-loader-detail-balanced-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 247081248,
+      "sha256": "2565FB28A9552B83821B6D16A6EF17E4026270AEBB17DDF639823DE94D44AC9A"
+    },
+    {
+      "path": "artifacts/goal53-loader-detail-balanced-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236850,
+      "sha256": "55294FE4EA28823EFA5A1AEC92FAF7FE4BE9756F327AECCC8F0235873E369DCC"
+    }
+  ],
+  "package_build_log": {
+    "path": "evidence/goal53/runtime/goal53-loader-detail-balanced-package-20261128.log",
+    "sha256": "A5A25B9B42DD448A37E6BE8B27FE7AF9DE6FB8BAFDC69D1FE6EA17F68AC5FCB7"
+  },
+  "capture_index": "evidence/goal53/runtime/goal53-loader-detail-balanced-full-capture-index-20261128.json",
+  "required_capture_count": 12,
+  "captured_capture_count": 12,
+  "capture_resolution": "1920x1200",
+  "live_simulation_state_on_all_views": true,
+  "performance": {
+    "fixed_view_fps_min": 29.7,
+    "fixed_view_fps_max": 40.6,
+    "fixed_view_gate": false,
+    "warmed_overview_samples": [
+      31.7,
+      38.1,
+      38.3,
+      38.5
+    ],
+    "warmed_overview_gate": false,
+    "sampled_frames_over_500ms_zero": true,
+    "threshold_fps": 45
+  },
+  "visual_review": {
+    "reviewed_packaged_views": [
+      "airport-overview",
+      "gse-focused",
+      "belt-loader-detail",
+      "low-angle-aircraft"
+    ],
+    "airport_overview": "FAIL: sparse apron and terrain dominate; weak airport-wide composition",
+    "production_gse": "FAIL: more recognizable forms, still simplified and below production bar",
+    "aircraft": "FAIL: simplified and not portfolio-ready",
+    "belt_loader_detail": "IMPROVED_SUBGATE: complete white-and-amber model/conveyor visible, not production pass",
+    "overall_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "ctest": "232/232",
+    "evidence": "evidence/goal53/runtime/goal53-original-three-wheel-belt-loader-ctest-20261128.log",
+    "simulator_and_scenario_sources_unchanged": true
+  },
+  "cesium_plugin": "Available locally at CesiumForUnreal 2.29.1; enabled",
+  "cc0_aircraft_static_mesh_route": "Resolved by Blender flatten plus FBX static-mesh import",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "pushed": false,
+  "merged": false
+}

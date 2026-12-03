@@ -1,0 +1,430 @@
+{
+  "queried_utc": "2026-11-12",
+  "api": "https://grab3d.com/api/v1/models.json",
+  "license": "CC0-1.0 for catalog models per publisher API documentation",
+  "catalog_count": 2422,
+  "matching_models": 23,
+  "high_detail_match_count": 0,
+  "relevant_models": [
+    {
+      "name": "Turbofan Jet Engine Cutaway",
+      "slug": "jet-engine",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 39382,
+      "tags": [
+        "jet engine",
+        "turbofan",
+        "cutaway",
+        "aircraft engine",
+        "aviation",
+        "mechanical part",
+        "machine part",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/jet-engine/"
+    },
+    {
+      "name": "Airport Terminal",
+      "slug": "airport-terminal",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 11268,
+      "tags": [
+        "airport",
+        "airport terminal",
+        "control tower",
+        "jet bridge",
+        "terminal",
+        "aviation",
+        "building",
+        "city builder",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/buildings/airport-terminal/"
+    },
+    {
+      "name": "Luggage Cart",
+      "slug": "luggage-cart",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 9288,
+      "tags": [
+        "luggage cart",
+        "baggage cart",
+        "suitcase",
+        "train station",
+        "railway",
+        "cozy game",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/props/luggage-cart/"
+    },
+    {
+      "name": "Sci-Fi Airlock",
+      "slug": "airlock",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 24040,
+      "tags": [
+        "airlock",
+        "sci fi door",
+        "hangar door",
+        "gate",
+        "space base",
+        "sci-fi",
+        "space game",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/sci-fi/airlock/"
+    },
+    {
+      "name": "Sci-Fi Terminal",
+      "slug": "sci-fi-terminal",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 10280,
+      "tags": [
+        "sci fi terminal",
+        "computer terminal",
+        "info kiosk",
+        "access terminal",
+        "space base",
+        "sci-fi",
+        "space game",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/sci-fi/sci-fi-terminal/"
+    },
+    {
+      "name": "Aircraft Hangar",
+      "slug": "hangar",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 19608,
+      "tags": [
+        "hangar",
+        "aircraft hangar",
+        "sliding doors",
+        "airfield",
+        "barrel roof",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/buildings/hangar/"
+    },
+    {
+      "name": "Airplane Stairs",
+      "slug": "airplane-stairs",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 18920,
+      "tags": [
+        "airplane stairs",
+        "stair truck",
+        "boarding stairs",
+        "ground support vehicle",
+        "apron",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/airplane-stairs/"
+    },
+    {
+      "name": "Airport Seating",
+      "slug": "airport-seating",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 14740,
+      "tags": [
+        "airport seating",
+        "gate bench",
+        "beam seating",
+        "waiting area",
+        "seats",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/furniture/airport-seating/"
+    },
+    {
+      "name": "Airship",
+      "slug": "airship",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 18966,
+      "tags": [
+        "airship",
+        "zeppelin",
+        "blimp",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/airship/"
+    },
+    {
+      "name": "Baggage Carousel",
+      "slug": "baggage-carousel",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 17328,
+      "tags": [
+        "baggage carousel",
+        "baggage claim",
+        "conveyor",
+        "luggage",
+        "suitcases",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/props/baggage-carousel/"
+    },
+    {
+      "name": "Biplane",
+      "slug": "biplane",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 19942,
+      "tags": [
+        "biplane",
+        "airplane",
+        "vintage plane",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "plane",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/biplane/"
+    },
+    {
+      "name": "Cargo Plane",
+      "slug": "cargo-plane",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 29788,
+      "tags": [
+        "cargo plane",
+        "military transport",
+        "plane",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/cargo-plane/"
+    },
+    {
+      "name": "Control Console",
+      "slug": "control-console",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 9756,
+      "tags": [
+        "control console",
+        "computer terminal",
+        "control panel",
+        "console",
+        "space",
+        "sci-fi",
+        "space game",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/sci-fi/control-console/"
+    },
+    {
+      "name": "Glider",
+      "slug": "glider",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 15836,
+      "tags": [
+        "glider",
+        "sailplane",
+        "plane",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/glider/"
+    },
+    {
+      "name": "Helicopter",
+      "slug": "helicopter",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 38420,
+      "tags": [
+        "helicopter",
+        "chopper",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/helicopter/"
+    },
+    {
+      "name": "Hot Air Balloon",
+      "slug": "hot-air-balloon",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 28408,
+      "tags": [
+        "hot air balloon",
+        "balloon",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/hot-air-balloon/"
+    },
+    {
+      "name": "Passenger Airplane",
+      "slug": "passenger-airplane",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 29706,
+      "tags": [
+        "passenger airplane",
+        "airplane",
+        "airliner",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "plane",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/passenger-airplane/"
+    },
+    {
+      "name": "Private Jet",
+      "slug": "private-jet",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 23104,
+      "tags": [
+        "private jet",
+        "jet",
+        "business jet",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "plane",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/private-jet/"
+    },
+    {
+      "name": "Propeller Plane",
+      "slug": "propeller-plane",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 28384,
+      "tags": [
+        "propeller plane",
+        "airplane",
+        "plane",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/propeller-plane/"
+    },
+    {
+      "name": "Seaplane",
+      "slug": "seaplane",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 19850,
+      "tags": [
+        "seaplane",
+        "floatplane",
+        "plane",
+        "aircraft",
+        "aviation",
+        "flight sim",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/vehicles/seaplane/"
+    },
+    {
+      "name": "Security Scanner",
+      "slug": "security-scanner",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 11800,
+      "tags": [
+        "security scanner",
+        "x-ray scanner",
+        "baggage scanner",
+        "security checkpoint",
+        "conveyor belt",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/electronics/security-scanner/"
+    },
+    {
+      "name": "Walk-Through Metal Detector",
+      "slug": "metal-detector",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 6652,
+      "tags": [
+        "metal detector",
+        "walk-through detector",
+        "security gate",
+        "security checkpoint",
+        "emissive",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/electronics/metal-detector/"
+    },
+    {
+      "name": "Windsock",
+      "slug": "windsock",
+      "tier": "lightweight",
+      "style": "stylized",
+      "triangles": 9092,
+      "tags": [
+        "windsock",
+        "wind cone",
+        "wind indicator",
+        "airfield",
+        "mast",
+        "airport",
+        "aviation",
+        "terminal",
+        "cozy",
+        "stylized"
+      ],
+      "page": "https://grab3d.com/models/props/windsock/"
+    }
+  ],
+  "summary": "The relevant airport/baggage/luggage set consists of lightweight stylized assets. The Luggage Cart is described on its model page as a station porter trolley for rail platforms, with colored suitcases/crate and a cozy railway style; it is not a suitable airport baggage tractor cart. No high-detail relevant asset was found."
+}

@@ -1,0 +1,51 @@
+{
+  "goal": "53",
+  "candidate": "forced_lod2_control_package",
+  "status": "VALID_BASELINE_CONTROL",
+  "source_commit": "ec5fa1d6ef5afb7b0459b6f306b0caea89664a70",
+  "working_tree_build": true,
+  "source_change": {
+    "file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "sha256": "E20C3DFD932F5E567F25D4C223340F6AAE6DE2DCD0045E96BC8C8C7F9ABA4B9B",
+    "change": "No source change for this package; source contains SetForcedLodModel(3) on the static display train. This is the forced-LOD control, not an automatic-LOD candidate.",
+    "simulator_authority_changed": false,
+    "airport_operational_geometry_changed": false,
+    "camera_presets_or_thresholds_changed": false
+  },
+  "package_index": "evidence/goal53/runtime/goal53-auto-lod-yard-detail-full-capture-index-20261129.json",
+  "package_binary_sha256": "7C4CDA3AEF7D033090CCD8C24A72078ADB284584F24968736E2EC3EA22991C09",
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 48.2,
+    "reference_fps_max": 59.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      52.4,
+      55.3,
+      55.3,
+      52.7
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "airport_wide_composition": "FAIL",
+    "production_gse": "FAIL",
+    "aircraft_portfolio": "FAIL",
+    "three_view_portfolio": "FAIL",
+    "yard_image": "evidence/goal53/after/goal53-auto-lod-yard-detail-20261129-gse-focused.png",
+    "finding": "The passing performance control still shows stylized GSE and weak airport-wide composition; it does not meet Goal 53 visual gates."
+  },
+  "regressions": {
+    "release_ctest": "232/232 carried forward; simulator/scenario/safety code unchanged",
+    "zero_spend": true,
+    "KAUO": "DATA_BLOCKED"
+  },
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}

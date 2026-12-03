@@ -1,0 +1,27 @@
+15:10:52 | INFO: Data are loaded, start creating Blender stuff
+15:10:52 | INFO: Blender create Mesh node 0
+15:10:52 | INFO: Blender create Mesh node 1
+15:10:52 | INFO: Blender create Mesh node 2
+15:10:52 | INFO: Blender create Mesh node 3
+15:10:52 | INFO: Blender create Mesh node 4
+15:10:52 | INFO: glTF import finished in 0.03s
+00:08.437  render           | Saved: 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\asset-research-review\polyfork-container-dolly-review.png'
+POLYFORK_DOLLY_REVIEW {
+  "source": "https://polyfork.dev/asset/container-dolly-0e4b32",
+  "download_url": "https://polyfork.dev/cdn/container-dolly-0e4b32.glb",
+  "license": "CC BY 4.0",
+  "attribution": "Container Dolly by Polyfork, https://polyfork.dev/asset/container-dolly-0e4b32, CC BY 4.0",
+  "dimensions_m": [
+    1.62,
+    3.165,
+    0.85
+  ],
+  "triangles": 2510,
+  "mesh_objects": 5,
+  "sha256": "1E0717E284EF59BEC152AEF6CB24ABC43D7144D974EEA418AC3EC24E420AC8CA",
+  "disposition": "REVIEWED_NOT_INTEGRATED: a flat-bed ULD dolly with side guides, not a baggage cart train; modest low-poly detail would not address the close GSE quality gap."
+}
+
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

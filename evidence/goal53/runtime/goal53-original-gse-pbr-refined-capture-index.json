@@ -1,0 +1,95 @@
+{
+  "source_commit": "820ab93",
+  "working_tree_build_note": "Original GSE meshes, UVs, material instances, and project-owned PBR detail maps were generated/imported after 820ab93. Protected camera/config worktree state was present at build time. Simulator and scenario sources are unchanged.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-refined-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-refined-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366523904,
+      "sha256": "3BB028B550B6DB1416DBA8E761A32E486F1AA4FBD2AD04E57774DC357FA537EA"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-refined-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "EC39DDB47175FCEA460424782CA008092F4CFE05EE3733218DC18B4004941BD8"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-refined-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 183318064,
+      "sha256": "D447F4EF5214065A50C47A0BFC5E1396492B922898B02EFBEBA020924646961B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-refined-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 176752,
+      "sha256": "DA2A132D9C59E9404661F1BCF1044B0B29C6AEAF3742EC852414E495A37A3DA6"
+    }
+  ],
+  "build_log": "evidence/goal53/runtime/goal53-original-gse-pbr-refined-package.log",
+  "material": "/Game/Goal53/GSE/PBR/M_GSE_SurfaceDetail",
+  "asset_manifest": "tools/goal53/assets/original-gse/pbr/provenance.json",
+  "summary": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_sample_count": 2,
+    "fps_min": 43.9,
+    "fps_max": 47.2,
+    "all_spotcheck_samples_at_least_45_fps": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "full_12_view_gate_replaced": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "production_visual_gate_passed": false,
+    "awaiting_direct_packaged_review": false,
+    "observations": [
+      "PBR micro-normal response is restrained and no longer creates patchy highlights",
+      "airport overview remains sparse with disconnected pale apron areas",
+      "equipment-yard framing remains dominated by a blank dark depot facade and empty paving",
+      "original GSE silhouettes remain below the production-quality close-view bar"
+    ]
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "820ab93",
+      "image": "evidence/goal53/after/goal53-original-gse-pbr-refined-airport-overview.png",
+      "image_sha256": "53725C1DE45D914CDACBE757D15640C4921F1BB7A51144CCF6E25C5FD8C67F1E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-gse-pbr-refined-airport-overview.log",
+      "runtime_log_sha256": "9920611D6C862D6F9DF0AE8C70FD0B10B9D3D11F5FA7B1FED369FE1D627F4206",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "820ab93",
+      "image": "evidence/goal53/after/goal53-original-gse-pbr-refined-gse-focused.png",
+      "image_sha256": "1DDDE428F5356B26FF7FAD273222EBFA14BE405D1FDDAD5A2257CB0395B2A5BF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-gse-pbr-refined-gse-focused.log",
+      "runtime_log_sha256": "136E65DBE37D63BD17C5C2D5D5F4979B54DE6CA2178644AE6BE328F4E56711F0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "airport-overview",
+  "camera": "Airport Overview",
+  "mode": "presentation",
+  "source_commit": "41888fa+working-tree-render-scale60",
+  "image": "evidence/goal53/after/goal53-rscale60-41888fa-airport-overview.png",
+  "image_sha256": "7028DFC9A0A91B0BF64737F41516F148E900D7234462F2461EB37C398973AC62",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-rscale60-41888fa-airport-overview.log",
+  "runtime_log_sha256": "E5A750253C67AC8F4D9E5A5250FB1C347FBC7927C858C692D88B7FB5FE3202FC",
+  "simulation_state_captured": true,
+  "fps_samples_observed": [
+    41.9,
+    45.0,
+    45.8,
+    46.1,
+    46.3,
+    46.4,
+    46.2,
+    46.1,
+    45.9,
+    45.7
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "render_scale_percent": 60,
+  "source_file_sha256": "186ad91ac6f2de10c05254950f85505a1c47145cbcb7f50cefd7e962f5f41546",
+  "working_tree_change": "RampLabDemoGameMode.cpp uses 60 percent internal rendering scale; simulator/world actor state was not changed by this iteration"
+}

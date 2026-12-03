@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-09",
+  "candidate": "FlightGear Boeing 777 catering/service truck",
+  "source_repository": "https://github.com/franck-vmd/Boeing-777-Flightgear",
+  "source_revision": "cfa61378d1210a33e0520d4459d0baf1cf1511f5",
+  "source_path": "777-VMD/Models/Ground/Services/Catering",
+  "license": "GPL-2.0 (repository LICENSE retained)",
+  "license_url": "https://github.com/franck-vmd/Boeing-777-Flightgear/blob/main/LICENSE",
+  "asset": "Catering_Loader_Truck_VolvoFM_2R",
+  "assessment": "ACQUIRED_AND_INTEGRATED_AS_STATIC_NON_OPERATIONAL_GSE_DRESSING",
+  "geometry": {
+    "texture_assignments": "XML material-animation entries preserved by converter",
+    "coordinate_conversion": "AC3D extraction to GLB, Blender glTF reimport to apply source metadata, ground-centered origin, then Unreal-compatible FBX export (-Z forward, Y up); no runtime flip is applied",
+    "material_slots": 5,
+    "triangles": 13324,
+    "unreal_full_dimensions_m": [
+      3.369,
+      9.982,
+      4.815
+    ],
+    "source_dimensions_m": [
+      3.369,
+      9.982,
+      4.815
+    ],
+    "unreal_asset_sha256": "C80AAF607248215A7D7AF8F70C734FEE35ECE5FA572F15C591664AB563552891"
+  },
+  "visual_review": "evidence/goal53/asset-research-review/flightgear-777-catering-truck.png",
+  "source_files": [
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/LICENSE",
+      "sha256": "189B1AF95D661151E054CEA10C91B3D754E4DE4D3FECFB074C1FB29476F7167B"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/README.md",
+      "sha256": "3AFDE8BD03436D48871AA988AF84741741CC2CAE17AB0E2D7C4E840BF3619098"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/Catering_Loader_Truck_VolvoFM_2R.ac",
+      "sha256": "0A933297BB19813CBF8B55B67A7948FC69A10C7903512A77914A20540E77B444"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/Catering_Loader_Truck_VolvoFM_2R.xml",
+      "sha256": "C4A440A2FB277312FA5B5B00CA235A841CAC532CCBACBD368EF5B829B511F8F7"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/Catering_Loader_Truck_VolvoFM.png",
+      "sha256": "159E2E8A13D3C110181E6AE6753301DAEE2B754C1AB94F22C991BD5DF630C795"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/Catering_Loader_Truck_VolvoFM_cargo.png",
+      "sha256": "D309DDE8F92DA430FABFE5AD57B84DB7E86615733DA7FABC3C9A611FA832B0A0"
+    },
+    {
+      "path": "tools/goal53/assets/flightgear-gpl2-catering-truck/complet.png",
+      "sha256": "47134AB9D85D13053863B7F96E052695C0F4F6DD55B9785B408C14170001226A"
+    },
+    {
+      "path": "Intermediate/goal53-static-fbx/flightgear-gpl2-catering-truck.fbx",
+      "sha256": "A1C104E68761166A9865AEE144E68CDDD4D0FA6F6A402B3DFF87F74AE5B568A6"
+    }
+  ],
+  "runtime_use": "parked inside simulator-authored GSE depot footprint; no collision; no simulator roster, service state, transform, route, or event changes",
+  "limitations": [
+    "Upstream commercial Gate Gourmet livery is preserved as authored.",
+    "Import reports degenerate tangent bases and near-zero binormals on some source mesh sections; packaged visual review required.",
+    "Baggage tractor and connected cart set are not solved by this asset."
+  ],
+  "package_log": "evidence/goal53/package-gpl2-catering-truck.log",
+  "import_log": "evidence/goal53/import-gpl2-catering-truck-summary.log"
+}

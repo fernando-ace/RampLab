@@ -1,0 +1,62 @@
+{
+  "source_commit": "93c5e14250d66d14ad7553a8a74ecbf8fa0153e2",
+  "working_tree_build": true,
+  "change": "CC0 Tevy three-cart baggage train exported as a single static LOD group and placed in one non-operational GSE depot bay; static instance forced to source LOD2.",
+  "asset": {
+    "license": "CC0 1.0 Universal as stated by publisher; no account, terms acceptance, or spend.",
+    "generator": "tools/goal53/assets/tevy-baggage-tractor/export_static_train.py",
+    "importer": "tools/goal53/import_public_airfield_assets.py -Goal53Assets=TevyStaticBaggageTrain",
+    "unreal_asset": "/Game/Goal53/GSE/SM_TevyStaticBaggageTrain",
+    "lod_triangles": [
+      66398,
+      18310,
+      10176
+    ],
+    "material_slots": 9,
+    "placement": "static collisionless scenery; no simulator entity or route; active articulated train remains snapshot-driven"
+  },
+  "builds": {
+    "editor": "PASS",
+    "game": "PASS",
+    "package": "artifacts/goal53-tevy-static-train-lod2-20261128/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-package-20261128.log",
+    "cesium_for_unreal": "2.29.1 project-local and enabled"
+  },
+  "runtime": {
+    "capture_index": "evidence/goal53/runtime/goal53-tevy-static-train-lod2-20261128-full-capture-index-20261128.json",
+    "views_required": 12,
+    "views_captured": 12,
+    "all_1920x1200": true,
+    "all_include_simulation_state": true,
+    "fixed_fps_min": 37.9,
+    "fixed_fps_max": 52.4,
+    "fixed_view_gate": "FAIL: cold Airport Overview sample was 37.9 FPS (<45); other eleven views were 46.8-52.4 FPS",
+    "warmed_overview_fps": [
+      46.9,
+      48.9,
+      48.7,
+      49.4
+    ],
+    "warmed_overview_gate": "PASS",
+    "frames_over_500ms": "zero"
+  },
+  "visual_review": {
+    "airport_overview": "FAIL: broad sparse apron and turf still dominate the composition",
+    "gse": "FAIL: the depot staging remains stylized; the newly integrated parked train does not materially elevate the yard image",
+    "three_portfolio_ready_views": "FAIL",
+    "overall_goal53_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_scenario_safety_sources_changed": false,
+    "release_ctest": "232/232 carried forward from prior viewer-only milestone; not rerun for this static presentation asset"
+  },
+  "authority_and_constraints": {
+    "snapshot_transforms_authoritative": true,
+    "viewer_added_operational_decisions": false,
+    "original_cameras_and_thresholds_changed": false,
+    "cesium_human_action_required": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "overall_goal53": "INCOMPLETE: production GSE quality, airport composition, three portfolio views, and the cold fixed-view FPS threshold remain open."
+}

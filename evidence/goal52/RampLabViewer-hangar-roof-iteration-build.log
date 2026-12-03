@@ -1,0 +1,32 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RampLabViewer Win64 Development C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\Ferna\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (16 physical cores, 22 logical cores)
+  Executing up to 16 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+UHT compiled-in object format Default
+UHT processed RampLabViewer in 5.9108867 seconds (0 generated files written)
+Building RampLabViewer...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from CesiumRuntime unity file: CalcBounds.cpp, Cesium3DTileset.cpp, Cesium3DTilesetLifecycleEventReceiver.cpp, Cesium3DTilesetRoot.cpp, CesiumActors.cpp, CesiumAzureMapsRasterOverlay.cpp, CesiumBingMapsRasterOverlay.cpp, CesiumBoundingVolumeComponent.cpp, CesiumCamera.cpp, CesiumCameraManager.cpp, CesiumCartographicPolygon.cpp, CesiumCompat.cpp, CesiumCreditSystem.cpp, CesiumCreditSystemBPLoader.cpp, CesiumCustomVersion.cpp, CesiumDebugColorizeTilesRasterOverlay.cpp, CesiumEllipsoid.cpp, CesiumEllipsoidFunctions.cpp, CesiumEncodedMetadataUtility.cpp, CesiumFeatureIdAttribute.cpp, CesiumFeatureIdSet.cpp, CesiumFeatureIdTexture.cpp, CesiumFeaturesMetadataComponent.cpp, CesiumFlyToComponent.cpp, CesiumGaussianSplatDataInterface.cpp, CesiumGaussianSplatSubsystem.cpp, CesiumGeocoderServiceBlueprintLibrary.cpp, CesiumGeoJsonDocument.cpp, CesiumGeoJsonDocumentRasterOverlay.cpp, CesiumGeoJsonObject.cpp, CesiumGeoJsonObjectIterator.cpp, CesiumGeoreference.cpp, CesiumGlobeAnchorComponent.cpp, CesiumGlobeAnchoredActorComponent.cpp, CesiumGltfComponent.cpp, CesiumGltfGaussianSplatComponent.cpp, CesiumGltfInstancedComponent.cpp, CesiumGltfLinesComponent.cpp, CesiumGltfLinesSceneProxy.cpp, CesiumGltfPointsComponent.cpp, CesiumGltfPointsSceneProxy.cpp, CesiumGltfPrimitiveComponent.cpp, CesiumGltfPrimitiveEdges.cpp, CesiumGltfTextures.cpp, CesiumGltfVoxelComponent.cpp, CesiumGoogleMapTilesRasterOverlay.cpp, CesiumIonRasterOverlay.cpp, CesiumIonServer.cpp, CesiumLifetime.cpp, CesiumMaterialUserData.cpp, CesiumMetadataComponent.cpp, CesiumMetadataEncodingDetails.cpp, CesiumMetadataEnum.cpp, CesiumMetadataPickingBlueprintLibrary.cpp, CesiumMetadataPrimitive.cpp, CesiumMetadataUtilityBlueprintLibrary.cpp, CesiumMetadataValue.cpp, CesiumMetadataValueType.cpp, CesiumModelMetadata.cpp, CesiumOriginShiftComponent.cpp, CesiumPointAttenuationVertexFactory.cpp, CesiumPolygonRasterOverlay.cpp, CesiumPrimitive.cpp, CesiumPrimitiveFeatures.cpp, CesiumPrimitiveMetadata.cpp, CesiumPropertyArray.cpp, CesiumPropertyArrayBlueprintLibrary.cpp, CesiumPropertyAttribute.cpp, CesiumPropertyAttributeProperty.cpp, CesiumPropertyTable.cpp, CesiumPropertyTableProperty.cpp, CesiumPropertyTexture.cpp, CesiumPropertyTextureProperty.cpp, CesiumRasterOverlay.cpp, CesiumRuntime.cpp, CesiumRuntimeSettings.cpp, CesiumSampleHeightMostDetailedAsyncAction.cpp, CesiumSubLevelComponent.cpp, CesiumSubLevelSwitcherComponent.cpp, CesiumSunSky.cpp, CesiumTextureResource.cpp, CesiumTextureUtility.cpp, CesiumTile.cpp, CesiumTileExcluder.cpp, CesiumTileExcluderAdapter.cpp, CesiumTileMapServiceRasterOverlay.cpp, CesiumTransforms.cpp, CesiumUrlTemplateRasterOverlay.cpp, CesiumVectorStyle.cpp, CesiumVectorTilesRasterOverlay.cpp, CesiumViewExtension.cpp, CesiumVoxelMetadataComponent.cpp, CesiumVoxelRendererComponent.cpp, CesiumWebMapServiceRasterOverlay.cpp, CesiumWebMapTileServiceRasterOverlay.cpp, CesiumWgs84Ellipsoid.cpp, EncodedFeaturesMetadata.cpp, EncodedMetadataConversions.cpp, ExtensionImageAssetUnreal.cpp, GenerateMaterialUtility.cpp, GeoTransforms.cpp, GlmLogging.cpp, GlobeAwareDefaultPawn.cpp, ScreenCreditsWidget.cpp, SpdlogUnrealLoggerSink.cpp, UnrealAssetAccessor.cpp, UnrealMetadataConversions.cpp, UnrealPrepareRendererResources.cpp, UnrealTaskProcessor.cpp, VecMath.cpp, VoxelMegatextures.cpp, VoxelOctree.cpp, Cesium3DTileset.spec.cpp, CesiumCameraManager.spec.cpp, CesiumFeatureIdAttribute.spec.cpp, CesiumFeatureIdSet.spec.cpp, CesiumFeatureIdTexture.spec.cpp, CesiumGeoJsonDocument.spec.cpp, CesiumGeoreference.spec.cpp, CesiumGlobeAnchor.spec.cpp, CesiumGltfSpecUtility.cpp, CesiumLoadTestCore.cpp, CesiumMetadataPickingBlueprintLibrary.spec.cpp, CesiumMetadataValue.spec.cpp, CesiumOriginShiftComponent.spec.cpp, CesiumPrimitiveFeatures.spec.cpp, CesiumPropertyArray.spec.cpp, CesiumPropertyAttribute.spec.cpp, CesiumPropertyAttributeProperty.spec.cpp, CesiumPropertyTable.spec.cpp, CesiumPropertyTableProperty.spec.cpp, CesiumPropertyTexture.spec.cpp, CesiumPropertyTextureProperty.spec.cpp, CesiumSceneGeneration.cpp, CesiumTestHelpers.cpp, CesiumTextureUtility.spec.cpp, GeoTransforms.spec.cpp, GlobeAwareDefaultPawn.spec.cpp, GooglePhotorealistic3dTilesLoad.perf.cpp, GoogleTilesTestSetup.cpp, SampleHeightMostDetailed.perf.cpp, SampleHeightMostDetailed.spec.cpp, SampleTilesetsLoad.perf.cpp, SubLevels.spec.cpp, TestRegionPolygons.cpp, TileLoadingSoakTest.cpp, UnrealAssetAccessor.spec.cpp, UnrealMetadataConversions.spec.cpp, VecMath.spec.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 16 physical cores, 22 logical cores
+  Memory 31.46 GB physical, 36.34 GB/60.87 GB committed
+  UBA Storage capacity 40 GB
+[1/6] Compile [x64] RampLabDemoGameMode.cpp
+[2/6] Compile [x64] Module.RampLabIntegration.gen.cpp
+[3/6] Compile [x64] RampLabWorldActor.cpp
+[4/6] Compile [x64] RampLabAirportEnvironment.cpp
+[5/6] Link [x64] RampLabViewer.exe
+[6/6] WriteMetadata RampLabViewer.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 76.32 seconds
+Output binary: C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Binaries\Win64\RampLabViewer.exe
+
+Result: Succeeded
+Total execution time: 84.41 seconds
+Trace written to file C:\Users\Ferna\AppData\Local\UnrealBuildTool\Trace.uba with size 11.8kb

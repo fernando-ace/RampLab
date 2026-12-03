@@ -1,0 +1,41 @@
+{
+  "source_commit": "91decec",
+  "runtime": "Packaged Win64 Development game",
+  "asset": "/Game/Goal53/Environment/SM_CC0AirportTerminalNoBridges",
+  "scale": 0.9,
+  "result": {
+    "id": "airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "91decec",
+    "image": "evidence/goal53/after/goal53-terminal-scale90-20261117-airport-overview.png",
+    "image_sha256": "DDC90C08242FD09D0AD043DD8933249DFCD66D814A317DB95F7488FFA59B1C03",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-terminal-scale90-20261117-airport-overview.log",
+    "runtime_log_sha256": "6ACA77FB2963E7720CBA9FD8FA3356627DD7C8D13F756C45DF8D42A6CE67937C",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      41.3
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  },
+  "visual_gate_passed": false,
+  "note": "Targeted iteration capture; full 12-view suite not performed.",
+  "base_commit": "91decec",
+  "package": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\unreal\\RampLabViewer\\Intermediate\\goal53-terminal-scale90-package\\Windows\\RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "working_tree_build_note": "Final 0.9-scale package was built from the uncommitted terminal-variant viewer integration on top of base commit 91decec; the capture helper records that base revision in the view.",
+  "build_logs": {
+    "game": {
+      "path": "evidence/goal53/runtime/goal53-terminal-scale90-game-build.log",
+      "sha256": "AA719BF17BF270A8067D68ABDB787267CFF33BD300CB41CF57F8E945A04A5F26"
+    },
+    "package": {
+      "path": "evidence/goal53/runtime/goal53-terminal-scale90-package.log",
+      "sha256": "8C600A52957CBB45182964F2E3CA576AE72283EAFB3BA4CC9BC448EDDFD01F47"
+    }
+  }
+}

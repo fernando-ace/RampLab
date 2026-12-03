@@ -1,0 +1,65 @@
+{
+  "goal": "53",
+  "status": "INCOMPLETE_ACTIVE",
+  "source_commit": "cfca231fea579ecdf4b92424bd38e51de57edb44",
+  "package": "artifacts/goal53-gse-instanced-materials-20261128/Windows/RampLabViewer.exe",
+  "package_log": "evidence/goal53/runtime/goal53-gse-instanced-materials-package-20261128.log",
+  "full_capture_index": "evidence/goal53/runtime/goal53-gse-instanced-materials-full-capture-index-20261128.json",
+  "supplemental_equipment_detail_index": "evidence/goal53/runtime/goal53-gse-instanced-materials-equipment-detail-index-20261128.json",
+  "asset_pipeline": {
+    "original_belt_loader": {
+      "status": "IMPORTED_STATIC_MESH_WITH_THREE_LODS",
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBeltLoader",
+      "material_slots": 10,
+      "envelope_m": [7.752, 1.8275, 2.9386],
+      "working_sill_height_m": 2.68,
+      "rights": "Original RampLab project-authored geometry and material definitions; no third-party model or texture."
+    },
+    "instanced_gse_material_compatibility": "FIXED; no default-material fallback warnings in the latest GSE capture logs",
+    "cc0_aircraft_interchange_mismatch": "RESOLVED by flattening rigid GLB content to FBX static meshes with preserved material slots and generated LODs",
+    "cesium_for_unreal": {
+      "available": true,
+      "version": "2.29.1",
+      "path": "unreal/RampLabViewer/Plugins/CesiumForUnreal",
+      "build_verified": true,
+      "account_interaction": false
+    }
+  },
+  "builds": {
+    "editor": "PASS",
+    "win64_development_game_and_package": "PASS",
+    "overview_camera_source_restored_by_hash": true
+  },
+  "runtime": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "resolution": "1920x1200",
+    "live_simulation_state_in_all_views": true,
+    "fixed_fps_min": 24.5,
+    "fixed_fps_max": 37.2,
+    "fixed_fps_gate": "FAIL; requires >=45",
+    "warmed_overview_fps": [33.3, 34.4, 34.1, 34.2],
+    "warmed_overview_fps_gate": "FAIL; requires >=45",
+    "frames_over_500ms": 0,
+    "visual_gate": "FAIL",
+    "visual_deficiencies": [
+      "Overview composition remains sparse with broad empty apron and grass areas.",
+      "Baggage tractor/cart and belt-loader geometry still reads as simplified and below production quality.",
+      "Aircraft remains simplified in low-angle packaged view; airport-wide captures are not portfolio-ready."
+    ]
+  },
+  "release_ctest": {
+    "passed": 232,
+    "total": 232,
+    "result": "PASS",
+    "log": "evidence/goal53/runtime/goal53-original-three-wheel-belt-loader-ctest-20261128.log"
+  },
+  "authority_and_safety": {
+    "simulator_authority_preserved": true,
+    "simulator_or_scenario_sources_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "original_camera_and_thresholds_changed": false,
+    "spend_usd": 0,
+    "human_asset_action_required": false
+  }
+}

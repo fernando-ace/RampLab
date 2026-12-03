@@ -1,0 +1,44 @@
+{
+  "experiment": "AMVLab A320 on two synthetic Demo Airport aircraft",
+  "date": "2026-11-29",
+  "source_commit": "d6fdf9cee3cb361d75be9677dc4d434739381a79",
+  "experimental_source_change_retained": false,
+  "packaged_game": "artifacts/goal53-amvlab-a320-doubled-livery-20261128/Windows/RampLabViewer.exe",
+  "editor_build": "PASS",
+  "package_build": "PASS",
+  "captures": {
+    "taxi": {
+      "image": "evidence/goal53/after/goal53-amvlab-a320-doubled-livery-retry-taxi-operation.png",
+      "live_simulator_state": true,
+      "resolution": "1920x1200",
+      "sampled_fps": [45.5, 44.4, 40.4],
+      "frames_over_500ms": 0
+    },
+    "low_angle_aircraft": {
+      "image": "evidence/goal53/after/goal53-amvlab-a320-doubled-livery-retry-low-angle-aircraft.png",
+      "live_simulator_state": true,
+      "resolution": "1920x1200",
+      "sampled_fps": [29.3],
+      "frames_over_500ms": 0
+    },
+    "overview": {
+      "image": "evidence/goal53/after/goal53-amvlab-a320-doubled-livery-airport-overview.png",
+      "live_simulator_state": true,
+      "resolution": "1920x1200",
+      "sampled_fps": [41.5],
+      "frames_over_500ms": 0
+    }
+  },
+  "review": {
+    "aircraft_detail": "AMVLab geometry is visibly more detailed than the CC0 narrow-body it replaces.",
+    "repetition": "The second A320 makes the same-airframe repetition more obvious.",
+    "airport_composition": "Overview and low-angle views remain sparse and dominated by broad pavement; building scale and placement still weaken composition.",
+    "decision": "Revert the second-A320 stable-ID mapping. Keep the existing primary A320; preserve distinct CC0 fleet variants.",
+    "fixed_fps_gate": "FAIL; low-angle 29.3 FPS and taxi samples include 44.4 and 40.4 FPS against the unchanged 45 FPS gate.",
+    "goal53_visual_gate": "FAIL",
+    "human_asset_action_required": false,
+    "kauo_status": "DATA_BLOCKED",
+    "simulator_authority_changed": false,
+    "zero_spend": true
+  }
+}

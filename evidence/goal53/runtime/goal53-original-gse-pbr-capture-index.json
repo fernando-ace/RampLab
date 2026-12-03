@@ -1,0 +1,108 @@
+{
+  "source_commit": "820ab93",
+  "working_tree_build_note": "Original GSE meshes, UVs, material instances, and project-owned PBR detail maps were generated/imported after 820ab93. Protected camera/config worktree state was present at build time. Simulator and scenario sources are unchanged.",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366523904,
+      "sha256": "3BB028B550B6DB1416DBA8E761A32E486F1AA4FBD2AD04E57774DC357FA537EA"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "EC39DDB47175FCEA460424782CA008092F4CFE05EE3733218DC18B4004941BD8"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 183508528,
+      "sha256": "0E0B1B1752808F8B30B4877DA93013D917EB6A501C83347A577E66FFBA4A48A9"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-gse-pbr-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 176752,
+      "sha256": "464B085907D5B8FC8260C7E94B56F0EFDCDEA5E977E60CBB5E9EDDD79412FC27"
+    }
+  ],
+  "build_log": "evidence/goal53/runtime/goal53-original-gse-pbr-package.log",
+  "material": "/Game/Goal53/GSE/PBR/M_GSE_SurfaceDetail",
+  "asset_manifest": "tools/goal53/assets/original-gse/pbr/provenance.json",
+  "summary": {
+    "captured_views": 3,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_sample_count": 3,
+    "fps_min": 43.7,
+    "fps_max": 48.8,
+    "all_spotcheck_samples_at_least_45_fps": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "full_12_view_gate_replaced": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "production_visual_gate_passed": false,
+    "awaiting_direct_packaged_review": true
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "820ab93",
+      "image": "evidence/goal53/after/goal53-original-gse-pbr-airport-overview.png",
+      "image_sha256": "DC2D139BBB1F592DF7E3B520C00F2928C017844357BC3E3F93689752898DB765",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-gse-pbr-airport-overview.log",
+      "runtime_log_sha256": "686063639B8286C3274B84543B985CA404C14FC39D19A4E284F57813D3DE1458",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "820ab93",
+      "image": "evidence/goal53/after/goal53-original-gse-pbr-gse-focused.png",
+      "image_sha256": "9CFCA14F4F25558B5CE961CA144116B63DE82CD059AC2C6EF32CC03545722D1F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-gse-pbr-gse-focused.log",
+      "runtime_log_sha256": "0E2B7F3594497CEBCD2A0DB53C8B4EA41D2BB98203514CDD09733384AC4B6C41",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "820ab93",
+      "image": "evidence/goal53/after/goal53-original-gse-pbr-active-aircraft-service.png",
+      "image_sha256": "EE09630A6CA2027B19009C6265B60CFD0F3E479E2EA4558C3EBCFA0870B685A3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-gse-pbr-active-aircraft-service.log",
+      "runtime_log_sha256": "91341B25C3063E2991E051BB35B87515C9673FC0A4E2054FE84359500ED33740",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ]
+}

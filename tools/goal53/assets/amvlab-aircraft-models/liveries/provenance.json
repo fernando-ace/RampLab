@@ -1,0 +1,57 @@
+{
+  "source": {
+    "path": "Intermediate/goal53-static-fbx/amvlab-a320-textures/UV_1KLM_random01_no_logo.png",
+    "sha256": "F331DF7AB669AD9299BD13EFBF63E03B588A7CBF127FAF54ED9507703C876462",
+    "upstream_model": "tools/goal53/assets/amvlab-aircraft-models/A320_nologo.glb",
+    "license": "CC BY 4.0; derived texture adaptation of A320_nologo by amvlab",
+    "attribution": "A320_nologo by amvlab, CC BY 4.0; changes made."
+  },
+  "generator": "tools/goal53/generate_aircraft_livery_variants.py",
+  "method": "Preserve alpha and unsaturated pixels; re-hue only saturated cyan/navy paint, scaling saturation and value to the recorded restrained palette.",
+  "variants": [
+    {
+      "variant": "amber",
+      "path": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Amber.png",
+      "sha256": "2E6D00FF2A0EE3BAF3643BF67F2529A2E5CC45D8DEE114EC4417DF0C6CE8FFF2",
+      "palette": "copper amber with deep oxblood"
+    },
+    {
+      "variant": "forest",
+      "path": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Forest.png",
+      "sha256": "4C393D4C42CF6279FE6674B3BC44B9F7E295253F58E095B0D597A4EE86A052EF",
+      "palette": "muted sage with deep spruce"
+    },
+    {
+      "variant": "slate",
+      "path": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Slate.png",
+      "sha256": "2BE68277E5601B02E4F995EC5CE2C95093B66EFCFAC3DFB4E5EA412D7FDEFCC4",
+      "palette": "restrained slate blue with midnight navy"
+    }
+  ],
+  "unreal_assets": [
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320Livery_Amber.uasset",
+      "sha256": "9A1A31CFDBDDD5DB120E046E7DB69A60E64803E8FD2BBC0330B8F0F5880A4752"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery_Amber.uasset",
+      "sha256": "73AD35FC68706E28FCE41BACFE76CB94E8FCE00BE77E7ED4976932ED466D34C5"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320Livery_Forest.uasset",
+      "sha256": "FFC520EFEC98FF180A3A4CFB9B9B7E82820DB75C95CF3FB6D0EC15B1D893B8A0"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery_Forest.uasset",
+      "sha256": "9F1E64F3297DEEE7F25C99E10FD67F10FF49858E734EFDC14F915AE0AE236ED4"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320Livery_Slate.uasset",
+      "sha256": "D29624044285B2542F427C709EC2C9FC1EAC9AD0F1AA189EF97E185F7035ED1B"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery_Slate.uasset",
+      "sha256": "5F28DDDD7C414D1C3846C5DA24028FE4AAF1CFA7B6B27F4637E8C3D00E47BEEC"
+    }
+  ]
+}

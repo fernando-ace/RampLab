@@ -1,0 +1,37 @@
+{
+  "status": "VISUAL_GATE_BLOCKED",
+  "source_commit": "01e534b",
+  "runtime": "packaged Win64 Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-polygonal-apron-capture-index.json",
+  "simulator_authority_preserved": true,
+  "simulator_sources_or_scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "sampled_fps_min": 32.8,
+    "sampled_fps_max": 40.2,
+    "all_reference_samples_at_least_45_fps": false
+  },
+  "visual_review": {
+    "simulator_footprint_surfaces_render_in_packaged_runtime": true,
+    "airport_wide_visual_gate_passed": false,
+    "remaining_deficiencies": [
+      "apron and taxiway still show a conspicuous repeated texture pattern",
+      "overview remains mostly empty with broad grass gaps between operational surfaces",
+      "GSE close-up remains stylized and below production realism",
+      "aircraft low-angle and service compositions still have visible presentation defects",
+      "airport dressing and building scale remain insufficient for the requested polished commercial-simulator bar"
+    ]
+  },
+  "acceptance": {
+    "polygonal_surface_rendering_fixed": true,
+    "45_fps_requirement_passed": false,
+    "airport_wide_production_visual_bar_passed": false,
+    "goal_complete": false
+  }
+}

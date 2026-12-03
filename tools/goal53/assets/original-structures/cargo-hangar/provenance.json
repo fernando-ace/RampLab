@@ -1,0 +1,89 @@
+{
+  "asset": "SM_RampLabCargoHangar",
+  "generator": "tools/goal53/generate_original_cargo_hangar.py",
+  "generator_sha256": "d59047144205f8e1a5f00eb5af3c8914050ccbdce2fca1d097618181839aa703",
+  "blender_version": "5.2.3 LTS",
+  "source": "tools/goal53/assets/original-structures/cargo-hangar/SM_RampLabCargoHangar.fbx",
+  "source_sha256": "fc99fb4ecb846e26c67af2144a49fcfb85927ce5806f3e7e4443ad7d48c4d080",
+  "dimensions_m": [
+    73.6,
+    45.945,
+    16.0017
+  ],
+  "polygon_count": 22702,
+  "material_slots": [
+    "Cargo Hall | cast concrete",
+    "Cargo Hall | blue-grey standing seam",
+    "Cargo Hall | zinc-grey insulated panels",
+    "Cargo Hall | graphite structure",
+    "Cargo Hall | insulated roller door",
+    "Cargo Hall | anodized aluminium",
+    "Cargo Hall | dock shelter rubber",
+    "Cargo Hall | safety amber",
+    "Cargo Hall | LED diffuser",
+    "Cargo Hall | weathered zinc roof",
+    "Cargo Hall | low-e clerestory glass"
+  ],
+  "configuration": "72 x 43 m synthetic airport cargo and maintenance hall with six detailed dock bays, industrial rooflights, HVAC, ribbed cladding, drainage and service entrances",
+  "license": "Original RampLab project-owned geometry and material definitions; no third-party meshes, textures, branding, or copied trade dress",
+  "reference_use": "General airport cargo-facility engineering and visual study only; all dimensions and geometry independently authored",
+  "zero_spend": true,
+  "runtime_use": "Static, non-colliding scenery in synthetic Demo Airport only; not a simulator entity or KAUO geometry",
+  "lod_pipeline": {
+    "generator": "tools/goal53/prepare_original_cargo_hangar_lods.py",
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "file": "tools/goal53/assets/original-structures/cargo-hangar/lods/SM_RampLabCargoHangar.fbx",
+    "bytes": 4025372,
+    "sha256": "fd7d742823efa47c2815188285b44dd42890bb9c1032f5130608fabf9a35b1e6",
+    "lods": [
+      {
+        "lod": 0,
+        "polygons": 22702,
+        "vertices": 22320
+      },
+      {
+        "lod": 1,
+        "target_polygon_ratio": 0.42,
+        "polygons": 12427,
+        "vertices": 9752
+      },
+      {
+        "lod": 2,
+        "target_polygon_ratio": 0.16,
+        "polygons": 4728,
+        "vertices": 4118
+      }
+    ]
+  },
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabCargoHangar",
+    "source": "tools/goal53/assets/original-structures/cargo-hangar/lods/SM_RampLabCargoHangar.fbx",
+    "source_sha256": "fd7d742823efa47c2815188285b44dd42890bb9c1032f5130608fabf9a35b1e6",
+    "lod_count": 3,
+    "material_slots": [
+      "Cargo_Hall___cast_concrete",
+      "Cargo_Hall___blue-grey_standing_seam",
+      "Cargo_Hall___zinc-grey_insulated_panels",
+      "Cargo_Hall___graphite_structure",
+      "Cargo_Hall___insulated_roller_door",
+      "Cargo_Hall___anodized_aluminium",
+      "Cargo_Hall___dock_shelter_rubber",
+      "Cargo_Hall___safety_amber",
+      "Cargo_Hall___LED_diffuser",
+      "Cargo_Hall___weathered_zinc_roof",
+      "Cargo_Hall___low-e_clerestory_glass"
+    ],
+    "bounds_extent_cm": [
+      3680.0,
+      2297.25,
+      800.0865558400401
+    ],
+    "collision": "disabled on runtime component"
+  },
+  "runtime_placement": {
+    "airport": "Synthetic RampLab Demo Airport only",
+    "simulator_local_xy_m": [165.0, 552.0],
+    "role": "Static visual-only campus dressing; no simulator entity, route, service task, or safety meaning",
+    "kauo_geometry": "Not used; KAUO remains DATA_BLOCKED"
+  }
+}

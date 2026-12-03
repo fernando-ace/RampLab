@@ -1,0 +1,72 @@
+{
+  "status": "INCOMPLETE_VISUAL_GATE",
+  "source_commit": "7385426e38492d5cc1418453e137691210aef88b",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-grove-inset-package/Windows/RampLabViewer.exe",
+  "package_build_log": "evidence/goal53/runtime/goal53-grove-inset-package.log",
+  "capture_index": "evidence/goal53/runtime/goal53-grove-inset-full-capture-index.json",
+  "asset_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "change": "Repositioned the existing four instanced project-owned tree groves into the fixed Overview camera landscape envelope; instance budget and surface/support clearance filters remain unchanged.",
+  "asset_provenance": "Existing project-owned broadleaf mesh, tools/goal52/assets/SM_BroadleafTreeLOD.fbx; no new third-party asset or license.",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "performance_repeat_context": {
+    "first_overview_startup_fps": 39.7,
+    "first_overview_stalls_over_500ms": 0,
+    "same_package_repeat_overview_fps": 46.0,
+    "same_package_warmed_overview_fps": [
+      52.5,
+      54.7,
+      54.8,
+      55.4
+    ],
+    "complete_suite_reference_fps_min": 51.6,
+    "complete_suite_reference_fps_max": 63.7,
+    "complete_suite_warmed_overview_fps": [
+      54.5,
+      56.0,
+      56.7,
+      56.1
+    ],
+    "complete_suite_all_sampled_frames_over_500ms_zero": true,
+    "disposition": "Retained the first startup sample and repeat; a complete fixed-view suite from the same package then passed all original thresholds."
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 51.6,
+    "reference_fps_max": 63.7,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      54.5,
+      56.0,
+      56.7,
+      56.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_gate": {
+    "overview_edge_environment_context": "IMPROVED",
+    "runway_apron_geometry_and_camera_preserved": "PASS",
+    "tree_clearance_uses_simulator_surface_and_support_footprints": "PASS",
+    "trees_are_background_project_owned_dressing": "PASS",
+    "overview_airport_density": "FAIL",
+    "pavement_apron_extent_and_empty_regions": "FAIL",
+    "production_quality_aircraft_and_gse": "FAIL",
+    "three_portfolio_quality_views": "FAIL",
+    "overall_original_visual_gate": "FAIL",
+    "assessment": "The four groves now enter the unchanged Overview frame and provide some landscape context. Their broadleaf mesh remains visibly stylized; the airport still has a very large empty apron, a sparse aircraft composition, and simplified service equipment. This does not meet the original production visual bar."
+  },
+  "human_action_required": false,
+  "goal_complete": false
+}

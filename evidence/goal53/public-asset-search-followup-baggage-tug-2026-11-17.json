@@ -1,0 +1,27 @@
+{
+  "reviewed_at": "2026-11-17",
+  "query_scope": "One focused search for a redistributable baggage tractor/tug with a clearer fidelity and licensing fit than the already reviewed CC0 airport kits.",
+  "candidate": {
+    "title": "Baggage tug - Airport Terminal",
+    "listing_url": "https://1designtool.com/3d/models/airport-terminal-baggage-tug",
+    "direct_glb_url": "https://assets.stoicsoft.com/1designtool/3d/models/airport-terminal-baggage-tug/bc2173252f/model.glb",
+    "license": "1DesignTool 3D library license; listing permits commercial use and modification with no attribution, but prohibits reselling or redistributing the file on its own or inside a model pack.",
+    "geometry": {
+      "triangles": 1268,
+      "meshes": 37,
+      "materials": 37,
+      "size_m": [
+        1.5,
+        2.2,
+        3.0
+      ],
+      "style": "Low-poly"
+    },
+    "listing_disclosure": "The model page identifies Claude Opus 5.5 as its generator and says the kit uses a flat-lowpoly direction.",
+    "downloaded": false,
+    "disposition": "REJECTED_FOR_GOAL53",
+    "reason": "The explicitly low-poly 1,268-triangle model does not clear the requested professional visual bar. Its standalone/model-pack redistribution restriction also creates a poor fit for a packaged game asset. The existing project-owned detailed GSE remains preferable to this candidate; it still fails the runtime visual gate."
+  },
+  "zero_spend": true,
+  "human_action_required": false
+}

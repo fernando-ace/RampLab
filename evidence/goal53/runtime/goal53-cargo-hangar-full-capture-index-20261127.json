@@ -1,0 +1,345 @@
+{
+  "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366570496,
+      "sha256": "FD199C3918A2D0398B57C5772D67FF8DB3E791470238389FD7985980741062E3"
+    },
+    {
+      "path": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676789,
+      "sha256": "D583D75DF7AA7E85D276D1ECBC3C46514E1D2D3ED12D5F2897498C6A6E5ADEE0"
+    },
+    {
+      "path": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 231190880,
+      "sha256": "0B54A0C92C9B9B6433039220E5D9D9AB4A3E537D376C8C375D65AC4FC3FAB528"
+    },
+    {
+      "path": "artifacts/goal53/cargo-hangar-campus-centered-20261127/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 219186,
+      "sha256": "0E0CAB35BEA0E49C26D9C6A86A05C32BD09B6BB6F5389B504CC7AA5CB7442E26"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-cargo-hangar-package-20261127.log",
+    "sha256": "B00C4E91E0C54FEEAE9AECBEAAD171A337B3BD4F6FD5DCB8A1A4D4AAF98B694B"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.3,
+    "reference_fps_max": 66.5,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      50.2,
+      46.5,
+      45.8,
+      46.4
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-airport-overview.png",
+      "image_sha256": "844C3A239FFCC495D5747BFEF3A707EBAAF4260E0F5969C9DDCE62B4D2A59E76",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-airport-overview.log",
+      "runtime_log_sha256": "10721701A02363B974B10F09AF4F8F2BF7CDAC2A25CE4046DB69C796F0CC828F",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-apron-operation.png",
+      "image_sha256": "1A04B73B17F951DC6678673409EA8532FC7718046CB5295BEA00895EE7421F46",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-apron-operation.log",
+      "runtime_log_sha256": "C185D7E7233A0721CE50C80D6B992865AA07E616089B46A557F4E8AC3D62FCBB",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-active-aircraft-service.png",
+      "image_sha256": "4016F9BDB6F1D2F073DD53073AF478E4EE0794FC1BDCC69599B2DB21874A5089",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-active-aircraft-service.log",
+      "runtime_log_sha256": "6374FB6A7E092684964D8409AD5355E6CBD4F3F997A13AC959F356CD0624FF3B",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.4,
+        65.7,
+        65.9,
+        66.0,
+        65.9,
+        65.9,
+        65.1,
+        65.2,
+        65.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-taxi-operation.png",
+      "image_sha256": "794A4AC3FEFB029EBFD07F44B154FB6EB78E6FB5B397BF84AF3CB8038B075A1C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-taxi-operation.log",
+      "runtime_log_sha256": "86ECFC21C73238329BA70B8F5EE34AB76EAF4DE8DB84918A55DB843D9B74BBE3",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.3,
+        66.0,
+        66.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-runway-environment.png",
+      "image_sha256": "C8BDF8750A074E44F3DFEEFC2AA80ED32BE4ACC0401CAEC23506881E20B04C77",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-runway-environment.log",
+      "runtime_log_sha256": "21832FDFEDFC36CD4BD13975A852FA9CD3C1BA0ABFC31583B16A883CD9904CB1",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.5,
+        59.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-low-angle-aircraft.png",
+      "image_sha256": "0B636524801CFCE250D5E9AFA654A915BF73554899E99F5904F8C5A53437B63A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-low-angle-aircraft.log",
+      "runtime_log_sha256": "5EA2E06408681069C60960486A74EAEA32F58B2FCD652EFE6C073AB692B70053",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-gse-focused.png",
+      "image_sha256": "126C93A502375EE4DCD78EED04D0BBF85211802C599E6E81B6616711F5973787",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-gse-focused.log",
+      "runtime_log_sha256": "95C6D268EC266228C7D102400AC3A33A96BC7496E39F698F79C1226CC52844EF",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-gse-fuel-truck-active.png",
+      "image_sha256": "0179F9D075BE020816AFD25A3101410F11489DCFF8085712F01FCC6A13AB402E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "604A62D78C51D24EA367880255877C83ECA31D6263AC9C9D45E8509EE7723B35",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-gse-fuel-truck-follow-side.png",
+      "image_sha256": "7F9EE11F1051E61146D15F54C2EF1877E0751EF09BB059E886F3D9274EE7A936",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "3B1E7CBABF1F9C4CAF84BA8E47A14A9867CC1FAE5A77324F9140A672903AA682",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-cinematic-hero.png",
+      "image_sha256": "C506074DD42DA69B793CCB7130D3023BA31F21618EFF1DB12027F9246158A472",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-cinematic-hero.log",
+      "runtime_log_sha256": "8A669D03E260791F26DE85C1575AF4505A93181CA434EDF6E2E8B75230244C46",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-debug-mode-proof.png",
+      "image_sha256": "64AF25226C23B7B2014E8F9ED86DB9CD34D23DE96881FF028314F56C6FF881B3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-debug-mode-proof.log",
+      "runtime_log_sha256": "FC36B29258F8C49608F4A86B066E205FD20C7D9506B570127951AE589CF4072D",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+      "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-presentation-mode-proof.png",
+      "image_sha256": "D92FEC6E81BF2494A7E67ACB9762202B228269CEEC0D0F2A83C74688354CCF21",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-presentation-mode-proof.log",
+      "runtime_log_sha256": "1AF73CF72516AB93967D9070AC61168FA36908152BE33EFD761F9DD47FA9A708",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "88576768ef02ee8891fbaaa6f8c3ecb51cdf38e3",
+    "image": "evidence/goal53/after/goal53-cargo-hangar-centered-20261127-warmed30-airport-overview.png",
+    "image_sha256": "E95B748FADBB2D8BEF2B476AAF7E9AACFBC2C8AD4D3E3AD336EBB3B8771D1AAA",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-cargo-hangar-centered-20261127-warmed30-airport-overview.log",
+    "runtime_log_sha256": "387E84BC4F6CDC3DCA0931524758B012E0096B87CB20E8D27A91C93636AB4FFA",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      50.2,
+      46.5,
+      45.8,
+      46.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

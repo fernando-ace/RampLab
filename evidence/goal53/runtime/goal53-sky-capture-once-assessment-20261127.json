@@ -1,0 +1,55 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "change": {
+    "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabDemoGameMode.cpp",
+    "behavior": "Capture fixed Demo Airport sky once at startup; disable per-frame real-time sky capture.",
+    "sun_and_sky_intensity_changed": false,
+    "scene_or_simulator_authority_changed": false,
+    "fixed_cameras_or_acceptance_thresholds_changed": false
+  },
+  "runtime": "Cesium-enabled packaged Win64 Development game",
+  "output_resolution": "1920x1200",
+  "first_run": {
+    "index": "evidence/goal53/runtime/goal53-sky-capture-once-full-capture-index-20261127.json",
+    "fixed_views": 12,
+    "live_simulation_state": true,
+    "reference_fps_min": 43.9,
+    "reference_fps_max": 53.0,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps": [48.4, 51.2, 51.8, 52.4],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "same_binary_repeat": {
+    "index": "evidence/goal53/runtime/goal53-sky-capture-once-repeat-full-capture-index-20261127.json",
+    "fixed_views": 12,
+    "live_simulation_state": true,
+    "reference_fps_min": 45.9,
+    "reference_fps_max": 52.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps": [48.8, 50.6, 51.3, 50.7],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "simulation_regression": {
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure -j 1",
+    "result": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/runtime/goal53-sky-capture-once-ctest-20261127.log"
+  },
+  "visual_assessment": {
+    "lighting_change_observed": false,
+    "airport_wide_composition": "FAIL; overview remains dominated by sparse apron and terrain",
+    "production_gse": "FAIL; equipment remains visibly stylized",
+    "credible_close_aircraft": "FAIL; undercarriage and close systems remain incomplete",
+    "three_view_portfolio": "FAIL",
+    "apron_grid_subgate": "PASS"
+  },
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_enabled": true,
+  "zero_spend": true,
+  "account_interaction": false,
+  "goal53_disposition": "ACTIVE_INCOMPLETE"
+}

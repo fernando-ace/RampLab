@@ -1,0 +1,30 @@
+{
+  "package": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-macro-fourier-full-capture-index-20261120.json",
+  "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+  "working_tree_build": true,
+  "visual_review": {
+    "apron_grid": "PASS as a fixed-view subgate: the obvious repeating lattice is absent from packaged Apron and Overview views",
+    "airport_overview": "FAIL: broad apron still dominates; airport campus and static apron activity remain sparse at this framing",
+    "production_gse": "FAIL: the fixed Equipment Yard view still shows stylized GSE",
+    "aircraft_and_three_view_portfolio": "FAIL: this material-only change does not establish the aircraft/airport portfolio gate",
+    "overall_goal53": "FAIL; original visual acceptance criteria remain unchanged"
+  },
+  "performance": {
+    "reference_views": 12,
+    "reference_fps_range": [46.4, 56.5],
+    "warmed_overview_fps_samples": [54.7, 58.5, 59.8, 60.6],
+    "fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": "unchanged",
+    "airport_geometry": "unchanged",
+    "fixed_cameras_and_thresholds": "unchanged",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}

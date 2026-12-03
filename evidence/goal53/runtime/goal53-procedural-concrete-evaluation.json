@@ -1,0 +1,128 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES",
+  "branch": "goal53-asset-first-production-visuals",
+  "base_commit": "26a22ea4f0662376ad557b3031e693d328d24bbf",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-original-concrete-final/Windows/RampLabViewer.exe",
+  "resolution": "1920x1200",
+  "screen_percentage": 60,
+  "build_logs": [
+    "evidence/goal53/runtime/goal53-original-concrete-final-editor-build.log",
+    "evidence/goal53/runtime/goal53-original-concrete-final-game-build.log",
+    "evidence/goal53/runtime/goal53-original-concrete-final-package.log"
+  ],
+  "concrete_source": "tools/goal53/assets/pavement/original-ramp-lab-concrete/albedo.png",
+  "concrete_provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
+  "concrete_texture_sha256": "E52CAEF5BE17B3B0ECA9F6C8B3EAD6D1E5BFA2773AB741EB2818E4BB4AAC8D7E",
+  "import_log": "evidence/goal53/runtime/goal53-original-concrete-import-contrast.log",
+  "captures": [
+    {
+      "capture": "goal53-procedural-concrete-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-procedural-concrete-20261116-airport-overview.png",
+      "image_sha256": "E2AD1C9536231DD73A50033BF2485EC191FD2DF626421EF42618CB49037348AF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-procedural-concrete-20261116-airport-overview.log",
+      "runtime_log_sha256": "8305ABF2710341E6656DB9A4470E160E92D0DA26478417E17E903376BFDCAF46",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        26.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-procedural-concrete-20261116",
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-procedural-concrete-20261116-apron-operation.png",
+      "image_sha256": "88D4ABB43539496D75E2049BC908DAE2DFD89777DF470936DBF6395D3836ECBF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-procedural-concrete-20261116-apron-operation.log",
+      "runtime_log_sha256": "437CDC9DC2E2ADC0A15D7FBC078E98C1FDDB14E3CBEABE7033CCA955073E8E05",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        28.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-procedural-concrete-contrast-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-procedural-concrete-contrast-20261116-airport-overview.png",
+      "image_sha256": "8BE8E1814BCEEAA6A6177511A6AEA6228EB6B40546B9A9D965D834AAB922FA87",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-procedural-concrete-contrast-20261116-airport-overview.log",
+      "runtime_log_sha256": "DBCCD90881F1231B8150DD11353273BAD0A942BDCDEBA0E66CA6112AFA9B0BBE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        30.5,
+        30.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "capture": "goal53-procedural-concrete-contrast-20261116",
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-procedural-concrete-contrast-20261116-apron-operation.png",
+      "image_sha256": "D2FD043262C0F4BC2D6CDDAAF0B9B3A11EC6645458F3579A0546C62A61AC1B99",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-procedural-concrete-contrast-20261116-apron-operation.log",
+      "runtime_log_sha256": "F7482E8D532940C1E07F01D1004F58FE9D42008FCD940BB7E9241093800D0D01",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        30.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-procedural-concrete-contrast-warmed30-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-procedural-concrete-contrast-warmed30-20261116-airport-overview.png",
+      "image_sha256": "F29E0174A6F39E48A374D5E2BF2A3C033BC92DCD954FAC55A38D1085D5863380",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-procedural-concrete-contrast-warmed30-20261116-airport-overview.log",
+      "runtime_log_sha256": "853619499184FBB3F76E683323AF7130FFBB1016F1AEB9C472D4DF27A402496C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.2,
+        38.7,
+        37.1,
+        36.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "all_capture_logs_have_live_sim_state": true,
+  "all_capture_samples_have_zero_gt_500ms_stalls": true,
+  "warmed_overview_fps": [
+    41.2,
+    38.7,
+    37.1,
+    36.9
+  ],
+  "warmed_overview_passes_45_fps": false,
+  "previous_full_12_view_evaluation": "evidence/goal53/runtime/goal53-projected-concrete-evaluation.json",
+  "visual_review": "FAIL: apron streaking is reduced relative to the first supplied-concrete projection but still appears directional in close view. The wide airport remains sparse; aircraft and service composition are not production quality.",
+  "simulator_authority_preserved": true,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false
+}

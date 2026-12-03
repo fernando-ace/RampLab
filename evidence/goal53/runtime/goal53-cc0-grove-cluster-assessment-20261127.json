@@ -1,0 +1,50 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "change": {
+    "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+    "detail": "Tightened eight outer CC0 tree groves from 18\u201386 m to 10\u201348 m radius. Target and realized tree counts remain unchanged.",
+    "target_grove_instances": 576,
+    "runtime_tree_instances": 1434,
+    "source_asset": "/Game/Goal53/Environment/SM_PolyHavenTreeSmall02Impostor",
+    "asset_license": "CC0; provenance tools/goal53/assets/polyhaven-tree-small-02/acquisition-provenance.json"
+  },
+  "runtime": "Cesium-enabled packaged Win64 Development game; all 12 fixed reference views at 1920x1200 with live simulation state",
+  "capture_index": "evidence/goal53/runtime/goal53-cc0-grove-cluster-full-capture-index-20261127.json",
+  "performance": {
+    "reference_fps_min": 50.3,
+    "reference_fps_max": 61.2,
+    "reference_gate_passed": true,
+    "warmed_overview_fps": [
+      51.1,
+      54.4,
+      54.6,
+      54.9
+    ],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "log": "evidence/goal53/runtime/goal53-cc0-grove-cluster-ctest-20261127.log",
+    "sha256": "D51CFC43E91A280B4631B15A4EED4F1BD312985824451089E3D7B416ECB7BB64"
+  },
+  "visual_assessment": {
+    "landscape_edge": "MODEST_IMPROVEMENT; clusters read more clearly from fixed Overview",
+    "airport_wide_composition": "FAIL; large apron remains visually sparse and dominates the view",
+    "production_gse": "FAIL overall; existing detailed GSE remains stylized in packaged close views",
+    "aircraft": "FAIL; taxi spacing/overlap and close detail remain below acceptance",
+    "three_view_portfolio": "FAIL"
+  },
+  "simulator_authority_changed": false,
+  "safety_validation_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_cameras_or_acceptance_thresholds_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_enabled": true,
+  "zero_spend": true,
+  "account_interaction": false,
+  "goal53_disposition": "ACTIVE_INCOMPLETE"
+}

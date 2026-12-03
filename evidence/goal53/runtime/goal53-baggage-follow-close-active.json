@@ -1,0 +1,49 @@
+{
+  "source_commit": "6360d28145f33f0615ced7bf8a4d01ce827ab031",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "scenario": "ramplab_demo_airport, seed 50",
+  "playback_speed": 10,
+  "simulation_seconds": 142,
+  "camera": "Follow Vehicle",
+  "target_vehicle_id": 2,
+  "target_vehicle": "BaggageCart-1",
+  "active_task": "AX101 BaggageUnload",
+  "camera_distance_cm": 4500,
+  "resolution": "1920x1200",
+  "image": "evidence/goal53/after/goal53-baggage-follow-close-active-1920x1200-20261118.png",
+  "image_sha256": "03A29399F6F3EBE660822D91F4E5DA509F5BB3B91D2D5A30FE17C045A7BBCB1D",
+  "runtime_log": "evidence/goal53/runtime/goal53-baggage-follow-close-active-1920x1200.log",
+  "runtime_log_sha256": "4A3FB4818D38019CE6A2BC875D3B006366E7A773686A68BB12EE4211AB2B7AAA",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-baggage-follow-close-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366534144,
+      "sha256": "D83BEDB371940960EF001739AB2E0E517C3CD2830C012900B848466B75D41068"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-baggage-follow-close-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "F5BDB6592B052538F7390ADC06DF770C59B394230056718BD2A83765ADF6B349"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-baggage-follow-close-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 189522224,
+      "sha256": "078E7EDE7AB830F8B942DFE34B730C30768BCE0A33889A8003AE31C1D23DFEC1"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-baggage-follow-close-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 181805,
+      "sha256": "D19D720D4D2429D653A3516F479CA556B6EBCFDD61AACDC307B0ABF269C3FF3A"
+    }
+  ],
+  "visual_review": "Supplemental active-service framing: coordinated tractor, three trailers and AX101 are visible. Vehicle silhouette remains stylized at this distance; airport-wide acceptance unchanged and failed.",
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "runtime_fps_samples": [
+    62.4
+  ],
+  "sampled_frames_over_500ms": 0,
+  "build_log": "evidence/goal53/runtime/goal53-baggage-follow-close-package.log",
+  "build_log_sha256": "96561FC61DD3FA1C4F9860FE6C9D2180A533E772641232CD1DD9489ABDB63D73"
+}

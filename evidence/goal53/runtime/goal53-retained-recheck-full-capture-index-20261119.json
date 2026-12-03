@@ -1,0 +1,100 @@
+{
+  "source_commit": "654756ec027612e944194b25b30a594bd4279774",
+  "working_tree_build": true,
+  "working_tree_build_note": "Reused the retained mixed-treeline package built from de1b7ae plus the then-uncommitted grove-layout source change, now committed as 654756e. Capture-only recheck; no rebuild.",
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366538752,
+      "sha256": "46B198146B17FB50790F96761D1694F269446249AF078D020B2901B0654E6348"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10672689,
+      "sha256": "BB7B0CD46BD88CB2D4F40D14A9AFDBB94080D8E79838DDABEE526D429A096839"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 194134848,
+      "sha256": "F912A3A5558F49766CE87253AE626A313A86C959C1336451AE0779883EF01A2E"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-treeline-mixed-package-20261118/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 185312,
+      "sha256": "12D06C8BA1575B67697888F027D5500613CB71F7937E4555EE119E03070721AC"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-treeline-mixed-package-20261118.log",
+    "sha256": "89CB1C4A5BFC8B6332A64532AD8E45E800493B0C9B439FD9F2980E1969B95BD7"
+  },
+  "summary": {
+    "capture_scope": "airport overview plus warmed overview control only",
+    "all_views_1920x1200": true,
+    "all_views_have_simulation_state": true,
+    "reference_fps_min": 38.3,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      34.6,
+      39.2,
+      40.4,
+      41.2
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "654756ec027612e944194b25b30a594bd4279774",
+      "image": "evidence/goal53/after/goal53-retained-recheck-20261119-airport-overview.png",
+      "image_sha256": "F3447C307C3FB6F58F53B29D14187B9614315E691AD562E6EF59EC00914BCE57",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-retained-recheck-20261119-airport-overview.log",
+      "runtime_log_sha256": "FBB9E3C6C499F8BC1DEA87919CDC75FC71C7E1C472C80ED6424A8C94FC10D27F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "654756ec027612e944194b25b30a594bd4279774",
+    "image": "evidence/goal53/after/goal53-retained-recheck-20261119-warmed30-airport-overview.png",
+    "image_sha256": "B9705574B5B55161F56791E8B5C6CDB9AA7A574D9ADD478C4046702A4057D047",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-retained-recheck-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "A0B4B7554077B44EB98EF8825B3F5DCCD6B2FFAF2A9CCA4B675B946008CF6010",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      34.6,
+      39.2,
+      40.4,
+      41.2
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "control_note": "This contemporaneous retained-source control also missed the 45 FPS floor. The HISM experiment is rejected, but its FPS difference cannot be attributed solely to HISM from these runs."
+}

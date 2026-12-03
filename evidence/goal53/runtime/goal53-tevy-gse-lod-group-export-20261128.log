@@ -1,0 +1,243 @@
+23:14:05 | INFO: Data are loaded, start creating Blender stuff
+23:14:05 | INFO: Blender create Mesh node body
+23:14:05 | INFO: Blender create Mesh node cart_1_fittings
+23:14:05 | INFO: Blender create Mesh node cart_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_2_fittings
+23:14:05 | INFO: Blender create Mesh node cart_2_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_fittings
+23:14:05 | INFO: Blender create Mesh node cart_3_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:05 | INFO: Blender create Mesh node fittings
+23:14:05 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:05 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:05 | INFO: glTF import finished in 0.21s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageTractor", "lod": 0, "source_triangles": 30672, "part_triangles": 17108, "materials": ["body", "lamp", "beacon", "screen", "red", "mirror", "tyre", "rim", "bolt"], "material_remap": {"body": "body", "lamp": "lamp", "beacon": "beacon", "screen": "screen", "red": "red", "mirror": "mirror", "tyre": "tyre", "rim": "rim", "bolt": "bolt"}}
+23:14:05 | INFO: Data are loaded, start creating Blender stuff
+23:14:05 | INFO: Blender create Mesh node body
+23:14:05 | INFO: Blender create Mesh node cart_1_fittings
+23:14:05 | INFO: Blender create Mesh node cart_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_2_fittings
+23:14:05 | INFO: Blender create Mesh node cart_2_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_fittings
+23:14:05 | INFO: Blender create Mesh node cart_3_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:05 | INFO: Blender create Mesh node fittings
+23:14:05 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:05 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:05 | INFO: glTF import finished in 0.08s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageTractor", "lod": 1, "source_triangles": 11726, "part_triangles": 5250, "materials": ["body", "lamp", "beacon", "screen", "red", "mirror", "tyre", "rim"], "material_remap": {"baggage-tractor_body1": "body", "lamp.001": "lamp", "beacon.001": "beacon", "screen.001": "screen", "red.001": "red", "mirror.001": "mirror", "tyre.001": "tyre", "rim.001": "rim"}}
+23:14:05 | INFO: Data are loaded, start creating Blender stuff
+23:14:05 | INFO: Blender create Mesh node body
+23:14:05 | INFO: Blender create Mesh node cart_1_fittings
+23:14:05 | INFO: Blender create Mesh node cart_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_2_fittings
+23:14:05 | INFO: Blender create Mesh node cart_2_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_fittings
+23:14:05 | INFO: Blender create Mesh node cart_3_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:05 | INFO: Blender create Mesh node fittings
+23:14:05 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:05 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:05 | INFO: glTF import finished in 0.06s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageTractor", "lod": 2, "source_triangles": 7376, "part_triangles": 4020, "materials": ["body", "lamp", "beacon", "screen", "red", "mirror", "tyre", "rim"], "material_remap": {"baggage-tractor_body2": "body", "lamp.002": "lamp", "beacon.002": "beacon", "screen.002": "screen", "red.002": "red", "mirror.002": "mirror", "tyre.002": "tyre", "rim.002": "rim"}}
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageTractor.fbx'
+missing 'textures\\packed\\tyre_color', not copying
+missing 'textures\\packed\\body_color', not copying
+missing 'textures\\packed\\nrm0', not copying
+export finished in 0.0928 sec.
+GOAL53_TEVY_LOD_GROUP {"asset": "TevyBaggageTractor", "path": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageTractor.fbx", "lod_count": 3, "bytes": 1587692}
+23:14:05 | INFO: Data are loaded, start creating Blender stuff
+23:14:05 | INFO: Blender create Mesh node body
+23:14:05 | INFO: Blender create Mesh node cart_1_fittings
+23:14:05 | INFO: Blender create Mesh node cart_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:05 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:05 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:05 | INFO: Blender create Mesh node cart_2_fittings
+23:14:05 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.15s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart1", "lod": 0, "source_triangles": 30672, "part_triangles": 16296, "materials": ["red", "beacon", "body", "tyre", "rim", "bolt"], "material_remap": {"red.003": "red", "beacon.003": "beacon", "baggage-tractor_body0": "body", "tyre.003": "tyre", "rim.003": "rim", "bolt.001": "bolt"}}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:06 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.10s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart1", "lod": 1, "source_triangles": 11726, "part_triangles": 4234, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.004": "red", "beacon.004": "beacon", "baggage-tractor_body1.001": "body", "tyre.004": "tyre", "rim.004": "rim"}}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:06 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.09s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart1", "lod": 2, "source_triangles": 7376, "part_triangles": 2040, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.005": "red", "beacon.005": "beacon", "baggage-tractor_body2.001": "body", "tyre.005": "tyre", "rim.005": "rim"}}
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart1.fbx'
+missing 'textures\\packed\\tyre_color', not copying
+missing 'textures\\packed\\body_color', not copying
+missing 'textures\\packed\\nrm0', not copying
+export finished in 0.0746 sec.
+GOAL53_TEVY_LOD_GROUP {"asset": "TevyBaggageCart1", "path": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart1.fbx", "lod_count": 3, "bytes": 1253644}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:06 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.14s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart2", "lod": 0, "source_triangles": 30672, "part_triangles": 16431, "materials": ["red", "beacon", "body", "tyre", "rim", "bolt"], "material_remap": {"red.006": "red", "beacon.006": "beacon", "baggage-tractor_body0.001": "body", "tyre.006": "tyre", "rim.006": "rim", "bolt.002": "bolt"}}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:06 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.08s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart2", "lod": 1, "source_triangles": 11726, "part_triangles": 4364, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.007": "red", "beacon.007": "beacon", "baggage-tractor_body1.002": "body", "tyre.007": "tyre", "rim.007": "rim"}}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:06 | INFO: Blender create Mesh node cart_2_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_fittings
+23:14:06 | INFO: Blender create Mesh node cart_3_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:06 | INFO: Blender create Mesh node fittings
+23:14:06 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:06 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:06 | INFO: glTF import finished in 0.06s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart2", "lod": 2, "source_triangles": 7376, "part_triangles": 2052, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.008": "red", "beacon.008": "beacon", "baggage-tractor_body2.002": "body", "tyre.008": "tyre", "rim.008": "rim"}}
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart2.fbx'
+missing 'textures\\packed\\tyre_color', not copying
+missing 'textures\\packed\\body_color', not copying
+missing 'textures\\packed\\nrm0', not copying
+export finished in 0.0635 sec.
+GOAL53_TEVY_LOD_GROUP {"asset": "TevyBaggageCart2", "path": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart2.fbx", "lod_count": 3, "bytes": 1270332}
+23:14:06 | INFO: Data are loaded, start creating Blender stuff
+23:14:06 | INFO: Blender create Mesh node body
+23:14:06 | INFO: Blender create Mesh node cart_1_fittings
+23:14:06 | INFO: Blender create Mesh node cart_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:06 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:06 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:06 | INFO: Blender create Mesh node cart_2_fittings
+23:14:07 | INFO: Blender create Mesh node cart_2_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_fittings
+23:14:07 | INFO: Blender create Mesh node cart_3_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:07 | INFO: Blender create Mesh node fittings
+23:14:07 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:07 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:07 | INFO: glTF import finished in 0.14s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart3", "lod": 0, "source_triangles": 30672, "part_triangles": 16563, "materials": ["red", "beacon", "body", "tyre", "rim", "bolt"], "material_remap": {"red.009": "red", "beacon.009": "beacon", "baggage-tractor_body0.002": "body", "tyre.009": "tyre", "rim.009": "rim", "bolt.003": "bolt"}}
+23:14:07 | INFO: Data are loaded, start creating Blender stuff
+23:14:07 | INFO: Blender create Mesh node body
+23:14:07 | INFO: Blender create Mesh node cart_1_fittings
+23:14:07 | INFO: Blender create Mesh node cart_1_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_wheel_FL_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:07 | INFO: Blender create Mesh node cart_2_fittings
+23:14:07 | INFO: Blender create Mesh node cart_2_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_fittings
+23:14:07 | INFO: Blender create Mesh node cart_3_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:07 | INFO: Blender create Mesh node fittings
+23:14:07 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:07 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:07 | INFO: glTF import finished in 0.08s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart3", "lod": 1, "source_triangles": 11726, "part_triangles": 4462, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.010": "red", "beacon.010": "beacon", "baggage-tractor_body1.003": "body", "tyre.010": "tyre", "rim.010": "rim"}}
+23:14:07 | INFO: Data are loaded, start creating Blender stuff
+23:14:07 | INFO: Blender create Mesh node body
+23:14:07 | INFO: Blender create Mesh node cart_1_fittings
+23:14:07 | INFO: Blender create Mesh node cart_1_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_wheel_FR_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_1_mesh
+23:14:07 | INFO: Blender create Mesh node cart_2_fittings
+23:14:07 | INFO: Blender create Mesh node cart_2_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_2_mesh
+23:14:07 | INFO: Blender create Mesh node cart_3_fittings
+23:14:07 | INFO: Blender create Mesh node cart_3_mesh
+23:14:07 | INFO: Blender create Mesh node drawbar_3_mesh
+23:14:07 | INFO: Blender create Mesh node fittings
+23:14:07 | INFO: Blender create Mesh node wheel_RL_mesh
+23:14:07 | INFO: Blender create Mesh node wheel_RR_mesh
+23:14:07 | INFO: glTF import finished in 0.06s
+GOAL53_TEVY_LOD_LEVEL {"asset": "TevyBaggageCart3", "lod": 2, "source_triangles": 7376, "part_triangles": 2064, "materials": ["red", "beacon", "body", "tyre", "rim"], "material_remap": {"red.011": "red", "beacon.011": "beacon", "baggage-tractor_body2.003": "body", "tyre.011": "tyre", "rim.011": "rim"}}
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart3.fbx'
+missing 'textures\\packed\\nrm0', not copying
+missing 'textures\\packed\\tyre_color', not copying
+missing 'textures\\packed\\body_color', not copying
+export finished in 0.0650 sec.
+GOAL53_TEVY_LOD_GROUP {"asset": "TevyBaggageCart3", "path": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\Intermediate\\goal53-static-fbx\\TevyBaggageCart3.fbx", "lod_count": 3, "bytes": 1287132}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

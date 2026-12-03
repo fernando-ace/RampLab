@@ -1,0 +1,77 @@
+{
+  "source_commit": "d7c25ab94c6cfe4840cd7d13fdedad5ae1a19efa",
+  "working_tree_material_change": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-pbr-ism-fix-20261128/Windows/RampLabViewer.exe",
+  "package_build_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-package-20261128.log",
+  "material_fix_log": "evidence/goal53/runtime/goal53-apron-instanced-material-fix-20261128.log",
+  "resolution": "1920x1200",
+  "material": {
+    "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
+    "instanced_static_mesh_usage_enabled": true,
+    "compiled_and_saved": true,
+    "packaged_default_material_fallback_warning": false
+  },
+  "summary": {
+    "corrected_reference_views_captured": 4,
+    "all_captured_views_have_live_simulator_state": true,
+    "corrected_subset_fps_min": 41.9,
+    "corrected_subset_fps_max": 48.0,
+    "full_fixed_view_performance_gate_passed": false,
+    "warmed_overview_fps_samples": [46.0, 48.9, 49.8, 50.4],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "visual_gate": "FAIL",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "fps_samples": [41.9],
+      "image": "evidence/goal53/after/goal53-pbr-ism-fix-20261128-airport-overview.png",
+      "image_sha256": "D164D9257CC7B6FD8BC5956493EAE171D9903358938EA7B970B11AE1A1151365",
+      "runtime_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-airport-overview.log",
+      "runtime_log_sha256": "43C7AD7F0D2350C295D3AC00858D0B378149CC3DE901679E2383ECF578F5647F"
+    },
+    {
+      "id": "apron-operation",
+      "fps_samples": [45.9],
+      "image": "evidence/goal53/after/goal53-pbr-ism-fix-20261128-apron-operation.png",
+      "image_sha256": "7557036DA2B73D42594829819F9F2C0AB4C7399E3467AE34FCEC4E4B67D9E985",
+      "runtime_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-apron-operation.log",
+      "runtime_log_sha256": "73C545FE007F55007453A25C8071890DFF208E8CCB9AEA3622B850D220EE041D"
+    },
+    {
+      "id": "active-aircraft-service",
+      "fps_samples": [44.7, 47.3, 46.5, 47.4, 47.0, 47.9, 47.7, 47.7, 48.0],
+      "image": "evidence/goal53/after/goal53-pbr-ism-fix-20261128-active-aircraft-service.png",
+      "image_sha256": "C2E599DFE7062B2C370133E2E09FF6730772D5505696D74AC6E91202E35B241C",
+      "runtime_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-active-aircraft-service.log",
+      "runtime_log_sha256": "2EFFAAA258C2591EC33686E5714FE4EBD71617CE216F42BB6A78878D3A1E7428"
+    },
+    {
+      "id": "gse-focused",
+      "fps_samples": [45.9],
+      "image": "evidence/goal53/after/goal53-pbr-ism-fix-20261128-gse-focused.png",
+      "image_sha256": "2D3C03948EC9A793F509A6FF5B086A79D8DE187D75AAC424A0A5883306A58C4C",
+      "runtime_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-gse-focused.log",
+      "runtime_log_sha256": "6043C75A2AED8ABF00B88BC8352FF8558BBAD61DC39E5B7834255C2E3CFE8775"
+    },
+    {
+      "id": "warmed30-airport-overview",
+      "fps_samples": [46.0, 48.9, 49.8, 50.4],
+      "image": "evidence/goal53/after/goal53-pbr-ism-fix-20261128-warmed30-airport-overview.png",
+      "image_sha256": "A5F1050453B7FC3560C99FB34CF0CA1A6435301231CA5DB25CE2CE91750B323C",
+      "runtime_log": "evidence/goal53/runtime/goal53-pbr-ism-fix-20261128-warmed30-airport-overview.log",
+      "runtime_log_sha256": "78AA043A929F295AB807E900AA8B3853B36CB98A994CCE4C49453C12A0D54115"
+    }
+  ],
+  "acceptance": {
+    "full_12_view_performance": "FAIL_NOT_ESTABLISHED_ON_CORRECTED_PACKAGE",
+    "warmed_overview_performance": "PASS",
+    "visual_quality": "FAIL",
+    "simulator_authority": "PRESERVED",
+    "kauo_data_blocked": true
+  }
+}

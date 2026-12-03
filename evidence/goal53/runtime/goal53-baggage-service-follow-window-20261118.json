@@ -1,0 +1,28 @@
+{
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-moving-trailer-variants-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "camera": "Follow Vehicle",
+  "playback_speed": 10.0,
+  "image": "evidence/goal53/after/goal53-baggage-service-follow-window-20261118.png",
+  "image_sha256": "D448B4A14C370648AEF3AC54A0A84AB2C6061316EF5DCDC44C6838FDF39D98C0",
+  "resolution": "1920x1200",
+  "runtime_log": "evidence/goal53/runtime/goal53-baggage-service-follow-window-20261118.log",
+  "runtime_log_sha256": "BBEA1BD5E7FE7DC2194C41679080D5CBD64F4B874420AA3DB5A32CFCD69CCF8E",
+  "live_simulator_state": "simulation_seconds=137 aircraft=[AX101:3@G1,AR401:0@G4,AR502:0@G5,DEMO202:0@G2,DEMO303:0@G3] vehicles=[1:0,2:0]",
+  "follow_vehicle_diagnostics": [
+    "vehicle_id=1 active_service_aircraft=none vehicle_world=V(X=-52671.44, Y=-43177.80, Z=525.41) focus=V(X=-13019.75, Y=-43043.95, Z=271.34) distance_cm=10500.0 yaw=325.0 pitch=-12.0",
+    "vehicle_id=1 active_service_aircraft=none vehicle_world=V(X=-62361.10, Y=-40945.62, Z=525.41) focus=V(X=-60800.20, Y=-41728.48, Z=609.07) distance_cm=10500.0 yaw=325.0 pitch=-12.0",
+    "vehicle_id=2 active_service_aircraft=AX101 vehicle_world=V(X=-40800.00, Y=-25800.00, Z=-35.00) focus=V(X=-40545.14, Y=-26185.48, Z=141.53) distance_cm=10500.0 yaw=33.7 pitch=-12.0",
+    "vehicle_id=1 active_service_aircraft=none vehicle_world=V(X=-64977.97, Y=-38965.04, Z=525.41) focus=V(X=-61332.10, Y=-37045.16, Z=538.43) distance_cm=10500.0 yaw=33.7 pitch=-12.0"
+  ],
+  "fps_samples": [
+    41.0,
+    37.1
+  ],
+  "sampled_frames_over_500ms": [
+    0,
+    0
+  ],
+  "acceptance_scope": "Supplementary service-camera evidence; does not replace the fixed Goal 52/53 reference suite."
+}

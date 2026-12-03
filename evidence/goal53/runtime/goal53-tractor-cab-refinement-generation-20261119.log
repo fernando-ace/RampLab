@@ -1,0 +1,22 @@
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\generate_original_gse.py:26: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\SM_RampLabBaggageTractor.fbx'
+export finished in 0.0884 sec.
+Warning: Mesh 'SM_RampLabBaggageTractor_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\SM_RampLabBaggageTractor_Variant1.fbx'
+export finished in 0.2691 sec.
+Warning: Mesh 'SM_RampLabBaggageTractor_Variant1_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\SM_RampLabBaggageTractor_Variant2.fbx'
+export finished in 0.0830 sec.
+Warning: Mesh 'SM_RampLabBaggageTractor_Variant2_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-gse\\SM_RampLabBaggageTractor_Variant3.fbx'
+export finished in 0.0922 sec.
+Warning: Mesh 'SM_RampLabBaggageTractor_Variant3_Geometry.001' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+GOAL53_ORIGINAL_GSE_EXPORTED {'assets': 7, 'preview': 'unchanged'}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

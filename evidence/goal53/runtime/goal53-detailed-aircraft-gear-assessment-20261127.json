@@ -1,0 +1,84 @@
+{
+  "milestone": "detailed static A320 landing-gear adapter",
+  "status": "IMPROVED_SUBGATE_GOAL53_INCOMPLETE",
+  "source_commit": "a17f5eae3ec6d1e4a69e4ef25dc3eadaba368a45",
+  "working_tree_build": true,
+  "asset": {
+    "source_airframe": "AMVLab A320_nologo.glb",
+    "airframe_license": "CC BY 4.0",
+    "airframe_sha256": "08CC60CAAFE3D0937F3E12E72C28BCB96DFDB39763AC124BCD4DA8ADAEA11AB9",
+    "gear_source": "3DAssets.dev CC0 narrow-body twinjet GLB",
+    "gear_license": "CC0 1.0",
+    "gear_sha256": "851AD9ABD103B77EA9FA8F0D0BE9B21403C00C9966DB8EC7C8EFE0FC2275A929",
+    "original_adapter_geometry": [
+      "telescoping oleo piston and barrel",
+      "machined collars",
+      "paired body-side drag braces",
+      "axle-side torque links and pivots"
+    ],
+    "main_gear_connector_spans_m": [1.2, 1.2],
+    "nose_gear_connector_span_m": 1.351,
+    "exported_fbx_sha256": "72C24C011BD885DD3DABD4510704086923DAAA8ECD31D6F539DEC08334651834",
+    "imported_unreal_static_mesh_sha256": "6573F16FC8576FE6B12B9A8B8BCDC17B35CC39C8762E0980FD7E25C6C05E30DE",
+    "unreal_representation": "static mesh; four existing material bindings restored by index; no Interchange skeletal hierarchy"
+  },
+  "technical_references": [
+    "https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A320_20250715.pdf",
+    "https://www.atsb.gov.au/investigations/ao-2019-039"
+  ],
+  "evidence": {
+    "converter": "tools/goal53/convert_amvlab_a320_with_cc0_gear.py",
+    "importer": "tools/goal53/import_amvlab_a320_gear_preserving_materials.py",
+    "conversion_log": "evidence/goal53/runtime/convert-amvlab-a320-detailed-gear-20261127.log",
+    "import_log": "evidence/goal53/runtime/import-amvlab-a320-detailed-gear-20261127.log",
+    "package_log": "evidence/goal53/runtime/goal53-detailed-aircraft-gear-package-20261127.log",
+    "capture_index": "evidence/goal53/runtime/goal53-detailed-aircraft-gear-full-capture-index-20261127.json",
+    "simulator_regression": "evidence/goal53/runtime/goal53-detailed-aircraft-gear-ctest-20261127.log"
+  },
+  "visual_review": {
+    "packaged_low_angle_aircraft": "IMPROVED_SUBGATE_FAIL_OVERALL: wheels and a static support structure are present; the added oleo, collars and triangulated braces are visible. The aircraft still lacks convincing integrated gear bays/doors and close-range system detail, so the original aircraft visual gate remains failed.",
+    "airport_overview": "FAIL: fixed composition remains dominated by empty apron and olive terrain; buildings and aircraft occupy too little of the view.",
+    "gse_focused": "FAIL: baggage tractors and trailers are recognizable, but the tractor form remains visibly stylized at the unchanged fixed view.",
+    "apron_grid": "PASS_SUBGATE: no salient large square lattice is visible in the fixed apron view.",
+    "three_view_portfolio": "FAIL"
+  },
+  "packaged_runtime": {
+    "runtime": "Packaged Win64 Development game",
+    "cesium_enabled_build": "PASS",
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "resolution": "1920x1200",
+    "all_views_contain_live_simulation_state": true,
+    "reference_fps_min": 26.8,
+    "reference_fps_max": 40.8,
+    "reference_fps_gate_ge_45": "FAIL",
+    "warmed_overview_fps_samples": [38.4, 40.6, 40.7, 41.2],
+    "warmed_overview_gate_ge_45": "FAIL",
+    "frames_over_500ms": 0,
+    "goal53_complete": false
+  },
+  "regression_and_boundaries": {
+    "ctest_run": 232,
+    "ctest_passed": 232,
+    "ctest_failed": 0,
+    "simulator_or_scenario_sources_changed": false,
+    "simulator_authority_preserved": true,
+    "kauo_status": "DATA_BLOCKED",
+    "fab_marketplace_or_account_interaction": false,
+    "spend_usd": 0,
+    "human_asset_action_required": false
+  },
+  "acceptance_matrix": {
+    "airport_wide_composition": "FAIL",
+    "production_quality_gse": "FAIL",
+    "credible_aircraft_at_all_required_distances": "FAIL; local gear-support subgate improved",
+    "continuous_apron_material": "PASS_SUBGATE",
+    "cesium_enabled_packaged_runtime": "PASS",
+    "reference_fps_at_least_45": "FAIL",
+    "warmed_overview_fps_at_least_45": "FAIL",
+    "sampled_frames_over_500ms": "PASS_ZERO",
+    "simulator_regression": "PASS_232_OF_232",
+    "kauo_data_constrained_status": "PRESERVED_DATA_BLOCKED",
+    "goal53_complete": "NO"
+  }
+}

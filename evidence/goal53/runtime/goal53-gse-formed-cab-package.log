@@ -1,0 +1,810 @@
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -noP4 -platform=Win64 -clientconfig=Development -cook -build -stage -pak -archive -iterate -archivedirectory=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab/unreal/RampLabViewer/Intermediate/goal53-gse-formed-cab-package/Windows -utf8output
+Initializing script modules...
+Total script module initialization time: 0.79 s.
+Using C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Setting up ProjectParams for C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject
+********** BUILD COMMAND STARTED **********
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="RampLabViewerEditor Win64 Development -Project=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" -Target="RampLabViewer Win64 Development -Project=C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject  -remoteini=\"C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\"  " -log="C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-RampLabViewerEditor-Win64-Development.txt"
+Log file: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-RampLabViewerEditor-Win64-Development.txt
+Determining max actions to execute in parallel (16 physical cores, 22 logical cores)
+  Executing up to 16 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.17 seconds
+Output binary: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Binaries\Win64\RampLabViewer.exe
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 2.04 seconds
+Trace written to file C:\Users\Ferna\AppData\Local\UnrealBuildTool\Trace.uba with size 3.2kb
+Took 2.33s to run dotnet.exe, ExitCode=0
+No build products were made
+Build command time: 2.37 s
+********** BUILD COMMAND COMPLETED **********
+********** COOK COMMAND STARTED **********
+Running UnrealEditor Cook for project C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject
+Commandlet log file is C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.16-01.28.28.txt
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" -run=Cook  -TargetPlatform=Windows  -unversioned -iterate -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.16-01.28.28.txt" -stdout -CrashForUAT -unattended -NoLogTimes
+LogInit: Display: Running engine for game: RampLabViewer
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58210709"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.3-58210709+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.3"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 185H"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -run=Cook -TargetPlatform=Windows -unversioned -iterate -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.16-01.28.28.txt" -stdout -CrashForUAT -unattended -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="e7c0b532d8254d09879ef557116cc801"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+LogConfig: Display: Loading IOS ini files took 0.05 seconds
+LogConfig: Display: Loading Android ini files took 0.06 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+LogConfig: Display: Loading Mac ini files took 0.07 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.07 seconds
+LogConfig: Display: Loading Unix ini files took 0.08 seconds
+LogConfig: Display: Loading Windows ini files took 0.08 seconds
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/RampLabViewer.uproject" -log="C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+LogConfig: Display: Loading TVOS ini files took 0.08 seconds
+LogConfig: Display: Loading Linux ini files took 0.09 seconds
+LogAssetRegistry: Display: Asset registry cache read as 119.2 MiB from ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_AA45E0464E936295A151B79B84E3CB4D.bin (memory-mapped=yes)
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=353MiB, MaxMemoryAvailable=64310MiB
+Log file: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Logs\AutoSDKInfo.txt
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogHAL: Display: Platform has ~ 32 GB [33777467392 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+Trace written to file C:\Users\Ferna\AppData\Local\UnrealBuildTool\Trace.uba with size 316b
+LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+LogTargetPlatformManager: Display: Building Assets For Windows
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1670 MiB)
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Installed service at 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+LogZenServiceInstance: Display: Launching executable 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Ferna\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 22336  --child-id Zen_22336_Startup'
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+LogDerivedDataCache: Display: C:/Users/Ferna/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.21ms. RandomReadSpeed=556.27MBs, RandomWriteSpeed=7.76MBs. Assigned SpeedClass 'Local'
+LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+LogShaderCompilers: Display: No distributed shader compiler controller found
+LogShaderCompilers: Display: Using 19 local workers for shader compilation
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogEditorDomain: Display: EditorDomain is Disabled
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+LogMeshReduction: Display: No distributed automatic mesh merging module available
+LogAssetRegistry: Display: AssetDataGatherer spent 0.003s loading caches from ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/CachedAssetRegistry.
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.653 ms
+LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+LogAudio: Display: Registering Engine Module Parameter Interfaces...
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogCook: Display: CookProcessCount=1. CookMultiprocess is disabled and the cooker is running as a single process.
+LogCook: Display: CookSettings for Memory:
+	MemoryMaxUsedVirtual 0MiB
+	MemoryMaxUsedPhysical 0MiB
+	MemoryMinFreeVirtual 2048MiB
+	MemoryMinFreePhysical 2048MiB
+	MemoryTriggerGCAtPressureLevel None
+	SoftGCMemoryUseTrigger disabled
+	SoftGCTimeBudgetTrigger enabled (0.05 budget, 30s min period)
+LogCook: Display: SkipOnlyEditorOnly is enabled, unsolicited packages will not be cooked unless they are referenced from the cooked version of the instigator package.
+LogCook: Display: ---- Pre Content Initialisation: End ----
+LogCook: Display: ---- Post Content Initialisation: Start ----
+LogEditorDomain: Display: Cycle detected in parents of class /Script/RigVMDeveloper.RigVMUnitNode. Allow flags for editordomain and incremental cooking will be invalid.
+LogZenStore: Display: Establishing oplog 'RampLabViewer.4163be8b/EditorDomain'
+LogZenStore: Display: Zen project 'RampLabViewer.4163be8b' already exists
+LogZenStore: Display: Zen oplog 'RampLabViewer.4163be8b/EditorDomain' already exists
+LogCook: Display: Waiting for Asset Registry
+LogAssetRegistry: Display: Starting OnFilesLoaded.Broadcast
+LogAssetRegistry: Display: Completed OnFilesLoaded.Broadcast: 0.023s
+LogAssetRegistry: Display: Asset registry cache written as 119.2 MiB to ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_AA45E0464E936295A151B79B84E3CB4D.bin: deleted (orphaned, unreferenced by any .ref)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 1 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Enabled. Incremental Cook Dependencies are enabled in Editor.ini:[CookSettings]:LegacyIterative=false.
+LogZenStore: Display: Establishing oplog 'RampLabViewer.4163be8b/Windows'
+LogZenStore: Display: Zen project 'RampLabViewer.4163be8b' already exists
+LogStorageServerPlatformFile: Display: Found 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/ue.projectstore'
+LogStorageServerPlatformFile: Display: Using connection settings from ue.projectstore: HostAddrs='[::1]+10.2.16.209' and HostPort='8558'
+LogStorageServerPlatformFile: Display: Found 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/ue.projectstore'
+LogStorageServerPlatformFile: Display: Using password authentication from ue.projectstore
+LogStorageServerPlatformFile: Display: Using settings from ue.projectstore: ServerProject='RampLabViewer.4163be8b' and ServerPlatform='Windows'
+LogStorageServerConnection: Display: Creating zen store connection to [::1]:8558 ("::1").
+LogStorageServerConnection: Display: Zen store connection established to [::1]:8558.
+LogCook: Display: CalculateGlobalDependenciesHash(Windows):
+LogCook: Display: 	FGuid CookIncrementalVersion = ffa12fdc-c822-1fe2-7757-627a12f1d3a7
+LogCook: Display: 	[Editor]:CookSettings.ProjectCookIncrementalVersion = 00000000-0000-0000-0000-000000000000
+LogCook: Display: 	[Engine]:Core.System.CanStripEditorOnlyExportsAndImports = True
+LogCook: Display: 	[Engine]:Core.System.CanSkipEditorReferencedPackagesWhenCooking = False
+LogCook: Display: 	CanUseUnversionedPropertySerialization = True
+LogCook: Display: 	[Editor]:CookSettings.AutomaticOptionalInclusionAssetType = /Script/Niagara.NiagaraScript, /Script/Niagara.NiagaraEmitter, /Script/Niagara.NiagaraSystem, /Script/NiagaraEditor.NiagaraParameterDefinitions, /Script/Niagara.NiagaraEffectType, /Script/Niagara.NiagaraValidationRuleSet, /Script/OptimusCore.OptimusDeformer
+LogCook: Display: 	IsCookFlagSet(ECookInitializationFlags::Unversioned) = True
+LogCook: Display: 	FCoreRedirects::AppendHashOfGlobalRedirects = ed5d067641ff1033b7d791bd67bbcc32efcd6476ad07b52e25b76a7cd658da27
+LogCook: Display: 	GlobalDependenciesHash(Windows) = feca73b93de18f17b2d05a8a403d8aeeac64afe6dfeebda0be6acf7b7f52d1ae
+LogCook: Display: CookArtifact 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Metadata/ValidationCookArtifact.json' loaded.
+LogCook: Display: INCREMENTAL COOK: Global settings are still valid. Keeping previously cooked packages for platform Windows and cooking only packages that have been modified.
+LogZenStore: Display: Zen oplog 'RampLabViewer.4163be8b/Windows' already exists
+LogZenStoreWriter: Display: Fetching oplog...
+LogZenStoreWriter: Display: Fetching file manifest...
+LogZenStoreWriter: Display: Fetched '2851' file(s) from oplog 'RampLabViewer.4163be8b/Windows'
+LogZenStoreWriter: Display: Fetched '705' packages(s) from oplog 'RampLabViewer.4163be8b/Windows'
+LogCook: Display: Populating cooked package(s) from ZenStore package store on platform 'Windows'
+LogCook: Display: Found 705 cooked package(s) in package store.
+LogCook: Display: Sandbox cleanup took 0.285 seconds for platforms Windows
+LogCook: Display: Compiling global changed shaders for platform 'Windows'
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 345 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 345 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 3926 entries
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 345 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 345 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 3926 entries
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 345 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-Global-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 345 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 3926 entries
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 345 (34500.00%)
+LogShaderLibrary: Display: Total Shaders: 3940, Unique Shaders: 3926 (99.64%)
+LogShaderLibrary: Display: Total Shader Size: 11.61mb, Unique Shaders Size: 11.61mb (99.96%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 3
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 309
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     3, 3, 3, 2, 2, 2, 2, 2, 2, 2
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 1751 shaders (44.60%), compressed size: 6.68 MB (3.91 KB avg per shader), uncompressed size: 31.68 MB (18.53 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 2058 shaders (52.42%), compressed size: 4.85 MB (2.41 KB avg per shader), uncompressed size: 19.56 MB (9.73 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 115 shaders (2.93%), compressed size: 0.07 MB (0.61 KB avg per shader), uncompressed size: 0.15 MB (1.32 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 2 shaders (0.05%), compressed size: 0.00 MB (0.49 KB avg per shader), uncompressed size: 0.00 MB (1.55 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-Global-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Discovering localized assets for cultures: en
+LogCook: Display: Found 0 localized assets
+LogCook: Display: ---- Post Content Initialisation: End ----
+LogCook: Display: Cooked packages 0 Packages Remain 642 Total 642
+LogCook: Display: Cook Diagnostics: OpenFileHandles=467, VirtualMemory=1697MiB, VirtualMemoryAvailable=8864MiB
+LogCook: Display: Garbage collection triggered (Soft). Triggered by conditions:
+  CookSettings.SoftGCTimeTrigger: Periodic triggering of SoftGC: No duration data.
+LogCookCommandlet: Display: GarbageCollection... (Periodic GC)
+LogCook: Display: Cooked packages 705 Packages Remain 0 Total 705
+LogCook: Display: Cook Diagnostics: OpenFileHandles=522, VirtualMemory=1702MiB, VirtualMemoryAvailable=8778MiB
+LogCook: Display: ---- Finalisation: Start ----
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 117 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 117 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 2024 entries
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 117 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 117 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 2024 entries
+LogShaderLibrary: Display: Reading asset info file C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json: found 117 existing mappings
+LogShaderLibrary: Display: Loaded asset info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderAssetInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.assetinfo.json for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 117 entries
+LogShaderLibrary: Display: Loaded shader type info C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderTypeInfo-RampLabViewer-PCD3D_SM5-PCD3D_SM5.stinfo for the shader library C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode: 2024 entries
+LogCook: Display: CookArtifact 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Metadata/ValidationCookArtifact.json' saved.
+LogAssetRegistryGenerator: Display: Saving asset registry v24.
+LogAssetRegistryGenerator: Display: Generated development asset registry C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Metadata/DevelopmentAssetRegistry.bin num assets 711, size is 540.94kb, XxHash64[LE] = 0x9FEE74E49B7CB7EA, waited on hash 0.00 seconds
+LogAssetRegistryGenerator: Display: Generated asset registry num assets 704, size is 200.77kb
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'RampLabViewer' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 121, Unique Shadermaps: 117 (96.69%)
+LogShaderLibrary: Display: Total Shaders: 3133, Unique Shaders: 2024 (64.60%)
+LogShaderLibrary: Display: Total Shader Size: 8.48mb, Unique Shaders Size: 6.35mb (74.86%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 16
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 501
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     20, 20, 20, 20, 20, 20, 19, 18, 17, 17
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 1279 shaders (63.19%), compressed size: 4.03 MB (3.23 KB avg per shader), uncompressed size: 14.89 MB (11.92 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 628 shaders (31.03%), compressed size: 1.48 MB (2.41 KB avg per shader), uncompressed size: 4.38 MB (7.15 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 115 shaders (5.68%), compressed size: 0.83 MB (7.43 KB avg per shader), uncompressed size: 3.67 MB (32.72 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 2 shaders (0.10%), compressed size: 0.00 MB (1.75 KB avg per shader), uncompressed size: 0.01 MB (5.60 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-RampLabViewer-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Dependent plugin "UAF" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "UAFAnimGraph" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "SteamShared" referenced by "EOS Shared" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Finalize package store(s)...
+LogZenStoreWriter: Display: Flushing...
+LogZenStoreWriter: Display: Saving Zen filesystem manifest 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Metadata/zenfs.manifest'
+LogZenStoreWriter: Display: Output:	49393 Public runtime script objects
+LogCook: Display: Cook by the book total time in tick 0.910540s total time 8.965371
+LogCook: Display: Peak Used virtual 2047 MiB Peak Used physical 2212 MiB
+LogCook: Display: Packages Cooked: 8, Packages Incrementally Skipped: 690, Packages Skipped by Platform: 7, Total Packages: 705
+LogCookStats: Display: Hierarchy Timer Information:
+LogCookStats: Display:   Root: 0.000s (0)
+LogCookStats: Display:     CleanSandbox: 0.285s (1)
+LogCookStats: Display:     CollectFilesToCook: 0.006s (1)
+LogCookStats: Display:       CookModificationDelegate: 0.000s (1)
+LogCookStats: Display:     GenerateLongPackageName: 0.001s (1)
+LogCookStats: Display:     TickMainCookLoop: 0.911s (2)
+LogCookStats: Display:       PumpPollables: 0.000s (2)
+LogCookStats: Display:       PumpRequests: 0.624s (1)
+LogCookStats: Display:       LoadPackageForCooking: 0.180s (50)
+LogCookStats: Display:       ValidateSourcePackage: 0.000s (8)
+LogCookStats: Display:       SavingPackages: 0.089s (4)
+LogCookStats: Display:         PollPendingCookedPlatformDatas: 0.010s (15)
+LogCookStats: Display:         PrepareSave: 0.013s (10)
+LogCookStats: Display:         PrecachePlatformDataForNextPackage: 0.033s (7)
+LogCookStats: Display:           PrepareSave: 0.033s (10)
+LogCookStats: Display:         SaveCookedPackage: 0.032s (8)
+LogCookStats: Display:           GEditorSavePackage: 0.026s (8)
+LogCookStats: Display:             VerifyCanCookPackage: 0.000s (8)
+LogCookStats: Display:           TargetDomainDependencies: 0.004s (8)
+LogCookStats: Display:         ClearAllCachedCookedPlatformData: 0.001s (8)
+LogCookStats: Display:       WaitForAsync: 0.010s (4)
+LogCookStats: Display:     CookByTheBookFinished: 0.586s (1)
+LogCookStats: Display:       SavingCurrentIniSettings: 0.082s (1)
+LogCookStats: Display:         ProcessingAccessedStrings: 0.007s (1)
+LogCookStats: Display:       ChunkGeneration: 0.058s (1)
+LogCookStats: Display:       FinishPopulateShaderLibrary: 0.017s (1)
+LogCookStats: Display:       CalculateReferencedSet: 0.000s (1)
+LogCookStats: Display:       CookArtifacts.UpdateOplogPackages: 0.003s (1)
+LogCookStats: Display:       PruneShaderLibrary: 0.001s (1)
+LogCookStats: Display:       GeneratorPreSave: 0.000s (1)
+LogCookStats: Display:       BuildChunkManifest: 0.015s (1)
+LogCookStats: Display:         FixupPackageDependenciesForChunks: 0.007s (1)
+LogCookStats: Display:       SaveManifests: 0.000s (1)
+LogCookStats: Display:       SaveAssetRegistry: 0.048s (1)
+LogCookStats: Display:       WriteCookerOpenOrder: 0.000s (1)
+LogCookStats: Display:       WriteCookMetadata: 0.002s (1)
+LogCookStats: Display:       WriteReferencedSet: 0.001s (1)
+LogCookStats: Display:       FinalizePackageStore: 0.261s (1)
+LogCookStats: Display: Incrementally Modified Counts for Each Class:
+LogCookStats: Display: 	Total, 8
+LogCookStats: Display: 	/Script/Engine.MaterialInstanceConstant, 3
+LogCookStats: Display: 	/Script/Engine.StaticMesh, 2
+LogCookStats: Display: 	/Script/CesiumRuntime.CesiumEllipsoid, 1
+LogCookStats: Display: 	/Script/CesiumRuntime.CesiumIonServer, 1
+LogCookStats: Display: 	/Script/Niagara.NiagaraSystem, 1
+LogCookStats: Display: Misc Cook Stats
+LogCookStats: Display: ===============
+LogCookStats: Display: Validation
+LogCookStats: Display:     Stats=[]
+LogCookStats: Display: Niagara
+LogCookStats: Display:     NiagaraScriptTranslationCount=0
+LogCookStats: Display:     NiagaraCpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheHitCount=5
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraGpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheHitCount=1
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraSystemWaitForCompilationCompleteTime=0.000037
+LogCookStats: Display: ComputeKernelShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: NiagaraShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: ShaderCompiler
+LogCookStats: Display:     BlockingTimeSec=0.000109
+LogCookStats: Display:     AsyncCompileTimeSec=0.000000
+LogCookStats: Display:     GlobalBeginCompileShaderTimeSec=0.000000
+LogCookStats: Display:     GlobalBeginCompileShaderCalls=0
+LogCookStats: Display:     ProcessAsyncResultsTimeSec=0.000100
+LogCookStats: Display: GlobalShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: Material
+LogCookStats: Display:     FinishCacheShadersSec=0.007225
+LogCookStats: Display: Cook.Profile.Params
+LogCookStats: Display:     CookProject=RampLabViewer
+LogCookStats: Display:     CookCultures=
+LogCookStats: Display:     CookLabel=
+LogCookStats: Display:     TargetPlatforms=Windows
+LogCookStats: Display:     IsCookAll=false
+LogCookStats: Display:     IsCookOnTheFly=false
+LogCookStats: Display:     IsIncrementalCook=true
+LogCookStats: Display:     IsIterativeCook=true
+LogCookStats: Display:     IsFastCook=false
+LogCookStats: Display:     IsUnversioned=true
+LogCookStats: Display: CookOnTheFlyServer.Package.Load
+LogCookStats: Display:     NumRequestedLoads=33
+LogCookStats: Display:     NumPackagesLoaded=49
+LogCookStats: Display:     NumInlineLoads=16
+LogCookStats: Display: CookOnTheFlyServer.Package.Save
+LogCookStats: Display:     NumPackagesIncrementallySkipped=690
+LogCookStats: Display: CookOnTheFlyServer.QueueSize
+LogCookStats: Display:     PeakRequest=8
+LogCookStats: Display:     PeakLoad=8
+LogCookStats: Display:     PeakSave=8
+LogCookStats: Display: Package.Load
+LogCookStats: Display:     LoadPackageTimeSec=1.017133
+LogCookStats: Display: Package.Save
+LogCookStats: Display:     NumPackagesSaved=8
+LogCookStats: Display:     SavePackageTimeSec=0.025419
+LogCookStats: Display:     TagPackageExportsPresaveTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsTimeSec=0.000000
+LogCookStats: Display:     FullyLoadLoadersTimeSec=0.000000
+LogCookStats: Display:     ResetLoadersTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithOuter=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithMarks=0.000000
+LogCookStats: Display:     SerializeImportsTimeSec=0.000000
+LogCookStats: Display:     SortExportsSeekfreeInnerTimeSec=0.000000
+LogCookStats: Display:     SerializeExportsTimeSec=0.000000
+LogCookStats: Display:     SerializeBulkDataTimeSec=0.000063
+LogCookStats: Display:     AsyncWriteTimeSec=0.000000
+LogCookStats: Display:     MBWritten=0.000000
+LogCookStats: Display: Package.DifferentPackagesSizeMBPerAsset
+LogCookStats: Display: Package.NumberOfDifferencesInPackagesPerAsset
+LogCookStats: Display: Package.PackageDifferencesSizeMBPerAsset
+LogCookStats: Display: Package.DiffTotal
+LogCookStats: Display:     NumberOfDifferentPackages=0
+LogCookStats: Display:     DifferentPackagesSizeMB=0.000000
+LogCookStats: Display:     NumberOfDifferencesInPackages=0
+LogCookStats: Display:     PackageDifferencesSizeMB=0.000000
+LogCookStats: Display: UnversionedProperties
+LogCookStats: Display:     SavedStructs=0
+LogCookStats: Display:     SavedMB=0
+LogCookStats: Display:     EquivalentTaggedMB=0
+LogCookStats: Display:     CompressionRatio=-nan(ind)
+LogCookStats: Display:     BitfieldWasteKB=0
+LogCookStats: Display:
+LogCookStats: Display: Cook Profile
+LogCookStats: Display: ============
+LogCookStats: Display:  0.CookWallTimeSec=23.338573
+LogCookStats: Display:  0. 0.StartupWallTimeSec=13.483656
+LogCookStats: Display:  0. 1.CookProcessingTime=9.854917
+LogCookStats: Display:  0. 1. 1.StartCookByTheBookTimeSec=8.307671
+LogCookStats: Display:  0. 1. 1. 0.BlockOnAssetRegistryTimeSec=1.348358
+LogCookStats: Display:  0. 1. 1. 1.GameCookModificationDelegateTimeSec=0.000280
+LogCookStats: Display:  0. 1. 2.TickCookOnTheSideTimeSec=0.867856
+LogCookStats: Display:  0. 1. 2. 0.TickCookOnTheSideLoadPackagesTimeSec=0.180259
+LogCookStats: Display:  0. 1. 2. 1.TickCookOnTheSideSaveCookedPackageTimeSec=0.032047
+LogCookStats: Display:  0. 1. 2. 1. 0.TickCookOnTheSideResolveRedirectorsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 2. 2.TickCookOnTheSidePrepareSaveTimeSec=0.045574
+LogCookStats: Display:  0. 1. 3.TickLoopGCTimeSec=0.031255
+LogCookStats: Display:  0. 1. 4.TickLoopRecompileShaderRequestsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 5.TickLoopShaderProcessAsyncResultsTimeSec=0.000008
+LogCookStats: Display:  0. 1. 6.TickLoopProcessDeferredCommandsTimeSec=0.000001
+LogCookStats: Display:  0. 1. 7.TickLoopTickCommandletStatsTimeSec=0.000001
+LogCookStats: Display:  0. 1. 8.TickLoopFlushRenderingCommandsTimeSec=0.000165
+LogCookStats: Display:  0. 1. 9.ShaderFlushTimeSec=0.000000
+LogCookStats: Display:  0. 1. 10.ValidationTimeSec=0.000003
+LogCookStats: Display:
+LogCookStats: Display: DDC Summary Stats
+LogCookStats: Display: =================
+LogCookStats: Display: BackEnd         = Installed
+LogCookStats: Display: HasLocalCache   =      true
+LogCookStats: Display: HasSharedCache  =     false
+LogCookStats: Display: HasCloudCache   =     false
+LogCookStats: Display: HasZenCache     =      true
+LogCookStats: Display: TotalGetHits    =       524
+LogCookStats: Display: TotalGetMisses  =         2
+LogCookStats: Display: TotalGets       =       526
+LogCookStats: Display: TotalGetHitPct  =  0.996198
+LogCookStats: Display: GetMissPct      =  0.003802
+LogCookStats: Display: TotalPutHits    =         2
+LogCookStats: Display: TotalPutMisses  =         0
+LogCookStats: Display: TotalPuts       =         2
+LogCookStats: Display: TotalPutHitPct  =  1.000000
+LogCookStats: Display: PutMissPct      =  0.000000
+LogCookStats: Display: LocalGetHits    =        83
+LogCookStats: Display: LocalGetMisses  =         2
+LogCookStats: Display: LocalGetTotal   =        85
+LogCookStats: Display: LocalGetHitPct  =  0.976471
+LogCookStats: Display: SharedGetHits   =         0
+LogCookStats: Display: SharedGetTotal  =         0
+LogCookStats: Display: SharedGetHitPct =  0.000000
+LogCookStats: Display: ZenLocalGetHits =        83
+LogCookStats: Display: ZenLocalGetTotal=        85
+LogCookStats: Display: ZenLocalGetHitPct=  0.976471
+LogCookStats: Display: ZenRemoteGetHits=         0
+LogCookStats: Display: ZenRemoteGetTotal=         0
+LogCookStats: Display: ZenRemoteGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteReadSpeed=  0.000000
+LogCookStats: Display: ZenRemoteWriteSpeed=  0.000000
+LogCookStats: Display: ZenRemoteLatency=  0.000000
+LogCookStats: Display: CloudGetHits    =         0
+LogCookStats: Display: CloudGetTotal   =         0
+LogCookStats: Display: CloudGetHitPct  =  0.000000
+LogCookStats: Display: LocalLatency    =  0.855800
+LogCookStats: Display: LocalReadSpeed  = 84.509777
+LogCookStats: Display: LocalWriteSpeed =  0.024577
+LogCookStats: Display: SharedLatency   =  0.000000
+LogCookStats: Display: SharedReadSpeed =  0.000000
+LogCookStats: Display: SharedWriteSpeed=  0.000000
+LogCookStats: Display: CloudLatency    =  0.000000
+LogCookStats: Display: CloudReadSpeed  =  0.000000
+LogCookStats: Display: CloudWriteSpeed =  0.000000
+LogCookStats: Display:
+LogCookStats: Display: DDC Resource Stats
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: Asset Type                          Total Time (Sec)  GameThread Time (Sec)  Assets Built  MB Processed
+LogCookStats: Display: ----------------------------------  ----------------  ---------------------  ------------  ------------
+LogCookStats: Display: GlobalShader                                    0.79                   0.79             0         11.85
+LogCookStats: Display: NavCollision                                    0.17                   0.00             2          0.02
+LogCookStats: Display: CardRepresentation                              0.12                   0.00             0          0.02
+LogCookStats: Display: StaticMesh                                      0.05                   0.00             0          5.60
+LogCookStats: Display: BodySetup                                       0.02                   0.00             0          6.39
+LogCookStats: Display: MaterialShader                                  0.00                   0.00             0          0.36
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.04
+LogCookStats: Display: BulkDataList                                    0.00                   0.00             0          0.00
+LogCookStats: Display:
+LogCookStats: Display: Accumulated DDC Resource Stats Per Asset Type
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: AnimationSequence                               0.00                   0.00             0          0.00
+LogCookStats: Display: Audio                                           0.00                   0.00             0          0.00
+LogCookStats: Display: CardRepresentation                              0.12                   0.00             0          0.02
+LogCookStats: Display: DistanceField                                   0.00                   0.00             0          0.00
+LogCookStats: Display: MaterialShader                                  0.00                   0.00             0          0.36
+LogCookStats: Display: MaterialTranslation                             0.00                   0.00             0          0.00
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.04
+LogCookStats: Display: SkeletalMesh                                    0.00                   0.00             0          0.00
+LogCookStats: Display: StaticMesh                                      0.05                   0.00             0          5.60
+LogCookStats: Display: Texture                                         0.00                   0.00             0          0.00
+LogCookStats: Display: Other                                           0.98                   0.79             2         18.26
+LogPackageBuildDependencyTracker: Display: Package Accesses (262 referencing packages with a total of 1203 unique accesses)
+LogConfigBuildDependencyTracker: Display: Config Accesses (19 referencing packages with a total of 61 unique accesses). 1748 unique accesses that were not associated with a package.
+LogCook: Display: ---- Finalisation: End ----
+LogCook: Display: Done!
+LogSavePackage: Display: Took 0.000295s to verify the EDL loading graph.
+LogInit: Display:
+LogInit: Display: Success - 0 error(s), 0 warning(s)
+LogInit: Display:
+
+Execution of commandlet took:  9.86 seconds, PeakPhysMemoryMB=2212 MB, PeakVirtMemoryMB=2047 MB
+LogNiagara: Warning: NiagaraSystem was nullptr for OverrideName "SplatInterface".
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogStreaming: Display: ============ Loader Stats ============
+LogStreaming: Display: Unique Partial Flushes: 0
+LogStreaming: Display: ============ Loader Stats End ============
+LogShaderCompilers: Display: Exiting ShaderCompilingThread
+Took 26.70s to run UnrealEditor-Cmd.exe, ExitCode=0
+Cook command time: 26.90 s
+********** COOK COMMAND COMPLETED **********
+********** STAGE COMMAND STARTED **********
+Creating Staging Manifest...
+Patching bootstrap executable; C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Intermediate\Staging\RampLabViewer.exe
+Begin update resource 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Intermediate\Staging\RampLabViewer.exe' (0)
+Add resource 101, length 104 (True)
+Add resource 1, length 1996 (True)
+Add resource 2, length 2447 (True)
+Add resource 3, length 2535 (True)
+Add resource 4, length 3037 (True)
+Add resource 5, length 3244 (True)
+Add resource 6, length 3531 (True)
+Add resource 7, length 6931 (True)
+Add resource 201, length 94 (True)
+Add resource 202, length 28 (True)
+Add resource 205, length 2 (True)
+End update resource (True/0)
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditor.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorKeyBindings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorPerProjectUserSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BasePakFileRules.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseSourceControlSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseUnrealInsightsSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseLightmass.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Category.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Editor.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Engine.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Keywords.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PortableObjectExport.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PortableObjectImport.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PropertyNames.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\RepairData.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\ToolTips.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\WordCount.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsEditorPerProjectUserSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsEditorSettings.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\ConsoleVariables.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\ConfigRedirects.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseScalability.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseRuntimeOptions.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseMaterialExpressions.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseCompat.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Base.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\DataDrivenPlatformInfo.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsGame.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsEngine.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\VulkanPC\DataDrivenPlatformInfo.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Layouts\UE4ClassicLayout.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Layouts\DefaultLayout.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\PluginBase.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseInstallBundle.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseHardware.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseGameUserSettings.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseGame.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEngine.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseDeviceProfiles.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsGame.ini
+Including config file C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Config\DefaultInput.ini
+Including config file C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Config\DefaultGame.ini
+Including config file C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Config\DefaultEngine.ini
+Reading oplog from Zen...
+Running UnrealPak with arguments: "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" IoStore -StartZenServerForStage -SponsorProcessID=48544 -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore"
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" IoStore -StartZenServerForStage -SponsorProcessID=48544 -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore"
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/
+LogIoStore: Display: ==================== IoStore Utils ====================
+LogIoStore: Display: Using command line for crypto configuration
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Installed service at 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+LogZenServiceInstance: Display: Launching executable 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\Ferna\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 36080  --child-id Zen_36080_Startup'
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogPakFile: Display: UnrealPak executed in 2.786997 seconds
+Took 3.21s to run UnrealPak.exe, ExitCode=0
+Reading oplog from http://[::1]:8558/prj/RampLabViewer.4163be8b/oplog/Windows/entries?trim_by_referencedset=true
+Parsed 700 package entries from oplog.
+Cleaning Stage Directory: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\StagedBuilds\Windows
+Creating pak using staging manifest.
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_NonUFSFiles.txt, NumItems: 42
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_NonUFSFilesDebug.txt, NumItems: 6
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_UFSFiles.txt, NumItems: 2490
+No matching platform for PakFileRules for Section ExcludeContentForMobile : Windows
+Using 0 pak order files:
+Running UnrealPak with arguments: "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject"  -cryptokeys="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\RampLabViewer\Metadata\Crypto.json" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore" -platform=Windows  -CreateMultiple="C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PakCommands.txt"
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject"  -cryptokeys="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\RampLabViewer\Metadata\Crypto.json" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore" -platform=Windows  -CreateMultiple="C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PakCommands.txt"
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/
+LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Installed service at 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogZenStore: Display: Opening oplog RampLabViewer.4163be8b / Windows
+LogIoStore: Display: Fetched 701 oplog items from Zen in 1.08 seconds
+LogIoStore: Display: Parsed 701 oplog items 0.01 seconds, 3607 chunks
+LogIoStore: Display: Loaded 749 chunk hashes from Zen in 0.07 seconds, 749 hashes updated in 0.00 seconds
+LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+LogPakFile: Display: Loading response file C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\ResponseFiles\PakList_RampLabViewer-Windows.txt
+LogPakFile: Display: Added 1739 entries to add to pak file.
+LogPakFile: Display: Collecting files to add to pak file...
+LogPakFile: Display: Collected 1739 files in 0.01s.
+LogPakFile: Display: Creating pak C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/StagedBuilds/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak.
+LogPakFile: Display: Created pak file: C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/StagedBuilds/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak
+LogPakFile: Display: CompressionFormat 0 [Oodle] : 399 files, 24118279 -> 9216406 bytes
+LogPakFile: Display: CompressionFormat 2 [None] : 1340 files, 784138 -> 784138 bytes
+LogPakFile: Display: Added 1739 files, 10668513 bytes total
+LogPakFile: Display: PrimaryIndex size: 23958 bytes
+LogPakFile: Display: PathHashIndex size: 54700 bytes
+LogPakFile: Display: FullDirectoryIndex size: 57794 bytes
+LogPakFile: Display: Compression summary: 38.21% of original size. Compressed Size 9216406 bytes, Original Size 24118279 bytes.
+LogPakFile: Display: Encryption - DISABLED
+LogPakFile: Display:
+LogPakFile: Display: Writer and Compression Threads exited.
+LogPakFile: Display: UnrealPak executed in 1.369630 seconds
+Took 1.71s to run UnrealPak.exe, ExitCode=0
+Running UnrealPak with arguments: "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -CreateGlobalContainer="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\StagedBuilds\Windows\RampLabViewer\Content\Paks\global.utoc" -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore" -CookedDirectory="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows" -Commands="C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\RampLabViewer\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows 
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject" C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -CreateGlobalContainer="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\StagedBuilds\Windows\RampLabViewer\Content\Paks\global.utoc" -ProjectStore="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\ue.projectstore" -CookedDirectory="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows" -Commands="C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\RampLabViewer\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../../Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/
+LogIoStore: Display: ==================== IoStore Utils ====================
+LogIoStore: Display: Parsing crypto keys from a crypto key cache file 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows\RampLabViewer\Metadata\Crypto.json'
+LogIoStore: Display: Container signing - DISABLED
+LogIoStore: Display: Directory index - ENABLED
+LogIoStore: Display: Using compression format 'Oodle'
+LogConfig: Display: Read in platform Windows ini files took 0.04 seconds
+LogIoStore: Display: Using memory mapping alignment '16384'
+LogIoStore: Display: Using compression block size '65536'
+LogIoStore: Display: Using compression block alignment '2048'
+LogIoStore: Display: Using compression min bytes saved '1024'
+LogIoStore: Display: Using compression min percent saved '5'
+LogIoStore: Display: Using max partition size '0'
+LogIoStore: Display: Not using DDC for compression
+LogIoStore: Display: Container metadata disabled
+LogIoStore: Display: Using command list file: 'C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt'
+LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Installed service at 'C:/Users/Ferna/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogZenStore: Display: Opening oplog RampLabViewer.4163be8b / Windows
+LogIoStore: Display: Fetched 701 oplog items from Zen in 1.15 seconds
+LogIoStore: Display: Parsed 701 oplog items 0.01 seconds, 3607 chunks
+LogIoStore: Display: Loaded 749 chunk hashes from Zen in 0.01 seconds, 749 hashes updated in 0.00 seconds
+LogIoStore: Display: Searching for cooked assets in folder 'C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\Cooked\Windows'
+LogIoStore: Display: Found '4' files
+LogIoStore: Display: Creating container targets...
+LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+LogIoStore: Display: Shader library chunk override is disabled
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 382 groups (158 of them didn't need new indices), average uncompressed size 141073 bytes, min 249 bytes, max 1038208 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: Global-PCD3D_SM5(PCD3D_SM5): Recompressed 3926 shaders as 382 groups. Library size changed from 11885 KB (4.43 : 1 ratio) to 5221 KB (10.08 : 1 ratio), 43.93% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-PCD3D_SM5-PCD3D_SM5' with ChunkId 'c3fad98e7ca0cc3100000008' for target file 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 214 groups (64 of them didn't need new indices), average uncompressed size 112484 bytes, min 502 bytes, max 971733 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: RampLabViewer-PCD3D_SM5(PCD3D_SM5): Recompressed 2024 shaders as 214 groups. Library size changed from 6500 KB (3.62 : 1 ratio) to 2401 KB (9.79 : 1 ratio), 36.95% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'RampLabViewer-PCD3D_SM5-PCD3D_SM5' with ChunkId '6255dcc104a50a2200000008' for target file 'C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/unreal/RampLabViewer/Saved/Cooked/Windows/RampLabViewer/Content/ShaderArchive-RampLabViewer-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogIoStore: Display: Shaders processed in 0.24 seconds
+LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=11 (22 cores), MaxSourceBufferMemory=3072MiB
+LogIoStore: Display: Processing redirects...
+LogIoStore: Display: Creating disk layout...
+LogIoStore: Display: Ordered 698 packages using fallback bundle order
+LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=11 (22 cores)
+LogIoStore: Display: Writing container(s)...
+LogIoStore: Display: Writing and compressing took 0.65 seconds, writes to disk took 0.10 seconds for 161,511,472 bytes @ 1,572,749,564 bytes per second.
+LogIoStore: Display: global: Found perfect hashmap for 1 items.
+LogIoStore: Display: RampLabViewer-Windows: Found perfect hashmap for 1348 items.
+LogIoStore: Display: Finalize took 0.0 seconds for 2 writers to write 163,678 bytes, 27,161,965 bytes per second
+LogIoStore: Display: Writing tocs... [Physical: 551 MiB, Virtual: 3318 MiB]
+LogIoStore: Display: 749 / 1,349 hashes were loaded from the hash database, by type:
+LogIoStore: Display:     ExportBundleData           698
+LogIoStore: Display:     BulkData                   51
+LogIoStore: Display: 749 / 1,349 chunks attempted to compress, by type:
+LogIoStore: Display:     ExportBundleData           698 / 698
+LogIoStore: Display:     BulkData                   51 / 51
+LogIoStore: Display:     ScriptObjects              0 / 1
+LogIoStore: Display:     ContainerHeader            0 / 1
+LogIoStore: Display:     ShaderCodeLibrary          0 / 2
+LogIoStore: Display:     ShaderCode                 0 / 596
+LogIoStore: Display: Source bytes read:
+LogIoStore: Display:     Zen:                        246,088,283
+LogIoStore: Display:         ExportBundleData        219,807,255 bytes over 698 reads
+LogIoStore: Display:         BulkData                 26,281,028 bytes over 51 reads
+LogIoStore: Display:     Loose File:                           0
+LogIoStore: Display:     Memory:                      15,952,312
+LogIoStore: Display:         ShaderCodeLibrary           340,688 bytes over 4 reads
+LogIoStore: Display:         ShaderCode               15,611,624 bytes over 1,192 reads
+LogIoStore: Display: Calculating stats...
+LogIoStore: Display:
+LogIoStore: Display: Container Summary
+LogIoStore: Display: ==================
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                         global  -/-/-/-/-               1            0.78                 3.10                 3.10 -
+LogIoStore: Display:          RampLabViewer-Windows  C/-/-/I/-            1348          159.07               243.08               150.93 (37.91% Oodle)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                          Total                       1349          159.84               246.18               154.03
+LogIoStore: Display:
+LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+LogIoStore: Display:
+LogIoStore: Display: Compression block padding:     0.76 MiB
+LogIoStore: Display:
+LogIoStore: Display: Container Directory Index
+LogIoStore: Display: ==========================
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Size (KiB)
+LogIoStore: Display: ----------------------------------------------
+LogIoStore: Display:                         global            0.00
+LogIoStore: Display:          RampLabViewer-Windows           36.77
+LogIoStore: Display:
+LogIoStore: Display: Container Patch Report
+LogIoStore: Display: ========================
+LogIoStore: Display:
+LogIoStore: Display:                      Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                         global                1                0                0             0.00             0.00
+LogIoStore: Display:          RampLabViewer-Windows             1348                0             1348             0.00           150.17
+LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+LogIoStore: Display:
+LogIoStore: Display: PackageStore
+LogIoStore: Display: =============
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Size (KiB)      Packages #     Localized #
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:          RampLabViewer-Windows              19             698               0
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:                          Total              19             698               0
+LogIoStore: Display:
+LogIoStore: Display:
+LogIoStore: Display: Input:       698 Packages
+LogIoStore: Display: Input:         0   B UExp
+LogIoStore: Display: Input:    209.62 MiB UAsset
+LogIoStore: Display: Input:     25.06 MiB UBulk
+LogIoStore: Display: Input:      5.10 MiB for 382 Global shaders
+LogIoStore: Display: Input:    415.07 KiB for 109 Shared shaders
+LogIoStore: Display: Input:         0   B for 0 Unique shaders
+LogIoStore: Display: Input:      1.94 MiB for 105 Inline shaders
+LogIoStore: Display:
+LogIoStore: Display: Output:      863 Imported package entries
+LogIoStore: Display: Output:      375 Packages without imports
+LogIoStore: Display: Output:        0 Public runtime script objects
+LogIoStore: Display: Output:     3.10 MiB InitialLoadData
+LogIoStore: Display:
+LogIoStore: Display: Success
+LogPakFile: Display: UnrealPak executed in 2.243676 seconds
+Took 2.74s to run UnrealPak.exe, ExitCode=0
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_UFSFiles.txt, NumItems: 2491
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFiles.txt, NumItems: 42
+DumpManifest: C:\Users\Ferna\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFilesDebug.txt, NumItems: 6
+Copying NonUFSFiles to staging directory: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\StagedBuilds\Windows
+Copying DebugFiles to staging directory: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\unreal\RampLabViewer\Saved\StagedBuilds\Windows
+Stage command time: 44.38 s
+********** STAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab/unreal/RampLabViewer/Intermediate/goal53-gse-formed-cab-package/Windows
+Archive command time: 0.97 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 76.25 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 1m 17s
+AutomationTool exiting with ExitCode=0 (Success)

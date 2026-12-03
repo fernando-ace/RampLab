@@ -1,0 +1,102 @@
+{
+  "capture_profile": "original accelerated reference profile",
+  "source_commit": "a8cd319d7d89538b063b4ff722ec64bf1aa97dcd",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer.exe",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366530560,
+      "sha256": "2F4027B0CB2A67E7439A8C911F77573EABAD1B5E6F3F9CF5B1EFCA80DB914255"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "F52ADB410F1D033097A59854929901078FDDDE97187C199B45B43198EDFF445A"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 187451664,
+      "sha256": "F10AEA909C7226EC9A9C14100CBA9B131C56F9C4EEC90705141043E5D53E83BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-trailer-load-variants-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 180629,
+      "sha256": "251D2367FB4604989922C433A229A37B0271EABBC164E9A719C011FBF62BE1D7"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-trailer-load-variants-package.log",
+    "sha256": "25C82A69DB55B389A0446331AB97FA2A3C98BE18A45608CAF75880BE0EC5DC6C"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-trailer-load-variants-20261117-airport-overview.png",
+      "image_sha256": "69BF76FE85CDD92642356A8E987F197758ACA6722F8D49B81BD7F9615E1E0158",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-trailer-load-variants-20261117-airport-overview.log",
+      "runtime_log_sha256": "4F1D8B9B992CD21E95F6F2D7CFB7A3A6D993370AAB1678F6DE4FE20D34E419ED",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43,
+        42.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-trailer-load-variants-20261117-gse-focused.png",
+      "image_sha256": "0D2B1A6A8921077DA2B2859093F5D17E5FD9994F3330ACF148E03326F59136BA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-trailer-load-variants-20261117-gse-focused.log",
+      "runtime_log_sha256": "C3C9FFE48D4EF227854B3F3CBB4760AAAEFAB5C95572E0FCE5A5E3B85EC1595F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        39.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "summary": {
+    "required_views": 2,
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_samples": [
+      43,
+      42.6,
+      39.9
+    ],
+    "reference_fps_min": 39.9,
+    "reference_fps_max": 43,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [],
+    "warmed_overview_fps_gate_passed": false,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "visual_review_required": true
+  }
+}

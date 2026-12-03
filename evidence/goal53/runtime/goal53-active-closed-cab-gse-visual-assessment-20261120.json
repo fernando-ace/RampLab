@@ -1,0 +1,52 @@
+{
+  "iteration": "active-closed-cab-gse-20261120",
+  "source_commit": "e62fddbf1a0a651cbdc3bbd3c79e672b42b2bc13",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-active-closed-cab-gse-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "asset_change": {
+    "asset": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+    "rights": "Original RampLab project-owned geometry and material definitions; proportion cues are documented in tools/goal53/assets/original-gse/provenance.json.",
+    "configuration": "Closed-cab baggage tractor with laminated glazing, seat, wiper, controls, mirrors, beacon, running gear, and tow hitch; three authored LODs.",
+    "simulator_binding": "Existing baggage service actor now selects this static mesh. Actor position and heading remain derived from SimulationSnapshot; the existing tractor/cart coupling points and articulated viewer trail are unchanged.",
+    "runtime_log": "evidence/goal53/runtime/goal53-active-closed-cab-gse-20261120-active-aircraft-service.log"
+  },
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-active-closed-cab-gse-20261120-airport-overview.png",
+      "active_aircraft_service": "evidence/goal53/after/goal53-active-closed-cab-gse-20261120-active-aircraft-service.png",
+      "gse_focused": "evidence/goal53/after/goal53-active-closed-cab-gse-20261120-gse-focused.png",
+      "gse_fuel_truck_active": "evidence/goal53/after/goal53-active-closed-cab-gse-20261120-gse-fuel-truck-active.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-active-closed-cab-gse-20261120-cinematic-hero.png"
+    },
+    "active_gse_mesh_binding": "PASS; startup log confirms the snapshot-controlled baggage actor uses the closed-cab mesh.",
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "The viewer now uses the more complete original closed-cab asset for active baggage movement. The fixed service image still partly occludes the tractor beneath the aircraft wing and does not show a readable tractor/cart train; the depot composition remains sparse with a large empty foreground. No original visual gate passes from this integration alone."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 52.8,
+    "reference_fps_max": 61.3,
+    "warmed_overview_fps_min": 54.7,
+    "warmed_overview_fps_max": 59.3,
+    "sampled_frames_over_500ms": 0,
+    "performance_gates": "PASS for this package run"
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "scenario_sources_changed": false,
+    "safety_checks_changed": false,
+    "airport_geometry_or_yaml_changed": false,
+    "camera_definitions_changed": false,
+    "simulator_authority": "preserved",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

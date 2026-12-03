@@ -1,0 +1,48 @@
+{
+  "milestone": "original seamless apron concrete PBR",
+  "date": "2026-11-20",
+  "source_assets": {
+    "ownership": "Original RampLab procedural content; no third-party source pixels",
+    "provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/pbr-provenance.json",
+    "normal_sha256": "0A5DF80C397FBC29C60FABC9C4A9B62FABE853017E1BF233E910A89334DBBFC0",
+    "roughness_sha256": "1BE6810067E47CB7890601ED533D2E5F5340169F09D1C19E93B6233B09FAA729",
+    "import_log": "evidence/goal53/runtime/goal53-original-concrete-pbr-import-20261120.log",
+    "material": "unreal/RampLabViewer/Content/Goal53/Materials/M_RampLabApronConcretePBR.uasset",
+    "projection": "world-position XY; apron tiling 0.0012 per centimeter (about 8.3 m repeat)"
+  },
+  "packaged_runtime": {
+    "package": "artifacts/goal53/original-apron-pbr-20261120/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-original-apron-pbr-package-20261120.log",
+    "first_full_suite": "evidence/goal53/runtime/goal53-original-apron-pbr-full-capture-index-20261120.json",
+    "first_suite_reference_fps": [44.3, 60.6],
+    "first_suite_reference_gate": "FAIL; one observed sample below 45 FPS",
+    "same_binary_repeat": "evidence/goal53/runtime/goal53-original-apron-pbr-repeat-full-capture-index-20261120.json",
+    "repeat_reference_fps": [55.7, 65.8],
+    "repeat_warmed_overview_fps": [59.1, 62.0],
+    "repeat_frames_over_500ms": 0,
+    "repeat_performance_gate": "PASS"
+  },
+  "visual_assessment": {
+    "spotcheck_index": "evidence/goal53/runtime/goal53-original-apron-pbr-spotcheck-20261120-index.json",
+    "pavement_material_continuity": "PASS for the reviewed pavement-grid subgate; packaged Apron view shows continuous fine-grain concrete without salient square slab repeats",
+    "airport_wide_visual_gate": "FAIL; large empty apron/terrain and sparse airport context remain",
+    "production_gse_gate": "FAIL; equipment still reads stylized at fixed reference views",
+    "three_view_portfolio_gate": "FAIL",
+    "reviewed_images": [
+      "evidence/goal53/after/goal53-original-apron-pbr-repeat-20261120-airport-overview.png",
+      "evidence/goal53/after/goal53-original-apron-pbr-repeat-20261120-apron-operation.png",
+      "evidence/goal53/after/goal53-original-apron-pbr-repeat-20261120-gse-focused.png",
+      "evidence/goal53/after/goal53-original-apron-pbr-repeat-20261120-cinematic-hero.png"
+    ]
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": true,
+    "reference_cameras_and_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium_enabled_package": true,
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  }
+}

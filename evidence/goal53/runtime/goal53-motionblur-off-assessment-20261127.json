@@ -1,0 +1,48 @@
+{
+  "goal": "53",
+  "captured_at_local": "2026-11-27",
+  "experiment": "Synthetic Demo Airport motion blur quality=0 at native screen percentage 100",
+  "package": "artifacts/goal53/motion-blur-off-20261127/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime": "Packaged Win64 Development game; 12 reference views at 1920x1200 with live simulation state",
+  "capture_index": "evidence/goal53/runtime/goal53-motionblur-off-full-capture-index-20261127.json",
+  "motion_blur_cvar_readback": "confirmed quality=0 in packaged runtime logs for every view",
+  "performance": {
+    "reference_fps_min": 43.8,
+    "reference_fps_max": 63.8,
+    "reference_gate_passed": false,
+    "below_gate_views": [
+      {
+        "id": "airport-overview",
+        "fps": 43.8
+      },
+      {
+        "id": "gse-focused",
+        "fps": 44.9
+      }
+    ],
+    "warmed_overview_fps": [
+      53.1,
+      55.7,
+      56.4,
+      56.8
+    ],
+    "warmed_overview_gate_passed": true,
+    "frames_over_500ms": 0
+  },
+  "visual_assessment": {
+    "moving_detail": "CVar setting confirmed; direct taxi and service views show no sufficient material improvement to justify the change",
+    "airport_overview": "FAIL; sparse apron remains dominant",
+    "production_gse": "FAIL overall; closer details are visible, but overall scene still lacks production finish and apron density",
+    "aircraft": "FAIL; fixed taxi view shows overlapping aircraft and close-range detail remains insufficient",
+    "three_view_portfolio": "FAIL"
+  },
+  "simulator_authority_changed": false,
+  "safety_validation_changed": false,
+  "airport_operational_geometry_changed": false,
+  "fixed_cameras_or_acceptance_thresholds_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_enabled": true,
+  "zero_spend": true,
+  "account_interaction": false,
+  "disposition": "EXPERIMENT_REJECTED; motion blur change reverted because reference FPS gate failed and visual benefit was insufficient"
+}

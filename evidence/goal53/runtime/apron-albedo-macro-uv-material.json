@@ -1,0 +1,55 @@
+{
+  "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
+  "albedo_uv_parameter": "SurfaceAlbedoWorldUvPerCentimeter",
+  "albedo_repeat_m": 102.4,
+  "albedo_texture": "Original RampLab project-authored seamless albedo",
+  "albedo_provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
+  "micro_uv_parameter": "WorldUvPerCentimeter",
+  "micro_repeat_m": 8.333,
+  "micro_channels": [
+    "OpenGL tangent-space normal",
+    "roughness"
+  ],
+  "macro_texture": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
+  "scope": "Synthetic Demo Airport apron material only; no geometry changes",
+  "runtime": {
+    "package": "artifacts/goal53/apron-albedo-macro-20261120/Windows/RampLabViewer.exe",
+    "capture_index": "evidence/goal53/runtime/goal53-apron-albedo-macro-full-capture-index-20261120.json",
+    "performance": {
+      "required_reference_views": 12,
+      "captured_reference_views": 12,
+      "all_reference_views_1920x1200": true,
+      "all_reference_views_have_simulation_state": true,
+      "reference_fps_min": 49.1,
+      "reference_fps_max": 61.2,
+      "reference_fps_gate_passed": true,
+      "warmed_overview_fps_samples": [
+        55.7,
+        59.3,
+        61.5,
+        61.9
+      ],
+      "warmed_overview_fps_gate_passed": true,
+      "all_sampled_frames_over_500ms_zero": true,
+      "visual_gate_review_required": true,
+      "kauo_status": "DATA_BLOCKED",
+      "zero_spend": true
+    },
+    "build_log": "evidence/goal53/runtime/goal53-apron-albedo-macro-package-20261120.log"
+  },
+  "visual_assessment": {
+    "apron_surface": "FAIL as complete elimination: large slab boundaries are no longer apparent in fixed Apron view, but fine repeated micro texture remains visible",
+    "airport_overview": "FAIL: wide apron still dominates; buildings and service equipment remain too sparse",
+    "production_gse": "FAIL: GSE-focused tractors remain stylized and box-bodied at fixed view",
+    "overall_goal53": "FAIL; no acceptance threshold changed"
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "airport_geometry_unchanged": true,
+    "original_cameras_unchanged": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}

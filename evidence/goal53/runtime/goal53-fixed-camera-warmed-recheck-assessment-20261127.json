@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-27",
+  "source_commit": "c58dd90f33368d6d1a2a39395c2e0528b37a3db5",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53/warmed-recheck-fixed-20261127/Windows/RampLabViewer.exe",
+  "build_log": "evidence/goal53/runtime/goal53-warmed-recheck-fixed-package-20261127.log",
+  "capture_index": "evidence/goal53/runtime/goal53-fixed-camera-warmed-recheck-index-20261127.json",
+  "overview_camera_restored_sha256": "0877D4AA05C88FF7886FF0FCA893284EB1385D818E9FD8B4D59CC4FC1316D4D7",
+  "runtime_evidence": {
+    "required_fixed_views": 12,
+    "captured_fixed_views": 12,
+    "resolution": "1920x1200",
+    "all_views_have_live_simulation_state": true,
+    "reference_fps_min": 50.9,
+    "reference_fps_max": 62.8,
+    "reference_fps_gate": "PASS",
+    "warmed_overview_fps_samples": [52.4, 55.2, 56.1, 56.8],
+    "warmed_overview_fps_gate": "PASS",
+    "sampled_frames_over_500ms": 0,
+    "stall_gate": "PASS"
+  },
+  "simulation_regression": {
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure",
+    "tests_run": 232,
+    "tests_passed": 232,
+    "tests_failed": 0,
+    "result": "PASS",
+    "evidence": "evidence/goal53/runtime/goal53-fixed-camera-warmed-recheck-ctest-20261127.log"
+  },
+  "direct_packaged_visual_review": {
+    "airport_overview": {
+      "result": "FAIL",
+      "image": "evidence/goal53/after/goal53-fixed-camera-warmed-recheck-20261127-airport-overview.png",
+      "finding": "The original fixed Overview is still dominated by an empty broad apron; the small surrounding trees and buildings do not give the scene enough airport-wide density or a convincing environmental context."
+    },
+    "apron_continuity": {
+      "result": "PASS_SUBGATE",
+      "image": "evidence/goal53/after/goal53-fixed-camera-warmed-recheck-20261127-apron-operation.png",
+      "finding": "No salient large square slab lattice is visible in the fixed apron composition."
+    },
+    "gse_focused": {
+      "result": "FAIL",
+      "image": "evidence/goal53/after/goal53-fixed-camera-warmed-recheck-20261127-gse-focused.png",
+      "finding": "The project-owned baggage tractor, loaded trailers, pushback tug and support equipment are recognizable, but their simplified styling and surface treatment remain below production-quality GSE."
+    },
+    "aircraft_low_angle": {
+      "result": "PASS_SUBGATE",
+      "image": "evidence/goal53/after/goal53-fixed-camera-warmed-recheck-20261127-low-angle-aircraft.png",
+      "finding": "The CC-BY A320 body, blue-white livery and imported CC0 landing gear form a recognizable modeled airliner with visible struts and wheels; this does not resolve repeated fleet silhouettes or airport-wide composition."
+    },
+    "active_aircraft_service": {
+      "result": "FAIL",
+      "image": "evidence/goal53/after/goal53-fixed-camera-warmed-recheck-20261127-active-aircraft-service.png",
+      "finding": "The live simulator state and aircraft are visible, but service equipment is too small and dispersed in this composition to communicate a strong airport-service interaction."
+    },
+    "three_view_portfolio": "FAIL",
+    "airport_density_and_environment": "FAIL"
+  },
+  "acceptance": {
+    "cesium_enabled_package": "PASS",
+    "aircraft_recognition": "PASS_SUBGATE",
+    "apron_grid_removal": "PASS_SUBGATE",
+    "production_quality_gse": "FAIL",
+    "airport_wide_composition": "FAIL",
+    "three_view_portfolio": "FAIL",
+    "reference_fps_ge_45": "PASS",
+    "warmed_overview_fps_ge_45": "PASS",
+    "sampled_frames_over_500ms": "PASS_ZERO",
+    "simulator_authority": "PRESERVED",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  }
+}

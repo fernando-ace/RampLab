@@ -1,0 +1,51 @@
+{
+  "asset": "SM_RampLabFboTerminal",
+  "generator": "tools/goal53/generate_original_terminal.py",
+  "file": "SM_RampLabFboTerminal.fbx",
+  "bytes": 1308252,
+  "sha256": "64e0031d0f9bf429897b74c6465243ec33115cdfe736ff3746801fb4bd9d29da",
+  "blender_version": "5.2.3 LTS",
+  "license": "Original RampLab project-authored geometry and materials. No third-party mesh, texture, logo, or copied drawing.",
+  "units": "metres; +X terminal frontage, +Y apron-facing facade, +Z up",
+  "dimensions": "82 m facade length x 35.93 m overall depth including lounge and canopies x 10.5 m height",
+  "references": "Original FBO design informed by publicly available airport terminal planning and manufacturer facade photographs; no reference image is redistributed.",
+  "cladding_uv": "World-meter UVs at 1 UV unit per 1.8 m Poly Haven tile on warm mineral composite cladding. Other material slots retain their original UVs.",
+  "lod_pipeline": {
+    "engine_import": "FBX Static Mesh import with Import Mesh LODs enabled",
+    "file": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
+    "bytes": 2663228,
+    "sha256": "340b2de25ed427090ee13ae1aa5cf3936f65fa746562587fc058bfd597bb7575",
+    "lods": [
+      {
+        "lod": 0,
+        "polygons": 37465,
+        "vertices": 40396
+      },
+      {
+        "lod": 1,
+        "target_triangle_ratio": 0.55,
+        "polygons": 24514,
+        "vertices": 23558
+      },
+      {
+        "lod": 2,
+        "target_triangle_ratio": 0.25,
+        "polygons": 12123,
+        "vertices": 12019
+      }
+    ]
+  },
+  "preview": "original-terminal-preview.png",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabFboTerminal",
+    "source": "tools\\goal53\\assets\\original-structures\\lods\\SM_RampLabFboTerminal.fbx",
+    "source_sha256": "340b2de25ed427090ee13ae1aa5cf3936f65fa746562587fc058bfd597bb7575",
+    "lod_count": 3,
+    "material_slots": 14,
+    "bounds_extent_cm": [
+      4200.0,
+      1796.2500610351562,
+      524.999982158195
+    ]
+  }
+}

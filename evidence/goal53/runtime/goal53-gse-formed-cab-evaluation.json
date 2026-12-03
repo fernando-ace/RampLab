@@ -1,0 +1,121 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES",
+  "branch": "goal53-asset-first-production-visuals",
+  "base_commit": "ac6feba00d20f003635269026c68e1727c88e1cc",
+  "source_commit_in_capture_logs": "ac6feba00d20f003635269026c68e1727c88e1cc (working tree GSE meshes regenerated/reimported)",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-gse-formed-cab-package/Windows/RampLabViewer.exe",
+  "resolution": "1920x1200",
+  "screen_percentage": 60,
+  "blender_export": "evidence/goal53/runtime/goal53-gse-formed-cab-source-export.log",
+  "lod_export": "evidence/goal53/runtime/goal53-gse-formed-cab-lod-export.log",
+  "unreal_import": "evidence/goal53/runtime/goal53-gse-formed-cab-import.log",
+  "package_log": "evidence/goal53/runtime/goal53-gse-formed-cab-package.log",
+  "captures": [
+    {
+      "capture": "goal53-gse-sculpted-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-gse-sculpted-20261116-airport-overview.png",
+      "image_sha256": "2F4A22DF4ECEF35C51C5E8D34C00E3067F9F62DA82FD719BE701AEF506CC0358",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-sculpted-20261116-airport-overview.log",
+      "runtime_log_sha256": "86820EADD25F49276BC3CD4CFFEC69E0B6225184EA6BEB46C7F3F04A7D4A0BC5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        36.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-gse-sculpted-20261116",
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "image": "evidence/goal53/after/goal53-gse-sculpted-20261116-gse-focused.png",
+      "image_sha256": "31F28B49050FFEBD39D306E34AD2407D6DA6F516FDC73F563E2B40AA8146F103",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-sculpted-20261116-gse-focused.log",
+      "runtime_log_sha256": "110CAA9083D0F28E522406E646AE0E0032D5058088A9C386A417E4103F06F2B7",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        29.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-gse-formed-cab-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-gse-formed-cab-20261116-airport-overview.png",
+      "image_sha256": "F8AF3CD4BF2CE396964D594C3EA4A844B85AF3504ACE82CA2E350BC97084FA90",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-formed-cab-20261116-airport-overview.log",
+      "runtime_log_sha256": "346CE39E4FFCF49B5CFDCE1168878D4D011528B7D4E710279FACC630A1BF39A1",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        25.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-gse-formed-cab-20261116",
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "image": "evidence/goal53/after/goal53-gse-formed-cab-20261116-gse-focused.png",
+      "image_sha256": "8E48765D68EE588CC80A704AAA9A830AEFBCF21D1620B73EC0F570E4ED228BC4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-formed-cab-20261116-gse-focused.log",
+      "runtime_log_sha256": "44B6A8B70961A3A43001C5D4ECE5640012F3D32B7E0D4D810CD1290909A75012",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        31.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "capture": "goal53-gse-formed-cab-warmed30-20261116",
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-gse-formed-cab-warmed30-20261116-airport-overview.png",
+      "image_sha256": "8B4E59F466AF07DE7D78FB4746AFCE9D8FB2F72DB5D81F702833A080BCDDBFE3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-gse-formed-cab-warmed30-20261116-airport-overview.log",
+      "runtime_log_sha256": "1C2F16DDE37BAB9AA90238983820930F134793646C2090A7A3E52CE7660A1C54",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.5,
+        41.8,
+        42.0,
+        39.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "all_captures_have_simulation_state": true,
+  "all_sampled_long_frame_counts_zero": true,
+  "warmed_overview_fps": [
+    41.5,
+    41.8,
+    42.0,
+    39.5
+  ],
+  "warmed_overview_passes_45_fps": false,
+  "visual_assessment": "PARTIAL IMPROVEMENT, GATE FAIL: baggage tractor now has a tapered hood, formed fenders, shaped cab glass and roof. The packaged equipment-yard image still reads as stylized/boxy at the current camera scale; surrounding airport remains sparse and aircraft/service composition remains weak.",
+  "simulator_authority_preserved": true,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false
+}

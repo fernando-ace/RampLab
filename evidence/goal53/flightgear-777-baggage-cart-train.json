@@ -1,0 +1,51 @@
+{
+  "reviewed_utc_date": "2026-11-09",
+  "candidate": "FlightGear Boeing 777 baggage cart train",
+  "source_repository": "https://github.com/franck-vmd/Boeing-777-Flightgear",
+  "source_revision": "cfa61378d1210a33e0520d4459d0baf1cf1511f5",
+  "source_path": "777-VMD/Models/Ground/Services/Baggage/cargo_ramp_1.ac",
+  "license": "GNU GPL version 2.0; upstream LICENSE and AUTHORS retained",
+  "selection": "Seven baggage trailer objects named bagagge* extracted from the animated airport service scene; tractor and unrelated objects excluded",
+  "conversion": {
+    "tool": "tools/goal53/convert_ac3d_candidate.py",
+    "method": "AC3D extraction and XML material texture assignments exported to GLB, reimported through Blender 5.2.3 glTF importer, centered at footprint/ground-level pivot, then exported as Unreal-compatible FBX (-Z forward, Y up); no runtime flip is applied",
+    "triangles": 9736,
+    "unreal_import_slots": 4,
+    "unreal_asset_sha256": "A976523542C29899B1AEC99689FC813D8AC983801BF0129B59D8EE069D2D6AB3",
+    "unreal_dimensions_m": [
+      27.044,
+      2.043,
+      1.768
+    ],
+    "fbx_sha256": "35B8E7506BEB13E998E95C93B4027A05F62F511E16A0A40F122F475057A84DDD"
+  },
+  "review_render": "evidence/goal53/asset-research-review/flightgear-777-baggage-cart-train.png",
+  "assessment": "USABLE_WITH_MODIFICATION: static, non-colliding seven-cart airport dressing; improves cart representation but does not provide a production-quality baggage tractor or satisfy overall visual gate",
+  "runtime_use": "Parked inside simulator-authored GSE depot footprint; does not enter simulator entity roster or change simulator state, transforms, routes, or events",
+  "source_files": [
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/AUTHORS",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/LICENSE",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/README.md",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/cargo_ramp_1.ac",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/cargo_ramp_1.xml",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/baggage_trailer_bags.png",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/baggage_trailer.png",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/container_trailer.png",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/container_AKH.png",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/complet.png",
+    "tools/goal53/assets/flightgear-gpl2-baggage-cart-train/texture2.png"
+  ],
+  "import_log": "evidence/goal53/import-gpl2-baggage-cart-train.log",
+  "conversion_log": "evidence/goal53/convert-gpl2-baggage-cart-train.log",
+  "source_whitespace_normalization": {
+    "description": "Only trailing horizontal whitespace and excess blank lines at EOF were removed; model, attribution, and license content are unchanged.",
+    "original_sha256": {
+      "AUTHORS": "68807F6ADFACDCFC1CB1094B9E0BB61B19678F6427BB2F45139200F652B1D0E7",
+      "cargo_ramp_1.xml": "47220CC871202C2DA14AA4359418A7BFF2E5767038A2279F265C2A83BC7AA35F"
+    },
+    "normalized_sha256": {
+      "AUTHORS": "338A9A5F77973B562EEF132D84F032EC50C736F791949BFBB561410DB49B2C7D",
+      "cargo_ramp_1.xml": "6242025718C31D1105116230BE5CC776F54FDE30F4343C3670B16CBB0BEFD419"
+    }
+  }
+}

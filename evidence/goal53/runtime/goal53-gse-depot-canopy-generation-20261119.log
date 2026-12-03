@@ -1,0 +1,10 @@
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\tools\goal53\generate_gse_depot_canopy.py:31: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+
+FBX export starting... 'C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\tools\\goal53\\assets\\original-structures\\SM_RampLabGseDepotCanopy.fbx'
+export finished in 0.0394 sec.
+Warning: Mesh 'SM_RampLabGseDepotCanopy_Geometry' has polygons with more than 4 vertices, cannot compute/export tangent space for it
+GOAL53_GSE_DEPOT_CANOPY_EXPORTED {"asset": "SM_RampLabGseDepotCanopy", "generator": "tools/goal53/generate_gse_depot_canopy.py", "generator_sha256": "0D8C8C93079F29C92391817836FA5AB91968600876DFC5B01D625A7200EB1258", "blender_version": "5.2.3 LTS", "source_file": "SM_RampLabGseDepotCanopy.fbx", "source_bytes": 427708, "source_sha256": "73BB542CEE4C47FC07078D788BECB2FE9AF7851EFDCFDE90637C052F31197F4A", "dimensions_m": {"length": 46.8, "depth": 19.1, "height": 8.37}, "license": "Original RampLab project-owned geometry and material definitions; no third-party meshes, textures, logos, or copied trade dress.", "scene_role": "Static, non-colliding synthetic GSE depot shelter; no simulator participant or operational decision.", "features": ["open-sided seven-bay steel portal frame", "standing-seam pitched roof", "anti-glare photovoltaic panels", "rear perforated wind baffle", "rain gutters and downpipes", "linear LED battens", "numbered bay signage", "generic ramp operations sign", "safety bollards and curb"]}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

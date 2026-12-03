@@ -1,0 +1,31 @@
+{
+  "comparison": "Same supplemental Equipment Detail camera, packaged-runtime images from the first and second curtain texture revisions.",
+  "baseline_image": {
+    "path": "evidence/goal53/after/goal53-gse-fabric-detail-20261119-equipment-detail.png",
+    "sha256": "7A13D12B2BE265D4642225F66BE0D4C6D6FD14C6CCFD19F217A4A9DEFFAF8CBB"
+  },
+  "candidate_image": {
+    "path": "evidence/goal53/after/goal53-gse-fabric-v2-20261119-equipment-detail.png",
+    "sha256": "4CBDF897C270038DCC001093E999E68505AA8211D31C27CF03B71DFBA89E1E9F"
+  },
+  "resolution": "1920x1200",
+  "method": "Pillow per-pixel absolute RGB difference; arithmetic mean over pixels and channels.",
+  "whole_frame_mean_absolute_rgb": [
+    0.1955,
+    0.193,
+    0.1911
+  ],
+  "trailer_region_xyxy": [
+    1275,
+    480,
+    1920,
+    725
+  ],
+  "trailer_region_mean_absolute_rgb": [
+    0.5179,
+    0.6782,
+    0.9425
+  ],
+  "candidate_package": "goal53-gse-fabric-v2-package-20261119",
+  "interpretation": "Sub-1-level differences in the trailer crop do not establish a visible material-quality improvement."
+}

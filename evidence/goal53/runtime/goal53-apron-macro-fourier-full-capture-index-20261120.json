@@ -1,0 +1,349 @@
+{
+  "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": false,
+  "package": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366568960,
+      "sha256": "5054682785F68CC9C727C6F06EE9753D6C8F3ED89B480EC47D7C72141E62D5F7"
+    },
+    {
+      "path": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10676785,
+      "sha256": "9B94D56D15BAC7372C11B8E47C74D0B0E2D83EB770952A1272D48BE6C81A84F5"
+    },
+    {
+      "path": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 230012816,
+      "sha256": "F484766747CED2F783856F19CA66CDECBBAF1DF088D112B09358CD13022C4BF7"
+    },
+    {
+      "path": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 216995,
+      "sha256": "A1DF52FA15563C0B9BAA57749FED08A21669985BE7424C4EB0DF78952328B7AA"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-apron-macro-fourier-package-20261120.log",
+    "sha256": "0712778F9B4350A95DA666C14073A3352B13FBFE470EE93DE5E3D1F4196B3532"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 46.4,
+    "reference_fps_max": 56.5,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      54.7,
+      58.5,
+      59.8,
+      60.6
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-airport-overview.png",
+      "image_sha256": "5BBD7033CFA94BC85AD0FCA0006D47F9C5BE390D8EA4523AA091F7742CC3FA5D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-airport-overview.log",
+      "runtime_log_sha256": "9E520BFE50DAF9908B8FA2A2188EF76F1A4B01E4ED339AF149B1606D14861D56",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-apron-operation.png",
+      "image_sha256": "AB8FC988150F95152D3E305707ADEC04AE89E6511D6DD0FB68344268BBFAA4D5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-apron-operation.log",
+      "runtime_log_sha256": "C48808E6F449F2825D1F53EFB9B42AB01D48937402EBC0C9B77421E9BFE9936C",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-active-aircraft-service.png",
+      "image_sha256": "1644713190F8148D6F2D71723A39FB5B7F75175F5C72B2DA2ED19F42BC8AC1ED",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-active-aircraft-service.log",
+      "runtime_log_sha256": "89717C2D996E0C46B476458B6751DCC41678A7F74F0A592BDBA334EC66528862",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.0,
+        56.1,
+        56.5,
+        55.7,
+        55.9,
+        56.0,
+        56.2,
+        56.0,
+        55.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-taxi-operation.png",
+      "image_sha256": "3F41A10BE6972E43316F2CB98590970D1B25C1E9868300920C8654E6AE83D40C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-taxi-operation.log",
+      "runtime_log_sha256": "9D1BA1CDEC879EAE7DA9D38E0D0B066C93E54269AE37FBF51E7566623E40ECC0",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.4,
+        55.5,
+        56.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-runway-environment.png",
+      "image_sha256": "1F64B4C1514E0A29A450916E019F03D692DF6E9B67808D3430E693A7B6EF4F99",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-runway-environment.log",
+      "runtime_log_sha256": "3742B57C1C74E00659ECCDEECF1DAB0E2D58CE1CA8203F2DBF191BCC6D560984",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.7,
+        52.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-low-angle-aircraft.png",
+      "image_sha256": "FBA1B25108E11704EC0969E27283CF71FBB9F5116A096EECE746FAC11EABFA39",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-low-angle-aircraft.log",
+      "runtime_log_sha256": "264A4D46D79F2DE5CCDF2EF107372A999F62550F0A118F2F346142A852082945",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-gse-focused.png",
+      "image_sha256": "A3CBE4BD2B241FED3F7BEF8CC1D9CB10B976B06C9D835AB26BEF06B94BC0F008",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-gse-focused.log",
+      "runtime_log_sha256": "0DFBBB65171F0B2E91817067CA354FEC0A71AA49BDCEDC324337031EE44CCF46",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-gse-fuel-truck-active.png",
+      "image_sha256": "C3615B4FBA47AF0EC31DEEF2B0610E009D7D1EEB5E01382215C4E58BD015C38B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "C6B9D6539FE79B71326AE52B814D8A0C2889A1030A6A1A4A772478C40E3FE943",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-gse-fuel-truck-follow-side.png",
+      "image_sha256": "A3572AD35C3D79EE73EF3894774F0C249CEA900E359E2402821DCEF0012C8FD9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "8FA96FAB7C50CBC22E021B39D4CBBF853BD008E687031F90E99A6CD9568DA742",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        53.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-cinematic-hero.png",
+      "image_sha256": "C1BF9B66FC60731110D8F7F9AE349531FC7B813EE61A6EE341ECFD039D5A0EF6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-cinematic-hero.log",
+      "runtime_log_sha256": "ACD19C66E9E2BF8A4FFC1AD23D4049D271FBF74A406E34FEDD523998CDE854BB",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-debug-mode-proof.png",
+      "image_sha256": "29A39E5300339DEB0A1B5D2BF4F8D4A98E2DEEA924884345182031D8C4F33570",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-debug-mode-proof.log",
+      "runtime_log_sha256": "B4A4316878C8A6BCDE7A8BB4AA10455D792B082DBCBF26B347EC2D8623A660E1",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.4,
+        48.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+      "image": "evidence/goal53/after/apron-macro-fourier-20261120-presentation-mode-proof.png",
+      "image_sha256": "AF7E1E404A378A9EE7E5106A3983DA69CAF1BBEEA041CB46B86671CCD8FD7A54",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-presentation-mode-proof.log",
+      "runtime_log_sha256": "9C0ABC1A6FE055A334571094A60B82EA9C26B916AB63E0CC9CFCEE22295C6B09",
+      "audio_disabled_for_capture": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.5,
+        51.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+    "image": "evidence/goal53/after/apron-macro-fourier-20261120-warmed30-airport-overview.png",
+    "image_sha256": "2FF559AD452F94115CBE7B159D1C24B332E202E6CFC0ED2620C7CF7774430683",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/apron-macro-fourier-20261120-warmed30-airport-overview.log",
+    "runtime_log_sha256": "F14E7B733C281899E0FF34A9262F1D1708B033A8A269E6F59757F8967AC169E8",
+    "audio_disabled_for_capture": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      54.7,
+      58.5,
+      59.8,
+      60.6
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

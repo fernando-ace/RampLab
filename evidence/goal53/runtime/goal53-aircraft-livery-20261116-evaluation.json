@@ -1,0 +1,38 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES",
+  "source_commit": "3b647fa3fe881863680cfbf1a67254e4e9cc743b",
+  "runtime": "packaged Win64 Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-aircraft-livery-20261116-capture-index.json",
+  "asset_manifest": "tools/goal53/assets/amvlab-aircraft-models/",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true,
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "all_sampled_long_frame_counts_zero": true,
+    "sampled_fps_min": 33.7,
+    "sampled_fps_max": 40.6,
+    "all_reference_samples_at_least_45_fps": false
+  },
+  "visual_review": {
+    "synthetic_aircraft_use_consistent_cc_by_livery": true,
+    "airport_wide_visual_gate_passed": false,
+    "remaining_deficiencies": [
+      "wide view has disconnected apron slabs and very sparse airport dressing",
+      "aircraft has an improved blue-white finish but visible geometry/shading artifacts and does not reach production quality",
+      "active GSE remains small and stylized in the yard close-up",
+      "service alignment and overall apron interaction remain visually rough"
+    ]
+  },
+  "acceptance": {
+    "aircraft_livery_improvement_visible_in_packaged_runtime": true,
+    "45_fps_requirement_passed": false,
+    "airport_wide_production_visual_bar_passed": false,
+    "goal_complete": false
+  }
+}

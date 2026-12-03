@@ -1,0 +1,133 @@
+Log started at 11/03/2026 08:42:59 (2026-11-03T14:42:59Z)
+No project argument provided while trying to parse Project File. Attempting fallback parsing to attempt to find a Project File.
+Resolved project argument C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject to C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Ferna\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Ferna\OneDrive\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\Ferna\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Intermediate\Build\XmlConfigCache.bin): C:\Users\Ferna\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Intermediate\Build\XmlConfigCache.bin): C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Intermediate\Build\XmlConfigCache.bin): C:\Users\Ferna\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Log file: C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\evidence\goal52\RampLabViewerEditor-terrain-fields-v2-build.log
+
+Setting temp directory to 'C:\Users\Ferna\AppData\Local\Temp\UnrealBuildTool\eb6d2d82'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RampLabViewerEditor Win64 Development C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\RampLabViewer.uproject -WaitMutex -NoHotReloadFromIDE -log=C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\evidence\goal52\RampLabViewerEditor-terrain-fields-v2-build.log
+Determining max actions to execute in parallel (16 physical cores, 22 logical cores)
+  Executing up to 16 processes, one per physical core
+UbaStorageServer - Database loaded from C:\ProgramData\Epic\UnrealBuildAccelerator\cas\casdb (v32) in <1ms (contained 0 entries estimated to 0b)
+UbaServer - Listening on 0.0.0.0:1345
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Config\DefaultEngine.ini has been modified since makefile was built.
+Invalidating makefile for RampLabViewerEditor (DefaultEngine.ini modified)
+Compiler: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target RampLabViewerEditor.Target.cs
+Building UnrealEditor - RampLabViewerEditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+Generated code is up to date.
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+  CppStandard Cpp23 cannot use PCHUsage UseExplicitOrSharedPCHs. Overriding to NoPCHs for RampLabIntegration
+Deleting outdated item: C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Intermediate\Build\Win64\x64\UnrealEditor\Development\RampLabIntegration\UnrealEditor-RampLabIntegration.lib
+Deleting outdated item: C:\Users\Ferna\.codex\worktrees\goal52-production-quality-airport-visuals\RampLab\unreal\RampLabViewer\Binaries\Win64\UnrealEditor-RampLabIntegration.pdb
+Building RampLabViewerEditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from CesiumRuntime unity file: CalcBounds.cpp, Cesium3DTileset.cpp, Cesium3DTilesetLifecycleEventReceiver.cpp, Cesium3DTilesetRoot.cpp, CesiumActors.cpp, CesiumAzureMapsRasterOverlay.cpp, CesiumBingMapsRasterOverlay.cpp, CesiumBoundingVolumeComponent.cpp, CesiumCamera.cpp, CesiumCameraManager.cpp, CesiumCartographicPolygon.cpp, CesiumCompat.cpp, CesiumCreditSystem.cpp, CesiumCreditSystemBPLoader.cpp, CesiumCustomVersion.cpp, CesiumDebugColorizeTilesRasterOverlay.cpp, CesiumEllipsoid.cpp, CesiumEllipsoidFunctions.cpp, CesiumEncodedMetadataUtility.cpp, CesiumFeatureIdAttribute.cpp, CesiumFeatureIdSet.cpp, CesiumFeatureIdTexture.cpp, CesiumFeaturesMetadataComponent.cpp, CesiumFlyToComponent.cpp, CesiumGaussianSplatDataInterface.cpp, CesiumGaussianSplatSubsystem.cpp, CesiumGeocoderServiceBlueprintLibrary.cpp, CesiumGeoJsonDocument.cpp, CesiumGeoJsonDocumentRasterOverlay.cpp, CesiumGeoJsonObject.cpp, CesiumGeoJsonObjectIterator.cpp, CesiumGeoreference.cpp, CesiumGlobeAnchorComponent.cpp, CesiumGlobeAnchoredActorComponent.cpp, CesiumGltfComponent.cpp, CesiumGltfGaussianSplatComponent.cpp, CesiumGltfInstancedComponent.cpp, CesiumGltfLinesComponent.cpp, CesiumGltfLinesSceneProxy.cpp, CesiumGltfPointsComponent.cpp, CesiumGltfPointsSceneProxy.cpp, CesiumGltfPrimitiveComponent.cpp, CesiumGltfPrimitiveEdges.cpp, CesiumGltfTextures.cpp, CesiumGltfVoxelComponent.cpp, CesiumGoogleMapTilesRasterOverlay.cpp, CesiumIonRasterOverlay.cpp, CesiumIonServer.cpp, CesiumLifetime.cpp, CesiumMaterialUserData.cpp, CesiumMetadataComponent.cpp, CesiumMetadataEncodingDetails.cpp, CesiumMetadataEnum.cpp, CesiumMetadataPickingBlueprintLibrary.cpp, CesiumMetadataPrimitive.cpp, CesiumMetadataUtilityBlueprintLibrary.cpp, CesiumMetadataValue.cpp, CesiumMetadataValueType.cpp, CesiumModelMetadata.cpp, CesiumOriginShiftComponent.cpp, CesiumPointAttenuationVertexFactory.cpp, CesiumPolygonRasterOverlay.cpp, CesiumPrimitive.cpp, CesiumPrimitiveFeatures.cpp, CesiumPrimitiveMetadata.cpp, CesiumPropertyArray.cpp, CesiumPropertyArrayBlueprintLibrary.cpp, CesiumPropertyAttribute.cpp, CesiumPropertyAttributeProperty.cpp, CesiumPropertyTable.cpp, CesiumPropertyTableProperty.cpp, CesiumPropertyTexture.cpp, CesiumPropertyTextureProperty.cpp, CesiumRasterOverlay.cpp, CesiumRuntime.cpp, CesiumRuntimeSettings.cpp, CesiumSampleHeightMostDetailedAsyncAction.cpp, CesiumSubLevelComponent.cpp, CesiumSubLevelSwitcherComponent.cpp, CesiumSunSky.cpp, CesiumTextureResource.cpp, CesiumTextureUtility.cpp, CesiumTile.cpp, CesiumTileExcluder.cpp, CesiumTileExcluderAdapter.cpp, CesiumTileMapServiceRasterOverlay.cpp, CesiumTransforms.cpp, CesiumUrlTemplateRasterOverlay.cpp, CesiumVectorStyle.cpp, CesiumVectorTilesRasterOverlay.cpp, CesiumViewExtension.cpp, CesiumVoxelMetadataComponent.cpp, CesiumVoxelRendererComponent.cpp, CesiumWebMapServiceRasterOverlay.cpp, CesiumWebMapTileServiceRasterOverlay.cpp, CesiumWgs84Ellipsoid.cpp, EncodedFeaturesMetadata.cpp, EncodedMetadataConversions.cpp, ExtensionImageAssetUnreal.cpp, GenerateMaterialUtility.cpp, GeoTransforms.cpp, GlmLogging.cpp, GlobeAwareDefaultPawn.cpp, ScreenCreditsWidget.cpp, SpdlogUnrealLoggerSink.cpp, UnrealAssetAccessor.cpp, UnrealMetadataConversions.cpp, UnrealPrepareRendererResources.cpp, UnrealTaskProcessor.cpp, VecMath.cpp, VoxelMegatextures.cpp, VoxelOctree.cpp, Cesium3DTileset.spec.cpp, CesiumCameraManager.spec.cpp, CesiumFeatureIdAttribute.spec.cpp, CesiumFeatureIdSet.spec.cpp, CesiumFeatureIdTexture.spec.cpp, CesiumGeoJsonDocument.spec.cpp, CesiumGeoreference.spec.cpp, CesiumGlobeAnchor.spec.cpp, CesiumGltfSpecUtility.cpp, CesiumLoadTestCore.cpp, CesiumMetadataPickingBlueprintLibrary.spec.cpp, CesiumMetadataValue.spec.cpp, CesiumOriginShiftComponent.spec.cpp, CesiumPrimitiveFeatures.spec.cpp, CesiumPropertyArray.spec.cpp, CesiumPropertyAttribute.spec.cpp, CesiumPropertyAttributeProperty.spec.cpp, CesiumPropertyTable.spec.cpp, CesiumPropertyTableProperty.spec.cpp, CesiumPropertyTexture.spec.cpp, CesiumPropertyTextureProperty.spec.cpp, CesiumSceneGeneration.cpp, CesiumTestHelpers.cpp, CesiumTextureUtility.spec.cpp, GeoTransforms.spec.cpp, GlobeAwareDefaultPawn.spec.cpp, GooglePhotorealistic3dTilesLoad.perf.cpp, GoogleTilesTestSetup.cpp, SampleHeightMostDetailed.perf.cpp, SampleHeightMostDetailed.spec.cpp, SampleTilesetsLoad.perf.cpp, SubLevels.spec.cpp, TestRegionPolygons.cpp, TileLoadingSoakTest.cpp, UnrealAssetAccessor.spec.cpp, UnrealMetadataConversions.spec.cpp, VecMath.spec.cpp
+[Adaptive Build] Excluded from CesiumEditor unity file: Cesium3DTilesetCustomization.cpp, CesiumCommands.cpp, CesiumCustomization.cpp, CesiumDegreesMinutesSecondsEditor.cpp, CesiumEditor.cpp, CesiumEditorReparentHandler.cpp, CesiumEditorSettings.cpp, CesiumEditorSubLevelMutex.cpp, CesiumFeaturesMetadataViewer.cpp, CesiumGeoreferenceCustomization.cpp, CesiumGlobeAnchorCustomization.cpp, CesiumIonPanel.cpp, CesiumIonServerDisplay.cpp, CesiumIonServerManager.cpp, CesiumIonServerSelector.cpp, CesiumIonSession.cpp, CesiumIonTokenTroubleshooting.cpp, CesiumMetadataValueCustomization.cpp, CesiumPanel.cpp, CesiumRuntimeSettingsCustomization.cpp, CesiumSourceControl.cpp, CesiumVoxelShaderBuilder.cpp, IonLoginPanel.cpp, IonQuickAddPanel.cpp, MetadataInterfaceCommon.cpp, SelectCesiumIonToken.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 4 action(s)
+  CPU 16 physical cores, 22 logical cores
+  Memory 31.46 GB physical, 35.17 GB/60.87 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 2611342960 used. Action: Compile [x64] RampLabAirportEnvironment.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-RampLabIntegration.dll ()
+All processes queued
+[1/4] Compile [x64] RampLabAirportEnvironment.cpp
+[2/4] Link [x64] UnrealEditor-RampLabIntegration.lib
+[3/4] Link [x64] UnrealEditor-RampLabIntegration.dll
+[4/4] WriteMetadata RampLabViewerEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 38.59 seconds
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+UbaStorageServer - Database saved in 2ms (0 file entries, 0 cas entries. deleted 0 dropped cas files)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.492 Main
+   0.017          [  0.017]  +0.080 Apply XmlConfig
+   0.022             0.022          [  0.005]  +0.007 Find target files
+   0.107          [  0.106]  +0.038 AddTelemetry
+   0.255          [  0.255]  +0.236 RegisterPlatforms
+[  0.504]  +0.033 ParseCommandLine
+[  0.587]  +0.161 LoadMakefile
+   0.629          [  0.041]  +0.121 EngineRulesPlugins
+[  0.753]  +0.005 EngineRulesFetchDirs
+   0.754          [  0.000]  +0.000 FindPlugins
+[  0.759]  +0.017 MakefileValid
+   0.764          [  0.004]  +0.007 EngineRulesAssembly
+   0.772          [  0.012]  +0.000 ProgramRulesAssembly
+   0.772          [  0.012]  +0.003 ProjectRulesAssembly
+   0.776          [  0.016]  +0.256 CreateTargetRules
+[  0.777]  +0.304 <unknown>
+[  1.081]  +0.024 CppDependencyCache
+   1.096          [  0.014]  +1.401 RampLabViewerEditor Win64 Development
+   1.096             0.014          [  0.000]  +0.578 <unknown>
+   1.675             0.593          [  0.578]  +0.059 UHTModules
+   1.870             0.788          [  0.773]  +0.022 UHTManifest
+   1.892             0.810          [  0.795]  +0.018 UHTTimestamps
+   1.911             0.829          [  0.814]  +0.561 <unknown>
+   2.473             1.391          [  1.376]  +0.000 WaitOnWrites
+[  1.106]  +1.392 <unknown>
+[  2.498]  +0.115 SavingMakefile
+   2.499          [  0.000]  +0.001 UHTWait
+   2.543          [  0.045]  +0.003 CppDependencyCache
+   2.547          [  0.049]  +0.080 Preparing ActionGraph
+   2.558             0.060          [  0.011]  +0.004 LinkActions
+   2.564             0.065          [  0.016]  +0.000 GatherPrerequisiteActions
+   2.565             0.067          [  0.018]  +0.000 CppDependencyCacheWait
+   2.566             0.067          [  0.018]  +0.046 GatherOutdatedActions
+   2.615             0.117          [  0.067]  +0.006 LinkActions
+   2.622             0.124          [  0.075]  +0.001 DeleteOutdatedProducedItems
+   2.624             0.125          [  0.076]  +0.003 SaveActionHistory
+   2.627             0.129          [  0.080]  +0.000 CreateDirectoriesForProducedItems
+[  2.639]  +0.133 GarbageCollect
+[  2.773] +38.463 <unknown>
+[ 41.236]  +0.000 Deploying targets
+[ 41.238]  +0.000 DisconnectCache
+[ 41.247]  +0.131 SaveCasTable
+[ 41.386]  +0.146 Saving caches
+[ 41.534]  +0.002 TelemetryService.FlushEvents
+[ 41.537]
+
+Result: Succeeded
+Total execution time: 41.54 seconds

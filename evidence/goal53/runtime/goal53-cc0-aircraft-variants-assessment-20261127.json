@@ -1,0 +1,63 @@
+{
+  "label": "goal53-cc0-aircraft-variants-20261127",
+  "source_commit": "93c69c0c48cb0985c1d774b9ad64ba63c02a6d94",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-cc0-aircraft-variants-full-capture-index-20261127.json",
+  "asset_review": {
+    "license": "CC0 1.0 Universal",
+    "assets": [
+      "Twin Turboprop Commuter",
+      "Regional Jet Airliner",
+      "Midsize Business Jet"
+    ],
+    "publisher_ai_generated_disclosure_recorded": true,
+    "public_cdn_sha256_pinned": true,
+    "converted_to_static_fbx_with_two_lods": true,
+    "unreal_static_mesh_import": "PASS",
+    "visual_variety_subgate": "IMPROVED",
+    "close_geometry_quality": "SIMPLIFIED; NOT PRODUCTION QUALITY"
+  },
+  "performance": {
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "reference_fps_min": 51.7,
+    "reference_fps_max": 64.0,
+    "warmed_overview_fps": [
+      62.2,
+      63.3,
+      63.3,
+      60.7
+    ],
+    "sampled_frames_over_500ms": 0,
+    "fps_gates": "PASS"
+  },
+  "visual_acceptance": {
+    "overview_composition": "FAIL: mostly empty apron and flat surrounding terrain",
+    "production_gse": "FAIL: stylized original vehicles remain below target",
+    "airport_environment_density": "FAIL: infrastructure does not yet establish a convincing airport-wide composition",
+    "portfolio_screenshots": "FAIL",
+    "overall_goal53": "NOT COMPLETE"
+  },
+  "authority_and_scope": {
+    "simulator_remains_authoritative": true,
+    "synthetic_aircraft_type_inferred": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false
+  },
+  "directly_reviewed_packaged_images": [
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-airport-overview.png",
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-active-aircraft-service.png",
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-taxi-operation.png",
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-low-angle-aircraft.png",
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-gse-focused.png",
+    "evidence/goal53/after/goal53-cc0-aircraft-variants-20261127-cinematic-hero.png"
+  ],
+  "regression": {
+    "release_ctest": "PASS",
+    "passed": 232,
+    "failed": 0,
+    "elapsed_seconds": 254.54,
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure"
+  }
+}

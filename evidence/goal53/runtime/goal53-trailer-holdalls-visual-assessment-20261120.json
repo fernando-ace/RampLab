@@ -1,0 +1,51 @@
+{
+  "milestone": "original baggage trailer cargo silhouette refinement",
+  "date": "2026-11-20",
+  "source": {
+    "generator": "tools/goal53/generate_original_gse.py",
+    "generator_sha256": "0729b6191df040ddb8c26c695ff85c1d012e33c7cea2fa175b0be3bff078c83d",
+    "assets": [
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer_Variant1.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer_Variant2.fbx",
+      "tools/goal53/assets/original-gse/SM_RampLabBaggageTrailer_Variant3.fbx"
+    ],
+    "license": "Original RampLab project-authored geometry and material definitions; no third-party mesh, texture, brand, or copied drawing.",
+    "change": "Each luggage load now mixes four detailed hard-shell cases with two soft-sided canvas holdalls. Trailer proportions, drawbars, cart pivots, simulator transforms, material-instance assignment, and LOD policy are unchanged.",
+    "lods": 3,
+    "material_slots": 11,
+    "unreal_import": "evidence/goal53/runtime/goal53-trailer-holdall-import-console-20261120.log"
+  },
+  "runtime": {
+    "package": "artifacts/goal53/trailer-holdalls-20261120/Windows/RampLabViewer.exe",
+    "package_log": "evidence/goal53/runtime/goal53-trailer-holdalls-package-20261120.log",
+    "capture_index": "evidence/goal53/runtime/goal53-trailer-holdalls-full-capture-index-20261120.json",
+    "reference_views": 12,
+    "resolution": "1920x1200",
+    "simulation_state_in_all_views": true,
+    "reference_fps": [45.9, 59.4],
+    "warmed_overview_fps": [59.2, 61.7],
+    "frames_over_500ms": 0,
+    "performance_gate": "PASS",
+    "cesium_plugin": "CesiumForUnreal 2.29.1 loaded from the existing local plugin installation; BuildCookRun succeeded."
+  },
+  "visual_assessment": {
+    "packaged_overview": "evidence/goal53/after/trailer-holdalls-20261120-airport-overview.png",
+    "packaged_gse_focused": "evidence/goal53/after/trailer-holdalls-20261120-gse-focused.png",
+    "packaged_active_service": "evidence/goal53/after/trailer-holdalls-20261120-active-aircraft-service.png",
+    "cargo_geometry_subgate": "PASS; mixed hard-shell and soft-sided luggage geometry is present in all four imported trailer meshes.",
+    "production_gse_gate": "FAIL; the fixed packaged Equipment Yard composition still shows stylized vehicle proportions and insufficient visual realism.",
+    "airport_wide_composition_gate": "FAIL; the fixed Overview remains dominated by open apron and has sparse airport context.",
+    "three_view_portfolio_gate": "FAIL"
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "safety_checks": true,
+    "airport_geometry_and_fixed_cameras": true,
+    "reference_thresholds": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "goal53_complete": false,
+    "human_asset_action_required": false
+  }
+}

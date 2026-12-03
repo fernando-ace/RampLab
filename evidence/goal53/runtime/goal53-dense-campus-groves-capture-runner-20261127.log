@@ -1,0 +1,21 @@
+{
+  "required_reference_views": 12,
+  "captured_reference_views": 12,
+  "all_reference_views_1920x1200": true,
+  "all_reference_views_have_simulation_state": true,
+  "reference_fps_min": 47.2,
+  "reference_fps_max": 59.3,
+  "reference_fps_gate_passed": true,
+  "warmed_overview_fps_samples": [
+    47.3,
+    50.7,
+    51.7,
+    52.5
+  ],
+  "warmed_overview_fps_gate_passed": true,
+  "all_sampled_frames_over_500ms_zero": true,
+  "visual_gate_review_required": true,
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true
+}
+C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\runtime\goal53-dense-campus-groves-full-capture-index-20261127.json

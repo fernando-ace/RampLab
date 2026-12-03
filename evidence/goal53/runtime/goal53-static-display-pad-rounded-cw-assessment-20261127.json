@@ -1,0 +1,48 @@
+{
+  "capture_index": "evidence/goal53/runtime/goal53-static-display-pad-rounded-cw-full-capture-index-20261127.json",
+  "package": "artifacts/goal53/static-display-pad-rounded-cw-20261127/Windows/RampLabViewer.exe",
+  "runtime": "packaged Win64 Development game",
+  "static_display_aircraft": {
+    "asset": "/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner",
+    "license": "CC0 1.0; see tools/goal53/assets/3dassets-aircraft-fleet-and-airfield-review/regional-turboprop-provenance.json",
+    "simulator_entity": false,
+    "collision": false,
+    "visible_in_airport_overview": true
+  },
+  "display_pad": {
+    "shape": "rounded procedural apron-material pad",
+    "dimensions_m": [80, 70],
+    "collision": false,
+    "airport_design_surface": false,
+    "simulator_surface_or_route": false
+  },
+  "fixed_views": {
+    "required": 12,
+    "captured": 12,
+    "resolution": "1920x1200",
+    "all_have_simulation_state": true,
+    "fps_min": 47.1,
+    "fps_max": 61.6,
+    "fps_gate_passed": true
+  },
+  "warmed_overview": {
+    "fps_samples": [60.8, 61.2, 59.7, 59.4],
+    "fps_gate_passed": true,
+    "maximum_frame_delta_over_500ms_count": 0
+  },
+  "release_ctest": {
+    "passed": 232,
+    "failed": 0,
+    "evidence": "evidence/goal53/runtime/goal53-static-display-pad-rounded-cw-ctest-result-20261127.json"
+  },
+  "visual_review": {
+    "airport_wide_composition": "FAIL: broad empty apron dominates the fixed Overview",
+    "production_gse": "FAIL: equipment remains stylized in Equipment Yard and service views",
+    "three_view_portfolio": "FAIL: original Goal 53 visual acceptance still unmet",
+    "display_aircraft": "PASS as static scenery subgate only"
+  },
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "goal53_complete": false,
+  "human_asset_action_required": false
+}

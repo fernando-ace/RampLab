@@ -1,0 +1,35 @@
+{
+  "asset": "/Game/Goal53/Materials/M_RampLabApronConcretePBR",
+  "source_commit": "ecf238a656e4144d3f67ad6ccdaa79179ae0c5fc",
+  "working_tree_build": true,
+  "albedo": {
+    "parameter": "SurfaceAlbedoWorldUvPerCentimeter",
+    "repeat_m": 102.4,
+    "source": "Original RampLab project-authored seamless albedo",
+    "provenance": "tools/goal53/assets/pavement/original-ramp-lab-concrete/provenance.json",
+    "strength": 0.42
+  },
+  "micro_maps": {
+    "uv_parameter": "WorldUvPerCentimeter",
+    "repeat_m": 2.083,
+    "normal_strength": 0.12,
+    "roughness_strength": 0.12,
+    "sources": [
+      "tools/goal53/assets/pavement/original-ramp-lab-concrete/normal.png",
+      "tools/goal53/assets/pavement/original-ramp-lab-concrete/roughness.png"
+    ]
+  },
+  "macro_variation": {
+    "asset": "/Game/Goal53/Materials/Pavement/apron_macro/T_ApronMacroVariation",
+    "source": "tools/goal53/assets/pavement/apron_macro/apron_macro_variation.png",
+    "provenance": "tools/goal53/assets/pavement/apron_macro/provenance.json",
+    "world_tile_m": 2048,
+    "strength": 1.1,
+    "algorithm": "Seeded periodic Fourier noise with broad wrapped wear; no source pixels from third parties"
+  },
+  "import_log": "evidence/goal53/runtime/goal53-apron-macro-fourier-material-import-20261120.log",
+  "package": "artifacts/goal53/apron-macro-fourier-20261120/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-macro-fourier-full-capture-index-20261120.json",
+  "runtime_visual_review": "evidence/goal53/runtime/goal53-apron-macro-fourier-visual-assessment-20261120.json",
+  "scope": "Synthetic Demo Airport apron material only; simulator geometry and routing unchanged"
+}

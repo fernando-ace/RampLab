@@ -1,0 +1,317 @@
+{
+  "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-stand-cart-dressing-package/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-stand-cart-dressing-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366532608,
+      "sha256": "0E39FE9063DFEC4A0D99386AE9072FE2FB6C1AA32248CFF8D434740DA407DF99"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-stand-cart-dressing-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "9732F0CC444212E2F8F6B6515B69D30A46C9BC60C5DF49B9DC9EEF421651F017"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-stand-cart-dressing-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 187451664,
+      "sha256": "F10AEA909C7226EC9A9C14100CBA9B131C56F9C4EEC90705141043E5D53E83BE"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-stand-cart-dressing-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 180629,
+      "sha256": "251D2367FB4604989922C433A229A37B0271EABBC164E9A719C011FBF62BE1D7"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-stand-cart-dressing-package.log",
+    "sha256": "5DD90D16F0F7C4326C5FBF5ACA50709EC6728235AA9B1C6D19B0C91A7D43140B"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 68.1,
+    "reference_fps_max": 103.8,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      80.1,
+      81.0,
+      83.6,
+      86.1
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-airport-overview.png",
+      "image_sha256": "6DA6B0CDD200B8B3B560F6E7984B7AE8A2982DFA2814CBFF9E74B86BCFCCC263",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-airport-overview.log",
+      "runtime_log_sha256": "7396060F935241CFEF29BE406DF68378C19370B95E0207972199F46793527C83",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        95.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-apron-operation.png",
+      "image_sha256": "58A7BB863E08BC90FB75DE0C481333DFFB00739F32840DB1635E9CB37FB0F385",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-apron-operation.log",
+      "runtime_log_sha256": "88BAB1F58190066CE0987E657C1D21A5FEC66CCA8501D5B1FF40B28D66D5BE5F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        103.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-active-aircraft-service.png",
+      "image_sha256": "D3C49DC27B4F9A81697BA6E8472190FD3FE870076C65AF3472473F1F0A667F36",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-active-aircraft-service.log",
+      "runtime_log_sha256": "AA402AF105B0206D9BE035CCD7BDA6CCEF5C6F09151D50C87150FDCD7BB9D901",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        91.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-taxi-operation.png",
+      "image_sha256": "EEFD065D5E99798980CF464C6D92830BB8EE2846AD5956395AC801A2D3C22642",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-taxi-operation.log",
+      "runtime_log_sha256": "AB16DC7F9BA9AAC0D28DAF3EDD87E9DEE7B059B79FBF8D80FC733DE9D4EFFCEB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        83.9,
+        90.7,
+        93.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-runway-environment.png",
+      "image_sha256": "E85ECA28FA701678B4AFABFAAF552B80067EF8AD79CCC3064FCDE19872A7F390",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-runway-environment.log",
+      "runtime_log_sha256": "471CEA4595C2503E00A818C6F6C8DF8330D0499B95CCEC16D3A3C63F405AB9FE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        98.0,
+        93.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-low-angle-aircraft.png",
+      "image_sha256": "B11DE9C4BCF94010ECF28BD6D140E4F18676504EF3FD20710BB19D4CD79236A7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-low-angle-aircraft.log",
+      "runtime_log_sha256": "8C43062BFE059A9DA3FB4A7C29DCFE647EA8A584ED4E940F060586F2E1FFC1CD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        88.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-gse-focused.png",
+      "image_sha256": "51AD7BF93BCCAE494686955D6D533DDF69DF0174A9D2F5F3B4BB28F6C3EBCAA6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-gse-focused.log",
+      "runtime_log_sha256": "598E87153E8C245F90B97A35F77C23939763479037BA7392925C95B003E204D5",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        88.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-gse-fuel-truck-active.png",
+      "image_sha256": "4C8B3E41B1FDDC155A474937DA308D9D3EF2906B3ECDB8ECDDD5404A3CC1FA33",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "7C8F410D64BEDAC52F9F1023D65661C10D2F2AA9665222E606794C54A6A11563",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        87.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-gse-fuel-truck-follow-side.png",
+      "image_sha256": "25C42F5FF24C5C11C6C8C786FF7F51F648C941B791A3B0462F5820CFD8539F45",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "D6F7E4B544FEFC45A2C8E13B0FB3379909C240B96669641CA88E885395672C21",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        93.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-cinematic-hero.png",
+      "image_sha256": "DAF0235878981C2E3CC41460F240AB09A9E2070E1462AF82C2C33D63B1CBAF13",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-cinematic-hero.log",
+      "runtime_log_sha256": "146F8923B3030C81348753A77796C989D3068D5E44C8C5737591B3D901834443",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        91.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-debug-mode-proof.png",
+      "image_sha256": "6CDB7F95DF01D75F93AF884E2C3D4801CBF0F2ACEED52FF0DDF37D19FD315B12",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-debug-mode-proof.log",
+      "runtime_log_sha256": "A7A160DA93CBC88159229AF9DFB792A9313209BF05F43A453ED37FD105858312",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        85.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+      "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-presentation-mode-proof.png",
+      "image_sha256": "D7B6B8A07A0EDDE2ED6FD35E9585B171969BA716C15C18633FDB4AD700B1EE6D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-presentation-mode-proof.log",
+      "runtime_log_sha256": "2A4CF99406994536C83463C2AE47BA723B7BDC392D79BC9738272C92EB715E39",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        92.1,
+        68.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "28f8ba579877571e13347c8a8d6b316975eb0802",
+    "image": "evidence/goal53/after/goal53-stand-cart-dressing-20261118-warmed30-airport-overview.png",
+    "image_sha256": "7745427390828C074E82D861A641BE28A36C91CBD9F738FA98FB33A6C7F8EF4B",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-stand-cart-dressing-20261118-warmed30-airport-overview.log",
+    "runtime_log_sha256": "1505014E866D2D9391F463A173383808C7D0B929D158B1EBF168B7BDE6F8007D",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      80.1,
+      81.0,
+      83.6,
+      86.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

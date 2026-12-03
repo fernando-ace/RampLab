@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "goal": "RampLab Goal 52B visual quality recovery",
+  "status": "BLOCKED",
+  "disposition": "VISUAL_GATE_BLOCKED",
+  "branch": "goal52b-visual-quality-recovery",
+  "base_commit": "d3f7c9cffb399d37e19fe20ed6569dfe28324bef",
+  "goal51_ancestor": "625e1a3918b065cf132c567d37f7303543a388ab",
+  "goal52_source_commit": "fd526254a89e7929d8892211a730d7bd5055bd35",
+  "source_head": "6132107219e6fecf66f1e5b6f463465e9501daa7",
+  "simulator_authority_preserved": true,
+  "simulator_sources_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "pushed": false,
+  "merged": false,
+  "goal51_visual_baseline": {
+    "image": "evidence/goal51/hero-turnaround.png",
+    "image_sha256": "31675CD35D980BB55684244FEA913B4E0B1E9AB8B66345BEBC3D5841E0BB96A9",
+    "resolution": "1536x864",
+    "camera": "Follow Aircraft",
+    "simulation_seconds": 7199,
+    "visual_read": "single smooth white aircraft on a featureless gray surface with floating labels and no visible airport infrastructure"
+  },
+  "baseline_visual_review": {
+    "status": "INSPECTED_FAILS_VISUAL_GATE",
+    "source_commit": "fd526254a89e7929d8892211a730d7bd5055bd35",
+    "pack": "evidence/goal52/goal52-current-fd52625-final-reference-pack.json",
+    "resolution": "1280x800",
+    "views": [
+      {
+        "id": "overview",
+        "camera": "Airport Overview",
+        "mode": "presentation",
+        "simulation_seconds": 2129,
+        "image": "evidence/goal52/goal52-current-fd52625-final-overview.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-overview.log"
+      },
+      {
+        "id": "active-service",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 57,
+        "image": "evidence/goal52/goal52-current-fd52625-final-active-service.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-active-service.log"
+      },
+      {
+        "id": "equipment-yard",
+        "camera": "Equipment Yard",
+        "mode": "presentation",
+        "simulation_seconds": 465,
+        "image": "evidence/goal52/goal52-current-fd52625-final-equipment-yard.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-equipment-yard.log"
+      },
+      {
+        "id": "taxiing",
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "simulation_seconds": 565,
+        "image": "evidence/goal52/goal52-current-fd52625-final-taxiing.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-taxiing.log"
+      },
+      {
+        "id": "runway-taxiway",
+        "camera": "Runway",
+        "mode": "presentation",
+        "simulation_seconds": 565,
+        "image": "evidence/goal52/goal52-current-fd52625-final-runway-taxiway.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-runway-taxiway.log"
+      },
+      {
+        "id": "cinematic",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 564,
+        "image": "evidence/goal52/goal52-current-fd52625-final-cinematic.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-cinematic.log"
+      },
+      {
+        "id": "debug",
+        "camera": "Cinematic",
+        "mode": "debug",
+        "simulation_seconds": 565,
+        "image": "evidence/goal52/goal52-current-fd52625-final-debug.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-debug.log"
+      },
+      {
+        "id": "presentation",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 564,
+        "image": "evidence/goal52/goal52-current-fd52625-final-presentation.png",
+        "runtime_log": "evidence/goal52/goal52-current-fd52625-final-presentation.log"
+      }
+    ],
+    "highest_impact_causes": [
+      "regional jet looks like a smooth white placeholder at service distance",
+      "baggage train reads as isolated colored boxes; tractor form is obscured",
+      "broad regular apron panel grid dominates weak concrete finish",
+      "taxiway texture is overly noisy and aircraft forms repeat without visual distinction",
+      "terminal/hangar/support structures are small, dark, and underspecified",
+      "terrain is flat olive turf with sparse repeated stylized trees",
+      "overview is near-vertical and low views leave excessive empty foreground",
+      "daylight/material hierarchy is weak, with flat field, bright pavement, dark structures, and pale horizon"
+    ]
+  },
+  "asset_inventory": [
+    {
+      "name": "SM_GenericRegionalJet",
+      "source": "tools/goal52/create_regional_jet.py; tools/goal52/assets/SM_GenericRegionalJet.fbx",
+      "provenance": "original project-owned procedural Blender mesh",
+      "issue": "generic silhouette and sparse details; dominant placeholder-like aircraft"
+    },
+    {
+      "name": "SM_FuelServiceTruck",
+      "source": "tools/goal52/create_ground_service_vehicles.py; tools/goal52/assets/SM_FuelServiceTruck.fbx",
+      "provenance": "original project-owned procedural Blender mesh",
+      "issue": "small/simple at service-view distance"
+    },
+    {
+      "name": "SM_BaggageTractor",
+      "source": "tools/goal52/create_ground_service_vehicles.py; tools/goal52/assets/SM_BaggageTractor.fbx",
+      "provenance": "original project-owned procedural Blender mesh",
+      "issue": "static staged train visually reads as cargo boxes"
+    },
+    {
+      "name": "SM_BroadleafTree",
+      "source": "tools/goal52/create_broadleaf_tree.py; tools/goal52/assets/SM_BroadleafTree.fbx",
+      "provenance": "original project-owned procedural Blender mesh",
+      "issue": "small repetitive stylized crown"
+    },
+    {
+      "name": "SM_DemoAirportTerrain",
+      "source": "tools/goal52/create_airport_terrain.py; tools/goal52/assets/SM_DemoAirportTerrain.fbx",
+      "provenance": "original project-owned procedural Blender mesh",
+      "issue": "broad flat field and weak terrain transition"
+    },
+    {
+      "name": "Asphalt, concrete, grass textures/materials",
+      "source": "unreal/RampLabViewer/Content/RampLab/Textures and Materials; tools/goal52 generators/importers",
+      "provenance": "project-owned/generated content; audit source dimensions and tile scale before replacement",
+      "issue": "apron grid too regular; concrete weak; taxiway noisy; turf flat"
+    },
+    {
+      "name": "Airport structures and dressing",
+      "source": "runtime components in RampLabAirportEnvironment.cpp and viewer integration",
+      "provenance": "project-authored scene dressing",
+      "issue": "small primitive/repeated forms; limited façade detail, density, access context, lighting"
+    }
+  ],
+  "external_asset_review": [
+    {
+      "source": "https://polyhaven.com/license",
+      "license": "CC0 for Poly Haven HDRIs, textures, and 3D models per official license page",
+      "decision": "potential source for environment/material assets; no aircraft/GSE selected or imported; verify exact asset utility and record exact page if used"
+    },
+    {
+      "source": "https://www.flightgear.org/about/license/",
+      "license": "FlightGear project GPL; individual aircraft file provenance/license still needs checking",
+      "decision": "not imported; distribution compatibility must be assessed per candidate"
+    },
+    {
+      "source": "https://sketchfab.com/developers/download-api/guidelines",
+      "license": "downloadable model terms vary; Creative Commons model use requires author/source credit per official guidance",
+      "decision": "not imported; a search result is insufficient; require exact model page, license, attribution, and redistribution notes"
+    },
+    {
+      "source": "https://openai.com/policies/row-terms-of-use/",
+      "license": "Terms state user owns generated Output as between user and OpenAI, to extent permitted by law",
+      "decision": "used only for original fictional concrete/asphalt textures; retain generation provenance and exact source hashes"
+    },
+    {
+      "source": "Project-authored Blender assets",
+      "license": "original project content; no third-party model license assumed",
+      "decision": "primary aircraft, GSE, scenery and texture plan"
+    }
+  ],
+  "asset_prototypes_2026_11_04": {
+    "status": "SOURCE_ASSETS_GENERATED_PREVIEWED_IMPORTED_AND_CAPTURED; VISUAL_GATE_BLOCKED",
+    "blender": "5.2.3 LTS",
+    "aircraft": {
+      "generator": "tools/goal52b/create_regional_jet.py",
+      "fbx": "tools/goal52b/assets/SM_GenericRegionalJet_G52B_v1.fbx",
+      "sha256": "55CA2671C16DBD901DBF79316229824E819A288792E7BC7D1516A0C5C3CD7A4F",
+      "preview": "evidence/goal52b/previews/aircraft-v1.png",
+      "preview_sha256": "6A94F1115D8521449359FACF406865D97FB3E17ACC0DC020F841820DE358840C",
+      "geometry": "9230 vertices, 8332 faces; generated on original 31.8 m regional-jet scale"
+    },
+    "ground_service": {
+      "generator": "tools/goal52b/create_ground_service_vehicles.py",
+      "fuel_truck_fbx": "tools/goal52b/assets/SM_FuelServiceTruck.fbx",
+      "fuel_truck_sha256": "FC2B3221F963A23335468A642B814BA3B70A65AC26604E3A13CF4EA294509F38",
+      "baggage_tractor_fbx": "tools/goal52b/assets/SM_BaggageTractor.fbx",
+      "baggage_tractor_sha256": "EC5C67D379DE399BF3DEED60D49BD30493E188934E242B3A52B17557A16D37C2",
+      "preview": "evidence/goal52b/previews/gse-v1.png",
+      "preview_sha256": "96550634BEF1F611564404D36019BD40BFA356DBD885576292428E94A93EA561",
+      "content": "original tanker refinements and open luggage dolly structure; procedural geometry remains stylized"
+    },
+    "surfaces": {
+      "preparation": "tools/goal52b/prepare_surface_textures.py",
+      "concrete_source": "tools/goal52b/assets/T_AirportConcrete_G52B_v1.png",
+      "concrete_source_sha256": "8CDCBD0B024D6870A014077F8FA7784812FE7500E9BF0A49474B120113642350",
+      "asphalt_source": "tools/goal52b/assets/T_AirportAsphalt_G52B_v1.png",
+      "asphalt_source_sha256": "D4229306D969F59DB5B9A9ED3890D6B55B0A2CE65D5AEB13E5F246E8411E786B",
+      "tile_size": "1254x1254 RGB",
+      "content_pngs": [
+        "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportConcrete.png",
+        "unreal/RampLabViewer/Content/RampLab/Textures/T_AirportAsphalt.png"
+      ]
+    },
+    "unreal_asset_import": "tools/goal52b/import_visual_assets.py",
+    "runtime_import": {
+      "status": "SUCCEEDED",
+      "log": "evidence/goal52b/visual-assets-import-final.log",
+      "mesh_assets": [
+        "/Game/RampLab/Aircraft/SM_GenericRegionalJet",
+        "/Game/RampLab/Vehicles/SM_FuelServiceTruck",
+        "/Game/RampLab/Vehicles/SM_BaggageTractor"
+      ],
+      "textures": [
+        "/Game/RampLab/Textures/T_AirportConcrete",
+        "/Game/RampLab/Textures/T_AirportAsphalt"
+      ],
+      "editor_target": "SUCCEEDED",
+      "editor_build_log": "evidence/goal52b/RampLabViewerEditor-asset-import-prerequisite-build.log",
+      "simulator_libraries": "MSVC 14.44.35207, pinned to Unreal's 14.44 toolchain"
+    },
+    "runtime_captures": {
+      "status": "SUCCEEDED_PACKAGED_GAME_RUNTIME",
+      "pack": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-reference-pack.json",
+      "resolution": "1280x800",
+      "source_revision": "6132107219e6fecf66f1e5b6f463465e9501daa7",
+      "scenario": "scenarios/ramplab_demo_airport.yaml",
+      "scenario_sha256": "DD7B945686295F32E963E1E33D3DBAC2F22B26E3E0636CB30BC6F48E0163F31C",
+      "views": 8
+    }
+  },
+  "after_visual_pack": {
+    "path": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-reference-pack.json",
+    "sha256": "8E61A168F8936CD81B9DB557DA50489877DD10C1E89C4C35239058101E666511",
+    "runtime": "Cooked Unreal Game packaged runtime, UE 5.8.3",
+    "resolution": "1280x800",
+    "views": [
+      {
+        "id": "active-service",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 71,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-active-service.png",
+        "image_sha256": "C9ABF1DBAC320024A4AE6A1E000C05E0273CE2D431849DCBE2606D6FA04A7021",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-active-service.log",
+        "runtime_log_sha256": "039103BAA197A073771690C6C0CA1AF3FDCFDF866DE9E03161E55F16D664E823",
+        "fps_samples_observed": [
+          49.5,
+          46.7
+        ],
+        "telemetry_samples_observed": 2,
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "overview",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Airport Overview",
+        "mode": "presentation",
+        "simulation_seconds": 2145,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-overview.png",
+        "image_sha256": "3F0A1DBF08737D3549A4055D1404D4B8D9E1080A4101108AC0131AD296C43655",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-overview.log",
+        "runtime_log_sha256": "29F561412E4BBC8B89118B0E5F930B73DF94C3DC2586C435D0AD952005DBAF19",
+        "fps_samples_observed": [
+          46.1,
+          48.1,
+          50.4,
+          50.5,
+          50.8,
+          50.8,
+          49.2,
+          48.3,
+          47.7,
+          47.5,
+          47.5,
+          47.4,
+          47.8,
+          48.0,
+          48.2,
+          48.6,
+          48.9,
+          49.3,
+          49.5,
+          49.6,
+          49.8,
+          49.9,
+          50.1
+        ],
+        "telemetry_samples_observed": 23,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "equipment-yard",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Equipment Yard",
+        "mode": "presentation",
+        "simulation_seconds": 479,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-equipment-yard.png",
+        "image_sha256": "B8C041E1FE4A60E4F37960DEA355AC858760460F42E85A74FC26C8B7A97E608C",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-equipment-yard.log",
+        "runtime_log_sha256": "5B919532AE96FF642209F2A6B7579ADA2B9844606F5A0D19C04A2BD9472F7F60",
+        "fps_samples_observed": [
+          52.6,
+          54.7,
+          55.0,
+          54.7,
+          53.6,
+          52.6
+        ],
+        "telemetry_samples_observed": 6,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "taxiing",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Follow Aircraft",
+        "mode": "presentation",
+        "simulation_seconds": 579,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-taxiing.png",
+        "image_sha256": "B102814EEA89C9ED483E82E469A44B5EA3EF045E5B6981FAFE9CBAB7173E2997",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-taxiing.log",
+        "runtime_log_sha256": "BE0A9D2C6D9275667665EC070336BD10E025EDDE4C33F3081ADE92C1314E1B00",
+        "fps_samples_observed": [
+          45.3,
+          50.6,
+          52.2,
+          53.0,
+          53.1,
+          53.2,
+          53.2
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "runway-taxiway",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Runway",
+        "mode": "presentation",
+        "simulation_seconds": 579,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-runway-taxiway.png",
+        "image_sha256": "E30917E7CD277FF1179514EF8B51368DC01E56AC0F10F8ADAED91B3B5C546C42",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-runway-taxiway.log",
+        "runtime_log_sha256": "A4927FF2AFFE8CAA84C34FB110011FB37AA6C484AE4948B31539D0AA2281D3E5",
+        "fps_samples_observed": [
+          51.0,
+          52.4,
+          52.8,
+          53.8,
+          54.2,
+          55.0,
+          54.7
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "cinematic",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 597,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-cinematic.png",
+        "image_sha256": "6FB8737DA03A1B2F4CCF72091B23631530F3F56E16F1D56A61F94D10E883CDBF",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-cinematic.log",
+        "runtime_log_sha256": "DEF514628D30930C310F9B936572AAD129DE994C61E0EFCA3328B67CD66BD06A",
+        "fps_samples_observed": [
+          49.9,
+          53.0,
+          53.9,
+          53.8,
+          54.6,
+          54.5,
+          52.5
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "debug",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Cinematic",
+        "mode": "debug",
+        "simulation_seconds": 581,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-debug.png",
+        "image_sha256": "FF2DCD655BA9101CBBF23F192BDB08EA68CF22664E0F8FCB35266C5CFFEC7778",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-debug.log",
+        "runtime_log_sha256": "F1FB5F844DBE159C1305EEC685967A5221FE7190AA74074BE2214308534ED6C6",
+        "fps_samples_observed": [
+          46.1,
+          48.2,
+          49.6,
+          50.2,
+          50.9,
+          51.4,
+          50.6
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "presentation",
+        "source_revision": "goal52b-6132107-packaged-scenario-v3",
+        "camera": "Cinematic",
+        "mode": "presentation",
+        "simulation_seconds": 580,
+        "image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-presentation.png",
+        "image_sha256": "8FD6D534AF59FB39454D5C7295013AFACC121C5D923399742A38B46F060A958D",
+        "runtime_log": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-presentation.log",
+        "runtime_log_sha256": "E2B3EDD54E679C1A80EAE98B490ECE7BB15EA6EC87867B03E36238765EE31A48",
+        "fps_samples_observed": [
+          51.0,
+          53.5,
+          53.5,
+          53.0,
+          53.7,
+          54.2,
+          53.0
+        ],
+        "telemetry_samples_observed": 7,
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "log_normalization": "Trailing spaces and tabs trimmed from line endings; log messages and timestamps otherwise unchanged."
+  },
+  "before_after_comparisons": [
+    {
+      "view": "overview",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-overview.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-overview.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "active-service",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-active-service.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-active-service.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "equipment-yard",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-equipment-yard.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-equipment-yard.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "taxiing",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-taxiing.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-taxiing.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "runway-taxiway",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-runway-taxiway.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-runway-taxiway.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "cinematic",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-cinematic.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-cinematic.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "debug",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-debug.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-debug.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    },
+    {
+      "view": "presentation",
+      "before_image": "evidence/goal52/goal52-current-fd52625-final-presentation.png",
+      "after_image": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-presentation.png",
+      "comparison_note": "Same named camera purpose and 1280x800 resolution; simulation seconds differ, so this is a visual reference comparison rather than an exact-state A/B."
+    }
+  ],
+  "unreal_builds": [
+    {
+      "target": "RampLabViewerEditor Win64 Development",
+      "status": "SUCCEEDED",
+      "log": "evidence/goal52b/RampLabViewerEditor-asset-import-prerequisite-build.log"
+    },
+    {
+      "target": "RampLabViewer Win64 Development",
+      "status": "SUCCEEDED",
+      "log": "evidence/goal52b/RampLabViewerGame-asset-import-prerequisite-build.log"
+    },
+    {
+      "target": "RampLabViewer cooked Windows Game runtime",
+      "status": "SUCCEEDED",
+      "runtime_capture_pack": "evidence/goal52b/runtime-after/goal52b-6132107-packaged-scenario-v3-reference-pack.json",
+      "cooked_packages": 587
+    }
+  ],
+  "simulator_regression": {
+    "ctest": "232/232 passed",
+    "ctest_log": "evidence/goal52b/cmake-simulator-ctest-release.log",
+    "direct_test_binary": "231/231 passed",
+    "direct_test_log": "evidence/goal52b/cmake-simulator-ue-v143-tests.log",
+    "seed50_metrics_sha256": "15F236211E85AB3384BC3799C54B58684563D2F4566BA28A9963315CFA160C3A",
+    "seed50_events_sha256": "119DEE87E12ABBA739F97A6233ECFD33CCF019C1DD02452FA25960C5ED84C0E6",
+    "seed_runs_identical": true
+  },
+  "runtime_performance": {
+    "status": "PASS_SAMPLED_RUNTIME_TARGETS",
+    "runtime": "Cooked Unreal Game packaged runtime, UE 5.8.3",
+    "resolution": "1280x800",
+    "minimum_observed_fps": 45.3,
+    "maximum_observed_fps": 55.0,
+    "telemetry_samples": 66,
+    "frames_over_500ms_observed": 0,
+    "scope": "Short sampled captures per view, not continuous soak or worst-case profiling."
+  },
+  "geometry_transform_checks": {
+    "status": "SIMULATOR_REGRESSION_PASSED_RUNTIME_SCENE_LOADED",
+    "evidence": "Existing Goal 50/51 simulator geometry and coordinate-transform tests in the 232/232 CTest regression; runtime log reports simulator-authored regions, stands, support areas, runway, and local meters at 100 cm/m.",
+    "limitation": "No new independent pixel-to-world landmark measurement was performed for this recovery pack."
+  },
+  "remaining_visual_defects": [
+    "Airport Overview remains a high-angle, sparse composition; the operational surfaces occupy a large empty synthetic field.",
+    "Apron concrete still shows a strong repeated panel grid and fills most cinematic compositions.",
+    "Taxiing view shows multiple repeated generic aircraft along the narrow taxiway corridor; distinguishable liveries and better spacing are not present.",
+    "Static baggage staging remains visually boxy at yard distance; tractor/cab and carts do not read as polished airport equipment.",
+    "Buildings, trees, and terrain remain simple and sparse, with flat field color and a low-detail horizon.",
+    "Bright pavement and hard shadows still flatten material separation; overview/hero compositions are not presentation quality."
+  ],
+  "final_disposition": {
+    "status": "VISUAL_GATE_BLOCKED",
+    "reason": "The runtime/build/performance evidence is valid, but the inspected eight-view pack still shows placeholder-like GSE, repetitive aircraft, an empty apron, and simple sparse environment assets. This does not meet Goal 52 section 18 completion bar.",
+    "kauo_status": "DATA_BLOCKED",
+    "pushed": false,
+    "merged": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "iteration": "aircraft-livery-slate-20261120",
+  "source_commit": "cff57359c109f6790dd932a5edc735996d78f1e4",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-aircraft-livery-slate-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "asset_change": {
+    "asset": "AMVLab A320 unbranded slate-blue paint variant",
+    "source_license": "CC BY 4.0; derived texture adaptation of A320_nologo by amvlab",
+    "attribution": "A320_nologo by amvlab, CC BY 4.0; changes made.",
+    "texture_source_sha256": "F331DF7AB669AD9299BD13EFBF63E03B588A7CBF127FAF54ED9507703C876462",
+    "generated_texture_sha256": "2BE68277E5601B02E4F995EC5CE2C95093B66EFCFAC3DFB4E5EA412D7FDEFCC4",
+    "material": "/Game/Goal53/Aircraft/M_AmvlabA320Livery_Slate",
+    "selection": "Deterministic simulator aircraft IDs cycle slate, amber, forest, and source azure; only presentation material selection changes."
+  },
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-apron-operation.png",
+      "active_aircraft_service": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-active-aircraft-service.png",
+      "low_angle_aircraft": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-low-angle-aircraft.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-cinematic-hero.png",
+      "gse_focused": "evidence/goal53/after/goal53-aircraft-livery-slate-20261120-gse-focused.png"
+    },
+    "slate_palette_subgate": "PASS; muted blue paint is visible in packaged Overview, Low-angle, and Cinematic views.",
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "The slate paint reduces the dominant vivid cyan appearance and the ID-based fleet presents four schemes without changing aircraft identity. It is a finish variation over the existing static mesh, not a geometry-quality leap. Fixed Overview remains sparse; the aircraft and ground service equipment remain below the Goal 53 production bar; Apron and Cinematic compositions still contain large uniform pavement/terrain areas."
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 53.9,
+    "reference_fps_max": 65.3,
+    "warmed_overview_fps_min": 57.6,
+    "warmed_overview_fps_max": 59.3,
+    "sampled_frames_over_500ms": 0,
+    "performance_gates": "PASS for this package run"
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "scenario_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "airport_geometry_or_yaml_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

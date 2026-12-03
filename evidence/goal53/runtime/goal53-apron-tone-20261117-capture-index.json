@@ -1,0 +1,86 @@
+{
+  "source_commit": "4f84b79ffc453ff9085509ca67ede537c87a607d",
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "build_logs": [
+    {
+      "path": "evidence/goal53/runtime/goal53-apron-tone-editor-build.log",
+      "sha256": "C6993E61618E7B699521F53024ADF6AD122A0CE36124A5E5B9B3814F259D98C4"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-apron-tone-game-build.log",
+      "sha256": "29B9CFC6CF6425ACF06265BA62BF7853C91A19D4A4DD230B5BCC1E992025F114"
+    },
+    {
+      "path": "evidence/goal53/runtime/goal53-apron-tone-package.log",
+      "sha256": "3F3C95B68CD26C7CC8D09261BBAFCB3BA442A1CE0423033D8871567EB3505742"
+    }
+  ],
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "4f84b79ffc453ff9085509ca67ede537c87a607d",
+      "image": "evidence/goal53/after/goal53-apron-tone-20261117-airport-overview.png",
+      "image_sha256": "B1C069ACAE22DF7428DA3C85FFD8059132AADA33584802C7065283A2A73E103D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-tone-20261117-airport-overview.log",
+      "runtime_log_sha256": "5DA852F82FB2DFD953BA652AB44DA8954D115376B4208E260FC6D706C384B31F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.6,
+        45.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "4f84b79ffc453ff9085509ca67ede537c87a607d",
+      "image": "evidence/goal53/after/goal53-apron-tone-20261117-apron-operation.png",
+      "image_sha256": "ECE839F53F48DB3443BEAC2136B4BB548F0FAF5604F7343F7B796FF4E0FF445D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-apron-tone-20261117-apron-operation.log",
+      "runtime_log_sha256": "07CE3B8E6F9AB5649DC589203AC2971ACD6A37AA1BAFDD781E01B528416A23EB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "scope": "Two-view targeted material iteration; full 12-view gate not reevaluated.",
+  "package_artifacts": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer/Content/Paks/global.ucas",
+      "sha256": "A5E558F01C7CE41E2886C88EEA3436305368282AC5FB0EECDB6A9EDB9C3EEB62"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer/Content/Paks/global.utoc",
+      "sha256": "DB6BA1CF052FFE116C1047F42FE1091A02A87B97505AFA15BCC13AFC93EE6643"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "sha256": "371CAFC495BDA9DFD79218A78FCE1330BA64609CD24685E5052F3BAC47B18B60"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "sha256": "9DB7841DFC7EE514F1B53B93DBA234896CABD03B5BC26943B8CE55DBFAA788CB"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-apron-tone-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "sha256": "778D97A61363CA5CEC9F1C1B3523507D4C657DD1876B6F4BDFA1352AA14F1FAB"
+    }
+  ],
+  "working_tree_build_note": "The package contains the apron material parameter change and existing project state. The package launcher hash is unchanged; the five listed PAK/IoStore artifacts identify the cooked content. Simulator/scenario source was not changed in this iteration."
+}

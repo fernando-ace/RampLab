@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "INCOMPLETE_VISUAL_GATE",
+  "runtime": "Packaged Win64 Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-aircraft-livery-variants-verification-index.json",
+  "package_build_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-final-package.log",
+  "simulator_regression_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-simulator-ctest.log",
+  "summary": {
+    "fresh_package_built": true,
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 53.5,
+    "reference_fps_max": 68.1,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [54.4, 54.9, 56.4, 57.4],
+    "warmed_overview_fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "simulator_ctest_passed": "232/232",
+    "zero_spend": true,
+    "simulator_authority_preserved": true,
+    "scenario_unchanged": true,
+    "kauo_status": "DATA_BLOCKED",
+    "human_action_required": false
+  },
+  "performance_repeat_context": {
+    "first_launch_suite_overview_fps": 42.5,
+    "first_launch_frames_over_500ms": 0,
+    "same_package_overview_repeats_fps": [70.0, 66.6],
+    "repeat_frames_over_500ms": [0, 0],
+    "final_complete_suite_passed_at_original_45_fps_floor": true,
+    "disposition": "Retained the initial below-threshold sample and verified the full fixed suite again on the corrected package."
+  },
+  "visual_gate": {
+    "aircraft_recognizable_as_modeled_aircraft": "PASS",
+    "aircraft_repetition_reduced_with_three_unbranded_liveries": "PASS",
+    "gse_recognizable_at_yard_distance": "FAIL",
+    "continuous_apron_without_obvious_grid": "FAIL",
+    "apron_density_and_airport_infrastructure": "FAIL",
+    "environment_embedded_in_coherent_world": "FAIL",
+    "three_portfolio_quality_views": "FAIL",
+    "overall_original_visual_gate": "FAIL",
+    "reviewed_packaged_views": [
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-airport-overview.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-active-aircraft-service.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-taxi-operation.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-low-angle-aircraft.png",
+      "evidence/goal53/after/goal53-aircraft-livery-variants-verification-20261117-gse-focused.png"
+    ],
+    "assessment": "Three generic unbranded A320 paint schemes are visible in the packaged taxi view, and the close aircraft is recognizable. The airport overview remains sparse; obvious pavement boundaries remain; the equipment yard has large empty areas and simplified GSE; fewer than three frames meet the project-page portfolio bar."
+  },
+  "asset_provenance": "tools/goal53/assets/amvlab-aircraft-models/liveries/provenance.json",
+  "source_attribution": "A320_nologo by amvlab, CC BY 4.0; changes made.",
+  "runtime_adapter": "Viewer-side material selection by stable simulator aircraft ID; no aircraft type or operational state is inferred."
+}

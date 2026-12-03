@@ -1,0 +1,63 @@
+{
+  "asset": "Regional Turboprop Airliner (Aircraft Fleet and Airfield)",
+  "publisher": "3DAssets.dev",
+  "source_pack": "Aircraft Fleet and Airfield",
+  "source_pack_url": "https://3dassets.dev/packs/aircraft-fleet-and-airfield",
+  "source_url": "https://3dassets.dev/assets/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a",
+  "direct_download_url": "https://cdn.3dassets.dev/assets/32586/v1/model.glb",
+  "license": "CC0 1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_required": false,
+  "publisher_reported": {
+    "triangles": 76212,
+    "vertices": 156747,
+    "meshes": 32,
+    "materials": 10,
+    "textures": 0,
+    "size_m": [
+      27.161,
+      6.922,
+      26.899
+    ],
+    "animations": [
+      "door-open",
+      "door-close",
+      "prop-spin",
+      "aileron-roll",
+      "flap-tilt",
+      "elevator-tilt",
+      "rudder-steer",
+      "gear-open",
+      "gear-close",
+      "bay-open",
+      "bay-close"
+    ],
+    "ai_generated": true,
+    "ai_model": "claude-opus-5"
+  },
+  "downloaded_glb_sha256": "467237DE973CEC4862DCFE5DDC07A645E25B1A26D485CF7C6A8FBDE29D642F16",
+  "downloaded_glb_bytes": 3016632,
+  "review_image": "evidence/goal53/candidates/cc0-regional-turboprop-airliner-review.png",
+  "converter": "tools/goal53/convert_cc0_regional_turboprop_to_fbx.py",
+  "converter_output": "Intermediate/goal53-static-fbx/regional-turboprop-airliner.fbx",
+  "converter_output_sha256": "B265D7B51E402AF8C863E8C47A256021349464EC3FA40A87A6A177D13BFA32E8",
+  "runtime_status": "packaged_win64_development_visible_as_synthetic_AX101_variant",
+  "converter_lods": [
+    {
+      "lod": 0,
+      "triangles": 76212
+    },
+    {
+      "lod": 1,
+      "triangles": 26674
+    },
+    {
+      "lod": 2,
+      "triangles": 9145
+    }
+  ],
+  "unreal_static_mesh": "/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner",
+  "unreal_import_log": "evidence/goal53/runtime/goal53-regional-turboprop-unreal-import-lods.log",
+  "runtime_capture_index": "evidence/goal53/runtime/goal53-regional-turboprop-active-20261116-capture-index.json",
+  "runtime_evaluation": "evidence/goal53/runtime/goal53-regional-turboprop-active-20261116-evaluation.json"
+}

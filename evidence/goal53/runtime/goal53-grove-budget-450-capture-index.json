@@ -1,0 +1,105 @@
+{
+  "source_commit": "1e2b1c2f712bb350cd014c4561a480500fb1e71d",
+  "runtime": "packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-grove-budget-450-package/Windows/RampLabViewer.exe",
+  "package_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "package_build_log": "evidence/goal53/runtime/goal53-grove-budget-450-package.log",
+  "package_build_log_sha256": "03A6B712F206810D73281DF33780479B21AC3CAE69CF3D56E3894A3D6392FBDC",
+  "working_tree_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "working_tree_source_sha256": "0B1F00B6587BED63AB2327C31D0D66A83656CAA53678E576401FC91D839E630D",
+  "tree_budget_candidate": 450,
+  "placement_filter_result": 437,
+  "baseline_tree_instances": 1746,
+  "note": "Package used the 450 candidate with the preserved local camera/config working-tree edits. Tree dressing is static, non-colliding, and remains derived from the synthetic viewer environment; no simulator or scenario code changed.",
+  "log_normalization": "Build and runtime logs have trailing line whitespace removed and UTF-8 LF line endings; other content is preserved.",
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/goal53-grove-budget-450-airport-overview.png",
+      "image_sha256": "5781D05AB0CC0BDB082FAA65E938330CB14634D6A577C6B0E861B350D901FEB3",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-grove-budget-450-airport-overview.log",
+      "runtime_log_sha256": "9FDBEB0308A61CBD4685C40445F944142D714B41E1D8E90471F2E5013D462A3B",
+      "simulation_state_captured": true,
+      "tree_instances_placed": 437,
+      "fps_samples_observed": [
+        39.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "image": "evidence/goal53/after/goal53-grove-budget-450-apron-operation.png",
+      "image_sha256": "89AB9FB06EC79A1ADBEF1BA14B0D549DC54C44072B50C44841B02B2BE4225812",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-grove-budget-450-apron-operation.log",
+      "runtime_log_sha256": "8B0493002CE7B6E7E6789995E3377C8E3C85664C46D53E7AD796E834ED067097",
+      "simulation_state_captured": true,
+      "tree_instances_placed": 437,
+      "fps_samples_observed": [
+        44.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "image": "evidence/goal53/after/goal53-grove-budget-450-active-aircraft-service.png",
+      "image_sha256": "1011E21E3AB4FD30621121F857108B66CE028A3CE368F0C92B3CB5944DADD9C6",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-grove-budget-450-active-aircraft-service.log",
+      "runtime_log_sha256": "CD87D8ED5172353BECD29D257D199D015059EF1F50370BFFF160C8F75AB60179",
+      "simulation_state_captured": true,
+      "tree_instances_placed": 437,
+      "fps_samples_observed": [
+        43.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "image": "evidence/goal53/after/goal53-grove-budget-450-gse-focused.png",
+      "image_sha256": "860752AC9D41209F2B57D9F9F79902270433C3A40835B856E80FE6C4FBDF8319",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-grove-budget-450-gse-focused.log",
+      "runtime_log_sha256": "A3C842323237B9F4F046DDB41776A4FE9EBC16B1DF90AB848AFC4553C5372D2E",
+      "simulation_state_captured": true,
+      "tree_instances_placed": 437,
+      "fps_samples_observed": [
+        45.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_30_second_overview": {
+    "image": "evidence/goal53/after/goal53-grove-budget-450-warmed30-airport-overview.png",
+    "image_sha256": "C2AD62F849FFFC5316F55D6AA3D5EC2548C9205BF31A129B80602CC7E5CC0393",
+    "runtime_log": "evidence/goal53/runtime/goal53-grove-budget-450-warmed30-airport-overview.log",
+    "runtime_log_sha256": "2418B37067D0852C8B2CE10144203A4EC55C6988B57FF8BE768CDB0E1B764AC7",
+    "resolution": "1920x1200",
+    "fps_samples_observed": [
+      41.7,
+      42.6,
+      43.3,
+      43.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

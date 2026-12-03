@@ -1,0 +1,242 @@
+{
+  "source_commit": "39f74acfdb1dfebe32fd94da5fa57fec3d227bd9",
+  "resolution": "1280x800",
+  "views": [
+    {
+      "id": "overview",
+      "source_revision": "current-39f74ac",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds": 2115,
+      "image": "evidence/goal52/goal52-current-1fb6090-overview.png",
+      "image_sha256": "16CDA795B28B72DD29DFA39FDBDD188FD59FD7AD5C2F92D27A1DD882B6B3CAE6",
+      "runtime_log": "evidence/goal52/goal52-current-1fb6090-overview.log",
+      "runtime_log_sha256": "5BD1F8323B8031DC671B38E206D854FCF242A9786DEA88A0F81DE5F75FA78878",
+      "fps_samples_observed": [
+        43.4,
+        47.2,
+        48.7,
+        49.1,
+        49.5,
+        50.1,
+        50.2,
+        50.2,
+        50.1,
+        50.3,
+        50.4,
+        50.3,
+        50.3,
+        50.2,
+        50.2,
+        50.1,
+        50.1,
+        50.1,
+        50.1,
+        50.1,
+        50.2,
+        49.9
+      ],
+      "telemetry_samples_observed": 22,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "active-service",
+      "source_revision": "current-39f74ac",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds": 54,
+      "image": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.png",
+      "image_sha256": "1BBB79C64D93108B7C89A576937D2F2B4C9437F93F6FA4EF0324FEFBAB23D666",
+      "runtime_log": "evidence/goal52/goal52-current-39f74ac-service-state-delay4.log",
+      "runtime_log_sha256": "EEE9C0E27F900B3D3ED78AD76A06FF4250501CC99A9316251935A01A40242720",
+      "fps_samples_observed": [
+        42.8,
+        40.3
+      ],
+      "telemetry_samples_observed": 2,
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxiing",
+      "source_revision": "current-39f74ac",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "simulation_seconds": 565,
+      "image": "evidence/goal52/goal52-current-1fb6090-taxiing.png",
+      "image_sha256": "6933E0C547A0E121FF0F10FCF646D86B2EFABB2D176A622B3E56273DC3627641",
+      "runtime_log": "evidence/goal52/goal52-current-1fb6090-taxiing.log",
+      "runtime_log_sha256": "0D887B896E2B80883F7995825DAA10D165C613BDC13C1413EE0A48E883A36F77",
+      "fps_samples_observed": [
+        46.5,
+        46.3,
+        47.7,
+        48.4,
+        49.3,
+        49.6,
+        48.3
+      ],
+      "telemetry_samples_observed": 7,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-taxiway",
+      "source_revision": "current-39f74ac",
+      "camera": "Runway",
+      "mode": "presentation",
+      "simulation_seconds": 564,
+      "image": "evidence/goal52/goal52-current-1fb6090-runway-taxiway.png",
+      "image_sha256": "0ED3FE449ACDA0B161D819336BD8B1777E7EDB12235DDF709230794504F8078A",
+      "runtime_log": "evidence/goal52/goal52-current-1fb6090-runway-taxiway.log",
+      "runtime_log_sha256": "5955033F5C54EF506CFC9CD8E7876E3D5C26B17C08F000B78295096B0E4A0DBF",
+      "fps_samples_observed": [
+        31.8,
+        41.3,
+        44.3,
+        45.7,
+        46.4,
+        46.5,
+        45.4
+      ],
+      "telemetry_samples_observed": 7,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cinematic",
+      "source_revision": "current-39f74ac",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds": 567,
+      "image": "evidence/goal52/goal52-current-1fb6090-cinematic.png",
+      "image_sha256": "DF1E62CD1CC00C4BC5E5A2CFB0D46A571D91D629090BE64787D26EB784D556CD",
+      "runtime_log": "evidence/goal52/goal52-current-1fb6090-cinematic.log",
+      "runtime_log_sha256": "FE2E44220C8A2626533DB824F730A8AAF5F3891F1EB675F91850C10FEBF77E02",
+      "fps_samples_observed": [
+        44.2,
+        47.3,
+        48.3,
+        48.4,
+        48.4,
+        48.2,
+        46.3
+      ],
+      "telemetry_samples_observed": 7,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "debug",
+      "source_revision": "current-39f74ac",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "simulation_seconds": 916,
+      "image": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.png",
+      "image_sha256": "166BD0FC738A842915B0AB0C3284B067DBBC39B020C45D296C550B07F8C06AFC",
+      "runtime_log": "evidence/goal52/goal52-current-39f74ac-debug-warm-repeat.log",
+      "runtime_log_sha256": "06B9ECAA500121A7407A474D38803A4F71D8D3E24A1CAAA9AE9B276FDD5E8EEE",
+      "fps_samples_observed": [
+        43.4,
+        47.5,
+        48.2,
+        48.7,
+        49.3,
+        49.6,
+        49.7,
+        49.6,
+        49.7,
+        48.9
+      ],
+      "telemetry_samples_observed": 10,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation",
+      "source_revision": "current-39f74ac",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds": 565,
+      "image": "evidence/goal52/goal52-current-1fb6090-presentation.png",
+      "image_sha256": "53978C3681D2FD30BD972B33301733E205EB3FDC37B83339D64BC3DDBB4270B9",
+      "runtime_log": "evidence/goal52/goal52-current-1fb6090-presentation.log",
+      "runtime_log_sha256": "A2A027BA87689F7415F6F20D69DAE0E89D72060ECCD7665FD731CD39E32900B3",
+      "fps_samples_observed": [
+        40.9,
+        43.7,
+        45.6,
+        46.3,
+        46.9,
+        47.5,
+        46.0
+      ],
+      "telemetry_samples_observed": 7,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

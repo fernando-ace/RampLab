@@ -1,0 +1,68 @@
+{
+  "asset": "SM_CC0PolyHavenFencePanel",
+  "source": "https://polyhaven.com/a/modular_chainlink_fence",
+  "license": "CC0 1.0",
+  "source_file": "tools/goal53/assets/environment/modular_chainlink_fence/modular_chainlink_fence.gltf",
+  "source_sha256": "4204F151F809B4ABD41EA0B18B1B6A5D9C23E6BCC0B6A81E44D03690F26604E9",
+  "source_node": "modular_chainlink_fence_double",
+  "derived_fbx": "tools/goal53/assets/environment/modular_chainlink_fence/lods/SM_CC0PolyHavenFencePanel.fbx",
+  "derived_fbx_sha256": "97638CDDFE3AB0C3BA729FE6DC68F0CA36279C27BD3C3649281FEB3A121D436D",
+  "export_timestamp_normalization": "FBX DocumentInfo CreationTimeStamp fixed to 2026-01-01T00:00:00.000; Blender emits fresh FBX identifiers, so reproducibility is recorded using per-LOD geometry_sha256 values",
+  "units": "metres; +X along panel, +Z up",
+  "dimensions_m": [
+    1.914052,
+    0.048632,
+    2.37
+  ],
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 3054,
+      "geometry_sha256": "40C3217A620DC270ACB99A150F9773744A8E85FE3239BD93074139F5F914321F"
+    },
+    {
+      "lod": 1,
+      "ratio": 0.45,
+      "triangles": 1374,
+      "geometry_sha256": "178979BE4AF7D002D582BBADD76DFF67798FB449B49629B028BF44E59AC6668F"
+    },
+    {
+      "lod": 2,
+      "ratio": 0.18,
+      "triangles": 549,
+      "geometry_sha256": "05C40AF5C11B4CE07C17A5234D2C7F2BEF697A3A3E673603E47B44793B4FC63C"
+    }
+  ],
+  "unreal_asset": "/Game/Goal53/Environment/SM_CC0PolyHavenFencePanel",
+  "use": "Viewer-only, non-colliding GSE depot perimeter dressing. Access gaps align with the existing synthetic service road.",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_CC0PolyHavenFencePanel",
+    "source_sha256": "97638CDDFE3AB0C3BA729FE6DC68F0CA36279C27BD3C3649281FEB3A121D436D",
+    "lod_count": 3,
+    "material_slots": [
+      "modular_chainlink_fence_wire",
+      "modular_chainlink_fence_posts"
+    ],
+    "bounds_cm": [
+      191.40521955490112,
+      4.863243103027344,
+      237.00000381469727
+    ]
+  },
+  "unreal_wire_material": {
+    "material": "/Game/Goal53/Environment/M_CC0PolyHavenFenceWireMasked",
+    "mesh": "/Game/Goal53/Environment/SM_CC0PolyHavenFencePanel",
+    "posts_material": "/Game/Goal53/Environment/modular_chainlink_fence_posts",
+    "license": "Poly Haven CC0 1.0",
+    "wire_albedo": "modular_chainlink_fence_wire_diff_1k",
+    "wire_mask_channel": "green channel of CC0 wire diffuse texture; masked blend, clip 0.08",
+    "wire_base_color_lift": 1.8,
+    "wire_base_color_lift_rationale": "Raises the dark galvanized source albedo for legibility in the synthetic airport's low-reflection lighting; does not change opacity mask, geometry, or material roughness/metalness maps.",
+    "normal": "modular_chainlink_fence_wire_nor_gl_1k",
+    "arm": "modular_chainlink_fence_wire_arm_1k",
+    "blend_mode": "masked",
+    "two_sided": true,
+    "used_with_instanced_static_meshes": true,
+    "material_compile_errors": []
+  }
+}

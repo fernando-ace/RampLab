@@ -1,0 +1,96 @@
+{
+  "goal": "53",
+  "candidate": "stable-entity-aircraft-accent-variants",
+  "result": "INCOMPLETE",
+  "source_commit": "8f3bb12",
+  "working_tree_source_changes": [],
+  "build": {
+    "editor": "PASS",
+    "editor_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-editor-build-final-20261128.log",
+    "packaged_game": "PASS",
+    "package_log": "evidence/goal53/runtime/goal53-aircraft-livery-variants-package-final-20261128.log",
+    "runtime": "Packaged Win64 Development game",
+    "cesium_enabled": true,
+    "package_path": "artifacts/goal53-aircraft-livery-variants-final-20261128/Windows/RampLabViewer.exe"
+  },
+  "capture": {
+    "index": "evidence/goal53/runtime/goal53-aircraft-livery-variants-final-full-capture-index-20261128.json",
+    "index_sha256": "8FDF3865997462B5A4A6FBE689354961856F72C9DE186B6583CC087DDA4B49B6",
+    "required_views": 12,
+    "captured_views": 12,
+    "all_1920x1200": true,
+    "all_have_live_simulation_state": true,
+    "reviewed_images": {
+      "airport-overview": {
+        "path": "evidence/goal53/after/goal53-aircraft-livery-variants-final-airport-overview.png",
+        "sha256": "6C3D6DD36662C522E394BB0C21277E466DA4B584038CEDD9F060E134EDF89D9E"
+      },
+      "apron-operation": {
+        "path": "evidence/goal53/after/goal53-aircraft-livery-variants-final-apron-operation.png",
+        "sha256": "F784C75CF2FAD5F3136B3D2B72DF6CE82DF2F25EE3D3E2417C28621C0E9DEDCE"
+      },
+      "gse-focused": {
+        "path": "evidence/goal53/after/goal53-aircraft-livery-variants-final-gse-focused.png",
+        "sha256": "5DB8B9E7402A1E57A3DE5E48BB9D4DBF6E6F3FF40F532C44F8710EC431473C8C"
+      },
+      "taxi-operation": {
+        "path": "evidence/goal53/after/goal53-aircraft-livery-variants-final-taxi-operation.png",
+        "sha256": "DDC3B207441489132ABD82DD4740190803CB103A581AE246B09AF2DA038925B1"
+      }
+    }
+  },
+  "performance": {
+    "fixed_view_fps_min": 33.1,
+    "fixed_view_fps_max": 51.8,
+    "fixed_view_minimum_fps_gate": 45,
+    "fixed_view_fps_gate_passed": false,
+    "warmed_overview_samples_fps": [
+      47.8,
+      50.2,
+      50.9,
+      51.5
+    ],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms_zero": true
+  },
+  "asset_work": {
+    "aircraft_presentation": "Four subtle accent palettes selected by stable simulator entity ID and applied only to existing livery/trim/accent slots; no aircraft type inference or snapshot mutation. Dedicated A320 slate material remains intact.",
+    "cc0_aircraft_interchange": "Public CC0 rigid GLBs are reproducibly flattened to static FBX meshes with preserved color slots and LODs before Unreal import; no skeletal hierarchy is needed by the static-mesh snapshot viewer.",
+    "gse": "Existing original project-owned procedural tractor, baggage trailer train and variants, belt loader, pushback tractor and fuel truck; three LODs and dimensional-reference/provenance records; details verified in packaged Equipment Yard capture."
+  },
+  "visual_review": {
+    "aircraft_accent_variation": "PASS as small subgate",
+    "aircraft_production_quality": "FAIL",
+    "gse_production_quality": "FAIL",
+    "airport_wide_density_and_composition": "FAIL",
+    "apron_empty_area_and_surface_scale": "FAIL",
+    "three_portfolio_view_bar": "FAIL",
+    "observations": [
+      "Taxi image shows distinct slate/copper/forest/azure material accents on synthetic aircraft, while livery remains restrained and does not fix model-detail limitations.",
+      "GSE-focused package image shows recognizable custom equipment and exposed mixed luggage, but equipment repeats and retains simplified forms.",
+      "Overview remains sparse and apron-dominated; building/terrain silhouette is not enough for the original production-quality gate."
+    ]
+  },
+  "regression": {
+    "release_ctest": "232/232 PASS, carried forward from immediately preceding viewer-only source validation",
+    "ctest_log": "evidence/goal53/runtime/goal53-motion-blur-clear-simulator-ctest-20261128.log",
+    "simulator_sources_changed": false,
+    "scenario_or_operational_geometry_changed": false,
+    "safety_validation_changed": false,
+    "simulator_authority_preserved": true
+  },
+  "constraints": {
+    "original_cameras_and_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "pushed_or_merged": false,
+    "human_asset_action_required": false
+  },
+  "acceptance": {
+    "goal_complete": false,
+    "reasons": [
+      "Original packaged visual acceptance questions still fail: aircraft and GSE retain simplified quality; apron and overview remain too sparse; fewer than three fixed views are portfolio-ready.",
+      "Fixed reference capture FPS minimum is below 45 FPS."
+    ]
+  }
+}

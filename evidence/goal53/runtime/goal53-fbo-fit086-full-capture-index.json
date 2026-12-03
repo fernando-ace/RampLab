@@ -1,0 +1,350 @@
+{
+  "source_commit": "1fc187e230a21dc38fea9c13ae658694af4863fb",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe",
+  "package_files": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer.exe",
+      "bytes": 171520,
+      "sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366528512,
+      "sha256": "74D978754991E2B3C38A38343E4C47F0190136F155F3CCD78E31152E48FA182F"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10670641,
+      "sha256": "6C2BE039C8BA66A3283CA5FC96B25B0421026244C964D203C8ED1FD133174409"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 186488784,
+      "sha256": "77FA8CB42F272FC71CF17E7895F9AD020E06E8BE9085D1AA251B7D51E2BCA55A"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-fbo-fit086-package/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 179474,
+      "sha256": "7CF5984B19BA989D05D14E8D711175E0AAD183D68F21F77477CDD015EB913876"
+    }
+  ],
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-fbo-fit086-package.log",
+    "sha256": "41181A13F7F8670DEBFD89A922092825C459318D9A28DD2D6DF89F2B1C3404EB"
+  },
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-airport-overview.png",
+      "image_sha256": "EF6C426E662AB4BF6729D6E48653A2CB60473D843DDA85CB1DCD769BA463C27F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-airport-overview.log",
+      "runtime_log_sha256": "BBEC70D8BC1238B6ED44A1D404A2D7774BAAF22DF28125862294D12930754E07",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.8,
+        49.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-apron-operation.png",
+      "image_sha256": "4014632CAC3AD0933E54931089E707706BB97CCD945D6072F01C825B1B79C07B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-apron-operation.log",
+      "runtime_log_sha256": "10520DFCB9CD637BC2CED7FABF96360C6FD80D615626DD440E2E4657212328AB",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-active-aircraft-service.png",
+      "image_sha256": "2A8A8F21C4864A2DBC9E9392C158D6A2805C0108AC1D4C3292D27710C2CC8127",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-active-aircraft-service.log",
+      "runtime_log_sha256": "3368C64D5E2E739BD57F0E6D2E866D17E60FFFBC78079B03C15CC430E4523349",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        47.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-taxi-operation.png",
+      "image_sha256": "47355F0F54297508B98F8B3FAB047636D3533B7BB0AF1A541644E403473315AC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-taxi-operation.log",
+      "runtime_log_sha256": "AAA978E98A496B120D866CBBD0257BD59B0694E51A09F0369794C419E7259398",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.2,
+        42.7,
+        43.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-runway-environment.png",
+      "image_sha256": "C13CD774CADC867ECAD5E7AD9B6A55355C382EF5FBCDD8899B54F06CBA12E149",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-runway-environment.log",
+      "runtime_log_sha256": "B7AD232100E1FA9E82A3EEE487264D5F4593AF63E41E65A9B829ADF67A7517F4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.5,
+        44.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-low-angle-aircraft.png",
+      "image_sha256": "542AABE474E459CC72FFDA597EC7F95F5A0D8C0D9CE9F186054AF2C70EC315A5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-low-angle-aircraft.log",
+      "runtime_log_sha256": "4F753ADED06F102279A589398F594E43BD4BC87D0C533C5C561595D77186C5D4",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-gse-focused.png",
+      "image_sha256": "F3737FCB303C6CE1FBA93DDEF075780169B6A4C8C1679FC1069ACCA2C383F69C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-gse-focused.log",
+      "runtime_log_sha256": "002015E2CD4CE9369976983040C2514FCC366844D9637952593CBA28793C0948",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-gse-fuel-truck-active.png",
+      "image_sha256": "A2C75BE9A852BECDC2CFF424F36069177254A4767E6A90C006F5F2B0F6E80514",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "696B10EBAEECBE57A843EA5A744B9D9451D973CA288E216A5D7C15F5D78A4540",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-gse-fuel-truck-follow-side.png",
+      "image_sha256": "3AC2EE5C35214C222A140873DFBA8080904DF2D7A5BE33B30083694642DEC141",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "ECBF01FB97B3C09425696453B2418F9298E24E2BD5F46372499AA2C822B18314",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-cinematic-hero.png",
+      "image_sha256": "76AA53773D3B267919B818E270632DE5F2A2CB7B0C4C4C73AC4013297399AA73",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-cinematic-hero.log",
+      "runtime_log_sha256": "860E3B3CD5BA534A3B77CF3E93B2783615B2D3A9CE5AC0579A8BF1C1DA6AFA77",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-debug-mode-proof.png",
+      "image_sha256": "11CA0077DE22D4268B7AF6C92BA8BE64795C8146DC73E3084AF5161B292EC932",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-debug-mode-proof.log",
+      "runtime_log_sha256": "16C332BD912F955B36E65CD34FEC9A3368229AA3EEC907C04678C0BC2C9E19EF",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10,
+      "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-presentation-mode-proof.png",
+      "image_sha256": "A68208707F596DD66FC3FB68773C53DACE92EE0AB2939867BE13E02FF0F4E3AE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-presentation-mode-proof.log",
+      "runtime_log_sha256": "C7B655E504FEE41E8C44728A0EBBE4099F2DCCCF785341A1B9F35AC5BF9285CC",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.3,
+        41.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10,
+    "image": "evidence/goal53/after/goal53-fbo-fit086-full-20261117-warmed30-airport-overview.png",
+    "image_sha256": "2DC855402359D9E7DA96CFE538E0035EF882F258266CFA05C361CA3ED214DA57",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-fbo-fit086-full-20261117-warmed30-airport-overview.log",
+    "runtime_log_sha256": "C5EE4505DDDDFA27F7AD9619244EDE77D911EE81F807ABF43B8FD7CCED967C6F",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      47.2,
+      44.2,
+      44.3,
+      44.6
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "summary": {
+    "required_views": 12,
+    "captured_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_state": true,
+    "fps_samples": [
+      48.8,
+      49.1,
+      47.1,
+      47.9,
+      41.2,
+      42.7,
+      43.5,
+      42.5,
+      44.2,
+      50.3,
+      50.8,
+      50.5,
+      44.1,
+      45,
+      43.3,
+      42.3,
+      41.3
+    ],
+    "reference_fps_min": 41.2,
+    "reference_fps_max": 50.8,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      47.2,
+      44.2,
+      44.3,
+      44.6
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "visual_review_required": true
+  }
+}

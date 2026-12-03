@@ -1,0 +1,49 @@
+{
+  "iteration": "fbo-material-compile-fix",
+  "source_commit": "b9cf8b6098c493b2192dd0151691580804af688f",
+  "working_tree_build": true,
+  "package_capture_index": "evidence/goal53/runtime/goal53-fbo-material-compile-fix-full-capture-index-20261120.json",
+  "runtime": "Packaged Win64 Development game with local Cesium plugin",
+  "visual_review": {
+    "reviewed_images": {
+      "airport_overview": "evidence/goal53/after/goal53-fbo-material-compile-fix-20261120-airport-overview.png",
+      "apron_operation": "evidence/goal53/after/goal53-fbo-material-compile-fix-20261120-apron-operation.png",
+      "gse_focused": "evidence/goal53/after/goal53-fbo-material-compile-fix-20261120-gse-focused.png",
+      "cinematic_hero": "evidence/goal53/after/goal53-fbo-material-compile-fix-20261120-cinematic-hero.png"
+    },
+    "facade_shader_compiles": true,
+    "facade_checker_fallback_resolved": true,
+    "airport_wide_gate": "FAIL",
+    "production_gse_gate": "FAIL",
+    "three_view_portfolio_gate": "FAIL",
+    "goal53_complete": false,
+    "human_asset_action_required": false,
+    "notes": "The facade checker was caused by an invalid roughness ComponentMask input and is absent in the packaged Cinematic view after direct red-channel wiring. Airport overview remains sparse and yard vehicles remain below the production equipment visual bar."
+  },
+  "material_repair": {
+    "source": "tools/goal53/import_fbo_concrete_facade.py",
+    "change": "Connect imported packed roughness red channel directly to the roughness blend and fail import if connection is rejected",
+    "commandlet_log": "evidence/goal53/runtime/goal53-fbo-material-compile-fix-editor-20261120.log",
+    "package_log": "evidence/goal53/runtime/goal53-fbo-material-compile-fix-package-20261120.log",
+    "shader_compile_failure_in_package_log": false
+  },
+  "performance": {
+    "captured_reference_views": 12,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "reference_fps_min": 57.7,
+    "reference_fps_max": 66.7,
+    "warmed_overview_fps_min": 59.5,
+    "warmed_overview_fps_max": 62.6,
+    "sampled_frames_over_500ms": 0
+  },
+  "architecture": {
+    "simulator_sources_changed": false,
+    "simulator_safety_checks_changed": false,
+    "operational_geometry_changed": false,
+    "camera_definitions_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "account_interaction": false
+  }
+}

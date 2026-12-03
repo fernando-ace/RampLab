@@ -1,0 +1,24 @@
+{
+  "status": "PAVEMENT_PBR_SPOTCHECK_ONLY_VISUAL_AND_FULL_PERFORMANCE_GATES_FAIL",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-pbr-20261116-capture-index.json",
+  "summary": {
+    "captured_views": 2,
+    "all_views_1920x1200": true,
+    "all_views_have_live_simulator_state": true,
+    "fps_sample_count": 2,
+    "fps_min": 42.7,
+    "fps_max": 48.8,
+    "all_samples_at_least_45_fps": false,
+    "all_sampled_frames_over_500ms_zero": true
+  },
+  "visual_review": {
+    "visible_tile_grid": "Improved in the two inspected packaged views; the previous conspicuous concrete noise pattern is not visible.",
+    "pavement_material": "FAIL; the apron still reads pale and visually smooth at these camera distances, with insufficient visible macro variation and wear.",
+    "airport_composition": "FAIL; overview remains sparse, with broad empty terrain and disconnected airport surfaces.",
+    "three_portfolio_views": "NOT EVALUATED by this two-view spotcheck; prior full review remains FAIL.",
+    "human_asset_action_required": false
+  },
+  "simulator_authority": "Only the viewer-side apron material assignment changed. Simulator geometry, dimensions, routing, and scenario are unchanged.",
+  "kauo_status": "DATA_BLOCKED",
+  "cesium_for_unreal": "Available locally, version 2.29.1, Apache-2.0"
+}

@@ -1,0 +1,62 @@
+{
+  "source_commit": "7f03ee443e01d77abe8283b177213c716d4119fa",
+  "working_tree_build": true,
+  "candidate": "Three static CC0 aircraft on existing visual-only synthetic campus display pad",
+  "runtime": "Packaged Win64 Development game",
+  "package": "artifacts/goal53-maintenance-display-lineup-20261128/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-maintenance-display-lineup-full-capture-index-20261128.json",
+  "assets": {
+    "meshes": [
+      "/Game/Goal53/Aircraft/SM_CC0RegionalJetAirliner",
+      "/Game/Goal53/Aircraft/SM_CC0MidsizeBusinessJet",
+      "/Game/Goal53/Aircraft/SM_CC0RegionalTurbopropAirliner"
+    ],
+    "license": "CC0 1.0; see tools/goal53/assets/cc0-aircraft-visual-variants/provenance.json",
+    "display_pad": "Existing synthetic campus maintenance display pad, widened from 80x70m to 90x70m",
+    "collision": false,
+    "airport_design_surface_or_route": false,
+    "simulator_entities_added": false
+  },
+  "builds": {
+    "editor": "Succeeded",
+    "game": "Succeeded",
+    "package_log": "evidence/goal53/runtime/goal53-maintenance-display-lineup-package-20261128.log",
+    "cesium_for_unreal": "2.29.1 project-local plugin enabled"
+  },
+  "runtime_suite": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 41.8,
+    "reference_fps_max": 54.8,
+    "reference_fps_gate": "FAIL: unchanged minimum 45 FPS requirement missed in debug-mode proof view",
+    "warmed_overview_fps_samples": [45.2, 47.0, 49.0, 49.6],
+    "warmed_overview_fps_gate": "PASS",
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "visual_review": {
+    "static_display_lineup": "Visible in the fixed Overview but too small to materially improve airport-wide density",
+    "airport_overview": "FAIL: apron and grass remain broad and sparse",
+    "aircraft": "Credible at apron/low-angle distance; overall portfolio gate remains open",
+    "gse": "Recognizable in Equipment Yard but still stylized and below production-quality acceptance",
+    "continuous_apron": "FAIL: broad uniform apron and repetition remain visible",
+    "three_portfolio_ready_views": "FAIL",
+    "overall_goal53_visual_gate": "FAIL"
+  },
+  "simulator_regression": {
+    "simulator_or_scenario_sources_changed": false,
+    "latest_release_ctest": "232/232 carried forward from prior viewer-only milestone; not rerun for static scenery placement"
+  },
+  "authority_and_constraints": {
+    "simulator_snapshot_transforms_authoritative": true,
+    "viewer_added_operational_movement": false,
+    "camera_presets_or_acceptance_thresholds_changed": false,
+    "cesium_dependency_requires_human_action": false,
+    "kauo_geometry_or_data_status_changed": false,
+    "spend_usd": 0
+  },
+  "overall_goal53": "INCOMPLETE: airport composition, production-quality GSE/airport visuals, three portfolio-ready views, and fixed-view FPS remain open."
+}

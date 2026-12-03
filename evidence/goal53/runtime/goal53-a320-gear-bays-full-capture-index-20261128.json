@@ -1,0 +1,361 @@
+{
+  "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "audio_disabled_for_capture": true,
+  "package": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366607872,
+      "sha256": "E67D91F1B763E60C372D1E47288E522398631E096333207FBB72D698B5A053C2"
+    },
+    {
+      "path": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10678837,
+      "sha256": "26BDACE74FB936990FCF06502EBA80DF32C518516FE49E7CCB62205FE0EEB6A8"
+    },
+    {
+      "path": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 247079200,
+      "sha256": "A4155588502BD6003D54BF9BAF27133BC54BBF24A63619CE290097C8E30782A8"
+    },
+    {
+      "path": "artifacts/goal53-a320-gear-bays-20261128/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 236850,
+      "sha256": "DC8F0E4377B0AF191DAEBED164FBE1D9B1C82D0CE5A86204B10D95F799FA9F31"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-a320-gear-bays-package-20261128.log",
+    "sha256": "E699FBB4F687E091596F60FBB707C0FF6A818473AD0B7467AE8FBC90B4172211"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 42.2,
+    "reference_fps_max": 51.6,
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [
+      49.0,
+      51.7,
+      52.6,
+      53.5
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-airport-overview.png",
+      "image_sha256": "5ACB7103B42925636893D3A77B22567394366442A90CE92D3D6D08029821DE71",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-airport-overview.log",
+      "runtime_log_sha256": "1AB9FA80A6AE5B4FEAC7D23587723DFB44CB579B3D10BE4941B883ADDBD53554",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        42.2,
+        43.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-apron-operation.png",
+      "image_sha256": "81DD36FBB7A29EFF62D0B9364BC82C0D9D658E2792FF69850B3CFE5C821D9817",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-apron-operation.log",
+      "runtime_log_sha256": "2C1DBB28F263B173D39F242C72BAA9F70EF2015F9DA63B1A586E0472DA5C3768",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        45.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-active-aircraft-service.png",
+      "image_sha256": "DBE7A2EA35CFD00986A2A47686383F7256DAF5BA9E49D6345822C94EA3AC74F0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-active-aircraft-service.log",
+      "runtime_log_sha256": "3FB259EA5A1F0203A94B5D99C48ED60A56212F8F0B437B806C7FA8FA14CFFC2F",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.9,
+        50.7,
+        50.7,
+        51.0,
+        51.1,
+        50.9,
+        51.1,
+        51.2,
+        51.3,
+        51.5,
+        51.6,
+        51.6,
+        51.5,
+        51.4,
+        51.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-taxi-operation.png",
+      "image_sha256": "4A5BCD0FA660413DB722CE2CC204DEF8D231D365A0DAA154215DDDEADF61648D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-taxi-operation.log",
+      "runtime_log_sha256": "EAB57E89148D1FFF4356C193E5558BB9894385D09D3752294BA1A10639B4B9DB",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.9,
+        49.2,
+        50.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-runway-environment.png",
+      "image_sha256": "CF56784A68CF6AD493EBD151328F47C8B6916ABB405B2014459C03246DD1FC0D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-runway-environment.log",
+      "runtime_log_sha256": "8EB2D54808ED869F01366E74686B387D435736147BD73B7C0155161F9438E833",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.4,
+        51.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-low-angle-aircraft.png",
+      "image_sha256": "F921CD7BABE74A80AA47C845664063DABAC1EDA3F793843902BAF122DA8DDA9F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-low-angle-aircraft.log",
+      "runtime_log_sha256": "607AC6BE4D13B20892362BAF80190F1738C86170E3274CCAFA45F4A1F9F848FD",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-gse-focused.png",
+      "image_sha256": "2122B0A51CA90C5BB9D224F62A998DAA361383AF2519974065B3E26A0A364972",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-gse-focused.log",
+      "runtime_log_sha256": "494C7BA4B2EEB8CD1495583421A170C09C86E6B4C6F7884D02EE460B8ACE1886",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        51.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-gse-fuel-truck-active.png",
+      "image_sha256": "87EB0663E62B4D479EE1AA189EA13B935FA719073420EC1B41A64AE0EF0BFBA9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "56B0C0C6B6E6F4563F6702CBABEA1BF44BD64014087EA15EFA3EA9F253007177",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-gse-fuel-truck-follow-side.png",
+      "image_sha256": "E3316D18109A4ECD1A418D93F198A9830F0411F010ECC37BD2D4CAF1F492FDBD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "EE99E4EE75E27D8FB47A084F6BA8170B8B205B196DD6944844A06F6CDEE2513B",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-cinematic-hero.png",
+      "image_sha256": "269C243687770CD7B8426F1F730B4D6601460EFDF59DB938E0AAA665F8A87079",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-cinematic-hero.log",
+      "runtime_log_sha256": "C2CB3A9A85BC241D8FB42C4BEC04DB833097E37D6F22571FCDE63C1666A9431C",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-debug-mode-proof.png",
+      "image_sha256": "0924D4A594F6A388757D92C371B98F006A4C4053ADD8A27C3883CF88AE2500FB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-debug-mode-proof.log",
+      "runtime_log_sha256": "2531479FB8F74F2E7D3061EBB4D2639487EB606E0A50E9E0EDBEF1582CF64AF2",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        49.0,
+        49.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+      "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-presentation-mode-proof.png",
+      "image_sha256": "39A4DE320F5D61D086EA8CBA0F70B1E868F97D980AA88299073112C7A2DB0FFF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-presentation-mode-proof.log",
+      "runtime_log_sha256": "02BAEF01DCB5D7F97747B652AECCB7A691AD3A90032FDE5F7EBF8D94408716C4",
+      "audio_disabled_for_capture": true,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "bc31e5bfaf1ce23d8b2c7ee49bdd62d31142a5e7",
+    "image": "evidence/goal53/after/goal53-a320-gear-bays-20261128-warmed30-airport-overview.png",
+    "image_sha256": "B37795844F597718EE81FAD186F21C238EB6206CA55F7ACBE6BA2F29617715FF",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-a320-gear-bays-20261128-warmed30-airport-overview.log",
+    "runtime_log_sha256": "FDB5826819C90B50CCE1D7E00C47DA10FF4D425261D92BD0E2B48D480CF6C9D3",
+    "audio_disabled_for_capture": true,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      49.0,
+      51.7,
+      52.6,
+      53.5
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

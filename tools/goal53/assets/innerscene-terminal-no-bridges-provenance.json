@@ -1,0 +1,133 @@
+{
+  "source": "tools/goal53/assets/innerscene-airport-terminal.glb",
+  "source_sha256": "B30A9C4499AF68E317A79D390E5D3747AA76E318D2389E0076416B2530CE7D80",
+  "license": "CC0 1.0; source publisher states public domain and commercial use allowed",
+  "removed_objects": [
+    "Boarding bridge glass",
+    "Boarding bridges"
+  ],
+  "retained_objects_joined": 16,
+  "material_slots": [
+    "Window glass",
+    "Anodised aluminium",
+    "Dark grey profiled steel cladding",
+    "Dark interior",
+    "Interior core walls",
+    "Office floor and furniture",
+    "Hangar door panels",
+    "Architectural concrete",
+    "Flat roof membrane",
+    "Silver composite metal panels",
+    "Concrete paving slabs",
+    "White precast concrete panels",
+    "Curtain wall vision glass",
+    "Light grey painted steel",
+    "Dark grey painted steel",
+    "Dark bronze anodised aluminium",
+    "Stainless steel",
+    "White painted steel",
+    "Light grey profiled steel cladding",
+    "Translucent polycarbonate"
+  ],
+  "dimensions_m": [
+    128.0,
+    79.94,
+    25.1106
+  ],
+  "export": "Intermediate/goal53-static-fbx/innerscene-airport-terminal-no-bridges.fbx",
+  "export_sha256": "D4FD71285C1CD745763725B9E05B95092E6A8700D1E8A28CD8E50638F7B1EB9E",
+  "purpose": "Fit a coherent passenger hall to the synthetic terminal pad without implying gates at unsupported stands.",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_CC0AirportTerminalNoBridges",
+    "source_fbx_sha256": "D4FD71285C1CD745763725B9E05B95092E6A8700D1E8A28CD8E50638F7B1EB9E",
+    "imported_static_mesh": true,
+    "lod_count": 1,
+    "material_mapping": [
+      {
+        "slot": "Window_glass",
+        "material": "/Game/Goal53/Environment/Window_glass"
+      },
+      {
+        "slot": "Anodised_aluminium",
+        "material": "/Game/Goal53/Environment/Anodised_aluminium"
+      },
+      {
+        "slot": "Dark_grey_profiled_steel_cladding",
+        "material": "/Game/Goal53/Environment/Dark_grey_profiled_steel_cladding"
+      },
+      {
+        "slot": "Dark_interior",
+        "material": "/Game/Goal53/Environment/Dark_interior"
+      },
+      {
+        "slot": "Interior_core_walls",
+        "material": "/Game/Goal53/Environment/Interior_core_walls"
+      },
+      {
+        "slot": "Office_floor_and_furniture",
+        "material": "/Game/Goal53/Environment/Office_floor_and_furniture"
+      },
+      {
+        "slot": "Hangar_door_panels",
+        "material": "/Game/Goal53/Environment/Hangar_door_panels"
+      },
+      {
+        "slot": "Architectural_concrete",
+        "material": "/Game/Goal53/Environment/Architectural_concrete"
+      },
+      {
+        "slot": "Flat_roof_membrane",
+        "material": "/Game/Goal53/Environment/Flat_roof_membrane"
+      },
+      {
+        "slot": "Silver_composite_metal_panels",
+        "material": "/Game/Goal53/Environment/Silver_composite_metal_panels"
+      },
+      {
+        "slot": "Concrete_paving_slabs",
+        "material": "/Game/Goal53/Environment/Concrete_paving_slabs"
+      },
+      {
+        "slot": "White_precast_concrete_panels",
+        "material": "/Game/Goal53/Environment/White_precast_concrete_panels"
+      },
+      {
+        "slot": "Curtain_wall_vision_glass",
+        "material": "/Game/Goal53/Environment/Curtain_wall_vision_glass"
+      },
+      {
+        "slot": "Light_grey_painted_steel",
+        "material": "/Game/Goal53/Environment/Light_grey_painted_steel"
+      },
+      {
+        "slot": "Dark_grey_painted_steel",
+        "material": "/Game/Goal53/Environment/Dark_grey_painted_steel"
+      },
+      {
+        "slot": "Dark_bronze_anodised_aluminium",
+        "material": "/Game/Goal53/Environment/Dark_bronze_anodised_aluminium"
+      },
+      {
+        "slot": "Stainless_steel",
+        "material": "/Game/Goal53/Environment/Stainless_steel"
+      },
+      {
+        "slot": "White_painted_steel",
+        "material": "/Game/Goal53/Environment/White_painted_steel"
+      },
+      {
+        "slot": "Light_grey_profiled_steel_cladding",
+        "material": "/Game/Goal53/Environment/Light_grey_profiled_steel_cladding"
+      },
+      {
+        "slot": "Translucent_polycarbonate",
+        "material": "/Game/Goal53/Environment/Translucent_polycarbonate"
+      }
+    ],
+    "bounds_extent_cm": [
+      6400.0,
+      3996.9998779296875,
+      1255.529987992486
+    ]
+  }
+}

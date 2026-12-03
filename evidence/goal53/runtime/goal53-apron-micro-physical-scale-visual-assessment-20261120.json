@@ -1,0 +1,27 @@
+{
+  "iteration": "Apron micro maps restored to authored 2.083 m scale",
+  "package": "artifacts/goal53/apron-micro-physical-scale-20261120/Windows/RampLabViewer.exe",
+  "capture_index": "evidence/goal53/runtime/goal53-apron-micro-physical-scale-full-capture-index-20261120.json",
+  "visual_review": {
+    "apron_operation": "FAIL: fine repetitive texture remains visible; the 102.4 m albedo projection removes obvious slab-scale color repeats but does not eliminate the fine grid-like appearance",
+    "airport_overview": "FAIL: apron still dominates the view, terminal/FBO and hangars occupy too little of the composition, and equipment density remains sparse",
+    "production_gse": "FAIL: fixed Equipment Yard view still does not establish production-level vehicle appearance",
+    "overall_goal53": "FAIL; no threshold or fixed view changed"
+  },
+  "performance": {
+    "reference_views": 12,
+    "reference_fps_range": [50.7, 60.7],
+    "warmed_overview_fps_samples": [59.8, 60.0, 61.8, 62.7],
+    "fps_gate_passed": true,
+    "sampled_frames_over_500ms": 0
+  },
+  "preserved": {
+    "simulator_authority": true,
+    "airport_geometry": "unchanged",
+    "fixed_cameras_and_thresholds": "unchanged",
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true,
+    "human_asset_action_required": false,
+    "goal53_complete": false
+  }
+}

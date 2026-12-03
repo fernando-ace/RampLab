@@ -1,0 +1,333 @@
+{
+  "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "requested_resolution": "1920x1200",
+  "package": "unreal/RampLabViewer/Intermediate/goal53-original-fuel-service-truck-pbr-20261119/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-fuel-service-truck-pbr-20261119/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366557696,
+      "sha256": "F9302404625124C1E56F00E924C23941A41ED10130F86D68FE19E011141AC157"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-fuel-service-truck-pbr-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10674737,
+      "sha256": "B75B9D6E30C74CD19CA39B9A7F0E401A5BB00C1A79B7C8F2253490F76D231903"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-fuel-service-truck-pbr-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 227697856,
+      "sha256": "61E2D6022FB26E01435641F8F63A0240EE507D8FB47C6F1A6F8C62DCDDCCE0B0"
+    },
+    {
+      "path": "unreal/RampLabViewer/Intermediate/goal53-original-fuel-service-truck-pbr-20261119/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 212029,
+      "sha256": "AB9E1BA37E73F152F0C37BBEF1E6C186880A8FCA33E1477B56037450063A0B71"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "build_log": {
+    "path": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-package-20261119.log",
+    "sha256": "E162F65D2A4E7FE3573068EFF73DC6D67B72C162CDD376BC9732DDCAD25771B7"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 63.3,
+    "reference_fps_max": 78.2,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      68.9,
+      67.5,
+      67.9,
+      67.9
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-airport-overview.png",
+      "image_sha256": "DD75611A276AC29607CD2F238EEE856EADEF02AD1CBA53FFDAB7BDAAF7DBCBD7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-airport-overview.log",
+      "runtime_log_sha256": "C2DEE081C9A1FAC36026C41EAD1FCB1A276C7B20E70B20975D507FACB2831F87",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-apron-operation.png",
+      "image_sha256": "6E2D66EEDFE607D6CF3678E88B0AB8EAAF1E7D4EADBC65F80165D5D8B6475946",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-apron-operation.log",
+      "runtime_log_sha256": "54AFDEBB0AF768D5780CD0CD33065B5AD01D77C82A65BCCC67257277AE2BB9B3",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 1.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-active-aircraft-service.png",
+      "image_sha256": "1434BB1398E78E085262F2CDA606C26FE1F13186C3DA68A739422F819B539804",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-active-aircraft-service.log",
+      "runtime_log_sha256": "8FD77D5D1A17F5A7B584BED262727DE1712BF6315447B5C5DA4638929883D059",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.5,
+        77.1,
+        77.9,
+        78.1,
+        78.1,
+        78.0,
+        78.1,
+        78.2,
+        78.2
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-taxi-operation.png",
+      "image_sha256": "96EE0895023D75D7BE970D7C378A7AE9908186110A2ADB471C74B30BCCE4BF23",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-taxi-operation.log",
+      "runtime_log_sha256": "6C58EADACF477EF80B591816968822C58C7F4AE6210EBFB91DCB855C4BF8809F",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.1,
+        69.7,
+        70.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-runway-environment.png",
+      "image_sha256": "8ADE3515A8EB5D1031F7BB5ABC8AF3F5C890B0DE60F753024292A97995BAE1F1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-runway-environment.log",
+      "runtime_log_sha256": "9C57D66C364E52A06F0F1F5AA8B5D11BD46B080734B634F69C4C3502D1A91AFD",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.2,
+        64.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-low-angle-aircraft.png",
+      "image_sha256": "6617B2EED8AA430B063800870DEF1E969C44E384E635AE72B2331B83EB752498",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-low-angle-aircraft.log",
+      "runtime_log_sha256": "1DD77C00C4E45CA6B17D4C4579AC5498B3A2F7BDEE5E8E9F04DECB2F0693DBBE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-gse-focused.png",
+      "image_sha256": "3C601D95203DEE2852467DB63315F69B88F93C7033FB28DBD28B33B6C5984D83",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-gse-focused.log",
+      "runtime_log_sha256": "9C3DBFC327F9C4F6C265E38510619C4E039AC00CD1201318853FEE692200662D",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-gse-fuel-truck-active.png",
+      "image_sha256": "7F66B8CA554E7BBCCB8FFC3E39F2723A0BAC2ED3F8128233DF32CC4D2BEF2950",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "EF9F35D738AB203BA973F3088CC79D67581FBDB3F946B9A5A5370675B5465D5B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-gse-fuel-truck-follow-side.png",
+      "image_sha256": "896C7949C36A19E92E462C514810C651AB74584C404390D898169D4F64609BB1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "48388E111141B971FAC313EA09DF32E1C666FACAB07B4FA66139F939CCA5207B",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-cinematic-hero.png",
+      "image_sha256": "75FF4D91E579D08FB01DF8107CF94A0DC8D0DBDA66E2429CBA15BAD6BF256031",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-cinematic-hero.log",
+      "runtime_log_sha256": "C7B3CA8EDD1B77F22CF9B234424CE460686AD69B3E7F069851ED00C03A9D7E4C",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-debug-mode-proof.png",
+      "image_sha256": "20982D4E6D82979A0AC20ABC7496933425ED531CB506BDCE1DFAC87B7198054A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-debug-mode-proof.log",
+      "runtime_log_sha256": "C8147B03D34BD1E3F789F004833A78188BFB099276F459B2FE6B6E8D2FC605DE",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+      "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-presentation-mode-proof.png",
+      "image_sha256": "E91255CF66BF2BF8981ABA85D5B7ACCC828FBDB72E8E1C8713757AAB876CBDEF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-presentation-mode-proof.log",
+      "runtime_log_sha256": "47F0A256102F833D2FE3E71445C7B985C7F56AA1A0F8BD605922A1835E0ACFB0",
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.1,
+        63.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "source_commit": "48b75c58c2a52b242e315ee1719f4ed5245de065",
+    "image": "evidence/goal53/after/goal53-original-fuel-service-truck-pbr-final-20261119-warmed30-airport-overview.png",
+    "image_sha256": "9A1D207832CE6AE9DA38D2FB8B259DB83F33DC883B255141259DFE6A1E136FC7",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-original-fuel-service-truck-pbr-final-20261119-warmed30-airport-overview.log",
+    "runtime_log_sha256": "B9F0105D0FBC03273A8684D7AE84FEA818D5E810F713C2E89669F5F5B52A45FB",
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      68.9,
+      67.5,
+      67.9,
+      67.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

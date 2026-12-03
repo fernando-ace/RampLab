@@ -1,0 +1,20 @@
+{
+  "source": "https://grab3d.com/api/v1/models.json",
+  "source_docs": "https://grab3d.com/developers/",
+  "license": "CC0 1.0 per publisher for published models",
+  "queried_utc_date": "2026-11-09",
+  "catalog_model_count": 2422,
+  "search_terms": ["airport", "baggage", "ground support", "airfield", "hangar", "terminal", "tug", "tractor", "service truck"],
+  "airport_relevant_results": [
+    {"name": "Airport Terminal", "slug": "airport-terminal", "tier": "lightweight", "style": "stylized", "triangles": 11268, "kit": "Cozy Buildings Kit"},
+    {"name": "Aircraft Hangar", "slug": "hangar", "tier": "lightweight", "style": "stylized", "triangles": 19608, "kit": "Cozy Airport Kit"},
+    {"name": "Airplane Stairs", "slug": "airplane-stairs", "tier": "lightweight", "style": "stylized", "triangles": 18920, "kit": "Cozy Airport Kit"},
+    {"name": "Airport Seating", "slug": "airport-seating", "tier": "lightweight", "style": "stylized", "triangles": 14740, "kit": "Cozy Airport Kit"},
+    {"name": "Baggage Carousel", "slug": "baggage-carousel", "tier": "lightweight", "style": "stylized", "triangles": 17328, "kit": "Cozy Airport Kit"},
+    {"name": "Security Scanner", "slug": "security-scanner", "tier": "lightweight", "style": "stylized", "triangles": 11800, "kit": "Cozy Airport Kit"},
+    {"name": "Walk-Through Metal Detector", "slug": "metal-detector", "tier": "lightweight", "style": "stylized", "triangles": 6652, "kit": "Cozy Airport Kit"},
+    {"name": "Windsock", "slug": "windsock", "tier": "lightweight", "style": "stylized", "triangles": 9092, "kit": "Cozy Airport Kit"}
+  ],
+  "gse_finding": "No airport-specific baggage tractor, linked baggage cart train, pushback tug, or airside service vehicle appeared in catalog results for the searched terms. Generic tractor/tractor-trailer and tugboat results are unrelated classes; other airport results are explicitly stylized and do not provide the required realistic active GSE fleet.",
+  "result": "No suitable production-quality GSE replacement found"
+}
