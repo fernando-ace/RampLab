@@ -1,0 +1,43 @@
+{
+  "goal": "53",
+  "date": "2026-12-06",
+  "status": "iteration_not_acceptance_evidence",
+  "scenario": "scenarios/turnaround_disrupted.yaml",
+  "packaged_executable": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "launch_flags": [
+    "-RampLabDemoAirport",
+    "-RampLabScenarioFile=<turnaround_disrupted.yaml>",
+    "-RampLabPlaybackSpeed=10",
+    "-RampLabCameraPreset=Airport Overview",
+    "-RampLabScreenshotDelaySeconds=45"
+  ],
+  "resolution": "1920x1200",
+  "simulation_seconds_at_capture": 465,
+  "runtime_event_proof": [
+    "TurnaroundVehicleUnavailable AX101 baggage_1 at 130 s",
+    "TurnaroundTaskReassigned AX101 baggage_unload to BaggageCart-Backup at 130 s",
+    "BaggageUnload started at 151 s",
+    "TurnaroundDisruptionDetected baggage_load at 200 s"
+  ],
+  "performance_sample_fps": [
+    59.8,
+    85.7,
+    92.9,
+    96.7,
+    101.1
+  ],
+  "frames_over_500ms": 0,
+  "visual_review": {
+    "result": "FAIL",
+    "findings": [
+      "Override scenario has no RampLab Demo Airport airport.design; startup builds a six-road, one-gate local topology.",
+      "Screenshot is a dark sparse top-down view; operational vehicles are tiny and airport context is absent.",
+      "This is packaged-runtime diagnostic evidence only and cannot meet visual acceptance."
+    ]
+  },
+  "sha256": {
+    "RampLabViewer.exe": "551d821139e7973b15cd505f3d8caac68b78c455b734d8051de97885e2a22bec",
+    "recovery-override-packaged.png": "2d4b5f0f364c2dd4bd229c4cba6a33fbcfa268b40c93c4d5b6cdc774ae9e890d",
+    "recovery-override-packaged.log": "0ee1e8fe4496d2c508676113d71bf158b8b391236696d6619f104e0ff4af255f"
+  }
+}

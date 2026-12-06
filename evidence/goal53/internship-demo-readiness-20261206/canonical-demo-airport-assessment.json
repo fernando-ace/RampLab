@@ -1,0 +1,36 @@
+{
+  "goal": 53,
+  "date": "2026-12-06",
+  "status": "iteration_not_acceptance_evidence",
+  "scenario": "scenarios/ramplab_demo_airport.yaml",
+  "executable": "artifacts/goal53-baggage-train-detail-20261129/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "resolution": "1920x1200",
+  "simulation_seconds_at_capture": 466,
+  "entities": {
+    "vehicles": 2,
+    "aircraft": 5
+  },
+  "environment_log": "Demo Airport environment built from simulator design: regions=4 stands=5 support=4 runway=1; trees=2010; parking_cars=54; runway_edge_lights=92; taxiway_edge_lights=134",
+  "fps_samples": [
+    55.1,
+    58.7,
+    59.2,
+    60.0,
+    60.3
+  ],
+  "frames_over_500ms": 0,
+  "visual_review": {
+    "result": "FAIL",
+    "findings": [
+      "Airport layout and markings are legible, but the overview is still mostly large empty green and gray fields.",
+      "The terminal is a simple low-detail block; GSE and aircraft are too small at overview scale to read as operational activity.",
+      "Existing overview does not establish realistic environment, apron density, high-quality hero equipment or CEO-ready composition.",
+      "This single shot is not a substitute for the unchanged 12-view Goal 53 performance suite."
+    ]
+  },
+  "sha256": {
+    "canonical-demo-airport-overview.png": "a5a9c4f6b0f449dd0e93e4da36450ee539516aeab6da7d9a1a83ae555f4ae130",
+    "RampLabViewer.exe": "551d821139e7973b15cd505f3d8caac68b78c455b734d8051de97885e2a22bec",
+    "canonical-demo-airport-overview.log": "e453e5b14abfe87d36f72656a85de2bb4b93ea0c65db4b47c5fb890da757312e"
+  }
+}
