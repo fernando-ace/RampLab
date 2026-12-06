@@ -1,6 +1,21 @@
 # RampLab Airside Sim
 
-RampLab is a portable C++23 discrete-event simulation engine for airport ramp operations. The engine is authoritative, deterministic, headless, and presentation-independent. The optional Unreal Engine viewer consumes the same snapshots and events to visualize the simulation without moving domain decisions into Actors.
+RampLab is a C++23 airport ground-operations simulator with an Unreal Engine presentation layer. Its discrete-event engine owns operational state, deterministic routing, resource contention, turnaround workflows, and disruption recovery. The viewer reads simulator snapshots and events; it does not make operational decisions or author vehicle movement.
+
+> **Internship demonstration in progress.** The synthetic Demo Airport package currently passes the warmed 12-view performance gate at 1920×1200 (53.8–63.2 FPS), but the airport visuals and cold-launch reliability still need work. The screenshots and results in [Goal 53 evidence](docs/goal53-asset-first-production-visuals.md) are engineering evidence, not a claim that the presentation is finished or production validated. The Demo Airport is fictional. KAUO remains `DATA_BLOCKED`.
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+  YAML[Validated scenario] --> Core[Deterministic C++23 simulation]
+  Core --> Snap[Snapshots and event records]
+  Snap --> CLI[CLI and experiment runners]
+  Snap --> UE[Unreal presentation adapter]
+  UE --> Runtime[Packaged synthetic airport viewer]
+```
+
+The simulator remains usable headlessly. Unreal renders its state, while scenario loading, simulation authority, and rendering remain separate boundaries.
 
 ## Capabilities
 
@@ -19,7 +34,7 @@ RampLab is a portable C++23 discrete-event simulation engine for airport ramp op
 - Turnaround, delay, waiting-time, and fleet-utilization metrics.
 - Parallel deterministic parameter sweeps with reproducible CSV/JSON experiment results.
 - Separate fixed-step ground-vehicle autonomy simulation with deterministic GNSS, IMU, odometry, LiDAR, A* route following, collision checking, and sensor-noise experiments.
-- Optional Unreal 5.8/Cesium digital twin anchored at Auburn University Regional Airport, with entity inspection and actual scenario comparison.
+- Optional Unreal 5.8 airport viewer for the fictional Demo Airport and entity inspection. KAUO alignment is evidence-constrained and remains `DATA_BLOCKED`; do not treat synthetic geometry as authoritative airport data.
 - Optional Unreal autonomy mode with the closed-loop tug, A* route, obstacles, GNSS estimate, and LiDAR overlays.
 - Optional native Windows ROS 2 bridge and separately running external controller for the tug autonomy simulation.
 - Optional local operator dashboard for loading, comparing, and replaying exported runs and reviewing available operational metrics.
@@ -131,7 +146,7 @@ powershell -ExecutionPolicy Bypass -File .\unreal\RampLabViewer\Scripts\InstallC
 & 'C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe' "$PWD\unreal\RampLabViewer\RampLabViewer.uproject"
 ```
 
-For streamed Auburn geographic context, copy `unreal/RampLabViewer/.env.example` to the ignored `.env.local` and add an ion token authorized for terrain asset 1 and imagery asset 2. The viewer is anchored to KAUO on a Cesium WGS84 globe while the authoritative simulation remains in local meters. See [Unreal integration](docs/unreal-integration.md), [Unreal development](docs/unreal-development.md), and [visual assets/data sources](docs/assets.md).
+CesiumForUnreal is restored by the project script for local development. Streaming Cesium ion terrain or imagery requires a user-provided token and is optional; this project does not require a token for the synthetic Demo Airport. The synthetic scenario uses local meters and must not be presented as validated KAUO geometry. See [Unreal integration](docs/unreal-integration.md), [Unreal development](docs/unreal-development.md), and [visual assets/data sources](docs/assets.md).
 
 The viewer starts with `scenarios/baseline.yaml` and its configured seed. Its compact Slate operator panel provides Play/Pause, Reset, 1x/5x/10x/20x playback, baseline/high-capacity selection, entity inspection, four camera presets, engine-derived comparison metrics, and structured events. See [Unreal development](docs/unreal-development.md) for the exact validated workflow, camera controls, demo mode, and diagnostic launch flags.
 
