@@ -663,6 +663,11 @@ const airside::SimulationSnapshot* URampLabSimulationSubsystem::GetSnapshot() co
     return Snapshot.IsSet() ? &Snapshot.GetValue() : nullptr;
 }
 
+FVector URampLabSimulationSubsystem::GetPresentationOffsetCm() const noexcept
+{
+    return FVector(PresentationOffsetMeters.X * 100.0, -PresentationOffsetMeters.Y * 100.0, 0.0);
+}
+
 const airside::autonomy::AutonomySnapshot* URampLabSimulationSubsystem::GetAutonomySnapshot() const noexcept
 {
     return AutonomySnapshot.IsSet() ? &AutonomySnapshot.GetValue() : nullptr;
@@ -712,6 +717,33 @@ bool URampLabSimulationSubsystem::LoadSelectedScenario()
             auto Fleet=airside::autonomy::load_fleet_scenario(std::filesystem::path{*Path});ScenarioName=UTF8_TO_TCHAR(Fleet.name.c_str());Seed=Fleet.default_seed;auto Airport=Fleet.vehicle_scenario.airport;Simulation=MakeUnique<airside::Simulation>(std::move(Airport),Seed);ReconcileSnapshot();FleetSimulation=MakeUnique<airside::autonomy::FleetSimulation>(std::move(Fleet),Seed);FleetSnapshots=FleetSimulation->snapshots();FleetMetricsSnapshot=FleetSimulation->result();FleetEventCount=0;FleetDispatchEventCount=0;RecentEvents.Reset();RecentEventIsRecoveryLifecycle.Reset();PlaybackSeconds=0.0;bPlaying=true;bCompletionReported=false;FinalResultText.Reset();StatusText=FString::Printf(TEXT("Loaded %llu-vehicle deterministic fleet seed %llu"),static_cast<unsigned long long>(FleetSnapshots.size()),Seed);UE_LOG(LogRampLab,Display,TEXT("%s"),*StatusText);return true;
         }
         auto Scenario = airside::load_scenario(std::filesystem::path{*Path});
+        PresentationAirportDesign.Reset();
+        PresentationOffsetMeters = FVector2D::ZeroVector;
+        if (!ScenarioFileOverride.IsEmpty() && FParse::Param(FCommandLine::Get(), TEXT("RampLabDemoAirport"))) {
+            const FString PresentationPath = FindScenarioPath(TEXT("ramplab_demo_airport.yaml"));
+            if (!PresentationPath.IsEmpty()) {
+                auto PresentationScenario = airside::load_scenario(std::filesystem::path{*PresentationPath});
+                if (PresentationScenario.airport_design.has_value()
+                    && PresentationScenario.airport_design->name == "RampLab Demo Airport"
+                    && !Scenario.gates.empty() && !PresentationScenario.airport_design->stands.empty()) {
+                    const auto& OperationalGate = Scenario.gates.front();
+                    const auto& PresentationStand = PresentationScenario.airport_design->stands.front();
+                    const auto OperationalPosition = Scenario.graph.node(OperationalGate.node).position;
+                    const auto PresentationPosition = PresentationScenario.graph.node(PresentationStand.node).position;
+                    PresentationAirportDesign = *PresentationScenario.airport_design;
+                    PresentationOffsetMeters = FVector2D(
+                        PresentationPosition.x_m - OperationalPosition.x_m,
+                        PresentationPosition.y_m - OperationalPosition.y_m);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Presentation-only synthetic airport design loaded separately: scenario=%s gate_alignment_offset_m=(%.1f,%.1f); simulation authority and scenario graph unchanged"),
+                        *PresentationPath, PresentationOffsetMeters.X, PresentationOffsetMeters.Y);
+                } else {
+                    UE_LOG(LogRampLab, Warning, TEXT("Demo Airport presentation design was not applied: canonical design or operational gate is missing"));
+                }
+            } else {
+                UE_LOG(LogRampLab, Warning, TEXT("Demo Airport presentation design was not applied: ramplab_demo_airport.yaml not found"));
+            }
+        }
         ScenarioName = UTF8_TO_TCHAR(Scenario.name.c_str());
         Seed = airside::resolve_seed(Scenario, std::nullopt);
         RecentEvents.Reset();RecentEventIsRecoveryLifecycle.Reset();
@@ -853,6 +885,11 @@ bool URampLabSimulationSubsystem::IsRoadOnSelectedRoute(uint32 RoadId) const
 void URampLabSimulationSubsystem::ReconcileSnapshot()
 {
     if (Simulation != nullptr) Snapshot = Simulation->snapshot();
+    // The renderer consumes the static synthetic airport design as presentation
+    // metadata only. Dynamic positions, routes, events, and authority remain
+    // copied unchanged from the active C++ Simulation snapshot.
+    if (Snapshot.IsSet() && PresentationAirportDesign.IsSet())
+        Snapshot->airport_design = PresentationAirportDesign.GetValue();
 }
 
 void URampLabSimulationSubsystem::RunControlCheck(float DeltaTime)

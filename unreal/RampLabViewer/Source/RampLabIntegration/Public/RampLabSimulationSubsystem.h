@@ -45,6 +45,7 @@ public:
     [[nodiscard]] bool IsCaptureAccelerationActive() const noexcept { return CaptureMultiplier > 1.0; }
     [[nodiscard]] airside::SimTime GetPlaybackTime() const noexcept;
     [[nodiscard]] const airside::SimulationSnapshot* GetSnapshot() const noexcept;
+    [[nodiscard]] FVector GetPresentationOffsetCm() const noexcept;
     [[nodiscard]] const airside::autonomy::AutonomySnapshot* GetAutonomySnapshot() const noexcept;
     [[nodiscard]] const airside::autonomy::AutonomyScenario* GetAutonomyScenario() const noexcept;
     [[nodiscard]] bool IsAutonomyMode() const noexcept { return AutonomySimulation != nullptr || FleetSimulation != nullptr; }
@@ -82,6 +83,8 @@ private:
     TUniquePtr<airside::autonomy::ReferenceController> AutonomyController;
     TOptional<airside::autonomy::AutonomySnapshot> AutonomySnapshot;
     TOptional<airside::SimulationSnapshot> Snapshot;
+    TOptional<airside::AirportDesign> PresentationAirportDesign;
+    FVector2D PresentationOffsetMeters{FVector2D::ZeroVector};
     TArray<FString> RecentEvents;
     TArray<bool> RecentEventIsRecoveryLifecycle;
     TSharedPtr<SWidget> ControlPanel;

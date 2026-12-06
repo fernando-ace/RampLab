@@ -1529,8 +1529,10 @@ void ARampLabWorldActor::MaybeCapture()
 FVector ARampLabWorldActor::ToWorld(airside::Vec2 Meters, float HeightCm) const
 {
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
-    if (IsDemoAirport(Subsystem))
-        return FVector(Meters.x_m * 100.0, -Meters.y_m * 100.0, HeightCm);
+    if (IsDemoAirport(Subsystem)) {
+        const FVector PresentationOffset = Subsystem == nullptr ? FVector::ZeroVector : Subsystem->GetPresentationOffsetCm();
+        return FVector(Meters.x_m * 100.0, -Meters.y_m * 100.0, HeightCm) + PresentationOffset;
+    }
     return Placement.ToUnreal(Meters, HeightCm);
 }
 
@@ -1841,6 +1843,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else {
         CameraFocus = FVector(15000.0f, 0.0f, 0.0f); CameraDistance = 82000.0f; CameraYaw = -38.0f; CameraPitch = -54.0f;
     }
+    // Fixed airport compositions target the static presentation design. ToWorld
+    // also offsets simulator entities when the operational scenario uses a local
+    // graph, so remove that offset from these fixed camera anchors. Follow views
+    // retain the offset and track the actual simulator snapshot positions.
+    if (Subsystem != nullptr && Preset != TEXT("Follow Aircraft") && Preset != TEXT("Follow Vehicle"))
+        CameraFocus -= Subsystem->GetPresentationOffsetCm();
     if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail"))
         CameraComponent->SetFieldOfView(48.0f);
     if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
