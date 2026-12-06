@@ -12,6 +12,9 @@ GAME_REQUEST = Path(os.environ.get("RAMPLAB_CAPTURE_EXECUTABLE", ""))
 # that owns the viewport and stops it from appending to evidence logs afterward.
 GAME_BINARY = GAME_REQUEST.parent / GAME_REQUEST.stem / "Binaries" / "Win64" / GAME_REQUEST.name
 GAME = GAME_BINARY if GAME_BINARY.is_file() else GAME_REQUEST
+SCENARIO_OVERRIDE = os.environ.get("RAMPLAB_CAPTURE_SCENARIO_FILE", "").strip()
+if SCENARIO_OVERRIDE and not Path(SCENARIO_OVERRIDE).is_file():
+    raise FileNotFoundError(f"RAMPLAB_CAPTURE_SCENARIO_FILE does not exist: {SCENARIO_OVERRIDE}")
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
 CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
 FOLLOW_VEHICLE_ID = os.environ.get("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID", "").strip()
@@ -71,10 +74,12 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
     if not reuse_existing:
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
         cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
+        scenario_arg=f' -RampLabScenarioFile="{Path(SCENARIO_OVERRIDE).resolve()}" ' if SCENARIO_OVERRIDE else ""
         follow_arg=f' -RampLabFollowVehicleId={FOLLOW_VEHICLE_ID}' if FOLLOW_VEHICLE_ID else ""
         follow_distance_arg=(f' -RampLabFollowVehicleDistanceCm={FOLLOW_VEHICLE_DISTANCE_CM}'
                              if FOLLOW_VEHICLE_DISTANCE_CM else "")
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
+             f'{scenario_arg}'
              f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
              f'-RampLabCameraPreset="{camera}" -RampLabScreenshotDelaySeconds={delay} '
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
@@ -140,6 +145,7 @@ def main()->None:
         document={"source_commit":source_commit,
             "runtime":"packaged Win64 Development game",
             "requested_resolution":"1920x1200",
+            "scenario_override":str(Path(SCENARIO_OVERRIDE).resolve()) if SCENARIO_OVERRIDE else None,
             "packaged_executable":str(GAME.resolve().relative_to(ROOT)).replace('\\','/'),
             "views":[by_id[key] for key in ordered_ids if key in by_id]}
         manifest.write_text(json.dumps(document,indent=2)+'\n',encoding='utf-8')

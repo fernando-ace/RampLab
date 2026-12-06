@@ -11,12 +11,26 @@
   "seed50_replay_equal": true,
   "recovery_scenario": "turnaround_disrupted.yaml",
   "viewer_presentation_adapter": "canonical synthetic airport design attached as display metadata; operational graph, routes, events, and C++ authority unchanged",
-  "recovery_events": ["BaggageCart-1 outage at sim 130s", "BaggageCart-Backup reassigned", "Baggage load duration changed to 480s at sim 200s"],
-  "isolated_overview_fps": [47.7, 39.8, 39.3, 38.6, 38.1],
-  "isolated_gate_a1_fps": [33.6, 36.4, 35.1],
+  "recovery_events": [
+    "BaggageCart-1 outage at sim 130s",
+    "BaggageCart-Backup reassigned",
+    "Baggage load duration changed to 480s at sim 200s"
+  ],
+  "isolated_overview_fps": [
+    47.7,
+    39.8,
+    39.3,
+    38.6,
+    38.1
+  ],
+  "isolated_gate_a1_fps": [
+    33.6,
+    36.4,
+    35.1
+  ],
   "frames_over_500ms": 0,
   "original_fps_floor": 45,
-  "performance_gate": "FAIL: isolated samples below 45 FPS",
+  "performance_gate": "FAIL overall: seven fresh-launch fixed views recorded sub-45 FPS; repeat warmed recovery views pass",
   "visual_gate": "FAIL: sparse pavement and undersized/stylized aircraft/GSE; captures are diagnostic only",
   "full_12_view_suite": "NOT RUN on this package",
   "video": "NOT CREATED",
@@ -24,5 +38,18 @@
   "readme": "NOT UPDATED",
   "cesium_dependency": "package succeeds in current local setup; reproducible dependency provenance still to be confirmed",
   "kauo": "DATA_BLOCKED",
-  "spend_usd": 0
+  "spend_usd": 0,
+  "warmed_recovery_overview_fps": [
+    56.8,
+    59.4,
+    59.4,
+    56.8
+  ],
+  "warmed_recovery_gate_a1_fps": [
+    52.5,
+    55.0,
+    53.3,
+    52.7
+  ],
+  "warmed_recovery_views": "PASS for these two repeated views only"
 }

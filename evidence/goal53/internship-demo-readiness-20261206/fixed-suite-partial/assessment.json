@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-06",
+  "package_executable_sha256": "E9DB122C0287FCF3B0E39E2F27BCE4D0470D9ABD9CD2F3C6FF673FADF5907B48",
+  "suite": "original 12-view Goal 53 capture set",
+  "suite_result": "INCOMPLETE: seven views captured; eighth launch timed out before screenshot; five views not attempted",
+  "resolution": "1920x1200",
+  "fixed_view_fps_samples": {
+    "airport_overview": [32.4],
+    "apron_operation": [30.7],
+    "active_aircraft_service": [29.9, 32.8, 33.1, 33.7, 33.9, 34.0, 34.5, 33.9, 33.4, 33.8, 33.8, 33.9, 33.5, 33.6],
+    "taxi_operation": [21.7, 28.4, 33.8],
+    "runway_environment": [28.3],
+    "low_angle_aircraft": [27.3],
+    "gse_focused": [22.6]
+  },
+  "fixed_view_fps_min": 21.7,
+  "fixed_view_fps_max": 34.5,
+  "fixed_view_threshold": 45,
+  "fixed_view_fps_gate": "FAIL",
+  "frames_over_500ms": 0,
+  "warmed_recovery_overview_fps": [56.8, 59.4, 59.4, 56.8],
+  "warmed_recovery_gate_a1_fps": [52.5, 55.0, 53.3, 52.7],
+  "warmed_selected_recovery_views": "PASS for these samples only; does not replace the 12-view gate",
+  "visual_gate": "FAIL: broad empty apron and turf, stylized equipment, taxi aircraft appears insufficiently grounded and operational focal points remain sparse",
+  "simulator_recovery_events": "C++ scenario logged BaggageCart-1 outage, BaggageCart-Backup reassignment, and changed baggage-load duration",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
