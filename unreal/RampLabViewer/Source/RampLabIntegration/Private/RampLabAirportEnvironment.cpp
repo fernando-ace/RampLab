@@ -338,7 +338,7 @@ void ARampLabAirportEnvironment::BeginPlay()
     BuildOperationalContext();
 
     FString ScreenshotPath;
-    FString ScreenshotCameraPreset = TEXT("KAUO Overview");
+    FString ScreenshotCameraPreset;
     double ScreenshotDelaySeconds = 35.0;
     double ScreenshotSettleSeconds = 2.0;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), ScreenshotCameraPreset);
@@ -361,7 +361,7 @@ void ARampLabAirportEnvironment::BeginPlay()
             if (auto* World = GEngine == nullptr ? nullptr : GEngine->GetCurrentPlayWorld()) {
                 if (auto* GameInstance = World->GetGameInstance()) {
                     if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
-                        Subsystem->SetCameraPreset(ScreenshotCameraPreset);
+                        if (!ScreenshotCameraPreset.IsEmpty()) Subsystem->SetCameraPreset(ScreenshotCameraPreset);
                     }
                 }
                 FTimerHandle CaptureTimer;

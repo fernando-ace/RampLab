@@ -338,6 +338,16 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("high_capacity"), ESearchCase::IgnoreCase)) {
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
+        } else if (Subsystem->GetScenarioName().Equals(TEXT("turnaround_disrupted"), ESearchCase::IgnoreCase)) {
+            if (Time >= 420) { DesiredStage = 4; DesiredPreset = TEXT("Follow Aircraft"); }
+            else if (Time >= 210) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
+            else if (Time >= 125) { DesiredStage = 2; DesiredPreset = TEXT("Follow Vehicle"); }
+            else if (Time >= 55) { DesiredStage = 1; DesiredPreset = TEXT("Gate A1"); }
+            else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
+        } else if (Subsystem->GetScenarioName().Equals(TEXT("ramplab_demo_airport"), ESearchCase::IgnoreCase)) {
+            if (Time >= 800) { DesiredStage = 2; DesiredPreset = TEXT("Follow Aircraft"); }
+            else if (Time >= 350) { DesiredStage = 1; DesiredPreset = TEXT("Gate A4"); }
+            else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
         } else {
             DesiredStage = 6;
             DesiredPreset = TEXT("Service Roads");
@@ -346,6 +356,8 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DemoCameraStage = DesiredStage;
             Subsystem->SetCameraPreset(DesiredPreset);
             ApplyCameraPreset(DesiredPreset);
+            UE_LOG(LogRampLab, Display, TEXT("Internship demo camera stage=%d preset=%s simulation_seconds=%lld"),
+                DesiredStage, *DesiredPreset, Time);
         }
     }
     MaybeCapture();
@@ -1816,6 +1828,8 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 82000.0f; CameraYaw = -90.0f; CameraPitch = -40.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {
         CameraFocus = ToWorld({-200.0, 270.0}, 0.0f); CameraDistance = 26000.0f; CameraYaw = -30.0f; CameraPitch = -42.0f;
+    } else if (bDemoAirport && Preset == TEXT("Gate A4")) {
+        CameraFocus = ToWorld({200.0, 270.0}, 0.0f); CameraDistance = 26000.0f; CameraYaw = -30.0f; CameraPitch = -42.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {

@@ -150,6 +150,10 @@ CesiumForUnreal is restored by the project script for local development. Streami
 
 The viewer starts with `scenarios/baseline.yaml` and its configured seed. Its compact Slate operator panel provides Play/Pause, Reset, 1x/5x/10x/20x playback, baseline/high-capacity selection, entity inspection, four camera presets, engine-derived comparison metrics, and structured events. See [Unreal development](docs/unreal-development.md) for the exact validated workflow, camera controls, demo mode, and diagnostic launch flags.
 
+### Internship demonstration workflow
+
+The current demo is an engineering preview, not an employer-ready visual presentation. Its actual packaged-runtime montage is a two-scenario edit: deterministic taxi arrival followed by a separate baggage-cart disruption/reassignment run. The camera director is presentation-only; C++ snapshots remain authoritative. The edit does not show a complete turnaround or departure, and direct visual review still fails the Goal 53 airport quality gate. Use the [live-demo runbook](docs/goal53-internship-demo-runbook.md) to launch both scenarios and check event logs. The [packaged-runtime draft video](evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v1.mp4) is labeled draft for that reason. Goal 53's [acceptance report](docs/goal53-asset-first-production-visuals.md) records the unchanged visual, performance, safety, and KAUO boundaries.
+
 ## Parallel experiments
 
 `airside_experiment` expands external YAML definitions into stable parameter cases and explicit seeds, then executes independent copies of the same `Simulation` engine through a bounded worker pool. The YAML loader is separate from the reusable execution library, and no experiment target depends on Unreal.
