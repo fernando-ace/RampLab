@@ -1,6 +1,42 @@
 # RampLab Goal 53 — Asset-First Production Visuals
 
-**Current status: INCOMPLETE — Goal 53 remains active; no human asset action is currently required.** The latest packaged build adds a side-on Baggage Train Detail view only. Its single live-state capture is 1920×1200 at 47.3 FPS with no >500 ms frame; it makes the staged equipment easier to inspect but still shows stylized GSE and sparse airport dressing. It does not replace or pass the original 12-view suite. The previous LOD1 full-suite candidate failed fixed and warmed FPS gates and was reverted; the forced-LOD2 comparison package passed its performance gates for that run. Goal 53’s airport composition, production aircraft/GSE, and three-view portfolio gates remain failed. CesiumForUnreal is available, KAUO remains `DATA_BLOCKED`, spend is $0, and Release CTest 232/232 is carried forward.
+**Current status: INCOMPLETE — internship demonstration readiness is the active objective.** No human asset action is currently required. Goal 53 has been merged into `main`, but the demo readiness gates below remain open. The latest packaged suite remains the 2026-11-29 12-view run; its FPS gates passed for that package, while the 2026-12-02 supplemental close-up passed only as a single view. Actual image review confirms that the broad airport is sparse and the equipment remains stylized. Neither capture is a CEO-ready visual demonstration.
+
+## Updated objective — internship demonstration readiness — 2026-12-06
+
+Create the most compelling, realistic and reliable RampLab demonstration possible for a prospective Autonoma.ai internship discussion, using the existing synthetic Demo Airport and project. Present RampLab as a deterministic simulation-engine project with an Unreal visualization adapter. Build a concise live demonstration and a polished 60–90 second video that show normal airport activity, a real simulator-driven operational disruption, and an intelligent recovery. A successful demonstration must be credible to a simulation-technology CEO evaluating an engineering intern. No spending, purchases, paid services, subscriptions or financial commitments are authorized.
+
+This continuation prioritizes improvements with high presentation value while preserving existing Goal 52/53 visual and runtime thresholds, safety checks, deterministic C++23 simulator authority, and the boundary between synthetic scenery and evidence-constrained KAUO. A polished presentation may use synthetic Demo Airport capabilities; it must not describe them as validated production operations or authoritative KAUO data. Unreal may display simulator snapshots and events, but it may not invent decisions, operational state transitions or movement authority.
+
+### Internship demonstration acceptance criteria
+
+| Gate | Required evidence | Current disposition |
+|---|---|---|
+| Airport presentation | Actual packaged-runtime views form a coherent, realistic airport with credible aircraft, apron, buildings, environment, lighting and composition; compare overview, active stand and close equipment views. | **FAIL** — the latest overview is dominated by empty flat apron/grass; equipment remains stylized. See `evidence/goal53/after/goal53-current-full-suite-20261129-airport-overview.png` and `...-gse-focused.png`. |
+| Aircraft turnaround | Packaged runtime shows taxiing, arrival/stand activity, baggage service and departure as state derived from the deterministic C++23 engine. | **PARTIAL / REVALIDATE** — the engine and viewer integration exist, but the current video-ready sequence and all stages have not been demonstrated together. |
+| Disruption and recovery | Reproducible simulator scenario injects an operational disruption, records the triggering event, explains the recovery/replan, and shows the resulting movement/state in the packaged presentation. Include simulator logs or event export. | **NOT DEMONSTRATED** — simulator metrics expose disruption-triggered replans, but no current packaged-demo evidence ties an injected disruption, recovery decision and visual result together. |
+| Camera, lighting and motion | Deliberate cinematic camera sequence, believable lighting and environmental dressing, smooth readable motion; inspect actual packaged footage/captures. | **FAIL** — current overview/yard captures do not meet the presentation bar. |
+| Runtime performance | Current packaged run measures all unchanged Goal 53 reference views and the chosen demo sequence against the existing FPS and frame-time thresholds. | **PASS CARRIED, REVALIDATE** — the 2026-11-29 package measured fixed views at 48.2–58.9 FPS, warmed Overview at 53.7–57.7 FPS, and zero sampled frames over 500 ms; capture the final demo build again. |
+| Demonstration delivery | Reliable short live-demo runbook with startup, scenario, camera/event cues, expected output and recovery path; compelling 60–90 second video captured from actual packaged runtime. | **NOT STARTED / NOT VERIFIED**. |
+| README and technical framing | Polished GitHub README includes a clear architecture diagram, verified accomplishments, real packaged screenshots, build/run/demo instructions, and explicit synthetic/production/KAUO boundaries. | **PARTIAL** — architecture/capability documentation exists; presentation, verified packaged images and concise demo workflow need improvement. |
+| Integrity and zero spend | Existing safety tests and validation pass; C++ remains authoritative; KAUO remains `DATA_BLOCKED`; no unapproved data claims or costs. | **PRESERVED / VERIFY EACH MILESTONE**. |
+
+Goal 53 is complete only when each gate has direct, reviewable evidence from the packaged runtime and the final demo has been critically reviewed for visual quality, simulator credibility, clarity and reliability. Automated tests, offline renders, editor-only screenshots, or camera framing alone cannot pass the visual or demonstration gates. Keep the goal active and document the smallest remaining limitation if any gate remains open.
+
+### Failed approaches to avoid repeating
+
+- Broad asset-catalog searches and repeated asset provenance work: a larger catalog did not fix the empty airport composition or stylized GSE. Reuse the assets already in the project and focus effort on the actual packaged presentation.
+- Camera-only changes: the side-on baggage close-up improved legibility but exposed low-detail equipment and floating/poorly grounded cargo; it does not fix airport-wide visuals or create an operational story.
+- Automatic LOD selection and forced-LOD performance tradeoffs: automatic selection failed fixed and warmed FPS gates without materially improving the yard. Keep the known passing LOD policy unless a new packaged A/B proves both visual and performance value.
+- Unverified procedural placements: a cargo hall was clipped in the first packaged overview. Judge all scenery changes in unchanged baseline cameras and the actual package.
+- Lowering resolution or substituting offline renders: neither is acceptable evidence for the unchanged runtime thresholds or visual bar.
+
+### Current evidence baseline
+
+- `evidence/goal53/runtime/goal53-current-full-suite-20261129-assessment.json`: 12-view packaged suite, current historical FPS pass, visual gate still failed.
+- `evidence/goal53/runtime/goal53-baggage-train-detail-assessment-20261202.json`: supplemental side view only, 47.3 FPS; visual review explicitly fails production quality.
+- `evidence/goal53/after/goal53-baggage-train-detail-20261202-baggage-train-detail.png`: actual packaged close-up; shows simplified GSE and a detached-looking cargo/stand detail.
+- `docs/goal52-production-quality-airport-visuals.md` and this file retain earlier experiments and their outcomes. Treat the chronological notes below as evidence; the updated gates above govern this continuation.
 
 ### Continuation — rejected automatic LOD experiment — 2026-11-29
 
