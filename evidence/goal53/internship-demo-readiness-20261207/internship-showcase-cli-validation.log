@@ -1,0 +1,44 @@
+
+=== Simulation Complete ===
+
+Scenario: internship_showcase
+Seed: 42
+Simulated duration: 00:46:09
+
+Aircraft
+AX101
+  Turnaround: 41.4 min
+  Departure delay: 14.5 min
+  Service waiting: 24.3 min
+
+Fleet
+Fuel truck utilization: 4.8%
+Baggage cart utilization: 18.9%
+
+Summary
+Average turnaround: 41.4 min
+Delayed aircraft: 1 / 1
+
+Turnaround Operations
+Completed: 1 / 1  Delayed: 1  Failed/timeouts: 0
+Mean departure delay: 14.5 min  On-time rate: 0.0%
+Task wait total/max: 1458/518 sec  Replans: 1  Reassignments: 1  Unresolved service requests: 0
+Fleet safety: collisions=0 minimum_separation_m=62.6 reservations=0 contentions=0 outstanding_reservations=0 service_requests=6/6/0 unfinished_requests=0
+Deterministic event digest: 18401281035378262820
+Resource utilization Fueling: 1.1%
+Resource utilization BaggageUnload: 0.4%
+Resource utilization Deboarding: 0.7%
+Resource utilization CabinCleaning: 0.5%
+Resource utilization BaggageLoad: 0.0%
+Resource utilization PushbackPreparation: 4.3%
+TO-AX101 / AX101 ready=2485 sec slack=15 sec critical_path=5,6
+  task=1 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=2 Fueling Completed wait=428 sec requires=fuel_truck resource=FuelTruck-1
+  task=3 BaggageUnload Completed wait=518 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=4 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=5 BaggageLoad Completed wait=512 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=6 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+
+Simulated time: 2769.000000 seconds
+Execution time: 1.248046 seconds
+Illustrative simulation speed: 2219x real time

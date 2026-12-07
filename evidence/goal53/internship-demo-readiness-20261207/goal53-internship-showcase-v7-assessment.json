@@ -1,0 +1,73 @@
+{
+  "assessment_date": "2026-12-07",
+  "status": "INCOMPLETE",
+  "objective": "Internship demonstration readiness",
+  "runtime_evidence": {
+    "package": "Packaged Win64 Unreal Development runtime",
+    "executable_sha256": "63dc39407d752115476b1ef52abb8b02cd75e8b8be27d09e3d93fffc66d3071f",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "capture": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v7-full.mp4",
+    "capture_sha256": "d1f1b0a5ecc13316076dd41c81e3b76f392a874add9bed387c313b80e6887ad4",
+    "captioned_draft": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v7-captioned-draft.mp4",
+    "captioned_sha256": "8a580d8d5a97cbe7e9039bf7e2263b8e35692239edc3ef3a9ffa75f4884abddf",
+    "caption_inspection": "Readable top-band labels verified in an extracted frame from the captioned MP4; video is still an engineering draft.",
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v7-full.runtime.normalized.log",
+    "runtime_log_raw_sha256": "CE8FE5E9E913C5819C1AE024FE950D487F735E2C7ED34E83CD11ED1AE49ED02E",
+    "runtime_log_normalized_sha256": "D564298A5D8479E78E6AAF1E41FCD79C45A2E9ADC5E42A2DC87B14002F0921D4",
+    "runtime_log_note": "Only line endings and trailing whitespace normalized for review; the original raw log remains available in the local evidence folder."
+  },
+  "simulation": {
+    "release_cli": "PASS",
+    "release_ctest": "PASS",
+    "tests_passed": 232,
+    "tests_failed": 0,
+    "duration_simulation_seconds": 2769,
+    "event_digest": "18401281035378262820",
+    "turnarounds_completed": "1/1",
+    "service_requests_completed": "6/6",
+    "resource_reassignments": 1,
+    "collisions": 0,
+    "minimum_vehicle_separation_m": 62.6,
+    "service_wait_seconds": 1458,
+    "departure_delay_minutes": 14.5,
+    "authority": "C++23 deterministic simulator; Unreal is a presentation adapter"
+  },
+  "performance": {
+    "v7_demo_approx_fps": "59.1-87.7",
+    "v7_demo_sampled_frames_over_500ms": 0,
+    "v7_demo_max_reported_frame_delta_seconds": 0.4,
+    "unchanged_warmed_12_view_fps": "53.8-63.2",
+    "cold_launch": "FAIL: seven views recorded 21.7-34.5 FPS and the eighth launch stalled during D3D12 startup",
+    "performance_gate": "FAIL overall; the demo session does not replace fixed-view and cold-start acceptance"
+  },
+  "visual_review": {
+    "airport_presentation_gate": "FAIL",
+    "positive": [
+      "One packaged-runtime sequence shows taxi-in, a close baggage tractor and three-cart train, disruption/reassignment, and taxi-out.",
+      "The simulator-time camera stages and 90-second captioned cut are coherent and event-aligned."
+    ],
+    "remaining_deficiencies": [
+      "Wide airport view is dominated by empty pavement and turf.",
+      "Terminal and hangar silhouettes are simple and scene dressing is sparse.",
+      "Aircraft and ground-service equipment remain visibly low-detail and small in several required views.",
+      "Runtime cold-start reliability gate remains failed."
+    ],
+    "employer_readiness": "NOT READY; suitable only as a candid technical preview until visual and reliability gates pass"
+  },
+  "integrity": {
+    "airport": "fictional synthetic Demo Airport",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "safety_checks_changed": false,
+    "canonical_airport_design_changed": false,
+    "simulator_authority_changed": false
+  },
+  "evidence_files": [
+    "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-cli-validation.log",
+    "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-events.jsonl",
+    "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-simulator-metrics.json",
+    "evidence/goal53/internship-demo-readiness-20261207/simulator-ctest-20261207.log",
+    "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v7-full.runtime.normalized.log",
+    "evidence/goal53/internship-demo-readiness-20261207/full-v7-contact.png"
+  ]
+}

@@ -338,6 +338,12 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("high_capacity"), ESearchCase::IgnoreCase)) {
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
+        } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
+            if (Time >= 2480) { DesiredStage = 4; DesiredPreset = TEXT("Follow Aircraft"); }
+            else if (Time >= 2200) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
+            else if (Time >= 1750) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
+            else if (Time >= 250) { DesiredStage = 1; DesiredPreset = TEXT("Gate A1"); }
+            else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("turnaround_disrupted"), ESearchCase::IgnoreCase)) {
             if (Time >= 1200) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 125) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
@@ -1661,7 +1667,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         const FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
                         // Keep both the active baggage vehicle and its aircraft in frame;
                         // the weighted focus favors the equipment without clipping context.
-                        DemoFocus = FMath::Lerp(AircraftWorldPosition, DemoFocus, 0.68f);
+                        DemoFocus = FMath::Lerp(AircraftWorldPosition, DemoFocus, 0.82f);
                         const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
@@ -1900,8 +1906,8 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // and its aircraft in view together; position and service selection still come
         // exclusively from the authoritative simulator snapshot.
         CameraFocus = ToWorld({0.0, 430.0}, 220.0f);
-        CameraDistance = 8500.0f; CameraYaw = 325.0f; CameraPitch = -18.0f;
-        CameraComponent->SetFieldOfView(55.0f);
+        CameraDistance = 4800.0f; CameraYaw = 325.0f; CameraPitch = -18.0f;
+        CameraComponent->SetFieldOfView(48.0f);
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {

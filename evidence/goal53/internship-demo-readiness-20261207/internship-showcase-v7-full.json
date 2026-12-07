@@ -1,0 +1,18 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-20261207/internship-showcase-package-v7/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-20261207/internship-showcase-package-v7/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "63dc39407d752115476b1ef52abb8b02cd75e8b8be27d09e3d93fffc66d3071f",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": null,
+  "camera_sequence": "simulator-time-driven presentation stages",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 32.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "expected_frames": 2700,
+  "preview_only": false,
+  "capture_wall_seconds": 91.08,
+  "video": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v7-full.mp4"
+}

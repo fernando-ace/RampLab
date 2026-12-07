@@ -17,6 +17,23 @@ flowchart LR
 
 The simulator remains usable headlessly. Unreal renders its state, while scenario loading, simulation authority, and rendering remain separate boundaries.
 
+### Internship demonstration — current packaged build
+
+The reproducible synthetic showcase is a single deterministic run: aircraft arrival and taxi-in, turnaround services, a baggage-cart outage and backup reassignment, an extended baggage-load task, and taxi-out. The Unreal camera director follows simulator time and is presentation-only. To regenerate the scenario and inspect its deterministic CLI trace:
+
+```powershell
+python tools\goal53\generate_internship_showcase_scenario.py --check
+cmake -S . -B build
+cmake --build build --config Release
+.\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
+```
+
+The actual packaged Win64 runtime produced this 90-second [captioned demonstration draft](evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v7-captioned-draft.mp4), a wide [airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v7-overview.png), a [service close-up](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v7-service-closeup.png), and [capture metadata](evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v7-full.json). It is a technical preview, **not yet a presentation-ready visual pass**: the overview is sparse, aircraft/GSE detail is below the Goal 53 bar, and fresh-launch reliability remains unresolved. See the [Goal 53 pass/fail report](docs/goal53-asset-first-production-visuals.md) and [live demo runbook](docs/goal53-internship-demo-runbook.md) before presenting. The synthetic airport is fictional; KAUO remains `DATA_BLOCKED`.
+
+![Packaged-runtime synthetic airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v7-overview.png)
+
+![Packaged-runtime baggage service and cart train](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v7-service-closeup.png)
+
 ## Capabilities
 
 - Explicit simulation time and stable discrete-event ordering.

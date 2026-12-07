@@ -126,6 +126,8 @@ def main() -> None:
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--camera", help="Optional one-shot camera override; omit to use the runtime demo sequence")
+    parser.add_argument("--camera-diagnostics", action="store_true",
+                        help="Log the live simulator vehicle and camera-follow target each second")
     parser.add_argument("--playback-speed", type=float, default=4.0)
     parser.add_argument("--duration", type=float, default=75.0)
     parser.add_argument("--fps", type=int, default=30)
@@ -172,6 +174,8 @@ def main() -> None:
         "-RampLabHideControlPanel",
         f'-abslog="{runtime_log}"',
     ]
+    if args.camera_diagnostics:
+        command.append("-RampLabCameraDiagnostics")
     process = subprocess.Popen(command, cwd=game.parent)
     started = time.monotonic()
     window = None

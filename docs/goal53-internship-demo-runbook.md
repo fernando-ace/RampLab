@@ -1,70 +1,43 @@
 # Goal 53 internship demonstration runbook
 
-**State:** 90-second packaged-runtime engineering draft v5; not ready for an employer-facing presentation yet. The latest 20× recovery recording completes the simulator-logged disrupted turnaround and departure. Direct review still fails the airport visual gate and the video joins two separate scenarios.
+**Readiness:** technically demonstrable, not yet employer-presentation ready. This workflow shows a complete deterministic single-flight turnaround with an injected service disruption and recovery in the fictional Demo Airport. It does not pass the unchanged airport/GSE visual gate or cold-launch reliability gate. Use it as an engineering preview and describe those limits directly.
 
-## What the demo demonstrates
+## What this demonstrates
 
-Use the fictional `ramplab_demo_airport` scenario to show C++-authoritative surface routing and arrival. Use `turnaround_disrupted` to show parallel turnaround tasks, a baggage-cart outage, backup assignment, a simulator-authored task-duration update, completed services, and departure. These are separate reproducible runs; the montage cuts between them. The recovery source is a single packaged simulator run through departure. The viewer's `-RampLabDemo` flag changes presentation camera selection only. It does not create movement, operational decisions, or service outcomes.
+The C++23 simulator owns scenario time, route plans, vehicle state, service assignment, disruption events, replanning, and turnaround completion. The Unreal viewer renders snapshots and events and selects camera presets from simulator time; it does not decide operations or move actors independently. The single-run scenario contains aircraft taxi-in, Gate A1 turnaround, baggage-cart outage and backup reassignment, a baggage duration change, service completion, and taxi-out. Seed 42 produced event digest `18401281035378262820`, one completed turnaround, six of six service requests completed, one reassignment, zero fleet collisions, and minimum separation of 62.6 m. The service wait was 1,458 simulated seconds and departure delay was 14.5 minutes; do not present these as good operating KPIs.
 
-KAUO is not the demo airport. Its operational geometry/readiness status remains `DATA_BLOCKED`. No user token is required for the synthetic airport. Streaming Cesium ion content is optional and not part of the workflow.
+The airport is synthetic scenery. It is not a validated operational digital twin. KAUO remains `DATA_BLOCKED`; no authoritative geometry or operational capability is implied. No spending or account actions are part of this workflow.
 
-## Prerequisites
+## Live workflow
 
-- Windows, Unreal Engine 5.8, Visual Studio C++ toolchain, and the project-local CesiumForUnreal plugin.
-- Build the core and package the Win64 Development Game following [Unreal development](unreal-development.md). Keep the full Unreal package directory together; the executable depends on adjacent cooked content and plugin files.
-- Build/capture at 1920×1200. Do not change the Goal 53 performance test resolution or its reference camera set.
-
-Package the current presentation build (about 2–3 minutes on the validated workstation):
+Use a machine with Windows, Unreal Engine 5.8, Visual Studio C++ tools, the project-local CesiumForUnreal plugin, and a complete Win64 Development package. Keep the package directory intact. From the repository root, validate the generated fixture and build a current package:
 
 ```powershell
+python tools\goal53\generate_internship_showcase_scenario.py --check
 $project = (Resolve-Path '.\unreal\RampLabViewer\RampLabViewer.uproject').Path
-$archive = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261207\demo-service-follow-package-v3'
+$archive = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261207\live-showcase-package'
 & 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output
+$viewer = (Resolve-Path '.\artifacts\goal53-demo-readiness-20261207\live-showcase-package\Windows\RampLabViewer.exe').Path
+$scenario = (Resolve-Path '.\scenarios\internship_showcase.yaml').Path
+$runLog = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261207\live-showcase.log'
+& $viewer -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo "-RampLabScenarioFile=$scenario" -RampLabPlaybackSpeed=10 -RampLabHideControlPanel "-abslog=$runLog"
 ```
 
-Set paths in PowerShell from the repository root:
+At 10×, this ~2,769-second scenario takes about 4.6 minutes of simulation playback. Camera stages are Overview at start, Gate A1 from simulation second 250, service follow from 1,750, cinematic from 2,200, and aircraft follow from 2,480. For the full sequence, allow the application to run through departure. A 32× run takes about 87 seconds and matches the captured video pacing, but is harder to discuss live. Use 4×–10× when explaining the simulator. Narrate only events present in the runtime log; if the outage/reassignment is absent, restart the same deterministic fixture and do not claim recovery.
+
+Useful matching evidence is under `evidence/goal53/internship-demo-readiness-20261207/`: CLI validation log and JSONL events, simulator metrics, the packaged runtime log, and recorded video. The fresh runbook command writes its own log to ignored `artifacts/` output.
+
+## 90-second packaged-runtime video
+
+The [v7 captioned draft](../evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v7-captioned-draft.mp4) is 1920×1200/30 fps and comes from one actual packaged Win64 Development runtime captured with Windows Graphics Capture at 32× simulation playback. It is not an offline render. The [JSON sidecar](../evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v7-captioned-draft.json) records source/output hashes and caption timing. The [service close-up](../evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v7-service-closeup.png) and other `full-v7-*.png` samples are direct video frames from the package.
+
+To reproduce the captions on a new packaged capture, install the pinned tools into an ignored local folder and choose a new output path:
 
 ```powershell
-$viewer = (Resolve-Path '.\artifacts\goal53-demo-readiness-20261207\demo-service-follow-package-v3\Windows\RampLabViewer.exe').Path
-$scenario = (Resolve-Path '.\scenarios\ramplab_demo_airport.yaml').Path
-$runLog = Join-Path $PWD 'artifacts\goal53-live-demo-taxi.log'
+$tooling = '.\artifacts\goal53-demo-readiness-20261206\video-tooling'
+python -m pip install --target $tooling -r .\tools\goal53\record_goal53_video_requirements.txt
+$env:PYTHONPATH = (Resolve-Path $tooling).Path
+python .\tools\goal53\caption_goal53_showcase.py --input .\evidence\goal53\internship-demo-readiness-20261207\new-packaged-run.mp4 --output .\evidence\goal53\internship-demo-readiness-20261207\new-captioned-draft.mp4
 ```
 
-## Live demonstration sequence
-
-1. Start the canonical fictional airport run:
-
-   ```powershell
-   & $viewer -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo "-RampLabScenarioFile=$scenario" -RampLabPlaybackSpeed=10 -RampLabHideControlPanel "-abslog=$runLog"
-   ```
-
-2. The runtime camera director begins at Portfolio Overview, switches to Gate A4 around simulation second 350, then follows the aircraft around second 800. At 10× playback those cues occur at roughly 35 and 80 wall-clock seconds. The canonical log records AR401's routed taxi and arrival at Gate A4 at about simulation second 827. Leave the runtime open if discussing later turnaround events.
-3. For the disruption/recovery run, repeat with the packaged executable, `scenarios\turnaround_disrupted.yaml`, 20× speed, and a different `-abslog` path. Current director cues are Portfolio Overview, Gate A1 (~56 sim seconds), Demo Service Follow (~125), and Cinematic (~1200). The known outage is at ~130 sim seconds; backup reassignment follows. Runtime logs also record a baggage-task duration update at ~200 sim seconds. At 20×, the 1500-scenario-second run finishes in about 75 wall-clock seconds. Expect rapid motion; use 4× instead for a slower interactive technical walkthrough and allow more time.
-4. Confirm claims against the corresponding runtime log and the engine event/snapshot output. If an expected scenario event is absent, do not narrate the recovery as successful. Use the UI's pause control or close the window to end the session.
-
-The director eases fixed-preset changes over 2.4 seconds in packaged demo mode. This is smooth interpolation, not an authored orbit/dolly path; do not call it a cinematic camera move. The Demo Service Follow composition keeps more of the aircraft in frame than the tighter v2 experiment, but the GSE remains small and the scene is not strong enough for an unsupervised CEO presentation. Manual camera selection remains available. At departure, AX101 changes to Departed in simulator state and disappears from the stand, but footage does not visibly follow it taxiing out; narrate the state transition accurately.
-
-## Video evidence
-
-[`goal53-internship-runtime-montage-draft-v5.mp4`](../evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v5.mp4) is a 90-second, 1920×1200/25 fps edit assembled from two actual packaged Windows Graphics Capture recordings. The first 10 seconds use the canonical taxi session at 10× playback; the remaining 80 seconds use the disrupted turnaround session at 20×. The recovery source completes all logged service tasks and reaches simulator departure at scenario time 1500 seconds. It is not a continuous taxi-to-departure scenario because it joins two runs. Direct frame review still fails the airport visual-quality gate. The edit uses captions and trims only; it is not an offline render. Captions sit in the top band to keep foreground carts visible. Inspect the JSON sidecar for source hashes and segment boundaries.
-
-Recreate the current 90-second edit with new output paths (the assembler refuses to overwrite existing recordings):
-
-    python tools/goal53/assemble_goal53_internship_video.py --taxi-video evidence/goal53/internship-demo-readiness-20261206/packaged-canonical-taxi-camera-sequence-draft-v1.mp4 --recovery-video evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.mp4 --output evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-reproduction.mp4 --taxi-start 80 --taxi-duration 10 --recovery-duration 80
-
-
-Recreate a packaged recording with `tools/goal53/record_goal53_packaged_demo.py` after installing the pinned capture requirement into the ignored local tooling directory:
-
-```powershell
-python -m pip install --target .\artifacts\goal53-demo-readiness-20261206\video-tooling -r .\tools\goal53\record_goal53_video_requirements.txt
-python .\tools\goal53\record_goal53_packaged_demo.py --executable $viewer --scenario $scenario --output .\evidence\goal53\internship-demo-readiness-20261206\new-taxi-run.mp4 --playback-speed 10 --duration 90
-```
-
-Choose a new output path every time; the recorder refuses to overwrite evidence. The video assembler likewise refuses to overwrite outputs. Review every exported frame and runtime log before reusing footage. The saved current montage is explicitly a draft and its captured composition fails the visual gate.
-
-## Current known limitations
-
-- The package and warmed views have met the measured warmed FPS threshold in prior full-suite runs, but cold-start reliability and some fixed-view samples remain adverse; use the latest Goal 53 report rather than generalizing from this demo capture.
-- The airport is sparse and stylized; the service vehicles are too small/low-detail in many cuts. Preset changes now ease over 2.4 seconds, but there is no authored dolly/orbit path.
-- The montage joins separate taxi and turnaround runs; the recovery source is full-cycle only from the disrupted stand turnaround through departure. The visible aircraft taxi-out is missing, and the montage is not ready for an employer-facing presentation without candid framing as a technical preview.
-- The video FPS is an encoder output rate. Use runtime logs/telemetry for application performance, not the encoded frame rate.
+Review the resulting runtime log, every important shot, and sidecar before reusing footage. The 90-second draft demonstrates the technical sequence, but the overview remains under-dressed, the terminal/hangar silhouettes are simple, and the aircraft/GSE have insufficient detail and scale in-frame. The short demo performance sample (59.1–87.7 approximate FPS; zero app-sampled frames over 500 ms) does not replace the fixed-view suite. Prior fresh-launch results include seven views at 21.7–34.5 FPS and an eighth-view D3D12 startup stall. These gates remain open; do not call this CEO-ready.
