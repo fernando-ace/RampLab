@@ -1,0 +1,23 @@
+{
+  "capture": "actual packaged UE 5.8 Win64 Development runtime",
+  "package_binary_sha256": "DC555C3F244DFF95A1F366B1AE2B4450449D2A0C90428FD193C332F9AEC02CC8",
+  "source": "lighting experiment gated by -RampLabDemoAirport",
+  "runtime_log": "artifacts/goal53-demo-readiness-lighting-v18/service-follow-preview.runtime.log",
+  "runtime_verified": "Demo sun setup: synthetic_airport=true yaw=145.0 pitch=-52.0",
+  "camera_previews": [
+    {
+      "frame": "service-follow-20s.png",
+      "camera": "Demo Service Follow",
+      "video": "artifacts/goal53-demo-readiness-lighting-v18/service-follow-preview.mp4"
+    },
+    {
+      "frame": "taxi-follow-20s.png",
+      "camera": "Demo Taxi Follow",
+      "video": "artifacts/goal53-demo-readiness-lighting-v18/taxi-follow-preview.mp4"
+    }
+  ],
+  "outcome": "Lighting override activated, but direct inspection shows no meaningful visual improvement; sparse turf and apron composition remain below gate. Taxi follow frames aircraft but wide empty concrete and sparse apron remain. No acceptance thresholds passed or changed.",
+  "simulator_authority": "unchanged",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
