@@ -1,10 +1,10 @@
 # Goal 53 internship demonstration runbook
 
-**State:** engineering preview only. The current packaged montage does not pass the airport visual or internship presentation gate. It is useful for showing the simulation boundary and recovery event in a technical review, with that limitation stated up front.
+**State:** 90-second packaged-runtime engineering draft; not ready for an employer-facing presentation yet. It now includes a complete simulator-logged disrupted turnaround and departure state, but direct review still fails the airport visual gate and the video joins two separate scenarios.
 
 ## What the demo demonstrates
 
-Use the fictional `ramplab_demo_airport` scenario to show C++-authoritative surface routing and arrival. Use `turnaround_disrupted` to show parallel turnaround tasks, a baggage-cart outage, backup assignment, and a simulator-authored task-duration update. These are separate reproducible runs; the montage cuts between them. The viewer's `-RampLabDemo` flag changes presentation camera selection only. It does not create movement, operational decisions, or service outcomes.
+Use the fictional `ramplab_demo_airport` scenario to show C++-authoritative surface routing and arrival. Use `turnaround_disrupted` to show parallel turnaround tasks, a baggage-cart outage, backup assignment, a simulator-authored task-duration update, completed services, and departure. These are separate reproducible runs; the montage cuts between them. The recovery source is a single packaged simulator run through departure. The viewer's `-RampLabDemo` flag changes presentation camera selection only. It does not create movement, operational decisions, or service outcomes.
 
 KAUO is not the demo airport. Its operational geometry/readiness status remains `DATA_BLOCKED`. No user token is required for the synthetic airport. Streaming Cesium ion content is optional and not part of the workflow.
 
@@ -39,14 +39,19 @@ $runLog = Join-Path $PWD 'artifacts\goal53-live-demo-taxi.log'
    ```
 
 2. The runtime camera director begins at Portfolio Overview, switches to Gate A4 around simulation second 350, then follows the aircraft around second 800. At 10× playback those cues occur at roughly 35 and 80 wall-clock seconds. The canonical log records AR401's routed taxi and arrival at Gate A4 at about simulation second 827. Leave the runtime open if discussing later turnaround events.
-3. For the disruption/recovery run, repeat with the packaged executable, `scenarios\turnaround_disrupted.yaml`, 4× speed, and a different `-abslog` path. This scenario's director cues are Overview, Gate A1 (~55 sim seconds), vehicle follow (~125), cinematic (~210), and aircraft follow (~420). The known outage is at ~130 sim seconds; backup reassignment follows. The runtime logs also record a baggage-task duration update at ~200 sim seconds.
+3. For the disruption/recovery run, repeat with the packaged executable, `scenarios\turnaround_disrupted.yaml`, 20× speed, and a different `-abslog` path. This scenario's director cues are Overview, Gate A1 (~55 sim seconds), vehicle follow (~125), cinematic (~210), and aircraft follow (~420). The known outage is at ~130 sim seconds; backup reassignment follows. The runtime logs also record a baggage-task duration update at ~200 sim seconds. At 20×, the 1500-scenario-second run finishes in about 75 wall-clock seconds. Expect rapid motion; use 4× instead for a slower interactive technical walkthrough and allow more time.
 4. Confirm claims against the corresponding runtime log and the engine event/snapshot output. If an expected scenario event is absent, do not narrate the recovery as successful. Use the UI's pause control or close the window to end the session.
 
-The director now eases fixed-preset changes over 2.4 seconds in the packaged demo mode. This is a smooth interpolation, not an authored orbit/dolly path; do not call it a cinematic camera move. The actual v4 package preview and recovery capture verify the easing. Manual camera selection remains available in the viewer. The present camera composition and synthetic scenery are not strong enough for an unsupervised CEO presentation.
+The director now eases fixed-preset changes over 2.4 seconds in the packaged demo mode. This is a smooth interpolation, not an authored orbit/dolly path; do not call it a cinematic camera move. The actual v4 package preview and recovery capture verify the easing. Manual camera selection remains available in the viewer. The present camera composition and synthetic scenery are not strong enough for an unsupervised CEO presentation. At departure, AX101 changes to Departed in simulator state and disappears from the stand, but footage does not visibly follow it taxiing out; narrate the state transition accurately.
 
 ## Video evidence
 
-[`goal53-internship-runtime-montage-draft-v2.mp4`](../evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v2.mp4) is an 80-second, 1920×1200/25 fps edit assembled from two actual packaged Windows Graphics Capture recordings. The first 20 seconds use the canonical taxi session at 10× playback; the remaining 60 seconds use the disrupted turnaround session at 4×. It demonstrates scenario/event coverage, not a continuous end-to-end turnaround. The recovery footage ends before full service completion and departure. The edit uses captions and trims only; it is not an offline render. Inspect the JSON sidecar for source hashes and segment boundaries.
+[`goal53-internship-runtime-montage-draft-v3.mp4`](../evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v3.mp4) is a 90-second, 1920×1200/25 fps edit assembled from two actual packaged Windows Graphics Capture recordings. The first 10 seconds use the canonical taxi session at 10× playback; the remaining 80 seconds use the disrupted turnaround session at 20×. The recovery source completes all logged service tasks and reaches simulator departure at scenario time 1500 seconds. It is not a continuous taxi-to-departure scenario because it joins two runs. Direct frame review still fails the airport visual-quality gate. The edit uses captions and trims only; it is not an offline render. Inspect the JSON sidecar for source hashes and segment boundaries.
+
+Recreate the current 90-second edit with new output paths (the assembler refuses to overwrite existing recordings):
+
+    python tools/goal53/assemble_goal53_internship_video.py --taxi-video evidence/goal53/internship-demo-readiness-20261206/packaged-canonical-taxi-camera-sequence-draft-v1.mp4 --recovery-video evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-20x-lifecycle-v1.mp4 --output evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-reproduction.mp4 --taxi-start 80 --taxi-duration 10 --recovery-duration 80
+
 
 Recreate a packaged recording with `tools/goal53/record_goal53_packaged_demo.py` after installing the pinned capture requirement into the ignored local tooling directory:
 
@@ -61,5 +66,5 @@ Choose a new output path every time; the recorder refuses to overwrite evidence.
 
 - The package and warmed views have met the measured warmed FPS threshold in prior full-suite runs, but cold-start reliability and some fixed-view samples remain adverse; use the latest Goal 53 report rather than generalizing from this demo capture.
 - The airport is sparse and stylized; the service vehicles are too small/low-detail in many cuts. Preset changes now ease over 2.4 seconds, but there is no authored dolly/orbit path.
-- The montage does not show the whole arrival-to-departure lifecycle in one run and is not ready for an employer-facing presentation without a candid framing as a technical preview.
+- The montage joins separate taxi and turnaround runs; the recovery source is full-cycle only from the disrupted stand turnaround through departure. The visible aircraft taxi-out is missing, and the montage is not ready for an employer-facing presentation without candid framing as a technical preview.
 - The video FPS is an encoder output rate. Use runtime logs/telemetry for application performance, not the encoded frame rate.

@@ -1,0 +1,18 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-20261206/camera-sequence-package-v4/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-20261206/camera-sequence-package-v4/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "29be6ff65c06a2ebabd38d1aab44a020cef88c3b408d866f06b10db9d1171c34",
+  "scenario": "scenarios/turnaround_disrupted.yaml",
+  "camera": null,
+  "camera_sequence": "overview > Gate A1 > simulator vehicle follow > cinematic aircraft",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5)",
+  "playback_speed": 20.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "expected_frames": 2700,
+  "preview_only": false,
+  "capture_wall_seconds": 91.19,
+  "video": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-20x-lifecycle-v1.mp4"
+}
