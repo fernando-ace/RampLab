@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-08",
+  "status": "PACKAGED_TWO_FLIGHT_RUN_PASS; TAXI_FRAMING_IMPROVED; ORIGINAL_VISUAL_GATE_FAIL; OVERALL_INCOMPLETE",
+  "runtime": {
+    "engine": "Unreal Engine 5.8.3",
+    "runtime": "Packaged Win64 Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture filtered to the RampLabViewer window",
+    "runtime_executable": "artifacts/goal53-demo-readiness-20261208/taxi-follow-v12-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "D50E2D4BE955F80FC7637C93EA9B99D4E44826BD39663EC9DE5A31AE7C28151C",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "playback_speed": 36.0,
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "fps": 30,
+    "startup_settle_seconds": 4,
+    "full_runtime_video": "internship-showcase-v12-taxifollow-full.mp4",
+    "full_runtime_video_sha256": "D594F4065F5AA768107AA4D5C017FC9E4C6CB75FB2305A942AF477D6A4E57462",
+    "captioned_draft": "ramplab-internship-showcase-v12-taxifollow-captioned-draft.mp4",
+    "captioned_draft_sha256": "0FF86E771E125A2704787F0C314404A747020872BBC761609D07C2D3D2434F6C"
+  },
+  "runtime_log": "internship-showcase-v12-taxifollow-full.runtime.normalized.log",
+  "simulation": {
+    "seed": 42,
+    "simulated_duration_seconds": 3168,
+    "flights": [
+      {"flight_number": "AX101", "departure_simulation_second": 2804, "state": "Departed", "completed_tasks": 6},
+      {"flight_number": "AR401", "departure_simulation_second": 3168, "state": "Departed", "completed_tasks": 6}
+    ],
+    "turnarounds_completed": 2,
+    "turnarounds_total": 2,
+    "baggage_resource_reassignments": 1,
+    "unresolved_service_requests": 0,
+    "fleet_aircraft_and_ground_collisions": 0,
+    "minimum_vehicle_separation_m": 24.131643,
+    "repeat_run_event_stream_identical": true,
+    "event_stream_sha256": "feeb4f8b785073c271f8ac6cfc9369ca604f00a7907e40cf9825e67d4762b275",
+    "simulator_or_safety_source_changed": false
+  },
+  "packaged_runtime_telemetry": {
+    "sample_count": 9,
+    "approximate_fps_min": 59.7,
+    "approximate_fps_max": 88.9,
+    "frames_over_500ms_max": 0,
+    "maximum_frame_delta_seconds": 0.4,
+    "interpretation": "one 36x presentation run; does not replace the unchanged warmed and cold fixed-view performance gates"
+  },
+  "visual_review": {
+    "method": "direct inspection of decoded frames from the v12 packaged Win64 runtime video",
+    "opening_loaded_frame": "PASS",
+    "taxi_follow_composition": "IMPROVED: full aircraft, taxiway centerline, runway, and nearby apron fit in the moving shot; presentation-only snapshot target",
+    "airport_overview": "FAIL: broad empty turf/apron, sparse dressing, and distant scenery with little visual depth",
+    "aircraft_and_pavement": "FAIL: synthetic-looking airframe presentation, flat surrounding surfaces, and unfinished grassy context",
+    "baggage_service": "PARTIAL: tractor and three coupled baggage carts are identifiable, but equipment scale/detail and the surrounding apron still fall below the Goal 53 visual bar",
+    "lighting_and_environment": "FAIL: hard daylight, low-detail vegetation, and weak broad-scale surface variation",
+    "readiness_for_employer": "FAIL: improved camera framing is not a polished or Autoverse-comparable airport presentation"
+  },
+  "acceptance": {
+    "original_goal53_visual_thresholds_changed": false,
+    "simulator_authority_changed": false,
+    "safety_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium_dependency": "present in packaged runtime; no dependency restoration attempted in this iteration",
+    "spend_usd": 0,
+    "release_ctest": "not rerun; this iteration changes only viewer-side demo camera, captions, and documentation; prior v11 evidence remains 232/232",
+    "fixed_view_performance": "prior warmed gate passed; cold-launch reliability remains failed",
+    "overall": "INCOMPLETE"
+  }
+}

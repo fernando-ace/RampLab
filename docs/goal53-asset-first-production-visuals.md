@@ -3789,3 +3789,25 @@ Direct inspection of the v11 opening, baggage service, cinematic stand and taxi 
 | Existing warmed/cold reference performance gates | Warmed PASS / cold reliability FAIL | Prior fixed-view and cold-launch evidence; no threshold changed |
 | README, architecture, demo workflow, KAUO boundary and zero spend | README/runbook updated; KAUO remains `DATA_BLOCKED`; $0 | `README.md`, runbook, this report and runtime/CLI evidence |
 | Goal 53 / internship demonstration complete | NO | Original visual gate and cold-launch reliability still fail |
+
+### Continuation — widened packaged taxi composition and complete 90-second edit — 2026-12-08
+
+I added the internship-only `Demo Taxi Follow` camera preset. It tracks the selected active aircraft from the simulator snapshot while using a wider lens/distance to keep its full silhouette, the taxiway centerline, runway, and nearby apron in view. It does not animate or choose an aircraft operationally. The established `Follow Aircraft` camera and all fixed acceptance cameras retain their prior framing; C++ simulator, scenario, route geometry, and safety code are unchanged.
+
+The fresh UE 5.8.3 Win64 Development package built successfully. I captured a complete 90-second 1920×1200/30 fps packaged session at 36× using Windows Graphics Capture. Its runtime log records both departures, the baggage cart outage, backup reassignment, the service duration change, and successful completion of both turnarounds. Direct v12 frame inspection shows a materially more legible taxi composition than v11: the full aircraft and surface context remain visible together. The 90-second captioned draft includes the final AR401 departure and completion line; the previous 86-second edit stopped before that ending. The captions were aligned to the logged event times and are text overlays only.
+
+Nine sampled in-session telemetry points measured 59.7–88.9 approximate FPS, zero app-sampled frames above 500 ms, and a maximum reported frame delta of 0.400 s. This is a single accelerated showcase observation and does not replace the original fixed-view performance suite. The airport-wide view still shows large empty green areas and a broad sparse apron; vegetation, pavement, aircraft and distant GSE still do not meet the visual acceptance bar. The taxi camera improvement therefore does not pass the Goal 53 airport visual gate. The cold-launch reliability failure also remains open. The existing v11 CTest result remains 232/232; CTest was not rerun because this iteration changes only viewer camera presentation, caption timing and documentation.
+
+| Internship gate | Result | Evidence |
+|---|---|---|
+| Reproducible Win64 Development package | PASS | v12 package log under ignored `artifacts/goal53-demo-readiness-20261208/`; packaged binary SHA-256 `D50E2D4BE955F80FC7637C93EA9B99D4E44826BD39663EC9DE5A31AE7C28151C` |
+| Two deterministic turnarounds, baggage outage/reassignment and departures | PASS as simulator lifecycle; repeated event stream is identical | v12 packaged runtime log and v10 deterministic CLI assessment |
+| Taxi camera frames full aircraft with taxi/runway context | IMPROVED; not an overall visual pass | Direct v12 packaged frames `v12-review-75s.png` and `v12-review-78s.png` |
+| 60–90 second complete packaged-runtime video | PASS as draft artifact (90 seconds) | Full v12 capture and captioned v12 draft with hashes in assessment JSON |
+| Airport-wide realism, apron density, materials, aircraft and GSE quality | FAIL | Direct review of v12 overview, service and taxi frames; open turf/sparse dressing/flat surfaces remain obvious |
+| Demo-session performance | 59.7–88.9 approximate FPS; 0 sampled frames >500 ms; max delta 0.400 s | Nine samples in v12 packaged runtime log; does not substitute for unchanged fixed-view gate |
+| Existing warmed/cold reference performance gates | Prior warmed PASS / cold-start reliability FAIL | Existing Goal 53 fixed-view and cold-launch evidence; thresholds unchanged |
+| Simulation authority, safety gates, synthetic/KAUO boundary, zero spend | PRESERVED | No C++ simulator, airport-design, safety or KAUO data change; $0 |
+| Goal 53 / internship demonstration complete | NO | Airport-wide visual and cold-launch reliability gates remain open |
+
+The [v12 assessment](../evidence/goal53/internship-demo-readiness-20261208/goal53-internship-showcase-v12-taxifollow-assessment.json), [full packaged-runtime video](../evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v12-taxifollow-full.mp4), [90-second captioned draft](../evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v12-taxifollow-captioned-draft.mp4), [overview frame](../evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v12-taxifollow-full.camera.png), [baggage service frame](../evidence/goal53/internship-demo-readiness-20261208/v12-review-55s.png), and [taxi frame](../evidence/goal53/internship-demo-readiness-20261208/v12-review-75s.png) are retained as actual package evidence. KAUO remains `DATA_BLOCKED`; Cesium was present in the packaged runtime; spend remains $0.

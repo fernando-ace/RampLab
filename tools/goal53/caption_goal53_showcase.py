@@ -15,16 +15,16 @@ TOOLING = ROOT / "artifacts" / "goal53-demo-readiness-20261206" / "video-tooling
 sys.path.insert(0, str(TOOLING))
 
 CAPTIONS = [
-    (0, 3, "RAMPLAB | SIMULATOR-DRIVEN AIRPORT OPERATIONS"),
-    (3, 19, "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"),
-    (19, 30, "AIRCRAFT TURNAROUND | LIVE C++23 SNAPSHOTS"),
-    (30, 35, "BAGGAGE CART OUTAGE | BACKUP RESOURCE ASSIGNED"),
-    (35, 44, "SERVICE PLAN UPDATED | RECOVERY CONTINUES"),
-    (44, 57, "BAGGAGE TRAIN | VEHICLE AND AIRCRAFT FOLLOW"),
-    (57, 65, "AIRCRAFT SERVICE | CINEMATIC PRESENTATION VIEW"),
-    (65, 74, "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"),
-    (74, 84, "SECOND FLIGHT | LIVE DEPARTURE STATE"),
-    (84, 86, "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"),
+    (0, 4, "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"),
+    (4, 20, "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"),
+    (20, 33, "TURNAROUNDS | LIVE C++23 SIMULATION SNAPSHOTS"),
+    (33, 38, "BAGGAGE CART OUTAGE | BACKUP VEHICLE ASSIGNED"),
+    (38, 48, "SERVICE PLAN UPDATED | RECOVERY CONTINUES"),
+    (48, 59, "BAGGAGE HANDLING | TRACTOR AND COUPLED CARTS"),
+    (59, 68, "AIRCRAFT TURNAROUND | CINEMATIC PRESENTATION VIEW"),
+    (68, 78, "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"),
+    (78, 87, "AR401 | SECOND TURNAROUND CONTINUES"),
+    (87, 90, "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"),
 ]
 
 
@@ -45,7 +45,7 @@ def main() -> None:
     parser.add_argument("--input", type=Path, required=True, help="actual packaged-runtime capture")
     parser.add_argument("--output", type=Path, required=True, help="new output MP4; existing files are never overwritten")
     parser.add_argument("--fps", type=int, default=30)
-    parser.add_argument("--duration", type=int, default=86, help="output duration in seconds, from 60 to 90")
+    parser.add_argument("--duration", type=int, default=90, help="output duration in seconds, from 60 to 90")
     args = parser.parse_args()
     source, output = args.input.resolve(), args.output.resolve()
     sidecar = output.with_suffix(".json")
