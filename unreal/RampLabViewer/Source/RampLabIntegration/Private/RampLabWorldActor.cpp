@@ -1921,9 +1921,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Demo Taxi Follow")) {
         // Wider moving composition reveals taxiway context around the live
         // simulator aircraft. Entity targeting remains snapshot-driven.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 17500.0f;
-        CameraYaw = 20.0f; CameraPitch = -22.0f;
-        CameraComponent->SetFieldOfView(52.0f);
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 12500.0f;
+        CameraYaw = 20.0f; CameraPitch = -12.0f;
+        CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {

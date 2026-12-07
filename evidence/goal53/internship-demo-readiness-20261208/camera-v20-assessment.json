@@ -1,0 +1,61 @@
+{
+  "status": "VISUAL_GATE_BLOCKED; internship demonstration not ready to present",
+  "package_engine": "UE 5.8.3 Win64 Development",
+  "game_package_build": "BuildCookRun succeeded",
+  "game_runtime_sha256": "BDE51ABA3F4A1B16D34B4184A9CA090F481D84093AD0383F11EE58AEC29F9206",
+  "editor_build": "RampLabViewerEditor Win64 Development succeeded (up to date; 0 actions)",
+  "source_change": "Demo Taxi Follow camera distance 17500 -> 12500 cm, pitch -22 -> -12 degrees, FOV 52 -> 48; presentation only, aircraft positions still follow C++ snapshots",
+  "full_runtime": {
+    "capture_method": "Windows Graphics Capture of packaged Win64 runtime",
+    "fps": 30,
+    "sha256": "18CC8D20F4184520FC9479D1381AB8EA8B0CD078C6FE421A7C6DC41B3F55114C",
+    "file": "internship-showcase-v20-full.mp4",
+    "playback_speed": 36,
+    "duration_seconds": 90,
+    "resolution": "1920x1200"
+  },
+  "captioned_video": {
+    "sha256": "52036A511A6D5AFB187CF4872935E12FE01990C68BE103C3E4D512C0D948FABF",
+    "note": "Text overlays only; source footage is the full packaged capture",
+    "file": "ramplab-internship-showcase-v20-camera-draft.mp4",
+    "duration_seconds": 90
+  },
+  "simulation": {
+    "seed": 42,
+    "result": "both aircraft completed turnarounds and departed",
+    "scenario": "internship_showcase",
+    "surface_validation": "2/2 departures; safe_failures=0; aircraft_collisions=0; ground_collisions=0",
+    "baggage_cart_backup_reassignments": 1,
+    "simulator_or_safety_sources_changed": false
+  },
+  "performance": {
+    "max_delta_seconds": 0.4,
+    "scope": "accelerated demo-session samples, not fixed-view gate",
+    "samples": 10,
+    "frames_over_500ms": 0,
+    "approximate_fps_max": 91.0,
+    "approximate_fps_min": 62.4
+  },
+  "fixed_performance_gates": {
+    "warmed": "previously passed at 53.8-63.2 FPS",
+    "cold_start": "failed in prior evidence and unchanged"
+  },
+  "visual_review": {
+    "presentation_readiness": "FAIL: below stated Autoverse-style standard; captions do not imply visual acceptance",
+    "overview_and_apron": "FAIL: sparse dressing and broad empty pavement remain",
+    "taxi": "improved aircraft scale and lower angle; runway and taxi surface context visible",
+    "service": "FAIL: equipment-to-terminal composition and outdoor context remain weak"
+  },
+  "release_ctest": "not rerun; no simulator or safety source changed; previous release result 232/232",
+  "cesium": "present in packaged runtime",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "evidence": {
+    "runtime_log": "internship-showcase-v20-full.runtime.log",
+    "taxi_frame": "v20-taxi-follow-70s.png",
+    "taxi_sha256": "0EB02B054553DF5DD1362B52A3CA741E25184367418077952F36F9BD6E7D71F2",
+    "service_frame": "v20-service-follow-50s.png",
+    "service_sha256": "BCD11F706E2342CDEDBA64C21EFF4368C2596C07A77DB556E628057EE2673CA8",
+    "capture_metadata": "internship-showcase-v20-full.json"
+  }
+}
