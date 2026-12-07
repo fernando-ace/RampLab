@@ -1,0 +1,94 @@
+{
+  "goal": "53",
+  "date": "2026-12-07",
+  "status": "packaged_iteration_visual_gate_failed",
+  "package": "artifacts/goal53-demo-readiness-20261207/demo-service-follow-package-v3",
+  "packaged_runtime_executable_sha256": "127225d9c4e04f7306d9932b25f661f731689c34170e324b7e752e798feed7fa",
+  "scenario": "scenarios/turnaround_disrupted.yaml",
+  "playback_speed": 20,
+  "runtime_wall_seconds": 81.47,
+  "runtime_events": [
+    "BaggageCart-1 unavailable",
+    "BaggageUnload reassigned to BaggageCart-Backup",
+    "baggage task duration changed to 480 sec",
+    "all turnaround tasks completed",
+    "AX101 departed",
+    "RampLab completed at scenario duration 1500 sec"
+  ],
+  "runtime_telemetry_approximate_fps": [
+    64.0,
+    79.8,
+    83.8,
+    84.2,
+    84.7,
+    85.0,
+    84.7,
+    83.9
+  ],
+  "runtime_telemetry_range_fps": [
+    64.0,
+    85.0
+  ],
+  "reported_frames_over_500ms": 0,
+  "maximum_reported_frame_delta_seconds": 0.4,
+  "visual_review": {
+    "result": "FAIL",
+    "findings": [
+      "Middle-distance camera preserves aircraft context better than tight v2 framing, but the aircraft dominates the composition.",
+      "Apron and surroundings remain sparse and visually uniform.",
+      "Baggage equipment remains small and low detail; activity is not consistently legible.",
+      "Departure is a simulator state transition; taxi-out is not shown.",
+      "Not an employer-ready visual presentation and does not pass original Goal 53 gates."
+    ]
+  },
+  "integrity": {
+    "simulator_or_scenario_sources_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium": "project-local CesiumForUnreal packaged; synthetic local-meter airport, no geographic provider",
+    "spend_usd": 0
+  },
+  "evidence": {
+    "capture_metadata": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.json",
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.runtime.log",
+    "runtime_log_sha256": "b1fdd38f517e865c8ca759ed18744a62ce3adbc073a8fd757b6ccdef84d6bb47",
+    "recorded_runtime_video": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.mp4",
+    "recorded_runtime_video_sha256": "9de3aa0eb7fcf6d022c7dbd951d643cb4de991004bdee1385dd0b62b02ee4deb",
+    "review_frames": [
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-5.png",
+        "sha256": "0ab670efb242622a86740562e5e1296b9cb0462cd295b06ee83308739f5cf89c"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-10.png",
+        "sha256": "6115d9f41e3564a2b0828dc76a1fada2f52c470ff5def31668742977bc293688"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-15.png",
+        "sha256": "356784e39b8e3e638f19094732a0e97d8fac8300c14d7e83aa4d56a65d351a6f"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-25.png",
+        "sha256": "1a324ee52e02a3f022b040ab39f7176d692dd3fc2ba59b6aab068d45c04f6272"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-40.png",
+        "sha256": "e198706a17e1a2fe3d0d00786ab0a92acbd7481087f8286aae2ca89c3b129ae9"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-55.png",
+        "sha256": "9bffaa22b9d641df83517369f2f3ffd3cde2a799ec8ea4e6a40618272c021c75"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-73.png",
+        "sha256": "c14cb398464abffd8e1887a48977c9fdade10cacf91b87f0c7277ad8555e90d0"
+      },
+      {
+        "path": "evidence/goal53/internship-demo-readiness-20261206/service-follow-v3-review-78.png",
+        "sha256": "c28da8de9de069d99ce3845c794188ab98089de757ece361895b46ea84d08480"
+      }
+    ],
+    "montage": "evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v5.mp4",
+    "montage_sidecar": "evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v5.json",
+    "montage_sha256": "92c56ecb961f174de826212b435953018bcae0d50303134cac823acfd44cd5ac"
+  }
+}

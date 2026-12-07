@@ -1,0 +1,18 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-20261207/demo-service-follow-package-v3/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-20261207/demo-service-follow-package-v3/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "127225d9c4e04f7306d9932b25f661f731689c34170e324b7e752e798feed7fa",
+  "scenario": "scenarios/turnaround_disrupted.yaml",
+  "camera": null,
+  "camera_sequence": "Portfolio Overview > Gate A1 > Demo Service Follow (baggage-priority, aircraft-inclusive focus) > Cinematic",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 20.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "expected_frames": 2400,
+  "preview_only": false,
+  "capture_wall_seconds": 81.47,
+  "video": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.mp4"
+}

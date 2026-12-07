@@ -152,9 +152,9 @@ The viewer starts with `scenarios/baseline.yaml` and its configured seed. Its co
 
 ### Internship demonstration workflow
 
-![Actual packaged-runtime frame during the disrupted turnaround sequence](evidence/goal53/internship-demo-readiness-20261206/montage-v3-review-35.png)
+![Actual packaged-runtime frame during the disrupted turnaround sequence](evidence/goal53/internship-demo-readiness-20261206/montage-v5-review-42.png)
 
-The current demo is an engineering draft, not an employer-ready visual presentation. The actual packaged-runtime montage is a two-scenario edit: deterministic taxi arrival followed by a separate baggage-cart disruption/reassignment run. That recovery run completes service and records simulator departure, but footage does not show a readable taxi-out. The camera director is presentation-only; C++ snapshots remain authoritative. Direct visual review still fails the Goal 53 airport quality gate. Use the [live-demo runbook](docs/goal53-internship-demo-runbook.md) to launch both scenarios and check event logs. The [90-second packaged-runtime draft video](evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v3.mp4) is labeled draft. Goal 53's [acceptance report](docs/goal53-asset-first-production-visuals.md) records the unchanged visual, performance, safety, and KAUO boundaries.
+The current demo is an engineering draft, not an employer-ready visual presentation. The actual packaged-runtime montage is a two-scenario edit: deterministic taxi arrival followed by a separate baggage-cart disruption/reassignment run. That recovery run completes service and records simulator departure, but footage does not show a readable taxi-out. The camera director is presentation-only; C++ snapshots remain authoritative. Direct visual review still fails the Goal 53 airport quality gate. Use the [live-demo runbook](docs/goal53-internship-demo-runbook.md) to launch both scenarios and check event logs. The [90-second packaged-runtime draft video v5](evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v5.mp4) is labeled draft. Goal 53's [acceptance report](docs/goal53-asset-first-production-visuals.md) records the unchanged visual, performance, safety, and KAUO boundaries.
 
 ## Parallel experiments
 

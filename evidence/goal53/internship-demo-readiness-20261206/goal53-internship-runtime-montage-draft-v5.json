@@ -1,0 +1,31 @@
+{
+  "status": "draft; packaged-runtime visual acceptance remains failed",
+  "assembly": "trim, caption and concatenate packaged-runtime footage only",
+  "segments": [
+    {
+      "scenario": "ramplab_demo_airport",
+      "source": "evidence/goal53/internship-demo-readiness-20261206/packaged-canonical-taxi-camera-sequence-draft-v1.mp4",
+      "source_sha256": "5d7d740c25e9a6acc940bff21d65e771e086dc105533589aa5aceed1b3bf0d8a",
+      "source_seconds": [
+        80.0,
+        90.0
+      ],
+      "playback_speed": 10
+    },
+    {
+      "scenario": "turnaround_disrupted",
+      "source": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-service-follow-v3.mp4",
+      "source_sha256": "9de3aa0eb7fcf6d022c7dbd951d643cb4de991004bdee1385dd0b62b02ee4deb",
+      "source_seconds": [
+        0,
+        80.0
+      ],
+      "playback_speed": 20
+    }
+  ],
+  "duration_seconds": 90.0,
+  "resolution": "1920x1200",
+  "target_fps": 25,
+  "video": "evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v5.mp4",
+  "output_sha256": "92c56ecb961f174de826212b435953018bcae0d50303134cac823acfd44cd5ac"
+}

@@ -339,9 +339,8 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("turnaround_disrupted"), ESearchCase::IgnoreCase)) {
-            if (Time >= 420) { DesiredStage = 4; DesiredPreset = TEXT("Follow Aircraft"); }
-            else if (Time >= 210) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
-            else if (Time >= 125) { DesiredStage = 2; DesiredPreset = TEXT("Follow Vehicle"); }
+            if (Time >= 1200) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
+            else if (Time >= 125) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
             else if (Time >= 55) { DesiredStage = 1; DesiredPreset = TEXT("Gate A1"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("ramplab_demo_airport"), ESearchCase::IgnoreCase)) {
@@ -1560,7 +1559,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     if (Subsystem != nullptr && AppliedCameraPreset != Subsystem->GetCameraPreset()) ApplyCameraPreset(Subsystem->GetCameraPreset());
 
     if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
-        || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Cinematic")
+        || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Demo Service Follow")
+        || AppliedCameraPreset == TEXT("Cinematic")
         || AppliedCameraPreset == TEXT("Ramp Level"))) {
         const auto* Snapshot = Subsystem->GetSnapshot();
         if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
@@ -1581,10 +1581,27 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const float FollowSpeed = bCinematic || bRampLevel ? 2.0f : 3.0f;
                 CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, FocusHeightCm), DeltaSeconds, FollowSpeed);
             }
-        } else if (Snapshot != nullptr && AppliedCameraPreset == TEXT("Follow Vehicle")) {
+        } else if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Vehicle")
+            || AppliedCameraPreset == TEXT("Demo Service Follow"))) {
             auto Vehicle = Snapshot->vehicles.end();
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
-            if (FollowVehicleIdOverride != 0) {
+            if (AppliedCameraPreset == TEXT("Demo Service Follow")) {
+                for (const auto& Aircraft : Snapshot->aircraft) {
+                    const auto* ActiveBaggage = FindActiveAssignedService(
+                        *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
+                    if (ActiveBaggage == nullptr)
+                        ActiveBaggage = FindActiveAssignedService(
+                            *Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad);
+                    if (ActiveBaggage == nullptr) continue;
+                    Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveBaggage->assigned_vehicle,
+                        [](const auto& Item) { return Item.id; });
+                    if (Vehicle != Snapshot->vehicles.end()) {
+                        ServiceAircraft = &Aircraft;
+                        break;
+                    }
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end() && FollowVehicleIdOverride != 0) {
                 Vehicle = std::ranges::find(Snapshot->vehicles, FollowVehicleIdOverride,
                     [](const auto& Item) { return Item.id.value(); });
                 if (Vehicle != Snapshot->vehicles.end()) {
@@ -1621,17 +1638,38 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 FVector VehicleWorldPosition = FVector::ZeroVector;
                 if (AStaticMeshActor* VehicleActor = VehicleActors.FindRef(Vehicle->id.value()).Get()) {
                     VehicleWorldPosition = VehicleActor->GetActorLocation();
-                    CameraFocus = FMath::VInterpTo(CameraFocus, VehicleActor->GetActorLocation() + FVector(0.0f, 0.0f, 85.0f), DeltaSeconds, 5.0f);
+                    CameraFocus = FMath::VInterpTo(CameraFocus,
+                        VehicleActor->GetActorLocation() + FVector(0.0f, 0.0f, 85.0f), DeltaSeconds, 5.0f);
                 } else if (Vehicle->observed_position_m) {
                     VehicleWorldPosition = ToWorld(*Vehicle->observed_position_m, 160.0f);
-                    CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 5.0f);
+                    CameraFocus = FMath::VInterpTo(CameraFocus,
+                        ToWorld(*Vehicle->observed_position_m, 160.0f), DeltaSeconds, 5.0f);
                 }
 
                 // Prefer the vehicle assigned to an active simulator service,
                 // then view it from the service side of the aircraft.
                 const bool bVehicleOnlyFocus = FParse::Param(
                     FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
-                if (ServiceAircraft != nullptr && !bVehicleOnlyFocus) {
+                const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow");
+                if (bDemoServiceCamera) {
+                    FVector DemoFocus = VehicleWorldPosition + FVector(0.0f, 0.0f, 130.0f);
+                    if (ServiceAircraft != nullptr) {
+                        const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
+                            &airside::GateSnapshot::id);
+                        const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
+                            Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                        const FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                        // Keep both the active baggage vehicle and its aircraft in frame;
+                        // the weighted focus favors the equipment without clipping context.
+                        DemoFocus = FMath::Lerp(AircraftWorldPosition, DemoFocus, 0.68f);
+                        const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
+                        if (!VehicleFromAircraft.IsNearlyZero()) {
+                            const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                            CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                        }
+                    }
+                    CameraFocus = FMath::VInterpTo(CameraFocus, DemoFocus, DeltaSeconds, 5.0f);
+                } else if (ServiceAircraft != nullptr && !bVehicleOnlyFocus) {
                     const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
                         &airside::GateSnapshot::id);
                     const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
@@ -1857,6 +1895,13 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
         CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 10500.0f; CameraYaw = 325.0f; CameraPitch = -12.0f;
+    } else if (bDemoAirport && Preset == TEXT("Demo Service Follow")) {
+        // Tighter presentation-only framing keeps an actively assigned service vehicle
+        // and its aircraft in view together; position and service selection still come
+        // exclusively from the authoritative simulator snapshot.
+        CameraFocus = ToWorld({0.0, 430.0}, 220.0f);
+        CameraDistance = 8500.0f; CameraYaw = 325.0f; CameraPitch = -18.0f;
+        CameraComponent->SetFieldOfView(55.0f);
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {
@@ -1882,9 +1927,11 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     // also offsets simulator entities when the operational scenario uses a local
     // graph, so remove that offset from these fixed camera anchors. Follow views
     // retain the offset and track the actual simulator snapshot positions.
-    if (Subsystem != nullptr && Preset != TEXT("Follow Aircraft") && Preset != TEXT("Follow Vehicle"))
+    if (Subsystem != nullptr && Preset != TEXT("Follow Aircraft") && Preset != TEXT("Follow Vehicle")
+        && Preset != TEXT("Demo Service Follow"))
         CameraFocus -= Subsystem->GetPresentationOffsetCm();
-    if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail"))
+    if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail")
+        && Preset != TEXT("Demo Service Follow"))
         CameraComponent->SetFieldOfView(48.0f);
     if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
         CameraDistance = FollowVehicleDistanceOverrideCm;

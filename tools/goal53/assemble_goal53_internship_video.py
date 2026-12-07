@@ -72,7 +72,6 @@ def main() -> None:
 
     font = "C\\:/Windows/Fonts/arial.ttf"
     banner = "drawbox=x=0:y=0:w=1920:h=132:color=0x071421dd:t=fill"
-    lower = "drawbox=x=0:y=1030:w=1920:h=170:color=0x071421dd:t=fill"
     taxi_title_end = min(6.0, args.taxi_duration)
     taxi_text = (
         f"drawtext=fontfile='{font}':text='RAMP LAB  |  SYNTHETIC AIRPORT':"
@@ -86,19 +85,19 @@ def main() -> None:
     departure_start = max(pushback_ready, args.recovery_duration - 5.0)
     recovery_text = (
         f"drawtext=fontfile='{font}':text='TURNAROUND  |  Parallel service tasks':"
-        f"fontcolor=white:fontsize=34:x=74:y=1080:enable='between(t,0,{outage_start:g})',"
+        f"fontcolor=white:fontsize=34:x=74:y=38:enable='between(t,0,{outage_start:g})',"
         f"drawtext=fontfile='{font}':text='OUTAGE  |  BaggageCart-1 unavailable; backup assigned':"
-        f"fontcolor=white:fontsize=34:x=74:y=1080:enable='between(t,{outage_start:g},{outage_end:g})',"
+        f"fontcolor=white:fontsize=34:x=74:y=38:enable='between(t,{outage_start:g},{outage_end:g})',"
         f"drawtext=fontfile='{font}':text='RECOVERY  |  Simulator updates baggage task duration':"
-        f"fontcolor=white:fontsize=34:x=74:y=1080:enable='between(t,{outage_end:g},{pushback_ready:g})',"
+        f"fontcolor=white:fontsize=34:x=74:y=38:enable='between(t,{outage_end:g},{pushback_ready:g})',"
         f"drawtext=fontfile='{font}':text='TURNAROUND  |  Service tasks complete; ready for pushback':"
-        f"fontcolor=white:fontsize=34:x=74:y=1080:enable='between(t,{pushback_ready:g},{departure_start:g})',"
+        f"fontcolor=white:fontsize=34:x=74:y=38:enable='between(t,{pushback_ready:g},{departure_start:g})',"
         f"drawtext=fontfile='{font}':text='DEPARTURE  |  AX101 departs per simulator state':"
-        f"fontcolor=white:fontsize=34:x=74:y=1080:enable='between(t,{departure_start:g},{args.recovery_duration:g})'"
+        f"fontcolor=white:fontsize=34:x=74:y=38:enable='between(t,{departure_start:g},{args.recovery_duration:g})'"
     )
     filters = (
         f"[0:v]trim=start={args.taxi_start:g}:duration={args.taxi_duration:g},setpts=PTS-STARTPTS,{banner},{taxi_text}[taxi];"
-        f"[1:v]trim=start=0:duration={args.recovery_duration:g},setpts=PTS-STARTPTS,{lower},{recovery_text}[recovery];"
+        f"[1:v]trim=start=0:duration={args.recovery_duration:g},setpts=PTS-STARTPTS,{banner},{recovery_text}[recovery];"
         "[taxi][recovery]concat=n=2:v=1:a=0,fps=25,format=yuv420p[outv]"
     )
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
