@@ -3811,3 +3811,19 @@ Nine sampled in-session telemetry points measured 59.7–88.9 approximate FPS, z
 | Goal 53 / internship demonstration complete | NO | Airport-wide visual and cold-launch reliability gates remain open |
 
 The [v12 assessment](../evidence/goal53/internship-demo-readiness-20261208/goal53-internship-showcase-v12-taxifollow-assessment.json), [full packaged-runtime video](../evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v12-taxifollow-full.mp4), [90-second captioned draft](../evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v12-taxifollow-captioned-draft.mp4), [overview frame](../evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v12-taxifollow-full.camera.png), [baggage service frame](../evidence/goal53/internship-demo-readiness-20261208/v12-review-55s.png), and [taxi frame](../evidence/goal53/internship-demo-readiness-20261208/v12-review-75s.png) are retained as actual package evidence. KAUO remains `DATA_BLOCKED`; Cesium was present in the packaged runtime; spend remains $0.
+
+### Continuation — repair packaged camera override path — 2026-12-08
+
+The capture tool's documented `--camera` option previously wrote only the requested camera into metadata; the packaged runtime remained on Overview. I traced both Unreal command-line consumers: a nested quoted multiword preset was doubled by Windows argument serialization, and the airport screenshot timer reapplied the parsed value after startup. The recorder now sends a quote-free underscore token, and the viewer resolves it in both startup and screenshot-timer paths. A presentation-only fixed-camera flag suppresses only the timed preset director; follow cameras continue to read active entities and positions from the C++ simulator snapshot.
+
+I built a fresh UE 5.8 Win64 Development package (runtime binary SHA-256 `62a8d3a0401e638ff73868674f3463feb8d292885ccae5268beb3c815aeb7692`) and captured a 30-second preview from the actual packaged runtime at 60×. The runtime log confirms `Demo Service Follow` is selected and held. A frame near simulation second 1,700 shows aircraft, baggage equipment, and apron together. The broad empty turf, rough scene composition, hard shadows, and equipment readability still fail the unchanged visual gate; the frame is camera-path proof only. Original Goal 53 warmed/cold performance criteria remain unmeasured by this preview. Evidence is in the [v16 camera override bundle](../evidence/goal53/internship-demo-readiness-20261208/camera-override-v16/assessment.json); build and capture artifacts are retained locally under ignored `artifacts/goal53-demo-readiness-camera-v16-*` paths.
+
+| Subgate | Result | Evidence |
+|---|---|---|
+| `--camera` controls a real packaged-runtime camera | PASS | v16 package log and direct packaged frame in `camera-override-v16/` |
+| Multiword camera argument survives Windows and Unreal parsing | PASS | Runtime log shows exactly `Demo Service Follow`; no subsequent director override |
+| Follow target and transform authority | PRESERVED | Packaged follow diagnostics and vehicle/aircraft state derive from C++ snapshots; no simulator source change |
+| Airport-wide visual realism / original Goal 53 gate | FAIL / unchanged | Direct v16 frame; empty turf, sparse surroundings, and visible equipment realism gaps remain |
+| Original fixed-view/warmed/cold performance gates | NOT REASSESSED | 30-second preview is not the original test suite |
+| KAUO status / spend | `DATA_BLOCKED` / $0 | No KAUO or billing changes |
+| Internship demonstration ready / Goal 53 complete | NO | Full airport visual and runtime reliability gates remain open |

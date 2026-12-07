@@ -256,10 +256,19 @@ void ARampLabWorldActor::BeginPlay()
     FuelHoseMaterial = CreateMaterial(FLinearColor(0.070f, 0.063f, 0.048f));
     BaggageMaterial = CreateMaterial(FLinearColor(0.005f, 0.16f, 0.30f));
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
+    bFixedCameraPresentation = FParse::Param(FCommandLine::Get(), TEXT("RampLabFixedCamera"));
     bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
-    const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
+    auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
-    ApplyCameraPreset(bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
+    FString RequestedCameraPreset;
+    const bool bHasRequestedCameraPreset = FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), RequestedCameraPreset)
+        && !RequestedCameraPreset.IsEmpty();
+    RequestedCameraPreset.ReplaceInline(TEXT("_"), TEXT(" "));
+    const FString InitialCameraPreset = bHasRequestedCameraPreset
+        ? RequestedCameraPreset : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
+    if (bHasRequestedCameraPreset && Subsystem != nullptr)
+        Subsystem->SetCameraPreset(InitialCameraPreset);
+    ApplyCameraPreset(InitialCameraPreset);
     if (auto* Controller = GetWorld()->GetFirstPlayerController()) {
         EnableInput(Controller);
         if (InputComponent != nullptr)
@@ -326,7 +335,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         AutonomyTrail.Reset();
         Reconcile(*Snapshot, DeltaSeconds);
     }
-    if (Subsystem->IsDemoMode() && !bCaptureRun) {
+    if (Subsystem->IsDemoMode() && !bCaptureRun && !bFixedCameraPresentation) {
         const int64 Time = Subsystem->GetPlaybackTime().count();
         int32 DesiredStage = 0;
         FString DesiredPreset(TEXT("Overview"));

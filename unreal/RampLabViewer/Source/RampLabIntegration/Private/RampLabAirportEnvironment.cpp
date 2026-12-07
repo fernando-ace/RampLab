@@ -343,6 +343,7 @@ void ARampLabAirportEnvironment::BeginPlay()
     double ScreenshotSettleSeconds = 2.0;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), ScreenshotCameraPreset);
     ScreenshotCameraPreset.ReplaceInline(TEXT("\""), TEXT(""));
+    ScreenshotCameraPreset.ReplaceInline(TEXT("_"), TEXT(" "));
     FParse::Value(FCommandLine::Get(), TEXT("RampLabScreenshotDelaySeconds="), ScreenshotDelaySeconds);
     if (!FMath::IsFinite(ScreenshotDelaySeconds) || ScreenshotDelaySeconds < 0.0) {
         UE_LOG(LogRampLab, Warning, TEXT("Ignoring invalid RampLabScreenshotDelaySeconds override: %.3f"), ScreenshotDelaySeconds);

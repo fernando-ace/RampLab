@@ -140,6 +140,7 @@ private:
     uint32 FollowVehicleIdOverride{0};
     float FollowVehicleDistanceOverrideCm{0.0f};
     bool bCaptureRun{false};
+    bool bFixedCameraPresentation{false};
     bool bDebugVisualization{false};
     int32 CaptureStage{0};
     float CaptureExitCountdown{-1.0f};

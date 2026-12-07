@@ -178,6 +178,13 @@ def main() -> None:
         "-RampLabHideControlPanel",
         f'-abslog="{runtime_log}"',
     ]
+    if args.camera:
+        if any(char in args.camera for char in '"\r\n'):
+            parser.error("camera preset cannot contain a quote or newline")
+        # Avoid nested quotes in the native Windows command line: Unreal's
+        # FParse sees them doubled. Underscores round-trip preset spaces.
+        camera_token = args.camera.strip().replace(" ", "_")
+        command.extend([f"-RampLabCameraPreset={camera_token}", "-RampLabFixedCamera"])
     if args.camera_diagnostics:
         command.append("-RampLabCameraDiagnostics")
     process = subprocess.Popen(command, cwd=game.parent)

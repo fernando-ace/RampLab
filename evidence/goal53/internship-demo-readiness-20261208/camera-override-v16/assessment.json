@@ -1,0 +1,14 @@
+{
+  "capture": "preview-only packaged Win64 Development runtime",
+  "engine": "Unreal Engine 5.8",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": "Demo Service Follow",
+  "playback_speed": 60,
+  "recorded_at_simulation_second_approx": 1700,
+  "image": "packaged-demo-service-follow.png",
+  "image_sha256": "0fa4647ef5df255b484a4bc2296efca7917857d0a686de5a4b2b61709bbf251b",
+  "runtime_binary_sha256": "62a8d3a0401e638ff73868674f3463feb8d292885ccae5268beb3c815aeb7692",
+  "runtime_log": "packaged-demo-service-follow.runtime.log",
+  "outcome": "PASS: requested packaged camera preset remained active and followed simulator-snapshot activity; this preview does not pass or replace any original visual, performance, or reliability acceptance gate.",
+  "spend_usd": 0
+}
