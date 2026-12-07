@@ -1752,8 +1752,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
     } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
-        CameraFocus = ToWorld({-180.0, 250.0}, 420.0f); CameraDistance = 68000.0f;
-        CameraYaw = -36.0f; CameraPitch = -16.0f;
+        // The internship opening shot must establish the whole fictional airfield,
+        // rather than frame only the active stand and expose an empty apron.
+        // This demo-only preset does not change the fixed Goal 53 reference cameras.
+        CameraFocus = ToWorld({-40.0, 260.0}, 180.0f); CameraDistance = 148000.0f;
+        CameraYaw = -36.0f; CameraPitch = -29.0f;
+        CameraComponent->SetFieldOfView(52.0f);
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {

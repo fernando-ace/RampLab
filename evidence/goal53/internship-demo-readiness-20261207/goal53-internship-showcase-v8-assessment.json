@@ -1,0 +1,56 @@
+{
+  "assessment_date": "2026-12-07",
+  "status": "INCOMPLETE",
+  "iteration": "Widen demo-only Portfolio Overview; preserve fixed reference cameras",
+  "package": {
+    "build": "PASS: packaged Win64 Unreal Development build with project-local CesiumForUnreal",
+    "runtime_executable_sha256": "3ace1f06faa65b3ca33a7b4f84a8bd35277924412b5efddc947d728d709b7e56",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "resolution": "1920x1200",
+    "playback_speed": "32x",
+    "capture_duration_seconds": 90,
+    "capture_fps": 30,
+    "raw_video": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v8-full.mp4",
+    "raw_video_sha256": "6a6570e9dea4cc1d369c557cf43c1d99a2aca9a8f124bc4ef53d769bc061ac9a",
+    "captioned_video": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v8-captioned-draft.mp4",
+    "captioned_video_sha256": "bd65bd04a0b5c9afa601556c8066e5b954db8f8aad8dbf938c50373384bff872",
+    "captioned_video_sidecar": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v8-captioned-draft.json",
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v8-full.runtime.normalized.log",
+    "runtime_log_raw_sha256": "25DDF0A14A7B38464E1C745C7EDB8E0EF95565B28511AB05C426EE345E0E6DBD",
+    "runtime_log_normalization": "Only line endings and trailing whitespace removed; raw capture output remains locally available."
+  },
+  "visual_review": {
+    "opening_composition": "IMPROVED: shows runway, apron, terminal campus, hangars and landscaping in one packaged view",
+    "airport_quality_gate": "FAIL",
+    "remaining_deficiencies": [
+      "Large empty apron and turf remain dominant.",
+      "Terminal and hangar silhouettes remain simple and small in the wide opening.",
+      "Aircraft and GSE still lack the detail and screen-space presence required by the unchanged Goal 53 visual bar.",
+      "Scene does not reach the professional realism target."
+    ],
+    "service_and_taxi_sequence": "Preserved from v7 and verified in actual v8 packaged frames.",
+    "employer_readiness": "NOT READY; technical preview only"
+  },
+  "performance": {
+    "telemetry_observations": 10,
+    "approximate_fps_range": "73.9-99.7",
+    "sampled_frames_over_500ms": 0,
+    "maximum_reported_frame_delta_seconds": 0.225,
+    "scope": "One demo capture session; not a replacement for fixed-view or cold-start suites.",
+    "cold_start_gate": "FAIL carried forward from seven 21.7-34.5 FPS views and the eighth-view D3D12 startup stall."
+  },
+  "integrity": {
+    "fixed_reference_camera_presets_changed": false,
+    "simulator_or_safety_source_changed": false,
+    "simulator_authority": "C++23 deterministic engine; Unreal presentation-only",
+    "airport": "fictional synthetic Demo Airport",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "visual_evidence": [
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v8-overview.png",
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v8-service-closeup.png",
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v8-taxi-out.png"
+  ],
+  "regression_evidence": "evidence/goal53/internship-demo-readiness-20261207/simulator-ctest-20261207.log: 232/232 C++ tests pass; camera change does not modify simulator code."
+}
