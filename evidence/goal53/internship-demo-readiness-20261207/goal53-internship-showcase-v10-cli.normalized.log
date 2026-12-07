@@ -1,0 +1,55 @@
+
+=== Simulation Complete ===
+
+Scenario: internship_showcase
+Seed: 42
+Simulated duration: 00:52:48
+
+Aircraft
+AX101
+  Turnaround: 42.0 min
+  Departure delay: 15.1 min
+  Service waiting: 24.9 min
+AR401
+  Turnaround: 41.3 min
+  Departure delay: 17.8 min
+  Service waiting: 30.6 min
+
+Fleet
+Fuel truck utilization: 12.1%
+Baggage cart utilization: 21.8%
+
+Summary
+Average turnaround: 41.6 min
+Delayed aircraft: 2 / 2
+
+Turnaround Operations
+Completed: 2 / 2  Delayed: 2  Failed/timeouts: 0
+Mean departure delay: 16.4 min  On-time rate: 0.0%
+Task wait total/max: 3331/896 sec  Replans: 1  Reassignments: 1  Unresolved service requests: 0
+Fleet safety: collisions=0 minimum_separation_m=24.1 reservations=2 contentions=1 outstanding_reservations=0 service_requests=12/12/0 unfinished_requests=0
+Deterministic event digest: 16374129867903465258
+Resource utilization Fueling: 1.9%
+Resource utilization BaggageUnload: 0.6%
+Resource utilization Deboarding: 1.3%
+Resource utilization CabinCleaning: 0.9%
+Resource utilization BaggageLoad: 0.0%
+Resource utilization PushbackPreparation: 7.6%
+TO-AX101 / AX101 ready=2521 sec slack=-21 sec critical_path=5,6
+  task=1 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=2 Fueling Completed wait=428 sec requires=fuel_truck resource=FuelTruck-1
+  task=3 BaggageUnload Completed wait=518 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=4 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=5 BaggageLoad Completed wait=548 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=6 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+TO-AR401 / AR401 ready=2749 sec slack=-849 sec critical_path=11,12
+  task=7 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=8 Fueling Completed wait=489 sec requires=fuel_truck resource=FuelTruck-1
+  task=9 BaggageUnload Completed wait=452 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=10 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=11 BaggageLoad Completed wait=896 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=12 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+
+Simulated time: 3168.000000 seconds
+Execution time: 1.883455 seconds
+Illustrative simulation speed: 1682x real time

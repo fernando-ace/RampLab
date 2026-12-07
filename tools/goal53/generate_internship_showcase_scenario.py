@@ -36,7 +36,15 @@ def main() -> None:
     primary["scheduled_arrival_seconds"] = 0
     primary["scheduled_departure_seconds"] = 1900
     primary["target_off_block_seconds"] = 2500
-    data["aircraft"] = [primary]
+
+    # A second canonical arrival keeps the synthetic airport visibly active
+    # during AX101's turnaround, without introducing new airport geometry or
+    # changing any simulator rules. Stagger it so both complete in one run.
+    secondary = aircraft["AR401"]
+    secondary["scheduled_arrival_seconds"] = 220
+    secondary["scheduled_departure_seconds"] = 2100
+    secondary["target_off_block_seconds"] = 1900
+    data["aircraft"] = [primary, secondary]
 
     fleet = data["fleet"]["vehicles"]
     fleet.append({
@@ -63,8 +71,8 @@ def main() -> None:
         "scenario_sha256": hashlib.sha256(rendered.encode("utf-8")).hexdigest(),
         "modifications": [
             "preserve canonical airport design and movement graph",
-            "use AX101 for arrival, stand turnaround and departure in one simulator run",
-            "focus the run on one active flight so every operation is visible and attributable",
+            "use AX101 and canonical AR401 for staggered arrival, stand turnaround and departure in one simulator run",
+            "keep two active flights visible while preserving a clear AX101 disruption and recovery narrative",
             "add a same-class backup baggage resource at the existing maintenance yard node",
             "schedule one baggage vehicle outage and one simulator task-duration change",
         ],

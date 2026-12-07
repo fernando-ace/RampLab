@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "status": "SIMULATOR_FIXTURE_PASS; PACKAGED_VISUAL_GATE_PENDING",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "87ee49e15247273cebdfab2b2003fb1b4f835d6e61639d42cb862597eb0cbbd4",
+  "simulator": "Existing Release C++ CLI; seed 42",
+  "aircraft": [
+    {
+      "id": 1,
+      "state": "Departed",
+      "arrival_seconds": 1,
+      "departure_seconds": 2804,
+      "departure_delay_seconds": 904,
+      "completed_tasks": 6,
+      "unfinished_tasks": 0,
+      "flight_number": "AX101"
+    },
+    {
+      "id": 2,
+      "state": "Departed",
+      "arrival_seconds": 271,
+      "departure_seconds": 3168,
+      "departure_delay_seconds": 1068,
+      "completed_tasks": 6,
+      "unfinished_tasks": 0,
+      "flight_number": "AR401"
+    }
+  ],
+  "simulated_duration_seconds": 3168,
+  "turnarounds": {
+    "completed": 2,
+    "total": 2,
+    "failed_or_timed_out": 0
+  },
+  "task_reassignments": 1,
+  "unresolved_service_requests": 0,
+  "fleet_safety": {
+    "collisions": 0,
+    "minimum_vehicle_separation_m": 24.131643,
+    "unfinished_requests": 0
+  },
+  "surface_safety": {
+    "aircraft_aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0
+  },
+  "event_digest": 16374129867903465258,
+  "event_stream_sha256": "feeb4f8b785073c271f8ac6cfc9369ca604f00a7907e40cf9825e67d4762b275",
+  "repeat_run_event_stream_identical": true,
+  "disruption": "AX101 baggage vehicle outage and reassignment to BaggageCart-Backup at 1220s; its BaggageLoad duration changes to 480s at 1400s.",
+  "simulator_or_airport_design_sources_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "cli_log": "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v10-cli.normalized.log"
+}

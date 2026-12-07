@@ -1416,6 +1416,44 @@ aircraft:
     - baggage_load
   operation_type: arrival_turnaround
   arrival_exit: exit_-250
+- id: AR401
+  operation_type: arrival_turnaround
+  gate: A4
+  arrival_exit: exit_-250
+  scheduled_arrival_seconds: 220
+  scheduled_departure_seconds: 2100
+  turnaround_id: TO-AR401
+  target_off_block_seconds: 1900
+  service_tasks:
+  - id: deboard
+    type: deboarding
+    duration_seconds: 20
+  - id: fuel
+    type: fueling
+    duration_seconds: 30
+  - id: baggage_unload
+    type: baggage
+    duration_seconds: 20
+    prerequisites:
+    - deboard
+    - fuel
+  - id: clean
+    type: cabin_cleaning
+    duration_seconds: 15
+    prerequisites:
+    - deboard
+  - id: baggage_load
+    type: baggage_load
+    duration_seconds: 20
+    prerequisites:
+    - baggage_unload
+    - clean
+  - id: pushback
+    type: pushback_preparation
+    duration_seconds: 120
+    prerequisites:
+    - fuel
+    - baggage_load
 surface_operations:
   departure_handoff: hold_09
   runway_node: hold_09

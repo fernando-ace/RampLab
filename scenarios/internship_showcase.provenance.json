@@ -3,11 +3,11 @@
   "source": "scenarios/ramplab_demo_airport.yaml",
   "source_sha256": "dd7b945686295f32e963e1e33d3dbac2f22b26e3e0636cb30bc6f48e0163f31c",
   "generation": "python tools/goal53/generate_internship_showcase_scenario.py",
-  "scenario_sha256": "987188489b8f9cbb0be569f103ebdcd1b865ca87a7b8843043a7352d9147e1ee",
+  "scenario_sha256": "87ee49e15247273cebdfab2b2003fb1b4f835d6e61639d42cb862597eb0cbbd4",
   "modifications": [
     "preserve canonical airport design and movement graph",
-    "use AX101 for arrival, stand turnaround and departure in one simulator run",
-    "focus the run on one active flight so every operation is visible and attributable",
+    "use AX101 and canonical AR401 for staggered arrival, stand turnaround and departure in one simulator run",
+    "keep two active flights visible while preserving a clear AX101 disruption and recovery narrative",
     "add a same-class backup baggage resource at the existing maintenance yard node",
     "schedule one baggage vehicle outage and one simulator task-duration change"
   ],
