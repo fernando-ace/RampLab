@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -111,6 +112,14 @@ def portable_path(path: Path) -> str:
         return str(path.resolve())
 
 
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, required=True)
@@ -128,6 +137,9 @@ def main() -> None:
     output = args.output.resolve()
     if not game.is_file():
         parser.error(f"Packaged executable not found: {game}")
+    runtime_game = game.parent / "RampLabViewer" / "Binaries" / "Win64" / "RampLabViewer.exe"
+    if not runtime_game.is_file():
+        parser.error(f"Packaged game binary not found alongside launcher: {runtime_game}")
     if not scenario.is_file():
         parser.error(f"Scenario file not found: {scenario}")
     if output.exists():
@@ -143,8 +155,8 @@ def main() -> None:
     camera_capture = output.with_suffix(".camera.png")
     if camera_capture.exists():
         parser.error(f"Refusing to overwrite existing camera screenshot: {camera_capture}")
-    if args.preview and not 3 <= args.duration <= 10:
-        parser.error("preview duration must be between 3 and 10 seconds")
+    if args.preview and not 3 <= args.duration <= 30:
+        parser.error("preview duration must be between 3 and 30 seconds")
     if not args.preview and not 60 <= args.duration <= 90:
         parser.error("--duration must be within the 60–90 second goal")
     if not 1 <= args.fps <= 60 or not 0.1 <= args.playback_speed <= 60:
@@ -227,6 +239,8 @@ def main() -> None:
         "runtime": "Packaged Win64 Unreal Development build",
         "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
         "executable": portable_path(game),
+        "runtime_executable": portable_path(runtime_game),
+        "runtime_executable_sha256": file_sha256(runtime_game),
         "scenario": portable_path(scenario),
         "camera": args.camera,
         "camera_sequence": (

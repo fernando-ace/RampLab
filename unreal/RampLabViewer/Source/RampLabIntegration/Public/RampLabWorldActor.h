@@ -144,6 +144,10 @@ private:
     int32 CaptureStage{0};
     float CaptureExitCountdown{-1.0f};
     int32 DemoCameraStage{-1};
+    FVector DemoCameraTransitionStartLocation{FVector::ZeroVector};
+    FRotator DemoCameraTransitionStartRotation{FRotator::ZeroRotator};
+    float DemoCameraTransitionElapsed{0.0f};
+    bool bDemoCameraTransitionActive{false};
     FRampLabAirportPlacement Placement;
     FVector CameraFocus{FVector::ZeroVector};
     float CameraDistance{62000.0f};

@@ -14,10 +14,18 @@ KAUO is not the demo airport. Its operational geometry/readiness status remains 
 - Build the core and package the Win64 Development Game following [Unreal development](unreal-development.md). Keep the full Unreal package directory together; the executable depends on adjacent cooked content and plugin files.
 - Build/capture at 1920×1200. Do not change the Goal 53 performance test resolution or its reference camera set.
 
+Package the current presentation build (about six minutes on the validated workstation):
+
+```powershell
+$project = (Resolve-Path '.\unreal\RampLabViewer\RampLabViewer.uproject').Path
+$archive = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261206\camera-sequence-package-v4'
+& 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output
+```
+
 Set paths in PowerShell from the repository root:
 
 ```powershell
-$viewer = (Resolve-Path '.\artifacts\goal53-demo-readiness-20261206\taxi-sequence-package\Windows\RampLabViewer.exe').Path
+$viewer = (Resolve-Path '.\artifacts\goal53-demo-readiness-20261206\camera-sequence-package-v4\Windows\RampLabViewer.exe').Path
 $scenario = (Resolve-Path '.\scenarios\ramplab_demo_airport.yaml').Path
 $runLog = Join-Path $PWD 'artifacts\goal53-live-demo-taxi.log'
 ```
@@ -34,11 +42,11 @@ $runLog = Join-Path $PWD 'artifacts\goal53-live-demo-taxi.log'
 3. For the disruption/recovery run, repeat with the packaged executable, `scenarios\turnaround_disrupted.yaml`, 4× speed, and a different `-abslog` path. This scenario's director cues are Overview, Gate A1 (~55 sim seconds), vehicle follow (~125), cinematic (~210), and aircraft follow (~420). The known outage is at ~130 sim seconds; backup reassignment follows. The runtime logs also record a baggage-task duration update at ~200 sim seconds.
 4. Confirm claims against the corresponding runtime log and the engine event/snapshot output. If an expected scenario event is absent, do not narrate the recovery as successful. Use the UI's pause control or close the window to end the session.
 
-The camera director currently switches fixed presets and interpolates follow-camera tracking; transitions between the fixed presets are cuts. Do not describe them as cinematic camera moves. Manual camera selection remains available in the viewer. The present camera composition and synthetic scenery are not strong enough for an unsupervised CEO presentation.
+The director now eases fixed-preset changes over 2.4 seconds in the packaged demo mode. This is a smooth interpolation, not an authored orbit/dolly path; do not call it a cinematic camera move. The actual v4 package preview and recovery capture verify the easing. Manual camera selection remains available in the viewer. The present camera composition and synthetic scenery are not strong enough for an unsupervised CEO presentation.
 
 ## Video evidence
 
-[`goal53-internship-runtime-montage-draft-v1.mp4`](../evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v1.mp4) is an 80-second, 1920×1200/25 fps edit assembled from two actual packaged Windows Graphics Capture recordings. The first 20 seconds use the canonical taxi session at 10× playback; the remaining 60 seconds use the disrupted turnaround session at 4×. It demonstrates scenario/event coverage, not a continuous end-to-end turnaround. The recovery footage ends before full service completion and departure. The edit uses captions and trims only; it is not an offline render. Inspect the JSON sidecar for source hashes and segment boundaries.
+[`goal53-internship-runtime-montage-draft-v2.mp4`](../evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v2.mp4) is an 80-second, 1920×1200/25 fps edit assembled from two actual packaged Windows Graphics Capture recordings. The first 20 seconds use the canonical taxi session at 10× playback; the remaining 60 seconds use the disrupted turnaround session at 4×. It demonstrates scenario/event coverage, not a continuous end-to-end turnaround. The recovery footage ends before full service completion and departure. The edit uses captions and trims only; it is not an offline render. Inspect the JSON sidecar for source hashes and segment boundaries.
 
 Recreate a packaged recording with `tools/goal53/record_goal53_packaged_demo.py` after installing the pinned capture requirement into the ignored local tooling directory:
 
@@ -52,6 +60,6 @@ Choose a new output path every time; the recorder refuses to overwrite evidence.
 ## Current known limitations
 
 - The package and warmed views have met the measured warmed FPS threshold in prior full-suite runs, but cold-start reliability and some fixed-view samples remain adverse; use the latest Goal 53 report rather than generalizing from this demo capture.
-- The airport is sparse and stylized; the service vehicles are too small/low-detail in many cuts. Fixed preset changes are abrupt, not smooth dolly/orbit motion.
+- The airport is sparse and stylized; the service vehicles are too small/low-detail in many cuts. Preset changes now ease over 2.4 seconds, but there is no authored dolly/orbit path.
 - The montage does not show the whole arrival-to-departure lifecycle in one run and is not ready for an employer-facing presentation without a candid framing as a technical preview.
 - The video FPS is an encoder output rate. Use runtime logs/telemetry for application performance, not the encoded frame rate.

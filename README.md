@@ -152,7 +152,9 @@ The viewer starts with `scenarios/baseline.yaml` and its configured seed. Its co
 
 ### Internship demonstration workflow
 
-The current demo is an engineering preview, not an employer-ready visual presentation. Its actual packaged-runtime montage is a two-scenario edit: deterministic taxi arrival followed by a separate baggage-cart disruption/reassignment run. The camera director is presentation-only; C++ snapshots remain authoritative. The edit does not show a complete turnaround or departure, and direct visual review still fails the Goal 53 airport quality gate. Use the [live-demo runbook](docs/goal53-internship-demo-runbook.md) to launch both scenarios and check event logs. The [packaged-runtime draft video](evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v1.mp4) is labeled draft for that reason. Goal 53's [acceptance report](docs/goal53-asset-first-production-visuals.md) records the unchanged visual, performance, safety, and KAUO boundaries.
+![Actual packaged-runtime frame during the disrupted turnaround sequence](evidence/goal53/internship-demo-readiness-20261206/montage-v2-review-72.png)
+
+The current demo is an engineering preview, not an employer-ready visual presentation. Its actual packaged-runtime montage is a two-scenario edit: deterministic taxi arrival followed by a separate baggage-cart disruption/reassignment run. The camera director is presentation-only; C++ snapshots remain authoritative. The edit does not show a complete turnaround or departure, and direct visual review still fails the Goal 53 airport quality gate. Use the [live-demo runbook](docs/goal53-internship-demo-runbook.md) to launch both scenarios and check event logs. The [packaged-runtime draft video](evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v2.mp4) is labeled draft for that reason. Goal 53's [acceptance report](docs/goal53-asset-first-production-visuals.md) records the unchanged visual, performance, safety, and KAUO boundaries.
 
 ## Parallel experiments
 

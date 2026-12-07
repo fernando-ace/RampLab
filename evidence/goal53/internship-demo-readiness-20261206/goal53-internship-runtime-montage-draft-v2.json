@@ -1,0 +1,32 @@
+{
+  "status": "draft; packaged-runtime visual acceptance remains failed",
+  "assembly": "trim, caption and concatenate packaged-runtime footage only",
+  "segments": [
+    {
+      "scenario": "ramplab_demo_airport",
+      "source": "evidence/goal53/internship-demo-readiness-20261206/packaged-canonical-taxi-camera-sequence-draft-v1.mp4",
+      "source_sha256": "5d7d740c25e9a6acc940bff21d65e771e086dc105533589aa5aceed1b3bf0d8a",
+      "source_seconds": [
+        70,
+        90
+      ],
+      "playback_speed": 10
+    },
+    {
+      "scenario": "turnaround_disrupted",
+      "source": "evidence/goal53/internship-demo-readiness-20261206/packaged-recovery-demo-smoothed-camera-v1.mp4",
+      "source_sha256": "afa523771f622bc478ca204be960e67f089c66e94f0846d96ede3b371ec5b4e4",
+      "source_seconds": [
+        0,
+        60
+      ],
+      "playback_speed": 4
+    }
+  ],
+  "resolution": "1920x1200",
+  "target_fps": 25,
+  "video": "evidence/goal53/internship-demo-readiness-20261206/goal53-internship-runtime-montage-draft-v2.mp4",
+  "output_sha256": "5af6d4a33214d816f031ab2f69233e77852734aff9817407cd7c91946c0e42fc",
+  "runtime_build": "Unreal Engine 5.8.3 Win64 Development Game",
+  "eased_recovery_runtime_executable_sha256": "29BE6FF65C06A2EBABD38D1AAB44A020CEF88C3B408D866F06B10DB9D1171C34"
+}

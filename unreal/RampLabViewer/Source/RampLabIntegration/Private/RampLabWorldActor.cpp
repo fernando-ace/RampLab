@@ -354,6 +354,12 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         }
         if (DesiredStage != DemoCameraStage) {
             DemoCameraStage = DesiredStage;
+            if (CameraComponent != nullptr) {
+                DemoCameraTransitionStartLocation = CameraComponent->GetComponentLocation();
+                DemoCameraTransitionStartRotation = CameraComponent->GetComponentRotation();
+                DemoCameraTransitionElapsed = 0.0f;
+                bDemoCameraTransitionActive = true;
+            }
             Subsystem->SetCameraPreset(DesiredPreset);
             ApplyCameraPreset(DesiredPreset);
             UE_LOG(LogRampLab, Display, TEXT("Internship demo camera stage=%d preset=%s simulation_seconds=%lld"),
@@ -1675,8 +1681,23 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             MinimumCameraDistance, 260000.0f);
     }
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
-    CameraComponent->SetWorldRotation(Rotation);
-    CameraComponent->SetWorldLocation(CameraFocus - Rotation.Vector() * CameraDistance);
+    const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
+    if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
+        constexpr float BlendDurationSeconds = 2.4f;
+        DemoCameraTransitionElapsed = FMath::Min(BlendDurationSeconds,
+            DemoCameraTransitionElapsed + DeltaSeconds);
+        const float LinearAlpha = DemoCameraTransitionElapsed / BlendDurationSeconds;
+        const float SmoothAlpha = LinearAlpha * LinearAlpha * (3.0f - 2.0f * LinearAlpha);
+        CameraComponent->SetWorldLocation(FMath::Lerp(
+            DemoCameraTransitionStartLocation, TargetLocation, SmoothAlpha));
+        CameraComponent->SetWorldRotation(FQuat::Slerp(
+            DemoCameraTransitionStartRotation.Quaternion(), Rotation.Quaternion(), SmoothAlpha).Rotator());
+        if (LinearAlpha >= 1.0f) bDemoCameraTransitionActive = false;
+    } else {
+        bDemoCameraTransitionActive = false;
+        CameraComponent->SetWorldRotation(Rotation);
+        CameraComponent->SetWorldLocation(TargetLocation);
+    }
 }
 
 void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
@@ -1870,7 +1891,4 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     UE_LOG(LogRampLab, Display,
         TEXT("Camera preset applied: name='%s' focus=%s distance_cm=%.1f yaw=%.1f pitch=%.1f"),
         *Preset, *CameraFocus.ToCompactString(), CameraDistance, CameraYaw, CameraPitch);
-    const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
-    CameraComponent->SetWorldRotation(Rotation);
-    CameraComponent->SetWorldLocation(CameraFocus - Rotation.Vector() * CameraDistance);
 }
