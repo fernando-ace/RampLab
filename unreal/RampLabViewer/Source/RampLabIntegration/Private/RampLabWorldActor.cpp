@@ -350,7 +350,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 2480) { DesiredStage = 4; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (Time >= 2200) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
-            else if (Time >= 1750) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
+            else if (Time >= 1000) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
             else if (Time >= 250) { DesiredStage = 1; DesiredPreset = TEXT("Gate A1"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("turnaround_disrupted"), ESearchCase::IgnoreCase)) {

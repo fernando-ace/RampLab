@@ -1,0 +1,114 @@
+{
+  "assessment": "v22 packaged camera story; visual acceptance remains failed",
+  "package": {
+    "target": "UE 5.8.3 Win64 Development Game",
+    "runtime_sha256": "c8eee09f5858dac424fec516d94e9e3941aa1700113f53df2efdf915890ba4fd",
+    "rhi_override": "D3D11",
+    "project_default_rhi": "D3D12"
+  },
+  "capture": {
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "fps": 30,
+    "capture_method": "Windows Graphics Capture filtered to packaged RampLabViewer window",
+    "playback_speed": 36,
+    "camera_stage_simulation_seconds": {
+      "Portfolio Overview": 0,
+      "Gate A1": 250,
+      "Demo Service Follow": 1000,
+      "Cinematic": 2200,
+      "Demo Taxi Follow": 2480
+    }
+  },
+  "runtime_observations": {
+    "approximate_fps_samples": [
+      78.9,
+      91.6,
+      96.6,
+      96.1,
+      94.9,
+      94.0,
+      93.1,
+      92.1,
+      94.0
+    ],
+    "sampled_frames_over_500ms": 0,
+    "max_reported_frame_delta_seconds": 0.4,
+    "baggage_cart_outage_and_backup_reassignment": true,
+    "duration_update_seconds": 480,
+    "departures": 2,
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0
+  },
+  "visual_review": {
+    "airport_wide_gate": "FAIL",
+    "presentation_ready": "NO",
+    "findings": [
+      "Overview remains sparse with extensive flat turf and broad apron",
+      "Service approach composition is mostly empty foreground with aircraft dominating",
+      "Service follow shows isolated props and unfinished terrain",
+      "Baggage carts remain visually boxy at close range",
+      "Taxi follow is not convincingly grounded in coherent airport surroundings"
+    ]
+  },
+  "fixed_reference_performance": {
+    "result": "PASS with explicit D3D11 override; unchanged prior acceptance suite",
+    "cold_views": "12/12",
+    "cold_fps_range": [
+      64.4,
+      78.1
+    ],
+    "warmed_overview_fps_range": [
+      72.9,
+      75.7
+    ],
+    "sampled_frames_over_500ms": 0,
+    "D3D12_default_cold_start": "FAIL remains unresolved"
+  },
+  "integrity": {
+    "simulator_authority": "preserved",
+    "simulator_or_safety_sources_changed": false,
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "artifacts": {
+    "packaged_runtime_video": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v22-camera-story.mp4",
+      "sha256": "f22aa86890782e9996d213198edba3f647a60f7fca0621e0affc655bbc9613e5"
+    },
+    "captioned_draft": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v22-camera-story-captioned-draft.mp4",
+      "sha256": "1ce3fc693a66fa09b30f8280b7c8bf606554054b0999ec695ed10215e960feab"
+    },
+    "packaged_runtime_log": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v22-camera-story.runtime.log",
+      "sha256": "0fdc558331972f275db99e085fea175f49d040ca08a93c1006705933f25d27ca"
+    },
+    "capture_metadata": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v22-camera-story.json",
+      "sha256": "c5e725ee184d64e0999b9e42cfc40dab9780bc8352ff392521349800c5ce6fd0"
+    },
+    "overview_frame": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/v22-airport-overview.png",
+      "sha256": "718c283bb0a076022f047d80bfc7a4eba1bf933deb0bc0dca4d61a392beac757"
+    },
+    "service_approach_frame": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/v22-service-approach-30s.png",
+      "sha256": "a5f2039929ce232d6f3f0d1ddf03f4f113f6b1b4d3baef8b7a085d18eb69e38a"
+    },
+    "service_follow_frame": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/v22-service-follow-40s.png",
+      "sha256": "16a26d1e9e6ae01de690b0ac3724e097b4562c8b61b1e88899c9fdd81aef6f2c"
+    },
+    "baggage_frame": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/v22-baggage-handling-56s.png",
+      "sha256": "ac54f3441ccd13d134433c19559db70472786db8443796803ed26fecc2726df8"
+    },
+    "taxi_frame": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/v22-taxi-follow-76s.png",
+      "sha256": "34c9395751de4c57abdb1de4d6d5fb964d641ae1f4503413d578b293adcd916d"
+    }
+  }
+}
