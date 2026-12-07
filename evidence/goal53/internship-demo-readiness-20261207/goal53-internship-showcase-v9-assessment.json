@@ -1,0 +1,82 @@
+{
+  "assessment_date": "2026-12-07",
+  "status": "INCOMPLETE",
+  "iteration": "Gate autonomous LiDAR rays behind explicit debug presentation",
+  "package": {
+    "build": "PASS: packaged Win64 Unreal Development build with project-local CesiumForUnreal",
+    "build_log": "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-v9-package.normalized.log",
+    "runtime_executable_sha256": "47e41c958a88188b69e363b089c7296da97f25f4e31743f10c405633838b0855",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "resolution": "1920x1200",
+    "playback_speed": "32x",
+    "capture_duration_seconds": 90,
+    "capture_fps": 30,
+    "raw_video": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v9-full.mp4",
+    "raw_video_sha256": "5803f4aa0f8c84ffae649e9f92f4c2a4d75784681838741ccb4fbb3d3ef385a6",
+    "captioned_video": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v9-captioned-draft.mp4",
+    "captioned_video_sha256": "2a70ed337cd0c5cfbb98901e7c438dddccca4039320e0197a2720bf2b676deb3",
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v9-full.runtime.normalized.log",
+    "build_log_raw_sha256": "d6952eade815481da51a1361363739f9bfdf61ae800c0807c13114fe180db3b3",
+    "runtime_log_raw_sha256": "bc8463da087006a8a819c9c92492c3b34ca0cc59305fd87aca547816eb8f5daf",
+    "log_normalization": "Committed logs use LF line endings and remove trailing whitespace; raw SHA-256 values identify the locally captured originals."
+  },
+  "visual_review": {
+    "presentation_sensor_ray": "PASS: absent from ordinary packaged presentation footage; explicit debug visualization or -RampLabShowSensorRays retains the rays.",
+    "airport_quality_gate": "FAIL",
+    "remaining_deficiencies": [
+      "Overview is sparse, overly top-down and dominated by empty turf and pavement.",
+      "Terminal and hangar silhouettes remain too simple.",
+      "Aircraft and GSE remain below the visual detail and framing requirements."
+    ],
+    "employer_readiness": "NOT READY; technical preview only"
+  },
+  "simulation": {
+    "scenario_completed": true,
+    "simulator_authority": "C++23 deterministic engine; Unreal presentation-only",
+    "observed_events": [
+      "AX101 taxi-in and Gate A1 turnaround",
+      "baggage-cart outage and reassignment to BaggageCart-Backup",
+      "baggage-load duration updated to 480 seconds",
+      "services complete, pushback, and taxi-out",
+      "RampLab completed: duration=2769 sec"
+    ],
+    "simulator_or_safety_source_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "regression": {
+    "release_ctest": "PASS: 232/232",
+    "runtime_seconds": 93.16,
+    "command": "ctest --test-dir build-goal53-tests -C Release --output-on-failure",
+    "simulator_and_safety_sources_changed": false
+  },
+  "performance": {
+    "demo_approximate_fps_samples": [
+      60.7,
+      76.6,
+      83.2,
+      86.1,
+      87.7,
+      88.7,
+      87.6,
+      86.6,
+      86.8
+    ],
+    "approximate_fps_range": "60.7-88.7",
+    "sampled_frames_over_500ms": 0,
+    "maximum_reported_frame_delta_seconds": 0.4,
+    "scope": "One demo capture session only; fixed-view and cold-start suites remain separate acceptance evidence.",
+    "cold_start_gate": "FAIL carried forward from seven 21.7-34.5 FPS views and the eighth-view D3D12 startup stall."
+  },
+  "visual_evidence": [
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-overview.png",
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-service.png",
+    "evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-departure.png"
+  ],
+  "integrity": {
+    "fixed_reference_camera_presets_changed": false,
+    "operational_geometry_or_scenario_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

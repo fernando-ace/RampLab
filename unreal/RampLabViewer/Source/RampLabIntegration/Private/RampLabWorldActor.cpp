@@ -949,7 +949,12 @@ void ARampLabWorldActor::ReconcileAutonomy(const airside::autonomy::AutonomySnap
         if (AutonomyTrail.Num()>1200) AutonomyTrail.RemoveAt(0,200,EAllowShrinking::No);
     }
     for (int32 i=1;i<AutonomyTrail.Num();++i) DrawDebugLine(GetWorld(),AutonomyTrail[i-1],AutonomyTrail[i],FColor(255,145,20),false,0.0f,0,8.0f);
-    if (AutonomyLidarSensor != nullptr && AutonomyLidarSensor->Metadata.bValid) {
+    // Keep sensor rays available in explicit diagnostic mode, but out of normal
+    // presentation captures. They are useful perception evidence and otherwise
+    // read as a bright debug line across the synthetic apron.
+    const bool bShowSensorRays = bDebugVisualization
+        || FParse::Param(FCommandLine::Get(), TEXT("RampLabShowSensorRays"));
+    if (bShowSensorRays && AutonomyLidarSensor != nullptr && AutonomyLidarSensor->Metadata.bValid) {
         const auto& Ranges=AutonomyLidarSensor->RangesMeters;
         const std::size_t stride=std::max<std::size_t>(1,static_cast<std::size_t>(Ranges.Num())/60);
         const double AngleMin=FMath::DegreesToRadians(-AutonomyLidarSensor->HorizontalFovDegrees*0.5);

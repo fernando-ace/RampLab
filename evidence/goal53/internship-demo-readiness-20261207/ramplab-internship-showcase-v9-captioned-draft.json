@@ -1,0 +1,53 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v9-full.mp4",
+  "source_sha256": "5803f4aa0f8c84ffae649e9f92f4c2a4d75784681838741ccb4fbb3d3ef385a6",
+  "output": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v9-captioned-draft.mp4",
+  "output_sha256": "2a70ed337cd0c5cfbb98901e7c438dddccca4039320e0197a2720bf2b676deb3",
+  "fps": 30,
+  "duration_seconds": 90,
+  "captions": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 7,
+      "text": "RAMPLAB | DETERMINISTIC AIRPORT OPS"
+    },
+    {
+      "start_seconds": 7,
+      "end_seconds": 19,
+      "text": "ARRIVAL | RUNWAY EXIT TO GATE A1"
+    },
+    {
+      "start_seconds": 19,
+      "end_seconds": 36,
+      "text": "TURNAROUND | FUEL AND CABIN SERVICE"
+    },
+    {
+      "start_seconds": 36,
+      "end_seconds": 45,
+      "text": "BAGGAGE CART OUTAGE | BACKUP REASSIGNMENT"
+    },
+    {
+      "start_seconds": 45,
+      "end_seconds": 58,
+      "text": "TASK UPDATE | BAGGAGE LOAD EXTENDED TO 480 SEC"
+    },
+    {
+      "start_seconds": 58,
+      "end_seconds": 74,
+      "text": "LIVE SIMULATOR SNAPSHOTS | TRACTOR + CART TRAIN"
+    },
+    {
+      "start_seconds": 74,
+      "end_seconds": 79,
+      "text": "SERVICES COMPLETE | DEPARTURE READY"
+    },
+    {
+      "start_seconds": 79,
+      "end_seconds": 90,
+      "text": "ROUTE-PLANNED TAXI OUT | C++23 SIMULATOR AUTHORITY"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}
