@@ -1,0 +1,63 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v24-campus-story.mp4",
+  "source_sha256": "e08f18aa2bbccb0430667c80d5729cbbc07fe7a8314f1df1292e00e44e065aa9",
+  "output": "evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v24-campus-story-captioned-draft.mp4",
+  "output_sha256": "488db53808740ebe9db75fb7e3e2a47a6a19afcc98a72f796ec991e1cc1973fa",
+  "fps": 30,
+  "duration_seconds": 90,
+  "captions": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 4,
+      "text": "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 20,
+      "text": "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"
+    },
+    {
+      "start_seconds": 20,
+      "end_seconds": 33,
+      "text": "TURNAROUNDS | LIVE C++23 SIMULATION SNAPSHOTS"
+    },
+    {
+      "start_seconds": 33,
+      "end_seconds": 38,
+      "text": "BAGGAGE CART OUTAGE | BACKUP VEHICLE ASSIGNED"
+    },
+    {
+      "start_seconds": 38,
+      "end_seconds": 48,
+      "text": "SERVICE PLAN UPDATED | RECOVERY CONTINUES"
+    },
+    {
+      "start_seconds": 48,
+      "end_seconds": 59,
+      "text": "BAGGAGE HANDLING | TRACTOR AND COUPLED CARTS"
+    },
+    {
+      "start_seconds": 59,
+      "end_seconds": 68,
+      "text": "AIRCRAFT TURNAROUND | CINEMATIC PRESENTATION VIEW"
+    },
+    {
+      "start_seconds": 68,
+      "end_seconds": 78,
+      "text": "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"
+    },
+    {
+      "start_seconds": 78,
+      "end_seconds": 87,
+      "text": "AR401 | SECOND TURNAROUND CONTINUES"
+    },
+    {
+      "start_seconds": 87,
+      "end_seconds": 90,
+      "text": "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

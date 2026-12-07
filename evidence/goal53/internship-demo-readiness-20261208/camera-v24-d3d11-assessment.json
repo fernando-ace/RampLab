@@ -1,0 +1,98 @@
+{
+  "assessment": "v24 packaged campus-story review; visual acceptance remains failed",
+  "package": {
+    "target": "UE 5.8.3 Win64 Development Game",
+    "runtime_sha256": "7fd3597c4e7ffe254e6d83763f76d7eb13f83bf1c70b469ba1facbd9531548d8",
+    "rhi_override": "D3D11",
+    "project_default_rhi": "D3D12"
+  },
+  "capture": {
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "fps": 30,
+    "capture_method": "Windows Graphics Capture filtered to packaged RampLabViewer window",
+    "playback_speed": 36,
+    "preview_only": false,
+    "camera_stage_simulation_seconds": {
+      "Portfolio Overview": 0,
+      "Landside": 160,
+      "Gate A1": 400,
+      "Demo Service Follow": 1000,
+      "Cinematic": 2200,
+      "Demo Taxi Follow": 2480
+    }
+  },
+  "runtime_observations": {
+    "approximate_fps_samples": [
+      57.9,
+      79.8,
+      87.2,
+      87.9,
+      88.2,
+      87.9,
+      86.6,
+      85.1,
+      86.6
+    ],
+    "sampled_frames_over_500ms": 0,
+    "max_reported_frame_delta_seconds": 0.4,
+    "baggage_cart_outage_and_backup_reassignment": true,
+    "duration_update_seconds": 480,
+    "departures": 2,
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0
+  },
+  "visual_review": {
+    "airport_wide_gate": "FAIL",
+    "presentation_ready": "NO",
+    "findings": [
+      "Landside stage improves opening sequence and shows FBO frontage, hangar and parking context for a few seconds.",
+      "Opening overview is still too distant and dominated by empty green ground and broad apron.",
+      "Parking cars and airport dressing look repetitive at close range; FBO sign appears mirrored.",
+      "Service-follow frame isolates a single service vehicle against sparse terrain.",
+      "Baggage train is readable but trailers remain dark and boxy.",
+      "Taxi-follow frame shows aircraft crossing a mostly green scene without convincing runway/taxiway context; the visual route-to-pavement relationship needs investigation.",
+      "Cinematic aircraft framing remains over broad flat pavement with sparse environmental depth."
+    ]
+  },
+  "fixed_reference_performance": {
+    "result": "PASS with explicit D3D11 override; unchanged prior acceptance suite",
+    "cold_views": "12/12",
+    "cold_fps_range": [
+      64.4,
+      78.1
+    ],
+    "warmed_overview_fps_range": [
+      72.9,
+      75.7
+    ],
+    "sampled_frames_over_500ms": 0,
+    "D3D12_default_cold_start": "FAIL remains unresolved"
+  },
+  "integrity": {
+    "simulator_authority": "preserved",
+    "simulator_or_safety_sources_changed": false,
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "artifacts": {
+    "internship-showcase-v24-campus-story.mp4": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v24-campus-story.mp4",
+      "sha256": "e08f18aa2bbccb0430667c80d5729cbbc07fe7a8314f1df1292e00e44e065aa9"
+    },
+    "ramplab-internship-showcase-v24-campus-story-captioned-draft.mp4": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v24-campus-story-captioned-draft.mp4",
+      "sha256": "488db53808740ebe9db75fb7e3e2a47a6a19afcc98a72f796ec991e1cc1973fa"
+    },
+    "internship-showcase-v24-campus-story.runtime.log": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v24-campus-story.runtime.log",
+      "sha256": "71a5742065f60f9c48c35f207c1237c0fc96b218bd351ff242fbd94d87e4aa45"
+    },
+    "internship-showcase-v24-campus-story.json": {
+      "path": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v24-campus-story.json",
+      "sha256": "6afbc2c6452b625389c71513c10b85499534aaa7a60b543842e94bb3d65eb0bd"
+    }
+  }
+}
