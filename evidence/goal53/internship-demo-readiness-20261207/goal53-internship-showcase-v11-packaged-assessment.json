@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-07",
+  "status": "PACKAGED_SIMULATION_PASS; PRESENTATION_VISUAL_GATE_FAIL; OVERALL_INCOMPLETE",
+  "runtime": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "executable": "artifacts/goal53-internship-v9-package/Windows/RampLabViewer.exe",
+    "runtime_executable": "artifacts/goal53-internship-v9-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "47e41c958a88188b69e363b089c7296da97f25f4e31743f10c405633838b0855",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "camera": null,
+    "camera_sequence": "simulator-time-driven presentation stages",
+    "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+    "playback_speed": 36.0,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "startup_settle_seconds": 4.0,
+    "expected_frames": 2700,
+    "preview_only": false,
+    "capture_wall_seconds": 91.06,
+    "video": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v11-full.mp4"
+  },
+  "runtime_log": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v11-full.runtime.normalized.log",
+  "captioned_video": {
+    "path": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v11-captioned-draft.mp4",
+    "duration_seconds": 86,
+    "fps": 30,
+    "sha256": "129a9360038e61ba4cc67aba72e56485e1a0a235d32ef5221ebd63d18425d9cf",
+    "source_sha256": "fd066e30e66b46736e6e236bc7601c566bb1c7e2ef49bcd227a514fac965926e"
+  },
+  "packaged_runtime_telemetry": {
+    "approximate_fps_min": 76.7,
+    "approximate_fps_max": 92.8,
+    "frames_over_500ms_max": 0,
+    "maximum_frame_delta_seconds": 0.183
+  },
+  "simulation": {
+    "scenario": "scenarios/internship_showcase.yaml",
+    "seed": 42,
+    "simulated_duration_seconds": 3168,
+    "aircraft": [
+      {
+        "id": 1,
+        "state": "Departed",
+        "arrival_seconds": 1,
+        "departure_seconds": 2804,
+        "departure_delay_seconds": 904,
+        "completed_tasks": 6,
+        "unfinished_tasks": 0,
+        "flight_number": "AX101"
+      },
+      {
+        "id": 2,
+        "state": "Departed",
+        "arrival_seconds": 271,
+        "departure_seconds": 3168,
+        "departure_delay_seconds": 1068,
+        "completed_tasks": 6,
+        "unfinished_tasks": 0,
+        "flight_number": "AR401"
+      }
+    ],
+    "turnarounds": {
+      "completed": 2,
+      "total": 2,
+      "failed_or_timed_out": 0
+    },
+    "task_reassignments": 1,
+    "unresolved_service_requests": 0,
+    "fleet_safety": {
+      "collisions": 0,
+      "minimum_vehicle_separation_m": 24.131643,
+      "unfinished_requests": 0
+    },
+    "surface_safety": {
+      "aircraft_aircraft_collisions": 0,
+      "aircraft_ground_collisions": 0,
+      "minimum_aircraft_separation_m": 30.0
+    },
+    "repeat_run_event_stream_identical": true,
+    "event_stream_sha256": "feeb4f8b785073c271f8ac6cfc9369ca604f00a7907e40cf9825e67d4762b275"
+  },
+  "visual_review": {
+    "method": "direct inspection of decoded frames from the 86-second captioned packaged-runtime recording",
+    "opening_loaded_frame": "PASS after 4-second recorder settle",
+    "airport_overview": "FAIL: composition is too wide and dominated by empty flat turf and apron",
+    "aircraft_and_environment": "FAIL: aircraft, buildings, trees and pavement do not meet the required coherent realism",
+    "baggage_service": "PARTIAL: moving tractor and three-cart train are identifiable near the aircraft, but equipment detail and framing remain below the bar",
+    "taxi_and_departure": "FAIL: aircraft is framed against unfinished grassy surroundings and taxiway context is weak",
+    "camera_sequence": "PARTIAL: eased cuts cover overview, stand, baggage service and aircraft follow; final motion lacks consistent ground context",
+    "readiness_for_employer": "FAIL: do not present as a polished Autoverse-comparable demonstration"
+  },
+  "acceptance": {
+    "original_goal53_visual_thresholds_changed": false,
+    "simulator_authority_changed": false,
+    "safety_thresholds_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "cesium_dependency": "present in the captured package; no new plugin restore performed this iteration",
+    "spend_usd": 0,
+    "ctest": "PASS 232/232 in 98.94 seconds; executed in this v11 evidence iteration",
+    "overall": "INCOMPLETE"
+  },
+  "runtime_log_normalization": "CRLF converted to LF and line-ending whitespace removed for source control; original capture log remains local as internship-showcase-v11-full.runtime.log"
+}

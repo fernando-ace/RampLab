@@ -1,0 +1,63 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v11-full.mp4",
+  "source_sha256": "fd066e30e66b46736e6e236bc7601c566bb1c7e2ef49bcd227a514fac965926e",
+  "output": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v11-captioned-draft.mp4",
+  "output_sha256": "129a9360038e61ba4cc67aba72e56485e1a0a235d32ef5221ebd63d18425d9cf",
+  "fps": 30,
+  "duration_seconds": 86,
+  "captions": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 3,
+      "text": "RAMPLAB | SIMULATOR-DRIVEN AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 3,
+      "end_seconds": 19,
+      "text": "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"
+    },
+    {
+      "start_seconds": 19,
+      "end_seconds": 30,
+      "text": "AIRCRAFT TURNAROUND | LIVE C++23 SNAPSHOTS"
+    },
+    {
+      "start_seconds": 30,
+      "end_seconds": 35,
+      "text": "BAGGAGE CART OUTAGE | BACKUP RESOURCE ASSIGNED"
+    },
+    {
+      "start_seconds": 35,
+      "end_seconds": 44,
+      "text": "SERVICE PLAN UPDATED | RECOVERY CONTINUES"
+    },
+    {
+      "start_seconds": 44,
+      "end_seconds": 57,
+      "text": "BAGGAGE TRAIN | VEHICLE AND AIRCRAFT FOLLOW"
+    },
+    {
+      "start_seconds": 57,
+      "end_seconds": 65,
+      "text": "AIRCRAFT SERVICE | CINEMATIC PRESENTATION VIEW"
+    },
+    {
+      "start_seconds": 65,
+      "end_seconds": 74,
+      "text": "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"
+    },
+    {
+      "start_seconds": 74,
+      "end_seconds": 84,
+      "text": "SECOND FLIGHT | LIVE DEPARTURE STATE"
+    },
+    {
+      "start_seconds": 84,
+      "end_seconds": 86,
+      "text": "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

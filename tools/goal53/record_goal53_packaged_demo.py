@@ -131,6 +131,8 @@ def main() -> None:
     parser.add_argument("--playback-speed", type=float, default=4.0)
     parser.add_argument("--duration", type=float, default=75.0)
     parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--startup-settle-seconds", type=float, default=4.0,
+                        help="wait after the packaged window appears before recording its first frames")
     parser.add_argument("--preview", action="store_true", help="Allow a short capture for framing checks")
     args = parser.parse_args()
 
@@ -163,6 +165,8 @@ def main() -> None:
         parser.error("--duration must be within the 60–90 second goal")
     if not 1 <= args.fps <= 60 or not 0.1 <= args.playback_speed <= 60:
         parser.error("FPS or playback speed is outside supported bounds")
+    if not 0 <= args.startup_settle_seconds <= 30:
+        parser.error("--startup-settle-seconds must be between 0 and 30")
     output.parent.mkdir(parents=True, exist_ok=True)
 
     command = [
@@ -195,6 +199,15 @@ def main() -> None:
     if any(char in window_title for char in '\"\r\n'):
         terminate_process_tree(process)
         raise RuntimeError("Packaged runtime window title cannot be safely passed to FFmpeg")
+
+    # Unreal can create its native window before the world, scenario snapshot,
+    # and presentation camera have rendered. Avoid recording black/loading
+    # frames while leaving the simulator and its clock untouched.
+    settle_deadline = time.monotonic() + args.startup_settle_seconds
+    while time.monotonic() < settle_deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f"Packaged runtime exited during startup settling (code {process.returncode})")
+        time.sleep(min(0.1, settle_deadline - time.monotonic()))
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     width, height = 1920, 1200
@@ -258,6 +271,7 @@ def main() -> None:
         "playback_speed": args.playback_speed,
         "resolution": f"{width}x{height}",
         "target_fps": args.fps,
+        "startup_settle_seconds": args.startup_settle_seconds,
         "expected_frames": round(args.duration * args.fps),
         "preview_only": args.preview,
         "capture_wall_seconds": round(elapsed, 2),

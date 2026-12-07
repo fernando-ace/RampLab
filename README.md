@@ -19,7 +19,7 @@ The simulator remains usable headlessly. Unreal renders its state, while scenari
 
 ### Internship demonstration — current packaged build
 
-The reproducible synthetic showcase is a single deterministic run: aircraft arrival and taxi-in, turnaround services, a baggage-cart outage and backup reassignment, an extended baggage-load task, and taxi-out. The Unreal camera director follows simulator time and is presentation-only. To regenerate the scenario and inspect its deterministic CLI trace:
+The reproducible synthetic showcase runs two deterministic flights through arrival, taxi-in, turnarounds, a baggage-cart outage and backup reassignment, a baggage-load duration change, and departure. The Unreal camera director selects presentation views from simulator time; authoritative movement and service decisions remain in the C++23 engine. The scenario is derived from the canonical fictional Demo Airport and leaves its airport design unchanged. To regenerate the fixture and inspect its deterministic CLI trace:
 
 ```powershell
 python tools\goal53\generate_internship_showcase_scenario.py --check
@@ -28,11 +28,13 @@ cmake --build build --config Release
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-The actual packaged Win64 runtime produced this 90-second [captioned demonstration draft](evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v9-captioned-draft.mp4), a packaged [airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-overview.png), a [service frame](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-service.png), and [capture metadata](evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v9-full.json). It is a technical preview, **not yet a presentation-ready visual pass**: the overview is sparse, aircraft/GSE detail is below the Goal 53 bar, and fresh-launch reliability remains unresolved. See the [Goal 53 pass/fail report](docs/goal53-asset-first-production-visuals.md) and [live demo runbook](docs/goal53-internship-demo-runbook.md) before presenting. The synthetic airport is fictional; KAUO remains `DATA_BLOCKED`.
+The [86-second captioned draft](evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v11-captioned-draft.mp4) and its [sidecar](evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v11-captioned-draft.json) use actual 1920×1200/30 fps footage captured from the packaged Win64 runtime with Windows Graphics Capture. A four-second startup settle removes the previous black/loading opening; runtime telemetry sampled 76.7–92.8 approximate FPS, zero frames over 500 ms and a maximum reported frame delta of 0.183 s. This remains a technical draft, **not yet a presentation-ready visual pass**: the wide view is sparse, baggage and aircraft views are still synthetic/under-detailed, and taxi-out framing shows large unfinished turf. Fresh-launch reliability remains unresolved. See the [Goal 53 pass/fail report](docs/goal53-asset-first-production-visuals.md), [live demo runbook](docs/goal53-internship-demo-runbook.md), and matching [packaged runtime log](evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v11-full.runtime.normalized.log). The airport is fictional; KAUO remains `DATA_BLOCKED`.
 
-![Packaged-runtime synthetic airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-overview.png)
+![Packaged-runtime synthetic airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v11-overview.png)
 
-![Packaged-runtime baggage service and cart train](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v9-service.png)
+![Packaged-runtime baggage service and cart train](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v11-service.png)
+
+![Packaged-runtime aircraft taxiing at the synthetic airport](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v11-taxi.png)
 
 ## Capabilities
 

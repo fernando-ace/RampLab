@@ -15,14 +15,16 @@ TOOLING = ROOT / "artifacts" / "goal53-demo-readiness-20261206" / "video-tooling
 sys.path.insert(0, str(TOOLING))
 
 CAPTIONS = [
-    (0, 7, "RAMPLAB | DETERMINISTIC AIRPORT OPS"),
-    (7, 19, "ARRIVAL | RUNWAY EXIT TO GATE A1"),
-    (19, 36, "TURNAROUND | FUEL AND CABIN SERVICE"),
-    (36, 45, "BAGGAGE CART OUTAGE | BACKUP REASSIGNMENT"),
-    (45, 58, "TASK UPDATE | BAGGAGE LOAD EXTENDED TO 480 SEC"),
-    (58, 74, "LIVE SIMULATOR SNAPSHOTS | TRACTOR + CART TRAIN"),
-    (74, 79, "SERVICES COMPLETE | DEPARTURE READY"),
-    (79, 90, "ROUTE-PLANNED TAXI OUT | C++23 SIMULATOR AUTHORITY"),
+    (0, 3, "RAMPLAB | SIMULATOR-DRIVEN AIRPORT OPERATIONS"),
+    (3, 19, "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"),
+    (19, 30, "AIRCRAFT TURNAROUND | LIVE C++23 SNAPSHOTS"),
+    (30, 35, "BAGGAGE CART OUTAGE | BACKUP RESOURCE ASSIGNED"),
+    (35, 44, "SERVICE PLAN UPDATED | RECOVERY CONTINUES"),
+    (44, 57, "BAGGAGE TRAIN | VEHICLE AND AIRCRAFT FOLLOW"),
+    (57, 65, "AIRCRAFT SERVICE | CINEMATIC PRESENTATION VIEW"),
+    (65, 74, "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"),
+    (74, 84, "SECOND FLIGHT | LIVE DEPARTURE STATE"),
+    (84, 86, "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"),
 ]
 
 
@@ -43,6 +45,7 @@ def main() -> None:
     parser.add_argument("--input", type=Path, required=True, help="actual packaged-runtime capture")
     parser.add_argument("--output", type=Path, required=True, help="new output MP4; existing files are never overwritten")
     parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--duration", type=int, default=86, help="output duration in seconds, from 60 to 90")
     args = parser.parse_args()
     source, output = args.input.resolve(), args.output.resolve()
     sidecar = output.with_suffix(".json")
@@ -52,6 +55,8 @@ def main() -> None:
         parser.error("refusing to overwrite output video or sidecar")
     if not 1 <= args.fps <= 60:
         parser.error("FPS must be between 1 and 60")
+    if not 60 <= args.duration <= 90:
+        parser.error("--duration must be between 60 and 90 seconds")
     try:
         import imageio_ffmpeg
     except ImportError as error:
@@ -74,6 +79,7 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     command = [
         imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "warning", "-i", str(source),
+        "-t", str(args.duration),
         "-vf", ",".join(filters), "-r", str(args.fps), "-an", "-c:v", "libx264",
         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         str(output),
@@ -86,7 +92,7 @@ def main() -> None:
         "output": output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
         "output_sha256": digest(output),
         "fps": args.fps,
-        "duration_seconds": 90,
+        "duration_seconds": args.duration,
         "captions": [{"start_seconds": start, "end_seconds": end, "text": text} for start, end, text in CAPTIONS],
         "render_claims": "text overlays only; no frames or scene elements were generated",
         "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates",
