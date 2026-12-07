@@ -126,6 +126,8 @@ def main() -> None:
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--camera", help="Optional one-shot camera override; omit to use the runtime demo sequence")
+    parser.add_argument("--rhi", choices=("default", "d3d11"), default="default",
+                        help="Optional Direct3D 11 compatibility trial; default preserves the packaged project RHI")
     parser.add_argument("--camera-diagnostics", action="store_true",
                         help="Log the live simulator vehicle and camera-follow target each second")
     parser.add_argument("--playback-speed", type=float, default=4.0)
@@ -178,6 +180,8 @@ def main() -> None:
         "-RampLabHideControlPanel",
         f'-abslog="{runtime_log}"',
     ]
+    if args.rhi == "d3d11":
+        command.append("-d3d11")
     if args.camera:
         if any(char in args.camera for char in '"\r\n'):
             parser.error("camera preset cannot contain a quote or newline")
@@ -267,6 +271,7 @@ def main() -> None:
         "runtime_executable_sha256": file_sha256(runtime_game),
         "scenario": portable_path(scenario),
         "camera": args.camera,
+        "rhi_override": args.rhi,
         "camera_sequence": (
             {
                 "turnaround_disrupted": "overview > Gate A1 > simulator vehicle follow > cinematic aircraft",

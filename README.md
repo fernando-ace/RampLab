@@ -2,7 +2,7 @@
 
 RampLab is a C++23 airport ground-operations simulator with an Unreal Engine presentation layer. Its discrete-event engine owns operational state, deterministic routing, resource contention, turnaround workflows, and disruption recovery. The viewer reads simulator snapshots and events; it does not make operational decisions or author vehicle movement.
 
-> **Internship demonstration in progress.** The latest v20 90-second packaged-runtime draft completes two turnarounds and departures, including baggage-cart recovery, and sampled 62.4–91.0 approximate FPS with no frames over 500 ms. Its lower taxi camera improves aircraft framing, but the synthetic airport still has sparse apron dressing, flat pavement, and unfinished turf; the video is not yet CEO-ready. The unchanged warmed 12-view gate remains 53.8–63.2 FPS, and cold-launch reliability still fails. See the [Goal 53 report](docs/goal53-asset-first-production-visuals.md). The Demo Airport is fictional. KAUO remains `DATA_BLOCKED`.
+> **Internship demonstration in progress.** The latest 90-second packaged-runtime draft completes two turnarounds and departures, including baggage-cart recovery. With an explicit `-d3d11` launch override, all 12 fixed views pass at 64.4–78.1 FPS, warmed Overview samples are 72.9–75.7 FPS, and no sampled frame exceeds 500 ms. The project default remains D3D12. Airport-wide realism still fails: the overview exposes broad empty turf and apron, sparse dressing, and unfinished materials, so the video is an engineering draft rather than CEO-ready. See the [Goal 53 report](docs/goal53-asset-first-production-visuals.md) and [live demo runbook](docs/goal53-internship-demo-runbook.md). The Demo Airport is fictional. KAUO remains `DATA_BLOCKED`.
 
 ### Architecture at a glance
 
@@ -28,13 +28,13 @@ cmake --build build --config Release
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-The [90-second v20 captioned draft](evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v20-camera-draft.mp4) uses 1920×1200/30 fps footage captured from the actual packaged Win64 runtime with Windows Graphics Capture. It follows simulator-time camera stages and uses a lower, closer taxi view to give the aircraft greater presence. The draft shows both turnarounds, the baggage-cart outage and reassignment, and both departures; it remains a visual draft because the airport-wide scene is still sparse, with flat pavement and unfinished turf. Runtime telemetry ranged from 62.4–91.0 approximate FPS with zero sampled frames over 500 ms. These accelerated session measurements do not replace the unchanged fixed-view performance checks, and cold-launch reliability still fails. Review the [v20 assessment and packaged frames](evidence/goal53/internship-demo-readiness-20261208/camera-v20-assessment.json), [live demo runbook](docs/goal53-internship-demo-runbook.md), and [Goal 53 report](docs/goal53-asset-first-production-visuals.md). The airport is fictional; KAUO remains `DATA_BLOCKED`.
+The [90-second v21 D3D11 captioned draft](evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v21-d3d11-captioned-draft.mp4) uses 1920×1200/30 fps footage captured from the actual packaged Win64 runtime with Windows Graphics Capture. It follows simulator-time camera stages and includes both turnarounds, a baggage-cart outage and backup reassignment, and both departures. The capture log reports 106.8–125.9 approximate FPS, zero sampled frames over 500 ms, and zero safety failures or aircraft/ground collisions. The separately run unchanged fixed-view suite passes with the D3D11 command-line override: all 12 cold views captured with live state at 64.4–78.1 FPS, warmed Overview at 72.9–75.7 FPS, and zero sampled frames over 500 ms. D3D12 remains the project default; use the documented D3D11 override for reliable presentation. Airport-wide visual acceptance still fails due to broad empty turf/apron and sparse, unfinished scenery. Review the [v21 assessment](evidence/goal53/internship-demo-readiness-20261208/camera-v21-d3d11-assessment.json), [fixed-view capture index](evidence/goal53/runtime/goal53-v20-d3d11-full-capture-index.json), [live demo runbook](docs/goal53-internship-demo-runbook.md), and [Goal 53 report](docs/goal53-asset-first-production-visuals.md). The airport is fictional; KAUO remains `DATA_BLOCKED`.
 
-![Packaged-runtime synthetic airport overview](evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v12-taxifollow-full.camera.png)
+![Packaged-runtime synthetic airport overview](evidence/goal53/after/goal53-v20-d3d11-airport-overview.png)
 
-![Packaged-runtime baggage service and cart train](evidence/goal53/internship-demo-readiness-20261208/v12-review-55s.png)
+![Packaged-runtime baggage service and cart train](evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-baggage-50s.png)
 
-![Packaged-runtime aircraft taxiing at the synthetic airport](evidence/goal53/internship-demo-readiness-20261208/v12-review-75s.png)
+![Packaged-runtime aircraft taxiing at the synthetic airport](evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-taxi-70s.png)
 
 ## Capabilities
 

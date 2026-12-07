@@ -54,6 +54,7 @@ def main() -> None:
         "source_commit": commit,
         "working_tree_build": True,
         "runtime": "Packaged Win64 Development game",
+        "graphics_rhi_override": capture["CAPTURE_RHI"],
         "requested_resolution": "1920x1200",
         "audio_disabled_for_capture": capture["CAPTURE_NO_SOUND"],
         "package": str(package.relative_to(ROOT)).replace("\\", "/"),

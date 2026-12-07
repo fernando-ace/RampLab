@@ -1,6 +1,6 @@
 # Goal 53 internship demonstration runbook
 
-**Readiness:** technically demonstrable, not yet employer-presentation ready. The current reproducible fixture runs two deterministic aircraft turnarounds in the fictional Demo Airport, including a baggage-cart outage, backup reassignment, and an updated service duration. Its actual packaged-runtime footage still fails the unchanged airport/GSE visual gate, and cold-launch reliability remains unresolved. Present it as an engineering demonstration and state those limits plainly.
+**Readiness:** technically demonstrable, not yet employer-presentation ready. The reproducible fixture runs two deterministic aircraft turnarounds in the fictional Demo Airport, including a baggage-cart outage and backup reassignment. The unchanged 12-view and warmed performance gates pass when launching the package with `-d3d11`; D3D12 remains the project default. The actual packaged-runtime footage still fails the airport/GSE visual gate. Present it as an engineering demonstration and state those limits plainly.
 
 ## What this demonstrates
 
@@ -20,12 +20,20 @@ $archive = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261208\live-showcas
 $viewer = (Resolve-Path '.\artifacts\goal53-demo-readiness-20261208\live-showcase-package\Windows\RampLabViewer.exe').Path
 $scenario = (Resolve-Path '.\scenarios\internship_showcase.yaml').Path
 $runLog = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261208\live-showcase.log'
-& $viewer -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo "-RampLabScenarioFile=$scenario" -RampLabPlaybackSpeed=10 -RampLabHideControlPanel "-abslog=$runLog"
+& $viewer -d3d11 -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo "-RampLabScenarioFile=$scenario" -RampLabPlaybackSpeed=10 -RampLabHideControlPanel "-abslog=$runLog"
 ```
 
 At 10×, the 3,168-second scenario takes about 5.3 minutes of simulation playback. Camera stages are Portfolio Overview at start, Gate A1 from simulation second 250, simulator-selected service follow from 1,750, cinematic from 2,200, and the widened snapshot-driven `Demo Taxi Follow` shot from 2,480. For the full sequence, allow the application to run through both departures. A 36× run takes about 88 seconds and matches the current packaged capture pacing; use 4×–10× when explaining the simulator live. Narrate only events present in the runtime log; if either flight or the outage/reassignment is absent, restart the same deterministic fixture and do not claim it occurred.
 
 Useful matching evidence is under `evidence/goal53/internship-demo-readiness-20261208/`: the packaged runtime log, original video, captioned video, and direct frames. The deterministic CLI assessment remains under the 2026-12-07 evidence folder. The fresh runbook command writes its own log to ignored `artifacts/` output.
+
+For a single-command, full-length packaged-runtime capture, use the recorder with the explicit compatibility RHI override (the fixed-view evidence proves this launch path at the unchanged resolution and acceptance thresholds):
+
+```powershell
+python tools\goal53\record_goal53_packaged_demo.py --executable .\artifacts\goal53-demo-readiness-camera-v20-package\Windows\RampLabViewer.exe --scenario .\scenarios\internship_showcase.yaml --output .\artifacts\internship-showcase-live.mp4 --rhi d3d11 --playback-speed 36 --duration 90 --fps 30 --startup-settle-seconds 4 --camera-diagnostics
+```
+
+The D3D11 flag is per launch; it does not change `DefaultGraphicsRHI=DX12`. The documented package workflow requires a local Unreal 5.8 installation and project plugin. The 12-view fixed suite and warmed Overview proof are indexed at `evidence/goal53/runtime/goal53-v20-d3d11-full-capture-index.json`; all 12 fixed views measured 64.4–78.1 FPS, warmed Overview samples measured 72.9–75.7 FPS, and sampled frames over 500 ms were zero. Direct D3D11 packaged frames remain subject to the same visual gate as earlier captures and do not pass that gate.
 
 For a camera-framing review, the recorder now honors `--camera` as an actual packaged-runtime camera override and holds that preset instead of allowing the automatic demo director to switch shots. It still tracks snapshot-driven entities for follow presets. Presets with spaces are safely passed as underscore tokens and resolved by the runtime. Example: `python tools/goal53/record_goal53_packaged_demo.py --executable <package> --scenario scenarios/internship_showcase.yaml --output artifacts/camera-review.mp4 --camera "Demo Service Follow" --playback-speed 60 --duration 30 --preview`. The v16 packaged preview and its direct frame are recorded under [camera override evidence](../evidence/goal53/internship-demo-readiness-20261208/camera-override-v16/assessment.json). This short preview is for camera review only; it is not Goal 53 acceptance evidence.
 

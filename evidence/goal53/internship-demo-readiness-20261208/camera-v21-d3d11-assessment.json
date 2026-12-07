@@ -1,0 +1,64 @@
+{
+  "status": "performance and runtime reliability milestone passed; Goal 53 visual and presentation gates remain open",
+  "source_commit": "f83edaeef20e881ccec6bf7a7dec0d0a3fda34cb",
+  "package_runtime_sha256": "bde51aba3f4a1b16d34b4184a9ca090f481d84093ad0383f11ee58aec29f9206",
+  "rhi": {
+    "project_default": "D3D12",
+    "presentation_override": "D3D11 via -d3d11",
+    "default_project_configuration_changed": false
+  },
+  "fixed_view_suite": {
+    "evidence_index": "evidence/goal53/runtime/goal53-v20-d3d11-full-capture-index.json",
+    "requested_views": 12,
+    "captured_views": 12,
+    "resolution": "1920x1200",
+    "cold_reference_fps_min": 64.4,
+    "cold_reference_fps_max": 78.1,
+    "cold_reference_gate_passed": true,
+    "warmed_overview_fps_samples": [75.4, 75.7, 75.4, 72.9],
+    "warmed_overview_gate_passed": true,
+    "sampled_frames_over_500ms": 0,
+    "simulation_state_present_in_all_views": true
+  },
+  "full_demo": {
+    "runtime": "actual packaged Win64 Unreal Development build",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "capture_fps": 30,
+    "playback_speed": 36,
+    "rhi_override": "d3d11",
+    "captioned_video": "evidence/goal53/internship-demo-readiness-20261208/ramplab-internship-showcase-v21-d3d11-captioned-draft.mp4",
+    "captioned_video_sha256": "97a097ad1625ffe298ff244db344d53555e722a756049d0937e3cd44c8811c34",
+    "caption_source_sha256": "33efeb028137e32d5aa19ba98963709ac3e673f9ae2963853366bab0e55a2e9a",
+    "runtime_metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v21-d3d11-full.json",
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v21-d3d11-full.runtime.log",
+    "telemetry_samples": 11,
+    "approximate_fps_min": 106.8,
+    "approximate_fps_max": 125.9,
+    "sampled_frames_over_500ms": 0,
+    "maximum_reported_frame_delta_seconds": 0.198,
+    "turnarounds_completed": "2/2",
+    "baggage_backup_reassignments": "1 outage recovery; further normal backup dispatch events are logged",
+    "safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0
+  },
+  "direct_packaged_frames": [
+    "evidence/goal53/after/goal53-v20-d3d11-airport-overview.png",
+    "evidence/goal53/after/goal53-v20-d3d11-cinematic-hero.png",
+    "evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-service-10s.png",
+    "evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-baggage-50s.png",
+    "evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-taxi-70s.png",
+    "evidence/goal53/internship-demo-readiness-20261208/v21-d3d11-runway-84s.png"
+  ],
+  "gate_assessment": {
+    "cold_and_warmed_performance_with_override": "PASS",
+    "packaged_disruption_and_recovery_story": "PASS as logged by deterministic C++23 simulator snapshots",
+    "airport_visual_acceptance": "FAIL",
+    "professional_employer_presentation_ready": false,
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "notes": "Direct image review confirms broad empty apron and turf, sparse airport dressing, simplified GSE, and weak overview composition. No acceptance threshold was changed. D3D11 is an explicit presentation launch override; the project remains configured for D3D12."
+  }
+}

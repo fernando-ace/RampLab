@@ -17,6 +17,9 @@ if SCENARIO_OVERRIDE and not Path(SCENARIO_OVERRIDE).is_file():
     raise FileNotFoundError(f"RAMPLAB_CAPTURE_SCENARIO_FILE does not exist: {SCENARIO_OVERRIDE}")
 LABEL = os.environ.get("RAMPLAB_CAPTURE_LABEL", f"goal53-{subprocess.check_output(['git','rev-parse','--short=7','HEAD'],cwd=ROOT,text=True).strip()}")
 CAPTURE_CVARS = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
+CAPTURE_RHI = os.environ.get("RAMPLAB_CAPTURE_RHI", "default").strip().lower()
+if CAPTURE_RHI not in {"default", "d3d11"}:
+    raise ValueError("RAMPLAB_CAPTURE_RHI must be 'default' or 'd3d11'")
 FOLLOW_VEHICLE_ID = os.environ.get("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID", "").strip()
 if FOLLOW_VEHICLE_ID and not FOLLOW_VEHICLE_ID.isdecimal():
     raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_ID must be an unsigned decimal ID")
@@ -87,6 +90,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
              f'{" -RampLabDebug" if debug else ""}'
              f'{follow_arg}'
              f'{follow_distance_arg}'
+             f'{" -d3d11" if CAPTURE_RHI == "d3d11" else ""}'
              f'{cvar_arg}')
         proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
         try:
@@ -120,6 +124,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
             except ValueError: pass
     return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
         "playback_speed":playback_speed,
+        "graphics_rhi_override":CAPTURE_RHI,
         "source_commit":source_commit,
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
         "resolution":f"{width}x{height}",
