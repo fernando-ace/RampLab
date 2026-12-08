@@ -1331,8 +1331,17 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                     Trail.Add(RenderPosition);
                 }
             }
-            while (Trail.Num() > 2 && FVector::Dist2D(Trail[0], Trail.Last()) > 1400.0f)
+            // Bound history by distance traveled along the route, not the
+            // straight-line chord between its endpoints. Curves and loops can
+            // bring those endpoints close together while retaining stale
+            // samples that make the rendered trailers fold or face backward.
+            float TrailLengthCm = 0.0f;
+            for (int32 Index = 1; Index < Trail.Num(); ++Index)
+                TrailLengthCm += FVector::Dist2D(Trail[Index - 1], Trail[Index]);
+            while (Trail.Num() > 2 && TrailLengthCm > 1400.0f) {
+                TrailLengthCm -= FVector::Dist2D(Trail[0], Trail[1]);
                 Trail.RemoveAt(0, 1, EAllowShrinking::No);
+            }
             TArray<FVector>& PreviousCartPositions = BaggageCartPreviousRenderedPositions.FindOrAdd(Vehicle.id.value());
             TArray<float>& CartRollDegrees = BaggageCartWheelRollDegrees.FindOrAdd(Vehicle.id.value());
             if (PreviousCartPositions.Num() != Carts->Num()) {

@@ -1,0 +1,84 @@
+{
+  "status": "INCOMPLETE_VISUAL_PERFORMANCE_AND_TRAILER_FIDELITY_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with original Goal 52/53 thresholds unchanged",
+  "change": {
+    "type": "Viewer-only cumulative path-history bound and extended service-camera chapter",
+    "trailer_adapter": "Bound the retained tractor path by accumulated segment distance instead of endpoint chord; simulator transforms/events unchanged. The runtime still exhibits repeated history rebases, so this change did not resolve the trailer issue.",
+    "camera_director": "Hold Demo Service Follow through simulation second 2,300 before Cinematic.",
+    "simulator_authority_changed": false,
+    "operational_geometry_changed": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "build_log": "artifacts/goal53-demo-readiness-v83-trail-history-build.log",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v83-trail-history/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "6a7f51d750b99042ed36962a6c44d4cb089c9637a8d564cf78af2d20ca1511e0",
+    "runtime_source_sha256": "3D06A92EBB91487769312BBD7F4695B4881ED1482095E9B90298F66D96EDA547",
+    "package_payload_bytes": 626560662,
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "packaged_runtime_demo": {
+    "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v83-trail-history.mp4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "frame_rate": 30,
+    "playback_speed": 36.0,
+    "actual_packaged_runtime": true,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v83-trail-history.runtime.log",
+    "capture_metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v83-trail-history.json",
+    "review": "Actual packaged runtime video retained. v83 changes the path history bound but does not cure repeated trailer discontinuities; airport overview and equipment scale remain below the visual gate.",
+    "video_sha256": "83BDA656521F64DDA448CFA30A18172DECD996CC0C5BF6FFDD1FB3749EA3D22F"
+  },
+  "simulation": {
+    "release_ctest": "PASS: 232/232 on unchanged simulator code (most recent baseline run)",
+    "simulator_source_changed": false,
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "baggage_disruption": "BaggageCart-1 unavailable; deterministic C++ simulator reassigned baggage service to BaggageCart-Backup",
+    "runtime_safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "trailer_articulation_samples": 61,
+    "history_rebases": 48,
+    "maximum_rebased_source_angle_degrees": 178.95,
+    "maximum_normal_articulation_degrees": 22.25,
+    "trailer_visual_acceptance": "FAIL: 48 repeated history rebases, including near-180-degree mismatch, remain; plausible smooth turns not established"
+  },
+  "fixed_view_performance": {
+    "suite_index": "evidence/goal53/runtime/goal53-v83-acceptance-full-capture-index.json",
+    "unchanged_suite_views": 12,
+    "resolution": "1920x1200",
+    "all_views_captured_live_simulator_state": true,
+    "fps_min": 4.3,
+    "fps_max": 56.7,
+    "threshold_45_fps_passed": false,
+    "warmed_overview_fps": [
+      27.3,
+      32.4,
+      40.8,
+      42.2
+    ],
+    "warmed_overview_threshold_45_fps_passed": false,
+    "sampled_frames_over_500ms": 0,
+    "default_d3d12_cold_start": "UNRESOLVED"
+  },
+  "acceptance": {
+    "airport_visual_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL",
+    "warmed_overview_performance_gate": "FAIL",
+    "stall_gate": "PASS: zero sampled frames over 500 ms",
+    "showcase_scenario_and_safety": "PASS as logged; visual presentation PARTIAL",
+    "trailer_motion_visual_fidelity": "FAIL",
+    "goal53_complete": false
+  },
+  "constraints": {
+    "airport": "Fictional synthetic Demo Airport only",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}
