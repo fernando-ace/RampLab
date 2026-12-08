@@ -1,0 +1,79 @@
+{
+  "status": "VISUAL_GATE_BLOCKED",
+  "objective": "Internship demonstration readiness; original Goal 53 gates remain unchanged",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development Game",
+    "capture_method": "Windows Graphics Capture filtered to packaged window",
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "duration_seconds": 90,
+    "playback_speed": 36,
+    "rhi": "D3D11 override",
+    "preview_only": false,
+    "binary_sha256": "cf0e6e6bca49f8fce3a766f8c2edeead082d6fac70c13fa3eba0de592863a438",
+    "capture_wall_seconds": 91.14
+  },
+  "camera_iteration": {
+    "preset": "Portfolio Overview",
+    "previous_distance_cm": 92000,
+    "new_distance_cm": 62000,
+    "pitch_degrees": -34,
+    "field_of_view_degrees": 52,
+    "fixed_reference_views_changed": false,
+    "result": "Terminal has greater visual weight and apron occupies more of frame; broad flat apron and weak operational context remain."
+  },
+  "visual_review": {
+    "overview": "FAIL: terminal/apron composition is closer and more readable, but large flat apron and sparse small equipment remain; taxiway/runway context is cropped",
+    "baggage_follow": "PARTIAL: full snapshot-driven tractor and three-cart train is visible, but follows a grass-edge/weakly dressed corridor rather than a convincing service apron",
+    "active_service": "FAIL: aircraft is clipped at frame edge and belt loader/GSE are largely out of frame",
+    "taxi": "FAIL: aircraft remains small against extensive grass; pavement/taxiway integration weak",
+    "three_portfolio_ready_packaged_views": "FAIL",
+    "employer_ready_video": "FAIL: captioned engineering draft"
+  },
+  "runtime": {
+    "scenario_completed_seconds": 3168,
+    "arrivals": 2,
+    "departures": 2,
+    "runway_operations": 4,
+    "baggage_outage_and_backup_reassignment": true,
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "approximate_fps_samples": [
+      91.8,
+      96.5,
+      102.7,
+      105.0,
+      105.5,
+      105.5,
+      104.8,
+      104.1,
+      103.7,
+      103.7
+    ],
+    "minimum_sampled_fps": 91.8,
+    "maximum_sampled_fps": 105.5,
+    "frames_over_500ms_samples": 0,
+    "maximum_logged_frame_delta_seconds": 0.212,
+    "surface_runtime_validation": "arrivals=2 departures=2/2 runway_operations=4 queue_max=1 arrival_wait_s=52 departure_wait_s=0 occupied_s=880 utilization=0.278 arrival_taxi_s=287 arrival_taxi_m=1140.0 departure_taxi_s=287 departure_taxi_m=1140.0 throughput_per_hour=2.273 reroutes=0 waits=0 wait_seconds=53 taxi_seconds=574 taxi_distance_m=2280.0 runway_queue_seconds=52 safe_failures=0 aircraft_collisions=0 aircraft_ground_collisions=0 minimum_aircraft_separation_m=30.000 minimum_aircraft_ground_separation_m=277.302",
+    "performance_gate": "accelerated full-session sampling only; unchanged fixed-view/warmed/cold gate not rerun"
+  },
+  "authority_safety_data": {
+    "simulator": "C++23 simulator remains authoritative; presentation camera and GSE transforms consume simulator time/snapshots/events",
+    "KAUO": "DATA_BLOCKED",
+    "synthetic_scenery": "fictional Demo Airport",
+    "spend_usd": 0
+  },
+  "historical_results": "Existing 232/232 CTest and fixed-view performance evidence are unchanged and historical; simulator/safety sources were not changed.",
+  "artifacts_sha256": {
+    "capture-metadata.json": "c3de048be07c8471360d3ba8d3d9a5e3697c5ea2e45b33572b679762c0374308",
+    "packaged-runtime.log": "0f3c4f1304dfe25133b774714c8239f1cc819dbad7b877b0b353b44be33bc658",
+    "overview-camera.png": "b48e62d720bd24709a28ccf7506b3df844e2473c2836896e7f95337671d3e2cd",
+    "baggage-follow-43s.png": "d3c073969cc3cc788b3e9b705ca2d8f3afc7d7bfb123b297cd6555f939d361ee",
+    "active-service-46s.png": "03309c2537107ab6fa5a3dd4c495e516389b216e80909ef3ca784819d4006493",
+    "service-pair-52s.png": "f82627bfb445f3edf14c3542e945894a7efdc104f495ce177dc0774bfc958c7a",
+    "taxi-follow-76s.png": "66251e17e41d34c3af46ddace05f0c83ac8217c1ed8e249c3a083bda9d488623",
+    "showcase-v48-captioned-engineering-draft.mp4": "656991c2469887842771e00eaef680aabc37291982731bc0d7e7811671f00ec8",
+    "showcase-v48-captioned-engineering-draft.json": "76b70d1c176bd68f23b7cfeda7d0a165bd9cff491988d5fe480b3d6567889688"
+  }
+}

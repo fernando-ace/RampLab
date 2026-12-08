@@ -1,6 +1,6 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
-**Current status: INCOMPLETE — internship demonstration readiness is the active objective.** No human asset action is currently required. The latest v47 packaged showcase completes two deterministic C++23 turnarounds, baggage-cart failure and backup reassignment, baggage-train movement, and both departures. Its presentation adapter corrects GSE ground contact against the synthetic airport's configured operational layer; service and taxi camera stages remain snapshot-driven. The airport still has broad unfinished ground, sparse dressing, weak taxiway context, and a wing-occluded active-service composition. The 90-second captioned recording remains an engineering draft, not an employer video. Existing fixed-view performance evidence passes 12/12 at 64.4–78.1 FPS and warmed Overview measures 72.9–75.7 FPS, with zero sampled frames over 500 ms; v47 accelerated-session telemetry does not replace those gates. The D3D12 default cold-launch issue remains unresolved. See the [v47 packaged assessment](../evidence/goal53/internship-demo-readiness-20261208/v47-ground-alignment/assessment.json).
+**Current status: INCOMPLETE — internship demonstration readiness is the active objective.** No human asset action is currently required. The latest v48 packaged run completes both deterministic C++23 turnarounds, baggage-cart outage and backup reassignment, baggage-train movement, and both departures. A closer demo-only opening gives the terminal more weight, but crops runway context. The GSE ground-height adapter remains; the active-service shot clips the aircraft and most GSE is out of frame. The captioned 90-second recording is still an engineering draft. Existing fixed-view D3D11 evidence remains 12/12 at 64.4–78.1 FPS and warmed Overview at 72.9–75.7 FPS, with zero sampled frames over 500 ms; v48 accelerated telemetry is not a substitute. The D3D12 default cold-launch issue remains unresolved. See the [v48 packaged assessment](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/assessment.json).
 
 A v41 packaged camera preview also improves the opening and landside framing. It is only a 12-second preview, not a full-scenario capture; its broad ground areas and sparse airport dressing still fail the visual gate. See the [v41 preview assessment](../evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v41-assessment.json).
 
@@ -3969,3 +3969,23 @@ Direct packaged-runtime inspection is in [v47 evidence](../evidence/goal53/inter
 | Internship demo ready / Goal 53 complete | NO | Original visual and presentation acceptance remains unmet |
 
 The immediate next visual work should target broad-scene composition and presentation framing using actual packaged captures, followed by the unchanged reference performance suite and rehearsal of the documented live launch. Do not infer readiness from the v47 build, this video, or the prior tests alone.
+
+
+### Continuation — v48 packaged opening-camera review — 2026-12-08
+
+The demo-only `Portfolio Overview` distance was reduced from 92,000 cm to 62,000 cm, with pitch changed from -36 to -34 degrees and field of view from 56 to 52 degrees. Original fixed Goal 53 reference presets are unchanged. A new UE 5.8.3 Win64 Development package built successfully (runtime binary SHA-256 `cf0e6e6bca49f8fce3a766f8c2edeead082d6fac70c13fa3eba0de592863a438`), then a complete 90-second/1920×1200/30 fps capture ran at 36×. The packaged runtime completed the 3,168-second scenario with two arrivals, two departures, four runway operations, one baggage outage/backup reassignment, and zero safety failures, aircraft collisions, or aircraft-ground collisions. Ten approximate FPS samples ranged from 91.8–105.5, with zero samples over 500 ms and maximum frame delta 0.212 seconds. These remain accelerated-session readings, not the fixed-view/warmed/cold gate.
+
+Direct review of the actual packaged [v48 overview](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/overview-camera.png), [baggage train](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/baggage-follow-43s.png), [active service](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/active-service-46s.png), and [taxi](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/taxi-follow-76s.png) frames shows the opening camera gives the terminal more visual weight, but the runway context is cropped. The baggage train is framed clearly, yet its route passes along a grass-edge/weakly dressed corridor. The active-service view clips the aircraft and loses most service equipment. Taxi remains visually disconnected from the airport. The [captioned 90-second v48 engineering draft](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/showcase-v48-captioned-engineering-draft.mp4) is true packaged-runtime footage with text overlays, not an employer-ready film.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Full packaged scenario and disruption recovery | PASS as logged | v48 metadata and runtime log; 2/2 departures, zero logged safety failures/collisions |
+| Opening airport composition | IMPROVED / still FAIL | Larger terminal and apron; runway context cropped; sparse equipment |
+| Baggage and active aircraft-service compositions | FAIL | Baggage path crosses weakly dressed ground; service GSE mostly out of frame |
+| Taxi and airport-wide visual quality | FAIL | Large grass areas and poor airfield context |
+| Accelerated-session runtime sample | PASS as an observation | 91.8–105.5 approximate FPS; no sampled frames >500 ms; not fixed-view acceptance |
+| Original Goal 53 visual, three-portfolio-shot, and demo-video acceptance | FAIL | Direct packaged v48 views and captioned draft |
+| Simulator authority, safety checks, KAUO, spend | PRESERVED | Snapshot-driven viewer, unchanged safety/simulator sources, KAUO `DATA_BLOCKED`, $0 |
+| Goal 53 / internship demo ready | NO | Airport realism, service framing, fixed-view reevaluation and a presentable final video remain open |
+
+See the [v48 assessment and per-file hashes](../evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/assessment.json). Goal 53 remains incomplete.
