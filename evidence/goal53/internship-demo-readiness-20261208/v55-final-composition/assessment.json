@@ -1,0 +1,144 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PRESENTATION_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "buildcookrun": "Succeeded; Win64 Development, cook, stage, pak and archive",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "seed": 42,
+    "resolution": "1920x1200",
+    "rhi": "D3D11",
+    "playback_speed": 36,
+    "recording_seconds": 90,
+    "capture_wall_seconds": 91.31,
+    "runtime_executable_sha256": "22262cbb68cde8924b56ce0349119812a828c1126ad38265cb38a679b303b22f",
+    "raw_video_sha256": "c5ac5c1a31e7d4585dfc9343f3a5dfb394689e17c5823cd07f91793ddefa78c6",
+    "captioned_video_sha256": "40d33a9723b71a1a7e6b4959053662f9bf560f8b857b2aa4e91ea3d3793276c1",
+    "captioned_video_bytes": 38077685,
+    "caption_edit": "Text overlays only on actual packaged-runtime footage; no frames or scene elements synthesized."
+  },
+  "camera_change": {
+    "change": "Added stage 8: at simulation second 3000 return from Demo Taxi Follow to Cinematic, which tracks the active simulator aircraft for the ending.",
+    "authority": "Viewer-only camera director; simulator remains authoritative for aircraft state and movement.",
+    "result": "Kept. The v55 84–89 second packaged frames retain the aircraft in a closer composition with terminal/hangar context, replacing the empty final view observed in v53. This fixes the ending composition only."
+  },
+  "stages": [
+    {
+      "simulation_seconds": 0,
+      "stage": 0,
+      "preset": "Portfolio Overview"
+    },
+    {
+      "simulation_seconds": 160,
+      "stage": 1,
+      "preset": "Landside"
+    },
+    {
+      "simulation_seconds": 400,
+      "stage": 2,
+      "preset": "Gate A1"
+    },
+    {
+      "simulation_seconds": 1213,
+      "stage": 3,
+      "preset": "Demo Service Follow"
+    },
+    {
+      "simulation_seconds": 1300,
+      "stage": 4,
+      "preset": "Demo Baggage Follow"
+    },
+    {
+      "simulation_seconds": 1600,
+      "stage": 5,
+      "preset": "Demo Service Follow"
+    },
+    {
+      "simulation_seconds": 2201,
+      "stage": 6,
+      "preset": "Cinematic"
+    },
+    {
+      "simulation_seconds": 2480,
+      "stage": 7,
+      "preset": "Demo Taxi Follow"
+    },
+    {
+      "simulation_seconds": 3000,
+      "stage": 8,
+      "preset": "Cinematic"
+    }
+  ],
+  "runtime_observations": {
+    "arrivals": 2,
+    "departures": "2/2",
+    "runway_operations": 4,
+    "baggage_outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup reassigned by simulator",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "fps_samples": [
+      76.0,
+      86.1,
+      90.6,
+      92.4,
+      91.6,
+      90.3,
+      90.1,
+      89.9,
+      90.5
+    ],
+    "frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "performance_gate": "Accelerated full-session sample only. Unchanged fixed-view suite remains failed; v55 does not supersede it."
+  },
+  "visual_review": {
+    "ending_composition": "IMPROVED: aircraft remains in view at the end and the terminal/hangars provide context.",
+    "airport_overview": "FAIL: empty turf/apron and sparse dressing continue to dominate.",
+    "baggage_gse": "FAIL: GSE remains low-detail and the baggage shot is shadowed.",
+    "taxi_context": "FAIL: the 80-second follow frame shows the departing aircraft over a narrow paved strip amid broad synthetic green terrain; it does not establish a convincing taxiway/runway scene.",
+    "employer_video": "PARTIAL: captioned 90-second packaged-runtime draft is clearer, but scene visuals are not yet compelling.",
+    "original_goal53_visual_acceptance": "FAIL",
+    "internship_readiness": "FAIL"
+  },
+  "performance_gate": {
+    "unchanged_suite": "FAIL carried forward from v48: six of twelve first-view samples below 45 FPS; minimum 29.5.",
+    "cold_start": "D3D12 default cold-start issue remains open.",
+    "demo_capture": "v55 telemetry 76.0–92.4 approximate FPS; zero sampled frames over 500 ms."
+  },
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "evidence": [
+    {
+      "file": "v55-final-stage-84s.png",
+      "sha256": "7fd0fde0356f2af42ee64bfd0d70e375e5d034c7790c535f361584461920d186",
+      "bytes": 402337
+    },
+    {
+      "file": "v55-final-stage-89s.png",
+      "sha256": "ac42422b07ab7e579c8dcf992b80be1fd486b4018378b67d786a0027bcc80444",
+      "bytes": 800902
+    },
+    {
+      "file": "v55-taxi-follow-80s.png",
+      "sha256": "35afd56919b33e5954caf81b264e94586255688d7346b6dff6d71115c78e6a3d",
+      "bytes": 453247
+    }
+  ]
+}
