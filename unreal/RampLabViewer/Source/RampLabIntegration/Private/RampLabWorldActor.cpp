@@ -1664,6 +1664,34 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
                             TargetFocus = Mesh->Bounds.Origin;
                     }
+                    // Keep the synthetic airport in the taxi/departure frame:
+                    // aim from the live aircraft toward the simulator-designated
+                    // terminal apron. This changes only the presentation camera.
+                    if (Snapshot->airport_design.has_value()) {
+                        const auto TerminalArea = std::ranges::find_if(
+                            Snapshot->airport_design->support_areas,
+                            [](const auto& Area) {
+                                return Area.kind == "terminal_apron" && !Area.footprint.empty();
+                            });
+                        if (TerminalArea != Snapshot->airport_design->support_areas.end()) {
+                            double CenterX = 0.0;
+                            double CenterY = 0.0;
+                            for (const auto& Point : TerminalArea->footprint) {
+                                CenterX += Point.x_m;
+                                CenterY += Point.y_m;
+                            }
+                            const double PointCount = static_cast<double>(TerminalArea->footprint.size());
+                            const FVector ContextTarget = ToWorld(
+                                {CenterX / PointCount, CenterY / PointCount}, 120.0f);
+                            const FVector ContextBearing = ContextTarget - TargetFocus;
+                            if (!ContextBearing.IsNearlyZero()) {
+                                const float ContextYaw = FMath::RadiansToDegrees(
+                                    FMath::Atan2(ContextBearing.Y, ContextBearing.X));
+                                CameraYaw = FMath::FixedTurn(CameraYaw, ContextYaw,
+                                    55.0f * DeltaSeconds);
+                            }
+                        }
+                    }
                 }
                 CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, DeltaSeconds, FollowSpeed);
             }
@@ -2039,12 +2067,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Demo Taxi Follow")) {
-        // A side-on runway angle keeps the active aircraft, runway, and
-        // perpendicular taxiway in one composition. Targeting remains based
-        // on the live simulator snapshot.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 18000.0f;
-        CameraYaw = 80.0f; CameraPitch = -18.0f;
-        CameraComponent->SetFieldOfView(48.0f);
+        // A wider frame retains runway context around the live aircraft. The
+        // per-frame view direction is aimed toward the terminal apron from its
+        // simulator-designated footprint, without adding operational logic.
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 30000.0f;
+        CameraYaw = -164.0f; CameraPitch = -18.0f;
+        CameraComponent->SetFieldOfView(58.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {

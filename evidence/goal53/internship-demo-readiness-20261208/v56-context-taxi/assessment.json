@@ -1,0 +1,155 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PRESENTATION_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "buildcookrun": "PASS",
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "cook_errors": 0,
+    "cook_warnings": 0,
+    "buildcookrun_seconds": 198.19,
+    "cesium_enabled": true
+  },
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "seed": 42,
+    "resolution": "1920x1200",
+    "rhi": "D3D11",
+    "playback_speed": 36,
+    "recording_seconds": 90,
+    "capture_wall_seconds": 92.11,
+    "runtime_executable_sha256": "f0a1eb63925c542d0fc9ea0116d673847a28a91a542788a6e7ebe05de1741f64",
+    "raw_video_sha256": "587d7c7db5152b3746b979397345634eb1ea38243036e78559ef51c21886a82f",
+    "captioned_video_sha256": "22a9a0c66cc6d9ca580ed64c164cdf2d6bcd541c5b76123cd34137d95cee4311",
+    "captioned_video_bytes": 37533627,
+    "caption_edit": "Text overlays only on actual packaged-runtime footage; no generated scene elements."
+  },
+  "camera_change": {
+    "name": "Demo Taxi Follow context framing",
+    "focus": "Live aircraft mesh bounds from the C++ simulator snapshot",
+    "direction": "Smoothly aims toward centroid of the simulator-designated terminal_apron support footprint",
+    "distance_cm": 30000,
+    "field_of_view_degrees": 58,
+    "turn_rate_degrees_per_second": 55,
+    "authority": "Viewer-only camera; no movement, operational decision, or safety logic changed.",
+    "result": "At packaged 73s and 76s the taxi/departure aircraft, taxiway/runway markings, apron and terminal/hangars share the frame. Context is better than v55 close crop, at the cost of reduced aircraft screen size."
+  },
+  "stages": [
+    {
+      "preset": "Portfolio Overview",
+      "simulation_seconds": 0
+    },
+    {
+      "preset": "Landside",
+      "simulation_seconds": 160
+    },
+    {
+      "preset": "Gate A1",
+      "simulation_seconds": 400
+    },
+    {
+      "preset": "Demo Service Follow",
+      "simulation_seconds": 1213
+    },
+    {
+      "preset": "Demo Baggage Follow",
+      "simulation_seconds": 1300
+    },
+    {
+      "preset": "Demo Service Follow",
+      "simulation_seconds": 1600
+    },
+    {
+      "preset": "Cinematic",
+      "simulation_seconds": 2201
+    },
+    {
+      "preset": "Demo Taxi Follow",
+      "simulation_seconds": 2480
+    },
+    {
+      "preset": "Cinematic",
+      "simulation_seconds": 3000
+    }
+  ],
+  "runtime_observations": {
+    "arrivals": 2,
+    "departures": "2/2",
+    "runway_operations": 4,
+    "baggage_outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup reassigned by simulator",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "fps_samples": [
+      78.1,
+      89.7,
+      88.5,
+      88.7,
+      88.6,
+      87.7,
+      87.5,
+      86.1,
+      84.9
+    ],
+    "frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "performance_gate": "Accelerated full-session samples only; unchanged fixed-view and default-RHI gates remain controlling."
+  },
+  "visual_review": {
+    "taxi_context": "IMPROVED, STILL FAIL: the 73s frame puts the aircraft, marked runway/taxiway, terminal and hangars together; aircraft is small and large empty green fields still dominate.",
+    "terminal_context": "IMPROVED: the 76s view reads more clearly as an airport campus.",
+    "final_shot": "PARTIAL: the 89s final view shows the airport but no aircraft because both flights have departed; ending still needs stronger closure.",
+    "gse": "FAIL: close GSE readability and service-shot shadowing remain.",
+    "airport_overview": "FAIL: broad grass/apron and sparse dressing remain below the original Goal 53 bar.",
+    "employer_video": "PARTIAL: 90-second captioned packaged-runtime draft is clearer, but not presentation-ready.",
+    "original_goal53_visual_acceptance": "FAIL",
+    "internship_readiness": "FAIL"
+  },
+  "performance_gate": {
+    "unchanged_suite": "FAIL carried forward from v48: six of twelve first-view samples below 45 FPS; minimum 29.5.",
+    "cold_start": "D3D12 default cold-start issue remains open.",
+    "demo_capture": "v56 telemetry 78.1-89.7 approximate FPS; zero sampled frames over 500ms."
+  },
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "evidence": [
+    {
+      "file": "v56-taxi-context-73s.png",
+      "sha256": "8b55181c905b68da3e120424486bf0e95c5134ae9a4e1add0225a81e6eb95d8b",
+      "bytes": 645394
+    },
+    {
+      "file": "v56-terminal-context-76s.png",
+      "sha256": "0a2f16d6daf5969c10e1846367141e4f32d4e6c4d42d575e790db39702967487",
+      "bytes": 594780
+    },
+    {
+      "file": "v56-final-cinematic-89s.png",
+      "sha256": "ed398094718ff86d244b4ff64c8ff430fe0db14279c02677ed7c99bab395f4a1",
+      "bytes": 429299
+    },
+    {
+      "file": "internship-showcase-v56-captioned-draft.mp4",
+      "sha256": "22a9a0c66cc6d9ca580ed64c164cdf2d6bcd541c5b76123cd34137d95cee4311",
+      "bytes": 37533627
+    }
+  ]
+}
