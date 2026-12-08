@@ -1217,7 +1217,9 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 }
             }
         }
-        if (ServiceAircraft != nullptr) {
+        const bool bBaggageVehicle = Vehicle.type == airside::ServiceType::Baggage
+            || Vehicle.type == airside::ServiceType::BaggageLoad;
+        if (ServiceAircraft != nullptr && !bBaggageVehicle) {
                 const auto Gate = std::ranges::find(Snapshot.gates, ServiceAircraft->assigned_gate, &airside::GateSnapshot::id);
                 const airside::Vec2 Center = ServiceAircraft->surface_position_m.value_or(
                     Gate == Snapshot.gates.end() ? airside::Vec2{} : Gate->position_m);
