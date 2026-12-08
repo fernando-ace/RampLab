@@ -1343,14 +1343,37 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                     - CartIndex * TrailerToTrailerSpacingCm;
                 FVector CartPathPosition;
                 float CartPathYaw = Smooth.Yaw;
-                const bool bHasTrailPose = SampleBaggageTrailPose(
+                bool bHasTrailPose = SampleBaggageTrailPose(
                     Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
                 if (!bHasTrailPose) {
                     CartPathPosition = RenderPosition + Smooth.RotateVector(
                         FVector(-DistanceBehindCm, 0.0f, 0.0f));
                 }
-                const float ArticulationDegrees = FMath::Abs(
+                float ArticulationDegrees = FMath::Abs(
                     FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
+                // A baggage-train hitch cannot fold through a near-reversal.
+                // A new service assignment can move a rendered tug between
+                // nearby apron positions without a large-enough translation to
+                // trip the jump guard above. If that discontinuous history
+                // would fold the trailer past a plausible drawbar angle, reseed
+                // only the viewer's bounded path from the current simulator
+                // snapshot pose and render heading. This does not modify or
+                // predict simulator movement.
+                constexpr float MaximumBaggageTrailerArticulationDegrees = 50.0f;
+                if (bHasTrailPose && ArticulationDegrees > MaximumBaggageTrailerArticulationDegrees) {
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Goal53 baggage trailer history rebased: vehicle_id=%u cart_index=%d sim_seconds=%.2f observed_articulation_degrees=%.2f reason=implausible_drawbar_fold"),
+                        Vehicle.id.value(), CartIndex,
+                        static_cast<double>(Snapshot.simulation_time.count()), ArticulationDegrees);
+                    Trail.Reset();
+                    const FVector Forward = Smooth.Vector();
+                    for (int32 Step = 48; Step >= 0; --Step)
+                        Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+                    bHasTrailPose = SampleBaggageTrailPose(
+                        Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
+                    ArticulationDegrees = FMath::Abs(
+                        FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
+                }
                 if (bHasTrailPose && ArticulationDegrees >= 2.0f) {
                     double& LastReportSeconds = BaggageVehicleArticulationLogSeconds.FindOrAdd(Vehicle.id.value());
                     if (RuntimeWallSeconds - LastReportSeconds >= 1.0) {
@@ -1863,8 +1886,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                                 PlaybackScaledFollowSpeed);
                         }
-                        const float DesiredDistance = bVehicleApproachingStand ? 5000.0f
-                            : FMath::Clamp(6200.0f + PairDistance * 0.35f, 7000.0f, 10500.0f);
+                        const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
+                            : FMath::Clamp(11500.0f + PairDistance * 0.15f, 13000.0f, 16000.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
@@ -2156,7 +2179,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // exclusively from the authoritative simulator snapshot.
         CameraFocus = ToWorld({0.0, 430.0}, 220.0f);
         CameraDistance = 4800.0f; CameraYaw = 325.0f; CameraPitch = -18.0f;
-        CameraComponent->SetFieldOfView(48.0f);
+        CameraComponent->SetFieldOfView(52.0f);
     } else if (bDemoAirport && Preset == TEXT("Demo Baggage Follow")) {
         // The director resolves the assigned vehicle and follows its snapshot
         // pose for a short moving-equipment shot during the service chapter.
