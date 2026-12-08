@@ -1834,9 +1834,9 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         // Keep the simulator-driven baggage train large enough
                         // to read as equipment during its dedicated movement
                         // chapter; the aircraft/service chapter follows later.
-                        CameraDistance = FMath::FInterpTo(CameraDistance, 3000.0f, DeltaSeconds, 8.0f);
+                        CameraDistance = FMath::FInterpTo(CameraDistance, 2200.0f, DeltaSeconds, 8.0f);
                         CameraYaw = 0.0f;
-                        CameraPitch = -14.0f;
+                        CameraPitch = -7.0f;
                     }
                 } else if (bDemoServiceCamera) {
                     if (ServiceAircraft != nullptr) {

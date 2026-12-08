@@ -1,0 +1,92 @@
+{
+  "status": "INCOMPLETE_VISUAL_GATE_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with original Goal 52/53 gates unchanged",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "runtime_executable_sha256": "9d5247f63b77ad13e1e62c9a975f424c47b0006ccd8a11edaee4dc139ffd9423",
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "capture": {
+    "runtime": "Actual packaged Win64 Unreal Development build",
+    "method": "FFmpeg Windows Graphics Capture filtered to RampLabViewer",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "target_fps": 30,
+    "caption": "Text overlay only; no scene frames generated",
+    "camera": "v75 baggage-follow distance 2200 cm, pitch -7 degrees",
+    "readiness": "Recorder waits for packaged runtime one-shot screenshot before starting timed video capture",
+    "package": "artifacts/goal53-demo-readiness-v75-tight-baggage-camera"
+  },
+  "integration": {
+    "live_baggage_vehicle": "Project-owned /Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+    "trailers": 3,
+    "movement_authority": "C++ simulator snapshot/events; Unreal remains presentation-only",
+    "runtime_mesh_log": "Original project-owned tractor path confirmed for active baggage entities"
+  },
+  "simulation": {
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "runway_operations": 4,
+    "baggage_outage": "BaggageCart-1 unavailable",
+    "baggage_recovery": "C++ simulator dispatched BaggageCart-Backup",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30,
+    "minimum_aircraft_ground_separation_m": 277.302
+  },
+  "performance": {
+    "accelerated_fps_samples": [
+      95.9,
+      99.7,
+      99.0,
+      97.0,
+      96.0,
+      96.6,
+      95.6,
+      94.2,
+      93.0,
+      92.8
+    ],
+    "min_sampled_fps": 92.8,
+    "max_sampled_fps": 99.7,
+    "frames_over_500ms": 0,
+    "max_frame_delta_seconds": 0.227,
+    "original_fixed_view_suite": "NOT RERUN; prior baseline has six of twelve first-view samples below 45 FPS; accelerated playback is not a replacement"
+  },
+  "visual_review": {
+    "overall": "FAIL original visual gate; not ready to present as complete",
+    "improvement": "At 40 seconds the actual packaged frame now pairs the aircraft with the project-owned tractor and baggage trailers at stand scale. The closer, lower camera improves service readability over v73.",
+    "failures": [
+      "Airport-wide views still show extensive empty green terrain and broad untextured pavement.",
+      "The train remains shadowed in baggage frames, small or distant in some transitions, and is not consistently composed with the service aircraft.",
+      "Aircraft and environment remain generic with sparse campus density; the full airport does not meet the original realism/composition bar.",
+      "Brief trailer heading deltas of 145.00 and 150.24 degrees remain in packaged logs around shared-vehicle repositioning; visually plausible articulation is unproven.",
+      "No unchanged fixed-view performance rerun; D3D12 cold-start reliability remains unresolved.",
+      "Captions and camera improvement do not constitute a polished CEO-ready video."
+    ],
+    "goal53_complete": false
+  },
+  "safety_and_data": {
+    "kauo": "DATA_BLOCKED",
+    "airport": "Fictional Demo Airport only; no authoritative KAUO geometry added",
+    "spend_usd": 0
+  },
+  "evidence_sha256": {
+    "capture-metadata.json": "088e30b7304a37f3c061ce506bd002e051a91fd04c8038b3023c0955171712af",
+    "contact-sheet.jpg": "7d0dc8c14741971f92fee7be3506b7f2648262fcb1a047706422660210eb5519",
+    "internship-showcase-v75-captioned-draft.json": "ddc9aeed8a2db1c3dfd1d82b29028ea48d8a38615179e70161d2bd47c22837e4",
+    "internship-showcase-v75-captioned-draft.mp4": "bdab73111423095df01a362e4f38c4b26791893f9e9e580800ca2fda7bcac839",
+    "packaged-38-s.png": "317710a792701e52f2149082f7249fe289ee33b7d527505508e9d2d76284a449",
+    "packaged-40-s.png": "0b478b0acddbdb3f558e522363688cdef68ef1bb2adb6aeeb0f26e46049b9cf2",
+    "packaged-42-s.png": "d24f30f46b23f0eb20e39b4c5bb436d276b4946eb7cccdb1e17566a4b8c8833e",
+    "packaged-46-s.png": "9333b3763162956b93405c9bbae8ef1de961ac648443c58d8e92725e3fc61f20",
+    "packaged-56-s.png": "1bbe2756d64ae1c47a8f97cac67eb2a950f05e5921b2fdc79a6f12280c836b9b",
+    "packaged-70-s.png": "6721719202bbb1c43c75f836599bc4b111eb6f56e7c2e3ec6c7b7bf237fb15c8",
+    "runtime.log": "9ba8712224c78bb19f41d38ba3d0ddfe9ee3398cbc43dc8c52eba2ba0a250333"
+  }
+}

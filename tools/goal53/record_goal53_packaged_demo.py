@@ -211,9 +211,26 @@ def main() -> None:
         terminate_process_tree(process)
         raise RuntimeError("Packaged runtime window title cannot be safely passed to FFmpeg")
 
-    # Unreal can create its native window before the world, scenario snapshot,
-    # and presentation camera have rendered. Avoid recording black/loading
-    # frames while leaving the simulator and its clock untouched.
+    # A native window can exist for minutes before a cold Unreal runtime finishes
+    # async package loading and renders a frame. The runtime's one-shot camera
+    # capture is emitted only after its world, scenario snapshot, and camera are
+    # ready; wait for it before starting the timed video capture.
+    ready_deadline = time.monotonic() + 180
+    while time.monotonic() < ready_deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f"Packaged runtime exited before its first rendered frame (code {process.returncode})")
+        try:
+            if camera_capture.is_file() and camera_capture.stat().st_size > 1024:
+                break
+        except OSError:
+            pass
+        time.sleep(0.1)
+    else:
+        terminate_process_tree(process)
+        raise TimeoutError("Packaged runtime did not produce its readiness screenshot within 180 seconds")
+
+    # Keep a short settling interval after the verified first render so the
+    # recorded opening is composed rather than a transient camera interpolation.
     settle_deadline = time.monotonic() + args.startup_settle_seconds
     while time.monotonic() < settle_deadline:
         if process.poll() is not None:
