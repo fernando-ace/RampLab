@@ -25,7 +25,7 @@
   "visual_review": {
     "overview": "FAIL: terminal/apron composition is closer and more readable, but large flat apron and sparse small equipment remain; taxiway/runway context is cropped",
     "baggage_follow": "PARTIAL: full snapshot-driven tractor and three-cart train is visible, but follows a grass-edge/weakly dressed corridor rather than a convincing service apron",
-    "active_service": "FAIL: aircraft is clipped at frame edge and belt loader/GSE are largely out of frame",
+    "active_service": "FAIL: the file named active-service-46s.png is from the baggage-follow stage, not active service; the actual service stage begins around 52s and shows a full aircraft with small, partly occluded GSE in a weak airport composition",
     "taxi": "FAIL: aircraft remains small against extensive grass; pavement/taxiway integration weak",
     "three_portfolio_ready_packaged_views": "FAIL",
     "employer_ready_video": "FAIL: captioned engineering draft"

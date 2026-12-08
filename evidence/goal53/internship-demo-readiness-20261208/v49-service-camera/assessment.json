@@ -1,0 +1,59 @@
+{
+  "status": "REJECTED_CAMERA_EXPERIMENT_VISUAL_GATE_STILL_FAILS",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development Game",
+    "capture_method": "FFmpeg Windows Graphics Capture filtered to RampLabViewer window",
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "duration_seconds": 90,
+    "playback_speed": 36,
+    "rhi": "D3D11 override",
+    "preview_only": false,
+    "runtime_executable_sha256": "49e89955ff7b0feac59a8ba70a0263280597e69b55623c4ce4c7d67de3103e39",
+    "capture_wall_seconds": 91.12,
+    "runtime_capture_and_video": "artifacts/goal53-demo-readiness-v49-service-side-package/"
+  },
+  "camera_iteration": {
+    "change": "For near-stand service follow, orient camera across the aircraft from the active service side, derived from aircraft heading and assigned vehicle position.",
+    "authority": "Viewer camera only; simulator decisions, snapshots, and vehicle movement remain authoritative in C++23.",
+    "result": "Rejected. The 52s and 56s packaged frames show the aircraft from behind; the wing and fuselage hide much of the loader and baggage equipment. It is no better than the prior service composition.",
+    "source_change_kept": false
+  },
+  "stage_timing_from_packaged_runtime_log": [
+    {"video_time_approx_seconds": 43, "stage": 4, "preset": "Demo Baggage Follow", "simulation_seconds": 1300},
+    {"video_time_approx_seconds": 46, "stage": 4, "preset": "Demo Baggage Follow", "simulation_seconds": 1300},
+    {"video_time_approx_seconds": 52, "stage": 5, "preset": "Demo Service Follow", "simulation_seconds": 1720},
+    {"video_time_approx_seconds": 56, "stage": 5, "preset": "Demo Service Follow", "simulation_seconds": 1720},
+    {"video_time_approx_seconds": 76, "stage": 7, "preset": "Demo Taxi Follow", "simulation_seconds": 2480}
+  ],
+  "visual_review": {
+    "baggage_follow": "FAIL: detailed train is visible, but it appears to hover above a broad grass corridor with weak airport context.",
+    "service_follow": "FAIL: full aircraft is visible, but camera angle obscures the GSE and the surrounding apron remains sparse and flat.",
+    "taxi_follow": "FAIL: airport-wide context remains weak.",
+    "goal53_visual_acceptance": "FAIL"
+  },
+  "runtime_observations": {
+    "scenario": "internship_showcase.yaml, seed 42",
+    "arrivals": 2,
+    "departures": "2/2",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "approximate_fps_samples": [78.4, 89.5, 98.3, 101.4, 100.0, 98.7, 97.5, 97.4],
+    "frames_over_500ms_samples": 0,
+    "performance_gate": "Accelerated full-session samples only; unchanged fixed-view gate remains failed based on v48 evidence."
+  },
+  "artifacts_sha256": {
+    "baggage-follow-43s.png": "78e2488cb4bb83ae5e5cf30a5f044114eec0688c855328afe8817bcbb4cfbc1c",
+    "baggage-follow-46s.png": "5eb94e2e5ecc8b698971ae577b807c3b17107453adbd66c7e59f280d0f5de27e",
+    "service-follow-52s.png": "9506f13afd8bc5f9b8312a13fc337024ad4c40ce5d59ae5da6649c2815d4fab0",
+    "service-follow-56s.png": "a307c5e06fc07e803371ea52a0838b88888d79ced48d9a749ddcbc1e30a5f172",
+    "taxi-follow-76s.png": "d19231821b11a829ad23483aaa0cd25b982cd03faa85f1c569437bb01b324ca5"
+  },
+  "environment": {
+    "airport": "Synthetic fictional Demo Airport",
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}
