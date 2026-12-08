@@ -1,0 +1,196 @@
+{
+  "status": "INCOMPLETE_VISUAL_GATE_FAIL",
+  "review_date": "2026-12-08",
+  "updated_goal_objective": "Employer-ready synthetic airport simulation demonstration with cinematic 60-90 second video and reliable live workflow; original Goal 53 visual, runtime and performance gates remain unchanged.",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "BuildCookRun": "PASS",
+    "cook_stage_pak_archive": "PASS",
+    "log": "package-build.log"
+  },
+  "capture": {
+    "runtime": "Actual packaged Win64 Unreal Development build",
+    "method": "FFmpeg Windows Graphics Capture filtered to RampLabViewer window",
+    "video": "internship-showcase-v67-captioned.mp4",
+    "raw_video_local_artifact": "ignored package artifact; source hash and capture metadata included",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "rhi": "D3D11",
+    "runtime_executable_sha256": "0d1aaf835246ac4af60cdf6caaa5c7817f752840d8a756cfb39c148eb4bc7703"
+  },
+  "runtime": {
+    "camera_stages": [
+      "Portfolio Overview",
+      "Landside",
+      "Gate A1",
+      "Demo Taxi Follow at sim 550",
+      "Demo Stand Follow at sim 722, retained through baggage outage/reassignment",
+      "Demo Service Follow at sim 1600",
+      "Cinematic at sim 2200",
+      "Demo Taxi Follow at sim 2480",
+      "Portfolio Overview at sim 3000"
+    ],
+    "simulator": "C++ snapshot/event log shows BaggageCart-1 unavailable and task 3 reassigned to BaggageCart-Backup; both aircraft depart; safe_failures=0; aircraft_collisions=0; no viewer-side operational authority added.",
+    "accelerated_fps_samples": [
+      70.7,
+      81.7,
+      83.8,
+      83.1,
+      82.5,
+      84.0,
+      85.2,
+      84.6,
+      84.0,
+      83.9
+    ],
+    "accelerated_fps_min": 70.7,
+    "accelerated_fps_max": 85.2,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_frame_delta_seconds": 0.4
+  },
+  "visual_review": {
+    "result": "FAIL original Goal 53 / not ready for prospective employer presentation",
+    "improvement": "v67 holds a readable parked-aircraft composition through the baggage cart failure/reassignment and shows the active aircraft/service scene later; this removes the v65/v66 shadow-isolated cart shot.",
+    "airport_overview": "FAIL: wide views remain mostly empty gray apron and green terrain with small, sparse airport structures.",
+    "aircraft": "FAIL: pale generic livery and repeated airframe remain obvious; low-angle evidence is stronger than overview.",
+    "gse": "FAIL: active baggage equipment is too small and simplified to meet the production-quality recognition bar at apron distance.",
+    "service_sequence": "PARTIAL: later scene includes aircraft and service equipment, but baggage handling lacks a compelling close, well-lit handoff shot.",
+    "camera": "PARTIAL: prior taxi/stand changes reduce framing issues; v67 has a stable aircraft view through the outage interval. v65 and v66 baggage-pair/angle experiments rejected based on actual packaged footage.",
+    "environment": "FAIL: visible surface/grid boundaries, flat green terrain, sparse apron dressing, and hard shadows remain."
+  },
+  "performance_gate": {
+    "accelerated_demo_samples": "informational only; sampled FPS 70.7-85.2, zero sampled >500ms frames",
+    "original_fixed_view_floor_fps": 45,
+    "original_fixed_view_suite": "NOT RERUN for v67; carried v48 assessment reports six first-view samples below 45 FPS and 29.5 minimum",
+    "default_d3d12_cold_start": "unresolved; capture used D3D11 override"
+  },
+  "acceptance": {
+    "original_visual_acceptance": "FAIL",
+    "employer_demo_ready": "NO",
+    "goal53_complete": false,
+    "simulator_authority": "PASS boundary preserved",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "files": [
+    {
+      "file": "internship-showcase-v67-captioned.json",
+      "bytes": 2157,
+      "sha256": "b6ea658ac02f0bb5fdcf77815826d600338c225edcb1770c06dcf1ba537f02a9"
+    },
+    {
+      "file": "internship-showcase-v67-captioned.mp4",
+      "bytes": 36258475,
+      "sha256": "2bb28f431cc2831cb46b623ac556e246ae5f97f1c7eb22afce09822f7ff9a66f"
+    },
+    {
+      "file": "internship-showcase-v67.json",
+      "bytes": 1085,
+      "sha256": "3cd5e1c806ff16b66edab2cf14558fee6a59fe5777900c7b0fee15ecd4f399f5"
+    },
+    {
+      "file": "internship-showcase-v67.runtime.log",
+      "bytes": 123653,
+      "sha256": "24628717ab594de8905079fad78ed9f22f5148db7353c8e9aaa94296e18316bf"
+    },
+    {
+      "file": "package-build.log",
+      "bytes": 86928,
+      "sha256": "621335ba9857da1b2ed2db534a9d536b97e83b2f9de3a390572c58fa1f84cd1c"
+    },
+    {
+      "file": "rejected-v65-pair-camera-contact-sheet.jpg",
+      "bytes": 394814,
+      "sha256": "4e14d193b06e78a8c8dbaa2b2d27bf46b522eaae61d28bcdec95f440c67505bd"
+    },
+    {
+      "file": "rejected-v66-angle-camera-contact-sheet.jpg",
+      "bytes": 414392,
+      "sha256": "59790dca73f5ec70ee4992a686c26375050a4d208c615f5043118ea034f09224"
+    },
+    {
+      "file": "v67-15s.png",
+      "bytes": 526824,
+      "sha256": "79ef943c10a09b35a8b01a6e40dd5fba7fed7562fc1ac98ba45ecdfd8a0a13f5"
+    },
+    {
+      "file": "v67-20s.png",
+      "bytes": 694164,
+      "sha256": "c1f357606469ef59fbcfcaed661c2cf3cb2d8c6379609e0b2b51390b295485ca"
+    },
+    {
+      "file": "v67-25s.png",
+      "bytes": 910525,
+      "sha256": "f9e476c49ce5ce3f4894cad813a5d0e033eeb17f733155c24af92952b0efbe53"
+    },
+    {
+      "file": "v67-35s.png",
+      "bytes": 810168,
+      "sha256": "0ba268ad0aac410b1bca55fd6cd742bcd626a2533bb995991d51f1f0e94aeec5"
+    },
+    {
+      "file": "v67-43s.png",
+      "bytes": 739112,
+      "sha256": "04d240e8237ccc5ae7cd7bb67cde48dec8407b308d05dadbb816d82ff5cb1bb1"
+    },
+    {
+      "file": "v67-45s.png",
+      "bytes": 662562,
+      "sha256": "03531ed63f3a21023102f77af9d2632b74e794532c1c71a6d94c6093dc821419"
+    },
+    {
+      "file": "v67-50s.png",
+      "bytes": 442859,
+      "sha256": "6ecfc90db05b206c72dae65e6560e6e895e589981c1606f7d29ed3c63357acad"
+    },
+    {
+      "file": "v67-55s.png",
+      "bytes": 919719,
+      "sha256": "c1ca9fded883d6bffd686f45463f4972c7a6b12cce745ae37ba62f82b05a701a"
+    },
+    {
+      "file": "v67-60s.png",
+      "bytes": 902242,
+      "sha256": "abb3ce8cfcd8f82bd7d18c8afcc238debb4aa5dff966eb93b163bafb113fe577"
+    },
+    {
+      "file": "v67-65s.png",
+      "bytes": 1183271,
+      "sha256": "523236078187e146040dc1b9ebc05816a978d4710500e7a851f47b1a07941c1a"
+    },
+    {
+      "file": "v67-70s.png",
+      "bytes": 712963,
+      "sha256": "9db27c97072ed186f210c93f8f2cf73da7593e41fdaad475a71d0161d359f949"
+    },
+    {
+      "file": "v67-80s.png",
+      "bytes": 654772,
+      "sha256": "ba91e223a1d3ab34bcaa87e467b7cbf8f46a70a28e929fde0ec7d01ee9112b61"
+    },
+    {
+      "file": "v67-85s.png",
+      "bytes": 727217,
+      "sha256": "0574347e67e1f94733968c39558e155897f87d1623477738451fb0fc5bc3c861"
+    },
+    {
+      "file": "v67-contact-sheet.jpg",
+      "bytes": 419987,
+      "sha256": "a2e994b235aa86124a5a43cf2e71b959dc94d0ecfe7727d3d86b18f472f7e12c"
+    }
+  ]
+}

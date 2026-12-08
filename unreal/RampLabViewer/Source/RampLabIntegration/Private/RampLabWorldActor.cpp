@@ -362,6 +362,10 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         const bool bBaggageChapterActive = bBaggageWorkAssigned
             || (LastDemoBaggageWorkSimulationSecond >= 0
                 && Time - LastDemoBaggageWorkSimulationSecond <= 300);
+        const bool bTaxiChapterActive = std::ranges::any_of(Snapshot->aircraft, [](const auto& Aircraft) {
+            return Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate"
+                || Aircraft.surface_state == "WaitingForRunway" || Aircraft.surface_state == "RunwayOccupied";
+        });
         if (Subsystem->GetScenarioName().Equals(TEXT("baseline"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000) { DesiredStage = 4; DesiredPreset = TEXT("Ramp"); }
             else if (Time >= 840) { DesiredStage = 3; DesiredPreset = TEXT("Service Roads"); }
@@ -371,20 +375,18 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000) { DesiredStage = 9; DesiredPreset = TEXT("Portfolio Overview"); }
-            else if (Time >= 2480) { DesiredStage = 8; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 2200) { DesiredStage = 7; DesiredPreset = TEXT("Cinematic"); }
+            if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("Portfolio Overview"); }
+            else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 2200) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 1600 && bBaggageChapterActive) {
-                DesiredStage = 6; DesiredPreset = TEXT("Demo Service Follow");
-            } else if (Time >= 1300 && bBaggageChapterActive) {
-                DesiredStage = 5; DesiredPreset = TEXT("Demo Baggage Follow");
-            } else if (Time >= 1000 && bBaggageChapterActive) {
-                DesiredStage = 4; DesiredPreset = TEXT("Demo Service Follow");
+                DesiredStage = 5; DesiredPreset = TEXT("Demo Service Follow");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes
             // meaningful, show the parked aircraft instead of a stale pairing.
-            else if (Time >= 550) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 550 && bTaxiChapterActive) {
+                DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow");
+            } else if (Time >= 550) { DesiredStage = 4; DesiredPreset = TEXT("Demo Stand Follow"); }
             else if (Time >= 400) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 160) { DesiredStage = 1; DesiredPreset = TEXT("Landside"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
@@ -1618,6 +1620,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
 
     if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
         || AppliedCameraPreset == TEXT("Demo Taxi Follow")
+        || AppliedCameraPreset == TEXT("Demo Stand Follow")
         || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Demo Service Follow")
         || AppliedCameraPreset == TEXT("Demo Baggage Follow")
         || AppliedCameraPreset == TEXT("Cinematic")
@@ -1625,10 +1628,12 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         const auto* Snapshot = Subsystem->GetSnapshot();
         if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
             || AppliedCameraPreset == TEXT("Demo Taxi Follow")
+            || AppliedCameraPreset == TEXT("Demo Stand Follow")
             || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("Ramp Level"))) {
             auto Aircraft = std::ranges::find(Snapshot->aircraft, Subsystem->GetSelectedEntityId(),
                 [](const auto& Item) { return Item.id.value(); });
             const bool bDemoTaxi = AppliedCameraPreset == TEXT("Demo Taxi Follow");
+            const bool bDemoStand = AppliedCameraPreset == TEXT("Demo Stand Follow");
             const auto IsTaxiPresentationState = [](const auto& Item) {
                 return Item.surface_state == "Pushback" || Item.surface_state == "Taxiing"
                     || Item.surface_state == "TaxiingToGate" || Item.surface_state == "WaitingForRunway"
@@ -1656,10 +1661,10 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const auto Position = Aircraft->surface_position_m.value_or(Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
                 const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
-                const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : 180.0f);
-                const float FollowSpeed = bDemoTaxi ? 16.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
+                const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : bDemoStand ? 280.0f : 180.0f);
+                const float FollowSpeed = bDemoTaxi ? 16.0f : bDemoStand ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
                 FVector TargetFocus = ToWorld(Position, FocusHeightCm);
-                if (bDemoTaxi) {
+                if (bDemoTaxi || bDemoStand) {
                     if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
                         if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
                             TargetFocus = Mesh->Bounds.Origin;
@@ -1891,7 +1896,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
     if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
-        constexpr float BlendDurationSeconds = 2.4f;
+        const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow") ? 1.0f : 2.4f;
         DemoCameraTransitionElapsed = FMath::Min(BlendDurationSeconds,
             DemoCameraTransitionElapsed + DeltaSeconds);
         const float LinearAlpha = DemoCameraTransitionElapsed / BlendDurationSeconds;
@@ -2070,9 +2075,15 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // A wider frame retains runway context around the live aircraft. The
         // per-frame view direction is aimed toward the terminal apron from its
         // simulator-designated footprint, without adding operational logic.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 30000.0f;
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 22000.0f;
         CameraYaw = -164.0f; CameraPitch = -18.0f;
         CameraComponent->SetFieldOfView(58.0f);
+    } else if (bDemoAirport && Preset == TEXT("Demo Stand Follow")) {
+        // Hold a closer aircraft composition after taxi-in completes and before
+        // the simulator assigns baggage service. This is presentation-only.
+        CameraFocus = ToWorld({-410.0, 275.0}, 280.0f); CameraDistance = 13000.0f;
+        CameraYaw = -35.0f; CameraPitch = -18.0f;
+        CameraComponent->SetFieldOfView(50.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
@@ -2116,11 +2127,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     // graph, so remove that offset from these fixed camera anchors. Follow views
     // retain the offset and track the actual simulator snapshot positions.
     if (Subsystem != nullptr && Preset != TEXT("Follow Aircraft")
-        && Preset != TEXT("Demo Taxi Follow") && Preset != TEXT("Follow Vehicle")
+        && Preset != TEXT("Demo Taxi Follow") && Preset != TEXT("Demo Stand Follow") && Preset != TEXT("Follow Vehicle")
         && Preset != TEXT("Demo Service Follow") && Preset != TEXT("Demo Baggage Follow"))
         CameraFocus -= Subsystem->GetPresentationOffsetCm();
     if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail")
         && Preset != TEXT("Demo Taxi Follow")
+        && Preset != TEXT("Demo Stand Follow")
         && Preset != TEXT("Demo Service Follow")
         && Preset != TEXT("Demo Baggage Follow"))
         CameraComponent->SetFieldOfView(48.0f);
