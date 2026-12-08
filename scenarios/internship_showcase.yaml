@@ -1454,6 +1454,44 @@ aircraft:
     prerequisites:
     - fuel
     - baggage_load
+- id: AR502
+  operation_type: arrival_turnaround
+  gate: A5
+  arrival_exit: exit_250
+  scheduled_arrival_seconds: 600
+  scheduled_departure_seconds: 2600
+  turnaround_id: TO-AR502
+  target_off_block_seconds: 2300
+  service_tasks:
+  - id: deboard
+    type: deboarding
+    duration_seconds: 20
+  - id: fuel
+    type: fueling
+    duration_seconds: 30
+  - id: baggage_unload
+    type: baggage
+    duration_seconds: 20
+    prerequisites:
+    - deboard
+    - fuel
+  - id: clean
+    type: cabin_cleaning
+    duration_seconds: 15
+    prerequisites:
+    - deboard
+  - id: baggage_load
+    type: baggage_load
+    duration_seconds: 20
+    prerequisites:
+    - baggage_unload
+    - clean
+  - id: pushback
+    type: pushback_preparation
+    duration_seconds: 120
+    prerequisites:
+    - fuel
+    - baggage_load
 surface_operations:
   departure_handoff: hold_09
   runway_node: hold_09

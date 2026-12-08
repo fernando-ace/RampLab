@@ -6,3 +6,5 @@ docs/goal45-evidence/*.md text eol=lf
 docs/goal45-evidence/*.txt text eol=lf
 docs/goal45-evidence/*.log text eol=lf
 docs/goal45-evidence.zip.sha256 text eol=lf
+evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-*.log -text
+evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-simulator-events.jsonl -text

@@ -375,7 +375,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("Portfolio Overview"); }
+            if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("CEO Establishing"); }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
             // Hold the aircraft/service pair through the active baggage turn.
             // The earlier 1900 s cut moved to a static aircraft-only shot just
@@ -394,7 +394,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             } else if (Time >= 550) { DesiredStage = 4; DesiredPreset = TEXT("Demo Stand Follow"); }
             else if (Time >= 400) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 160) { DesiredStage = 1; DesiredPreset = TEXT("Landside"); }
-            else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
+            else { DesiredStage = 0; DesiredPreset = TEXT("CEO Establishing"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("turnaround_disrupted"), ESearchCase::IgnoreCase)) {
             if (Time >= 1200) { DesiredStage = 3; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 125) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
@@ -1754,7 +1754,15 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             || AppliedCameraPreset == TEXT("Demo Baggage Follow"))) {
             auto Vehicle = Snapshot->vehicles.end();
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
-            const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow");
+            const bool bDemoAirportServiceView = Snapshot->airport_design.has_value()
+                && Snapshot->airport_design->name == "RampLab Demo Airport";
+            // Keep the fixed Goal 53 Follow Vehicle camera name, but frame its
+            // synthetic-airport service phase with the same baggage-aware
+            // aircraft/vehicle pairing used by the demo director. This avoids
+            // following an unrelated fuel task or leaving the active baggage
+            // vehicle and its aircraft separated by most of the frame.
+            const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow")
+                || (AppliedCameraPreset == TEXT("Follow Vehicle") && bDemoAirportServiceView);
             const bool bDemoBaggageCamera = AppliedCameraPreset == TEXT("Demo Baggage Follow");
             if (bDemoServiceCamera || bDemoBaggageCamera) {
                 for (const auto& Aircraft : Snapshot->aircraft) {
@@ -2024,6 +2032,13 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
+    } else if (bDemoAirport && Preset == TEXT("CEO Establishing")) {
+        // A dedicated employer-demo composition frames the terminal frontage,
+        // nearby hangars, and active apron at an oblique angle. Keep the
+        // acceptance-suite Airport Overview camera untouched.
+        CameraFocus = ToWorld({-370.0, 285.0}, 165.0f); CameraDistance = 18000.0f;
+        CameraYaw = -36.0f; CameraPitch = -13.0f;
+        CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
         // Establish the fictional airfield with terminal and stand activity at
         // a readable scale. This demo-only preset does not alter fixed Goal 53

@@ -37,14 +37,21 @@ def main() -> None:
     primary["scheduled_departure_seconds"] = 1900
     primary["target_off_block_seconds"] = 2500
 
-    # A second canonical arrival keeps the synthetic airport visibly active
-    # during AX101's turnaround, without introducing new airport geometry or
-    # changing any simulator rules. Stagger it so both complete in one run.
+    # Stagger three canonical synthetic aircraft across the same airport so
+    # the employer demo has additional apron and runway activity without
+    # overloading shared service routes. The simulator, airport design, and
+    # safety rules are unchanged; this changes only the deterministic workload.
     secondary = aircraft["AR401"]
     secondary["scheduled_arrival_seconds"] = 220
     secondary["scheduled_departure_seconds"] = 2100
     secondary["target_off_block_seconds"] = 1900
-    data["aircraft"] = [primary, secondary]
+    third = aircraft["AR502"]
+    third["operation_type"] = "arrival_turnaround"
+    third["arrival_exit"] = "exit_250"
+    third["scheduled_arrival_seconds"] = 600
+    third["scheduled_departure_seconds"] = 2600
+    third["target_off_block_seconds"] = 2300
+    data["aircraft"] = [primary, secondary, third]
 
     fleet = data["fleet"]["vehicles"]
     fleet.append({
@@ -71,8 +78,8 @@ def main() -> None:
         "scenario_sha256": hashlib.sha256(rendered.encode("utf-8")).hexdigest(),
         "modifications": [
             "preserve canonical airport design and movement graph",
-            "use AX101 and canonical AR401 for staggered arrival, stand turnaround and departure in one simulator run",
-            "keep two active flights visible while preserving a clear AX101 disruption and recovery narrative",
+            "use three canonical aircraft with staggered arrivals across simulator-authored stands",
+            "add simulator-driven runway, taxi, service, and departure activity around the AX101 disruption and recovery narrative",
             "add a same-class backup baggage resource at the existing maintenance yard node",
             "schedule one baggage vehicle outage and one simulator task-duration change",
         ],

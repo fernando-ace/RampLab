@@ -34,11 +34,12 @@ def main() -> None:
 
     os.environ["RAMPLAB_CAPTURE_EXECUTABLE"] = str(package)
     os.environ["RAMPLAB_CAPTURE_LABEL"] = label
-    os.environ.pop("RAMPLAB_CAPTURE_CVARS", None)
+    capture_cvars = os.environ.get("RAMPLAB_CAPTURE_CVARS", "").strip()
     os.environ["RAMPLAB_CAPTURE_WRITE_SHARED_MANIFEST"] = "0"
     capture = runpy.run_path(str(ROOT / "tools/goal53/capture_goal53_packaged_runtime.py"),
                              run_name="goal53_full_suite_capture_module")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    scenario = Path(capture["SCENARIO_OVERRIDE"]).resolve() if capture["SCENARIO_OVERRIDE"] else None
     views = [capture["capture"](view, commit) for view in capture["VIEWS"]]
     warm = capture["capture"](("warmed30-airport-overview", "Airport Overview", 35.0, False, 10.0), commit)
 
@@ -55,7 +56,10 @@ def main() -> None:
         "working_tree_build": True,
         "runtime": "Packaged Win64 Development game",
         "graphics_rhi_override": capture["CAPTURE_RHI"],
+        "runtime_cvars": capture_cvars or None,
         "requested_resolution": "1920x1200",
+        "scenario_override": (str(scenario.relative_to(ROOT)).replace("\\", "/") if scenario else None),
+        "scenario_sha256": (sha(scenario) if scenario else None),
         "audio_disabled_for_capture": capture["CAPTURE_NO_SOUND"],
         "package": str(package.relative_to(ROOT)).replace("\\", "/"),
         "package_payload": [
@@ -64,6 +68,7 @@ def main() -> None:
             for path in package_payload
         ],
         "project_config_sha256": sha(config),
+        "project_scalability_config_sha256": sha(config.parent / "DefaultScalability.ini"),
         "build_log": {"path": str(build_log.relative_to(ROOT)).replace("\\", "/"),
                       "sha256": sha(build_log)},
         "summary": {
