@@ -1,0 +1,20 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-story-v42-parking-variation-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-story-v42-parking-variation-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "0dc01f55d87a6d632977f51a4a232f7cb5e02414fdfd357d4166d128134ad514",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": null,
+  "rhi_override": "d3d11",
+  "camera_sequence": "simulator-time-driven presentation stages",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 36.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 4.0,
+  "expected_frames": 360,
+  "preview_only": true,
+  "capture_wall_seconds": 14.11,
+  "video": "artifacts/goal53-demo-readiness-story-v42-parking-variation-package/v42-parking-preview.mp4"
+}

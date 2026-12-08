@@ -1032,15 +1032,23 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double RowStartY = Row == 0 ? ParkingMinY : AisleMaxY;
                         const double CarY = RowStartY + StallDepthMeters * 0.5;
                         const float Yaw = Row == 0 ? 90.0f : -90.0f;
-                        const FRotator Rotation(0.0f, Yaw, 0.0f);
-                        for (int32 Column = 0; Column < StallColumns; Column += 2) {
+                        for (int32 Column = 0; Column < StallColumns; ++Column) {
+                            uint32 Pattern = static_cast<uint32>(Column + 1) * 0x9e3779b9u
+                                + static_cast<uint32>(Row + 3) * 0x7f4a7c15u;
+                            Pattern ^= Pattern >> 16;
+                            Pattern *= 0x45d9f3bu;
+                            Pattern ^= Pattern >> 16;
+                            // Keep a plausible mix of empty stalls while avoiding
+                            // the obvious checkerboard and repeating color cycle.
+                            if ((Pattern % 100u) >= 52u) continue;
                             const double CarX = ParkingMinX + (Column + 0.5) * StallPitch;
-                            const int32 Variant = (Column * 3 + Row * 2) % UE_ARRAY_COUNT(CarInstances);
+                            const int32 Variant = static_cast<int32>((Pattern >> 8) % UE_ARRAY_COUNT(CarInstances));
                             if (UStaticMesh* Mesh = TerminalParkedCarMeshes.IsValidIndex(Variant)
                                     ? TerminalParkedCarMeshes[Variant].Get() : nullptr;
                                 Mesh != nullptr && CarInstances[Variant] != nullptr) {
                                 const double GroundedZ = -Mesh->GetBoundingBox().Min.Z + 3.0;
-                                CarInstances[Variant]->AddInstance(FTransform(Rotation,
+                                const float StallYaw = Yaw + (static_cast<float>((Pattern >> 20) % 9u) - 4.0f) * 0.75f;
+                                CarInstances[Variant]->AddInstance(FTransform(FRotator(0.0f, StallYaw, 0.0f),
                                     ToLocal({CarX, CarY}, GroundedZ), FVector::OneVector));
                                 ++ParkingCarCount;
                             }

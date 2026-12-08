@@ -1,0 +1,33 @@
+{
+  "assessment": "v42 packaged parking-dressing preview only; Goal 53 remains incomplete",
+  "package": {
+    "target": "UE 5.8.3 Win64 Development Game",
+    "runtime_sha256": "0dc01f55d87a6d632977f51a4a232f7cb5e02414fdfd357d4166d128134ad514",
+    "rhi_override": "D3D11",
+    "buildcookrun": "Succeeded; RampLabAirportEnvironment.cpp compiled and package staged"
+  },
+  "capture": {
+    "preview_only": true,
+    "duration_seconds": 12,
+    "resolution": "1920x1200",
+    "playback_speed": 36.0,
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "frame_time_seconds": 8,
+    "view": "Landside",
+    "image": "goal53-internship-showcase-v42-parking-preview.png",
+    "image_sha256": "acf82a8192cd398d1d0c72c838ba100ae3d5f9544218c2f28f5fd4f934789e76"
+  },
+  "visual_review": {
+    "parking": "IMPROVED: deterministic irregular occupancy, mixed vehicle colors, and small heading variation replace the exact checkerboard",
+    "airport_wide_gate": "FAIL: large green fields, sparse buildings and equipment, flat apron, small aircraft, and reversed terminal sign remain",
+    "employer_presentation": "NO",
+    "scope": "Short packaged preview; not a full scenario or performance-suite run"
+  },
+  "integrity": {
+    "simulator_or_scenario_changed": false,
+    "operational_geometry_changed": false,
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}

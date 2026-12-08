@@ -31,6 +31,12 @@ A fresh UE 5.8.3 Win64 Development Game package built and ran at 1920×1200 with
 
 Direct review confirms the camera keeps the aircraft fully visible. The frame still places it over broad green terrain; taxiway markings and paved context are weak and the aircraft itself remains visually simple. This fixes subject framing only; the original airport visual gate and internship-readiness gate remain **FAIL**. KAUO remains `DATA_BLOCKED`; spend is $0.
 
+### Continuation — v42 terminal parking variation — 2026-12-07
+
+The packaged landside preview exposed an exact alternating occupancy/color rhythm in the terminal parking rows. The static scenery generator now hashes stall/row coordinates for irregular empty-stall selection, car mesh variant, and a small parking-heading variation. The result is reproducible, collisionless dressing; it does not change simulator state or airport geometry.
+
+The updated C++ environment compiled and cooked into a fresh UE 5.8.3 Win64 Development Game package. A 12-second 1920×1200/36× packaged preview shows a more natural mix of colors and vacant stalls in the [v42 landside frame](../evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v42-parking-preview.png). This refinement is limited: it does not address the broad green fields, sparse aircraft/equipment, flat apron, or reversed terminal sign. The airport visual gate remains **FAIL**; the preview does not replace a full-scenario runtime capture. See the [v42 assessment and package hash](../evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v42-assessment.json) and [capture metadata](../evidence/goal53/internship-demo-readiness-20261207/internship-showcase-v42-parking-preview.json). KAUO remains `DATA_BLOCKED`; spend is $0.
+
 ### Continuation — v41 packaged establishing-shot preview — 2026-12-07
 
 The v40 opening was dominated by a distant near-overhead apron view, while the Landside stage was close enough for the terminal roof to dominate. Demo-only camera distance, pitch, and field-of-view settings were adjusted to bring runway, apron, terminal, and hangar into a more legible establishing composition and reduce the roof-heavy framing.
