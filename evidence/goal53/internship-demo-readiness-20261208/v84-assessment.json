@@ -50,31 +50,55 @@
     "trailer_visual_acceptance": "FAIL: 46 rebases remain with source mismatch up to 150.45 degrees; reduction is insufficient to establish plausible smooth turns"
   },
   "fixed_view_performance": {
-    "suite_index": "evidence/goal53/runtime/goal53-v84-acceptance-full-capture-index.json",
+    "suite_index": "evidence/goal53/runtime/goal53-v84-d3d12-full-capture-index.json",
     "unchanged_suite_views": 12,
     "resolution": "1920x1200",
     "all_views_captured_live_simulator_state": true,
-    "fps_min": 27.9,
-    "fps_max": 56.3,
+    "fps_min": 34.9,
+    "fps_max": 53.3,
     "threshold_45_fps_passed": false,
     "warmed_overview_fps": [
-      26.8,
-      30.6,
-      32.5,
-      36.0
+      40.5,
+      44.6,
+      45.0,
+      45.1
     ],
     "warmed_overview_threshold_45_fps_passed": false,
     "sampled_frames_over_500ms": 0,
-    "default_d3d12_cold_start": "UNRESOLVED"
+    "default_d3d12_cold_start": "UNRESOLVED",
+    "d3d11_compatibility_suite": {
+      "suite_index": "evidence/goal53/runtime/goal53-v84-acceptance-full-capture-index.json",
+      "fps_min": 27.9,
+      "fps_max": 56.3,
+      "warmed_overview_fps": [
+        26.8,
+        30.6,
+        32.5,
+        36.0
+      ],
+      "threshold_45_fps_passed": false,
+      "warmed_overview_threshold_45_fps_passed": false,
+      "sampled_frames_over_500ms": 0
+    },
+    "graphics_rhi": "D3D12 project default; no RHI override",
+    "default_d3d12_single_startup": "PASS: packaged runtime launched and captured one overview at 1920x1200 with no RHI override; this verifies one startup, not repeatability",
+    "d3d12_single_view_fps": [
+      44.5,
+      46.0,
+      46.2,
+      47.8
+    ],
+    "hardware": "Intel Core Ultra 9 185H with integrated Intel Arc graphics"
   },
   "acceptance": {
     "airport_visual_gate": "FAIL",
-    "fixed_view_performance_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL on both D3D12 default (34.9-53.3; warmed 40.5-45.1) and D3D11 compatibility suite (27.9-56.3; warmed 26.8-36.0)",
     "warmed_overview_performance_gate": "FAIL",
     "stall_gate": "PASS: zero sampled frames over 500 ms",
     "showcase_scenario_and_safety": "PASS as logged; visual presentation PARTIAL",
     "trailer_motion_visual_fidelity": "FAIL",
-    "goal53_complete": false
+    "goal53_complete": false,
+    "default_d3d12_startup": "PASS for one actual packaged launch/capture; repeatability not established"
   },
   "constraints": {
     "airport": "Fictional synthetic Demo Airport only",
