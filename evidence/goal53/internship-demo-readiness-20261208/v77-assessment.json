@@ -1,0 +1,87 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with Goal 52/53 thresholds unchanged",
+  "change": {
+    "type": "Presentation-only taxi-follow framing",
+    "camera": "Demo Taxi Follow",
+    "previous": "22000 cm, 58 degree FOV, -18 degree pitch",
+    "current": "9500 cm, 45 degree FOV, -8 degree pitch",
+    "simulator_authority_changed": false,
+    "fixed_reference_camera_presets_changed": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "build_log": "artifacts/goal53-demo-readiness-v77-taxi-follow-build.log",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v77-taxi-follow/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "ca85919999f0497a5084c3b0c9832d1595cea57abf9668a21f542d83ea1acb77",
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "packaged_runtime_demo": {
+    "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v77-taxi-follow.mp4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "frame_rate": 30,
+    "playback_speed": 36,
+    "actual_packaged_runtime": true,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v77-taxi-follow.runtime.log",
+    "camera_frames_reviewed": [
+      "evidence/goal53/internship-demo-readiness-20261208/v77-11-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v77-39-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v77-48-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v77-58-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v77-71-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v77-85-s.png"
+    ],
+    "review": "Closer taxi framing makes the live aircraft substantially easier to read and keeps the terminal visible. Across the sequence, large green fields and broad flat pavement still dominate; static GSE remains tiny in wide shots, some service stages lose the aircraft/equipment pairing, the generic aircraft and distant structures remain below the visual bar, and the final overview is too distant."
+  },
+  "simulation": {
+    "release_ctest": "PASS: 232/232",
+    "simulator_source_changed": false,
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "baggage_disruption": "Baggage cart unavailable; simulator reassigned work to BaggageCart-Backup",
+    "runtime_safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302
+  },
+  "fixed_view_performance": {
+    "unchanged_suite_views": 12,
+    "resolution": "1920x1200",
+    "all_views_captured_live_simulator_state": true,
+    "first_run": {
+      "index": "evidence/goal53/runtime/goal53-v77-reference-full-capture-index.json",
+      "fps_min": 24.8,
+      "fps_max": 58.2,
+      "warmed_overview_fps": [27.8, 33.1, 39.1, 40.0],
+      "threshold_45_fps_passed": false
+    },
+    "repeat_run": {
+      "index": "evidence/goal53/runtime/goal53-v77-reference-repeat-full-capture-index.json",
+      "fps_min": 25.3,
+      "fps_max": 52.7,
+      "warmed_overview_fps": [23.5, 29.3, 31.1, 31.3],
+      "threshold_45_fps_passed": false
+    },
+    "sampled_frames_over_500ms": 0,
+    "diagnostic_profile_fps": [74.1, 77.1, 77.1, 76.6],
+    "diagnostic_profile_note": "Separate 35-second packaged Overview profiling run had higher samples and no stalls; it does not replace either failing fixed-view suite. Performance readings varied materially between runs and need profiling before a root cause can be claimed."
+  },
+  "acceptance": {
+    "airport_visual_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL",
+    "warmed_overview_performance_gate": "FAIL",
+    "stall_gate": "PASS: no sampled frames over 500 ms in either full suite",
+    "showcase_scenario_and_safety": "PASS for this packaged run",
+    "goal53_complete": false
+  },
+  "constraints": {
+    "airport": "Fictional synthetic Demo Airport only",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

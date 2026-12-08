@@ -2133,12 +2133,13 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Demo Taxi Follow")) {
-        // A wider frame retains runway context around the live aircraft. The
-        // per-frame view direction is aimed toward the terminal apron from its
-        // simulator-designated footprint, without adding operational logic.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 22000.0f;
-        CameraYaw = -164.0f; CameraPitch = -18.0f;
-        CameraComponent->SetFieldOfView(58.0f);
+        // Keep the moving aircraft readable while retaining the terminal apron
+        // as context. The earlier 220 m wide-lens shot made the aircraft look
+        // stranded in empty turf; this remains presentation-only and follows
+        // the simulator-authored aircraft transform.
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 9500.0f;
+        CameraYaw = -164.0f; CameraPitch = -8.0f;
+        CameraComponent->SetFieldOfView(45.0f);
     } else if (bDemoAirport && Preset == TEXT("Demo Stand Follow")) {
         // Hold a closer aircraft composition after taxi-in completes and before
         // the simulator assigns baggage service. This is presentation-only.
