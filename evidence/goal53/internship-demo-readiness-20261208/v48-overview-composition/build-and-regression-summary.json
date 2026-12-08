@@ -1,0 +1,27 @@
+{
+  "source_commit": "63480fe6a630f627a51e446e6c226c12dfb795e6",
+  "unreal": {
+    "engine": "UE 5.8.3",
+    "editor_target": "RampLabViewerEditor Win64 Development",
+    "editor_build": "PASS (Build.bat Result: Succeeded; up to date)",
+    "game_target": "RampLabViewer Win64 Development",
+    "game_package_build": "PASS (UAT BuildCookRun succeeded)",
+    "runtime_binary_sha256": "cf0e6e6bca49f8fce3a766f8c2edeead082d6fac70c13fa3eba0de592863a438"
+  },
+  "simulator": {
+    "configuration": "CMake Visual Studio Release",
+    "build": "PASS",
+    "ctest": "PASS",
+    "tests_passed": 232,
+    "tests_failed": 0,
+    "total_tests": 232,
+    "ctest_runtime_seconds": 122.23,
+    "evidence_log": "evidence/goal53/internship-demo-readiness-20261208/v48-overview-composition/ctest-release-232-of-232.log",
+    "evidence_log_sha256": "0d5cdcaf6747119c0dcc927dfdf0029672317ec9a4618d0466d0f16568b04635"
+  },
+  "visual_acceptance": "FAIL",
+  "performance": "Strict 12-view screen FAIL (six first-view FPS readings under 45); warmed overview and equipment-yard 30-second showcase previews PASS; detailed evidence in fixed-view-performance-summary.json",
+  "safety": "2/2 showcase departures, zero logged safety failures/collisions; simulator and safety sources unmodified",
+  "KAUO": "DATA_BLOCKED",
+  "spend_usd": 0
+}

@@ -1,0 +1,21 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-v48-overview-camera-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-v48-overview-camera-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "cf0e6e6bca49f8fce3a766f8c2edeead082d6fac70c13fa3eba0de592863a438",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": "Portfolio Overview",
+  "rhi_override": "d3d11",
+  "camera_sequence": "one-shot camera override",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 3.0,
+  "expected_frames": 900,
+  "preview_only": true,
+  "capture_wall_seconds": 31.06,
+  "video": "artifacts/goal53-demo-readiness-v48-overview-camera-package/overview-warmed-profile.mp4",
+  "evidence_note": "30-second preview of actual packaged runtime; diagnostic warmed-profile only, not fixed-view gate"
+}

@@ -74,6 +74,43 @@
     "service-pair-52s.png": "f82627bfb445f3edf14c3542e945894a7efdc104f495ce177dc0774bfc958c7a",
     "taxi-follow-76s.png": "66251e17e41d34c3af46ddace05f0c83ac8217c1ed8e249c3a083bda9d488623",
     "showcase-v48-captioned-engineering-draft.mp4": "656991c2469887842771e00eaef680aabc37291982731bc0d7e7811671f00ec8",
-    "showcase-v48-captioned-engineering-draft.json": "76b70d1c176bd68f23b7cfeda7d0a165bd9cff491988d5fe480b3d6567889688"
+    "showcase-v48-captioned-engineering-draft.json": "76b70d1c176bd68f23b7cfeda7d0a165bd9cff491988d5fe480b3d6567889688",
+    "fixed-view-performance-summary.json": "b03d450a845c9c6c9491b4e1cb700d7d82ff1528be811cfd28a2e2331df668c9",
+    "gse-yard-warmed-runtime.log": "bd020554a33bf178a41f736176ce976b5b01374b33bcaf09e21d6a5cf077aadb",
+    "gse-yard-warmed-camera.png": "cfc6868b6982df4ee2941a6e05ac7182c0198ab692a665ee2403f908f7aa7c4e",
+    "gse-yard-warmed-metadata.json": "79845f0ad62b5595106f3dd7ecb39dfc3157151f2eb9f63daac973dfc58b43e4",
+    "overview-warmed-runtime.log": "0d27efee9e270616907e47989983005e6b31653a250cfcdb45e172a5f76b4a5e",
+    "overview-warmed-camera.png": "212676e0e4c3f744a9f25cb7e69fed2086de10084acb6312b5b594ac89890e46",
+    "overview-warmed-metadata.json": "5e55c845c2f951788997bc7f7da5a7420390f520603adc0f0cfdac40f91097cb",
+    "ctest-release-232-of-232.log": "0d5cdcaf6747119c0dcc927dfdf0029672317ec9a4618d0466d0f16568b04635",
+    "build-and-regression-summary.json": "2f9c1c050e72f7d4d2f16e07345f6a609c31c43fd777d8207944bcc4b6d52d5b"
+  },
+  "fixed_view_performance": {
+    "summary": "fixed-view-performance-summary.json",
+    "result": "FAIL as a strict per-view capture screen; one or more first capture telemetry samples below 45 FPS. No view recorded a >500 ms frame.",
+    "minimum_sampled_fps": 29.5,
+    "maximum_sampled_fps": 59.7,
+    "views_below_45": [
+      "taxi-operation",
+      "gse-focused",
+      "gse-fuel-truck-active",
+      "gse-fuel-truck-follow-side",
+      "debug-mode-proof",
+      "presentation-mode-proof"
+    ],
+    "frames_over_500ms_zero_for_all_views": true,
+    "warmed_diagnostics": "30-second packaged internship_showcase previews: Overview 99.5-108.1 FPS; Equipment Yard 106.1-115.9 FPS; both no sampled frames >500 ms. These do not override first capture results."
+  },
+  "simulator_regression": {
+    "result": "PASS",
+    "tests_passed": 232,
+    "tests_failed": 0,
+    "ctest_runtime_seconds": 122.23,
+    "evidence": "ctest-release-232-of-232.log"
+  },
+  "build_validation": {
+    "ue_editor": "PASS",
+    "ue_packaged_game": "PASS",
+    "cmake_release": "PASS"
   }
 }
