@@ -1,0 +1,16 @@
+{
+  "status": "REJECTED_CAMERA_SEQUENCE_EXPERIMENT",
+  "date": "2026-12-08",
+  "packaged_capture": "C:\\Users\\Ferna\\.codex\\worktrees\\goal53-asset-first-production-visuals\\RampLab\\artifacts\\goal53-demo-readiness-v59-service-lead-package\\internship-showcase-v59.json",
+  "package_executable_sha256": "ad65a7e0a541240bdd0713d632e179ce6cf7b37ff6b9b74ea02e88a9cce0adff",
+  "runtime_video_sha256": "88dddbc876801f1c6a8caa1534618825f56685f29641f0c43ec29ebafbbe33fd",
+  "runtime_video_bytes": 29735368,
+  "evidence_image": "story-contact-sheet.jpg",
+  "evidence_image_sha256": "11123642edee3f071ce46900355b459176585116a8d0416d6a2d4db6f40bb7fb",
+  "problem": "The packaged frames at 5-55 seconds show only sky and terrain.",
+  "runtime_log": "artifacts/goal53-demo-readiness-v59-service-lead-package/internship-showcase-v59.runtime.log",
+  "root_cause": "Camera stage 4 activated at sim second 900 while active_service_aircraft=none. Next assignment begins around sim second 1213.",
+  "correction": "Restored v58 stage 4 trigger at sim second 1000 gated by bBaggageChapterActive; restored 28-second taxi/service caption boundary.",
+  "accepted": false,
+  "spend_usd": 0
+}

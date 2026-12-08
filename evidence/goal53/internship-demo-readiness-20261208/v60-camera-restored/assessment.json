@@ -1,0 +1,160 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "buildcookrun": "PASS",
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "cook": "PASS",
+    "stage_pak_archive": "PASS",
+    "log": "package-build.log"
+  },
+  "capture": {
+    "metadata": "capture.json",
+    "video_sha256": "90b452056ec4cf20ff6cfdc2fd6312441eb450c51a3e95df2f141b43592195c8",
+    "video_bytes": 77953911,
+    "runtime_executable_sha256": "ad275939edab5e7aeefe708cc0ac278803f0b7dec79376d1a2012ab5e074f52f",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "resolution": "1920x1200",
+    "duration_seconds": 90,
+    "playback_speed": 36,
+    "rhi": "d3d11",
+    "capture_wall_seconds": 91.44,
+    "raw_video_artifact": "artifacts/goal53-demo-readiness-v60-camera-revert-package/internship-showcase-v60.mp4 (ignored local artifact; source hash recorded here)"
+  },
+  "camera_sequence": {
+    "result": "RESTORED; no blank-sky interval",
+    "stages": [
+      "stage 3 Demo Taxi Follow at simulation second 550",
+      "stage 4 Demo Service Follow at simulation second 1213 when baggage service is active",
+      "stage 5 Demo Baggage Follow at 1300",
+      "stage 6 Demo Service Follow at 1600",
+      "stage 7 Cinematic at 2200",
+      "stage 8 Demo Taxi Follow at 2480",
+      "stage 9 Portfolio Overview at 3000"
+    ],
+    "rejected_v59_evidence": "../v59-rejected-blank-camera/assessment.json"
+  },
+  "runtime_observations": {
+    "backup_reassignment": "BaggageCart-1 unavailable; task assigned to BaggageCart-Backup",
+    "departures_requested": 2,
+    "fps_samples": [
+      82.2,
+      90.6,
+      87.6,
+      84.4,
+      85.7,
+      86.1,
+      86.7,
+      85.5,
+      85.0
+    ],
+    "frames_over_500ms": [
+      0
+    ],
+    "maximum_frame_delta_seconds": [
+      0.4
+    ],
+    "simulator_authority": "C++ snapshots/events; no viewer-authored movement or operational decisions",
+    "completed_aircraft_objectives": 4
+  },
+  "visual_review": {
+    "camera_regression": "v59 blank stage is eliminated in v60; stage 4 waits for the active baggage chapter",
+    "airport_overview": "FAIL: broad gray apron and green terrain, small buildings/GSE",
+    "taxi": "FAIL: early taxi sequence spends long intervals framing empty apron/stand; taxi-in claim needs a tighter view",
+    "service": "PARTIAL: v60-60s shows recognizable aircraft with service equipment; other frames remain distant/occluded",
+    "gse": "FAIL: not consistently legible at wide scale; some scenes resemble simplified assets",
+    "video": "engineering draft, not employer-ready",
+    "original_visual_acceptance": "FAIL"
+  },
+  "performance_gate": {
+    "accelerated_capture_samples_fps": [
+      82.2,
+      90.6,
+      87.6,
+      84.4,
+      85.7,
+      86.1,
+      86.7,
+      85.5,
+      85.0
+    ],
+    "frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unchanged_fixed_view_suite": "FAIL carried forward from v48: six first-view samples below 45 FPS; minimum 29.5",
+    "cold_start": "default D3D12 reliability unresolved"
+  },
+  "evidence": [
+    {
+      "file": "v60-15s.png",
+      "sha256": "f63911a7977434a8d9da7f9b85666d37be1a4e971b7d292a0f67506be31a24e5",
+      "bytes": 1000817
+    },
+    {
+      "file": "v60-20s.png",
+      "sha256": "e7954f3b535e74fd6fe339365ae97682bbcbc6682423ee44ccac12de61971a17",
+      "bytes": 438038
+    },
+    {
+      "file": "v60-25s.png",
+      "sha256": "74a45da8082739e9fd94779707f791117f5926835c701e655875164205d4a558",
+      "bytes": 600370
+    },
+    {
+      "file": "v60-35s.png",
+      "sha256": "92c0987630b06b8bbb7e7cc5a980ff9892c7cac682fe5bbb0b5d8083877f92b7",
+      "bytes": 622944
+    },
+    {
+      "file": "v60-40s.png",
+      "sha256": "6562e6c24a96ced08beed1174778d9847a57d380160444411cb5d3f84ad222af",
+      "bytes": 503854
+    },
+    {
+      "file": "v60-45s.png",
+      "sha256": "0b1a5f1e71f67f760088390055c1b288b84fd82d5a7f9da0a5ba8cf46ede83a5",
+      "bytes": 342418
+    },
+    {
+      "file": "v60-60s.png",
+      "sha256": "36bf7ee6cf2a34b1c91e5654e3dd18ce04d31569d9e96ad60c46f637e1345be9",
+      "bytes": 915623
+    },
+    {
+      "file": "v60-65s.png",
+      "sha256": "c50d1294e6b584fb15e253afeb302b5cc6c435c4a1a9a870ffc64b20ba12b5dd",
+      "bytes": 827339
+    },
+    {
+      "file": "v60-70s.png",
+      "sha256": "e6ca8b1b74c9ba1b5f9f976c1b8138a5ddb4f49b7afcf6bb57d3c79883a44383",
+      "bytes": 1174916
+    },
+    {
+      "file": "v60-80s.png",
+      "sha256": "e1c9c310ad0418bb389d13dd0417cd293ac9d42eea5d7ef476e2e2104dc497ac",
+      "bytes": 565212
+    },
+    {
+      "file": "internship-showcase-v60-captioned-draft.mp4",
+      "sha256": "1a7440fe1cae856cf01ca024f43eff7d27c4737f74b0b576299827f75a95747c",
+      "bytes": 42327581
+    }
+  ],
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}
