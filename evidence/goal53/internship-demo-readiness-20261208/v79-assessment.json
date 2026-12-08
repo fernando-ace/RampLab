@@ -1,0 +1,104 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with original Goal 52/53 thresholds unchanged",
+  "change": {
+    "type": "Presentation-only internship overview reframing",
+    "camera": "Portfolio Overview",
+    "previous": "62000 cm, 52 degree FOV, -34 degree pitch",
+    "current": "34000 cm, 46 degree FOV, -24 degree pitch, terminal-apron focus shifted west",
+    "simulator_authority_changed": false,
+    "fixed_reference_camera_presets_changed": false,
+    "operational_geometry_changed": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "build_log": "artifacts/goal53-demo-readiness-v79-overview-build.log",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v79-overview/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "257247ebe772ddf344bd8603760d7cb9dcc94a8231c56cbafffdfb81dc956fe7",
+    "package_payload_bytes": 626559638,
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "packaged_runtime_demo": {
+    "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v79-terminal-apron.mp4",
+    "video_sha256": "EC19477E27D367429CB5C268B6445E5760341B7F08BB78E803EC14EEF68F6CD4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "frame_rate": 30,
+    "playback_speed": 36,
+    "actual_packaged_runtime": true,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v79-terminal-apron.runtime.log",
+    "camera_frames_reviewed": [
+      "evidence/goal53/internship-demo-readiness-20261208/v79-4-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-11-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-39-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-48-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-58-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-71-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v79-85-s.png"
+    ],
+    "review": "The opening and closing terminal/apron shot is tighter and the aircraft close-up is readable, but broad empty green ground and concrete, sparse structures, generic/repeated aircraft, and intermittent lack of aircraft/GSE pairing remain. The raw camera sequence is not yet polished or employer-ready."
+  },
+  "simulation": {
+    "release_ctest": "PASS: 232/232 on unchanged simulator code",
+    "simulator_source_changed": false,
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "baggage_disruption": "BaggageCart-1 unavailable; C++ simulator reassigned service to BaggageCart-Backup",
+    "runtime_safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "trailer_articulation_samples": 59,
+    "heading_deltas_over_45_degrees": 3,
+    "maximum_heading_delta_degrees": 150.12
+  },
+  "fixed_view_performance": {
+    "suite_index": "evidence/goal53/runtime/goal53-v79-acceptance-full-capture-index.json",
+    "unchanged_suite_views": 12,
+    "resolution": "1920x1200",
+    "all_views_captured_live_simulator_state": true,
+    "fps_min": 5.5,
+    "fps_max": 54.4,
+    "threshold_45_fps_passed": false,
+    "warmed_overview_fps": [
+      46.4,
+      46.5,
+      47.5,
+      44.4
+    ],
+    "warmed_overview_threshold_45_fps_passed": false,
+    "sampled_frames_over_500ms": 0,
+    "accelerated_showcase_fps": [
+      84.3,
+      92.8,
+      95.8,
+      94.2,
+      93.5,
+      94.2,
+      93.7,
+      93.4,
+      92.9,
+      92.7
+    ],
+    "accelerated_showcase_fps_is_acceptance_evidence": false,
+    "default_d3d12_cold_start": "UNRESOLVED"
+  },
+  "acceptance": {
+    "airport_visual_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL",
+    "warmed_overview_performance_gate": "FAIL",
+    "stall_gate": "PASS: zero sampled frames over 500 ms",
+    "showcase_scenario_and_safety": "PASS as logged; visual presentation PARTIAL",
+    "trailer_motion_visual_fidelity": "FAIL",
+    "goal53_complete": false
+  },
+  "constraints": {
+    "airport": "Fictional synthetic Demo Airport only",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

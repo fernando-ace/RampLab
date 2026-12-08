@@ -1982,12 +1982,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     if (bDemoAirport && (Preset == TEXT("Airport Overview") || Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview"))) {
         CameraFocus = ToWorld({-180.0, 250.0}, 100.0f); CameraDistance = 72000.0f; CameraYaw = -28.0f; CameraPitch = -24.0f;
     } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
-        // The internship opening shot must establish the whole fictional airfield,
-        // rather than frame only the active stand and expose an empty apron.
-        // This demo-only preset does not change the fixed Goal 53 reference cameras.
-        CameraFocus = ToWorld({-40.0, 260.0}, 180.0f); CameraDistance = 62000.0f;
-        CameraYaw = -36.0f; CameraPitch = -34.0f;
-        CameraComponent->SetFieldOfView(52.0f);
+        // Establish the fictional airfield with terminal and stand activity at
+        // a readable scale. This demo-only preset does not alter fixed Goal 53
+        // reference cameras or operational geometry.
+        CameraFocus = ToWorld({-220.0, 260.0}, 180.0f); CameraDistance = 34000.0f;
+        CameraYaw = -36.0f; CameraPitch = -24.0f;
+        CameraComponent->SetFieldOfView(46.0f);
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
@@ -2193,6 +2193,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         && Preset != TEXT("Demo Service Follow") && Preset != TEXT("Demo Baggage Follow"))
         CameraFocus -= Subsystem->GetPresentationOffsetCm();
     if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail")
+        && Preset != TEXT("Portfolio Overview")
         && Preset != TEXT("Demo Taxi Follow")
         && Preset != TEXT("Demo Stand Follow")
         && Preset != TEXT("Demo Service Follow")
