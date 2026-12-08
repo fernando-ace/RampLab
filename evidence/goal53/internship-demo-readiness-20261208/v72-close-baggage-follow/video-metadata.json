@@ -1,0 +1,73 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "artifacts/goal53-demo-readiness-v72-close-baggage-follow-package/internship-showcase-v72-full.mp4",
+  "source_sha256": "fb6ef0bd606f2b6890bceee8a19f6544125c7c71e7db3a87b4a90ca9a21c328a",
+  "output": "artifacts/goal53-demo-readiness-v72-close-baggage-follow-package/internship-showcase-v72-captioned-draft.mp4",
+  "output_sha256": "4fff49e2f1283b9c220762050ab600e50f3ea030d052236b91ea44186251255b",
+  "fps": 30,
+  "duration_seconds": 90,
+  "captions": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 4,
+      "text": "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 12,
+      "text": "TWO ARRIVALS | SHARED RUNWAY OPERATIONS"
+    },
+    {
+      "start_seconds": 12,
+      "end_seconds": 16,
+      "text": "AIRCRAFT AT THE APRON | TURNAROUND WORKFLOW BEGINS"
+    },
+    {
+      "start_seconds": 16,
+      "end_seconds": 28,
+      "text": "TAXI-IN | AIRCRAFT POSITION FROM SIMULATOR STATE"
+    },
+    {
+      "start_seconds": 28,
+      "end_seconds": 34,
+      "text": "TURNAROUND SERVICES | LIVE C++23 SIMULATION"
+    },
+    {
+      "start_seconds": 34,
+      "end_seconds": 37,
+      "text": "BAGGAGE CART OUTAGE | SIMULATOR ASSIGNS BACKUP"
+    },
+    {
+      "start_seconds": 37,
+      "end_seconds": 44,
+      "text": "BAGGAGE TRAIN MOVEMENT | SNAPSHOT-DRIVEN"
+    },
+    {
+      "start_seconds": 44,
+      "end_seconds": 53,
+      "text": "AIRCRAFT SERVICE | TURNAROUND OPERATIONS CONTINUE"
+    },
+    {
+      "start_seconds": 53,
+      "end_seconds": 68,
+      "text": "CINEMATIC PRESENTATION | SIMULATOR STATE IS AUTHORITATIVE"
+    },
+    {
+      "start_seconds": 68,
+      "end_seconds": 78,
+      "text": "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"
+    },
+    {
+      "start_seconds": 78,
+      "end_seconds": 87,
+      "text": "AR401 | SECOND TURNAROUND CONTINUES"
+    },
+    {
+      "start_seconds": 87,
+      "end_seconds": 90,
+      "text": "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

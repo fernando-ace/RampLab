@@ -377,9 +377,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("Portfolio Overview"); }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 2200) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
+            else if (Time >= 1900) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 1600 && bBaggageChapterActive) {
-                DesiredStage = 5; DesiredPreset = TEXT("Demo Service Follow");
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
+            } else if (Time >= 1300 && bBaggageChapterActive) {
+                DesiredStage = 6; DesiredPreset = TEXT("Demo Baggage Follow");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes
@@ -1789,15 +1791,49 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const bool bVehicleOnlyFocus = FParse::Param(
                     FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
                 if (bDemoBaggageCamera) {
-                    CameraFocus = FMath::VInterpTo(CameraFocus,
-                        VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
-                        PlaybackScaledFollowSpeed);
-                    CameraDistance = FMath::FInterpTo(CameraDistance, 3200.0f, DeltaSeconds, 8.0f);
-                    // Hold a deliberate side-on airside angle through road turns;
-                    // rotating with the tractor points the lens into trees and
-                    // creates disorienting orbit cuts at accelerated playback.
-                    CameraYaw = 0.0f;
-                    CameraPitch = -18.0f;
+                    if (ServiceAircraft != nullptr) {
+                        const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
+                            &airside::GateSnapshot::id);
+                        const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
+                            Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                        FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                        if (const AStaticMeshActor* RenderedAircraft =
+                            AircraftActors.FindRef(ServiceAircraft->id.value()).Get()) {
+                            if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
+                                AircraftWorldPosition = Mesh->Bounds.Origin;
+                        }
+                        const FVector VehicleFromAircraft = VehicleWorldPosition - AircraftWorldPosition;
+                        const float PairDistance = VehicleFromAircraft.Size2D();
+                        const bool bVehicleApproachingStand = PairDistance > 35000.0f;
+                        const FVector PairFocus = bVehicleApproachingStand
+                            ? VehicleWorldPosition + FVector(0.0f, 0.0f, 260.0f)
+                            : (VehicleWorldPosition + AircraftWorldPosition) * 0.5f + FVector(0.0f, 0.0f, 300.0f);
+                        CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
+                            PlaybackScaledFollowSpeed);
+                        const float DesiredDistance = bVehicleApproachingStand ? 4200.0f
+                            : FMath::Clamp(7200.0f + PairDistance * 0.28f, 8000.0f, 11500.0f);
+                        CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
+                        if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
+                            const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                            const float DesiredYaw = FMath::RadiansToDegrees(
+                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                            CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
+                                static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
+                        } else {
+                            CameraYaw = 180.0f;
+                        }
+                        CameraPitch = bVehicleApproachingStand ? -12.0f : -14.0f;
+                    } else {
+                        CameraFocus = FMath::VInterpTo(CameraFocus,
+                            VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
+                            PlaybackScaledFollowSpeed);
+                        // Keep the simulator-driven baggage train large enough
+                        // to read as equipment during its dedicated movement
+                        // chapter; the aircraft/service chapter follows later.
+                        CameraDistance = FMath::FInterpTo(CameraDistance, 3000.0f, DeltaSeconds, 8.0f);
+                        CameraYaw = 0.0f;
+                        CameraPitch = -14.0f;
+                    }
                 } else if (bDemoServiceCamera) {
                     if (ServiceAircraft != nullptr) {
                         const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
@@ -1835,9 +1871,30 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         }
                         CameraPitch = bVehicleApproachingStand ? -11.0f : -14.0f;
                     } else {
-                        CameraFocus = FMath::VInterpTo(CameraFocus,
-                            VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
-                            PlaybackScaledFollowSpeed);
+                        auto Aircraft = std::ranges::find(Snapshot->aircraft,
+                            Subsystem->GetSelectedEntityId(),
+                            [](const auto& Item) { return Item.id.value(); });
+                        if (Aircraft == Snapshot->aircraft.end() && !Snapshot->aircraft.empty())
+                            Aircraft = Snapshot->aircraft.begin();
+                        if (Aircraft != Snapshot->aircraft.end()) {
+                            const auto Gate = std::ranges::find(Snapshot->gates, Aircraft->assigned_gate,
+                                &airside::GateSnapshot::id);
+                            const auto AircraftPosition = Aircraft->surface_position_m.value_or(
+                                Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                            FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                            if (const AStaticMeshActor* RenderedAircraft =
+                                AircraftActors.FindRef(Aircraft->id.value()).Get()) {
+                                if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
+                                    AircraftWorldPosition = Mesh->Bounds.Origin;
+                            }
+                            CameraFocus = FMath::VInterpTo(CameraFocus,
+                                AircraftWorldPosition + FVector(0.0f, 0.0f, 300.0f), DeltaSeconds,
+                                PlaybackScaledFollowSpeed);
+                        } else {
+                            CameraFocus = FMath::VInterpTo(CameraFocus,
+                                VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
+                                PlaybackScaledFollowSpeed);
+                        }
                         CameraDistance = 9800.0f;
                         CameraYaw = -35.0f;
                         CameraPitch = -24.0f;

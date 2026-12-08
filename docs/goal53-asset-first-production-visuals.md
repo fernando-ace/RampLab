@@ -4070,3 +4070,22 @@ Direct review still fails the visual criteria: wide airport views have broad gra
 | README architecture, accomplishments, screenshots and documentation | PARTIAL | Existing README/diagram updated with v67 evidence; project-wide visual acceptance still fails |
 | Original packaged visual, FPS, safety, and data-separation gates | FAIL / NOT RERUN / PASS / PASS | Visual fails; fixed-view FPS not rerun and prior v48 result fails; zero runtime safety failures; KAUO stays `DATA_BLOCKED` |
 | Internship presentation ready / Goal 53 complete | NO | The original visual gate is binding and unmet |
+
+### Internship readiness continuation — packaged v71/v72 review — 2026-12-08
+
+v71 tested a higher sun angle and stronger sky fill in a separate Unreal 5.8.3 Win64 Development package. The actual packaged capture showed no meaningful readability gain in the baggage/service chapter or airport-wide composition; the lighting change was reverted. The rejected package is retained in ignored local artifacts, and its actual-runtime contact sheet is committed at [`rejected-v71-overhead-fill-contact-sheet.jpg`](../evidence/goal53/internship-demo-readiness-20261208/v72-close-baggage-follow/rejected-v71-overhead-fill-contact-sheet.jpg).
+
+v72 changes only the presentation camera distance in the simulator-driven baggage movement chapter, reducing it from 6,500 cm to 3,000 cm. The actual packaged 90-second capture at 1920×1200 and 36× playback is linked with the [captioned draft](../evidence/goal53/internship-demo-readiness-20261208/v72-close-baggage-follow/internship-showcase-v72-captioned-draft.mp4), [contact sheet](../evidence/goal53/internship-demo-readiness-20261208/v72-close-baggage-follow/contact-sheet.jpg), [assessment](../evidence/goal53/internship-demo-readiness-20261208/v72-close-baggage-follow/assessment.json), [runtime log](../evidence/goal53/internship-demo-readiness-20261208/v72-close-baggage-follow/runtime.log), selected frames, and capture metadata. The baggage train is larger and recognizable in its movement shot; direct inspection still finds it too dark and partly hidden by staged foreground props. The wide scene remains sparse and flat, and the aircraft remain generic/repeated. v72 therefore improves one chapter but fails the unchanged Goal 53 visual gate.
+
+Runtime telemetry from this accelerated packaged run sampled 83.7–96.1 FPS with zero samples over 500 ms. The log records the `BaggageCart-1` outage, simulator reassignment to `BaggageCart-Backup`, two completed departures, zero safety failures, and zero aircraft or aircraft-ground collisions. These are not a replacement for the original fixed-view performance suite, which was not rerun; the previous carried v48 record still contains six sub-45 first samples (29.5 minimum). D3D12 cold-start reliability remains unresolved. KAUO remains `DATA_BLOCKED`, spend is $0, no authoritative airport geometry was added, and Goal 53 is incomplete.
+
+| Updated internship-demo criterion | v72 result | Evidence / status |
+|---|---|---|
+| C++23 simulation remains operational authority | PASS in captured scenario | Runtime snapshots/events and simulator reassignment log; no viewer-side operations added |
+| Taxi, baggage movement, disruption, recovery and departure | PARTIAL | Actual packaged video/log show these chapters; recovery is log/caption-supported rather than a clear visual close-up |
+| Coherent realistic airport presentation | FAIL | Flat empty apron/terrain, sparse dressing, dark obstructed GSE, repeated generic aircraft |
+| 60–90 second packaged-runtime video | PASS as an engineering draft | 90 seconds, actual packaged runtime, captions text-only; not presentation-ready |
+| Live demonstration workflow | PARTIAL | Runbook and package recipe retained; D3D11 per-launch override used and D3D12 cold start remains open |
+| Fixed-view FPS and frame-time acceptance | NOT RERUN / NOT PROVEN FOR v72 | Accelerated samples are informational and cannot substitute |
+| Safety checks and KAUO separation | PASS in runtime / PASS | zero runtime safety/collision findings; KAUO remains `DATA_BLOCKED` |
+| Internship presentation ready / Goal 53 complete | NO | The original visual acceptance gate remains binding and unmet |

@@ -1,0 +1,101 @@
+{
+  "status": "INCOMPLETE_VISUAL_GATE_FAIL",
+  "review_date": "2026-12-08",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "BuildCookRun": "PASS",
+    "cook_stage_pak_archive": "PASS",
+    "package": "artifacts/goal53-demo-readiness-v72-close-baggage-follow-package"
+  },
+  "capture": {
+    "runtime": "Actual packaged Win64 Unreal Development build",
+    "method": "FFmpeg Windows Graphics Capture filtered to RampLabViewer window",
+    "video": "internship-showcase-v72-captioned-draft.mp4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "rhi": "D3D11 per-launch compatibility override",
+    "runtime_executable_sha256": "321cad277edaf42d464894c6a259908d23fbd2f93a86305a62085d8fa0d6c24b",
+    "raw_video_sha256": "fb6ef0bd606f2b6890bceee8a19f6544125c7c71e7db3a87b4a90ca9a21c328a",
+    "captioned_video_sha256": "4fff49e2f1283b9c220762050ab600e50f3ea030d052236b91ea44186251255b",
+    "caption_claim": "Text overlays only; no scene frames were generated."
+  },
+  "runtime": {
+    "camera_stages": [
+      "Portfolio Overview",
+      "Landside at sim 160",
+      "Gate A1 at 400",
+      "Demo Taxi Follow at 550",
+      "Demo Stand Follow from 722",
+      "Demo Baggage Follow at 1300",
+      "Demo Service Follow at 1600",
+      "Cinematic at 1900",
+      "Demo Taxi Follow at 2480",
+      "Portfolio Overview at 3000"
+    ],
+    "simulator": "C++ snapshot/event log records BaggageCart-1 unavailable and task 3 reassigned to BaggageCart-Backup; AX101 and AR401 depart; viewer code only mirrors snapshot/event state.",
+    "accelerated_fps_samples": [
+      83.7,
+      96.1,
+      94.1,
+      92.0,
+      91.1,
+      91.7,
+      91.3,
+      90.8,
+      90.4,
+      90.4
+    ],
+    "accelerated_fps_min": 83.7,
+    "accelerated_fps_max": 96.1,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "surface_validation": "Surface runtime validation: arrivals=2 departures=2/2 runway_operations=4 queue_max=1 arrival_wait_s=52 departure_wait_s=0 occupied_s=880 utilization=0.278 arrival_taxi_s=287 arrival_taxi_m=1140.0 departure_taxi_s=287 departure_taxi_m=1140.0 throughput_per_hour=2.273 reroutes=0 waits=0 wait_seconds=53 taxi_seconds=574 taxi_distance_m=2280.0 runway_queue_seconds=52 safe_failures=0 aircraft_collisions=0 aircraft_ground_collisions=0 minimum_aircraft_separation_m=30.000 minimum_aircraft_ground_separation_m=277.302"
+  },
+  "visual_review": {
+    "result": "FAIL original Goal 53 gate; not ready for employer presentation",
+    "baggage_chapter": "Improved: active tractor and three-cart train occupy a larger side-on packaged frame. Still dark and partially obscured by foreground staged props; model detail is not production-realistic at full-screen presentation distance.",
+    "airport_overview": "FAIL: very large empty gray apron and green terrain; sparse airport buildings and apron dressing; surfaces still read as flat procedural geometry.",
+    "aircraft": "FAIL: recognizable but generic repeated airframe/livery; wide-shot scale remains small.",
+    "environment": "FAIL: sparse tree line and large blank ground planes; hard shadows; no cohesive airport-campus density.",
+    "service_and_turnaround": "PARTIAL: packaged sequence contains taxi, service, disruption and departure; no clear close baggage handoff framed with aircraft.",
+    "lighting_experiment": "v71 tested sun pitch -60 and sky intensity 3.4 in a separate packaged 90-second run; contact sheet showed no material improvement, so the source lighting values were reverted. See rejected-v71-overhead-fill-contact-sheet.jpg."
+  },
+  "performance_gate": {
+    "original_fixed_view_floor_fps": 45,
+    "original_fixed_view_suite": "NOT RERUN for v72; no new fixed-view gate claim",
+    "accelerated_runtime_samples": "Informational only: see runtime samples; they do not replace original warmed/fixed-view suite."
+  },
+  "safety_and_data": {
+    "runtime_safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "kauo": "DATA_BLOCKED",
+    "synthetic_airport": "Fictional Demo Airport; no authoritative KAUO geometry was added",
+    "spend_usd": 0
+  },
+  "goal53_complete": false,
+  "evidence_sha256": {
+    "internship-showcase-v72-captioned-draft.mp4": "4fff49e2f1283b9c220762050ab600e50f3ea030d052236b91ea44186251255b",
+    "contact-sheet.jpg": "8190c7000d4ddb8cce663b56bb17a8d46c43823809de2e721aa4f37ba4f5d066",
+    "baggage-train-40s.png": "9d6a7d5e69fcf9681d53c10e61fd934632687d55fbab760bb72b509eb57dad67",
+    "aircraft-service-46s.png": "e74c8f767da1a7e6b77da50a1314ccd1f37f06c5de299b03184f5490a0502d89",
+    "cinematic-56s.png": "3f57a1dd2502c0dbe00392b0661f06a61eb4c109226fa7998e6165ede4be4137",
+    "taxi-departure-70s.png": "c7ea74c710cb3f36749a6502ccacf2d5fe030ea9d84798e820b1f7bbf73b49f3",
+    "runtime.log": "c857ac6f32c2aa491064d4891df3558478e1f6396945841d5e0219e693d89d76",
+    "capture-metadata.json": "72b2ea7108f5374f9baa5df7b61c481424c761a723f117db8f87202aa726da79",
+    "video-metadata.json": "ec3ec66e2c7ac88992d7ff3f29430ab6c49ae40ed7a99b89e8ae133ec616cdcc",
+    "rejected-v71-overhead-fill-contact-sheet.jpg": "7310a574db04c2d1bcb2428af63046899cd31e2e8f6fd93198f2dcd76a5cf263"
+  },
+  "hash_note": "Hashes describe committed evidence file bytes. Git normalizes text evidence to LF; video and image hashes are byte-identical."
+}
