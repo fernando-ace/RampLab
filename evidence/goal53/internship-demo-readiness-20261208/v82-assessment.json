@@ -1,0 +1,95 @@
+{
+  "status": "INCOMPLETE_VISUAL_PERFORMANCE_AND_TRAILER_FIDELITY_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with original Goal 52/53 thresholds unchanged",
+  "change": {
+    "type": "Presentation-only service-camera chapter extension",
+    "camera_director": "Held Demo Service Follow through simulator second 2,300 (was 1,900); fixed reference camera presets unchanged",
+    "simulator_authority_changed": false,
+    "operational_geometry_changed": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "build_log": "artifacts/goal53-demo-readiness-v82-service-chapter-build.log",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v82-service-chapter/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "b4dc6323387d74bb7b473c148233ea77f59c0ea18a55e11268ece1edfd18fb88",
+    "package_payload_bytes": 626560662,
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "packaged_runtime_demo": {
+    "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v82-extended-service.mp4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "frame_rate": 30,
+    "playback_speed": 36.0,
+    "actual_packaged_runtime": true,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v82-extended-service.runtime.log",
+    "capture_metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v82-extended-service.json",
+    "contact_sheet": "evidence/goal53/internship-demo-readiness-20261208/v82-contact-sheet.jpg",
+    "camera_frames_reviewed": [
+      "evidence/goal53/internship-demo-readiness-20261208/v82-4-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-11-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-39-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-43-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-48-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-58-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-63-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-65-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-71-s.png",
+      "evidence/goal53/internship-demo-readiness-20261208/v82-85-s.png"
+    ],
+    "review": "The longer Service Follow chapter holds the aircraft/equipment chapter longer, but direct inspection of the actual video still shows sparse airport-wide terrain and apron, small/obscured GSE, generic aircraft, and inconsistent service visibility. Overall airport visual and employer-presentation gates fail.",
+    "video_sha256": "6F51B220EA221076FB3231ECEFF771414DEF376FB6141186C0B58A88D291C1CF"
+  },
+  "simulation": {
+    "release_ctest": "PASS: 232/232 on unchanged simulator code (most recent baseline run)",
+    "simulator_source_changed": false,
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "baggage_disruption": "BaggageCart-1 unavailable; deterministic C++ simulator reassigned baggage service to BaggageCart-Backup",
+    "runtime_safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "trailer_articulation_samples": 61,
+    "history_rebases": 47,
+    "maximum_rebased_source_angle_degrees": 161.79,
+    "maximum_normal_articulation_degrees": 20.13,
+    "trailer_visual_acceptance": "FAIL: repeated viewer history rebases remain; plausible smooth turns not established"
+  },
+  "fixed_view_performance": {
+    "suite_index": "evidence/goal53/runtime/goal53-v82-acceptance-full-capture-index.json",
+    "unchanged_suite_views": 12,
+    "resolution": "1920x1200",
+    "all_views_captured_live_simulator_state": true,
+    "fps_min": 9.6,
+    "fps_max": 58.1,
+    "threshold_45_fps_passed": false,
+    "warmed_overview_fps": [
+      36.0,
+      41.5,
+      37.2,
+      37.2
+    ],
+    "warmed_overview_threshold_45_fps_passed": false,
+    "sampled_frames_over_500ms": 0,
+    "default_d3d12_cold_start": "UNRESOLVED"
+  },
+  "acceptance": {
+    "airport_visual_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL",
+    "warmed_overview_performance_gate": "FAIL",
+    "stall_gate": "PASS: zero sampled frames over 500 ms",
+    "showcase_scenario_and_safety": "PASS as logged; visual presentation PARTIAL",
+    "trailer_motion_visual_fidelity": "FAIL",
+    "goal53_complete": false
+  },
+  "constraints": {
+    "airport": "Fictional synthetic Demo Airport only",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

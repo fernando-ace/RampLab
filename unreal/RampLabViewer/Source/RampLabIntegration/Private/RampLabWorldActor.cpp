@@ -377,7 +377,10 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("Portfolio Overview"); }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 1900) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
+            // Hold the aircraft/service pair through the active baggage turn.
+            // The earlier 1900 s cut moved to a static aircraft-only shot just
+            // before the strongest snapshot-driven service composition.
+            else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 1600 && bBaggageChapterActive) {
                 DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
