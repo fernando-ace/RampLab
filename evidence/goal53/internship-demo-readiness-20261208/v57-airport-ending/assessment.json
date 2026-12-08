@@ -1,0 +1,158 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "buildcookrun": "PASS",
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "cook": "PASS",
+    "stage_pak_archive": "PASS",
+    "seconds": 177.21,
+    "runtime_executable_sha256": "e224cd5f7144ebbadf0104887dce745d11d4fadf743ec98ce0e3b939adfc276f"
+  },
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "executable": "artifacts/goal53-demo-readiness-v57-airport-ending-package/Windows/RampLabViewer.exe",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v57-airport-ending-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "e224cd5f7144ebbadf0104887dce745d11d4fadf743ec98ce0e3b939adfc276f",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "camera": null,
+    "rhi_override": "d3d11",
+    "camera_sequence": "simulator-time-driven presentation stages",
+    "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+    "playback_speed": 36.0,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "startup_settle_seconds": 4.0,
+    "expected_frames": 2700,
+    "preview_only": false,
+    "capture_wall_seconds": 91.09,
+    "video": "artifacts/goal53-demo-readiness-v57-airport-ending-package/internship-showcase-v57.mp4",
+    "video_sha256": "bb811972cacbcc6ae46269b345178d999d61845a02f0b6f1f19f186e1eeff173",
+    "video_bytes": 67454787
+  },
+  "camera_change": {
+    "stage": 8,
+    "simulation_seconds": 3000,
+    "preset": "Portfolio Overview",
+    "change": "Demo-only presentation camera now uses Portfolio Overview for the closing stage instead of the tight Cinematic view.",
+    "authority": "Camera selection only; no simulator or entity movement authority changed."
+  },
+  "runtime_observations": {
+    "arrivals": 2,
+    "departures": "2/2",
+    "runway_operations": 4,
+    "baggage_outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup reassigned by simulator",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "fps_samples": [
+      {
+        "approximate_fps": 76.1,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 81.9,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 87.3,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 88.3,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 87.4,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 86.7,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 86.7,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 85.4,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 84.3,
+        "frames_over_500ms": 0
+      }
+    ],
+    "performance_gate": "Accelerated showcase telemetry only; the unchanged fixed-view and default-RHI gates remain controlling."
+  },
+  "visual_review": {
+    "ending": "MODEST IMPROVEMENT, STILL FAIL: overview ties terminal, hangars, apron, taxiway and runway together, but neither aircraft is present after departures.",
+    "airport_overview": "FAIL: extensive empty green terrain/apron and sparse dressing remain.",
+    "gse": "FAIL: equipment is tiny at overview height; earlier close-service readability issues remain.",
+    "aircraft": "FAIL: no aircraft in final image; aircraft quality gates remain unchanged.",
+    "pavement": "FAIL: broad flat pavement remains visually dominant.",
+    "employer_video": "PARTIAL: complete 90-second captioned draft from packaged runtime; visually not presentation-ready.",
+    "original_goal53_visual_acceptance": "FAIL",
+    "internship_readiness": "FAIL"
+  },
+  "performance_gate": {
+    "unchanged_suite": "FAIL carried forward from v48: six of twelve first-view samples below 45 FPS; minimum 29.5.",
+    "cold_start": "D3D12 default cold-start issue remains open.",
+    "demo_capture_fps": [
+      76.1,
+      81.9,
+      87.3,
+      88.3,
+      87.4,
+      86.7,
+      86.7,
+      85.4,
+      84.3
+    ],
+    "demo_capture_frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "evidence": [
+    {
+      "file": "v57-ending-84s.png",
+      "sha256": "038317f52464adf3949158daa123a4222890bfb60c5f854ae9a95345d487d437",
+      "bytes": 647911
+    },
+    {
+      "file": "v57-ending-87s.png",
+      "sha256": "e75d98ad1c5ea9b00a4361a2f8e64a9bc65214cf4d09cbd0a54be4e9dba26f90",
+      "bytes": 652482
+    },
+    {
+      "file": "v57-ending-89s.png",
+      "sha256": "58edded62d1c0cde229b0c235c7e75d4fbc65b3a802ec8b48b9391f2462dd1c3",
+      "bytes": 653032
+    },
+    {
+      "file": "internship-showcase-v57-captioned-draft.mp4",
+      "sha256": "a59f3bfd47dcaa9184b1e6d7379ee2dcb2dc74f540e9dce06c31c3901b39d487",
+      "bytes": 37070517
+    }
+  ]
+}

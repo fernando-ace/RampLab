@@ -1,0 +1,22 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-v57-airport-ending-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-v57-airport-ending-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "e224cd5f7144ebbadf0104887dce745d11d4fadf743ec98ce0e3b939adfc276f",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": null,
+  "rhi_override": "d3d11",
+  "camera_sequence": "simulator-time-driven presentation stages",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 36.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 4.0,
+  "expected_frames": 2700,
+  "preview_only": false,
+  "capture_wall_seconds": 91.09,
+  "video": "artifacts/goal53-demo-readiness-v57-airport-ending-package/internship-showcase-v57.mp4",
+  "video_sha256": "bb811972cacbcc6ae46269b345178d999d61845a02f0b6f1f19f186e1eeff173",
+  "video_bytes": 67454787
+}

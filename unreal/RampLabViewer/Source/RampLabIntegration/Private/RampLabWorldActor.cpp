@@ -371,7 +371,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
+            if (Time >= 3000) { DesiredStage = 8; DesiredPreset = TEXT("Portfolio Overview"); }
             else if (Time >= 2480) { DesiredStage = 7; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (Time >= 2200) { DesiredStage = 6; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 1600 && bBaggageChapterActive) {
