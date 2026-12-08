@@ -1627,6 +1627,14 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             if (bDemoTaxi) {
                 if (Aircraft == Snapshot->aircraft.end() || !IsTaxiPresentationState(*Aircraft))
                     Aircraft = std::ranges::find_if(Snapshot->aircraft, IsTaxiPresentationState);
+                // Keep the taxi chapter tracking a live aircraft through state
+                // transitions that are not themselves taxi movement (for
+                // example runway queueing or a short wait for shared traffic).
+                if (Aircraft == Snapshot->aircraft.end())
+                    Aircraft = std::ranges::find_if(Snapshot->aircraft, [](const auto& Item) {
+                        return Item.state != airside::AircraftState::Scheduled
+                            && Item.state != airside::AircraftState::Departed;
+                    });
             } else if (Aircraft == Snapshot->aircraft.end() || Aircraft->state == airside::AircraftState::Scheduled
                 || Aircraft->state == airside::AircraftState::Departed) {
                 Aircraft = std::ranges::find_if(Snapshot->aircraft, [](const auto& Item) {
@@ -1639,7 +1647,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
                 const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : 180.0f);
-                const float FollowSpeed = bDemoTaxi ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
+                const float FollowSpeed = bDemoTaxi ? 16.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
                 FVector TargetFocus = ToWorld(Position, FocusHeightCm);
                 if (bDemoTaxi) {
                     if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
@@ -1999,7 +2007,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // A side-on runway angle keeps the active aircraft, runway, and
         // perpendicular taxiway in one composition. Targeting remains based
         // on the live simulator snapshot.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 26000.0f;
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 18000.0f;
         CameraYaw = 80.0f; CameraPitch = -18.0f;
         CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
