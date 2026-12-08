@@ -52,6 +52,20 @@ const airside::ServiceTaskSnapshot* FindActiveAssignedService(
     return Service == Turnaround->tasks.end() ? nullptr : &*Service;
 }
 
+const airside::ServiceTaskSnapshot* FindAssignedService(
+    const airside::SimulationSnapshot& Snapshot, airside::AircraftId AircraftId,
+    std::optional<airside::ServiceType> RequiredType = std::nullopt)
+{
+    const auto Turnaround = std::ranges::find(Snapshot.turnarounds, AircraftId,
+        &airside::TurnaroundSnapshot::aircraft);
+    if (Turnaround == Snapshot.turnarounds.end()) return nullptr;
+    const auto Service = std::ranges::find_if(Turnaround->tasks, [&](const auto& Task) {
+        return Task.assigned_vehicle && !Task.completed_at
+            && (!RequiredType || Task.type == *RequiredType);
+    });
+    return Service == Turnaround->tasks.end() ? nullptr : &*Service;
+}
+
 const airside::RoadNodeSnapshot* FindNode(const airside::SimulationSnapshot& Snapshot, airside::NodeId Id)
 {
     const auto Match = std::ranges::find(Snapshot.road_nodes, Id, &airside::RoadNodeSnapshot::id);
@@ -339,6 +353,14 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         const int64 Time = Subsystem->GetPlaybackTime().count();
         int32 DesiredStage = 0;
         FString DesiredPreset(TEXT("Overview"));
+        const bool bBaggageWorkAssigned = std::ranges::any_of(Snapshot->aircraft, [&](const auto& Aircraft) {
+            return FindAssignedService(*Snapshot, Aircraft.id, airside::ServiceType::Baggage) != nullptr
+                || FindAssignedService(*Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad) != nullptr;
+        });
+        if (bBaggageWorkAssigned) LastDemoBaggageWorkSimulationSecond = Time;
+        const bool bBaggageChapterActive = bBaggageWorkAssigned
+            || (LastDemoBaggageWorkSimulationSecond >= 0
+                && Time - LastDemoBaggageWorkSimulationSecond <= 300);
         if (Subsystem->GetScenarioName().Equals(TEXT("baseline"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000) { DesiredStage = 4; DesiredPreset = TEXT("Ramp"); }
             else if (Time >= 840) { DesiredStage = 3; DesiredPreset = TEXT("Service Roads"); }
@@ -350,7 +372,13 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 2480) { DesiredStage = 5; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (Time >= 2200) { DesiredStage = 4; DesiredPreset = TEXT("Cinematic"); }
-            else if (Time >= 1000) { DesiredStage = 3; DesiredPreset = TEXT("Demo Service Follow"); }
+            else if (Time >= 1000 && bBaggageChapterActive) {
+                DesiredStage = 3; DesiredPreset = TEXT("Demo Service Follow");
+            }
+            // A short simulator-time hold prevents a camera cut for every gap
+            // between tasks in the shared baggage fleet. When the gap becomes
+            // meaningful, show the parked aircraft instead of a stale pairing.
+            else if (Time >= 1000) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 400) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 160) { DesiredStage = 1; DesiredPreset = TEXT("Landside"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }
@@ -1590,20 +1618,36 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("Ramp Level"))) {
             auto Aircraft = std::ranges::find(Snapshot->aircraft, Subsystem->GetSelectedEntityId(),
                 [](const auto& Item) { return Item.id.value(); });
-            if (Aircraft == Snapshot->aircraft.end() || Aircraft->state == airside::AircraftState::Scheduled
-                || Aircraft->state == airside::AircraftState::Departed)
+            const bool bDemoTaxi = AppliedCameraPreset == TEXT("Demo Taxi Follow");
+            const auto IsTaxiPresentationState = [](const auto& Item) {
+                return Item.surface_state == "Pushback" || Item.surface_state == "Taxiing"
+                    || Item.surface_state == "TaxiingToGate" || Item.surface_state == "WaitingForRunway"
+                    || Item.surface_state == "RunwayOccupied";
+            };
+            if (bDemoTaxi) {
+                if (Aircraft == Snapshot->aircraft.end() || !IsTaxiPresentationState(*Aircraft))
+                    Aircraft = std::ranges::find_if(Snapshot->aircraft, IsTaxiPresentationState);
+            } else if (Aircraft == Snapshot->aircraft.end() || Aircraft->state == airside::AircraftState::Scheduled
+                || Aircraft->state == airside::AircraftState::Departed) {
                 Aircraft = std::ranges::find_if(Snapshot->aircraft, [](const auto& Item) {
                     return Item.state != airside::AircraftState::Scheduled && Item.state != airside::AircraftState::Departed;
                 });
+            }
             if (Aircraft != Snapshot->aircraft.end()) {
                 const auto Gate = std::ranges::find(Snapshot->gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
                 const auto Position = Aircraft->surface_position_m.value_or(Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
                 const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
-                const bool bDemoTaxi = AppliedCameraPreset == TEXT("Demo Taxi Follow");
                 const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : 180.0f);
-                const float FollowSpeed = bCinematic || bRampLevel || bDemoTaxi ? 2.0f : 3.0f;
-                CameraFocus = FMath::VInterpTo(CameraFocus, ToWorld(Position, FocusHeightCm), DeltaSeconds, FollowSpeed);
+                const float FollowSpeed = bDemoTaxi ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
+                FVector TargetFocus = ToWorld(Position, FocusHeightCm);
+                if (bDemoTaxi) {
+                    if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
+                        if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
+                            TargetFocus = Mesh->Bounds.Origin;
+                    }
+                }
+                CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, DeltaSeconds, FollowSpeed);
             }
         } else if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Vehicle")
             || AppliedCameraPreset == TEXT("Demo Service Follow"))) {
@@ -1611,18 +1655,30 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
             if (AppliedCameraPreset == TEXT("Demo Service Follow")) {
                 for (const auto& Aircraft : Snapshot->aircraft) {
-                    const auto* ActiveBaggage = FindActiveAssignedService(
+                    const auto* ActiveBaggage = FindAssignedService(
                         *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
                     if (ActiveBaggage == nullptr)
-                        ActiveBaggage = FindActiveAssignedService(
+                        ActiveBaggage = FindAssignedService(
                             *Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad);
                     if (ActiveBaggage == nullptr) continue;
                     Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveBaggage->assigned_vehicle,
                         [](const auto& Item) { return Item.id; });
                     if (Vehicle != Snapshot->vehicles.end()) {
+                        DemoBaggageVehicleId = Vehicle->id.value();
+                        DemoBaggageAircraftId = Aircraft.id.value();
                         ServiceAircraft = &Aircraft;
                         break;
                     }
+                }
+                // Keep following the last snapshot-assigned baggage vehicle through
+                // the short gaps between tasks; otherwise the general service
+                // fallback jumps to a fueling vehicle mid-chapter.
+                if (Vehicle == Snapshot->vehicles.end() && DemoBaggageVehicleId != 0) {
+                    Vehicle = std::ranges::find(Snapshot->vehicles, DemoBaggageVehicleId,
+                        [](const auto& Item) { return Item.id.value(); });
+                    const auto Aircraft = std::ranges::find(Snapshot->aircraft, DemoBaggageAircraftId,
+                        [](const auto& Item) { return Item.id.value(); });
+                    if (Aircraft != Snapshot->aircraft.end()) ServiceAircraft = &*Aircraft;
                 }
             }
             if (Vehicle == Snapshot->vehicles.end() && FollowVehicleIdOverride != 0) {
@@ -1676,23 +1732,43 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
                 const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow");
                 if (bDemoServiceCamera) {
-                    FVector DemoFocus = VehicleWorldPosition + FVector(0.0f, 0.0f, 130.0f);
                     if (ServiceAircraft != nullptr) {
                         const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
                             &airside::GateSnapshot::id);
                         const auto AircraftPosition = ServiceAircraft->surface_position_m.value_or(
                             Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
-                        const FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
-                        // Keep both the active baggage vehicle and its aircraft in frame;
-                        // the weighted focus favors the equipment without clipping context.
-                        DemoFocus = FMath::Lerp(AircraftWorldPosition, DemoFocus, 0.82f);
-                        const FVector VehicleFromAircraft = VehicleWorldPosition - ToWorld(AircraftPosition, 85.0f);
+                        FVector AircraftWorldPosition = ToWorld(AircraftPosition, 430.0f);
+                        if (const AStaticMeshActor* RenderedAircraft =
+                            AircraftActors.FindRef(ServiceAircraft->id.value()).Get()) {
+                            if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
+                                AircraftWorldPosition = Mesh->Bounds.Origin;
+                        }
+                        const FVector VehicleFromAircraft = VehicleWorldPosition - AircraftWorldPosition;
+                        const float PairDistance = VehicleFromAircraft.Size2D();
+                        const bool bVehicleApproachingStand = PairDistance > 35000.0f;
+                        if (bVehicleApproachingStand) {
+                            CameraFocus = FMath::VInterpTo(CameraFocus,
+                                VehicleWorldPosition + FVector(0.0f, 0.0f, 180.0f), DeltaSeconds, 5.0f);
+                        } else {
+                            const FVector PairFocus = (VehicleWorldPosition + AircraftWorldPosition) * 0.5f
+                                + FVector(0.0f, 0.0f, 180.0f);
+                            CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds, 5.0f);
+                        }
+                        const float DesiredDistance = bVehicleApproachingStand ? 12000.0f
+                            : FMath::Clamp(7000.0f + PairDistance * 1.5f, 9000.0f, 18000.0f);
+                        CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 2.5f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
                             CameraYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
                         }
+                        CameraPitch = bVehicleApproachingStand ? -20.0f : -24.0f;
+                    } else {
+                        CameraFocus = FMath::VInterpTo(CameraFocus,
+                            VehicleWorldPosition + FVector(0.0f, 0.0f, 150.0f), DeltaSeconds, 5.0f);
+                        CameraDistance = 9800.0f;
+                        CameraYaw = -35.0f;
+                        CameraPitch = -24.0f;
                     }
-                    CameraFocus = FMath::VInterpTo(CameraFocus, DemoFocus, DeltaSeconds, 5.0f);
                 } else if (ServiceAircraft != nullptr && !bVehicleOnlyFocus) {
                     const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
                         &airside::GateSnapshot::id);
@@ -1920,10 +1996,11 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Gate A1")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 170.0f); CameraDistance = 19000.0f; CameraYaw = -30.0f; CameraPitch = -34.0f;
     } else if (bDemoAirport && Preset == TEXT("Demo Taxi Follow")) {
-        // Wider moving composition reveals taxiway context around the live
-        // simulator aircraft. Entity targeting remains snapshot-driven.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 12500.0f;
-        CameraYaw = 20.0f; CameraPitch = -12.0f;
+        // A side-on runway angle keeps the active aircraft, runway, and
+        // perpendicular taxiway in one composition. Targeting remains based
+        // on the live simulator snapshot.
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 26000.0f;
+        CameraYaw = 80.0f; CameraPitch = -18.0f;
         CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;

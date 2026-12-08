@@ -138,6 +138,9 @@ private:
     uint32 TopologyGeneration{0};
     uint32 MirrorActorSerial{0};
     uint32 FollowVehicleIdOverride{0};
+    uint32 DemoBaggageVehicleId{0};
+    uint32 DemoBaggageAircraftId{0};
+    int64 LastDemoBaggageWorkSimulationSecond{-1};
     float FollowVehicleDistanceOverrideCm{0.0f};
     bool bCaptureRun{false};
     bool bFixedCameraPresentation{false};

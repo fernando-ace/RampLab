@@ -1,0 +1,105 @@
+{
+  "assessment": "v39 packaged-runtime internship readiness review; goal remains incomplete",
+  "package": {
+    "target": "UE 5.8.3 Win64 Development Game",
+    "runtime_sha256": "ac3b5b2f55717dd092f9c9bfae57a6eb7a4d6ff2dbcc07ab7b1a060a52b79972",
+    "rhi_override": "D3D11",
+    "project_default_rhi": "D3D12",
+    "buildcookrun": "Succeeded; Editor and Game compiled, content cooked, package staged"
+  },
+  "capture": {
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "capture_method": "Windows Graphics Capture filtered to packaged RampLabViewer window",
+    "playback_speed": 36,
+    "startup_settle_seconds": 4,
+    "camera_stages": [
+      "Portfolio Overview 0s",
+      "Landside 160s",
+      "Gate A1 400s",
+      "Demo Service Follow 1213s",
+      "Cinematic 2200s",
+      "Demo Taxi Follow 2480s"
+    ],
+    "video_local_artifact": "artifacts/goal53-demo-readiness-story-v39-approachfollow-package/internship-showcase-v39-approachfollow.mp4",
+    "video_sha256": "24670a8003b9bee217c604058042b6830f7d3737efe51adea6e21e052258573f",
+    "source_capture_frames": 2347,
+    "source_capture_average_fps": 26.08,
+    "captioned_output_frames": 2700,
+    "captioned_output_fps": 30,
+    "raw_source_frame_note": "Windows Graphics Capture delivered 2347 source frames over 90 seconds (~26.08 fps); the captioned MP4 is CFR 30 fps with 2700 output frames."
+  },
+  "runtime_observations": {
+    "approximate_fps_samples": [
+      62.9,
+      86.6,
+      92.3,
+      94.6,
+      94.8,
+      94.1,
+      94.4,
+      93.0,
+      91.3
+    ],
+    "min_approximate_fps": 62.9,
+    "max_approximate_fps": 94.8,
+    "sampled_frames_over_500ms": 0,
+    "maximum_reported_frame_delta_seconds": 0.4,
+    "baggage_cart_outage_backup_reassignment": true,
+    "completed_departures": 2,
+    "arrivals": 2,
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302
+  },
+  "visual_review": {
+    "airport_wide_gate": "FAIL",
+    "presentation_ready": "NO",
+    "findings": [
+      "v39 shows the snapshot-assigned baggage train moving along its route during the approach shot; the aircraft is often absent or hidden by the hangar at the beginning of the service chapter.",
+      "The active-service shot later frames the aircraft and belt loader together, but scale and background dressing remain sparse.",
+      "The taxi-follow shot still crops or loses the aircraft and shows mostly unfinished green terrain and broad pavement; it fails the original runway and taxi composition gate.",
+      "Terminal and hangar silhouettes, mirrored/repetitive signage and cars, empty green ground, flat pavement, and low-detail trailer forms still prevent a professional airport-wide presentation.",
+      "A 90-second packaged runtime recording exists locally, but it is an engineering capture and not a polished employer video."
+    ]
+  },
+  "fixed_reference_performance": {
+    "result": "Prior unchanged suite passed only under explicit D3D11; v39 demo session is separate evidence",
+    "cold_views": "12/12",
+    "cold_fps_range": [
+      64.4,
+      78.1
+    ],
+    "warmed_overview_fps_range": [
+      72.9,
+      75.7
+    ],
+    "sampled_frames_over_500ms": 0,
+    "default_d3d12_cold_start": "unresolved failure"
+  },
+  "integrity": {
+    "simulator_authority": "preserved; C++ camera reads snapshots",
+    "simulator_safety_sources_changed": false,
+    "scenario_or_simulator_behavior_changed": false,
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "evidence": {
+    "service_approach": "goal53-internship-showcase-v39-service-approach.png",
+    "active_aircraft_service": "goal53-internship-showcase-v39-active-service.png",
+    "taxi_follow": "goal53-internship-showcase-v39-taxi-follow.png",
+    "runtime_log": "internship-showcase-v39-approachfollow.runtime.log",
+    "capture_metadata": "internship-showcase-v39-approachfollow.json",
+    "captioned_engineering_draft": {
+      "path": "evidence/goal53/internship-demo-readiness-20261207/ramplab-internship-showcase-v39-captioned-engineering-draft.mp4",
+      "sha256": "f70d250a48ab0d00ab8d317b4635d59369986f4df19803b21a90cbfe339fab91",
+      "frames": 2700,
+      "fps": 30,
+      "duration_seconds": 90
+    }
+  }
+}
