@@ -1,0 +1,86 @@
+{
+  "status": "INCOMPLETE_VISUAL_GATE_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness; original Goal 52/53 criteria and thresholds remain unchanged",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "runtime_executable_sha256": "cdb574316cc42d9f35b856b4945ea165442e3d94a8098c7b44ced521c9e4ddd5",
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "capture": {
+    "source": "Actual packaged Win64 Unreal Development runtime",
+    "method": "FFmpeg Windows Graphics Capture filtered to RampLabViewer",
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "duration_seconds": 90,
+    "target_fps": 30,
+    "caption_claim": "Text overlays only; no scene frames or elements generated",
+    "package": "artifacts/goal53-demo-readiness-v73-original-live-gse-package"
+  },
+  "integration": {
+    "live_baggage_vehicle": "Project-owned /Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+    "cart_variants": 3,
+    "movement_authority": "C++ simulator snapshots; viewer transforms are presentation-only",
+    "runtime_log_verification": "Both baggage vehicles report the project-owned tractor mesh and snapshot-driven transforms"
+  },
+  "simulation": {
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "runway_operations": 4,
+    "outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup assigned by simulator",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "min_aircraft_separation_m": 30,
+    "min_aircraft_ground_separation_m": 277.302
+  },
+  "performance": {
+    "accelerated_fps_samples": [
+      81.9,
+      84.2,
+      83.6,
+      81.3,
+      79.0,
+      78.2,
+      78.1,
+      77.5,
+      76.9,
+      77.3
+    ],
+    "min_sampled_fps": 76.9,
+    "max_sampled_fps": 84.2,
+    "sampled_frames_over_500ms": 0,
+    "original_fixed_view_suite": "NOT RERUN; prior suite retained with six of twelve first-view samples below 45 FPS; accelerated session is informational only"
+  },
+  "visual_review": {
+    "overall": "FAIL original visual gate; not employer-ready",
+    "strengths": "Project-owned original baggage tractor and three varied trailer models now appear in the packaged runtime; aircraft, baggage movement, disruption and recovery are represented in a single capture.",
+    "failures": [
+      "Large dark hangar shadow falls across the baggage-follow composition.",
+      "Broad empty green terrain and gray pavement dominate; airport density and material realism remain below the unchanged gate.",
+      "Baggage train is small/high in the frame and service shots do not clearly pair equipment with aircraft.",
+      "Aircraft remain generic/repeated and do not pass the original aircraft realism gate.",
+      "Runtime logs show transient trailer heading deltas of 145.13 and 150.23 degrees near shared vehicle assignment changes; investigate pose-history discontinuity before claiming plausible articulation.",
+      "v74 three-quarter camera experiment lost the train from view and was rejected/reverted."
+    ],
+    "performanceGate": "NOT PASSED; fixed-view suite not rerun for this package",
+    "goal53_complete": false
+  },
+  "safety_and_data": {
+    "kauo": "DATA_BLOCKED",
+    "airport": "Fictional Demo Airport only; no authoritative KAUO geometry added",
+    "spend_usd": 0
+  },
+  "evidence_sha256": {
+    "baggage-service-context-46s.png": "906bb154cf25698ffe24c742d512b79d23f37220c28e5155cd8ae6477aeffdcb",
+    "baggage-shadow-40s.png": "bd97fa2d8c10f004102ab087d0d3a701ff56bfc560dea66e87109d170f488c0c",
+    "capture-metadata.json": "f9a9a28670bd2e7ff841f6da4b76fefe9e5406f2df3a13f7c63b601edaf0f08d",
+    "contact-sheet.jpg": "5e2d1063969e069ba4f857c3d93b8cd62684e3f0b25e634358243f76bf999bb8",
+    "internship-showcase-v73-captioned-draft.mp4": "1a79f31556da22beaa8bf8c17316c1e3a40c12b5c355e726b7dab2fc78ffb60a",
+    "runtime.log": "3b4771261a96844bc1a7216f5dee1fa0afea4f1232e0c5c66afa018cd7560334",
+    "taxi-context-70s.png": "d5baa97feead2b2040f5e585e8233a10eab3cc9206379b2a60e4af76bfe6cf3d"
+  }
+}

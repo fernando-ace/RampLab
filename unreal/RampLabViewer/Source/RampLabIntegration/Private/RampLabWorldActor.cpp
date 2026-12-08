@@ -710,7 +710,11 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         const bool bBaggage = Vehicle.type == airside::ServiceType::Baggage
             || Vehicle.type == airside::ServiceType::BaggageLoad;
         const bool bPushback = Vehicle.type == airside::ServiceType::Pushback;
+        // Use the project-owned original tractor and varied trailer models for
+        // the live demo. Keep the CC0 Tevy family as a fallback if those
+        // imported project meshes are unavailable in a packaged build.
         const bool bTevyBaggage = bDemoAirport && bBaggage
+            && BaggageServiceVehicleMesh == nullptr
             && TevyBaggageTractorMesh != nullptr;
         UStaticMesh* DedicatedMesh = bFuel ? FuelServiceVehicleMesh.Get()
             : (bPushback ? PushbackServiceVehicleMesh.Get()
