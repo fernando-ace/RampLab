@@ -1857,9 +1857,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // The internship opening shot must establish the whole fictional airfield,
         // rather than frame only the active stand and expose an empty apron.
         // This demo-only preset does not change the fixed Goal 53 reference cameras.
-        CameraFocus = ToWorld({-40.0, 260.0}, 180.0f); CameraDistance = 148000.0f;
-        CameraYaw = -36.0f; CameraPitch = -29.0f;
-        CameraComponent->SetFieldOfView(52.0f);
+        CameraFocus = ToWorld({-40.0, 260.0}, 180.0f); CameraDistance = 92000.0f;
+        CameraYaw = -36.0f; CameraPitch = -36.0f;
+        CameraComponent->SetFieldOfView(56.0f);
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
@@ -1973,7 +1973,8 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
                 CameraFocus = ToWorld({(MinX + MaxX) * 0.5, MaxY + 34.0}, 120.0f);
             }
         }
-        CameraDistance = 28000.0f; CameraYaw = 58.0f; CameraPitch = -35.0f;
+        CameraDistance = 46000.0f; CameraYaw = 58.0f; CameraPitch = -22.0f;
+        CameraComponent->SetFieldOfView(58.0f);
     } else if (bDemoAirport && Preset == TEXT("Apron")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 130.0f); CameraDistance = 10500.0f; CameraYaw = -42.0f; CameraPitch = -19.0f;
     } else if (bDemoAirport && (Preset == TEXT("Ramp") || Preset == TEXT("Ramp Level"))) {

@@ -38,6 +38,8 @@ The direct packaged frames expose the open presentation gates: [baggage train ap
 
 The unchanged fixed-view performance suite remains separate: 12/12 views at 64.4–78.1 FPS, warmed Overview at 72.9–75.7 FPS, and zero sampled frames over 500 ms with explicit D3D11. D3D12 remains the project default and its cold-start reliability issue remains unresolved. The airport is fictional; KAUO remains `DATA_BLOCKED`.
 
+A separate 12-second v41 capture from the packaged Game tested two revised establishing shots: [airport overview](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v41-overview-preview.png) and [landside frontage](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v41-landside-preview.png). They frame more of the synthetic airport; this is a camera preview, not a full-scenario run or a passing visual review. See the [v41 assessment](evidence/goal53/internship-demo-readiness-20261207/goal53-internship-showcase-v41-assessment.json).
+
 
 ## Capabilities
 

@@ -1,0 +1,45 @@
+{
+  "assessment": "v41 packaged-runtime framing preview only; Goal 53 remains incomplete",
+  "package": {
+    "target": "UE 5.8.3 Win64 Development Game",
+    "runtime_sha256": "ecd222915b40b9ce3e879b414590e16faec2ec817a3db386669be6009b2f7df0",
+    "rhi_override": "D3D11",
+    "buildcookrun": "Succeeded; code compiled, content cooked, and package staged"
+  },
+  "capture": {
+    "preview_only": true,
+    "duration_seconds": 12,
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "capture_method": "Windows Graphics Capture filtered to packaged RampLabViewer window",
+    "source_runtime": "v41 packaged Win64 Game",
+    "evidence_frames": [
+      {
+        "time_seconds": 2,
+        "view": "Portfolio Overview",
+        "file": "goal53-internship-showcase-v41-overview-preview.png",
+        "sha256": "7bbd1fd300c762aea5d6c74f4d183212b87c765aa34340ea2018f90bc26b61a5"
+      },
+      {
+        "time_seconds": 8,
+        "view": "Landside",
+        "file": "goal53-internship-showcase-v41-landside-preview.png",
+        "sha256": "f6e64f90c50023b2e54d2eed8e56abeca897f24d9a6c069ea76e22167a1c1e57"
+      }
+    ]
+  },
+  "visual_review": {
+    "opening_composition": "IMPROVED: broader establishing frame includes runway, apron, FBO, and hangar",
+    "landside_composition": "IMPROVED: less roof-dominated and includes terminal frontage, hangar, and adjacent ramp",
+    "airport_wide_gate": "FAIL: sparse dressing, broad green terrain, flat surfaces, and small aircraft/equipment remain",
+    "employer_video": "not captured in this preview; v40 remains the latest full-length packaged recording"
+  },
+  "scope": {
+    "full_scenario_completed": false,
+    "fixed_reference_suite_rerun": false,
+    "simulator_authority_changed": false,
+    "KAUO": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}
