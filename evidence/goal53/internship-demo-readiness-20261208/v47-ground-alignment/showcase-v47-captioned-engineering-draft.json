@@ -1,0 +1,63 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "artifacts/goal53-demo-readiness-v47-ground-alignment-package/internship-showcase-v47.mp4",
+  "source_sha256": "6ec49c6261a29ed9fb9fc1e6f7df11b61b96e483f8173b467d943fdf35e7c7f4",
+  "output": "evidence/goal53/internship-demo-readiness-20261208/v47-ground-alignment/showcase-v47-captioned-engineering-draft.mp4",
+  "output_sha256": "d8bcddd39c67bc101296025bf4e2a14855bc80e562ee15108a31d40828de309a",
+  "fps": 30,
+  "duration_seconds": 90,
+  "captions": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 4,
+      "text": "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 4,
+      "end_seconds": 20,
+      "text": "TWO FLIGHTS | ARRIVAL AND GATE ACTIVITY"
+    },
+    {
+      "start_seconds": 20,
+      "end_seconds": 33,
+      "text": "TURNAROUNDS | LIVE C++23 SIMULATION SNAPSHOTS"
+    },
+    {
+      "start_seconds": 33,
+      "end_seconds": 36,
+      "text": "BAGGAGE CART OUTAGE | BACKUP VEHICLE ASSIGNED"
+    },
+    {
+      "start_seconds": 36,
+      "end_seconds": 48,
+      "text": "BAGGAGE RECOVERY | SNAPSHOT-DRIVEN TRACTOR AND CARTS"
+    },
+    {
+      "start_seconds": 48,
+      "end_seconds": 60,
+      "text": "AIRCRAFT SERVICE | BELT LOADER AND BAGGAGE HANDLING"
+    },
+    {
+      "start_seconds": 60,
+      "end_seconds": 68,
+      "text": "CINEMATIC PRESENTATION | SIMULATOR STATE REMAINS AUTHORITATIVE"
+    },
+    {
+      "start_seconds": 68,
+      "end_seconds": 78,
+      "text": "AX101 TAXI-OUT | ROUTE FROM THE SIMULATOR"
+    },
+    {
+      "start_seconds": 78,
+      "end_seconds": 87,
+      "text": "AR401 | SECOND TURNAROUND CONTINUES"
+    },
+    {
+      "start_seconds": 87,
+      "end_seconds": 90,
+      "text": "2/2 TURNAROUNDS COMPLETE | NO SAFETY COLLISIONS"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}
