@@ -1,0 +1,84 @@
+{
+  "status": "INCOMPLETE_VISUAL_PERFORMANCE_AND_TRAILER_FIDELITY_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "objective": "Autonoma.ai internship demonstration readiness with original Goal 52/53 thresholds unchanged",
+  "change": {
+    "type": "Viewer-only path-history bounding and stationary-heading trailer pose preservation",
+    "trailer_adapter": "Bound path samples by accumulated rendered translation. Hold trailer poses during heading-only changes that lack a traveled rendered segment. C++ simulator and operational geometry unchanged. Runtime evidence shows only a small reduction in rebases; trailer fidelity still fails.",
+    "camera_director": "Hold Demo Service Follow through simulation second 2,300 before Cinematic.",
+    "simulator_authority_changed": false,
+    "operational_geometry_changed": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development Game",
+    "build_cook_stage_pak_archive": "PASS",
+    "build_log": "artifacts/goal53-demo-readiness-v84-stationary-trailer-build.log",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v84-stationary-trailer/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "98407b91cd2d6a70ec6f88eac08d69150bfb7a92e70c290279fe0c8e47c1ff43",
+    "runtime_source_sha256": "44B1EB73A7CBB6042BC7D1AFF3049EA030C5B097C3A4543158B96E8CF56F0ADC",
+    "package_payload_bytes": 626560662,
+    "rhi": "D3D11 per-launch compatibility override"
+  },
+  "packaged_runtime_demo": {
+    "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.mp4",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "frame_rate": 30,
+    "playback_speed": 36.0,
+    "actual_packaged_runtime": true,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.runtime.log",
+    "capture_metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.json",
+    "review": "Actual packaged video. Direct Goal 53 overview/GSE captures still show sparse synthetic airport context and poor scale/readability; vehicle/train pairing and trailer movement remain presentation risks. Airport visual and employer-presentation gates fail.",
+    "video_sha256": "4CECE04C9F7B87F923B4654606704BD7A58449B9FF2491049CA476BCA86974E4"
+  },
+  "simulation": {
+    "release_ctest": "PASS: 232/232 on unchanged simulator code (most recent baseline run)",
+    "simulator_source_changed": false,
+    "arrivals": "2/2",
+    "departures": "2/2",
+    "baggage_disruption": "BaggageCart-1 unavailable; deterministic C++ simulator reassigned baggage service to BaggageCart-Backup",
+    "runtime_safety_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "trailer_articulation_samples": 61,
+    "history_rebases": 46,
+    "maximum_rebased_source_angle_degrees": 150.45,
+    "maximum_normal_articulation_degrees": 22.42,
+    "trailer_visual_acceptance": "FAIL: 46 rebases remain with source mismatch up to 150.45 degrees; reduction is insufficient to establish plausible smooth turns"
+  },
+  "fixed_view_performance": {
+    "suite_index": "evidence/goal53/runtime/goal53-v84-acceptance-full-capture-index.json",
+    "unchanged_suite_views": 12,
+    "resolution": "1920x1200",
+    "all_views_captured_live_simulator_state": true,
+    "fps_min": 27.9,
+    "fps_max": 56.3,
+    "threshold_45_fps_passed": false,
+    "warmed_overview_fps": [
+      26.8,
+      30.6,
+      32.5,
+      36.0
+    ],
+    "warmed_overview_threshold_45_fps_passed": false,
+    "sampled_frames_over_500ms": 0,
+    "default_d3d12_cold_start": "UNRESOLVED"
+  },
+  "acceptance": {
+    "airport_visual_gate": "FAIL",
+    "fixed_view_performance_gate": "FAIL",
+    "warmed_overview_performance_gate": "FAIL",
+    "stall_gate": "PASS: zero sampled frames over 500 ms",
+    "showcase_scenario_and_safety": "PASS as logged; visual presentation PARTIAL",
+    "trailer_motion_visual_fidelity": "FAIL",
+    "goal53_complete": false
+  },
+  "constraints": {
+    "airport": "Fictional synthetic Demo Airport only",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

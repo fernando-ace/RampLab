@@ -1316,10 +1316,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             // distances, so they articulate through turns without inventing
             // simulator movement or operational decisions in the viewer.
             TArray<FVector>& Trail = BaggageVehicleTrails.FindOrAdd(Vehicle.id.value());
+            bool bTrailAdvanced = false;
             if (Trail.IsEmpty()) {
                 const FVector Forward = Smooth.Vector();
                 for (int32 Step = 48; Step >= 0; --Step)
                     Trail.Add(RenderPosition - Forward * (Step * 25.0f));
+                bTrailAdvanced = true;
             } else if (FVector::Dist2D(Trail.Last(), RenderPosition) >= 25.0f) {
                 const float JumpDistance = FVector::Dist2D(Trail.Last(), RenderPosition);
                 if (JumpDistance > 2500.0f) {
@@ -1330,6 +1332,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 } else {
                     Trail.Add(RenderPosition);
                 }
+                bTrailAdvanced = true;
             }
             // Bound history by distance traveled along the route, not the
             // straight-line chord between its endpoints. Curves and loops can
@@ -1373,6 +1376,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 // predict simulator movement.
                 constexpr float MaximumBaggageTrailerArticulationDegrees = 50.0f;
                 if (bHasTrailPose && ArticulationDegrees > MaximumBaggageTrailerArticulationDegrees) {
+                    // A changing vehicle heading with no rendered translation
+                    // is not a towing path. Keep the last trailer pose until a
+                    // new traveled segment exists instead of reseeding every
+                    // frame while the tractor turns or is reassigned in place.
+                    if (!bTrailAdvanced) continue;
                     UE_LOG(LogRampLab, Display,
                         TEXT("Goal53 baggage trailer history rebased: vehicle_id=%u cart_index=%d sim_seconds=%.2f observed_articulation_degrees=%.2f reason=implausible_drawbar_fold"),
                         Vehicle.id.value(), CartIndex,
