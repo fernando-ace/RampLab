@@ -1,0 +1,322 @@
+00:00:00  AX101 requested runway access (arrival)
+00:00:00  AX101 entered the runway queue
+00:00:01  AX101 landed
+00:00:01  AX101 received runway clearance
+00:00:01  AX101 received runway clearance
+00:00:01  AX101 entered the runway
+00:03:40  AR401 requested runway access (arrival)
+00:03:40  AR401 entered the runway queue
+00:04:31  AX101 released the runway
+00:04:31  AX101 exited the runway
+00:04:31  AX101 assigned Gate A1
+00:04:31  aircraft-1 PLAN_ROUTE: OBJECTIVE_CREATED
+00:04:31  AX101 began taxi-in
+00:04:31  AX101 assigned a taxi route
+00:04:31  AX101 acquired surface edge 16
+00:04:31  AR401 landed
+00:04:31  AR401 received runway clearance
+00:04:31  AR401 received runway clearance
+00:04:31  AR401 entered the runway
+00:04:56  AX101 released surface edge 16
+00:04:56  AX101 acquired surface edge 3
+00:05:34  AX101 released surface edge 3
+00:05:34  AX101 acquired surface edge 11
+00:06:17  AX101 released surface edge 11
+00:06:17  aircraft-1 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+00:06:17  AX101 arrived at its assigned gate
+00:06:17  AX101 arrived at Gate A1
+00:06:17  AX101 state Arriving -> WaitingForServices
+00:06:17  AX101 turnaround started
+00:06:17  turnaround TO-AX101 created for AX101
+00:06:17  turnaround TO-AX101 critical path updated
+00:06:17  turnaround TO-AX101 task 1 ready (Deboarding)
+00:06:17  turnaround TO-AX101 task 1 started (Deboarding)
+00:06:17  turnaround TO-AX101 task 2 ready (Fueling)
+00:06:17  AX101 waiting for fuel resource
+00:06:37  turnaround TO-AX101 task 1 completed (Deboarding)
+00:06:37  turnaround TO-AX101 task 4 ready (CabinCleaning)
+00:06:37  turnaround TO-AX101 task 4 started (CabinCleaning)
+00:06:52  turnaround TO-AX101 task 4 completed (CabinCleaning)
+00:09:01  AR401 released the runway
+00:09:01  AR401 exited the runway
+00:09:01  AR401 assigned Gate A4
+00:09:01  aircraft-2 PLAN_ROUTE: OBJECTIVE_CREATED
+00:09:01  AR401 began taxi-in
+00:09:01  AR401 assigned a taxi route
+00:09:01  AR401 acquired surface edge 16
+00:09:26  AR401 released surface edge 16
+00:09:26  AR401 acquired surface edge 4
+00:09:39  AR401 released surface edge 4
+00:09:39  AR401 acquired surface edge 5
+00:10:00  AR502 requested runway access (arrival)
+00:10:00  AR502 entered the runway queue
+00:10:00  AR502 landed
+00:10:00  AR502 received runway clearance
+00:10:00  AR502 received runway clearance
+00:10:00  AR502 entered the runway
+00:10:29  AR401 released surface edge 5
+00:10:29  AR401 acquired surface edge 6
+00:11:19  AR401 released surface edge 6
+00:11:19  AR401 acquired surface edge 14
+00:12:02  AR401 released surface edge 14
+00:12:02  aircraft-2 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+00:12:02  AR401 arrived at its assigned gate
+00:12:02  AR401 arrived at Gate A4
+00:12:02  AR401 state Arriving -> WaitingForServices
+00:12:02  AR401 turnaround started
+00:12:02  turnaround TO-AR401 created for AR401
+00:12:02  turnaround TO-AR401 critical path updated
+00:12:02  turnaround TO-AR401 task 7 ready (Deboarding)
+00:12:02  turnaround TO-AR401 task 7 started (Deboarding)
+00:12:02  turnaround TO-AR401 task 8 ready (Fueling)
+00:12:02  AR401 waiting for fuel resource
+00:12:22  turnaround TO-AR401 task 7 completed (Deboarding)
+00:12:22  turnaround TO-AR401 task 10 ready (CabinCleaning)
+00:12:22  turnaround TO-AR401 task 10 started (CabinCleaning)
+00:12:35  turnaround TO-AX101 task 2 dispatched to FuelTruck-1
+00:12:37  turnaround TO-AR401 task 10 completed (CabinCleaning)
+00:13:25  turnaround TO-AX101 task 2 started (Fueling)
+00:13:55  turnaround TO-AX101 task 2 completed (Fueling)
+00:13:55  turnaround TO-AX101 task 3 ready (BaggageUnload)
+00:13:55  AX101 waiting for baggage resource
+00:14:30  AR502 released the runway
+00:14:30  AR502 exited the runway
+00:14:30  AR502 assigned Gate A5
+00:14:30  aircraft-3 PLAN_ROUTE: OBJECTIVE_CREATED
+00:14:30  AR502 began taxi-in
+00:14:30  AR502 assigned a taxi route
+00:14:30  AR502 acquired surface edge 17
+00:14:55  AR502 released surface edge 17
+00:14:55  AR502 acquired surface edge 8
+00:15:33  AR502 released surface edge 8
+00:15:33  AR502 acquired surface edge 15
+00:16:16  AR502 released surface edge 15
+00:16:16  aircraft-3 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+00:16:16  AR502 arrived at its assigned gate
+00:16:16  AR502 arrived at Gate A5
+00:16:16  AR502 state Arriving -> WaitingForServices
+00:16:16  AR502 turnaround started
+00:16:16  turnaround TO-AR502 created for AR502
+00:16:16  turnaround TO-AR502 critical path updated
+00:16:16  turnaround TO-AR502 task 13 ready (Deboarding)
+00:16:16  turnaround TO-AR502 task 13 started (Deboarding)
+00:16:16  turnaround TO-AR502 task 14 ready (Fueling)
+00:16:16  AR502 waiting for fuel resource
+00:16:36  turnaround TO-AR502 task 13 completed (Deboarding)
+00:16:36  turnaround TO-AX101 critical path updated
+00:16:36  turnaround TO-AR502 task 16 ready (CabinCleaning)
+00:16:36  turnaround TO-AR502 task 16 started (CabinCleaning)
+00:16:51  turnaround TO-AR502 task 16 completed (CabinCleaning)
+00:18:20  turnaround TO-AR401 task 8 dispatched to FuelTruck-1
+00:20:11  turnaround TO-AR401 task 8 started (Fueling)
+00:20:13  turnaround TO-AX101 task 3 dispatched to BaggageCart-1
+00:20:20  turnaround TO-AX101 vehicle BaggageCart-1 unavailable
+00:20:20  turnaround TO-AX101 task 3 dispatched to BaggageCart-Backup
+00:20:20  turnaround TO-AX101 task 3 reassigned to BaggageCart-Backup
+00:20:41  turnaround TO-AR401 task 8 completed (Fueling)
+00:20:41  turnaround TO-AR401 task 9 ready (BaggageUnload)
+00:20:41  AR401 waiting for baggage resource
+00:22:33  turnaround TO-AX101 task 3 started (BaggageUnload)
+00:22:34  turnaround TO-AR502 task 14 dispatched to FuelTruck-1
+00:22:53  turnaround TO-AX101 task 3 completed (BaggageUnload)
+00:22:53  turnaround TO-AX101 task 5 ready (BaggageLoad)
+00:22:53  AX101 waiting for BaggageLoad resource
+00:22:53  turnaround TO-AR401 critical path updated
+00:23:20  turnaround TO-AX101 task 5 duration changed to 480 sec
+00:23:20  turnaround TO-AX101 critical path updated
+00:24:45  turnaround TO-AR502 task 14 started (Fueling)
+00:25:15  turnaround TO-AR502 task 14 completed (Fueling)
+00:25:15  turnaround TO-AR502 task 15 ready (BaggageUnload)
+00:25:15  AR502 waiting for baggage resource
+00:26:59  turnaround TO-AR401 task 9 dispatched to BaggageCart-Backup
+00:28:13  turnaround TO-AR401 task 9 started (BaggageUnload)
+00:28:33  turnaround TO-AR401 task 9 completed (BaggageUnload)
+00:28:33  turnaround TO-AR401 task 11 ready (BaggageLoad)
+00:28:33  AR401 waiting for BaggageLoad resource
+00:28:33  turnaround TO-AR502 critical path updated
+00:29:47  turnaround TO-AX101 task 5 dispatched to BaggageCart-Backup
+00:32:01  turnaround TO-AX101 task 5 started (BaggageLoad)
+00:40:01  turnaround TO-AX101 task 5 completed (BaggageLoad)
+00:40:01  turnaround TO-AX101 predicted late
+00:40:01  turnaround TO-AX101 task 6 ready (PushbackPreparation)
+00:40:01  turnaround TO-AX101 task 6 started (PushbackPreparation)
+00:40:01  turnaround TO-AR401 critical path updated
+00:40:01  turnaround TO-AR401 predicted late
+00:40:01  turnaround TO-AR502 predicted late
+00:42:01  turnaround TO-AX101 task 6 completed (PushbackPreparation)
+00:42:01  turnaround TO-AX101 ready for departure
+00:42:01  AX101 ready for pushback
+00:42:15  aircraft-1 PLAN_ROUTE: DESTINATION_CHANGED
+00:42:15  AX101 requested pushback
+00:42:15  turnaround TO-AR401 task 11 dispatched to BaggageCart-Backup
+00:42:16  AX101 started pushback
+00:42:16  AX101 started pushback and taxi-out
+00:42:16  AX101 acquired surface edge 11
+00:42:46  AX101 released surface edge 11
+00:42:46  AX101 completed pushback
+00:42:46  aircraft-1 PLAN_ROUTE: OBJECTIVE_CREATED
+00:42:46  AX101 assigned a taxi route
+00:42:46  AX101 acquired surface edge 11
+00:43:29  AX101 released surface edge 11
+00:43:29  AX101 acquired surface edge 2
+00:43:29  turnaround TO-AR401 task 11 started (BaggageLoad)
+00:43:49  turnaround TO-AR401 task 11 completed (BaggageLoad)
+00:43:49  turnaround TO-AR401 task 12 ready (PushbackPreparation)
+00:43:49  turnaround TO-AR401 task 12 started (PushbackPreparation)
+00:43:54  AX101 released surface edge 2
+00:43:54  aircraft-1 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+00:43:54  AX101 requested runway access (departure)
+00:43:54  AX101 entered the runway queue
+00:43:54  AX101 received runway clearance
+00:43:54  AX101 received runway clearance
+00:43:54  AX101 entered the runway
+00:45:03  turnaround TO-AR502 task 15 dispatched to BaggageCart-Backup
+00:45:49  turnaround TO-AR401 task 12 completed (PushbackPreparation)
+00:45:49  turnaround TO-AR401 ready for departure
+00:45:49  AR401 ready for pushback
+00:45:49  aircraft-2 PLAN_ROUTE: DESTINATION_CHANGED
+00:45:49  AR401 requested pushback
+00:45:49  AR401 started pushback
+00:45:49  AR401 started pushback and taxi-out
+00:45:49  AR401 acquired surface edge 14
+00:45:57  turnaround TO-AR502 task 15 started (BaggageUnload)
+00:46:17  turnaround TO-AR502 task 15 completed (BaggageUnload)
+00:46:17  turnaround TO-AR502 task 17 ready (BaggageLoad)
+00:46:17  AR502 waiting for BaggageLoad resource
+00:46:19  AR401 released surface edge 14
+00:46:19  AR401 completed pushback
+00:46:19  aircraft-2 PLAN_ROUTE: OBJECTIVE_CREATED
+00:46:19  AR401 assigned a taxi route
+00:46:19  AR401 acquired surface edge 14
+00:46:44  AX101 released the runway
+00:46:44  AX101 state ReadyForPushback -> Departed
+00:46:44  AX101 departed
+00:47:02  AR401 released surface edge 14
+00:47:02  AR401 acquired surface edge 6
+00:47:52  AR401 released surface edge 6
+00:47:52  AR401 acquired surface edge 5
+00:48:42  AR401 released surface edge 5
+00:48:42  AR401 acquired surface edge 4
+00:48:55  AR401 released surface edge 4
+00:48:55  AR401 acquired surface edge 3
+00:49:33  AR401 released surface edge 3
+00:49:33  AR401 acquired surface edge 2
+00:49:58  AR401 released surface edge 2
+00:49:58  aircraft-2 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+00:49:58  AR401 requested runway access (departure)
+00:49:58  AR401 entered the runway queue
+00:49:58  AR401 received runway clearance
+00:49:58  AR401 received runway clearance
+00:49:58  AR401 entered the runway
+00:52:35  turnaround TO-AR502 task 17 dispatched to BaggageCart-Backup
+00:52:48  AR401 released the runway
+00:52:48  AR401 state ReadyForPushback -> Departed
+00:52:48  AR401 departed
+00:53:29  turnaround TO-AR502 task 17 started (BaggageLoad)
+00:53:49  turnaround TO-AR502 task 17 completed (BaggageLoad)
+00:53:49  turnaround TO-AR502 critical path updated
+00:53:49  turnaround TO-AR502 task 18 ready (PushbackPreparation)
+00:53:49  turnaround TO-AR502 task 18 started (PushbackPreparation)
+00:55:49  turnaround TO-AR502 task 18 completed (PushbackPreparation)
+00:55:49  turnaround TO-AR502 ready for departure
+00:55:49  AR502 ready for pushback
+00:55:49  aircraft-3 PLAN_ROUTE: DESTINATION_CHANGED
+00:55:49  AR502 requested pushback
+00:55:50  AR502 started pushback
+00:55:50  AR502 started pushback and taxi-out
+00:55:50  AR502 acquired surface edge 15
+00:56:20  AR502 released surface edge 15
+00:56:20  AR502 completed pushback
+00:56:20  aircraft-3 PLAN_ROUTE: OBJECTIVE_CREATED
+00:56:20  AR502 assigned a taxi route
+00:56:20  AR502 acquired surface edge 15
+00:57:03  AR502 released surface edge 15
+00:57:03  AR502 acquired surface edge 8
+00:57:41  AR502 released surface edge 8
+00:57:41  AR502 acquired surface edge 7
+00:57:54  AR502 released surface edge 7
+00:57:54  AR502 acquired surface edge 6
+00:58:44  AR502 released surface edge 6
+00:58:44  AR502 acquired surface edge 5
+00:59:34  AR502 released surface edge 5
+00:59:34  AR502 acquired surface edge 4
+00:59:47  AR502 released surface edge 4
+00:59:47  AR502 acquired surface edge 3
+01:00:25  AR502 released surface edge 3
+01:00:25  AR502 acquired surface edge 2
+01:00:50  AR502 released surface edge 2
+01:00:50  aircraft-3 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+01:00:50  AR502 requested runway access (departure)
+01:00:50  AR502 entered the runway queue
+01:00:50  AR502 received runway clearance
+01:00:50  AR502 received runway clearance
+01:00:50  AR502 entered the runway
+01:03:40  AR502 released the runway
+01:03:40  AR502 state ReadyForPushback -> Departed
+01:03:40  AR502 departed
+
+=== Simulation Complete ===
+
+Scenario: internship_showcase
+Seed: 42
+Simulated duration: 01:03:40
+
+Aircraft
+AX101
+  Turnaround: 42.0 min
+  Departure delay: 15.1 min
+  Service waiting: 24.9 min
+AR401
+  Turnaround: 41.3 min
+  Departure delay: 17.8 min
+  Service waiting: 30.6 min
+AR502
+  Turnaround: 45.8 min
+  Departure delay: 20.3 min
+  Service waiting: 36.4 min
+
+Fleet
+Fuel truck utilization: 17.7%
+Baggage cart utilization: 21.5%
+
+Summary
+Average turnaround: 43.0 min
+Delayed aircraft: 3 / 3
+
+Turnaround Operations
+Completed: 3 / 3  Delayed: 3  Failed/timeouts: 0
+Mean departure delay: 17.7 min  On-time rate: 0.0%
+Task wait total/max: 5514/1242 sec  Replans: 1  Reassignments: 1  Unresolved service requests: 0
+Fleet safety: collisions=0 minimum_separation_m=23.6 reservations=6 contentions=3 outstanding_reservations=0 service_requests=18/18/0 unfinished_requests=0
+Deterministic event digest: 5277923834030743804
+Resource utilization Fueling: 2.4%
+Resource utilization BaggageUnload: 0.8%
+Resource utilization Deboarding: 1.6%
+Resource utilization CabinCleaning: 1.2%
+Resource utilization BaggageLoad: 0.0%
+Resource utilization PushbackPreparation: 9.4%
+TO-AX101 / AX101 ready=2521 sec slack=-21 sec critical_path=5,6
+  task=1 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=2 Fueling Completed wait=428 sec requires=fuel_truck resource=FuelTruck-1
+  task=3 BaggageUnload Completed wait=518 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=4 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=5 BaggageLoad Completed wait=548 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=6 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+TO-AR401 / AR401 ready=2749 sec slack=-849 sec critical_path=11,12
+  task=7 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=8 Fueling Completed wait=489 sec requires=fuel_truck resource=FuelTruck-1
+  task=9 BaggageUnload Completed wait=452 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=10 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=11 BaggageLoad Completed wait=896 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=12 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+TO-AR502 / AR502 ready=3349 sec slack=-1049 sec critical_path=17,18
+  task=13 Deboarding Completed wait=0 sec requires=abstract_crew resource=crew:Deboarding:1
+  task=14 Fueling Completed wait=509 sec requires=fuel_truck resource=FuelTruck-1
+  task=15 BaggageUnload Completed wait=1242 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=16 CabinCleaning Completed wait=0 sec requires=abstract_crew resource=crew:CabinCleaning:1
+  task=17 BaggageLoad Completed wait=432 sec requires=baggage_vehicle resource=BaggageCart-Backup
+  task=18 PushbackPreparation Completed wait=0 sec requires=abstract_crew resource=crew:PushbackPreparation:1
+
+Simulated time: 3820.000000 seconds
+Execution time: 2.448367 seconds
+Illustrative simulation speed: 1560x real time

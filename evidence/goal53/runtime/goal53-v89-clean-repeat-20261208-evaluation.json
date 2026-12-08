@@ -1,0 +1,67 @@
+{
+  "status": "ORIGINAL_VISUAL_AND_FIXED_FPS_GATES_FAIL",
+  "runtime": "Packaged Win64 Unreal Development game",
+  "capture_index": "evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-index.json",
+  "package": "artifacts/goal53-demo-readiness-v89-scaled-shadows/Windows/RampLabViewer.exe",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "visual_review": {
+    "airport_overview": {
+      "status": "FAIL",
+      "evidence": "evidence/goal53/after/goal53-v89-clean-repeat-20261208-airport-overview.png",
+      "finding": "Terminal and hangars establish an airport footprint, but broad empty terrain and apron dominate. Aircraft and equipment are tiny at this scale, and the scene does not yet read as a busy, polished operations environment."
+    },
+    "apron": {
+      "status": "FAIL",
+      "evidence": "evidence/goal53/after/goal53-v89-clean-repeat-20261208-apron-operation.png",
+      "finding": "At the captured early simulator time the stand is nearly empty; the pale gray pavement occupies most of the frame and surface/material variation appears weak."
+    },
+    "active_service": {
+      "status": "PARTIAL",
+      "evidence": "evidence/goal53/after/goal53-v89-clean-repeat-20261208-active-aircraft-service.png",
+      "finding": "A detailed aircraft and baggage train are framed together with airport context. The view is a useful technical close-up, but the equipment remains relatively small in the composition and the airport-wide presentation deficiencies remain."
+    },
+    "equipment_yard": {
+      "status": "PARTIAL",
+      "evidence": "evidence/goal53/after/goal53-v89-clean-repeat-20261208-gse-focused.png",
+      "finding": "Several project-owned tractors and baggage trailers are recognizable and staged with other equipment. Repeated geometry, sparse surrounding apron, and relatively simple material/readability keep this below the requested production presentation standard."
+    },
+    "cinematic_and_presentation": {
+      "status": "FAIL",
+      "evidence": [
+        "evidence/goal53/after/goal53-v89-clean-repeat-20261208-cinematic-hero.png",
+        "evidence/goal53/after/goal53-v89-clean-repeat-20261208-presentation-mode-proof.png"
+      ],
+      "finding": "The unchanged reference views retain large areas of unfinished-looking terrain or pavement and do not yet make a compelling employer-facing sequence."
+    }
+  },
+  "performance": {
+    "resolution": "1920x1200",
+    "runtime_cvar_overrides": null,
+    "reference_view_fps_min": 36.0,
+    "reference_view_fps_max": 70.0,
+    "views_below_45_fps": {
+      "airport-overview": 44.7,
+      "low-angle-aircraft": 40.5,
+      "gse-focused": 40.9,
+      "cinematic-hero": 44.3,
+      "presentation-mode-proof": 36.0
+    },
+    "warmed_overview_fps_samples": [
+      56.1,
+      54.8,
+      59.2,
+      61.5
+    ],
+    "warmed_overview_gate_passed": true,
+    "fixed_view_gate_passed": false,
+    "sampled_frames_over_500ms": 0
+  },
+  "simulator_regression": "evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-simulator-regression.json",
+  "completion": {
+    "goal53_complete": false,
+    "reason": "The original visual gate and fixed-view FPS floor do not pass. This evidence-only rerun does not establish a polished 60-90 second video or a fully verified live-demo rehearsal."
+  },
+  "kauo_status": "DATA_BLOCKED",
+  "zero_spend": true
+}
