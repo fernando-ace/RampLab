@@ -1764,7 +1764,24 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow")
                 || (AppliedCameraPreset == TEXT("Follow Vehicle") && bDemoAirportServiceView);
             const bool bDemoBaggageCamera = AppliedCameraPreset == TEXT("Demo Baggage Follow");
-            if (bDemoServiceCamera || bDemoBaggageCamera) {
+            // An explicit viewer camera target must win over the default
+            // baggage-service framing. This is presentation selection only:
+            // the target ID comes from the simulator snapshot and does not
+            // affect assignment, movement, or operational authority.
+            if (FollowVehicleIdOverride != 0) {
+                Vehicle = std::ranges::find(Snapshot->vehicles, FollowVehicleIdOverride,
+                    [](const auto& Item) { return Item.id.value(); });
+                if (Vehicle != Snapshot->vehicles.end()) {
+                    for (const auto& Aircraft : Snapshot->aircraft) {
+                        const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
+                        if (ActiveService != nullptr && ActiveService->assigned_vehicle == Vehicle->id) {
+                            ServiceAircraft = &Aircraft;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (Vehicle == Snapshot->vehicles.end() && (bDemoServiceCamera || bDemoBaggageCamera)) {
                 for (const auto& Aircraft : Snapshot->aircraft) {
                     const auto* ActiveBaggage = FindAssignedService(
                         *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
@@ -1790,19 +1807,6 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     const auto Aircraft = std::ranges::find(Snapshot->aircraft, DemoBaggageAircraftId,
                         [](const auto& Item) { return Item.id.value(); });
                     if (Aircraft != Snapshot->aircraft.end()) ServiceAircraft = &*Aircraft;
-                }
-            }
-            if (Vehicle == Snapshot->vehicles.end() && FollowVehicleIdOverride != 0) {
-                Vehicle = std::ranges::find(Snapshot->vehicles, FollowVehicleIdOverride,
-                    [](const auto& Item) { return Item.id.value(); });
-                if (Vehicle != Snapshot->vehicles.end()) {
-                    for (const auto& Aircraft : Snapshot->aircraft) {
-                        const auto* ActiveService = FindActiveAssignedService(*Snapshot, Aircraft.id);
-                        if (ActiveService != nullptr && ActiveService->assigned_vehicle == Vehicle->id) {
-                            ServiceAircraft = &Aircraft;
-                            break;
-                        }
-                    }
                 }
             }
             if (Vehicle == Snapshot->vehicles.end()) {
