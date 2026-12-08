@@ -48,6 +48,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="new output MP4; existing files are never overwritten")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--duration", type=int, default=90, help="output duration in seconds, from 60 to 90")
+    parser.add_argument("--captions-json", type=Path,
+                        help="optional evidence-aligned caption timeline; defaults to the legacy showcase timeline")
     args = parser.parse_args()
     source, output = args.input.resolve(), args.output.resolve()
     sidecar = output.with_suffix(".json")
@@ -59,6 +61,22 @@ def main() -> None:
         parser.error("FPS must be between 1 and 60")
     if not 60 <= args.duration <= 90:
         parser.error("--duration must be between 60 and 90 seconds")
+    captions = CAPTIONS
+    if args.captions_json is not None:
+        captions_path = args.captions_json.resolve()
+        if not captions_path.is_file():
+            parser.error(f"caption timeline not found: {captions_path}")
+        try:
+            raw_captions = json.loads(captions_path.read_text(encoding="utf-8-sig"))
+            captions = [
+                (float(item["start_seconds"]), float(item["end_seconds"]), str(item["text"]))
+                for item in raw_captions
+            ]
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
+            parser.error(f"invalid caption timeline: {error}")
+        if not captions or any(start < 0 or end <= start or end > args.duration or not text
+                               for start, end, text in captions):
+            parser.error("caption ranges must be non-empty and within the output duration")
     try:
         import imageio_ffmpeg
     except ImportError as error:
@@ -69,7 +87,7 @@ def main() -> None:
         parser.error(f"Segoe UI Bold font not found: {font}")
     font_arg = escape_filter(font.as_posix())
     filters = []
-    for start, end, caption in CAPTIONS:
+    for start, end, caption in captions:
         filters.append(
             "drawtext="
             f"fontfile='{font_arg}':text='{caption}':"
@@ -95,7 +113,10 @@ def main() -> None:
         "output_sha256": digest(output),
         "fps": args.fps,
         "duration_seconds": args.duration,
-        "captions": [{"start_seconds": start, "end_seconds": end, "text": text} for start, end, text in CAPTIONS],
+        "caption_source": str(args.captions_json.resolve().relative_to(ROOT)).replace("\\", "/")
+            if args.captions_json and args.captions_json.resolve().is_relative_to(ROOT)
+            else (str(args.captions_json.resolve()) if args.captions_json else "built-in legacy timeline"),
+        "captions": [{"start_seconds": start, "end_seconds": end, "text": text} for start, end, text in captions],
         "render_claims": "text overlays only; no frames or scene elements were generated",
         "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates",
     }

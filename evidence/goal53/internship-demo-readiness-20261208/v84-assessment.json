@@ -30,7 +30,15 @@
     "runtime_log": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.runtime.log",
     "capture_metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.json",
     "review": "Actual packaged video. Direct Goal 53 overview/GSE captures still show sparse synthetic airport context and poor scale/readability; vehicle/train pairing and trailer movement remain presentation risks. Airport visual and employer-presentation gates fail.",
-    "video_sha256": "4CECE04C9F7B87F923B4654606704BD7A58449B9FF2491049CA476BCA86974E4"
+    "video_sha256": "4CECE04C9F7B87F923B4654606704BD7A58449B9FF2491049CA476BCA86974E4",
+    "captioned_presentation_draft": {
+      "video": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-captioned-draft.mp4",
+      "metadata": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-captioned-draft.json",
+      "sha256": "7f10c36b9951fa671c8fd8cc0895e9027a37d55e7a378d742ebf6d5148ed9b9f",
+      "duration_seconds": 90,
+      "source_sha256": "4cece04c9f7b87f923b4654606704bd7a58449b9ff2491049ca476bca86974e4",
+      "review": "Text-overlay edit of actual packaged footage. Captions checked at 30s, 35s and 70s; they do not imply visual acceptance or replace the raw source."
+    }
   },
   "simulation": {
     "release_ctest": "PASS: 232/232 on unchanged simulator code (most recent baseline run)",

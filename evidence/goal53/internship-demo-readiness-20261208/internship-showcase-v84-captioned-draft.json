@@ -1,0 +1,64 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-stationary-trailer.mp4",
+  "source_sha256": "4cece04c9f7b87f923b4654606704bd7a58449b9ff2491049ca476bca86974e4",
+  "output": "evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v84-captioned-draft.mp4",
+  "output_sha256": "7f10c36b9951fa671c8fd8cc0895e9027a37d55e7a378d742ebf6d5148ed9b9f",
+  "fps": 30,
+  "duration_seconds": 90,
+  "caption_source": "tools/goal53/captions_goal53_v84.json",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 10.0,
+      "text": "RAMPLAB  |  SYNTHETIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 10.0,
+      "end_seconds": 24.0,
+      "text": "ARRIVAL TAXI  |  ROUTE AND MOTION FROM C++23"
+    },
+    {
+      "start_seconds": 24.0,
+      "end_seconds": 29.0,
+      "text": "TURNAROUND  |  PARALLEL SERVICE TASKS"
+    },
+    {
+      "start_seconds": 29.0,
+      "end_seconds": 33.0,
+      "text": "DISRUPTION  |  BAGGAGECART-1 UNAVAILABLE"
+    },
+    {
+      "start_seconds": 33.0,
+      "end_seconds": 38.0,
+      "text": "RECOVERY  |  SIMULATOR ASSIGNS BAGGAGECART-BACKUP"
+    },
+    {
+      "start_seconds": 38.0,
+      "end_seconds": 60.0,
+      "text": "BAGGAGE HANDLING  |  SNAPSHOT-DRIVEN TRACTOR AND TRAILERS"
+    },
+    {
+      "start_seconds": 60.0,
+      "end_seconds": 68.0,
+      "text": "TURNAROUND  |  SERVICE COMPLETE, DEPARTURE READY"
+    },
+    {
+      "start_seconds": 68.0,
+      "end_seconds": 83.0,
+      "text": "TAXI-OUT  |  ROUTE AND AIRCRAFT STATE FROM C++23"
+    },
+    {
+      "start_seconds": 83.0,
+      "end_seconds": 89.0,
+      "text": "2 ARRIVALS  |  2 DEPARTURES"
+    },
+    {
+      "start_seconds": 89.0,
+      "end_seconds": 90.0,
+      "text": "0 SAFETY FAILURES  |  SIMULATOR IS AUTHORITATIVE"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

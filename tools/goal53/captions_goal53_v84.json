@@ -1,0 +1,12 @@
+[
+  {"start_seconds":0,"end_seconds":10,"text":"RAMPLAB  |  SYNTHETIC AIRPORT OPERATIONS"},
+  {"start_seconds":10,"end_seconds":24,"text":"ARRIVAL TAXI  |  ROUTE AND MOTION FROM C++23"},
+  {"start_seconds":24,"end_seconds":29,"text":"TURNAROUND  |  PARALLEL SERVICE TASKS"},
+  {"start_seconds":29,"end_seconds":33,"text":"DISRUPTION  |  BAGGAGECART-1 UNAVAILABLE"},
+  {"start_seconds":33,"end_seconds":38,"text":"RECOVERY  |  SIMULATOR ASSIGNS BAGGAGECART-BACKUP"},
+  {"start_seconds":38,"end_seconds":60,"text":"BAGGAGE HANDLING  |  SNAPSHOT-DRIVEN TRACTOR AND TRAILERS"},
+  {"start_seconds":60,"end_seconds":68,"text":"TURNAROUND  |  SERVICE COMPLETE, DEPARTURE READY"},
+  {"start_seconds":68,"end_seconds":83,"text":"TAXI-OUT  |  ROUTE AND AIRCRAFT STATE FROM C++23"},
+  {"start_seconds":83,"end_seconds":89,"text":"2 ARRIVALS  |  2 DEPARTURES"},
+  {"start_seconds":89,"end_seconds":90,"text":"0 SAFETY FAILURES  |  SIMULATOR IS AUTHORITATIVE"}
+]
