@@ -1,0 +1,1535 @@
+﻿Log file open, 12/08/26 12:30:45
+LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)
+LogWindows: File 'aqProf.dll' does not exist
+LogProfilingDebugging: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+LogWindows: Failed to load 'VtuneApi.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi.dll' does not exist
+LogWindows: Failed to load 'VtuneApi32e.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi32e.dll' does not exist
+LogWindows: Enabling Tpause support
+LogWindows: Custom abort handler registered for crash reporting.
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogCore: Display: UTS: The Unreal Trace Server binary is not available ('../../../Engine/Binaries/Win64/UnrealTraceServer.exe')
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58210709"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.3-58210709+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.3"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9974] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 185H"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" RampLabViewer -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo -RampLabScenarioFile="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\scenarios\internship_showcase.yaml" -RampLabPlaybackSpeed=36 -RampLabScreenshot="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\internship-demo-readiness-20261208\internship-showcase-v90-d3d12.camera.png" -RampLabScreenshotDelaySeconds=1 -RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel -abslog="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\internship-demo-readiness-20261208\internship-showcase-v90-d3d12.runtime.log" -RampLabCameraDiagnostics""
+LogCsvProfiler: Display: Metadata set : loginid="e7c0b532d8254d09879ef557116cc801"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogPakFile: Initializing PakPlatformFile
+LogIoDispatcher: Display: Mounted container '../../../RampLabViewer/Content/Paks/global.utoc', Id='ffffffffffffffff', Order=0, Slot=0, Options=(None), Flags=(), HasSoftRefs=False
+LogPakFile: Display: Initialized I/O dispatcher file backend. Mounted the global container: ../../../RampLabViewer/Content/Paks/global.utoc
+LogPakFile: Display: Found Pak file ../../../RampLabViewer/Content/Paks/RampLabViewer-Windows.pak attempting to mount.
+LogPakFile: Display: Mounting pak file ../../../RampLabViewer/Content/Paks/RampLabViewer-Windows.pak.
+LogIoDispatcher: Display: Mounted container '../../../RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc', Id='10afb8e31a252b78', Order=4, Slot=0, Options=(None), Flags=(Compressed|Indexed), HasSoftRefs=False
+LogFilePackageStore: Mounting container: Id=10afb8e31a252b78, Order=4, NumPackages=894
+LogPakFile: Display: Mounted IoStore container "../../../RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc"
+LogPakFile: Display: Mounted Pak file '../../../RampLabViewer/Content/Paks/RampLabViewer-Windows.pak', mount point: '../../../'
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogStats: Stats thread started at 0.157585
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogICUInternationalization: OS requested locale 'en-US' is not supported. Using the OS requested language of 'en-US' as the locale.
+LogICUInternationalization: ICU TimeZone Detection - Raw Offset: -6:00, Platform Override: ''
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Windows-1D0D06EF436BFD61B47866BF812674E2
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../RampLabViewer/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogAudio: Display: Pre-Initializing Audio Device Manager...
+LogAudio: Display: AudioInfo: 'OPUS' Registered
+LogAssetRegistry: Premade AssetRegistry loaded from '../../../RampLabViewer/AssetRegistry.bin'.
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogAudio: Display: AudioInfo: 'OGG' Registered
+LogAudio: Display: AudioInfo: 'ADPCM' Registered
+LogAudio: Display: AudioInfo: 'PCM' Registered
+LogAudio: Display: AudioInfo: 'BINKA' Registered
+LogAudio: Display: AudioInfo: 'RADA' Registered
+LogAudio: Display: Audio Device Manager Pre-Initialized
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin AnimatorKit
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin EaseCurveTool
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin PhysicsControl
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin AudioInsightsRuntime
+LogPluginManager: Mounting Engine plugin AudioInsights
+LogPluginManager: Mounting Engine plugin AudioModulationInsights
+LogPluginManager: Mounting Engine plugin BaseMaterial
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin ConcertMain
+LogPluginManager: Mounting Engine plugin ConcertSyncClient
+LogPluginManager: Mounting Engine plugin ConcertSyncCore
+LogPluginManager: Mounting Engine plugin ConcertSharedSlate
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin GPUReshape
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin FileSandbox
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin BlueprintMaterialTextureNodes
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ConsoleVariables
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin MaterialAssetWizard
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin Scribble
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin Buoyancy
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin ControlRigPhysics
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin EditorTRSGizmo
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin GizmoFramework
+LogPluginManager: Mounting Engine plugin GlobalConfigurationData
+LogPluginManager: Mounting Engine plugin InterchangeAxfAssets
+LogPluginManager: Mounting Engine plugin Landmass
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin MutableAssetUserData
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin Water
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin NiagaraPreviewContent
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MP4Utilities
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin TmvMedia
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin SequenceValidator
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin Mutable
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin PCG
+LogPluginManager: Mounting Engine plugin AutomatedPerfTestTools
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin SQLiteCore
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin ModelViewViewModel
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SkeletalMerging
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin SunPosition
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogPluginManager: Mounting Project plugin CesiumForUnreal
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogNFORDenoise: NFORDenoise function starting up
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.15.0
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - CVarHttpReuseConnectionEnabled = true  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 40  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 251 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogInit: ExecutableName: RampLabViewer.exe
+LogInit: Build: ++UE5+Release-5.8-CL-58210709
+LogInit: Platform=Windows
+LogInit: MachineId=e7c0b532d8254d09879ef557116cc801
+LogInit: DeviceId=
+LogInit: Engine Version: 5.8.3-58210709+++UE5+Release-5.8
+LogInit: Compatible Engine Version: 5.8.0-55116800+++UE5+Release-5.8
+LogInit: Net CL: 55116800
+LogInit: OS: Windows 11 (26H2) [10.0.26300.9974] (), CPU: Intel(R) Core(TM) Ultra 9 185H, GPU: Intel(R) Arc(TM) Graphics
+LogInit: CPU Model ID: 6aa4, microcode revision: 2a
+LogInit: Compiled (64-bit): Sep 17 2026 19:13:03
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.44.35229.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.8
+LogInit: Command Line: -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo -RampLabScenarioFile="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\scenarios\internship_showcase.yaml" -RampLabPlaybackSpeed=36 -RampLabScreenshot="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\internship-demo-readiness-20261208\internship-showcase-v90-d3d12.camera.png" -RampLabScreenshotDelaySeconds=1 -RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel -abslog="C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\internship-demo-readiness-20261208\internship-showcase-v90-d3d12.runtime.log" -RampLabCameraDiagnostics
+LogInit: Base Directory: C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/artifacts/goal53-demo-readiness-v89-camera-target/Windows/RampLabViewer/Binaries/Win64/
+LogInit: Allocator: Binned3
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 44
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 268
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 20
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 123
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 25
+LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 43
+LogDevObjectVersion:   Dev-PhysicsControl (E68A5C1A-42C3-CA0D-B014-41B228C1F2DD): 33
+LogDevObjectVersion:   Dev-RigPhysics (B7F3D285-4A1C-5E08-2D6B-9F71C50E8A14): 6
+LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 14
+LogDevObjectVersion:   FN-Main-InterchangePipeline (B69D2E47-E2A8-4003-BF77-18A492C4D899): 2
+LogDevObjectVersion:   Dev-Scribble (DC49359B-53C0-4DE7-9126-EA885E1C5D39): 0
+LogInit: Presizing for max 2097152 objects, including 1 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: true, Async Post Load: true, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Set CVar [[con.DebugEarlyDefault:1]]
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: Set CVar [[r.setres:1280x720]]
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+LogConfig: Set CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]]
+LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
+LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.AntiAliasingMethod:2]]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Substrate.RoughDiffuse:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Substrate.ShadingQuality:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Substrate.TileCoord8bits:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Substrate.Glints:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Substrate.ClosuresPerPixel:4]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Refraction.Blur:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
+[2026.12.08-18.30.45:377][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1920"
+[2026.12.08-18.30.45:377][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="1200"
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.ShadowQuality:3]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:4]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.MaxResolution:1536]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:1536]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.VolumetricFog:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.CapsuleShadows:1]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-0.5]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.08-18.30.45:377][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.NumSamplesPerPixel:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.ScreenTraces.Quality:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.Allow:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.Spatial.UseHistorySpatialVariance:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:128]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.FinalGatherMethod:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.AtlasSize:4096]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardTexelDensityScale:100]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMinResolution:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMaxResolution:512]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.FoliageOcclusionStrength:.7]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.ShareRadianceCacheWithOpaque:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.SpatialFilter:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.GridResolution:24]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.HardwareRayTracing.HitLighting.Allowed:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.RayTracing.Geometry.SkeletalMeshes:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MeshCardRepresentation.SkeletalMesh:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame:-1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.EyeAdaptationQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.BloomQuality:5]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LightShaftQuality:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LUT.Shaper:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.LUT.Size:32]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.Boost:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.RefractionQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SceneColorFormat:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSS.Scale:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Fog.SeparateComposition:-1	; Allow fog separate composition when FSSS is enabled.]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Allowed:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[grass.DensityScale:1.0]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[pcg.Quality:3]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+[2026.12.08-18.30.45:378][  0]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.08-18.30.45:380][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.08-18.30.45:632][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
+[2026.12.08-18.30.45:632][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.08-18.30.45:632][  0]LogD3D12RHI: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+[2026.12.08-18.30.45:632][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
+[2026.12.08-18.30.45:646][  0]LogD3D12RHI: Intel Extensions Framework enabled (version: 4.8.0).
+[2026.12.08-18.30.45:646][  0]LogD3D12RHI: Intel Extensions Framework unloaded
+[2026.12.08-18.30.45:646][  0]LogD3D12RHI: Found D3D12 adapter 0: Intel(R) Arc(TM) Graphics (VendorId: 8086, DeviceId: 7d55, SubSysId: c951028, Revision: 0008
+[2026.12.08-18.30.45:646][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.08-18.30.45:646][  0]LogD3D12RHI:   Adapter has 128MB of dedicated video memory, 0MB of dedicated system memory, and 18361MB of shared system memory, 1 output[s], TileBased:false UMA:true CacheCoherentUMA:false GPU Upload Heaps:true
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI:   Driver Version: 32.0.101.8509 (internal:32.0.101.8509, unified:101.8509)
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI:      Driver Date: 2-5-2026
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI: Found D3D12 adapter 1: Microsoft Basic Render Driver (VendorId: 1414, DeviceId: 008c, SubSysId: 0000, Revision: 0000
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI:   Max supported Feature Level 12_1, shader model 6.7, binding tier 3, wave ops supported, atomic64 supported
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI:   Adapter has 0MB of dedicated video memory, 0MB of dedicated system memory, and 18361MB of shared system memory, 0 output[s], TileBased:false UMA:true CacheCoherentUMA:true GPU Upload Heaps:true
+[2026.12.08-18.30.45:647][  0]LogD3D12RHI:   D3D10Warp Version: 10.0.26100.9818
+[2026.12.08-18.30.45:648][  0]LogD3D12RHI: DirectX Agility SDK runtime found.
+[2026.12.08-18.30.45:648][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0
+[2026.12.08-18.30.45:648][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
+[2026.12.08-18.30.45:648][  0]LogInit: Selected Device Profile: [Windows]
+[2026.12.08-18.30.45:648][  0]LogHAL: Display: Platform has ~ 32 GB [33777467392 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.08-18.30.45:648][  0]LogDeviceProfileManager: Going up to parent DeviceProfile []
+[2026.12.08-18.30.45:648][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+[2026.12.08-18.30.45:648][  0]LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+[2026.12.08-18.30.45:648][  0]LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.08-18.30.45:648][  0]LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+[2026.12.08-18.30.45:648][  0]LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+[2026.12.08-18.30.45:648][  0]LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+[2026.12.08-18.30.45:648][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.08-18.30.45:648][  0]LogConfig: Set CVar [[WindowsApplication.UseWorkerThreadForRawInput:0]]
+[2026.12.08-18.30.45:648][  0]LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
+[2026.12.08-18.30.45:648][  0]LogInit: Computer: ARTEMIS
+[2026.12.08-18.30.45:648][  0]LogInit: User: Ferna
+[2026.12.08-18.30.45:648][  0]LogInit: CPU Page size=4096, Cores=16
+[2026.12.08-18.30.45:648][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.12.08-18.30.45:648][  0]LogInit: Gaming Handheld Device: 0
+[2026.12.08-18.30.45:662][  0]LogMemory: Process is running as part of a Windows Job with separate resource limits
+[2026.12.08-18.30.45:662][  0]LogMemory: Memory total: Physical=31.5GB (32GB approx) Virtual=77.5GB
+[2026.12.08-18.30.45:662][  0]LogMemory: Platform Memory Stats for Windows
+[2026.12.08-18.30.45:662][  0]LogMemory: Process Physical Memory: 292.15 MB used, 292.15 MB peak
+[2026.12.08-18.30.45:662][  0]LogMemory: Process Virtual Memory: 247.74 MB used, 247.74 MB peak
+[2026.12.08-18.30.45:662][  0]LogMemory: Physical Memory: 22392.38 MB used,  9820.33 MB free, 32212.70 MB total
+[2026.12.08-18.30.45:662][  0]LogMemory: Virtual Memory: 48017.56 MB used,  31299.14 MB free, 79316.70 MB total
+[2026.12.08-18.30.45:662][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.08-18.30.45:665][  0]LogWindows: WindowsPlatformFeatures enabled
+[2026.12.08-18.30.45:666][  0]LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
+[2026.12.08-18.30.45:666][  0]LogChaosDD: Chaos Debug Draw Startup
+[2026.12.08-18.30.45:666][  0]LogInit: Physics initialised using underlying interface: Chaos
+[2026.12.08-18.30.45:666][  0]LogInit: Using OS detected language (en-US).
+[2026.12.08-18.30.45:666][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.08-18.30.45:667][  0]LogTextLocalizationManager: No specific localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.08-18.30.45:727][  0]LogWindowsTouchpad: Display: CacheForceMaxTouchpadSensitivityMode SetMaxTouchpadSensitivity
+[2026.12.08-18.30.45:728][  0]LogInputDeviceRegistry: RegisterDevice: DeviceId=0 InputDeviceName=WindowsApplication HardwareDeviceIdentifier=KBM (changed=true)
+[2026.12.08-18.30.45:732][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.08-18.30.45:732][  0]LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+[2026.12.08-18.30.45:732][  0]LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+[2026.12.08-18.30.45:755][  0]LogInit: Running DelayedAutoRegister Phase PreRHIInit
+[2026.12.08-18.30.45:755][  0]LogRHI: Using Default RHI: D3D12
+[2026.12.08-18.30.45:755][  0]LogRHI: Using Highest Feature Level of D3D12: SM5
+[2026.12.08-18.30.45:755][  0]LogRHI: Loading RHI module D3D12RHI
+[2026.12.08-18.30.45:755][  0]LogRHI: Checking if RHI D3D12 with Feature Level SM5 is supported by your system.
+[2026.12.08-18.30.45:755][  0]LogRHI: RHI D3D12 with Feature Level SM5 is supported and will be used.
+[2026.12.08-18.30.45:775][  0]LogD3D12RHI: Integrated GPU (iGPU): true
+[2026.12.08-18.30.45:775][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM5
+[2026.12.08-18.30.45:778][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
+	- TDR settings OK - Level: Recover, Delay: 2, DdiDelay: 5
+[2026.12.08-18.30.45:779][  0]LogWindows: Attached monitors:
+[2026.12.08-18.30.45:779][  0]LogWindows:     resolution: 1536x960, work area: (0, 0) -> (1536, 912), device: '\\.\DISPLAY1' [PRIMARY]
+[2026.12.08-18.30.45:779][  0]LogWindows: Found 1 attached monitors.
+[2026.12.08-18.30.45:779][  0]LogWindows: Gathering driver information using Windows Setup API
+[2026.12.08-18.30.45:779][  0]LogRHI: RHI Adapter Info:
+[2026.12.08-18.30.45:779][  0]LogRHI:             Name: Intel(R) Arc(TM) Graphics
+[2026.12.08-18.30.45:779][  0]LogRHI:   Driver Version: 32.0.101.8509 (internal:32.0.101.8509, unified:101.8509)
+[2026.12.08-18.30.45:779][  0]LogRHI:      Driver Date: 2-5-2026
+[2026.12.08-18.30.45:779][  0]LogRHI: Performing driver check for denylisted drivers.
+[2026.12.08-18.30.45:779][  0]LogD3D12RHI:     GPU DeviceId: 0x7d55 (for the marketing name, search the web for "GPU Device Id")
+[2026.12.08-18.30.45:779][  0]LogD3D12RHI: InitD3DDevice: -D3DDebug = off -D3D12GPUValidation = off
+[2026.12.08-18.30.45:779][  0]LogD3D12RHI: Emitting draw events for PIX profiling.
+[2026.12.08-18.30.46:440][  0]LogD3D12RHI: Intel Extensions Framework enabled (version: 4.8.0).
+[2026.12.08-18.30.46:440][  0]LogD3D12RHI: Intel Extensions 64-bit Typed Atomics emulation enabled.
+[2026.12.08-18.30.46:440][  0]LogD3D12RHI: Intel Extensions Framework unloaded
+[2026.12.08-18.30.46:464][  0]LogIntelBreadcrumbs: Intel Breadcrumbs is explicitly disabled. Intel Breadcrumbs initialization skipped...
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device1 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device2 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device3 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device4 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device5 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device6 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device7 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device8 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device9 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device10 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device11 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: ID3D12Device12 is supported.
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Bindless is supported. MaxNonSamplerDescriptors: 1000000, MaxSamplerDescriptors: 2048
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Stencil ref from pixel shader is supported
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Raster order views are supported
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Wave Operations are supported (wave size: min=8 max=32).
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI:      Legacy Barriers Present in Build: Yes
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI:    Enhanced Barriers Present in Build: Yes
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI:      Enhanced Barriers Driver Support: Yes
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Preferred Barrier Implementation Type: Legacy
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI:         Chosen Barrier Implementation: D3D12LegacyBarriers
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: AtomicInt64OnTypedResource is supported
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: AtomicInt64OnDescriptorHeapResource is supported
+[2026.12.08-18.30.47:169][  0]LogD3D12RHI: Shader Model 6.6 atomic64 is supported
+[2026.12.08-18.30.47:183][  0]LogD3D12RHI: Intel Extensions Framework enabled (version: 4.8.0).
+[2026.12.08-18.30.47:183][  0]LogD3D12RHI: Failed to check for Intel Extensions AsyncCompute: 0x80070057
+[2026.12.08-18.30.47:184][  0]LogD3D12RHI: Intel Extensions Framework unloaded
+[2026.12.08-18.30.47:241][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF28D8A2C00)
+[2026.12.08-18.30.47:241][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF28D8A2EC0)
+[2026.12.08-18.30.47:241][  0]LogD3D12RHI: [GPUBreadCrumb] Successfully setup breadcrumb resource for DiagnosticBuffer (Queue: 0x00007FF28D8A3180)
+[2026.12.08-18.30.47:242][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.12.08-18.30.47:242][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.12.08-18.30.47:252][  0]LogD3D12RHI: Intel Extensions Framework enabled (version: 4.8.0).
+[2026.12.08-18.30.47:253][  0]LogRHI: Texture pool is 11083 MB (70% of 15833 MB)
+[2026.12.08-18.30.47:253][  0]LogD3D12RHI: Async texture creation enabled
+[2026.12.08-18.30.47:253][  0]LogD3D12RHI: RHI has support for 64 bit atomics
+[2026.12.08-18.30.47:259][  0]LogVRS: Current RHI supports per-draw and screenspace Variable Rate Shading
+[2026.12.08-18.30.47:260][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM5"
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM5"
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : gpu="Intel(R) Arc(TM) Graphics"
+[2026.12.08-18.30.47:260][  0]LogCsvProfiler: Display: Metadata set : gpudriver="32.0.101.8509"
+[2026.12.08-18.30.47:260][  0]LogInit: Initializing FReadOnlyCVARCache
+[2026.12.08-18.30.47:265][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+[2026.12.08-18.30.47:266][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library Global. Total 3926 unique shaders.
+[2026.12.08-18.30.47:266][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library Global
+[2026.12.08-18.30.47:266][  0]LogShaderLibrary: Display: Logical shader library 'Global' has been created as a monolithic library, components 1
+[2026.12.08-18.30.47:266][  0]LogTemp: Display: Clearing the OS Cache
+[2026.12.08-18.30.47:266][  0]LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: --- StereoAspects begin ---
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: Platform=PCD3D_SM5 (0)
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bInstancedStereo = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobilePlatform = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobilePostprocessing = 1
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobileMultiView = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMultiViewportCapable = 1
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bInstancedStereoNative = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobileMultiViewCoreSupport = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobileMultiViewNative = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: ---
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bInstancedStereoEnabled = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: bMobileMultiViewEnabled = 0
+[2026.12.08-18.30.47:284][  0]LogInit: FStereoShaderAspects: --- StereoAspects end ---
+[2026.12.08-18.30.47:284][  0]LogInit: XR: Instanced Stereo Rendering is Disabled
+[2026.12.08-18.30.47:284][  0]LogInit: XR: Mobile Multiview is Disabled
+[2026.12.08-18.30.47:296][  0]LogSlate: Using FreeType 2.14.1
+[2026.12.08-18.30.47:296][  0]LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+[2026.12.08-18.30.47:328][  0]LogWindowsTextInputMethodSystem: Available input methods:
+[2026.12.08-18.30.47:328][  0]LogWindowsTextInputMethodSystem:   - English (United States) - (Keyboard).
+[2026.12.08-18.30.47:328][  0]LogWindowsTextInputMethodSystem:   - English (United States) - Touch Input Correction (TSF IME).
+[2026.12.08-18.30.47:328][  0]LogWindowsTextInputMethodSystem: Activated input method: English (United States) - (Keyboard).
+[2026.12.08-18.30.47:415][  0]LogShaderLibrary: Display: Using IoDispatcher for shader code library RampLabViewer. Total 2128 unique shaders.
+[2026.12.08-18.30.47:415][  0]LogShaderLibrary: Display: Cooked Context: Loaded Shared Shader Library RampLabViewer
+[2026.12.08-18.30.47:415][  0]LogShaderLibrary: Display: Logical shader library 'RampLabViewer' has been created as a monolithic library, components 1
+[2026.12.08-18.30.47:415][  0]LogRHI: Could not open FPipelineCacheFile: ../../../RampLabViewer/Content/PipelineCaches/Windows/RampLabViewer_PCD3D_SM5.stable.upipelinecache
+[2026.12.08-18.30.47:415][  0]LogRHI: Could not open FPipelineCacheFile: ../../../RampLabViewer/Content/PipelineCaches/Windows/RampLabViewer_PCD3D_SM5.stable.upipelinecache
+[2026.12.08-18.30.47:415][  0]LogShaderLibrary: Display: Tried to open again shader library 'RampLabViewer', but could not find new components for it (existing components: 1).
+[2026.12.08-18.30.47:415][  0]LogRHI: Could not open FPipelineCacheFile: ../../../RampLabViewer/Content/PipelineCaches/Windows/RampLabViewer_PCD3D_SM5.stable.upipelinecache
+[2026.12.08-18.30.47:415][  0]LogInit: Using OS detected language (en-US).
+[2026.12.08-18.30.47:415][  0]LogInit: Using OS detected locale (en-US).
+[2026.12.08-18.30.47:415][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the language.
+[2026.12.08-18.30.47:415][  0]LogTextLocalizationManager: No localization for 'en-US' exists, so 'en' will be used for the locale.
+[2026.12.08-18.30.47:415][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.08-18.30.47:415][  0]LogSlate: FontCache flush requested. Reason: Culture for localization was changed
+[2026.12.08-18.30.47:415][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.08-18.30.47:415][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.12.08-18.30.47:415][  0]LogInit: Running DelayedAutoRegister Phase PreObjectSystemReady
+[2026.12.08-18.30.47:549][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.08-18.30.47:549][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.08-18.30.47:551][  0]LogDeviceProfileManager: Active device profile: [00007FE82E190420][00007FF38D8B0800 82] Windows
+[2026.12.08-18.30.47:551][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+[2026.12.08-18.30.47:551][  0]LogInit: Running DelayedAutoRegister Phase DeviceProfileManagerReady
+[2026.12.08-18.30.47:553][  0]LogStreaming: Display: FlushAsyncLoading(8): 8 QueuedPackages, 0 AsyncPackages
+[2026.12.08-18.30.47:553][  0]LogFilePackageStore: Updated: NewPackages=894, OldPackages=0, TotalPackages=894
+[2026.12.08-18.30.47:565][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.08-18.30.47:570][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.08-18.30.47:571][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.08-18.30.47:573][  0]LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+[2026.12.08-18.30.49:686][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.08-18.30.49:701][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.08-18.30.49:704][  0]LogPackageLocalizationCache: Processed 83 localized package path(s) for 1 prioritized culture(s) in 0.000178 seconds
+[2026.12.08-18.30.49:719][  0]LogStats: UGameplayTagsManager::InitializeManager -  0.001 s
+[2026.12.08-18.30.49:721][  0]LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+[2026.12.08-18.30.49:724][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.08-18.30.49:741][  0]LogInit: Running DelayedAutoRegister Phase ObjectSystemReady
+[2026.12.08-18.30.49:741][  0]LogModuleManager: StartProcessingNewlyLoadedObjects
+[2026.12.08-18.30.49:743][  0]LogMoviePlayer: Initializing movie player
+[2026.12.08-18.30.49:747][  0]LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 7492290B55F34362800000000000F300 | Instance: 342EE4934B3AB8BB3E96D4A2C83C4CB7 (ARTEMIS-96944).
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT: MakeRuntimeORTDml:
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT:   DirectML:  yes
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT:   RHI D3D12: yes
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT:   D3D12:     n/a (checked in CanCreateModelGPU)
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT: Interface availability:
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT:   GPU: n/a (checked in CanCreateModelGPU)
+[2026.12.08-18.30.49:758][  0]LogNNERuntimeORT:   RDG: yes
+[2026.12.08-18.30.49:770][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.08-18.30.49:772][  0]LogMetaSound: MetaSound Engine Initialized
+[2026.12.08-18.30.49:781][  0]LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+[2026.12.08-18.30.49:807][  0]LogUObjectArray: 36241 objects as part of root set at end of initial load.
+[2026.12.08-18.30.49:807][  0]LogUObjectArray: 16 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+[2026.12.08-18.30.49:807][  0]LogUObjectArray: CloseDisregardForGC: 36241/36241 objects in disregard for GC pool
+[2026.12.08-18.30.49:922][  0]LogEngine: Initializing Engine...
+[2026.12.08-18.30.50:101][  0]LogNetVersion: Set ProjectVersion to 1.0.0.0. Version Checksum will be recalculated on next use.
+[2026.12.08-18.30.50:101][  0]LogInit: Texture streaming: Enabled
+[2026.12.08-18.30.50:101][  0]LogAudio: Display: Initializing Audio Device Manager...
+[2026.12.08-18.30.50:101][  0]LogAudio: Display: Loading Default Audio Settings Objects...
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: No default SoundConcurrencyObject specified (or failed to load).
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: Audio Device Manager Initialized
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: Creating Audio Device:                 Id: 1, Scope: Shared, Realtime: True
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: bUseRenderScheduler set to true.
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: Audio Mixer Platform Settings:
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Sample Rate:						  48000
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size Requested: 1024
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Callback Buffer Frame Size To Use:	  1024
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Number of buffers to queue:			  1
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Max Channels (voices):				  32
+[2026.12.08-18.30.50:106][  0]LogAudioMixer: Display: 	Number of Async Source Workers:		  4
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: AudioDevice MaxSources: 32
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: Audio Spatialization Plugin: None (built-in).
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: Audio Reverb Plugin: None (built-in).
+[2026.12.08-18.30.50:106][  0]LogAudio: Display: Audio Occlusion Plugin: None (built-in).
+[2026.12.08-18.30.50:132][  0]LogAudioEnumeration: Display: Refreshing FWindowsMMDeviceCache
+[2026.12.08-18.30.50:133][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Console', Device='Speakers (Realtek(R) Audio)'
+[2026.12.08-18.30.50:134][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Console', Device='Microphone Array (Intel® Smart Sound Technology for Digital Microphones)'
+[2026.12.08-18.30.50:137][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Multimedia', Device='Speakers (Realtek(R) Audio)'
+[2026.12.08-18.30.50:143][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Multimedia', Device='Microphone Array (Intel® Smart Sound Technology for Digital Microphones)'
+[2026.12.08-18.30.50:146][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Render Role='Communications', Device='Speakers (Realtek(R) Audio)'
+[2026.12.08-18.30.50:148][  0]LogAudioEnumeration: Display: FWindowsMMDeviceCache: Default Capture Role='Communications', Device='Microphone Array (Intel® Smart Sound Technology for Digital Microphones)'
+[2026.12.08-18.30.50:268][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher started.
+[2026.12.08-18.30.50:268][  0]LogAudioMixer: Display: Initializing audio mixer using platform API: 'WASAPIMixer'
+[2026.12.08-18.30.50:268][  0]LogAudioMixerWasapi: Display: FWasapiServiceWatcher initial state: Audiosrv=RUNNING, AudioEndpointBuilder=RUNNING
+[2026.12.08-18.30.50:606][  0]LogAudioMixerWasapi: FAudioMixerWasapiRenderStream::InitializeHardware DefaultDevicePeriod: 480 requesting buffer size: 1920
+[2026.12.08-18.30.51:127][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware audio mixer requested num channels: 2, Wasapi render stream hardware supports num channels: 2
+[2026.12.08-18.30.51:127][  0]LogAudioMixerWasapi: Display: FAudioMixerWasapiRenderStream::InitializeHardware succeeded with sample rate: 48000, buffer period: 1024
+[2026.12.08-18.30.51:127][  0]LogAudioMixer: Display: FAudioMixerWasapi initialized: SampleRate=48000 NumChannels=2 NumDirectOutChannels=0 bIsAggregateDevice=0 StreamParams.Num()=1
+[2026.12.08-18.30.51:127][  0]LogAudioMixer: Display: Using Audio Hardware Device Speakers (Realtek(R) Audio)
+[2026.12.08-18.30.51:128][  0]LogAudioMixer: Display: Initializing Sound Submixes...
+[2026.12.08-18.30.51:130][  0]LogAudioMixer: Display: Creating Master Submix 'MasterSubmixDefault'
+[2026.12.08-18.30.51:130][  0]LogAudioMixer: Display: Creating Master Submix 'MasterReverbSubmixDefault'
+[2026.12.08-18.30.51:135][  0]LogAudioMixer: Display: Output buffers initialized: Frames=1024, Channels=2, Samples=2048, InstanceID=1
+[2026.12.08-18.30.51:135][  0]LogAudioMixer: Display: Starting AudioMixerPlatformInterface::RunInternal(), InstanceID=1
+[2026.12.08-18.30.51:144][  0]LogInit: FAudioDevice initialized with ID 1.
+[2026.12.08-18.30.51:144][  0]LogAudioMixer: Initializing Audio Bus Subsystem for audio device with ID 1
+[2026.12.08-18.30.51:146][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.08-18.30.51:160][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+[2026.12.08-18.30.51:173][  0]LogRampLab: Display: Scenario playback speed override: 36.0x
+[2026.12.08-18.30.51:176][  0]LogRampLab: Display: Scenario comparison generated from YAML engine runs:
+BASELINE
+Avg turnaround  30.0 min
+Delayed  1 / 3
+Fuel utilization  88.0%
+Baggage utilization  100.0%
+
+HIGH CAPACITY
+Avg turnaround  26.0 min
+Delayed  0 / 3
+Fuel utilization  62.9%
+Baggage utilization  71.4%
+[2026.12.08-18.30.51:198][  0]LogRampLab: Display: Presentation-only synthetic airport design loaded separately: scenario=C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/artifacts/goal53-demo-readiness-v89-camera-target/Windows/RampLabViewer/Binaries/Win64/Scenarios/ramplab_demo_airport.yaml gate_alignment_offset_m=(0.0,0.0); simulation authority and scenario graph unchanged
+[2026.12.08-18.30.51:199][  0]LogRampLab: AX101 requested runway access (arrival)
+[2026.12.08-18.30.51:199][  0]LogRampLab: AX101 entered the runway queue
+[2026.12.08-18.30.51:199][  0]LogRampLab: Display: Loaded internship_showcase with seed 42 from C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/scenarios/internship_showcase.yaml
+[2026.12.08-18.30.51:199][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Untitled'.
+[2026.12.08-18.30.51:199][  0]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.08-18.30.51:200][  0]LogInit: Display: Game Engine Initialized.
+[2026.12.08-18.30.51:200][  0]LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+[2026.12.08-18.30.51:200][  0]LogMutable: Creating Mutable Customizable Object System.
+[2026.12.08-18.30.51:205][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.08-18.30.51:206][  0]LogSlate: Could not load file for Slate resource: [../../../Engine/Plugins/Runtime/SunPosition/Resources/SunPosition.png] file: [../../../Engine/Plugins/Runtime/SunPosition/Resources/SunPosition.png]
+[2026.12.08-18.30.51:221][  0]LogInit: Display: Starting Game.
+[2026.12.08-18.30.51:221][  0]LogGlobalStatus: UEngine::Browse Started Browse: "/Engine/Maps/Entry?Name=Player"
+[2026.12.08-18.30.51:221][  0]LogNet: Browse: /Engine/Maps/Entry?Name=Player
+[2026.12.08-18.30.51:221][  0]LogLoad: LoadMap: /Engine/Maps/Entry?Name=Player
+[2026.12.08-18.30.51:221][  0]LogWorld: BeginTearingDown for /Temp/Untitled_0
+[2026.12.08-18.30.51:222][  0]LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+[2026.12.08-18.30.51:222][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.08-18.30.51:231][  0]LogAudio: Display: Audio Device unregistered from world 'Untitled'.
+[2026.12.08-18.30.51:232][  0]LogUObjectHash: Compacting FUObjectHashTables data took   0.81ms
+[2026.12.08-18.30.51:238][  0]LogAudio: Display: Audio Device (ID: 1) registered with world 'Entry'.
+[2026.12.08-18.30.51:238][  0]LogChaosDD: Creating Chaos Debug Draw Scene for world Entry
+[2026.12.08-18.30.51:240][  0]LogLoad: Game class is 'RampLabDemoGameMode'
+[2026.12.08-18.30.51:241][  0]LogWorld: Bringing World /Engine/Maps/Entry.Entry up for play (max tick rate 0) at 2026.12.08-12.30.51
+[2026.12.08-18.30.51:241][  0]LogWorld: Bringing up level for play took: 0.000348
+[2026.12.08-18.30.51:242][  0]LogEnhancedInput: Enhanced Input local player subsystem has initialized the user settings!
+[2026.12.08-18.30.51:244][  0]LogRampLab: Display: Camera preset applied: name='Airport Overview' focus=V(X=-18000.00, Y=-25000.00, Z=130.00) distance_cm=72000.0 yaw=-28.0 pitch=-24.0
+[2026.12.08-18.30.51:244][  0]LogRampLab: Display: GOAL53_APRON_PBR_PARAMETERS albedo=0.42 albedo_repeat_m=102.4 normal=0.12 roughness=0.12 micro_repeat_m=8.333 macro=1.10 geometry_unchanged=true
+[2026.12.08-18.30.51:246][  0]LogRampLab: Display: GOAL53_APRON_LIGHT_MASTS count=4 apron_bounds_m=(-500.0,180.0)-(500.0,320.0) west_edge_shifts_m=100,140 collision=false
+[2026.12.08-18.30.51:249][  0]LogRampLab: Display: GOAL53_CC0_CAMPUS_TREE_GROVES grove_count=8 target_instances=1152 bounds_m=(-700.0,-15.0)-(700.0,555.0) collision=false simulator_entity=false
+[2026.12.08-18.30.51:259][  0]LogRampLab: Display: Synthetic stand equipment dressing: parked_baggage_trains=5 parked_belt_loaders=2 static=true collision=false; no simulator entities added
+[2026.12.08-18.30.51:261][  0]LogRampLab: Display: Goal 53 static asset adapter: name=DemoGPL2ParkedGoldhofertPushback location=X=-57400.000 Y=-41200.000 Z=33.760 rotation=P=-0.000000 Y=90.000000 R=90.000000 bounds=X=178.350 Y=454.605 Z=114.685
+[2026.12.08-18.30.51:262][  0]LogRampLab: Display: Goal 53 static asset adapter: name=DemoGPL2ParkedCateringTruck location=X=-62900.000 Y=-44600.000 Z=30.000 rotation=P=0.000000 Y=0.000000 R=0.000000 bounds=X=168.463 Y=499.100 Z=240.758
+[2026.12.08-18.30.51:262][  0]LogRampLab: Display: Goal 53 static asset adapter: name=DemoGPL2ParkedBaggageCartTrain location=X=-60000.000 Y=-44400.000 Z=30.000 rotation=P=0.000000 Y=0.000000 R=0.000000 bounds=X=1352.221 Y=102.128 Z=88.386
+[2026.12.08-18.30.51:262][  0]LogRampLab: Display: Synthetic GSE depot CC0 fence: static_panels=150 service_road_openings=2 panel_width_m=1.91 forced_lod=2 collision=false
+[2026.12.08-18.30.51:262][  0]LogRampLab: Display: Synthetic GSE staging dressing: project_baggage_train_count=6 gpu_count=2 gpl2_goldhofert_tug=present gpl2_catering_truck=present gpl2_baggage_cart_train=present area=GSE_DEPOT open_air_depot=true static=true collision=false
+[2026.12.08-18.30.51:263][  0]LogRampLab: Display: Goal 53 FBO material bindings: cladding=true amber_fallback_replaced=true slots=14
+[2026.12.08-18.30.51:263][  0]LogRampLab: Display: Synthetic campus visual-only hangar: asset=SM_RampLabMaintenanceHangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false
+[2026.12.08-18.30.51:263][  0]LogRampLab: Display: Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false
+[2026.12.08-18.30.51:263][  0]LogRampLab: Display: Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false
+[2026.12.08-18.30.51:264][  0]LogRampLab: Display: Synthetic campus visual-only maintenance display: pad=90x70m center_local_x_m=300 center_local_y_m=590 aircraft=SM_CC0RegionalJetAirliner,SM_CC0MidsizeBusinessJet,SM_CC0RegionalTurbopropAirliner yaw_deg=0 collision=false simulator_entities=false airport_design_surface=false
+[2026.12.08-18.30.51:265][  0]LogRampLab: Display: Demo Airport environment built from simulator design: regions=4 stands=5 support=4 runway=1 terrain_mesh=SM_DemoAirportTerrain fence_instances=158 tree_mesh=SM_PolyHavenTreeSmall02Impostor tree_instance_component=HISM tree_instances=2010 fuel_storage_tanks=0 parking_stalls=106 parking_cars=61 runway_edge_lights=92 taxiway_edge_lights=134 segment_batches=5 segment_instances=515 box_batches=12 box_instances=52; local meters at 100 cm/m; static dressing has no collision
+[2026.12.08-18.30.51:266][  0]LogRampLab: Display: Synthetic Demo Airport sky capture: realtime=false captured_once=true
+[2026.12.08-18.30.51:266][  0]LogRampLab: Display: Synthetic Demo Airport render scale set: screen_percentage=100 output_resolution_preserved=true
+[2026.12.08-18.30.51:267][  0]LogRampLab: Display: Synthetic Demo Airport distance haze enabled: density=0.001 start=600m max_opacity=0.18
+[2026.12.08-18.30.51:311][  0]LogRampLab: Display: Presentation-only synthetic airport design loaded separately: scenario=C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/artifacts/goal53-demo-readiness-v89-camera-target/Windows/RampLabViewer/Binaries/Win64/Scenarios/ramplab_demo_airport.yaml gate_alignment_offset_m=(0.0,0.0); simulation authority and scenario graph unchanged
+[2026.12.08-18.30.51:312][  0]LogRampLab: AX101 requested runway access (arrival)
+[2026.12.08-18.30.51:312][  0]LogRampLab: AX101 entered the runway queue
+[2026.12.08-18.30.51:312][  0]LogRampLab: Display: Loaded internship_showcase with seed 42 from C:/Users/Ferna/.codex/worktrees/goal53-asset-first-production-visuals/RampLab/scenarios/internship_showcase.yaml
+[2026.12.08-18.30.51:312][  0]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2026.12.08-18.30.51:312][  0]LogViewport: Display: Viewport HideCursorDuringCapture Changed, False -> True
+[2026.12.08-18.30.51:312][  0]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently_IncludingInitialMouseDown -> CaptureDuringMouseDown
+[2026.12.08-18.30.51:312][  0]LogLoad: Took 0.090900 seconds to LoadMap(/Engine/Maps/Entry)
+[2026.12.08-18.30.51:312][  0]LogGlobalStatus: UEngine::LoadMap Load map complete /Engine/Maps/Entry
+[2026.12.08-18.30.51:360][  0]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
+[2026.12.08-18.30.51:360][  0]LogSlate: Display: Took 0.000659 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
+[2026.12.08-18.30.51:360][  0]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
+[2026.12.08-18.30.51:360][  0]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.12.08-18.30.51:360][  0]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.12.08-18.30.51:360][  0]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=24576, DirTreeIndexSize=159420, TotalSize=184044
+[2026.12.08-18.30.51:360][  0]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.12.08-18.30.51:360][  0]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.12.08-18.30.51:360][  0]LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
+[2026.12.08-18.30.51:362][  0]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.12.08-18.30.51:362][  0]LogLoad: (Engine Initialization) Total time: 6.37 seconds
+[2026.12.08-18.30.51:377][  0]LogContentStreaming: Texture pool size now 1000 MB
+[2026.12.08-18.30.51:377][  0]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.12.08-18.30.51:382][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.08-18.30.51:382][  0]LogSlate: Display: Flushing composite font cache on Game thread. Clearing 1 entries in composite font map and 1 entries in font face map.
+[2026.12.08-18.30.51:394][  0]LogRenderer: Pixel format for LUT is PF_A2B10G10R10
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 2103596676 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 25575723 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 3365803695 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 426338359 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 2390005030 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 1562664903 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 2432701056 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 2577428162 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:419][  0]LogRHI: Display: Encountered a new graphics PSO: 84256573 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 313080598 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 4052868247 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 3551318538 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 3822403465 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new compute PSO: 2492016147 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 794296999 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 3946204628 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:422][  0]LogRHI: Display: Encountered a new graphics PSO: 2908093419 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 2892634799 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 2392108409 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 281625407 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 3648768273 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 2958147769 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 2689199172 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:423][  0]LogRHI: Display: Encountered a new graphics PSO: 2005300987 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 351061559 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 1196237148 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 983238819 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 2038517355 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 2753159397 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 2324011700 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 2201795546 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:427][  0]LogRHI: Display: Encountered a new graphics PSO: 1524097180 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 3906654646 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 3652285375 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 2704955586 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 3645264678 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 1379045313 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:443][  0]LogRHI: Display: Encountered a new graphics PSO: 780276339 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:480][  0]LogRHI: Display: Encountered a new graphics PSO: 1630668229 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:480][  0]LogRHI: Display: Encountered a new graphics PSO: 1434522797 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:480][  0]LogRHI: Display: Encountered a new graphics PSO: 2882025022 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:480][  0]LogRHI: Display: Encountered a new graphics PSO: 1347023586 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:480][  0]LogRHI: Display: Encountered a new graphics PSO: 1544391951 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:499][  0]LogRHI: Display: Encountered a new graphics PSO: 708113381 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:521][  0]LogRHI: Display: Encountered a new graphics PSO: 661658065 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:521][  0]LogRHI: Display: Encountered a new graphics PSO: 2857137693 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:524][  0]LogRHI: Display: Encountered a new graphics PSO: 1362000784 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:524][  0]LogRHI: Display: Encountered a new graphics PSO: 969852176 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:524][  0]LogRHI: Display: Encountered a new graphics PSO: 3466303638 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:524][  0]LogRHI: Display: Encountered a new graphics PSO: 3727943409 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:527][  0]LogRHI: Display: Encountered a new graphics PSO: 4104773443 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:530][  0]LogRHI: Display: Encountered a new graphics PSO: 2394624346 (PSOPrecacheState: Missed)
+[2026.12.08-18.30.51:533][  0]LogSlate: Slate font cache was flushed
+[2026.12.08-18.30.51:533][  0]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.08-18.30.51:535][  0]LogTrace: Display: Control listening on port 1985
+[2026.12.08-18.30.51:537][  1]LogRampLab: Display: Camera preset applied: name='Overview' focus=V(X=-18000.00, Y=-25000.00, Z=130.00) distance_cm=72000.0 yaw=-28.0 pitch=-24.0
+[2026.12.08-18.30.51:538][  1]LogRampLab: Display: Synthetic aircraft presentation: id=1 flight=AX101 mesh=AMVLabA320 livery=slate model_variant=0; snapshot remains authoritative and no simulator type is inferred
+[2026.12.08-18.30.51:538][  1]LogRampLab: Display: Synthetic aircraft livery: id=2 shell=copper accent=copper; stable-entity presentation only, simulator type and authority unchanged
+[2026.12.08-18.30.51:538][  1]LogRampLab: Display: Synthetic aircraft presentation: id=2 flight=AR401 mesh=SM_CC0NarrowBodyAirliner model_variant=1; snapshot remains authoritative and no simulator type is inferred
+[2026.12.08-18.30.51:539][  1]LogRampLab: Display: Synthetic aircraft livery: id=3 shell=forest accent=forest; stable-entity presentation only, simulator type and authority unchanged
+[2026.12.08-18.30.51:539][  1]LogRampLab: Display: Synthetic aircraft presentation: id=3 flight=AR502 mesh=SM_CC0TwinTurbopropCommuter model_variant=2; snapshot remains authoritative and no simulator type is inferred
+[2026.12.08-18.30.51:539][  1]LogRampLab: Display: Simulator-driven baggage vehicle id=2 uses project-owned GSE mesh=/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1; transforms remain snapshot-driven
+[2026.12.08-18.30.51:540][  1]LogRampLab: Display: Simulator-driven baggage vehicle id=3 uses project-owned GSE mesh=/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1.SM_RampLabBaggageTractor_Variant1; transforms remain snapshot-driven
+[2026.12.08-18.30.51:541][  1]LogTemp: Display: RampLab topology built: 0 roads, 5 gates, 3 aircraft, 3 vehicles
+[2026.12.08-18.30.51:541][  1]LogRampLab: Display: Camera preset applied: name='CEO Establishing' focus=V(X=-37000.00, Y=-28500.00, Z=195.00) distance_cm=18000.0 yaw=-36.0 pitch=-13.0
+[2026.12.08-18.30.51:541][  1]LogRampLab: Display: Internship demo camera stage=0 preset=CEO Establishing simulation_seconds=0
+[2026.12.08-18.30.51:542][  1]LogRampLab: AX101 landed
+[2026.12.08-18.30.51:542][  1]LogRampLab: AX101 received runway clearance
+[2026.12.08-18.30.51:542][  1]LogRampLab: AX101 received runway clearance
+[2026.12.08-18.30.51:542][  1]LogRampLab: AX101 entered the runway
+[2026.12.08-18.30.51:544][  1]LogSlate: Display: Synchronously lazy loading font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' with subface index 0 in Game thread.
+[2026.12.08-18.30.51:545][  1]LogSlate: Display: Took 0.000521 seconds to synchronously load lazily loaded font '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' (155K) on Game thread.
+[2026.12.08-18.30.51:545][  1]LogSlate: Display: Freetype font face in memory successfully created with synchronously loaded raw font file '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface 0 in Game thread.
+[2026.12.08-18.30.51:545][  1]LogSlate: Display: Font face '../../../Engine/Content/Slate/Fonts/Roboto-Regular.ttf' subface index 0 successfully added to font face map in Game thread.
+[2026.12.08-18.30.52:372][ 75]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=35.00 heading_delta_degrees=11.46
+[2026.12.08-18.30.52:372][ 75]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=35.00 heading_delta_degrees=11.46
+[2026.12.08-18.30.53:374][165]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=71.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.53:374][165]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=71.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.53:879][212]LogRampLab: Display: Goal 52 screenshot state: simulation_seconds=90 aircraft=[AX101:1@G1,AR401:0@G4,AR502:0@G5] vehicles=[1:0,2:0,3:0]
+[2026.12.08-18.30.53:879][212]LogRampLab: Display: Requested Goal 52 reference screenshot: C:\Users\Ferna\.codex\worktrees\goal53-asset-first-production-visuals\RampLab\evidence\goal53\internship-demo-readiness-20261208\internship-showcase-v90-d3d12.camera.png
+[2026.12.08-18.30.54:378][233]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=108.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.54:378][233]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=108.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.55:382][334]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=144.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.55:382][334]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=144.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.55:823][378]LogRampLab: Display: Camera preset applied: name='Landside' focus=V(Y=-57900.00, Z=150.00) distance_cm=46000.0 yaw=58.0 pitch=-22.0
+[2026.12.08-18.30.55:823][378]LogRampLab: Display: Internship demo camera stage=1 preset=Landside simulation_seconds=160
+[2026.12.08-18.30.56:371][432]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=86.2 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.30.56:391][434]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=180.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.56:391][434]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=180.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.57:397][525]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=216.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.57:397][525]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=216.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.57:486][533]LogRampLab: AR401 requested runway access (arrival)
+[2026.12.08-18.30.57:486][533]LogRampLab: AR401 entered the runway queue
+[2026.12.08-18.30.58:404][617]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=253.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.58:404][617]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=253.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.58:895][662]LogRampLab: AX101 released the runway
+[2026.12.08-18.30.58:895][662]LogRampLab: AX101 exited the runway
+[2026.12.08-18.30.58:895][662]LogRampLab: AX101 assigned Gate A1
+[2026.12.08-18.30.58:896][662]LogRampLab: aircraft-1 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.30.58:896][662]LogRampLab: AX101 began taxi-in
+[2026.12.08-18.30.58:896][662]LogRampLab: AX101 assigned a taxi route
+[2026.12.08-18.30.58:896][662]LogRampLab: AX101 acquired surface edge 16
+[2026.12.08-18.30.58:896][662]LogRampLab: AR401 landed
+[2026.12.08-18.30.58:896][662]LogRampLab: AR401 received runway clearance
+[2026.12.08-18.30.58:896][662]LogRampLab: AR401 received runway clearance
+[2026.12.08-18.30.58:896][662]LogRampLab: AR401 entered the runway
+[2026.12.08-18.30.59:412][710]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=289.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.59:413][710]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=289.00 heading_delta_degrees=11.62
+[2026.12.08-18.30.59:587][726]LogRampLab: AX101 released surface edge 16
+[2026.12.08-18.30.59:587][726]LogRampLab: AX101 acquired surface edge 3
+[2026.12.08-18.31.00:415][803]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=325.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.00:415][803]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=325.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.00:642][824]LogRampLab: AX101 released surface edge 3
+[2026.12.08-18.31.00:642][824]LogRampLab: AX101 acquired surface edge 11
+[2026.12.08-18.31.01:425][896]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=361.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.01:425][896]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=361.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 released surface edge 11
+[2026.12.08-18.31.01:839][934]LogRampLab: aircraft-1 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 arrived at its assigned gate
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 arrived at Gate A1
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 state Arriving -> WaitingForServices
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 turnaround started
+[2026.12.08-18.31.01:839][934]LogRampLab: turnaround TO-AX101 created for AX101
+[2026.12.08-18.31.01:839][934]LogRampLab: turnaround TO-AX101 critical path updated
+[2026.12.08-18.31.01:839][934]LogRampLab: turnaround TO-AX101 task 1 ready (Deboarding)
+[2026.12.08-18.31.01:839][934]LogRampLab: turnaround TO-AX101 task 1 started (Deboarding)
+[2026.12.08-18.31.01:839][934]LogRampLab: turnaround TO-AX101 task 2 ready (Fueling)
+[2026.12.08-18.31.01:839][934]LogRampLab: AX101 waiting for fuel resource
+[2026.12.08-18.31.02:394][984]LogRampLab: turnaround TO-AX101 task 1 completed (Deboarding)
+[2026.12.08-18.31.02:394][984]LogRampLab: turnaround TO-AX101 task 4 ready (CabinCleaning)
+[2026.12.08-18.31.02:394][984]LogRampLab: turnaround TO-AX101 task 4 started (CabinCleaning)
+[2026.12.08-18.31.02:427][987]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=397.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.02:427][987]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=397.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.02:492][993]LogRampLab: Display: Camera preset applied: name='Gate A1' focus=V(X=-41000.00, Y=-27500.00, Z=200.00) distance_cm=19000.0 yaw=-30.0 pitch=-34.0
+[2026.12.08-18.31.02:492][993]LogRampLab: Display: Internship demo camera stage=2 preset=Gate A1 simulation_seconds=400
+[2026.12.08-18.31.02:817][ 21]LogRampLab: turnaround TO-AX101 task 4 completed (CabinCleaning)
+[2026.12.08-18.31.03:426][ 72]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=433.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.03:426][ 72]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=433.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.04:346][158]LogRHI: Display: Encountered a new graphics PSO: 967165427 (PSOPrecacheState: Missed)
+[2026.12.08-18.31.04:430][168]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=470.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.04:430][168]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=470.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.05:433][274]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=506.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.05:434][274]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=506.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.06:363][375]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=91.7 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.06:392][378]LogRampLab: AR401 released the runway
+[2026.12.08-18.31.06:392][378]LogRampLab: AR401 exited the runway
+[2026.12.08-18.31.06:392][378]LogRampLab: AR401 assigned Gate A4
+[2026.12.08-18.31.06:393][378]LogRampLab: aircraft-2 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.31.06:393][378]LogRampLab: AR401 began taxi-in
+[2026.12.08-18.31.06:393][378]LogRampLab: AR401 assigned a taxi route
+[2026.12.08-18.31.06:393][378]LogRampLab: AR401 acquired surface edge 16
+[2026.12.08-18.31.06:436][383]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=542.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.06:436][383]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=542.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.06:649][406]LogRampLab: Display: Camera preset applied: name='Demo Taxi Follow' focus=V(X=20000.00, Y=-10000.00, Z=330.00) distance_cm=9500.0 yaw=-164.0 pitch=-8.0
+[2026.12.08-18.31.06:650][406]LogRampLab: Display: Internship demo camera stage=3 preset=Demo Taxi Follow simulation_seconds=550
+[2026.12.08-18.31.07:088][452]LogRampLab: AR401 released surface edge 16
+[2026.12.08-18.31.07:088][452]LogRampLab: AR401 acquired surface edge 4
+[2026.12.08-18.31.07:442][488]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=578.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.07:442][488]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=578.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.07:456][489]LogRampLab: AR401 released surface edge 4
+[2026.12.08-18.31.07:456][489]LogRampLab: AR401 acquired surface edge 5
+[2026.12.08-18.31.08:037][546]LogRampLab: AR502 requested runway access (arrival)
+[2026.12.08-18.31.08:037][546]LogRampLab: AR502 entered the runway queue
+[2026.12.08-18.31.08:038][546]LogRampLab: AR502 landed
+[2026.12.08-18.31.08:039][546]LogRampLab: AR502 received runway clearance
+[2026.12.08-18.31.08:039][546]LogRampLab: AR502 received runway clearance
+[2026.12.08-18.31.08:039][546]LogRampLab: AR502 entered the runway
+[2026.12.08-18.31.08:445][586]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=614.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.08:445][586]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=614.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.08:840][623]LogRampLab: AR401 released surface edge 5
+[2026.12.08-18.31.08:840][623]LogRampLab: AR401 acquired surface edge 6
+[2026.12.08-18.31.09:452][684]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=650.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.09:452][684]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=650.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.10:231][761]LogRampLab: AR401 released surface edge 6
+[2026.12.08-18.31.10:231][761]LogRampLab: AR401 acquired surface edge 14
+[2026.12.08-18.31.10:461][783]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=687.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.10:461][783]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=687.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.11:425][873]LogRampLab: AR401 released surface edge 14
+[2026.12.08-18.31.11:425][873]LogRampLab: aircraft-2 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.31.11:425][873]LogRampLab: AR401 arrived at its assigned gate
+[2026.12.08-18.31.11:426][873]LogRampLab: AR401 arrived at Gate A4
+[2026.12.08-18.31.11:426][873]LogRampLab: AR401 state Arriving -> WaitingForServices
+[2026.12.08-18.31.11:426][873]LogRampLab: AR401 turnaround started
+[2026.12.08-18.31.11:426][873]LogRampLab: turnaround TO-AR401 created for AR401
+[2026.12.08-18.31.11:426][873]LogRampLab: turnaround TO-AR401 critical path updated
+[2026.12.08-18.31.11:426][873]LogRampLab: turnaround TO-AR401 task 7 ready (Deboarding)
+[2026.12.08-18.31.11:426][873]LogRampLab: turnaround TO-AR401 task 7 started (Deboarding)
+[2026.12.08-18.31.11:426][873]LogRampLab: turnaround TO-AR401 task 8 ready (Fueling)
+[2026.12.08-18.31.11:426][873]LogRampLab: AR401 waiting for fuel resource
+[2026.12.08-18.31.11:466][877]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=723.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.11:466][877]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=723.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.11:984][925]LogRampLab: turnaround TO-AR401 task 7 completed (Deboarding)
+[2026.12.08-18.31.11:984][925]LogRampLab: turnaround TO-AR401 task 10 ready (CabinCleaning)
+[2026.12.08-18.31.11:984][925]LogRampLab: turnaround TO-AR401 task 10 started (CabinCleaning)
+[2026.12.08-18.31.12:348][958]LogRampLab: turnaround TO-AX101 task 2 dispatched to FuelTruck-1
+[2026.12.08-18.31.12:392][962]LogRampLab: turnaround TO-AR401 task 10 completed (CabinCleaning)
+[2026.12.08-18.31.12:469][969]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=759.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.12:469][969]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=759.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.13:470][ 52]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=795.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.13:470][ 52]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=795.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.13:728][ 72]LogRampLab: turnaround TO-AX101 task 2 started (Fueling)
+[2026.12.08-18.31.13:741][ 73]LogRampLab: Display: Goal 52 fuel hose visual active: vehicle_id=1 aircraft=AX101
+[2026.12.08-18.31.14:473][128]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=831.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.14:473][128]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=831.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.14:568][135]LogRampLab: turnaround TO-AX101 task 2 completed (Fueling)
+[2026.12.08-18.31.14:568][135]LogRampLab: turnaround TO-AX101 task 3 ready (BaggageUnload)
+[2026.12.08-18.31.14:568][135]LogRampLab: AX101 waiting for baggage resource
+[2026.12.08-18.31.15:485][204]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=867.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.15:486][204]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=867.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 released the runway
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 exited the runway
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 assigned Gate A5
+[2026.12.08-18.31.15:538][208]LogRampLab: aircraft-3 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 began taxi-in
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 assigned a taxi route
+[2026.12.08-18.31.15:538][208]LogRampLab: AR502 acquired surface edge 17
+[2026.12.08-18.31.16:226][262]LogRampLab: AR502 released surface edge 17
+[2026.12.08-18.31.16:226][262]LogRampLab: AR502 acquired surface edge 8
+[2026.12.08-18.31.16:370][274]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=90.9 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.16:492][284]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=904.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.16:493][284]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=904.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.17:291][349]LogRampLab: AR502 released surface edge 8
+[2026.12.08-18.31.17:292][349]LogRampLab: AR502 acquired surface edge 15
+[2026.12.08-18.31.17:494][366]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=940.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.17:494][366]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=940.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 released surface edge 15
+[2026.12.08-18.31.18:488][446]LogRampLab: aircraft-3 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 arrived at its assigned gate
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 arrived at Gate A5
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 state Arriving -> WaitingForServices
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 turnaround started
+[2026.12.08-18.31.18:488][446]LogRampLab: turnaround TO-AR502 created for AR502
+[2026.12.08-18.31.18:488][446]LogRampLab: turnaround TO-AR502 critical path updated
+[2026.12.08-18.31.18:488][446]LogRampLab: turnaround TO-AR502 task 13 ready (Deboarding)
+[2026.12.08-18.31.18:488][446]LogRampLab: turnaround TO-AR502 task 13 started (Deboarding)
+[2026.12.08-18.31.18:488][446]LogRampLab: turnaround TO-AR502 task 14 ready (Fueling)
+[2026.12.08-18.31.18:488][446]LogRampLab: AR502 waiting for fuel resource
+[2026.12.08-18.31.18:500][447]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=976.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.18:500][447]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=976.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.18:500][447]LogRampLab: Display: Camera preset applied: name='Demo Stand Follow' focus=V(X=-41000.00, Y=-27500.00, Z=310.00) distance_cm=13000.0 yaw=-35.0 pitch=-18.0
+[2026.12.08-18.31.18:500][447]LogRampLab: Display: Internship demo camera stage=4 preset=Demo Stand Follow simulation_seconds=976
+[2026.12.08-18.31.19:036][492]LogRampLab: turnaround TO-AR502 task 13 completed (Deboarding)
+[2026.12.08-18.31.19:036][492]LogRampLab: turnaround TO-AX101 critical path updated
+[2026.12.08-18.31.19:036][492]LogRampLab: turnaround TO-AR502 task 16 ready (CabinCleaning)
+[2026.12.08-18.31.19:036][492]LogRampLab: turnaround TO-AR502 task 16 started (CabinCleaning)
+[2026.12.08-18.31.19:456][531]LogRampLab: turnaround TO-AR502 task 16 completed (CabinCleaning)
+[2026.12.08-18.31.19:507][536]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1012.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.19:507][536]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1012.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.20:519][621]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1049.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.20:519][621]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1049.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.21:524][693]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1085.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.21:524][693]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1085.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.21:934][722]LogRampLab: turnaround TO-AR401 task 8 dispatched to FuelTruck-1
+[2026.12.08-18.31.22:532][765]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1121.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.22:532][765]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1121.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.23:534][835]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1157.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.23:534][835]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1157.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.24:538][907]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1193.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.24:538][907]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1193.00 heading_delta_degrees=11.62
+[2026.12.08-18.31.25:019][941]LogRampLab: turnaround TO-AR401 task 8 started (Fueling)
+[2026.12.08-18.31.25:060][944]LogRampLab: turnaround TO-AX101 task 3 dispatched to BaggageCart-1
+[2026.12.08-18.31.25:265][959]LogRampLab: turnaround TO-AX101 vehicle BaggageCart-1 unavailable
+[2026.12.08-18.31.25:266][959]LogRampLab: turnaround TO-AX101 task 3 dispatched to BaggageCart-Backup
+[2026.12.08-18.31.25:266][959]LogRampLab: turnaround TO-AX101 task 3 reassigned to BaggageCart-Backup
+[2026.12.08-18.31.25:387][968]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1224.00 observed_articulation_degrees=50.01 reason=implausible_drawbar_fold
+[2026.12.08-18.31.25:542][979]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=2 cart_index=0 sim_seconds=1229.00 heading_delta_degrees=3.30
+[2026.12.08-18.31.25:542][979]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1229.00 heading_delta_degrees=22.95
+[2026.12.08-18.31.25:844][  1]LogRampLab: turnaround TO-AR401 task 8 completed (Fueling)
+[2026.12.08-18.31.25:845][  1]LogRampLab: turnaround TO-AR401 task 9 ready (BaggageUnload)
+[2026.12.08-18.31.25:845][  1]LogRampLab: AR401 waiting for baggage resource
+[2026.12.08-18.31.26:375][ 40]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=86.8 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.27:503][122]LogRampLab: Display: Camera preset applied: name='Demo Baggage Follow' focus=V(Y=-43000.00, Z=210.00) distance_cm=4200.0 yaw=90.0 pitch=-8.0
+[2026.12.08-18.31.27:503][122]LogRampLab: Display: Internship demo camera stage=6 preset=Demo Baggage Follow simulation_seconds=1300
+[2026.12.08-18.31.27:518][123]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=20.03, Y=-43006.36, Z=68.76) focus=V(X=20.03, Y=-43006.36, Z=328.76) distance_cm=4200.0 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.28:421][191]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=2 sim_seconds=1333.00 heading_delta_degrees=2.69
+[2026.12.08-18.31.28:529][200]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-35945.60, Y=-42260.68, Z=68.76) focus=V(X=-38319.61, Y=-35610.99, Z=619.87) distance_cm=11467.6 yaw=199.7 pitch=-14.0
+[2026.12.08-18.31.28:956][235]LogRampLab: turnaround TO-AX101 task 3 started (BaggageUnload)
+[2026.12.08-18.31.28:982][237]LogRampLab: turnaround TO-AR502 task 14 dispatched to FuelTruck-1
+[2026.12.08-18.31.29:020][240]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1355.00 observed_articulation_degrees=50.67 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:047][242]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1356.00 observed_articulation_degrees=64.89 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:073][244]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1357.00 observed_articulation_degrees=76.72 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:099][246]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1357.00 observed_articulation_degrees=86.82 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:126][248]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1358.00 observed_articulation_degrees=96.10 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:164][251]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1360.00 observed_articulation_degrees=107.71 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:202][254]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1361.00 observed_articulation_degrees=116.72 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:255][258]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1363.00 observed_articulation_degrees=126.56 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:327][264]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1366.00 observed_articulation_degrees=136.67 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:427][272]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1369.00 observed_articulation_degrees=145.63 reason=implausible_drawbar_fold
+[2026.12.08-18.31.29:466][275]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1371.00 heading_delta_degrees=2.43
+[2026.12.08-18.31.29:510][278]LogRampLab: turnaround TO-AX101 task 3 completed (BaggageUnload)
+[2026.12.08-18.31.29:510][278]LogRampLab: turnaround TO-AX101 task 5 ready (BaggageLoad)
+[2026.12.08-18.31.29:510][278]LogRampLab: AX101 waiting for BaggageLoad resource
+[2026.12.08-18.31.29:510][278]LogRampLab: turnaround TO-AR401 critical path updated
+[2026.12.08-18.31.29:532][280]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-40684.97, Y=-26167.09, Z=68.76) focus=V(X=-41003.05, Y=-26536.67, Z=628.88) distance_cm=8024.2 yaw=319.4 pitch=-14.0
+[2026.12.08-18.31.29:547][281]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1374.00 observed_articulation_degrees=119.40 reason=implausible_drawbar_fold
+[2026.12.08-18.31.30:258][336]LogRampLab: turnaround TO-AX101 task 5 duration changed to 480 sec
+[2026.12.08-18.31.30:258][336]LogRampLab: turnaround TO-AX101 critical path updated
+[2026.12.08-18.31.30:477][353]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1407.00 heading_delta_degrees=3.14
+[2026.12.08-18.31.30:543][358]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-31209.84, Y=-42489.10, Z=68.76) focus=V(X=-36304.92, Y=-34744.55, Z=688.43) distance_cm=11285.8 yaw=213.3 pitch=-14.0
+[2026.12.08-18.31.31:550][442]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=4206.99, Y=-42998.35, Z=68.76) focus=V(X=4197.00, Y=-42998.34, Z=307.06) distance_cm=4560.4 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.32:559][516]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=40597.18, Y=-43000.80, Z=68.76) focus=V(X=40596.88, Y=-43000.80, Z=324.54) distance_cm=4200.2 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.32:619][520]LogRampLab: turnaround TO-AR502 task 14 started (Fueling)
+[2026.12.08-18.31.32:907][540]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1494.00 heading_delta_degrees=2.24
+[2026.12.08-18.31.33:452][577]LogRampLab: turnaround TO-AR502 task 14 completed (Fueling)
+[2026.12.08-18.31.33:452][577]LogRampLab: turnaround TO-AR502 task 15 ready (BaggageUnload)
+[2026.12.08-18.31.33:452][577]LogRampLab: AR502 waiting for baggage resource
+[2026.12.08-18.31.33:562][585]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=59780.74, Y=-51324.49, Z=68.76) focus=V(X=59780.74, Y=-51324.49, Z=328.76) distance_cm=4200.0 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.33:911][610]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1531.00 heading_delta_degrees=21.72
+[2026.12.08-18.31.34:564][658]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=59995.30, Y=-51997.19, Z=68.76) focus=V(X=59995.30, Y=-51997.19, Z=321.07) distance_cm=4200.0 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.34:922][684]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1567.00 heading_delta_degrees=22.27
+[2026.12.08-18.31.35:572][732]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=59996.48, Y=-52000.91, Z=68.76) focus=V(X=59996.48, Y=-52000.91, Z=328.76) distance_cm=4200.0 yaw=180.0 pitch=-12.0
+[2026.12.08-18.31.35:823][751]LogRampLab: Display: Camera preset applied: name='Demo Service Follow' focus=V(Y=-43000.00, Z=250.00) distance_cm=4800.0 yaw=325.0 pitch=-18.0
+[2026.12.08-18.31.35:823][751]LogRampLab: Display: Internship demo camera stage=7 preset=Demo Service Follow simulation_seconds=1600
+[2026.12.08-18.31.35:930][759]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1603.00 heading_delta_degrees=22.27
+[2026.12.08-18.31.36:338][790]LogRampLab: turnaround TO-AR401 task 9 dispatched to BaggageCart-Backup
+[2026.12.08-18.31.36:374][793]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=84.3 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.36:427][797]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1621.00 observed_articulation_degrees=56.04 reason=implausible_drawbar_fold
+[2026.12.08-18.31.36:517][804]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1625.00 observed_articulation_degrees=62.82 reason=implausible_drawbar_fold
+[2026.12.08-18.31.36:558][807]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1626.00 observed_articulation_degrees=63.64 reason=implausible_drawbar_fold
+[2026.12.08-18.31.36:573][808]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AR401 vehicle_world=V(X=59730.10, Y=-51179.55, Z=68.76) focus=V(X=59730.11, Y=-51179.61, Z=325.19) distance_cm=6493.1 yaw=239.5 pitch=-11.0
+[2026.12.08-18.31.36:585][809]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1627.00 observed_articulation_degrees=60.10 reason=implausible_drawbar_fold
+[2026.12.08-18.31.36:611][811]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1628.00 observed_articulation_degrees=51.76 reason=implausible_drawbar_fold
+[2026.12.08-18.31.36:933][837]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1640.00 heading_delta_degrees=4.56
+[2026.12.08-18.31.37:579][888]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AR401 vehicle_world=V(X=36920.81, Y=-43028.31, Z=68.76) focus=V(X=28201.26, Y=-35399.33, Z=591.35) distance_cm=14979.8 yaw=228.8 pitch=-14.0
+[2026.12.08-18.31.37:937][914]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1676.00 heading_delta_degrees=3.47
+[2026.12.08-18.31.38:398][946]LogRampLab: turnaround TO-AR401 task 9 started (BaggageUnload)
+[2026.12.08-18.31.38:464][951]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1695.00 observed_articulation_degrees=51.90 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:491][953]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1696.00 observed_articulation_degrees=66.10 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:520][955]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1697.00 observed_articulation_degrees=78.80 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:548][957]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1698.00 observed_articulation_degrees=90.07 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:580][959]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AR401 vehicle_world=V(X=19691.79, Y=-27915.81, Z=68.76) focus=V(X=19145.89, Y=-27457.90, Z=613.45) distance_cm=13029.9 yaw=230.0 pitch=-14.0
+[2026.12.08-18.31.38:580][959]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1699.00 observed_articulation_degrees=100.42 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:623][962]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1700.00 observed_articulation_degrees=112.39 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:678][966]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1702.00 observed_articulation_degrees=124.09 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:753][971]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1705.00 observed_articulation_degrees=135.41 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:860][979]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1709.00 observed_articulation_degrees=145.68 reason=implausible_drawbar_fold
+[2026.12.08-18.31.38:943][985]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1712.00 heading_delta_degrees=4.75
+[2026.12.08-18.31.38:959][986]LogRampLab: turnaround TO-AR401 task 9 completed (BaggageUnload)
+[2026.12.08-18.31.38:960][986]LogRampLab: turnaround TO-AR401 task 11 ready (BaggageLoad)
+[2026.12.08-18.31.38:960][986]LogRampLab: AR401 waiting for BaggageLoad resource
+[2026.12.08-18.31.38:960][986]LogRampLab: turnaround TO-AR502 critical path updated
+[2026.12.08-18.31.38:986][988]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1713.00 observed_articulation_degrees=175.12 reason=implausible_drawbar_fold
+[2026.12.08-18.31.39:583][ 31]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AR401 vehicle_world=V(X=19985.27, Y=-37691.53, Z=68.76) focus=V(X=19292.63, Y=-32345.77, Z=613.45) distance_cm=13016.9 yaw=187.4 pitch=-14.0
+[2026.12.08-18.31.39:945][ 56]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1748.00 heading_delta_degrees=3.65
+[2026.12.08-18.31.40:592][103]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AR401 vehicle_world=V(X=50542.98, Y=-42990.55, Z=68.76) focus=V(X=50542.98, Y=-42990.55, Z=328.76) distance_cm=14002.2 yaw=243.4 pitch=-11.0
+[2026.12.08-18.31.40:949][131]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=1 sim_seconds=1784.00 heading_delta_degrees=3.89
+[2026.12.08-18.31.41:008][136]LogRampLab: turnaround TO-AX101 task 5 dispatched to BaggageCart-Backup
+[2026.12.08-18.31.41:113][145]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1790.00 observed_articulation_degrees=50.03 reason=implausible_drawbar_fold
+[2026.12.08-18.31.41:204][153]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1793.00 observed_articulation_degrees=53.85 reason=implausible_drawbar_fold
+[2026.12.08-18.31.41:252][157]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1795.00 observed_articulation_degrees=77.28 reason=implausible_drawbar_fold
+[2026.12.08-18.31.41:290][160]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1796.00 observed_articulation_degrees=60.27 reason=implausible_drawbar_fold
+[2026.12.08-18.31.41:314][162]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=1797.00 observed_articulation_degrees=52.92 reason=implausible_drawbar_fold
+[2026.12.08-18.31.41:596][186]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=57567.48, Y=-44475.25, Z=68.76) focus=V(X=57570.71, Y=-44476.80, Z=310.80) distance_cm=6504.8 yaw=260.0 pitch=-11.0
+[2026.12.08-18.31.42:607][268]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=24085.08, Y=-43002.12, Z=68.76) focus=V(X=24087.84, Y=-43002.12, Z=315.55) distance_cm=6500.0 yaw=256.3 pitch=-11.0
+[2026.12.08-18.31.43:611][350]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-12082.85, Y=-42995.01, Z=68.76) focus=V(X=-23778.91, Y=-36606.75, Z=580.85) distance_cm=9542.4 yaw=241.4 pitch=-14.0
+[2026.12.08-18.31.44:196][399]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=1 sim_seconds=1901.00 heading_delta_degrees=3.17
+[2026.12.08-18.31.44:623][431]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39280.93, Y=-34091.51, Z=68.76) focus=V(X=-40340.46, Y=-30545.75, Z=688.43) distance_cm=13265.6 yaw=196.6 pitch=-14.0
+[2026.12.08-18.31.44:735][439]LogRampLab: turnaround TO-AX101 task 5 started (BaggageLoad)
+[2026.12.08-18.31.45:199][474]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1937.00 heading_delta_degrees=5.98
+[2026.12.08-18.31.45:635][508]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39982.14, Y=-27045.98, Z=68.76) focus=V(X=-40630.18, Y=-27024.98, Z=642.51) distance_cm=13000.2 yaw=268.1 pitch=-14.0
+[2026.12.08-18.31.46:211][555]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=1974.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.46:369][568]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=83.0 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.46:643][590]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.82, Y=-27006.89, Z=68.76) focus=V(X=-40603.28, Y=-27003.88, Z=620.65) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.47:221][636]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2010.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.47:645][670]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40617.99, Y=-27003.69, Z=631.77) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.48:232][718]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2046.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.48:652][752]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40609.68, Y=-27003.73, Z=625.49) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.49:233][799]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2082.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.49:657][834]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40646.23, Y=-27003.56, Z=653.12) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.50:232][881]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2118.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.50:669][917]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40588.49, Y=-27003.83, Z=609.46) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.51:242][964]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2155.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.51:671][999]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40653.75, Y=-27003.52, Z=658.81) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.52:243][ 47]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2191.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.52:679][ 83]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40579.19, Y=-27003.87, Z=602.43) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.53:253][131]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2227.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.53:688][167]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40545.32, Y=-27004.03, Z=576.82) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.54:254][214]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2263.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.54:696][251]LogRampLab: Display: Goal52 Follow Vehicle probe: vehicle_id=3 target_override=none focus_only=false active_service_aircraft=AX101 vehicle_world=V(X=-39985.84, Y=-27006.67, Z=68.76) focus=V(X=-40562.93, Y=-27003.95, Z=590.14) distance_cm=13000.0 yaw=269.7 pitch=-14.0
+[2026.12.08-18.31.55:257][298]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2299.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.55:266][299]LogRampLab: Display: Camera preset applied: name='Cinematic' focus=V(X=-41000.00, Y=-27500.00, Z=550.00) distance_cm=5600.0 yaw=-30.0 pitch=-10.0
+[2026.12.08-18.31.55:266][299]LogRampLab: Display: Internship demo camera stage=8 preset=Cinematic simulation_seconds=2300
+[2026.12.08-18.31.56:257][381]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2335.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.56:367][390]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=82.9 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.31.57:258][459]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2371.00 heading_delta_degrees=6.51
+[2026.12.08-18.31.58:070][519]LogRampLab: turnaround TO-AX101 task 5 completed (BaggageLoad)
+[2026.12.08-18.31.58:070][519]LogRampLab: turnaround TO-AX101 predicted late
+[2026.12.08-18.31.58:070][519]LogRampLab: turnaround TO-AX101 task 6 ready (PushbackPreparation)
+[2026.12.08-18.31.58:070][519]LogRampLab: turnaround TO-AX101 task 6 started (PushbackPreparation)
+[2026.12.08-18.31.58:071][519]LogRampLab: turnaround TO-AR401 critical path updated
+[2026.12.08-18.31.58:071][519]LogRampLab: turnaround TO-AR401 predicted late
+[2026.12.08-18.31.58:071][519]LogRampLab: turnaround TO-AR502 predicted late
+[2026.12.08-18.31.58:173][527]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2404.00 observed_articulation_degrees=51.81 reason=implausible_drawbar_fold
+[2026.12.08-18.31.58:237][532]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2407.00 observed_articulation_degrees=62.29 reason=implausible_drawbar_fold
+[2026.12.08-18.31.58:264][534]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2407.00 heading_delta_degrees=12.66
+[2026.12.08-18.31.58:278][535]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2408.00 observed_articulation_degrees=67.01 reason=implausible_drawbar_fold
+[2026.12.08-18.31.58:317][538]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2409.00 observed_articulation_degrees=57.21 reason=implausible_drawbar_fold
+[2026.12.08-18.31.58:341][540]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2410.00 observed_articulation_degrees=53.56 reason=implausible_drawbar_fold
+[2026.12.08-18.32.00:271][686]LogRampLab: Display: Camera preset applied: name='Demo Taxi Follow' focus=V(X=20000.00, Y=-10000.00, Z=330.00) distance_cm=9500.0 yaw=-164.0 pitch=-8.0
+[2026.12.08-18.32.00:271][686]LogRampLab: Display: Internship demo camera stage=9 preset=Demo Taxi Follow simulation_seconds=2480
+[2026.12.08-18.32.01:399][784]LogRampLab: turnaround TO-AX101 task 6 completed (PushbackPreparation)
+[2026.12.08-18.32.01:400][784]LogRampLab: turnaround TO-AX101 ready for departure
+[2026.12.08-18.32.01:400][784]LogRampLab: AX101 ready for pushback
+[2026.12.08-18.32.01:433][787]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=1 sim_seconds=2522.00 heading_delta_degrees=2.54
+[2026.12.08-18.32.01:790][821]LogRampLab: aircraft-1 PLAN_ROUTE: DESTINATION_CHANGED
+[2026.12.08-18.32.01:790][821]LogRampLab: AX101 requested pushback
+[2026.12.08-18.32.01:791][821]LogRampLab: turnaround TO-AR401 task 11 dispatched to BaggageCart-Backup
+[2026.12.08-18.32.01:810][823]LogRampLab: AX101 started pushback
+[2026.12.08-18.32.01:810][823]LogRampLab: AX101 started pushback and taxi-out
+[2026.12.08-18.32.01:810][823]LogRampLab: AX101 acquired surface edge 11
+[2026.12.08-18.32.01:893][831]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2538.00 observed_articulation_degrees=50.93 reason=implausible_drawbar_fold
+[2026.12.08-18.32.01:991][840]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2542.00 observed_articulation_degrees=106.56 reason=implausible_drawbar_fold
+[2026.12.08-18.32.02:040][844]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2543.00 observed_articulation_degrees=78.35 reason=implausible_drawbar_fold
+[2026.12.08-18.32.02:077][847]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2545.00 observed_articulation_degrees=59.28 reason=implausible_drawbar_fold
+[2026.12.08-18.32.02:099][849]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2546.00 observed_articulation_degrees=51.84 reason=implausible_drawbar_fold
+[2026.12.08-18.32.02:442][877]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2558.00 heading_delta_degrees=2.10
+[2026.12.08-18.32.02:655][893]LogRampLab: AX101 released surface edge 11
+[2026.12.08-18.32.02:655][893]LogRampLab: AX101 completed pushback
+[2026.12.08-18.32.02:655][893]LogRampLab: aircraft-1 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.32.02:655][893]LogRampLab: AX101 assigned a taxi route
+[2026.12.08-18.32.02:655][893]LogRampLab: AX101 acquired surface edge 11
+[2026.12.08-18.32.03:452][953]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2594.00 heading_delta_degrees=3.29
+[2026.12.08-18.32.03:847][982]LogRampLab: AX101 released surface edge 11
+[2026.12.08-18.32.03:847][982]LogRampLab: AX101 acquired surface edge 2
+[2026.12.08-18.32.03:849][982]LogRampLab: turnaround TO-AR401 task 11 started (BaggageLoad)
+[2026.12.08-18.32.04:395][ 23]LogRampLab: turnaround TO-AR401 task 11 completed (BaggageLoad)
+[2026.12.08-18.32.04:395][ 23]LogRampLab: turnaround TO-AR401 task 12 ready (PushbackPreparation)
+[2026.12.08-18.32.04:395][ 23]LogRampLab: turnaround TO-AR401 task 12 started (PushbackPreparation)
+[2026.12.08-18.32.04:460][ 28]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2630.00 heading_delta_degrees=10.45
+[2026.12.08-18.32.04:525][ 33]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2633.00 observed_articulation_degrees=50.49 reason=implausible_drawbar_fold
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 released surface edge 2
+[2026.12.08-18.32.04:539][ 34]LogRampLab: aircraft-1 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 requested runway access (departure)
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 entered the runway queue
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 received runway clearance
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 received runway clearance
+[2026.12.08-18.32.04:539][ 34]LogRampLab: AX101 entered the runway
+[2026.12.08-18.32.04:592][ 38]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2635.00 observed_articulation_degrees=66.38 reason=implausible_drawbar_fold
+[2026.12.08-18.32.04:631][ 41]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2637.00 observed_articulation_degrees=64.47 reason=implausible_drawbar_fold
+[2026.12.08-18.32.04:661][ 43]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2638.00 observed_articulation_degrees=57.22 reason=implausible_drawbar_fold
+[2026.12.08-18.32.04:689][ 45]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2639.00 observed_articulation_degrees=50.41 reason=implausible_drawbar_fold
+[2026.12.08-18.32.05:472][100]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2667.00 heading_delta_degrees=3.60
+[2026.12.08-18.32.06:375][165]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=82.2 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.32.06:462][171]LogRampLab: turnaround TO-AR502 task 15 dispatched to BaggageCart-Backup
+[2026.12.08-18.32.06:474][172]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2703.00 heading_delta_degrees=7.49
+[2026.12.08-18.32.06:562][178]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=2 sim_seconds=2706.00 observed_articulation_degrees=53.34 reason=implausible_drawbar_fold
+[2026.12.08-18.32.06:644][184]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2709.00 observed_articulation_degrees=51.13 reason=implausible_drawbar_fold
+[2026.12.08-18.32.06:713][189]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2712.00 observed_articulation_degrees=72.97 reason=implausible_drawbar_fold
+[2026.12.08-18.32.06:740][191]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2713.00 observed_articulation_degrees=61.82 reason=implausible_drawbar_fold
+[2026.12.08-18.32.06:771][193]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2714.00 observed_articulation_degrees=52.60 reason=implausible_drawbar_fold
+[2026.12.08-18.32.07:478][244]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2739.00 heading_delta_degrees=9.21
+[2026.12.08-18.32.07:729][262]LogRampLab: turnaround TO-AR401 task 12 completed (PushbackPreparation)
+[2026.12.08-18.32.07:729][262]LogRampLab: turnaround TO-AR401 ready for departure
+[2026.12.08-18.32.07:729][262]LogRampLab: AR401 ready for pushback
+[2026.12.08-18.32.07:729][262]LogRampLab: aircraft-2 PLAN_ROUTE: DESTINATION_CHANGED
+[2026.12.08-18.32.07:729][262]LogRampLab: AR401 requested pushback
+[2026.12.08-18.32.07:732][262]LogRampLab: AR401 started pushback
+[2026.12.08-18.32.07:732][262]LogRampLab: AR401 started pushback and taxi-out
+[2026.12.08-18.32.07:732][262]LogRampLab: AR401 acquired surface edge 14
+[2026.12.08-18.32.07:953][278]LogRampLab: turnaround TO-AR502 task 15 started (BaggageUnload)
+[2026.12.08-18.32.08:019][283]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2759.00 observed_articulation_degrees=53.16 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:045][285]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2760.00 observed_articulation_degrees=66.67 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:073][287]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2761.00 observed_articulation_degrees=78.81 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:100][289]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2762.00 observed_articulation_degrees=89.48 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:129][291]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2763.00 observed_articulation_degrees=98.86 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:167][294]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2764.00 observed_articulation_degrees=109.90 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:209][297]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2765.00 observed_articulation_degrees=119.31 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:264][301]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2767.00 observed_articulation_degrees=129.12 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:345][307]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2770.00 observed_articulation_degrees=139.26 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:467][316]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2775.00 observed_articulation_degrees=148.36 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:512][319]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2776.00 heading_delta_degrees=2.09
+[2026.12.08-18.32.08:515][319]LogRampLab: turnaround TO-AR502 task 15 completed (BaggageUnload)
+[2026.12.08-18.32.08:515][319]LogRampLab: turnaround TO-AR502 task 17 ready (BaggageLoad)
+[2026.12.08-18.32.08:515][319]LogRampLab: AR502 waiting for BaggageLoad resource
+[2026.12.08-18.32.08:565][323]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=2778.00 observed_articulation_degrees=123.22 reason=implausible_drawbar_fold
+[2026.12.08-18.32.08:567][323]LogRampLab: AR401 released surface edge 14
+[2026.12.08-18.32.08:567][323]LogRampLab: AR401 completed pushback
+[2026.12.08-18.32.08:567][323]LogRampLab: aircraft-2 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.32.08:567][323]LogRampLab: AR401 assigned a taxi route
+[2026.12.08-18.32.08:567][323]LogRampLab: AR401 acquired surface edge 14
+[2026.12.08-18.32.09:260][374]LogRampLab: AX101 released the runway
+[2026.12.08-18.32.09:260][374]LogRampLab: AX101 state ReadyForPushback -> Departed
+[2026.12.08-18.32.09:260][374]LogRampLab: AX101 departed
+[2026.12.08-18.32.09:519][394]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2813.00 heading_delta_degrees=3.69
+[2026.12.08-18.32.09:757][413]LogRampLab: AR401 released surface edge 14
+[2026.12.08-18.32.09:757][413]LogRampLab: AR401 acquired surface edge 6
+[2026.12.08-18.32.10:525][477]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2849.00 heading_delta_degrees=20.13
+[2026.12.08-18.32.11:151][533]LogRampLab: AR401 released surface edge 6
+[2026.12.08-18.32.11:151][533]LogRampLab: AR401 acquired surface edge 5
+[2026.12.08-18.32.11:527][567]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2885.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.12:533][651]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2921.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.12:533][651]LogRampLab: AR401 released surface edge 5
+[2026.12.08-18.32.12:534][651]LogRampLab: AR401 acquired surface edge 4
+[2026.12.08-18.32.12:897][680]LogRampLab: AR401 released surface edge 4
+[2026.12.08-18.32.12:897][680]LogRampLab: AR401 acquired surface edge 3
+[2026.12.08-18.32.13:542][733]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2957.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.13:953][766]LogRampLab: AR401 released surface edge 3
+[2026.12.08-18.32.13:953][766]LogRampLab: AR401 acquired surface edge 2
+[2026.12.08-18.32.14:547][812]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=2994.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.14:653][820]LogRampLab: AR401 released surface edge 2
+[2026.12.08-18.32.14:653][820]LogRampLab: aircraft-2 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.32.14:653][820]LogRampLab: AR401 requested runway access (departure)
+[2026.12.08-18.32.14:653][820]LogRampLab: AR401 entered the runway queue
+[2026.12.08-18.32.14:654][820]LogRampLab: AR401 received runway clearance
+[2026.12.08-18.32.14:654][820]LogRampLab: AR401 received runway clearance
+[2026.12.08-18.32.14:654][820]LogRampLab: AR401 entered the runway
+[2026.12.08-18.32.14:719][825]LogRampLab: Display: Camera preset applied: name='CEO Establishing' focus=V(X=-37000.00, Y=-28500.00, Z=195.00) distance_cm=18000.0 yaw=-36.0 pitch=-13.0
+[2026.12.08-18.32.14:720][825]LogRampLab: Display: Internship demo camera stage=10 preset=CEO Establishing simulation_seconds=3000
+[2026.12.08-18.32.15:553][889]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3030.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.16:369][951]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=81.8 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.32.16:558][966]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3066.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.17:563][ 45]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3102.00 heading_delta_degrees=21.43
+[2026.12.08-18.32.18:567][124]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3138.00 heading_delta_degrees=21.44
+[2026.12.08-18.32.19:015][159]LogRampLab: turnaround TO-AR502 task 17 dispatched to BaggageCart-Backup
+[2026.12.08-18.32.19:103][166]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3158.00 observed_articulation_degrees=56.09 reason=implausible_drawbar_fold
+[2026.12.08-18.32.19:190][173]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3161.00 observed_articulation_degrees=56.05 reason=implausible_drawbar_fold
+[2026.12.08-18.32.19:229][176]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3162.00 observed_articulation_degrees=63.18 reason=implausible_drawbar_fold
+[2026.12.08-18.32.19:269][179]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3164.00 observed_articulation_degrees=56.45 reason=implausible_drawbar_fold
+[2026.12.08-18.32.19:293][181]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3165.00 observed_articulation_degrees=50.30 reason=implausible_drawbar_fold
+[2026.12.08-18.32.19:375][187]LogRampLab: AR401 released the runway
+[2026.12.08-18.32.19:375][187]LogRampLab: AR401 state ReadyForPushback -> Departed
+[2026.12.08-18.32.19:375][187]LogRampLab: AR401 departed
+[2026.12.08-18.32.19:579][203]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3175.00 heading_delta_degrees=9.69
+[2026.12.08-18.32.20:506][275]LogRampLab: turnaround TO-AR502 task 17 started (BaggageLoad)
+[2026.12.08-18.32.20:592][282]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3211.00 heading_delta_degrees=2.44
+[2026.12.08-18.32.21:062][318]LogRampLab: turnaround TO-AR502 task 17 completed (BaggageLoad)
+[2026.12.08-18.32.21:062][318]LogRampLab: turnaround TO-AR502 critical path updated
+[2026.12.08-18.32.21:062][318]LogRampLab: turnaround TO-AR502 task 18 ready (PushbackPreparation)
+[2026.12.08-18.32.21:062][318]LogRampLab: turnaround TO-AR502 task 18 started (PushbackPreparation)
+[2026.12.08-18.32.21:197][328]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3233.00 observed_articulation_degrees=54.07 reason=implausible_drawbar_fold
+[2026.12.08-18.32.21:273][334]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3236.00 observed_articulation_degrees=57.76 reason=implausible_drawbar_fold
+[2026.12.08-18.32.21:312][337]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3237.00 observed_articulation_degrees=62.99 reason=implausible_drawbar_fold
+[2026.12.08-18.32.21:339][339]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3238.00 observed_articulation_degrees=59.78 reason=implausible_drawbar_fold
+[2026.12.08-18.32.21:366][341]LogRampLab: Display: Goal53 baggage trailer history rebased: vehicle_id=3 cart_index=0 sim_seconds=3239.00 observed_articulation_degrees=52.68 reason=implausible_drawbar_fold
+[2026.12.08-18.32.21:602][359]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3248.00 heading_delta_degrees=15.57
+[2026.12.08-18.32.22:606][436]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3284.00 heading_delta_degrees=6.01
+[2026.12.08-18.32.23:615][513]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3284.00 heading_delta_degrees=19.47
+[2026.12.08-18.32.24:401][573]LogRampLab: turnaround TO-AR502 task 18 completed (PushbackPreparation)
+[2026.12.08-18.32.24:401][573]LogRampLab: turnaround TO-AR502 ready for departure
+[2026.12.08-18.32.24:401][573]LogRampLab: AR502 ready for pushback
+[2026.12.08-18.32.24:401][573]LogRampLab: aircraft-3 PLAN_ROUTE: DESTINATION_CHANGED
+[2026.12.08-18.32.24:401][573]LogRampLab: AR502 requested pushback
+[2026.12.08-18.32.24:425][575]LogRampLab: AR502 started pushback
+[2026.12.08-18.32.24:425][575]LogRampLab: AR502 started pushback and taxi-out
+[2026.12.08-18.32.24:425][575]LogRampLab: AR502 acquired surface edge 15
+[2026.12.08-18.32.24:621][590]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3356.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.25:264][639]LogRampLab: AR502 released surface edge 15
+[2026.12.08-18.32.25:264][639]LogRampLab: AR502 completed pushback
+[2026.12.08-18.32.25:264][639]LogRampLab: aircraft-3 PLAN_ROUTE: OBJECTIVE_CREATED
+[2026.12.08-18.32.25:264][639]LogRampLab: AR502 assigned a taxi route
+[2026.12.08-18.32.25:264][639]LogRampLab: AR502 acquired surface edge 15
+[2026.12.08-18.32.25:633][668]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3393.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.26:367][725]LogRampLab: Display: Goal29 runtime telemetry: approximate_fps=81.3 synchronized_aircraft=3 synchronized_vehicles=3 total_entities=6 mirror_rate_hz=10 cesium_status="Synthetic Demo Airport · local-meter coordinate frame · no geographic provider" frames_over_500ms=0 maximum_frame_delta_seconds=0.299
+[2026.12.08-18.32.26:452][731]LogRampLab: AR502 released surface edge 15
+[2026.12.08-18.32.26:452][731]LogRampLab: AR502 acquired surface edge 8
+[2026.12.08-18.32.26:641][746]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3429.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.27:509][813]LogRampLab: AR502 released surface edge 8
+[2026.12.08-18.32.27:509][813]LogRampLab: AR502 acquired surface edge 7
+[2026.12.08-18.32.27:641][823]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3465.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.27:875][841]LogRampLab: AR502 released surface edge 7
+[2026.12.08-18.32.27:875][841]LogRampLab: AR502 acquired surface edge 6
+[2026.12.08-18.32.28:650][901]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3501.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.29:257][948]LogRampLab: AR502 released surface edge 6
+[2026.12.08-18.32.29:257][948]LogRampLab: AR502 acquired surface edge 5
+[2026.12.08-18.32.29:653][979]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3537.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.30:644][ 57]LogRampLab: AR502 released surface edge 5
+[2026.12.08-18.32.30:644][ 57]LogRampLab: AR502 acquired surface edge 4
+[2026.12.08-18.32.30:657][ 58]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3574.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.31:010][ 86]LogRampLab: AR502 released surface edge 4
+[2026.12.08-18.32.31:010][ 86]LogRampLab: AR502 acquired surface edge 3
+[2026.12.08-18.32.31:663][138]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3610.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.32:064][170]LogRampLab: AR502 released surface edge 3
+[2026.12.08-18.32.32:064][170]LogRampLab: AR502 acquired surface edge 2
+[2026.12.08-18.32.32:666][217]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3646.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.32:755][224]LogRampLab: AR502 released surface edge 2
+[2026.12.08-18.32.32:755][224]LogRampLab: aircraft-3 COMPLETE_OBJECTIVE: OBJECTIVE_COMPLETED
+[2026.12.08-18.32.32:755][224]LogRampLab: AR502 requested runway access (departure)
+[2026.12.08-18.32.32:755][224]LogRampLab: AR502 entered the runway queue
+[2026.12.08-18.32.32:756][224]LogRampLab: AR502 received runway clearance
+[2026.12.08-18.32.32:756][224]LogRampLab: AR502 received runway clearance
+[2026.12.08-18.32.32:756][224]LogRampLab: AR502 entered the runway
+[2026.12.08-18.32.33:672][299]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3682.00 heading_delta_degrees=19.54
+[2026.12.08-18.32.34:679][382]LogRampLab: Display: Goal53 baggage trailer articulation: vehicle_id=3 cart_index=0 sim_seconds=3718.00 heading_delta_degrees=19.54

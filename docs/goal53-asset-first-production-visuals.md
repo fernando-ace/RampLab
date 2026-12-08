@@ -1,6 +1,25 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
-## Current review — v89 clean packaged-runtime repeat — 2026-12-08
+## Current review — v90 packaged-runtime repeat — 2026-12-09
+
+The actual v90 Win64 Development package was built from source commit `f446b2cf57b8a0a3e8e779f5bb518361834266cd`. The unchanged 12-view D3D12 fixed suite ran at 1920×1200 with the deterministic three-flight scenario and no runtime CVar overrides. Its [capture index](../evidence/goal53/runtime/goal53-v90-d3d12-fixed-20261209-index.json) records all views, package/scenario hashes, simulator-state markers and runtime logs. Fixed-view FPS was 41.8–61.3; Runway (41.8), Fuel Follow Side (42.6), and Presentation proof (43.4) fall below the unchanged 45 FPS floor. No sampled frame exceeded 500 ms. The separate unchanged 35-second warmed Overview measured 60.4–71.4 FPS, passing that subgate for this package/run.
+
+Direct inspection of the actual packaged [Overview](../evidence/goal53/after/goal53-v90-d3d12-fixed-20261209-airport-overview.png), [Apron](../evidence/goal53/after/goal53-v90-d3d12-fixed-20261209-apron-operation.png), [Aircraft service](../evidence/goal53/after/goal53-v90-d3d12-fixed-20261209-active-aircraft-service.png), [Equipment Yard](../evidence/goal53/after/goal53-v90-d3d12-fixed-20261209-gse-focused.png), and [Cinematic](../evidence/goal53/after/goal53-v90-d3d12-fixed-20261209-cinematic-hero.png) views keeps the original visual gate **FAIL**. The yard close-up has identifiable project-owned tractor/trailer forms, while the overview remains dominated by empty flat green terrain and broad gray pavement. Airport dressing and aircraft/GSE at normal scene scale are still far below the Goal 52/53 presentation bar.
+
+The new [90-second packaged-runtime video](../evidence/goal53/internship-demo-readiness-20261208/internship-showcase-v90-d3d12.mp4) is real 1920×1200 D3D12 Windows Graphics Capture at 30 FPS and 36× playback (SHA-256 `0E96CC4CD8623831E73EA1DFAF755862AAA874D5A6E6B23E769BD774BB19EAFE`). The runtime log confirms the C++ baggage-cart outage and reassignment, taxi/turnaround task transitions, and all three aircraft departures. It is **not presentation-ready**: visual review shows sparse airport framing, and 73 viewer-side trailer-history rebases were logged during accelerated playback, including implausible hitch angles above 100°. The simulator still owns vehicle state; this is a viewer interpolation defect and the video does not prove smooth baggage-train motion. The [six extracted runtime frames](../evidence/goal53/internship-demo-readiness-20261208/) document the review.
+
+| Gate | v90 disposition |
+|---|---|
+| Original airport and aircraft/GSE visual criteria | **FAIL.** Actual package Overview/Apron and portfolio still read as sparse and unfinished; yard detail alone is insufficient. |
+| Taxi, baggage handling, turnarounds, disruption/recovery | **PASS as deterministic simulator behavior; PARTIAL in the video.** Runtime logs record the outage, backup assignment and three departures, but visual legibility is weak. |
+| Smooth aircraft, tractor and coupled-trailer movement | **FAIL / UNPROVEN.** 73 trailer-history rebases under 36× playback show the viewer path adapter does not yet provide reliable coupling through turns/reassignments. |
+| Fixed-view performance | **FAIL.** 41.8–61.3 FPS; three unchanged views are under 45 FPS. |
+| Warmed Overview performance | **PASS for this package/run.** 60.4–71.4 FPS over the unchanged warmed sample. |
+| Sampled frame-time limit | **PASS for these captures only.** Zero sampled frames over 500 ms. |
+| 60–90 second packaged video | **PARTIAL.** Authentic 90-second capture and complete operation log exist; direct visual and movement review rejects it as employer-ready. |
+| Live workflow, README and Goal 53 completion | **NO.** Presentation quality, fixed FPS, trailer movement, and final public-facing documentation/evidence review remain open. |
+
+### Previous controlled review — v89 clean packaged-runtime repeat — 2026-12-08
 
 The [controlled 12-view suite](../evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-index.json) reran the actual v89 Win64 Development package at 1920×1200 with the three-flight [internship showcase scenario](../scenarios/internship_showcase.yaml), no runtime CVar overrides, and zero sampled frames above 500 ms. The index records the scenario SHA-256 (`F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C`), package/build hashes, and all images/logs. All 12 reference views and live simulator state were captured. Reference FPS ranges from 36.0 to 70.0, so the unchanged fixed-view floor **FAILS**. Airport Overview is 44.7 FPS; Ramp Level 40.5; Equipment Yard 40.9; Cinematic 44.3; Presentation proof 36.0. The warmed Overview passes at 56.1, 54.8, 59.2, and 61.5 FPS. Warmed success does not substitute for the fixed-view suite.
 

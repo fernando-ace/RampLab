@@ -1,0 +1,86 @@
+{
+  "source_commit": "f446b2cf57b8a0a3e8e779f5bb518361834266cd",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-demo-readiness-v89-camera-target/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 1,
+    "reference_fps_min": null,
+    "reference_fps_max": null,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0,
+    "warmed_overview_fps_samples": [
+      65.0,
+      71.4,
+      63.6,
+      60.4
+    ],
+    "warmed_overview_fps_gate_passed": true
+  },
+  "reference_views": [
+    {
+      "id": "warmed30-airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "f446b2cf57b8a0a3e8e779f5bb518361834266cd",
+      "image": "evidence/goal53/after/goal53-v90-d3d12-warmed-20261209-warmed30-airport-overview.png",
+      "image_sha256": "D03C49A45A23878DC768D92263E1BBDE44178095F2A13B928027760E4130D69D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/goal53-v90-d3d12-warmed-20261209-warmed30-airport-overview.log",
+      "runtime_log_sha256": "D54D434DA611C631AB35A58718F6BB03C3DF825F1182FFB3D3B616FDA07F40FA",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.0,
+        71.4,
+        63.6,
+        60.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "graphics_rhi_override": "default",
+    "source_commit": "f446b2cf57b8a0a3e8e779f5bb518361834266cd",
+    "image": "evidence/goal53/after/goal53-v90-d3d12-warmed-20261209-warmed30-airport-overview.png",
+    "image_sha256": "D03C49A45A23878DC768D92263E1BBDE44178095F2A13B928027760E4130D69D",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-v90-d3d12-warmed-20261209-warmed30-airport-overview.log",
+    "runtime_log_sha256": "D54D434DA611C631AB35A58718F6BB03C3DF825F1182FFB3D3B616FDA07F40FA",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      65.0,
+      71.4,
+      63.6,
+      60.4
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
