@@ -371,20 +371,20 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000) { DesiredStage = 8; DesiredPreset = TEXT("Portfolio Overview"); }
-            else if (Time >= 2480) { DesiredStage = 7; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 2200) { DesiredStage = 6; DesiredPreset = TEXT("Cinematic"); }
+            if (Time >= 3000) { DesiredStage = 9; DesiredPreset = TEXT("Portfolio Overview"); }
+            else if (Time >= 2480) { DesiredStage = 8; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 2200) { DesiredStage = 7; DesiredPreset = TEXT("Cinematic"); }
             else if (Time >= 1600 && bBaggageChapterActive) {
-                DesiredStage = 5; DesiredPreset = TEXT("Demo Service Follow");
+                DesiredStage = 6; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
-                DesiredStage = 4; DesiredPreset = TEXT("Demo Baggage Follow");
+                DesiredStage = 5; DesiredPreset = TEXT("Demo Baggage Follow");
             } else if (Time >= 1000 && bBaggageChapterActive) {
-                DesiredStage = 3; DesiredPreset = TEXT("Demo Service Follow");
+                DesiredStage = 4; DesiredPreset = TEXT("Demo Service Follow");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes
             // meaningful, show the parked aircraft instead of a stale pairing.
-            else if (Time >= 1000) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
+            else if (Time >= 550) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (Time >= 400) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 160) { DesiredStage = 1; DesiredPreset = TEXT("Landside"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("Portfolio Overview"); }

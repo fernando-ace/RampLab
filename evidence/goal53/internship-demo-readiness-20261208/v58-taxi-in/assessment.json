@@ -1,0 +1,181 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PERFORMANCE_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "buildcookrun": "PASS",
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "cook": "PASS",
+    "stage_pak_archive": "PASS",
+    "buildcookrun_seconds": 200.23,
+    "runtime_executable_sha256": "cb2f06c96b50935a74edac427ddfea0c5f42369563ad913572b55add00676e6c"
+  },
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "executable": "artifacts/goal53-demo-readiness-v58-taxi-story-package/Windows/RampLabViewer.exe",
+    "runtime_executable": "artifacts/goal53-demo-readiness-v58-taxi-story-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "cb2f06c96b50935a74edac427ddfea0c5f42369563ad913572b55add00676e6c",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "camera": null,
+    "rhi_override": "d3d11",
+    "camera_sequence": "simulator-time-driven presentation stages",
+    "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+    "playback_speed": 36.0,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "startup_settle_seconds": 4.0,
+    "expected_frames": 2700,
+    "preview_only": false,
+    "capture_wall_seconds": 92.22,
+    "video": "artifacts/goal53-demo-readiness-v58-taxi-story-package/internship-showcase-v58.mp4",
+    "video_sha256": "db305d6f63f49e99ac19f3c9e665a135ea2abfa3a2d50a2559080b2c926c93db",
+    "video_bytes": 78243522
+  },
+  "camera_change": {
+    "demo_sequence": "A new taxi-in stage selects Demo Taxi Follow at simulation second 550, tracking the simulator-reported taxiing aircraft until service begins. The sequence now has one less long static Gate A1 hold.",
+    "runtime_confirmation": "camera stage=3 preset=Demo Taxi Follow simulation_seconds=550; AR401 reached its assigned gate in the same packaged run.",
+    "authority": "Demo camera/viewer only; no simulator movement, routing, service or safety authority changed."
+  },
+  "runtime_observations": {
+    "arrivals": 2,
+    "departures": "2/2",
+    "runway_operations": 4,
+    "baggage_outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup reassigned by simulator",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "minimum_aircraft_separation_m": 30.0,
+    "minimum_aircraft_ground_separation_m": 277.302,
+    "fps_samples": [
+      {
+        "approximate_fps": 83.8,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 93.5,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 92.4,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 89.2,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 90.0,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 89.7,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 89.8,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 88.5,
+        "frames_over_500ms": 0
+      },
+      {
+        "approximate_fps": 87.4,
+        "frames_over_500ms": 0
+      }
+    ],
+    "performance_gate": "Accelerated showcase session only; original fixed-view/default-RHI gates still control."
+  },
+  "visual_review": {
+    "taxi_in": "IMPROVED, STILL FAIL: the 20-second frame shows AR401 on its simulator-assigned taxi-in route with the terminal and runway context, replacing part of a long static gate shot.",
+    "story_pacing": "IMPROVED, PARTIAL: camera sequence has more simulator-driven aircraft motion; service and baggage chapters remain uneven, including a dark baggage shot.",
+    "airport_overview": "FAIL: sparse buildings, large green terrain areas and broad empty pavement remain.",
+    "gse": "FAIL: equipment is not consistently readable; baggage follow has a dark shadowed frame.",
+    "pavement": "FAIL: large areas remain flat with weak airport surface identity.",
+    "employer_video": "PARTIAL: accurate 90-second packaged-runtime draft with overlays only; not yet presentation-ready.",
+    "original_goal53_visual_acceptance": "FAIL",
+    "internship_readiness": "FAIL"
+  },
+  "performance_gate": {
+    "unchanged_suite": "FAIL carried forward from v48: six of twelve first-view samples below 45 FPS; minimum 29.5.",
+    "cold_start": "D3D12 default cold-start issue remains open.",
+    "demo_capture_fps": [
+      83.8,
+      93.5,
+      92.4,
+      89.2,
+      90.0,
+      89.7,
+      89.8,
+      88.5,
+      87.4
+    ],
+    "demo_capture_frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "evidence": [
+    {
+      "file": "v58-taxi-in-20s.png",
+      "sha256": "bf10e429353f01ff1f1d1fa1faf4542d0d509904901bcd40aadf3c30eb4f5e76",
+      "bytes": 678646
+    },
+    {
+      "file": "v58-service-35s.png",
+      "sha256": "2d04161f5b2fc1f43733dc2113a38f7fc11c81fe679215e29e397646144846f1",
+      "bytes": 749739
+    },
+    {
+      "file": "v58-ground-service-40s.png",
+      "sha256": "9979f37e3d5d3b464f4ef4a2af4bc44430d203d217c56daa5afc1d30c008b20a",
+      "bytes": 408073
+    },
+    {
+      "file": "v58-baggage-45s.png",
+      "sha256": "8b0ef223c02b31505ee37f27e306d787ebe8dd95a57981069817b520b972b15e",
+      "bytes": 503527
+    },
+    {
+      "file": "v58-turnaround-55s.png",
+      "sha256": "fce732f59e32a03b3c91cfce7ca36281e999a6368b1413ac216cf25984720344",
+      "bytes": 739031
+    },
+    {
+      "file": "v58-cinematic-70s.png",
+      "sha256": "1a87444800460c1a1f75432cfbdd33f5dd0e023e05166530a2b7de155d88f22c",
+      "bytes": 849576
+    },
+    {
+      "file": "v58-departure-80s.png",
+      "sha256": "c59e01136f4254132a21b8cfe1f1f5fe64c3d6cc69cbf5f8392f9cf45ed545cb",
+      "bytes": 515120
+    },
+    {
+      "file": "v58-final-overview-89s.png",
+      "sha256": "44544c74b77c553c967e6f5a59b67d4b9b340ab8939ed969c44896a72ebf4006",
+      "bytes": 766443
+    },
+    {
+      "file": "internship-showcase-v58-captioned-draft.mp4",
+      "sha256": "87277fb01e5e79152471fdef5024f1497e41ce30eb222207f9602ca63844b9a7",
+      "bytes": 42445666
+    }
+  ]
+}
