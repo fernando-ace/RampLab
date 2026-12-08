@@ -1,0 +1,120 @@
+{
+  "status": "INCOMPLETE_VISUAL_AND_PRESENTATION_GATES_FAIL",
+  "review_date": "2026-12-08",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "seed": 42,
+    "resolution": "1920x1200",
+    "playback_speed": 36,
+    "recording_seconds": 90,
+    "capture_wall_seconds": 91.23,
+    "graphics": "D3D11",
+    "runtime_executable_sha256": "018a50265422939977b1a3573576a9680e4a3383807db13f97e866255388e69f",
+    "video_sha256": "7f8e5776eb3dd627386c29010caa7de070137788989bef7628d3b8882bfb7895",
+    "video_bytes": 65828151
+  },
+  "camera_experiment": {
+    "change": "Follow camera framing adjusted to 3200 cm, yaw 0 degrees, pitch -18 degrees; service chapter begins at simulation second 1600.",
+    "authority": "Viewer-only camera; no simulator movement, decisions, routes or safety checks changed.",
+    "result": "Kept as a modest composition improvement. The service frame shows aircraft, baggage train and belt loader in the same shot; baggage approach remains dark and the taxi shot has excessive empty green context."
+  },
+  "stage_evidence": [
+    {
+      "stage": 4,
+      "video_time_seconds": 43,
+      "preset": "Demo Baggage Follow",
+      "simulation_seconds": 1300
+    },
+    {
+      "stage": 5,
+      "video_time_seconds": 46,
+      "preset": "Demo Service Follow",
+      "simulation_seconds": 1600
+    },
+    {
+      "stage": 7,
+      "video_time_seconds": 76,
+      "preset": "Demo Taxi Follow",
+      "simulation_seconds": 2480
+    }
+  ],
+  "runtime_observations": {
+    "arrivals": 2,
+    "departures": "2/2",
+    "baggage_cart_outage": "BaggageCart-1 unavailable",
+    "recovery": "BaggageCart-Backup reassigned by C++ turnaround engine",
+    "safe_failures": 0,
+    "aircraft_collisions": 0,
+    "aircraft_ground_collisions": 0,
+    "fps_samples": [
+      74.3,
+      83.4,
+      89.3,
+      90.7,
+      90.6,
+      90.0,
+      89.9,
+      89.6,
+      90.2
+    ],
+    "frames_over_500ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "performance_gate": "Full-session telemetry only; original fixed-view acceptance remains failed."
+  },
+  "visual_review": {
+    "airport_overview": "FAIL: empty grass and apron dominate; terminal and airside environment lack depth and realism.",
+    "baggage_follow": "FAIL: train is visible but shadowed and airport context is weak.",
+    "service_follow": "PARTIAL: clearest composition in this sequence, with aircraft and GSE visible together; GSE detail and framing remain below original bar.",
+    "taxi_follow": "FAIL: aircraft is visible on synthetic taxi pavement, but ground context remains sparse.",
+    "visual_acceptance": "FAIL",
+    "employer_readiness": "FAIL"
+  },
+  "v54_lighting_follow_up": {
+    "experiment": "Raised sky fill from 2.4 to 3.4.",
+    "result": "No reviewed improvement sufficient to retain the setting; reverted to 2.4.",
+    "runtime_trace": "Last logged camera stage was Cinematic at simulation second 2201; trace ended at second 2371 before the taxi stage threshold 2480. v54 is not complete-session evidence."
+  },
+  "evidence": [
+    {
+      "file": "v53-baggage-follow-43s.png",
+      "sha256": "0af253227e25ce2f114e16ac4a9132418144d6c0882911de50f3d468ddc68b4b",
+      "bytes": 502033
+    },
+    {
+      "file": "v53-service-follow-46s.png",
+      "sha256": "9919806f66be5b15f064ca6ac7edc58a2e2508a7849975de722cd9e37fefe62b",
+      "bytes": 610371
+    },
+    {
+      "file": "v53-taxi-follow-76s.png",
+      "sha256": "934ad792d0c0d1e5d01c62a55e21994d6758d3531f079762c8a3b53399ed3a24",
+      "bytes": 524835
+    },
+    {
+      "file": "v54-skylight-46s.png",
+      "sha256": "2ad0552d1684bed0483572613266fd66ae0c08a1971a386f00fa632b4fcab64a",
+      "bytes": 740966
+    },
+    {
+      "file": "v54-skylight-76s.png",
+      "sha256": "8a9e793a100b0a14a5011f7b8a21513b3b039b3491477ba50fd6dd81e72eec49",
+      "bytes": 367411
+    }
+  ],
+  "environment": {
+    "airport": "Fictional synthetic Demo Airport",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}

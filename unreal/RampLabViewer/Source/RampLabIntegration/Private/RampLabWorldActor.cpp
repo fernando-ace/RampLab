@@ -373,7 +373,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 2480) { DesiredStage = 7; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (Time >= 2200) { DesiredStage = 6; DesiredPreset = TEXT("Cinematic"); }
-            else if (Time >= 1720 && bBaggageChapterActive) {
+            else if (Time >= 1600 && bBaggageChapterActive) {
                 DesiredStage = 5; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
                 DesiredStage = 4; DesiredPreset = TEXT("Demo Baggage Follow");
@@ -1758,12 +1758,12 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     CameraFocus = FMath::VInterpTo(CameraFocus,
                         VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
                         PlaybackScaledFollowSpeed);
-                    CameraDistance = FMath::FInterpTo(CameraDistance, 2200.0f, DeltaSeconds, 8.0f);
+                    CameraDistance = FMath::FInterpTo(CameraDistance, 3200.0f, DeltaSeconds, 8.0f);
                     // Hold a deliberate side-on airside angle through road turns;
                     // rotating with the tractor points the lens into trees and
                     // creates disorienting orbit cuts at accelerated playback.
-                    CameraYaw = 90.0f;
-                    CameraPitch = -13.0f;
+                    CameraYaw = 0.0f;
+                    CameraPitch = -18.0f;
                 } else if (bDemoServiceCamera) {
                     if (ServiceAircraft != nullptr) {
                         const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
