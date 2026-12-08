@@ -1320,7 +1320,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             bool bSimulatorTrailUsed = false;
             if (Vehicle.journey && !Vehicle.journey->segments.empty()) {
                 const auto RouteSample = airside::visualization::sample_journey(
-                    *Vehicle.journey, Snapshot.road_nodes, Snapshot.simulation_time);
+                    *Vehicle.journey, Snapshot.road_nodes, PlaybackTime);
                 if (RouteSample) {
                     TArray<FVector> RouteTrail;
                     const auto AppendRoutePoint = [&RouteTrail](const FVector& Point) {
