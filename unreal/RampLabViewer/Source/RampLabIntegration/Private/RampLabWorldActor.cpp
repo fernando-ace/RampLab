@@ -1317,12 +1317,50 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             // simulator movement or operational decisions in the viewer.
             TArray<FVector>& Trail = BaggageVehicleTrails.FindOrAdd(Vehicle.id.value());
             bool bTrailAdvanced = false;
-            if (Trail.IsEmpty()) {
+            bool bSimulatorTrailUsed = false;
+            if (Vehicle.journey && !Vehicle.journey->segments.empty()) {
+                const auto RouteSample = airside::visualization::sample_journey(
+                    *Vehicle.journey, Snapshot.road_nodes, Snapshot.simulation_time);
+                if (RouteSample) {
+                    TArray<FVector> RouteTrail;
+                    const auto AppendRoutePoint = [&RouteTrail](const FVector& Point) {
+                        if (RouteTrail.IsEmpty()
+                            || FVector::DistSquared2D(RouteTrail.Last(), Point) >= 1.0f)
+                            RouteTrail.Add(Point);
+                    };
+                    for (std::size_t SegmentIndex = 0;
+                            SegmentIndex <= RouteSample->segment_index
+                                && SegmentIndex < Vehicle.journey->segments.size();
+                            ++SegmentIndex) {
+                        const auto& Segment = Vehicle.journey->segments[SegmentIndex];
+                        const auto* FromNode = FindNode(Snapshot, Segment.from);
+                        const auto* ToNode = FindNode(Snapshot, Segment.to);
+                        if (FromNode == nullptr || ToNode == nullptr) continue;
+                        AppendRoutePoint(ToWorld(FromNode->position_m));
+                        if (SegmentIndex < RouteSample->segment_index) {
+                            AppendRoutePoint(ToWorld(ToNode->position_m));
+                        } else {
+                            AppendRoutePoint(ToWorld({
+                                RouteSample->position_m.x,
+                                RouteSample->position_m.y}));
+                        }
+                    }
+                    if (RouteTrail.Num() >= 2) {
+                        const FVector RenderOffset = RenderPosition - RouteTrail.Last();
+                        for (FVector& Point : RouteTrail) Point += RenderOffset;
+                        Trail = MoveTemp(RouteTrail);
+                        bTrailAdvanced = true;
+                        bSimulatorTrailUsed = true;
+                    }
+                }
+            }
+            if (!bSimulatorTrailUsed && Trail.IsEmpty()) {
                 const FVector Forward = Smooth.Vector();
                 for (int32 Step = 48; Step >= 0; --Step)
                     Trail.Add(RenderPosition - Forward * (Step * 25.0f));
                 bTrailAdvanced = true;
-            } else if (FVector::Dist2D(Trail.Last(), RenderPosition) >= 25.0f) {
+            } else if (!bSimulatorTrailUsed
+                && FVector::Dist2D(Trail.Last(), RenderPosition) >= 25.0f) {
                 const float JumpDistance = FVector::Dist2D(Trail.Last(), RenderPosition);
                 if (JumpDistance > 2500.0f) {
                     Trail.Reset();
@@ -1375,7 +1413,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 // snapshot pose and render heading. This does not modify or
                 // predict simulator movement.
                 constexpr float MaximumBaggageTrailerArticulationDegrees = 50.0f;
-                if (bHasTrailPose && ArticulationDegrees > MaximumBaggageTrailerArticulationDegrees) {
+                if (bHasTrailPose && !bSimulatorTrailUsed
+                    && ArticulationDegrees > MaximumBaggageTrailerArticulationDegrees) {
                     // A changing vehicle heading with no rendered translation
                     // is not a towing path. Keep the last trailer pose until a
                     // new traveled segment exists instead of reseeding every
