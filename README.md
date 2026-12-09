@@ -2,7 +2,7 @@
 
 RampLab is an airport ground-operations simulator built around a deterministic C++23 engine, with an Unreal Engine viewer for presenting its state. The simulator owns aircraft and vehicle state, routing, resource contention, service turnarounds, and disruption recovery. Unreal consumes snapshots and events; it does not choose operations or invent movement.
 
-> **Goal 53 is still in progress.** Packaged-runtime review has improved the aircraft hero framing and GSE close-up, but the airport-wide visual gate and performance gate do not pass. The current 13-view package measured 37.5–61.9 FPS, with five views below the 45 FPS floor; warmed Overview included two sub-45 samples. The airport still reads as a sparse synthetic environment at wide scale. See the [current pass/fail report](docs/goal53-asset-first-production-visuals.md) for the exact gates, runtime hashes, evidence and remaining work.
+> **Goal 53 is still in progress.** Packaged-runtime review has improved the aircraft hero framing and GSE close-up, but the airport-wide visual gate and performance gate do not pass. The default-RHI 13-view suite measured 37.5–61.9 FPS, with five views below the 45 FPS floor; warmed Overview included two sub-45 samples. The same binary under the D3D11 compatibility switch measured 31.6–68.0 FPS, with three views below 45; warmed Overview passed at 70.4–72.0 FPS. Neither run clears every fixed-view threshold. The airport still reads as a sparse synthetic environment at wide scale. See the [current pass/fail report](docs/goal53-asset-first-production-visuals.md) for the exact gates, runtime hashes, evidence and remaining work.
 
 ## Packaged runtime, current state
 
@@ -14,7 +14,7 @@ These images are direct captures from the v97 Win64 packaged runtime. They show 
 
 ![Packaged airport overview; airport-wide composition remains sparse](evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-airport-overview.png)
 
-The [v97 fixed-view suite index](evidence/goal53/runtime/goal53-v97-ceo-hero-fixed-20261209-index.json) links all 13 reference views, captured simulator state, per-view performance, logs, and hashes. The [90-second v97 packaged video draft](evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v97-ceo-hero-draft.mp4) is diagnostic footage: the C++ runtime dispatches backup baggage carts and records three pushbacks, but only two flights depart by the cutoff and the accelerated clip records trailer-history rebases. It is not an employer-ready deliverable.
+The [default-RHI fixed-view suite](evidence/goal53/runtime/goal53-v97-ceo-hero-fixed-20261209-index.json) and [D3D11 repeat](evidence/goal53/runtime/goal53-v97-ceo-hero-d3d11-index.json) link the reference views, captured simulator state, per-view performance, logs, and hashes. The [90-second v97 packaged video draft](evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v97-ceo-hero-draft.mp4) is diagnostic footage: the C++ runtime dispatches backup baggage carts and records three pushbacks, but only two flights depart by the cutoff and the accelerated clip records trailer-history rebases. It is not an employer-ready deliverable.
 
 ## Architecture
 
