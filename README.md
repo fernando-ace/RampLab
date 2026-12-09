@@ -26,6 +26,10 @@ This additional establishing capture uses the deterministic internship fixture a
 
 The [v120 performance index](evidence/goal53/runtime/goal53-v120-default-fixed-20261209-index.json) binds all 12 fixed reference views, the warmed Overview, runtime logs, screenshots and package/config/scenario hashes. The [v119 index](evidence/goal53/runtime/goal53-v119-packaged-performance-index.json) retains the D3D11 compatibility comparison. The [v108 packaged queue capture](evidence/goal53/internship-demo-readiness-20261209/v108-packaged-queue-pavement.png) documents a separate visual-only pavement alignment fix. Read the [Goal 53 report](docs/goal53-asset-first-production-visuals.md) for the original pass/fail criteria, prior experiments and current visual limitations.
 
+Supplementary later-state establishing frame, using the unchanged Airport Overview camera at simulation second 817:
+
+![Packaged active airport overview showing simulator-backed aircraft states and airport context; the airport-wide visual gate remains open](evidence/goal53/after/v121-active-airport-overview-800-v121-active-airport-overview-800.png)
+
 ## Architecture
 
 ```mermaid

@@ -1,0 +1,53 @@
+{
+  "source_commit": "a35e4a7cf2d8d46c586c1f14600cf974e314c045",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "Airport Overview",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-demo-readiness-20261209/v121-gate-markers-hidden-package/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 800.0,
+  "playback_speed": 10.0,
+  "screenshot_delay_seconds": 80.0,
+  "capture": {
+    "id": "v121-active-airport-overview-800",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "graphics_rhi_override": "default",
+    "source_commit": "a35e4a7cf2d8d46c586c1f14600cf974e314c045",
+    "image": "evidence/goal53/after/v121-active-airport-overview-800-v121-active-airport-overview-800.png",
+    "image_sha256": "94340B7E4695CAB679F5A210A650DD1C1F575B40D812B0AF51C1E3E54314E7CD",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v121-active-airport-overview-800-v121-active-airport-overview-800.log",
+    "runtime_log_sha256": "7ED14D7CD5C447B75A0B6E36ACEE098A1BD68F9E5B9FCCB2FE62E5396A6D7876",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      43.7,
+      48.0,
+      48.8,
+      48.6,
+      48.8,
+      49.2,
+      49.0,
+      48.8,
+      48.0
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
