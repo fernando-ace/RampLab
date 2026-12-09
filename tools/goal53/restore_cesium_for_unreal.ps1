@@ -1,60 +1,83 @@
+[CmdletBinding()]
+param(
+    [switch]$CheckOnly
+)
+
 $ErrorActionPreference = 'Stop'
+$RepositoryRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$ProjectDirectory = Join-Path $RepositoryRoot 'unreal\RampLabViewer'
+$PluginDirectory = Join-Path $ProjectDirectory 'Plugins\CesiumForUnreal'
+$PluginDescriptor = Join-Path $PluginDirectory 'CesiumForUnreal.uplugin'
+$PinnedVersion = '2.29.1'
+$EngineMajorMinor = '5.8'
+$ReleaseAsset = 'https://github.com/CesiumGS/cesium-unreal/releases/download/v2.29.1/CesiumForUnreal-58-SourceOnly-v2.29.1.zip'
+$ExpectedSha256 = '19d103edb08cd6abe0d729386ec4d085d07d415e1b8922133807de7c3240ab0e'
 
-$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$ProjectDir = Join-Path $RepoRoot 'unreal/RampLabViewer'
-$PluginDir = Join-Path $ProjectDir 'Plugins/CesiumForUnreal'
-$PluginDescriptor = Join-Path $PluginDir 'CesiumForUnreal.uplugin'
-$RequiredVersion = '2.29.1'
-$RequiredEngine = '5.8.0'
-$ArchiveUrl = 'https://github.com/CesiumGS/cesium-unreal/releases/download/v2.29.1/CesiumForUnreal-58-SourceOnly-v2.29.1.zip'
-$ArchiveSha256 = '19d103edb08cd6abe0d729386ec4d085d07d415e1b8922133807de7c3240ab0e'
-
-function Assert-CompatiblePlugin([string]$DescriptorPath) {
-    if (-not (Test-Path -LiteralPath $DescriptorPath -PathType Leaf)) {
-        throw "Cesium plugin descriptor not found: $DescriptorPath"
+if (Test-Path -LiteralPath $PluginDescriptor -PathType Leaf) {
+    $Installed = Get-Content -Raw -LiteralPath $PluginDescriptor | ConvertFrom-Json
+    if ($Installed.VersionName -eq $PinnedVersion -and $Installed.EngineVersion -like "$EngineMajorMinor.*") {
+        Write-Output "Cesium for Unreal $PinnedVersion for Unreal $EngineMajorMinor is already available at $PluginDirectory"
+        exit 0
     }
-    $Descriptor = Get-Content -LiteralPath $DescriptorPath -Raw | ConvertFrom-Json
-    if ($Descriptor.VersionName -ne $RequiredVersion -or $Descriptor.EngineVersion -ne $RequiredEngine) {
-        throw "Cesium plugin mismatch at '$DescriptorPath': found $($Descriptor.VersionName) for Engine $($Descriptor.EngineVersion); required $RequiredVersion for Engine $RequiredEngine. No files were overwritten."
-    }
+    throw "A different Cesium plugin is already present at $PluginDirectory. It was left untouched; expected $PinnedVersion for Unreal $EngineMajorMinor."
 }
 
-if (Test-Path -LiteralPath $PluginDir) {
-    Assert-CompatiblePlugin $PluginDescriptor
-    Write-Output "Cesium for Unreal $RequiredVersion for Unreal Engine $RequiredEngine is already available at $PluginDir."
-    exit 0
+if ($CheckOnly) {
+    throw "Cesium for Unreal $PinnedVersion is not installed at $PluginDirectory. Rerun without -CheckOnly to restore the pinned public release."
 }
 
-$PluginParent = Split-Path -Parent $PluginDir
-New-Item -ItemType Directory -Path $PluginParent -Force | Out-Null
-$TempRoot = Join-Path ([IO.Path]::GetTempPath()) ("ramplab-cesium-" + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $TempRoot | Out-Null
+if (Test-Path -LiteralPath $PluginDirectory) {
+    throw "The plugin destination exists without its descriptor at $PluginDirectory. It was left untouched; inspect it before restoring."
+}
+
+$TemporaryRoot = Join-Path ([System.IO.Path]::GetTempPath()) "ramplab-cesium-$PinnedVersion-$([guid]::NewGuid().ToString('N'))"
+$ArchivePath = Join-Path $TemporaryRoot 'CesiumForUnreal.zip'
+$ExtractPath = Join-Path $TemporaryRoot 'extract'
+$PluginParent = Split-Path -Parent $PluginDirectory
+$StagingDirectory = Join-Path $PluginParent ".CesiumForUnreal.restore-$([guid]::NewGuid().ToString('N'))"
+
 try {
-    $ArchivePath = Join-Path $TempRoot 'CesiumForUnreal.zip'
-    $ExtractPath = Join-Path $TempRoot 'extract'
-    Invoke-WebRequest -Uri $ArchiveUrl -OutFile $ArchivePath
+    New-Item -ItemType Directory -Path $TemporaryRoot -Force | Out-Null
+    Invoke-WebRequest -Uri $ReleaseAsset -OutFile $ArchivePath
     $ActualSha256 = (Get-FileHash -LiteralPath $ArchivePath -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($ActualSha256 -ne $ArchiveSha256) {
-        throw "Cesium archive SHA-256 mismatch: expected $ArchiveSha256, received $ActualSha256."
+    if ($ActualSha256 -ne $ExpectedSha256) {
+        throw "Cesium release SHA-256 mismatch. Expected $ExpectedSha256, received $ActualSha256."
     }
 
     Expand-Archive -LiteralPath $ArchivePath -DestinationPath $ExtractPath
-    $Descriptors = @(Get-ChildItem -LiteralPath $ExtractPath -Filter 'CesiumForUnreal.uplugin' -File -Recurse)
-    if ($Descriptors.Count -ne 1) {
-        throw "Expected one CesiumForUnreal.uplugin in the verified archive; found $($Descriptors.Count)."
+    $Descriptor = Get-ChildItem -LiteralPath $ExtractPath -Filter 'CesiumForUnreal.uplugin' -File -Recurse | Select-Object -First 1
+    if ($null -eq $Descriptor) {
+        throw 'The verified Cesium archive did not contain CesiumForUnreal.uplugin.'
     }
-    Assert-CompatiblePlugin $Descriptors[0].FullName
-    Copy-Item -LiteralPath $Descriptors[0].Directory.FullName -Destination $PluginDir -Recurse
-    Assert-CompatiblePlugin $PluginDescriptor
-    Write-Output "Restored Cesium for Unreal $RequiredVersion for Unreal Engine $RequiredEngine to the project-local Plugins folder. UnrealBuildTool will compile the source-only plugin with the project."
+    $Candidate = Get-Content -Raw -LiteralPath $Descriptor.FullName | ConvertFrom-Json
+    if ($Candidate.VersionName -ne $PinnedVersion -or $Candidate.EngineVersion -notlike "$EngineMajorMinor.*") {
+        throw "The verified release descriptor is not Cesium $PinnedVersion for Unreal $EngineMajorMinor."
+    }
+
+    New-Item -ItemType Directory -Path $PluginParent -Force | Out-Null
+    New-Item -ItemType Directory -Path $StagingDirectory | Out-Null
+    Copy-Item -Path (Join-Path $Descriptor.Directory.FullName '*') -Destination $StagingDirectory -Recurse
+    if (!(Test-Path -LiteralPath (Join-Path $StagingDirectory 'CesiumForUnreal.uplugin') -PathType Leaf)) {
+        throw 'The staged Cesium plugin descriptor is missing.'
+    }
+    Move-Item -LiteralPath $StagingDirectory -Destination $PluginDirectory
+    Write-Output "Restored Cesium for Unreal $PinnedVersion for Unreal $EngineMajorMinor to $PluginDirectory"
 }
 finally {
-    $TempRootResolved = [IO.Path]::GetFullPath($TempRoot)
-    $SystemTempResolved = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
-    if (-not $TempRootResolved.StartsWith($SystemTempResolved, [StringComparison]::OrdinalIgnoreCase)) {
-        throw "Refusing to remove a temporary path outside the system temp directory: $TempRootResolved"
+    if (Test-Path -LiteralPath $TemporaryRoot) {
+        $ResolvedTemporaryRoot = (Resolve-Path -LiteralPath $TemporaryRoot).Path
+        $ResolvedSystemTemp = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath())
+        if (!$ResolvedTemporaryRoot.StartsWith($ResolvedSystemTemp, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to clean temporary path outside the system temp directory: $ResolvedTemporaryRoot"
+        }
+        Remove-Item -LiteralPath $ResolvedTemporaryRoot -Recurse -Force
     }
-    if (Test-Path -LiteralPath $TempRootResolved) {
-        Remove-Item -LiteralPath $TempRootResolved -Recurse -Force
+    if (Test-Path -LiteralPath $StagingDirectory) {
+        $ResolvedStagingDirectory = (Resolve-Path -LiteralPath $StagingDirectory).Path
+        $ResolvedProjectDirectory = (Resolve-Path -LiteralPath $ProjectDirectory).Path
+        if (!$ResolvedStagingDirectory.StartsWith($ResolvedProjectDirectory, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to clean staging path outside the project directory: $ResolvedStagingDirectory"
+        }
+        Remove-Item -LiteralPath $ResolvedStagingDirectory -Recurse -Force
     }
 }

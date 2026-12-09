@@ -19,7 +19,57 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v95 packaged camera timing and fixed-suite repeat — 2026-12-09
+## Current review — v97 CEO Hero packaged runtime — 2026-12-09
+
+The v97 camera-only iteration adds a manually selectable, wider `CEO Hero` snapshot-follow preset and uses it in the late internship showcase chapter. The original `Cinematic` preset and simulator behavior remain unchanged. The UE 5.8.3 Win64 Development package built successfully from source commit `a12e07a1a227d061eba0ff3d6cdb68287953b522`; runtime launcher SHA-256 is `5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10`. It used the locally modified, uncommitted `DefaultEngine.ini` (SHA-256 `49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6`), so this package is not a clean committed-configuration reproduction.
+
+The unchanged 13-view packaged suite at 1920×1200 measured 37.5–61.9 FPS. Five views fell below the original 45 FPS floor (Runway 37.9, Fuel Follow Side 38.2, Cinematic Hero 40.6, Debug 38.3, Presentation 37.5). Warmed Overview samples were 55.0, 44.9, 44.6, and 46.3 FPS; therefore the warmed gate also fails. All sampled views reported zero frames over 500 ms. Full direct evidence, hashes, per-view state markers and logs are in the [v97 fixed-suite index](../evidence/goal53/runtime/goal53-v97-ceo-hero-fixed-20261209-index.json).
+
+Direct review of actual packaged [CEO Hero](../evidence/goal53/after/goal53-v97-ceo-hero-sim2200.png), [active aircraft service](../evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-active-aircraft-service.png), [GSE yard](../evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-gse-focused.png), [apron](../evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-apron-operation.png), and [taxi](../evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-taxi-operation.png) captures finds a mixed result. The Hero shot no longer crops the aircraft; the yard close-up presents the project-owned baggage tractors/trailers, pushback tug, service equipment, fencing and shelter at useful scale. These are incremental composition/detail strengths. The overview and apron remain dominated by broad, uniform gray pavement and flat green terrain, with sparse buildings/activity at airport scale. The taxi view does not convincingly show an aircraft moving on the paved surface. The required visual questions and three portfolio-worthy airport-wide views therefore still fail.
+
+The 90-second [v97 capture](../evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v97-ceo-hero-draft.mp4) is Windows Graphics Capture footage from the packaged runtime at 1920×1200/30 fps and 36× simulator playback. Its log records backup-cart dispatches and three completed pushbacks, but only AX101 and AR401 depart before cutoff; AR502 has completed pushback but has not departed. It also records 52 baggage-trailer history rebases during the accelerated run. Thus the clip documents simulator-driven events, but it does not yet establish smooth trailer motion or a complete, polished turnaround/recovery story. It is a diagnostic draft, not a CEO-ready video. The [capture sidecar](../evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v97-ceo-hero-draft.json) and [runtime log](../evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v97-ceo-hero-draft.runtime.log) record its package identity and timeline.
+
+| Goal 53 / internship gate | v97 result |
+|---|---|
+| Packaged UE 5.8.3 Win64 Game build and runtime | **PASS.** Actual packaged screenshots/video; source and executable hashes recorded. |
+| CEO Hero aircraft framing and detailed GSE-yard shot | **IMPROVED, PARTIAL.** Direct packaged frames; neither changes the airport-wide visual result. |
+| Original airport-wide, pavement, taxi and three portfolio-image visual gate | **FAIL.** Flat/open environment, sparse airport scale, and weak taxi-to-pavement presentation remain. |
+| 13-view FPS floor | **FAIL.** 37.5–61.9 FPS; five views below 45. |
+| Warmed Overview FPS floor | **FAIL.** 44.6–55.0 FPS, with two sub-45 samples. |
+| Sampled frame time | **PASS for these captures.** Zero sampled frames over 500 ms. |
+| Disruption recovery and full flight lifecycle in video | **PARTIAL.** Backup dispatches and three pushbacks logged; only two of three flights depart before cutoff. |
+| Smooth plausible baggage train | **FAIL / unproven.** 52 history rebases during 36× recording. |
+| Polished 60–90 second employer video and reliable live demo | **FAIL.** Current footage is diagnostic; default-RHI package settings and repeatable live workflow remain unresolved. |
+| Simulator/safety boundary, synthetic scenery, KAUO status and spend | **PRESERVED.** C++ remains authoritative; no KAUO geometry/status change; $0. |
+| Goal 53 / internship demonstration complete | **NO.** Continue; original thresholds are unchanged. |
+
+The preceding terrain-grade/Cesium investigation is recorded below as the v96b review.
+
+### Previous review — v96b terrain-grade package, camera review, and Cesium restore — 2026-12-09
+
+The terrain base is now placed 7 cm below the synthetic airport's nominal operational grade, and procedural trees use that same grade. This corrects the previous 115 cm terrain drop without changing simulator geometry or authority. It is a ground-alignment fix, not a material airport-wide visual leap.
+
+The fresh [v96b packaged 13-view index](../evidence/goal53/runtime/goal53-v96b-terrain-grade-fixed-20261209-index.json) records runtime launcher SHA-256 `5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10`, project config SHA-256 `49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6`, and scenario SHA-256 `F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C`. The source correction is now committed as `0a2589d2d01a1119b605d35a2aebd20941498208`; the package used a modified, uncommitted local `DefaultEngine.ini`, so its config is not a clean checkout reproduction. The index now records the source commit and that local config state explicitly.
+
+The first full run measured 35.9–80.1 FPS; Taxi and Fuel Follow Side were below 45, and warmed Overview samples were 50.5, 47.1, 42.6, and 39.3 FPS, so the warmed gate failed. The [v96b repeat index](../evidence/goal53/runtime/goal53-v96b-terrain-grade-repeat-20261209-index.json) measured 30.5–53.4 FPS with nine views below 45 and warmed Overview 30.8–37.5 FPS. The same-period [v95 control index](../evidence/goal53/runtime/goal53-v95-control-repeat-20261209-index.json) measured 31.5–53.6 FPS with nine views below 45, showing that the poor repeat is not isolated to the terrain edit. All three runs report zero sampled frames over 500 ms. Performance acceptance is therefore not reproducible in these recent runs and remains **FAIL / UNPROVEN**; the earlier v96 one-run pass and v95 earlier pass do not override the failures.
+
+Direct review of the packaged [CEO Establishing view at simulation second 2,213](../evidence/goal53/after/goal53-v96b-ceo-establishing-sim2200.png) and [Cinematic view at second 2,214](../evidence/goal53/after/goal53-v96b-cinematic-sim2200.png), with their [hash and capture metadata](../evidence/goal53/runtime/goal53-v96b-extra-camera-review.json), confirms the airport-wide visual gate remains **FAIL**. The CEO view includes terminal, hangars and an aircraft, but empty green terrain and broad apron dominate; GSE is too small to read. The closer aircraft view crops the aircraft at frame edge and still has bare, repetitive pavement. Neither is suitable as a final employer image.
+
+The earlier 92-second [v95 packaged-runtime video](../evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v95-camera-timing.mp4) remains diagnostic only: it logs the baggage outage and backup dispatch and two departures, but the third flight is active at cutoff and trailer-history rebases remain visible. No polished employer video or verified live-demo workflow is available yet.
+
+CesiumForUnreal is available locally: the project-ignored plugin directory contains version 2.29.1 for Unreal 5.8, Apache-2.0 licensed, with source and a successful packaged runtime. Synthetic Demo Airport logs confirm no geographic provider is used, so the demo does not require ion credentials. Added [`restore_cesium_for_unreal.ps1`](../tools/goal53/restore_cesium_for_unreal.ps1), which leaves a matching plugin untouched and can restore the public UE 5.8 source-only release when absent, verifying SHA-256 `19d103edb08cd6abe0d729386ec4d085d07d415e1b8922133807de7c3240ab0e`. The pinned [official Cesium v2.29.1 release](https://github.com/CesiumGS/cesium-unreal/releases/tag/v2.29.1) requires no account or marketplace action. Its installed plugin remains excluded by the existing ignore rule; the script makes a clean checkout reproducible without committing engine binaries.
+
+| Gate | v96b/current disposition |
+|---|---|
+| Terrain grade alignment | **Improved.** Terrain and trees align to the synthetic airport's nominal grade; no simulator geometry or state changed. |
+| Fixed-view and warmed performance | **FAIL / UNPROVEN.** Repeated v96b and same-period v95 runs have sub-45 views; v96b repeat warmed Overview is also below 45. Zero sampled frames exceed 500 ms. |
+| Airport and aircraft/GSE visual acceptance | **FAIL.** Packaged CEO and Cinematic reviews still show sparse scenery, empty pavement, small GSE and poor framing. |
+| Disruption, recovery, turnarounds and baggage train | **PARTIAL / FAIL.** Simulator logs demonstrate the outage and backup assignment; video has only two departures, and coupled-trailer motion remains implausible. |
+| Cesium availability | **AVAILABLE locally and reproducible.** UE 5.8-compatible 2.29.1 is present; the restore script pins the official Apache-2.0 source-only release and checksum. |
+| Employer-ready video and live workflow | **FAIL.** Existing footage is diagnostic; visuals, trailer motion, performance repeatability, and live presentation readiness remain open. |
+| Goal 53 completion | **NO.** Continue; no acceptance threshold changed. |
+
+### Previous review — v95 packaged camera timing and fixed-suite repeat — 2026-12-09
 
 I adjusted only the internship camera director: the 1,300-second baggage chapter holds on the aircraft stand instead of cutting to a baggage-only follow shot, and the service-pair camera begins at 1,800 seconds after the assigned cart has started its approach. The camera remains driven by simulator time and reads authoritative snapshots; no operation, route, scenario or simulator state changed. A fresh UE 5.8.3 Win64 Development package was built from this source. Runtime executable SHA-256: `71eae9dd81412ad9afeb700083a1a3510fcb8d0f9fc605ce48445a833308853e`.
 
