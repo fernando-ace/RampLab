@@ -1,5 +1,24 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
+## Updated objective and acceptance criteria
+
+Goal 53's immediate objective is to make RampLab genuinely ready for a compelling 60–90 second demonstration and a reliable live walkthrough for a prospective employer at Autonoma.ai. Use the existing project and synthetic Demo Airport, prioritize the highest-impact presentation improvements, review previous attempts before changing direction, and iterate against actual packaged-runtime captures.
+
+These demonstration requirements are additive. They do not waive or lower any original Goal 53 visual, packaged-runtime, simulator regression, safety, or performance gate documented in the original brief and evidence. In particular, retain the original visual bar, all required packaged views, the fixed 13-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Passing tests, builds, FPS measurements, editor screenshots, or offline renders alone cannot establish completion.
+
+Additional demonstration acceptance criteria:
+
+- The synthetic airport reads as a coherent, realistic place, with professional lighting, environmental detail, believable aircraft and GSE, strong overview and close compositions, and smooth plausible motion. Aim for Autoverse-like presentation clarity without implying equivalent production capability.
+- The actual packaged runtime clearly demonstrates aircraft taxiing, ground-service dispatch and movement, baggage handling, aircraft turnarounds, and an operational disruption with intelligent recovery.
+- The deterministic C++23 simulator remains the sole operational authority. Viewer poses, assignments, routes, service state, and recovery come from authoritative snapshots/events; do not add Unreal-authored operational movement or unsupported decisions.
+- Deliver and review an accurate, polished 60–90 second video captured from the packaged runtime. Document and verify a repeatable live-demo workflow.
+- Polish the GitHub README with an accurate architecture diagram, technical accomplishments, packaged-runtime screenshots, demo instructions, and clear distinctions between synthetic/simulated and production-ready capabilities.
+- Preserve deterministic regression and all safety checks. Keep KAUO `DATA_BLOCKED`, do not invent its authoritative geometry or weaken validation, and keep the synthetic Demo Airport clearly separate from KAUO.
+- Spend remains strictly zero. Do not purchase assets or services, start paid trials, incur charges, accept account terms, or request manual asset installation merely because production assets are unavailable. Prefer original project-owned and legally usable assets. Do not copy proprietary models or branding. Investigate dependency/import blockers through available public or local methods without account interaction or unrelated environment changes.
+- Keep reports and evidence current with packaged builds and hashes, direct visual review, exact performance measurements, simulator/regression results, video and live-demo paths, limitations, and a gate-by-gate pass/fail matrix. Preserve unrelated user work.
+
+Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
+
 ## Current review — v95 packaged camera timing and fixed-suite repeat — 2026-12-09
 
 I adjusted only the internship camera director: the 1,300-second baggage chapter holds on the aircraft stand instead of cutting to a baggage-only follow shot, and the service-pair camera begins at 1,800 seconds after the assigned cart has started its approach. The camera remains driven by simulator time and reads authoritative snapshots; no operation, route, scenario or simulator state changed. A fresh UE 5.8.3 Win64 Development package was built from this source. Runtime executable SHA-256: `71eae9dd81412ad9afeb700083a1a3510fcb8d0f9fc605ce48445a833308853e`.
