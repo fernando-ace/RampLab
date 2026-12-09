@@ -1816,6 +1816,28 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     }
                 }
                 CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, CameraFollowDeltaSeconds, FollowSpeed);
+                if (bDemoTaxi && FParse::Param(FCommandLine::Get(), TEXT("RampLabTaxiCameraDiagnostics"))) {
+                    static double LastTaxiCameraProbeSeconds = -1.0;
+                    const double Now = GetWorld()->GetTimeSeconds();
+                    if (Now - LastTaxiCameraProbeSeconds >= 1.0) {
+                        const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get();
+                        FVector2D ScreenPosition = FVector2D::ZeroVector;
+                        const bool bProjected = RenderedAircraft != nullptr
+                            && GetWorld()->GetFirstPlayerController() != nullptr
+                            && GetWorld()->GetFirstPlayerController()->ProjectWorldLocationToScreen(
+                                RenderedAircraft->GetStaticMeshComponent()->Bounds.Origin, ScreenPosition, true);
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("GOAL53_SELECTED_TAXI_CAMERA sim_s=%lld flight=%s surface=%s position_m=(%.2f,%.2f) actor_cm=%s bounds_cm=%s camera_focus_cm=%s projected=%s screen=(%.1f,%.1f) yaw=%.1f pitch=%.1f"),
+                            static_cast<long long>(Subsystem->GetPlaybackTime().count()),
+                            UTF8_TO_TCHAR(Aircraft->flight_number.c_str()),
+                            UTF8_TO_TCHAR(Aircraft->surface_state.c_str()), Position.x_m, Position.y_m,
+                            RenderedAircraft == nullptr ? TEXT("none") : *RenderedAircraft->GetActorLocation().ToCompactString(),
+                            RenderedAircraft == nullptr ? TEXT("none") : *RenderedAircraft->GetStaticMeshComponent()->Bounds.Origin.ToCompactString(),
+                            *CameraFocus.ToCompactString(), bProjected ? TEXT("true") : TEXT("false"),
+                            ScreenPosition.X, ScreenPosition.Y, CameraYaw, CameraPitch);
+                        LastTaxiCameraProbeSeconds = Now;
+                    }
+                }
             }
         } else if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Vehicle")
             || AppliedCameraPreset == TEXT("Demo Service Follow")

@@ -765,6 +765,46 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddFootprint(FString(TEXT("DemoSurface_")) + UTF8_TO_TCHAR(Region.id.c_str()), Region.footprint, Surface, 8.0);
                 }
 
+                // The C++ surface snapshot can place a runway departure queue
+                // west of the taxiway's authored polygon as queue slots accrue.
+                // Render a collisionless visual shoulder over that existing
+                // simulator-defined queue lane; do not change the airport
+                // design, graph, route, or safety model.
+                const auto TaxiwayA = std::ranges::find_if(Design.regions,
+                    [](const airside::AirportSurfaceRegion& Region) {
+                        return Region.id == "TAXIWAY_A" && Region.kind == "taxiway";
+                    });
+                if (TaxiwayA != Design.regions.end() && TaxiwayA->footprint.size() >= 3
+                    && !Design.runways.empty()) {
+                    double TaxiMinX = TaxiwayA->footprint.front().x_m;
+                    double TaxiMaxX = TaxiMinX;
+                    double TaxiMinY = TaxiwayA->footprint.front().y_m;
+                    double TaxiMaxY = TaxiMinY;
+                    for (const auto& Point : TaxiwayA->footprint) {
+                        TaxiMinX = FMath::Min(TaxiMinX, Point.x_m);
+                        TaxiMaxX = FMath::Max(TaxiMaxX, Point.x_m);
+                        TaxiMinY = FMath::Min(TaxiMinY, Point.y_m);
+                        TaxiMaxY = FMath::Max(TaxiMaxY, Point.y_m);
+                    }
+                    double RunwayMinX = FMath::Min(Design.runways.front().threshold_09.x_m,
+                        Design.runways.front().threshold_27.x_m);
+                    for (const auto& Runway : Design.runways) {
+                        RunwayMinX = FMath::Min(RunwayMinX,
+                            FMath::Min(Runway.threshold_09.x_m, Runway.threshold_27.x_m));
+                    }
+                    if (RunwayMinX < TaxiMinX && TaxiMaxY > TaxiMinY) {
+                        const std::vector<airside::Point2d> QueueLaneFootprint = {
+                            {RunwayMinX, TaxiMinY}, {TaxiMinX, TaxiMinY},
+                            {TaxiMinX, TaxiMaxY}, {RunwayMinX, TaxiMaxY}
+                        };
+                        AddFootprint(TEXT("DemoVisualOnlyDepartureQueuePavement"),
+                            QueueLaneFootprint, Taxiway, 8.0);
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("GOAL53_VISUAL_ONLY_DEPARTURE_QUEUE_PAVEMENT x_m=(%.1f,%.1f) y_m=(%.1f,%.1f) collision=false simulator_design_unchanged=true"),
+                            RunwayMinX, TaxiMinX, TaxiMinY, TaxiMaxY);
+                    }
+                }
+
                 auto IsOnDesignSurface = [&Design](airside::Point2d Point) {
                     for (const auto& Region : Design.regions) {
                         if (Region.footprint.size() < 3) continue;
