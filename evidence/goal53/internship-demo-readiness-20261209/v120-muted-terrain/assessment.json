@@ -17,7 +17,7 @@
   "performance": {
     "maximum_frame_delta_seconds": 0.345,
     "minimum_fps": 75.7,
-    "gate": "Single warmed view exceeds 45 FPS with no sampled >500 ms frames; full 12-view suite not rerun.",
+    "gate": "Full original default-RHI 12-view suite and warmed Overview both passed; fixed min 46.1 FPS and warmed min 65.4 FPS; all samples reported zero >500 ms frames.",
     "frames_over_500ms": [
       0,
       0,
@@ -32,7 +32,37 @@
       77.6,
       77.6,
       77.3
-    ]
+    ],
+    "full_fixed_suite": {
+      "index": "evidence/goal53/runtime/goal53-v120-default-fixed-20261209-index.json",
+      "index_sha256": "dbc8befb397552b54f9747a435f90a65738746ee5899a0b5c460543bab6f22e5",
+      "reference_view_count": 12,
+      "resolution": "1920x1200",
+      "fps_min": 46.1,
+      "fps_max": 67.8,
+      "views_below_45_fps": [],
+      "frames_over_500ms_total": 0,
+      "all_views_captured_simulation_state": true,
+      "passed": true
+    },
+    "warmed_overview": {
+      "duration_seconds": 35,
+      "fps_samples": [
+        68.5,
+        69.1,
+        68.7,
+        65.4
+      ],
+      "fps_min": 65.4,
+      "fps_max": 69.1,
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    }
   },
   "visual_assessment": {
     "field_palette": "More muted and less lime; broad fields remain visually uniform.",
@@ -57,6 +87,7 @@
     "warmed-overview.json": "18a1068a7111c1d4bb4050be78f3e625d550446d889cecf83150c417a99598d5",
     "overview-preview.json": "9caac66efbbc4661b7415bd9d2db92e6e2f7652286b7e4b40e61c4ee14c6e5e3",
     "baggage-follow-29s.png": "f51840a992646627f132da904ca5496c44b5e9b24482beb02595bf7240fb018e",
-    "warmed-overview.runtime.log": "a28785607222bd0761b4ddf58b7a9adfc5c6994c91e84f5b8bb55c817db2e263"
+    "warmed-overview.runtime.log": "a28785607222bd0761b4ddf58b7a9adfc5c6994c91e84f5b8bb55c817db2e263",
+    "fixed_suite_index_sha256": "dbc8befb397552b54f9747a435f90a65738746ee5899a0b5c460543bab6f22e5"
   }
 }
