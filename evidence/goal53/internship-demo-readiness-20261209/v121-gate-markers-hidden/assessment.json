@@ -1,0 +1,61 @@
+{
+  "iteration": "v121 presentation gate-status cleanup",
+  "runtime": "UE 5.8.3 Win64 Development packaged runtime",
+  "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+  "source_commit_note": "The full capture started before the one-file source change was committed. The exact compiled diff was subsequently committed unchanged at this SHA; no source edits followed packaging.",
+  "build": {
+    "editor_target": "PASS",
+    "packaged_buildcookrun": "PASS",
+    "package_launcher_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+    "game_binary_sha256": "8F1583BE6E2F4BC567CBCAF872997467533873DE24C59A11673FDEBE0474DFB6",
+    "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+    "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C"
+  },
+  "change": {
+    "presentation": "Hide simulator gate-availability cubes; retain them in explicit Debug mode.",
+    "simulator_authority_changed": false,
+    "camera_or_acceptance_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "full_default_rhi_suite": {
+    "index": "evidence/goal53/runtime/v121-gate-markers-hidden-index.json",
+    "index_sha256": "C06D89C42DC4C0FC929EA224AC2CCFC1689E6EC627BDE3EC6E424D938F441D33",
+    "fixed_view_count": 12,
+    "resolution": "1920x1200",
+    "reference_fps_min": 36.9,
+    "reference_fps_max": 66.5,
+    "views_below_45_fps": {
+      "active-aircraft-service": 40.1,
+      "low-angle-aircraft": 37.6,
+      "debug-mode-proof": 36.9,
+      "presentation-mode-proof": 42.1
+    },
+    "warmed_overview_fps_samples": [40.8, 46.4, 47.6, 48.0],
+    "frames_over_500ms_total": 0,
+    "performance_gate_passed": false
+  },
+  "focused_repeat": {
+    "index": "evidence/goal53/runtime/v121-gate-markers-hidden-rerun-index.json",
+    "index_sha256": "53B49E7555AFEBC4810D3B6D166DCADD4012F10CDC24B4D165E2557A193B4B04",
+    "reference_fps_min": 39.5,
+    "views_below_45_fps": {"debug-mode-proof": 39.5},
+    "warmed_overview_fps_samples": [46.5, 50.1, 50.7, 51.0],
+    "debug_repeat_fps": 38.3,
+    "debug_d3d11_fps": 41.5,
+    "d3d11_warmed_overview_fps_samples": [46.6, 44.7, 46.2, 47.6],
+    "frames_over_500ms_total": 0
+  },
+  "visual_assessment": {
+    "gate_marker_cleanup": "PASS as a presentation subgate",
+    "airport_wide_visual_gate": "FAIL",
+    "remaining": [
+      "Broad uniform apron and terrain",
+      "Sparse distant scenery and repeated tree silhouettes",
+      "Service equipment remains small in airport-wide views",
+      "Latest complete 80-second video remains an engineering draft"
+    ]
+  },
+  "simulator_regression": "232/232 CTest carried forward from v111; simulator and safety sources were not changed in v121.",
+  "goal_53_complete": false
+}

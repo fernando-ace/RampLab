@@ -1,0 +1,49 @@
+{
+  "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-demo-readiness-20261209/v121-gate-markers-hidden-package/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 1,
+    "reference_fps_min": 38.3,
+    "reference_fps_max": 38.3,
+    "views_below_45_fps": {
+      "debug-mode-proof": 38.3
+    },
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+      "image": "evidence/goal53/after/v121-debug-rerun-2-debug-mode-proof.png",
+      "image_sha256": "0FFD07D59FA0148061DC453EFC3CF7991147FA3CAFDEE095A6BC0035E4C4C374",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v121-debug-rerun-2-debug-mode-proof.log",
+      "runtime_log_sha256": "BB717ABC25A8698BD82C9939A87958EB8CE8C62C61142468C2085F19C0CD34E9",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        38.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "d3d11",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-demo-readiness-20261209/v121-gate-markers-hidden-package/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 2,
+    "reference_fps_min": 41.5,
+    "reference_fps_max": 41.5,
+    "views_below_45_fps": {
+      "debug-mode-proof": 41.5
+    },
+    "frames_over_500ms_samples": 0,
+    "warmed_overview_fps_samples": [
+      46.6,
+      44.7,
+      46.2,
+      47.6
+    ],
+    "warmed_overview_fps_gate_passed": false
+  },
+  "reference_views": [
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "d3d11",
+      "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+      "image": "evidence/goal53/after/v121-debug-d3d11-probe-debug-mode-proof.png",
+      "image_sha256": "2C8C6A7EC254686D80602041F85AF68E387F528059E4F2CBE97A8310EF4D34D1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v121-debug-d3d11-probe-debug-mode-proof.log",
+      "runtime_log_sha256": "8D6084EA6C5E442FC1FA626CDC8FF41E0BFAFAD145BD1BC3CE0923962339ED7F",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "warmed30-airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "d3d11",
+      "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+      "image": "evidence/goal53/after/v121-debug-d3d11-probe-warmed30-airport-overview.png",
+      "image_sha256": "9288A04D03F88C4A8B37254114BDF3CA667C021AD78E0BB566CEE88D875F644E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v121-debug-d3d11-probe-warmed30-airport-overview.log",
+      "runtime_log_sha256": "DF8F855816CD4F39B3FF349629A9E01D9E6F06FE9EB4F8F222420B7F92BC5121",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.6,
+        44.7,
+        46.2,
+        47.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "graphics_rhi_override": "d3d11",
+    "source_commit": "34896e6a95c19656e098279c11cdea9aa2dc22d9",
+    "image": "evidence/goal53/after/v121-debug-d3d11-probe-warmed30-airport-overview.png",
+    "image_sha256": "9288A04D03F88C4A8B37254114BDF3CA667C021AD78E0BB566CEE88D875F644E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v121-debug-d3d11-probe-warmed30-airport-overview.log",
+    "runtime_log_sha256": "DF8F855816CD4F39B3FF349629A9E01D9E6F06FE9EB4F8F222420B7F92BC5121",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      46.6,
+      44.7,
+      46.2,
+      47.6
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
