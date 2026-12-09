@@ -375,7 +375,9 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000 && !bTaxiChapterActive) {
+            if (Time >= 3600 && !bTaxiChapterActive) {
+                DesiredStage = 11; DesiredPreset = TEXT("CEO Establishing");
+            } else if (Time >= 3000 && !bTaxiChapterActive) {
                 // Keep an aircraft-centered composition through the gap after
                 // earlier departures. The prior establishing cut left several
                 // seconds of empty apron before the final taxi began.
@@ -391,8 +393,10 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // follows simulator time, while all service and movement decisions
             // remain owned by the C++ snapshot.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 1800 && bBaggageChapterActive) {
-                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
+            else if (Time >= 1420 && bBaggageChapterActive) {
+                // Hold a higher, wider gate composition while the assigned
+                // baggage train reaches and serves the aircraft.
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Stand Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
                 // Give the arriving baggage train a dedicated snapshot-follow
                 // shot before the paired aircraft/service composition begins.
@@ -2301,9 +2305,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("Demo Stand Follow")) {
         // Hold a closer aircraft composition after taxi-in completes and before
         // the simulator assigns baggage service. This is presentation-only.
-        CameraFocus = ToWorld({-410.0, 275.0}, 280.0f); CameraDistance = 13000.0f;
-        CameraYaw = -35.0f; CameraPitch = -18.0f;
-        CameraComponent->SetFieldOfView(50.0f);
+        CameraFocus = ToWorld({-410.0, 275.0}, 280.0f); CameraDistance = 10000.0f;
+        CameraYaw = -35.0f; CameraPitch = -34.0f;
+        CameraComponent->SetFieldOfView(55.0f);
     } else if (bDemoAirport && Preset == TEXT("Follow Aircraft")) {
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {

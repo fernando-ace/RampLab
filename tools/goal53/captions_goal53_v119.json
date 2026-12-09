@@ -1,0 +1,13 @@
+[
+  {"start_seconds": 0, "end_seconds": 5, "text": "RAMPLAB  |  DETERMINISTIC C++23 AIRPORT OPERATIONS"},
+  {"start_seconds": 5, "end_seconds": 14, "text": "AIRCRAFT TAXI  |  Movement follows simulator snapshots"},
+  {"start_seconds": 14, "end_seconds": 21, "text": "SYNTHETIC DEMO AIRPORT  |  Arrivals and gate assignment"},
+  {"start_seconds": 21, "end_seconds": 24, "text": "BAGGAGE CART OUTAGE  |  Backup reassigned by the C++ engine"},
+  {"start_seconds": 24, "end_seconds": 33, "text": "BAGGAGE TRAIN  |  Snapshot-driven vehicle and trailer movement"},
+  {"start_seconds": 33, "end_seconds": 42, "text": "TURNAROUND  |  Recovery and service state remain simulator-owned"},
+  {"start_seconds": 42, "end_seconds": 54, "text": "PUSHBACK AND RUNWAY QUEUE  |  Engine-owned aircraft movement"},
+  {"start_seconds": 54, "end_seconds": 62, "text": "AX101 DEPARTURE  |  Shared runway sequencing"},
+  {"start_seconds": 62, "end_seconds": 67, "text": "AR401 DEPARTURE  |  C++ engine releases the runway"},
+  {"start_seconds": 67, "end_seconds": 78, "text": "AR502 TAXI-OUT  |  Aircraft motion follows simulator snapshots"},
+  {"start_seconds": 78, "end_seconds": 80, "text": "SCENARIO COMPLETE  |  3 departures; 0 safety failures or collisions"}
+]
