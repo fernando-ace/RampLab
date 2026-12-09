@@ -1,0 +1,20 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-20261209/v111-baggage-follow-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-20261209/v111-baggage-follow-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "e5d68fc4bcdf2b9ee71239f1b091c56107c7153f943f778848a86a39c98e2894",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": null,
+  "rhi_override": "d3d11",
+  "camera_sequence": "simulator-time-driven presentation stages",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 45.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 4.0,
+  "expected_frames": 2400,
+  "preview_only": false,
+  "capture_wall_seconds": 81.16,
+  "video": "evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v111-baggage-story.mp4"
+}

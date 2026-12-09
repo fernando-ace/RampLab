@@ -376,12 +376,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000 && !bTaxiChapterActive) {
-                DesiredStage = 10; DesiredPreset = TEXT("CEO Establishing");
+                // Keep an aircraft-centered composition through the gap after
+                // earlier departures. The prior establishing cut left several
+                // seconds of empty apron before the final taxi began.
+                DesiredStage = 6; DesiredPreset = TEXT("Demo Stand Follow");
             } else if (Time >= 3000 && bTaxiChapterActive) {
-                // Keep the closing chapter on the snapshot-driven aircraft
-                // follow while a departure is still active. An establishing
-                // cut here stranded the last aircraft at the edge of a wide,
-                // empty frame in the 90-second packaged capture.
                 DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow");
             }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
@@ -395,7 +394,9 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             else if (Time >= 1800 && bBaggageChapterActive) {
                 DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
-                DesiredStage = 6; DesiredPreset = TEXT("Demo Stand Follow");
+                // Give the arriving baggage train a dedicated snapshot-follow
+                // shot before the paired aircraft/service composition begins.
+                DesiredStage = 6; DesiredPreset = TEXT("Demo Baggage Follow");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes
@@ -1959,8 +1960,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             : (VehicleWorldPosition + AircraftWorldPosition) * 0.5f + FVector(0.0f, 0.0f, 300.0f);
                         CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                             PlaybackScaledFollowSpeed);
-                        const float DesiredDistance = bVehicleApproachingStand ? 4200.0f
-                            : FMath::Clamp(7200.0f + PairDistance * 0.28f, 8000.0f, 11500.0f);
+                        const float DesiredDistance = bVehicleApproachingStand ? 3600.0f
+                            : FMath::Clamp(4700.0f + PairDistance * 0.16f, 5200.0f, 7600.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
@@ -1971,7 +1972,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         } else {
                             CameraYaw = 180.0f;
                         }
-                        CameraPitch = bVehicleApproachingStand ? -12.0f : -14.0f;
+                        CameraPitch = bVehicleApproachingStand ? -9.0f : -11.0f;
                     } else {
                         CameraFocus = FMath::VInterpTo(CameraFocus,
                             VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,

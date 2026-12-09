@@ -94,7 +94,9 @@ def main() -> None:
             "x=64:y=48:fontsize=38:fontcolor=white:"
             "shadowcolor=black:shadowx=2:shadowy=2:"
             "box=1:boxcolor=black@0.66:boxborderw=16:"
-            f"enable='between(t,{start},{end})'"
+            # Use a half-open interval so adjacent chapter labels never render
+            # together on the shared boundary frame.
+            f"enable='gte(t,{start})*lt(t,{end})'"
         )
     output.parent.mkdir(parents=True, exist_ok=True)
     command = [

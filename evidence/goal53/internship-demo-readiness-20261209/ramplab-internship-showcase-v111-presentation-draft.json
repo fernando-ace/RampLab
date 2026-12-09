@@ -1,0 +1,69 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v111-baggage-story.mp4",
+  "source_sha256": "2bbb6a2f7b9843b5bd6a84f037a98f3deab7e7cbcddb740828c1cbdefe25f8ce",
+  "output": "evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v111-presentation-draft.mp4",
+  "output_sha256": "56e3310cdefc4020fd48184c369548b9bfba7a6809530ff64be17f59fba79b03",
+  "fps": 30,
+  "duration_seconds": 80,
+  "caption_source": "tools/goal53/captions_goal53_v111.json",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 5.0,
+      "text": "RAMPLAB  |  DETERMINISTIC C++23 AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 5.0,
+      "end_seconds": 14.0,
+      "text": "AIRCRAFT TAXI  |  Movement follows simulator snapshots"
+    },
+    {
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "text": "SYNTHETIC DEMO AIRPORT  |  Arrivals and gate assignment"
+    },
+    {
+      "start_seconds": 21.0,
+      "end_seconds": 24.0,
+      "text": "BAGGAGE CART OUTAGE  |  Backup reassigned by the C++ engine"
+    },
+    {
+      "start_seconds": 24.0,
+      "end_seconds": 33.0,
+      "text": "BAGGAGE TRAIN  |  Snapshot-driven vehicle and trailer movement"
+    },
+    {
+      "start_seconds": 33.0,
+      "end_seconds": 42.0,
+      "text": "TURNAROUND  |  Recovery and service state remain simulator-owned"
+    },
+    {
+      "start_seconds": 42.0,
+      "end_seconds": 54.0,
+      "text": "PUSHBACK AND RUNWAY QUEUE  |  Engine-owned aircraft movement"
+    },
+    {
+      "start_seconds": 54.0,
+      "end_seconds": 62.0,
+      "text": "AX101 DEPARTURE  |  Shared runway sequencing"
+    },
+    {
+      "start_seconds": 62.0,
+      "end_seconds": 67.0,
+      "text": "AR401 DEPARTURE  |  C++ engine releases the runway"
+    },
+    {
+      "start_seconds": 67.0,
+      "end_seconds": 78.0,
+      "text": "AR502 TAXI-OUT  |  Aircraft motion follows simulator snapshots"
+    },
+    {
+      "start_seconds": 78.0,
+      "end_seconds": 80.0,
+      "text": "SCENARIO COMPLETE  |  3 departures; 0 safety failures or collisions"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}
