@@ -4338,3 +4338,25 @@ The package source is unchanged from `bb440ad3`; no simulator, safety, or airpor
 | Internship presentation ready / Goal 53 complete | NO | Visual, fixed-view FPS, baggage smoothness, and final-video gates remain open |
 
 The next improvement should target scene density and scale-aware composition using retained assets already present in the project, while profiling the four low-performing fixed views. Repeating broad asset searches, changing the required camera set, or relaxing quality/performance thresholds would not address the measured failures. Goal 53 remains active and incomplete.
+
+### Internship-readiness continuation — v97 packaged render profiles — 2026-12-09
+
+To distinguish persistent rendering cost from first-sample noise, I captured Unreal Insights CPU/GPU traces from the v97 packaged Win64 Development game at 1920×1200, 10× playback, using the exact `Airport Overview` and `Ramp Level` camera presets. Both traces include CPU, GPU, frame, log, and bookmark channels and bind to package executable SHA-256 `80B7A3B0708ABB0E33242E159B3C31DF802A66A8C0D9846F0133B84BC01B587A`.
+
+The Overview trace sampled 59.5–62.0 FPS over its warmed interval, with zero sampled frames over 500 ms. The fixed-suite low-angle-aircraft view is actually named `Ramp Level`; profiling the matching preset sampled 57.0–59.6 FPS with zero frames over 500 ms. These traces show that the earlier low initial samples are not persistent in these warmed profiles. They are diagnostic runs and do not replace the 13-view gate: the v97 default-RHI suite still had five views below 45 FPS, and the D3D11 repeat had three. The warmed Overview requirement also failed on the default-RHI suite despite passing under D3D11.
+
+The actual packaged [Ramp Level profile capture](../evidence/goal53/after/goal53-v97-d3d12-ramp-level-profile-ramp-level-profile.png) confirms the aircraft is framed, but it also makes the unresolved visual issue clear: flat, broad apron, empty foreground, and low airport activity remain prominent even in a close view. The [profile index](../evidence/goal53/runtime/goal53-v97-d3d12-ramp-level-profile-ramp-level-profile-index.json), [runtime log](../evidence/goal53/runtime/goal53-v97-d3d12-ramp-level-profile-ramp-level-profile.log), and [Overview profile index](../evidence/goal53/runtime/goal53-v97-d3d12-overview-profile-airport-overview-profile-index.json) retain hashes, measurements, and links to the corresponding traces. The latest video remains the diagnostic v97 draft described above; it does not pass the employer-demo acceptance gate.
+
+| Current presentation criterion | v97 packaged status | Evidence / remaining work |
+|---|---|---|
+| Deterministic C++23 simulation remains authoritative | PASS in captured runtime | Snapshot markers and event logs; no viewer-authored operational decisions |
+| Taxi, baggage handling, turnaround, disruption and recovery | PARTIAL | Video/runtime events show recovery; full departures and physically smooth baggage articulation are not all demonstrated together |
+| Professional airport environment and three portfolio-ready views | FAIL | Airport scale remains sparse and flat; only the close aircraft/GSE compositions are readable |
+| Original 13-view 45 FPS floor | FAIL | Five default-RHI and three D3D11 views below threshold |
+| Warmed Overview FPS / >500 ms frame gate | FAIL / PASS on default RHI; PASS / PASS on D3D11 repeat | Suite measurements unchanged; diagnostic traces are not substitutes |
+| Packaged runtime profiles | PASS as diagnostics | Overview 59.5–62.0 FPS; Ramp Level 57.0–59.6 FPS; zero sampled frames over 500 ms |
+| Cesium plugin, asset licensing, and KAUO separation | AVAILABLE / PASS / PASS | Public reproducible Cesium restore and documented permissive/project-owned assets; KAUO remains `DATA_BLOCKED` |
+| 60–90 second employer video and reliable live demonstration | PARTIAL | v97 90-second package draft is diagnostic; camera/story and live launch workflow still need finalization |
+| Internship demonstration ready / Goal 53 complete | NO | Visual quality and full runtime acceptance gates remain unmet; spend is $0 |
+
+The next iteration should increase visible airside activity and establish visual depth across the wide view using existing owned/licensed meshes and the synthetic design. Do not treat another isolated camera profile or the generated asset set alone as acceptance. Goal 53 remains active and incomplete.

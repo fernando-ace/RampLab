@@ -1,0 +1,37 @@
+{
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "51569972031a4f32de2fde1e9926742778bceace",
+  "camera": "Airport Overview",
+  "scenario_override": null,
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "recording_seconds": 35.42,
+  "executable": "artifacts/goal53-v97-ceo-hero-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "executable_sha256": "80B7A3B0708ABB0E33242E159B3C31DF802A66A8C0D9846F0133B84BC01B587A",
+  "image": "evidence/goal53/after/goal53-v97-d3d12-overview-profile-airport-overview-profile.png",
+  "image_sha256": "63E367ED58D3F99ECB6F4AC41054A3116A08B22FF2534892689A76EADFC95E05",
+  "runtime_log": "evidence/goal53/runtime/goal53-v97-d3d12-overview-profile-airport-overview-profile.log",
+  "runtime_log_sha256": "98CBC8A4C0442A1470C71F270A9249A6F20C0B8421A4CB213764241D1D0E79B2",
+  "trace": "evidence/goal53/runtime/goal53-v97-d3d12-overview-profile-airport-overview-profile.utrace",
+  "trace_sha256": "727E200E3E1FE04204445A4F1EA529474AEC1137D18F09F13358649B0C14E488",
+  "trace_size_bytes": 57027007,
+  "fps_samples_observed": [
+    59.5,
+    61.0,
+    62.0
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0
+  ],
+  "simulation_state_captured": true,
+  "trace_channels": [
+    "cpu",
+    "gpu",
+    "frame",
+    "log",
+    "bookmark"
+  ],
+  "exec_cvars": null
+}
