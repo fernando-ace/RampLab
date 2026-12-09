@@ -377,14 +377,17 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("CEO Establishing"); }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            // Hold the aircraft/service pair through the active baggage turn.
-            // The earlier 1900 s cut moved to a static aircraft-only shot just
-            // before the strongest snapshot-driven service composition.
+            // Hold on the aircraft stand while the assigned baggage vehicle
+            // travels from the depot. The earlier 1600 s cut exposed an empty
+            // vehicle-follow view under the hangar shadow; enter the paired
+            // service camera only after the approach is underway. Camera timing
+            // follows simulator time, while all service and movement decisions
+            // remain owned by the C++ snapshot.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
-            else if (Time >= 1600 && bBaggageChapterActive) {
+            else if (Time >= 1800 && bBaggageChapterActive) {
                 DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
-                DesiredStage = 6; DesiredPreset = TEXT("Demo Baggage Follow");
+                DesiredStage = 6; DesiredPreset = TEXT("Demo Stand Follow");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes

@@ -1,0 +1,20 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-service-camera-v95-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-service-camera-v95-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "71eae9dd81412ad9afeb700083a1a3510fcb8d0f9fc605ce48445a833308853e",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": null,
+  "rhi_override": "default",
+  "camera_sequence": "simulator-time-driven presentation stages",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 36.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 4.0,
+  "expected_frames": 2700,
+  "preview_only": false,
+  "capture_wall_seconds": 92.19,
+  "video": "evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v95-camera-timing.mp4"
+}

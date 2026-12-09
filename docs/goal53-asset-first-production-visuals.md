@@ -1,5 +1,27 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
+## Current review — v95 packaged camera timing and fixed-suite repeat — 2026-12-09
+
+I adjusted only the internship camera director: the 1,300-second baggage chapter holds on the aircraft stand instead of cutting to a baggage-only follow shot, and the service-pair camera begins at 1,800 seconds after the assigned cart has started its approach. The camera remains driven by simulator time and reads authoritative snapshots; no operation, route, scenario or simulator state changed. A fresh UE 5.8.3 Win64 Development package was built from this source. Runtime executable SHA-256: `71eae9dd81412ad9afeb700083a1a3510fcb8d0f9fc605ce48445a833308853e`.
+
+The complete unchanged 13-view fixed suite was rerun from that package at 1920×1200, default RHI, with the warmed Overview. The [capture index](../evidence/goal53/runtime/goal53-v95-camera-timing-fixed-20261209-index.json) records per-view images, logs and hashes. Reference views measured 64.8–84.5 FPS, with no view below the unchanged 45 FPS floor; warmed Overview measured 66.6–68.4 FPS. No sampled frame exceeded 500 ms. This passes the measured performance subgates for this package and machine; it does not establish cold-start reliability or the visual gate.
+
+The 92-second 1920×1200/30 fps [packaged-runtime camera-timing capture](../evidence/goal53/internship-demo-readiness-20261209/ramplab-internship-showcase-v95-camera-timing.mp4) records the baggage assignment outage and backup dispatch, two completed departures (AX101 and AR401), and runtime telemetry around 77 FPS with zero sampled frames over 500 ms. The third flight remains active at the recording cutoff. Trailer-history rebases still occur, including implausible-fold rebases; coupled-trailer motion is not accepted as smooth. The raw video is diagnostic engineering footage, not a polished employer deliverable.
+
+Direct review of the actual packaged [overview](../evidence/goal53/after/goal53-v95-camera-timing-fixed-20261209-airport-overview.png), [taxi](../evidence/goal53/after/goal53-v95-camera-timing-fixed-20261209-taxi-operation.png), and [GSE yard](../evidence/goal53/after/goal53-v95-camera-timing-fixed-20261209-gse-focused.png) shows the decisive deficits: broad empty apron and terrain, small and widely spaced equipment, sparse environmental dressing, and aircraft/taxi movement that reads poorly against the airport surfaces. The later taxi camera still puts the aircraft over grass with the paved route displaced beside it. The revised timing improves the service chapter framing, but airport realism and cinematic quality remain **FAIL**. The v95 video is not ready to show a prospective employer.
+
+| Gate | v95 disposition |
+|---|---|
+| Fresh packaged Win64 Game build | **PASS.** Actual UE 5.8.3 package; executable hash above. |
+| Unchanged fixed-view performance | **PASS for this run.** 13 views at 64.8–84.5 FPS; none below 45 FPS. |
+| Warmed Overview and sampled frame time | **PASS for this run.** 66.6–68.4 FPS; zero sampled frames above 500 ms. |
+| Packaged deterministic lifecycle and recovery | **PARTIAL.** Log records outage/backup dispatch and two departures; the third flight remains active at cutoff. |
+| Smooth baggage train articulation | **FAIL.** Runtime still records repeated trailer-history rebases from implausible drawbar folds. |
+| Airport-wide and close-up visual acceptance | **FAIL.** Sparse broad apron/terrain, weak airport context, under-scaled GSE and poor aircraft-to-pavement relationship remain visible in packaged screenshots/video. |
+| Employer-ready 60–90 second video and live-demo readiness | **FAIL.** The runtime capture is authentic but remains diagnostic footage; no polished, compelling demo is established. |
+| Safety, simulator authority, KAUO boundary, and spend | **PRESERVED.** Viewer-only camera timing changed; C++ stays authoritative, KAUO remains `DATA_BLOCKED`, and spend is $0. |
+| Goal 53 complete | **NO.** Original visual and presentation acceptance remains unmet. |
+
 ## Current review — v93 snapshot-driven baggage pose — 2026-12-09
 
 The actual v93 Win64 Development package was built with Unreal Engine 5.8.3 after removing the viewer-only lateral offset and aircraft-facing rotation for baggage vehicles. Baggage tractors now retain the position and heading supplied by the authoritative C++ snapshot; fuel and other service-vehicle presentation remains unchanged. The project-owned packaged runtime was captured at 1920×1200, default D3D12, with no runtime CVar overrides. The [complete 12-view suite plus warmed Overview](../evidence/goal53/runtime/goal53-v93-snapshot-pose-fixed-20261209-index.json) records package/config/scenario hashes, screenshots, logs and simulator-state markers. All fixed views measure 55.4–83.9 FPS; the warmed Overview measures 66.8–67.3 FPS; zero sampled frames exceed 500 ms. These results pass the FPS/frame-time subgates for this package and machine. However, the package used a pre-existing unstaged local `DefaultEngine.ini` whose SHA-256 differs from the committed file; the local configuration has been preserved and not inspected or staged. Performance repeatability against the committed project configuration remains unverified, so this does not establish the full performance/runtime gate.
