@@ -1,0 +1,62 @@
+{
+  "iteration": "v122 imported aircraft surface contact",
+  "runtime": "UE 5.8.3 Win64 Development packaged runtime",
+  "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+  "change": {
+    "summary": "Lowered imported static aircraft so the local tire-contact plane matches the 8 cm presentation-layer height used by synthetic apron, taxiway, and queue pavement.",
+    "source_file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+    "previous_mesh_min_offset_cm": 22,
+    "new_mesh_min_offset_cm": 8,
+    "unreal_bounds_query": {
+      "asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+      "origin_z_cm": 656.105474,
+      "extent_z_cm": 656.105463,
+      "local_min_z_cm_approx": 0.000011
+    },
+    "simulator_or_safety_source_changed": false,
+    "airport_design_or_scenario_changed": false,
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "build": {
+    "editor_target": "PASS",
+    "game_target": "PASS",
+    "packaged_buildcookrun": "PASS",
+    "package_launcher_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+    "game_binary_sha256": "BF390220CA6D0C0D6585CE9B493737B515CF4DC12DE7E55ADC5FBCC2B1DE58DE",
+    "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+    "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+    "config_note": "Package uses the pre-existing local DefaultEngine.ini with the recorded hash. The file was not edited or staged."
+  },
+  "fixed_view_and_warmed_suite": {
+    "index": "evidence/goal53/runtime/v122-aircraft-surface-alignment-index.json",
+    "fixed_view_count": 12,
+    "all_views_1920x1200_with_live_simulation_state": true,
+    "reference_fps_min": 34.2,
+    "reference_fps_max": 66.3,
+    "views_below_45_fps": {
+      "airport-overview": 44.6,
+      "runway-environment": 40.1,
+      "low-angle-aircraft": 41.3,
+      "gse-fuel-truck-active": 43.5,
+      "cinematic-hero": 41.4,
+      "debug-mode-proof": 34.2,
+      "presentation-mode-proof": 44.2
+    },
+    "reference_fps_gate_passed": false,
+    "warmed_overview_fps_samples": [41.1, 46.8, 47.9, 48.3],
+    "warmed_overview_fps_gate_passed": false,
+    "sampled_frames_over_500ms": 0
+  },
+  "visual_review": {
+    "packaged_ramp_level_capture": "evidence/goal53/after/v122-aircraft-surface-alignment-low-angle-aircraft.png",
+    "packaged_overview_capture": "evidence/goal53/after/v122-aircraft-surface-alignment-airport-overview.png",
+    "packaged_gse_capture": "evidence/goal53/after/v122-aircraft-surface-alignment-gse-focused.png",
+    "aircraft_contact_placement": "IMPROVED: imported mesh minimum is aligned to the synthetic pavement surface height.",
+    "airport_wide_visual_gate": "FAIL: broad empty pavement, sparse surroundings, simplified scene density, and limited service scale remain conspicuous.",
+    "goal_53_complete": false
+  },
+  "simulation_regression": "232/232 Release CTest carried forward from v111; simulator/safety code was not changed and the suite was not rerun for v122.",
+  "video_and_live_demo": "NOT READY: v119 remains the latest complete 80-second packaged-runtime draft; a current employer-ready video and live rehearsal are outstanding.",
+  "human_asset_action_required": false
+}

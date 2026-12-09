@@ -1,0 +1,381 @@
+{
+  "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+  "package_source_binding": "Capture harness binds source HEAD; confirm any pre-commit build diff is committed unchanged before using this index.",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "game_binary": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "game_binary_sha256": "BF390220CA6D0C0D6585CE9B493737B515CF4DC12DE7E55ADC5FBCC2B1DE58DE",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": true,
+  "summary": {
+    "view_count": 12,
+    "all_fixed_views_1920x1200": true,
+    "all_fixed_views_have_simulation_state": true,
+    "reference_fps_min": 34.2,
+    "reference_fps_max": 66.3,
+    "reference_fps_gate_passed": false,
+    "views_below_45_fps": {
+      "airport-overview": 44.6,
+      "runway-environment": 40.1,
+      "low-angle-aircraft": 41.3,
+      "gse-fuel-truck-active": 43.5,
+      "cinematic-hero": 41.4,
+      "debug-mode-proof": 34.2,
+      "presentation-mode-proof": 44.2
+    },
+    "warmed_overview_fps_samples": [
+      41.1,
+      46.8,
+      47.9,
+      48.3
+    ],
+    "warmed_overview_fps_gate_passed": false,
+    "frames_over_500ms_samples_total": 0,
+    "all_sampled_frames_over_500ms_zero": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-airport-overview.png",
+      "image_sha256": "6EA15271EE64F7BA364892665CFDE02F21A6DCBB7BFADA0FCC97C697BC14F68E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-airport-overview.log",
+      "runtime_log_sha256": "26D4FBD91BA1C0C95DD50BBAAEB4188E56C2E7B8C1FF8BBEBD45AE9CD592A9E3",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.6,
+        47.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-apron-operation.png",
+      "image_sha256": "ADE5CAA638BEDFE1092D92038930ECC12D24A357EA1D7FF83C09ED8587609B84",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-apron-operation.log",
+      "runtime_log_sha256": "50694FC15914DD9877B2CA6483135F1B37A11893E350B3EC509B5DA216D667D9",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-active-aircraft-service.png",
+      "image_sha256": "9E937AE874040FD3E4E9194314B82725F3BBECD554602EED4D1248DB236166A9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-active-aircraft-service.log",
+      "runtime_log_sha256": "FF02F5E4D57C304FB6020D711947BEE37636F7B51ACA820B66BFFE23E24EA571",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.1,
+        65.6,
+        66.3,
+        66.1,
+        61.6,
+        58.1,
+        57.1,
+        56.2,
+        55.5,
+        55.3,
+        54.8,
+        54.0,
+        53.1,
+        52.1,
+        50.5,
+        49.9,
+        49.7,
+        49.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-taxi-operation.png",
+      "image_sha256": "ED5CC247753BE26F03D321CFC964A7AF8124F0E9CB8BF6D879C8135D6A47AF50",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-taxi-operation.log",
+      "runtime_log_sha256": "91798E553B64BA135613AFBCED11165C4716099D4FDFE1FED865D7D697F1E199",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.1,
+        52.2,
+        53.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-runway-environment.png",
+      "image_sha256": "B90FEEEE7251DA3ACCEABA765EB51F1C1B2AE5E6214733C049BABDD60D1AD8DF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-runway-environment.log",
+      "runtime_log_sha256": "65E6C465DF79924E8D37237D3E57E268022E6C6297838A7D35660A4002215962",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        40.1,
+        46.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-low-angle-aircraft.png",
+      "image_sha256": "AB83AD9036BEDA643CAE358C4F8880191693217E4FCA8B4AFB93434F80EADC6D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-low-angle-aircraft.log",
+      "runtime_log_sha256": "80574224D11589C1CA2C3B8B7462312409A537D8427B9B93FD32DB0E27095F68",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-gse-focused.png",
+      "image_sha256": "93DE2096A396631FB590EBDC2088AAF3172ACCB1B64E93F940147B343763E5F8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-gse-focused.log",
+      "runtime_log_sha256": "D04EA10B910B0833E5B01FE1FBD655DFE5D22B6AF0695DF7DC49E3CE849FC721",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        46.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-gse-fuel-truck-active.png",
+      "image_sha256": "3719C13F1A41C157D995450770FFE41AC772683B60BB13CD3670B0ED45600F7B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "5F32D15C041A88EE25B7C3E2F0E58B6EA2122BB24FA1B90DC82E2569EF617A85",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        43.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-gse-fuel-truck-follow-side.png",
+      "image_sha256": "7352A7489FAD9F0AA12E0BB13AAB1F269B31D1910B90D01EC06084ACF313F0EA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "E4B8AA3B20F1EE246E88465B0185D5F68349EDD3FEC2B85618217A6D46803DE6",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-cinematic-hero.png",
+      "image_sha256": "CEE6D9476CAC45EE516966EBACBD0966170755666D14A28CFF67C8DF5205278C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-cinematic-hero.log",
+      "runtime_log_sha256": "E19A18FB5C70DB2038CE0D8B269067844702FF2982A32AC92480EC0EF0B9EB97",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        41.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-debug-mode-proof.png",
+      "image_sha256": "604C3DB6FBDF8E24E2296A0B39411F54E43ECDCCC62A0D5307A71CAFFBF1B5E4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-debug-mode-proof.log",
+      "runtime_log_sha256": "E16FECCEB57EC6ED36416CCD735FC86561E82B822461476D8D81AFCC501F9B74",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        34.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+      "image": "evidence/goal53/after/v122-aircraft-surface-alignment-presentation-mode-proof.png",
+      "image_sha256": "B9968A1B76C1F928D60949C697001D612061277E166935D92DC373C165B3D034",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-presentation-mode-proof.log",
+      "runtime_log_sha256": "4F41761F56A24F7DF459E6BE12D35BE752B64A7FB43B7ABCA59E1134A75D892F",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        44.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "graphics_rhi_override": "default",
+    "source_commit": "7674d3ee9ef2a75b69027783d13caecd517e411c",
+    "image": "evidence/goal53/after/v122-aircraft-surface-alignment-warmed30-airport-overview.png",
+    "image_sha256": "22B5FBF303508FD1DF49568B26ABD5C8870D85702C9202F82E3D4D897928C559",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v122-aircraft-surface-alignment-warmed30-airport-overview.log",
+    "runtime_log_sha256": "58B637D9C5B965916AC9874624A1221E42B1614CE6B253AFC2EFA614E7090972",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      41.1,
+      46.8,
+      47.9,
+      48.3
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

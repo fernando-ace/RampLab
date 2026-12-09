@@ -1,0 +1,37 @@
+{
+  "source_commit": "300ca86169109086f0a89e0be1235948a2c2e508",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "Ramp Level",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 62.0,
+  "playback_speed": 10.0,
+  "screenshot_delay_seconds": 6.2,
+  "capture": {
+    "id": "v122-ramp-level-grounding-s79-final",
+    "camera": "Ramp Level",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "graphics_rhi_override": "default",
+    "source_commit": "300ca86169109086f0a89e0be1235948a2c2e508",
+    "image": "evidence/goal53/after/v122-ramp-level-grounding-s79-final-v122-ramp-level-grounding-s79-final.png",
+    "image_sha256": "71EAA1581CABFF5CFA272DFDFE128AFFCEF047CCE8F1DAB87D9E7F83856AFD3A",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v122-ramp-level-grounding-s79-final-v122-ramp-level-grounding-s79-final.log",
+    "runtime_log_sha256": "2E35EDBADDE3F7BA069DC99E1F0169CEE1CEB458EBAFE88E5E6A2509236FBC4D",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      45.1
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  }
+}
