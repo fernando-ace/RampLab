@@ -698,7 +698,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     TerrainGround->SetMobility(EComponentMobility::Static);
                     TerrainGround->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                     TerrainGround->SetCastShadow(false);
-                    TerrainGround->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 115.0));
+                    // Keep the terrain only 7 cm below the airport's nominal
+                    // grade. The previous 115 cm drop made the grass field a
+                    // visible step below apron, taxiway and parked scenery.
+                    TerrainGround->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 7.0));
                     TerrainGround->SetWorldScale3D(FVector::OneVector);
                     for (int32 Slot = 0; Slot < DemoAirportTerrainMesh->GetStaticMaterials().Num(); ++Slot) {
                         TerrainGround->SetMaterial(Slot, TerrainBandMaterials[FMath::Clamp(
@@ -855,8 +858,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 int32 TreeCount = 0;
                 int32 ParkingCarCount = 0;
                 int32 ParkingStallCount = 0;
+                const double TerrainGradeOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm - 7.0;
                 const bool bUsingPolyHavenTree = !BroadleafTreeMaterials.IsEmpty();
-                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal,
+                auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal, TerrainGradeOffsetCm,
                     TreeInstances, &TreeCount, bUsingPolyHavenTree](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
@@ -866,7 +870,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const airside::Point2d Point{X, Y};
                     if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
                     const FVector Ground = ToLocal({X, Y},
-                        DemoAirportTerrainHeightMeters(X, Y) * 100.0 - 115.0);
+                        DemoAirportTerrainHeightMeters(X, Y) * 100.0 + TerrainGradeOffsetCm);
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
                     const float TreeScale = bUsingPolyHavenTree ? 2.0f : 1.0f;
                     const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
