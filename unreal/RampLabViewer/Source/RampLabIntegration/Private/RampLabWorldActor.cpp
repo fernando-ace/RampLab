@@ -375,7 +375,15 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3000) { DesiredStage = 10; DesiredPreset = TEXT("CEO Establishing"); }
+            if (Time >= 3000 && !bTaxiChapterActive) {
+                DesiredStage = 10; DesiredPreset = TEXT("CEO Establishing");
+            } else if (Time >= 3000 && bTaxiChapterActive) {
+                // Keep the closing chapter on the snapshot-driven aircraft
+                // follow while a departure is still active. An establishing
+                // cut here stranded the last aircraft at the edge of a wide,
+                // empty frame in the 90-second packaged capture.
+                DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow");
+            }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
             // Hold on the aircraft stand while the assigned baggage vehicle
             // travels from the depot. The earlier 1600 s cut exposed an empty
@@ -394,6 +402,15 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // meaningful, show the parked aircraft instead of a stale pairing.
             else if (Time >= 550 && bTaxiChapterActive) {
                 DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow");
+            } else if (Time >= 800) {
+                // Re-establish the full synthetic airport once the arrivals
+                // have cleared the taxi chapter and before the baggage service
+                // camera begins. The internship fixture has multiple active
+                // aircraft here, making this a more informative wide cut than
+                // holding on a single parked stand. This is camera selection
+                // only; all aircraft and vehicle transforms still come from
+                // the C++ simulator snapshot.
+                DesiredStage = 5; DesiredPreset = TEXT("CEO Establishing");
             } else if (Time >= 550) { DesiredStage = 4; DesiredPreset = TEXT("Demo Stand Follow"); }
             else if (Time >= 400) { DesiredStage = 2; DesiredPreset = TEXT("Gate A1"); }
             else if (Time >= 160) { DesiredStage = 1; DesiredPreset = TEXT("Landside"); }
