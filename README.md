@@ -6,7 +6,11 @@ RampLab is an airport ground-operations simulator built around a deterministic C
 
 ## Packaged runtime, current state
 
-These images are direct captures from the v97 Win64 packaged runtime. They show the strongest recent close compositions, alongside an honest overview of the remaining airport-scale problem.
+The following historical images are direct captures from the v97 Win64 packaged runtime. They show earlier close compositions alongside an honest overview of the airport-scale shortcomings.
+
+The latest v108 packaged taxi-follow frame fixes the simulator queue's local pavement alignment. The synthetic airport still needs wider visual work before this is employer-ready.
+
+![Packaged v108 taxi-follow view showing AX101 on the visual-only queue pavement](evidence/goal53/internship-demo-readiness-20261209/v108-packaged-queue-pavement.png)
 
 ![Packaged CEO Hero aircraft view](evidence/goal53/after/goal53-v97-ceo-hero-sim2200.png)
 
