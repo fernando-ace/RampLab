@@ -1116,8 +1116,12 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const UStaticMesh* CurrentAircraftMesh = Actor->GetStaticMeshComponent()->GetStaticMesh();
         const bool bUsesImportedAircraft = CurrentAircraftMesh != nullptr
             && CurrentAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/"));
+        // Imported static-aircraft FBXs use a ground pivot: their mesh minimum
+        // is the tire contact plane. Match the synthetic apron, taxiway and
+        // queue pavement surface height so the viewer does not visibly float
+        // aircraft above the simulator-authored surface.
         const float AircraftGroundOffsetCm = bUsesImportedAircraft
-            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 22.0f : 430.0f;
+            ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 8.0f : 430.0f;
         const FVector TargetPosition = ToWorld(StandPosition, AircraftGroundOffsetCm);
         const airside::Vec2 HeadingPoint{
             StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
