@@ -1,0 +1,21 @@
+{
+  "scenario_sha256": "6a623ce0f56b5b2f2917c40c2957be602f0b0ce29620a92f71d4d7bae42fb148",
+  "events_sha256": "b742dca52fe4d75b907604a5938339bd79f63bb129391b2f6fc9ffd22b9665a3",
+  "repeat_events_byte_identical": true,
+  "simulated_duration_seconds": 936,
+  "completed_turnarounds": 1,
+  "departed_aircraft": 1,
+  "completed_service_requests": 6,
+  "task_reassignments": 1,
+  "reassignment_event": {
+    "simulation_second": 90,
+    "service": "BaggageUnload",
+    "replacement_vehicle": "BaggageCart-Backup"
+  },
+  "collisions": {
+    "ground_vehicles": 0,
+    "aircraft_aircraft": 0,
+    "aircraft_ground": 0
+  },
+  "status": "PASS for deterministic synthetic workload replay; packaged visual/runtime gates not assessed"
+}
