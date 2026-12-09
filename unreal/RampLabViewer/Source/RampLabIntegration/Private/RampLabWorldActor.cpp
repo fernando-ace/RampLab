@@ -566,6 +566,10 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         Actor->SetActorLocation(ToWorld(Gate.position_m, 0.0f));
         Actor->SetActorScale3D(FVector(8.0f, 8.0f, 0.35f));
         Actor->GetStaticMeshComponent()->SetMaterial(0, Gate.available ? GateOpenMaterial : GateOccupiedMaterial);
+        // Gate availability is operational state, but the colored cube is a
+        // diagnostic marker rather than airport surface paint. Keep the live
+        // marker for explicit Debug mode and out of the presentation scene.
+        Actor->SetActorHiddenInGame(!bDebugVisualization);
         GateActors.Add(Gate.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("GateLabel"), Gate.id.value());
