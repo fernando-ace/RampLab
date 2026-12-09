@@ -1,0 +1,37 @@
+{
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "201fe2555e12d98feec3fe0640df66914adc6996",
+  "camera": "Equipment Yard",
+  "scenario_override": null,
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "recording_seconds": 132.26,
+  "executable": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "executable_sha256": "BF390220CA6D0C0D6585CE9B493737B515CF4DC12DE7E55ADC5FBCC2B1DE58DE",
+  "image": "evidence/goal53/after/v125-equipment-yard-warmed-profile-equipment-yard-profile.png",
+  "image_sha256": "79AC44FCE5F719BA88B7189F1876F087D5EDDAB5826EC291DDEE83CAE95D615C",
+  "runtime_log": "evidence/goal53/runtime/v125-equipment-yard-warmed-profile-equipment-yard-profile.log",
+  "runtime_log_sha256": "76B85A96A676BA787E1687B6EE91AA15A307D8F747B50DDD6B322994FC705DA0",
+  "trace": "evidence/goal53/runtime/v125-equipment-yard-warmed-profile-equipment-yard-profile.utrace",
+  "trace_sha256": "FAB1A61D22C358AA576789B043974C638FB1ECEFDE88B2D45A4F5980AF298784",
+  "trace_size_bytes": 132712770,
+  "fps_samples_observed": [
+    54.6,
+    57.3,
+    58.2
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0
+  ],
+  "simulation_state_captured": true,
+  "trace_channels": [
+    "cpu",
+    "gpu",
+    "frame",
+    "log",
+    "bookmark"
+  ],
+  "exec_cvars": null
+}

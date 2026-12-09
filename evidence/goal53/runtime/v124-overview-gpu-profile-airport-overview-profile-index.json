@@ -1,0 +1,35 @@
+{
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "201fe2555e12d98feec3fe0640df66914adc6996",
+  "camera": "Airport Overview",
+  "scenario_override": null,
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "recording_seconds": 35.59,
+  "executable": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "executable_sha256": "BF390220CA6D0C0D6585CE9B493737B515CF4DC12DE7E55ADC5FBCC2B1DE58DE",
+  "image": "evidence/goal53/after/v124-overview-gpu-profile-airport-overview-profile.png",
+  "image_sha256": "622F4C5E79AD8B654EEAE27C3F41415009BCEA5EC1D3123E4FCC366F87183F5B",
+  "runtime_log": "evidence/goal53/runtime/v124-overview-gpu-profile-airport-overview-profile.log",
+  "runtime_log_sha256": "2005E315D89CAC636C00214F0D1B112A4DFAADD331A4AFD3CE824FA8B57EFCBF",
+  "trace": "evidence/goal53/runtime/v124-overview-gpu-profile-airport-overview-profile.utrace",
+  "trace_sha256": "D176DD0F17DA51B15899EB206331AD45913C819EB967200E432E359B6C482CD6",
+  "trace_size_bytes": 37849493,
+  "fps_samples_observed": [
+    53.6,
+    56.6
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0
+  ],
+  "simulation_state_captured": true,
+  "trace_channels": [
+    "cpu",
+    "gpu",
+    "frame",
+    "log",
+    "bookmark"
+  ],
+  "exec_cvars": null
+}

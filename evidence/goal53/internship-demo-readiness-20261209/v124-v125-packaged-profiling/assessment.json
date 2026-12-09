@@ -1,0 +1,78 @@
+{
+  "iteration": "v124-v125-packaged-profiling",
+  "date": "2026-12-09",
+  "source_commit": "201fe2555e12d98feec3fe0640df66914adc6996",
+  "package": "artifacts/goal53-demo-readiness-20261209/v122-aircraft-surface-alignment/Windows/RampLabViewer.exe",
+  "game_binary_sha256": "BF390220CA6D0C0D6585CE9B493737B515CF4DC12DE7E55ADC5FBCC2B1DE58DE",
+  "resolution": "1920x1200",
+  "rhi": "D3D12 project default",
+  "captures": [
+    {
+      "label": "v124-overview-gpu-profile",
+      "camera": "Airport Overview",
+      "image": "evidence/goal53/after/v124-overview-gpu-profile-airport-overview-profile.png",
+      "image_sha256": "622F4C5E79AD8B654EEAE27C3F41415009BCEA5EC1D3123E4FCC366F87183F5B",
+      "runtime_log": "evidence/goal53/runtime/v124-overview-gpu-profile-airport-overview-profile.log",
+      "runtime_index": "evidence/goal53/runtime/v124-overview-gpu-profile-airport-overview-profile-index.json",
+      "fps_samples": [53.6, 56.6],
+      "frames_over_500ms": [0, 0],
+      "gpu_frame_average_ms": 17.062,
+      "gpu_frame_median_ms": 15.775,
+      "gpu_frame_samples": 1055,
+      "graphics_pso_misses_logged": 52,
+      "pso_creation_wait_entries": 28,
+      "largest_pso_wait_entry_ms": 1600,
+      "trace": "evidence/goal53/runtime/v124-overview-gpu-profile-airport-overview-profile.utrace",
+      "trace_sha256": "D176DD0F17DA51B15899EB206331AD45913C819EB967200E432E359B6C482CD6",
+      "trace_retained_locally_but_not_committed": true
+    },
+    {
+      "label": "v125-equipment-yard-warmed-profile",
+      "camera": "Equipment Yard",
+      "image": "evidence/goal53/after/v125-equipment-yard-warmed-profile-equipment-yard-profile.png",
+      "image_sha256": "79AC44FCE5F719BA88B7189F1876F087D5EDDAB5826EC291DDEE83CAE95D615C",
+      "runtime_log": "evidence/goal53/runtime/v125-equipment-yard-warmed-profile-equipment-yard-profile.log",
+      "runtime_index": "evidence/goal53/runtime/v125-equipment-yard-warmed-profile-equipment-yard-profile-index.json",
+      "total_launch_to_exit_seconds": 132.26,
+      "fps_samples": [54.6, 57.3, 58.2],
+      "frames_over_500ms": [0, 0, 0],
+      "graphics_pso_misses_logged": 51,
+      "pso_creation_wait_entries": 17,
+      "largest_pso_wait_entry_ms": 1600,
+      "trace": "evidence/goal53/runtime/v125-equipment-yard-warmed-profile-equipment-yard-profile.utrace",
+      "trace_sha256": "FAB1A61D22C358AA576789B043974C638FB1ECEFDE88B2D45A4F5980AF298784",
+      "trace_retained_locally_but_not_committed": true,
+      "insights_interval_usable": false,
+      "insights_interval_limitation": "The fixed 15-34 second trace window fell during unusually slow instrumented startup; GPU export contained only four rows and CPU export included pre-initialization/RHI initialization. Do not interpret the exported interval as a warmed performance profile."
+    }
+  ],
+  "direct_visual_review": {
+    "airport_wide_visual_gate": "FAIL",
+    "overview_observations": [
+      "Large empty gray apron dominates the frame.",
+      "Ground and vegetation read as flat, simplified synthetic scenery.",
+      "Terminal, hangars, aircraft, and equipment are too sparse at overview scale for a polished airport presentation."
+    ],
+    "equipment_yard_observations": [
+      "Tractor, trailer train, tug, and carts are recognizable by silhouette and visible geometry.",
+      "Materials and surface detail remain simplified, and the broad empty yard overwhelms the equipment."
+    ],
+    "portfolio_ready_views": 0
+  },
+  "pso_investigation": {
+    "packaged_logs_report_missing_bundled_pipeline_cache": true,
+    "stable_shader_key_files_found_in_current_cook": false,
+    "existing_project_pipeline_cache_found": false,
+    "candidate_next_step": "Evaluate the documented Unreal Engine 5.8 bundled PSO workflow using a separate Windows platform config and reproducible collection/build scripts. Keep existing user-modified DefaultEngine.ini untouched, validate the cooked cache opens in a fresh packaged run, and retain unchanged FPS gates."
+  },
+  "gate_matrix": {
+    "warmed_diagnostic_fps_samples_at_least_45": "PASS for observed samples only",
+    "unchanged_12_view_reference_fps_suite": "FAIL; v122 and v123 remain the latest complete suites",
+    "sampled_frames_over_500ms": "PASS for these two captures only",
+    "airport_visual_quality": "FAIL by direct packaged-runtime review",
+    "simulator_authority": "PRESERVED; existing C++ snapshots and events drive operational motion",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}
