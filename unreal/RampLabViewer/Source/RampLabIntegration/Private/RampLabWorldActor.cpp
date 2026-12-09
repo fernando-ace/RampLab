@@ -1045,6 +1045,10 @@ void ARampLabWorldActor::ReconcileAutonomy(const airside::autonomy::AutonomySnap
 
 void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, float DeltaSeconds)
 {
+    const auto* GameInstance = GetGameInstance();
+    const auto* PlaybackSubsystem = GameInstance == nullptr ? nullptr : GameInstance->GetSubsystem<URampLabSimulationSubsystem>();
+    const float PresentationDeltaSeconds = DeltaSeconds * static_cast<float>(
+        FMath::Max(1.0, PlaybackSubsystem == nullptr ? 1.0 : PlaybackSubsystem->GetPlaybackSpeed()));
     const bool bDemoAirport = Snapshot.airport_design.has_value()
         && Snapshot.airport_design->name == "RampLab Demo Airport";
     const bool bShowSurfaceRoutes = bDebugVisualization
@@ -1114,21 +1118,21 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const FRotator PlanRotation(0.0f, WorldYaw, 0.0f);
         const FRotator FuselageTarget = PlanRotation;
         const FVector Position = (Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate")
-            ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, DeltaSeconds, 4.0f) : TargetPosition;
-        const FRotator FuselageRotation = FMath::RInterpTo(Actor->GetActorRotation(), FuselageTarget, DeltaSeconds, 4.0f);
+            ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, PresentationDeltaSeconds, 4.0f) : TargetPosition;
+        const FRotator FuselageRotation = FMath::RInterpTo(Actor->GetActorRotation(), FuselageTarget, PresentationDeltaSeconds, 4.0f);
         Actor->SetActorLocation(Position);
         Actor->SetActorRotation(FuselageRotation);
         if (Wings != nullptr) {
             Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
-            Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, DeltaSeconds, 4.0f));
+            Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, PresentationDeltaSeconds, 4.0f));
         }
         if (CabinWindows != nullptr)
             CabinWindows->SetWorldTransform(FTransform(FuselageRotation, Position, FVector::OneVector));
         if (Wings == nullptr || CabinWindows == nullptr) continue;
-        auto SetAircraftPart = [&Details, &Position, DeltaSeconds](int32 Index, FVector Offset, FRotator Rotation) {
+        auto SetAircraftPart = [&Details, &Position, PresentationDeltaSeconds](int32 Index, FVector Offset, FRotator Rotation) {
             if (Details.IsValidIndex(Index) && Details[Index]) {
                 Details[Index]->SetActorLocation(Position + Offset);
-                Details[Index]->SetActorRotation(FMath::RInterpTo(Details[Index]->GetActorRotation(), Rotation, DeltaSeconds, 4.0f));
+                Details[Index]->SetActorRotation(FMath::RInterpTo(Details[Index]->GetActorRotation(), Rotation, PresentationDeltaSeconds, 4.0f));
             }
         };
         const FVector TailOffset = PlanRotation.RotateVector(FVector(-1350.0f, 0.0f, 20.0f));
@@ -1187,9 +1191,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         }
     }
 
-    const auto* GameInstance = GetGameInstance();
-    const auto* Subsystem = GameInstance == nullptr ? nullptr : GameInstance->GetSubsystem<URampLabSimulationSubsystem>();
-    const auto PlaybackTime = Subsystem == nullptr ? Snapshot.simulation_time : Subsystem->GetPlaybackTime();
+    const auto PlaybackTime = PlaybackSubsystem == nullptr ? Snapshot.simulation_time : PlaybackSubsystem->GetPlaybackTime();
     for (const auto& Vehicle : Snapshot.vehicles) {
         AStaticMeshActor* Actor = VehicleActors.FindRef(Vehicle.id.value()).Get();
         AStaticMeshActor* Detail = VehicleDetailActors.FindRef(Vehicle.id.value()).Get();
@@ -1281,11 +1283,11 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             : (bUsesImportedVehicle ? -CurrentVehicleMesh->GetBoundingBox().Min.Z + 22.0f : 85.0f);
         const FVector Position = ToWorld(PositionMeters, VehicleGroundOffsetCm);
         const FVector RenderPosition = Actor->GetActorLocation().IsNearlyZero()
-            ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, DeltaSeconds, 5.0f);
+            ? Position : FMath::VInterpTo(Actor->GetActorLocation(), Position, PresentationDeltaSeconds, 5.0f);
         Actor->SetActorLocation(RenderPosition);
         FRotator Smooth = Actor->GetActorRotation();
         if (TargetYaw) {
-            Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), DeltaSeconds, 5.0f);
+            Smooth = FMath::RInterpTo(Smooth, FRotator(0.0f, *TargetYaw, 0.0f), PresentationDeltaSeconds, 5.0f);
             Actor->SetActorRotation(Smooth);
         }
         const auto RollingWheelTransform = [](const FQuat& BaseRotation, const FVector& Origin,
@@ -1776,6 +1778,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
                 const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : bDemoStand ? 280.0f : 180.0f);
                 const float FollowSpeed = bDemoTaxi ? 16.0f : bDemoStand ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
+                const float CameraFollowDeltaSeconds = DeltaSeconds * static_cast<float>(
+                    FMath::Max(1.0, bDemoTaxi ? Subsystem->GetPlaybackSpeed() : 1.0));
                 FVector TargetFocus = ToWorld(Position, FocusHeightCm);
                 if (bDemoTaxi || bDemoStand) {
                     if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
@@ -1806,12 +1810,12 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                                 const float ContextYaw = FMath::RadiansToDegrees(
                                     FMath::Atan2(ContextBearing.Y, ContextBearing.X));
                                 CameraYaw = FMath::FixedTurn(CameraYaw, ContextYaw,
-                                    55.0f * DeltaSeconds);
+                                    55.0f * CameraFollowDeltaSeconds);
                             }
                         }
                     }
                 }
-                CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, DeltaSeconds, FollowSpeed);
+                CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, CameraFollowDeltaSeconds, FollowSpeed);
             }
         } else if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Vehicle")
             || AppliedCameraPreset == TEXT("Demo Service Follow")
