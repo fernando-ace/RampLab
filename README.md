@@ -10,6 +10,10 @@ These images are direct captures from the v97 Win64 packaged runtime. They show 
 
 ![Packaged CEO Hero aircraft view](evidence/goal53/after/goal53-v97-ceo-hero-sim2200.png)
 
+![Packaged CEO Establishing view with simulator-backed aircraft, terminal, hangars, and airside service activity](evidence/goal53/after/goal53-v97-showcase-ceo-establishing-sim800-ceo-establishing-profile.png)
+
+This additional establishing capture uses the deterministic internship fixture at simulation second 815, when multiple aircraft and service vehicles are present. It is a stronger employer-demo composition than the empty-start baseline, while the apron density and overall airport visual gate still fail. See its [runtime capture index](evidence/goal53/runtime/goal53-v97-showcase-ceo-establishing-sim800-capture-index.json).
+
 ![Packaged GSE yard with baggage trains, pushback tug, service equipment and fencing](evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-gse-focused.png)
 
 ![Packaged airport overview; airport-wide composition remains sparse](evidence/goal53/after/goal53-v97-ceo-hero-fixed-20261209-airport-overview.png)
