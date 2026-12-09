@@ -8,6 +8,19 @@ The C++23 simulator owns scenario time, route plans, vehicle state, service assi
 
 The airport is synthetic scenery. It is not a validated operational digital twin. KAUO remains `DATA_BLOCKED`; no authoritative geometry or operational capability is implied. No spending or account actions are part of this workflow.
 
+## Optional Windows D3D12 PSO cache collection
+
+The v124/v125 package logs show missing bundled graphics PSOs at launch. The project now carries the Windows-scoped stable-key setting and the documented shared shader packaging settings. After building and cooking that configuration, collect recorded PSOs from the packaged runtime and expand them against the cooked `.shk` files:
+
+```powershell
+$package = '.\artifacts\goal53-demo-readiness-20261209\v122-aircraft-surface-alignment\Windows\RampLabViewer.exe'
+$collection = 'artifacts\goal53-demo-readiness-20261209\v126-pso-collection'
+& .\tools\goal53\capture_goal53_packaged_pso_cache.ps1 -Executable $package -Scenario .\scenarios\internship_showcase.yaml -OutputDirectory $collection -Label v126 -Camera 'Airport Overview' -RecordSeconds 120
+& .\tools\goal53\build_goal53_bundled_pso_cache.ps1 -CollectedDirectory $collection -Prefix v126
+```
+
+The stable cache is written to `unreal/RampLabViewer/Build/Windows/PipelineCaches/` for the next cook. Confirm the packaging log writes a nonzero graphics PSO count and the fresh packaged runtime reports opening the matching `.stable.upipelinecache` with the same entry count before measuring any startup or fixed-view performance change. Re-run all unchanged Goal 53 reference views and the warmed Overview at their original resolution and thresholds. D3D11 cannot use this cache. The capture and expansion scripts are new; end-to-end collection, package inclusion, and performance impact remain unverified until a matching packaged build is reviewed. Do not stage or overwrite existing user-edited configuration or shared runtime evidence during the experiment.
+
 ## Live workflow
 
 Use a machine with Windows, Unreal Engine 5.8, Visual Studio C++ tools, and a complete Win64 Development package. The project-local CesiumForUnreal 2.29.1 plugin is Apache-2.0 licensed and has no ion account requirement for the synthetic airport; the plugin is ignored by Git, so run the idempotent [`restore_cesium_for_unreal.ps1`](../tools/goal53/restore_cesium_for_unreal.ps1) first if it is absent. It downloads the public UE 5.8 source-only release and verifies its pinned SHA-256. Keep the package directory intact. From the repository root, validate the generated fixture and build a current package:
