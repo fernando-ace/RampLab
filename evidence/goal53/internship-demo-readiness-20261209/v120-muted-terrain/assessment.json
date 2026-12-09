@@ -1,0 +1,62 @@
+{
+  "iteration": "v120 muted synthetic field palette",
+  "runtime": "UE 5.8 Win64 Development packaged runtime",
+  "package_executable_sha256": "27fbd3853f7a17b6225d5a094ba89cf23d350187a1356f0c97cf51d64d18a629",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "material_change": {
+    "field_detail_strength": 0.34,
+    "field_color_low_multiplier": 0.42,
+    "field_texture_tint": [
+      0.94,
+      1.0,
+      0.86
+    ],
+    "field_color_high_multiplier": 1.3
+  },
+  "performance": {
+    "maximum_frame_delta_seconds": 0.345,
+    "minimum_fps": 75.7,
+    "gate": "Single warmed view exceeds 45 FPS with no sampled >500 ms frames; full 12-view suite not rerun.",
+    "frames_over_500ms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "warm_capture_seconds": 30,
+    "view": "Airport Overview",
+    "startup_settle_seconds": 4,
+    "approximate_fps": [
+      75.7,
+      77.6,
+      77.6,
+      77.3
+    ]
+  },
+  "visual_assessment": {
+    "field_palette": "More muted and less lime; broad fields remain visually uniform.",
+    "gse": "Baggage tractor and trailer train visible during simulator-driven movement in actual packaged capture.",
+    "demo": "Preview only, not final employer video.",
+    "airport_visual_gate": "FAIL"
+  },
+  "authority": {
+    "unreal_movement_authority_added": false,
+    "kauo_data_blocked": true,
+    "spend_usd": 0,
+    "simulator_sources_changed": false
+  },
+  "artifacts": {
+    "baggage-follow-preview.mp4": "fcc583dfd339f2b75981a588bde789c26dcbc03d4298c760dfb249aaa61cc1b4",
+    "baggage-follow-preview.runtime.log": "7beddf9c6670656c8bc09ba1b70d2cc56b8586d70bdb3219a89e924e3505b42f",
+    "baggage-follow-20s.png": "0bcdb6bb7785d8ee1500e1baed6c1c7cf1651970ea2a251964998b4578b845ac",
+    "baggage-follow-preview.json": "50a041f596bd8b7f6f3b95755923b6cffe917adbaff70e42b19fcb2656668538",
+    "overview-preview.camera.png": "752c46a262b2fddda2fcd9f5fa583740f15234b761effb92523502b44a4813b7",
+    "warmed-overview.camera.png": "6d9cc6cd04aeafcc5d90f008101936e08aaa5da6e1f04394313bd4fab9b16306",
+    "overview-preview.runtime.log": "0705f8802ef0b98b7df5c9e20b82264e8c22f9955131e8222a7af6cef97fc28f",
+    "warmed-overview.json": "18a1068a7111c1d4bb4050be78f3e625d550446d889cecf83150c417a99598d5",
+    "overview-preview.json": "9caac66efbbc4661b7415bd9d2db92e6e2f7652286b7e4b40e61c4ee14c6e5e3",
+    "baggage-follow-29s.png": "f51840a992646627f132da904ca5496c44b5e9b24482beb02595bf7240fb018e",
+    "warmed-overview.runtime.log": "a28785607222bd0761b4ddf58b7a9adfc5c6994c91e84f5b8bb55c817db2e263"
+  }
+}

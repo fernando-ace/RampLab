@@ -1,0 +1,20 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-demo-readiness-20261209/v120-muted-terrain-package/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-demo-readiness-20261209/v120-muted-terrain-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "27fbd3853f7a17b6225d5a094ba89cf23d350187a1356f0c97cf51d64d18a629",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": "Airport Overview",
+  "rhi_override": "default",
+  "camera_sequence": "one-shot camera override",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "target_fps": 30,
+  "startup_settle_seconds": 4.0,
+  "expected_frames": 360,
+  "preview_only": true,
+  "capture_wall_seconds": 13.08,
+  "video": "artifacts/goal53-demo-readiness-20261209/v120-muted-terrain-overview-preview.mp4"
+}

@@ -4479,3 +4479,23 @@ Direct inspection of the full v119 sheet still fails the visual and employer-rea
 | Internship presentation ready / Goal 53 complete | NO | Visual quality and clearly readable service interaction still fail. Keep Goal 53 active; do not return `HUMAN_ASSET_ACTION_REQUIRED` solely because production assets are unavailable. |
 
 Next work should target an airport-wide visual change that is demonstrably visible in the actual package: fill the empty ground plane with coherent campus/airfield context, strengthen terminal/apron material and composition, and make the moving baggage equipment larger and unobstructed during the turnaround. The current performance gate is no longer the blocker. Preserve the recorded v119 package and evidence as a measured milestone, keep KAUO `DATA_BLOCKED`, maintain zero spend, and continue until the visual bar itself passes.
+
+### Internship readiness continuation — v120 packaged field-palette iteration — 2026-12-09
+
+The v120 viewer change only tones down the synthetic Demo Airport field material: low/high field color multipliers are now 0.42/1.30, the texture tint is less green, and detail strength is 0.34. Airport/simulator geometry, scenario, movement, and authority are unchanged. The source still uses the existing project-owned grass texture and material; no new external asset or license was introduced.
+
+UE 5.8 Win64 Development packaging succeeded. The actual packaged executable SHA-256 is `27fbd3853f7a17b6225d5a094ba89cf23d350187a1356f0c97cf51d64d18a629`. Directly inspected v120 Overview imagery is less lime-saturated than the v119 reference (representative same-region green-channel samples declined by approximately 6–15 values), but the airport-wide fields remain broad and visually uniform; this is a modest art improvement, not a visual-gate pass. The actual packaged [30-second baggage-follow preview](../evidence/goal53/internship-demo-readiness-20261209/v120-muted-terrain/baggage-follow-preview.mp4) and extracted [20-second](../evidence/goal53/internship-demo-readiness-20261209/v120-muted-terrain/baggage-follow-20s.png) / [29-second](../evidence/goal53/internship-demo-readiness-20261209/v120-muted-terrain/baggage-follow-29s.png) frames show the simulator-driven tractor and loaded trailer train moving through the synthetic airport. It is a preview, not the final employer video.
+
+The v120 packaged warmed Overview sample measured 75.7–77.6 approximate FPS, four samples with zero reported frames over 500 ms, and maximum reported frame delta 0.345 s. This single warmed view passes its numerical limits; the full 12-reference fixed suite has not yet been rerun on v120, so the unchanged full-package performance gate remains pending. The latest 232/232 CTest result is still carried forward from v111 because simulator sources are unchanged; it was not rerun for this viewer-material change.
+
+| Goal 53 criterion | v120 result | Evidence / limitation |
+|---|---|---|
+| Packaged build | PASS | UE 5.8 Win64 Development BuildCookRun succeeded; package hash recorded in the v120 assessment |
+| Warmed Overview FPS and frame-time sample | PASS for this view | 75.7–77.6 FPS; zero sampled frames over 500 ms; max frame delta 0.345 s |
+| Full original 12 fixed-view plus warmed suite | NOT RERUN | v119 passed; must rerun on the final candidate |
+| GSE movement / disruption recovery | PARTIAL | Actual package shows the snapshot-driven baggage train; runtime log records the `BaggageCart-1` outage and reassignment to `BaggageCart-Backup`; this preview does not complete the full 60–90 second presentation |
+| Airport-wide production visual gate | FAIL | Muted field color helps, but large flat fields, sparse distant context, repeated tree silhouettes, terminal scale and apron density remain deficient |
+| Simulator authority, safety geometry, KAUO boundary, spend | PRESERVED | Only viewer material parameters changed; no operational movement logic or airport-design source changed; KAUO remains `DATA_BLOCKED`; spend is $0 |
+| Employer presentation readiness / Goal 53 completion | NO | Continue airport-wide art, composed service shots, complete final video, live-demo rehearsal and full performance/regression validation |
+
+Reproduction and hashes are in the [v120 assessment](../evidence/goal53/internship-demo-readiness-20261209/v120-muted-terrain/assessment.json); the actual packaged Overview captures and warm runtime log are in the same folder. Next, address the broad empty landscape and distant terminal/apron composition with more substantial, performance-conscious airport context, then rerun the unchanged full fixed-view suite. Goal 53 remains active.
