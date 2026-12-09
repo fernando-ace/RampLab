@@ -4219,3 +4219,29 @@ Runtime telemetry from this accelerated packaged run sampled 83.7–96.1 FPS wit
 | Fixed-view FPS and frame-time acceptance | NOT RERUN / NOT PROVEN FOR v72 | Accelerated samples are informational and cannot substitute |
 | Safety checks and KAUO separation | PASS in runtime / PASS | zero runtime safety/collision findings; KAUO remains `DATA_BLOCKED` |
 | Internship presentation ready / Goal 53 complete | NO | The original visual acceptance gate remains binding and unmet |
+
+
+### Internship-readiness continuation — v94 committed-configuration packaged suite — 2026-12-09
+
+The v94 Win64 Development package was built in a detached clean validation worktree from source commit `bb440ad3f5da2727a3cfb15f975ba800035e89b6`, using the committed `DefaultEngine.ini` (SHA-256 `2f149722623cbfac5b2da51cd51192268d9e7b947f3fe0847c4d026cee2326fc`). A fresh full 13-view packaged run at 1920×1200 completed against `scenarios/internship_showcase.yaml`. The machine-readable [capture index](../evidence/goal53/runtime/goal53-v94-committed-config-fixed-20261209-index.json) binds the package, scenario, committed config, screenshots, and runtime logs by hash.
+
+Reference-view samples ranged from 35.5 to 61.3 FPS. Apron (41.9), active aircraft service (35.5 minimum), taxi (41.2 minimum), and runway (39.6) include samples below the unchanged 45 FPS floor. The warmed 30-second Overview passed at 54.7–57.9 FPS. No captured view reported a sampled frame over 500 ms. Thus the warm overview threshold passes, but the full fixed-view performance gate fails. This is the first full-suite result tied to committed rendering configuration; it supersedes v93 as the current settings-repeatability evidence.
+
+Direct inspection of the actual packaged [Overview](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-airport-overview.png), [Apron](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-apron-operation.png), [active-service](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-active-aircraft-service.png), [taxi](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-taxi-operation.png), [runway](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-runway-environment.png), [low-angle aircraft](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-low-angle-aircraft.png), [GSE yard](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-gse-focused.png), and [cinematic](../evidence/goal53/after/goal53-v94-committed-config-fixed-20261209-cinematic-hero.png) captures still fails the strict visual questions. The terminal and hangars establish basic airport structure, and original tractor/trailer meshes are recognizable at close range; at airport scale the apron remains an oversized, nearly uniform empty field, with small static activity, stylized vegetation, generic aircraft, and visibly toy-like GSE. Three portfolio-ready frames are not yet demonstrated. These are actual packaged screenshots, not Editor or offline renders.
+
+The package source is unchanged from `bb440ad3`; no simulator, safety, or airport-authority behavior was changed for this run. The existing Release CTest result remains 232/232 from the immediately preceding validated source milestone and is carried forward, not rerun in this capture. The captured live-state markers confirm the viewer consumed simulator state. KAUO remains `DATA_BLOCKED`; synthetic Demo Airport remains separate; spend remains $0. The previously recorded 90-second v93 video still shows the disruption and two departures, but the third flight is active at cutoff and the baggage train has 53 path-history rebases with up to 117.76° articulation. It remains an engineering draft rather than a CEO-ready video.
+
+| Internship / original acceptance area | v94 result | Evidence / status |
+|---|---|---|
+| Deterministic C++23 engine and snapshot-driven viewer | PRESERVED | Package source commit and captured simulation-state markers; no viewer-authored operational decisions |
+| Aircraft taxi, baggage/service, turnaround, disruption and recovery | PARTIAL | Separate v93 packaged video/log; two departures by cutoff, third active; train articulation remains implausible |
+| Coherent professional airport and three portfolio-worthy views | FAIL | Direct v94 package screenshots; empty apron/terrain, low scene density, small stylized GSE/aircraft |
+| Original fixed-view FPS floor | FAIL | Four of 13 views sample below 45 FPS (minimum 35.5) |
+| Warmed Overview FPS and sampled frame-time gate | PASS / PASS | 54.7–57.9 FPS; zero samples >500 ms |
+| Actual packaged runtime and committed-settings repeatability | PASS | Full 13-view Win64 package run tied to committed `DefaultEngine.ini` SHA-256 in index |
+| Release simulator/safety regression | CARRIED FORWARD | 232/232 from prior source milestone; no simulator/safety source changed in v94 |
+| README, architecture, live workflow, final demo video | PARTIAL | README/runbook exist; latest clip remains draft and ends before third departure |
+| Synthetic airport boundary, KAUO `DATA_BLOCKED`, zero spend | PRESERVED | No authoritative KAUO geometry/status change; $0 |
+| Internship presentation ready / Goal 53 complete | NO | Visual, fixed-view FPS, baggage smoothness, and final-video gates remain open |
+
+The next improvement should target scene density and scale-aware composition using retained assets already present in the project, while profiling the four low-performing fixed views. Repeating broad asset searches, changing the required camera set, or relaxing quality/performance thresholds would not address the measured failures. Goal 53 remains active and incomplete.
