@@ -1,0 +1,73 @@
+{
+  "iteration": "v130-pso-bundled-cache",
+  "date": "2026-12-09",
+  "source_commit": "e9464e8231b4ed611aba35065f5455cb68502508",
+  "runtime": "Packaged Win64 Development game, 1920x1200, default D3D12 RHI",
+  "package_launcher_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "game_binary_sha256": "D0E039FE4D919F7BF9E613F94A9E507214119C44242B1933CF0DFD237A60E838",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "configuration_scope": "The package was built with the worktree's inherited local configuration. The user-modified DefaultEngine.ini remained untouched and uncommitted; a clean tracked-configuration package repeat has not been performed.",
+  "bundled_cache": {
+    "source": "unreal/RampLabViewer/Build/Windows/PipelineCaches/v127b_RampLabViewer_PCD3D_SM5.spc",
+    "sha256": "2D1ACF6325E797FAB2C2C2B1D5A9703E313FC9D825C59966B43E518ADDFA96AE",
+    "source_recording": "artifacts/goal53-demo-readiness-20261209/v127-pso-recording/v127-++UE5+Release-5.8-CL-58210709-RampLabViewer_PCD3D_SM5_F9AA63FD4F60789675B51D818E4F3A34.rec.upipelinecache",
+    "recorded_cache_sha256": "8F906AE31167AB8933BC236787A9C338FF069A7178D8D938B96C7BF62000A249",
+    "cooked_binary_entries": 61,
+    "graphics_entries": 59,
+    "compute_entries": 2,
+    "runtime_cache_opened_in_all_12_views": true,
+    "runtime_cache_entries_and_tasks": 61,
+    "runtime_cache_missing_shaders": 0,
+    "new_graphics_pso_misses_across_fixed_suite": 1,
+    "new_graphics_pso_misses_in_warmed_overview": 0
+  },
+  "fixed_view_suite": {
+    "index": "evidence/goal53/runtime/v130-pso-bundled-fixed-suite-index.json",
+    "views": 12,
+    "resolution": "1920x1200",
+    "all_captures_include_live_simulator_state": true,
+    "fps_floor": 45,
+    "fps_floor_passed": true,
+    "fps_range": [56.2, 73.4],
+    "frames_over_500ms": 0,
+    "direct_packaged_captures_reviewed": [
+      "evidence/goal53/after/v130-pso-bundled-fixed-suite-airport-overview.png",
+      "evidence/goal53/after/v130-pso-bundled-fixed-suite-active-aircraft-service.png",
+      "evidence/goal53/after/v130-pso-bundled-fixed-suite-gse-focused.png",
+      "evidence/goal53/after/v130-pso-bundled-fixed-suite-cinematic-hero.png"
+    ]
+  },
+  "warmed_overview": {
+    "index": "evidence/goal53/runtime/v130-pso-bundled-warmed-overview-index.json",
+    "fps_samples": [64.1, 64.8, 65.7, 65.7, 65.8],
+    "fps_floor": 45,
+    "fps_floor_passed": true,
+    "frames_over_500ms": 0
+  },
+  "direct_visual_review": {
+    "airport_visual_gate": "FAIL",
+    "portfolio_ready_views": 0,
+    "overview": "Broad uniform apron, sparse airport dressing, flat green environment, and undersized activity still dominate the packaged Overview.",
+    "service": "The aircraft and baggage train are visible together, but the supporting airport scene remains stylized and sparse; service motion and equipment are small relative to the airport composition.",
+    "gse": "Tractor, trailers, tug, and carts are recognizable in the Equipment Yard image, but their finish remains simplified and the large bare yard weakens realism.",
+    "cinematic": "The close aircraft silhouette is materially improved over a primitive placeholder, but the horizon, vegetation, buildings, and pavement still read as an unfinished synthetic scene rather than a professional airport environment."
+  },
+  "regression_and_integrity": {
+    "simulator_or_safety_sources_changed": false,
+    "simulator_regression": "Not rerun for this rendering/configuration-only milestone; Release CTest 232/232 remains the historical v111 result.",
+    "cesium_for_unreal": "Present in the packaged runtime; public-source project-local dependency retained.",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "gate_matrix": {
+    "unchanged_12_view_packaged_fps_gate": "PASS on this machine and inherited configuration",
+    "warmed_overview_fps_gate": "PASS on this machine and inherited configuration",
+    "frames_over_500ms_gate": "PASS for measured captures",
+    "airport_visual_gate": "FAIL",
+    "60_to_90_second_employer_ready_video": "NOT READY; v119 remains the latest complete video and is still a draft",
+    "reliable_live_demo_rehearsal": "NOT VERIFIED",
+    "kauo_boundary_and_simulator_authority": "PRESERVED"
+  }
+}

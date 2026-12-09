@@ -1,0 +1,48 @@
+{
+  "iteration": "v130-pso-bundled-warmed-overview",
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "e9464e8231b4ed611aba35065f5455cb68502508",
+  "package_executable": "artifacts/goal53-demo-readiness-20261209/v127b-bundled-pso-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_executable_sha256": "D0E039FE4D919F7BF9E613F94A9E507214119C44242B1933CF0DFD237A60E838",
+  "camera": "Airport Overview",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "resolution": "1920x1200",
+  "launch_to_exit_seconds": 53.14,
+  "screenshot": "evidence/goal53/after/v130-pso-bundled-warmed-overview.png",
+  "screenshot_sha256": "B73E38B8F2BE4445D521F290F123165DD31A592F0150743AAA430CEB43CEE5BF",
+  "runtime_log": "evidence/goal53/runtime/v130-pso-bundled-warmed-overview.log",
+  "runtime_log_sha256": "0C6DE7473576B05225871E733848B023E684B63A395F75CFCA8535F624DA5033",
+  "fps_samples_observed": [
+    64.1,
+    64.8,
+    65.7,
+    65.7,
+    65.8
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "new_graphics_pso_misses": 0,
+  "cache_recordings": [
+    {
+      "path": "v130-++UE5+Release-5.8-CL-58210709-RampLabViewer_PCD3D_SM5_03659E1942CA8094890B728957102AC4.rec.upipelinecache",
+      "size_bytes": 23301,
+      "sha256": "489292E64EFDEED75D5CDF96B6344DFA4E094D0093BB1D1FB8269541FEBB482B"
+    },
+    {
+      "path": "v130-++UE5+Release-5.8-CL-58210709-RampLabViewer_PCD3D_SM5_3DC2AE6F4B679E60B08F7AA9D59DB624.rec.upipelinecache",
+      "size_bytes": 22423,
+      "sha256": "D5DB42109AAF704586C5B88195EB190A69B523D287845851CEE48578EA7F4FA4"
+    },
+    {
+      "path": "v130-++UE5+Release-5.8-CL-58210709-RampLabViewer_PCD3D_SM5_BB617B8246E9A05328C80B8648E85C8E.rec.upipelinecache",
+      "size_bytes": 22862,
+      "sha256": "367B826C99C75F1FFC7F1DAADACB1D5B8FA1292485D49C326125C04033A71257"
+    }
+  ]
+}

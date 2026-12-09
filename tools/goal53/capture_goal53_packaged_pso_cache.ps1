@@ -48,10 +48,7 @@ try {
     $screenshotDeadline = [DateTime]::UtcNow.AddMinutes(10)
     while ([DateTime]::UtcNow -lt $screenshotDeadline) {
         if ($process.HasExited) { throw "Packaged game exited $($process.ExitCode) before the screenshot was captured." }
-        if ((Test-Path -LiteralPath $image) -and (Test-Path -LiteralPath $log)) {
-            $runtimeLog = [IO.File]::ReadAllText($log)
-            if ($runtimeLog.Contains('Requested Goal 52 reference screenshot:')) { break }
-        }
+        if ((Test-Path -LiteralPath $image) -and (Get-Item -LiteralPath $image).Length -gt 10000) { break }
         Start-Sleep -Milliseconds 500
     }
     if (-not (Test-Path -LiteralPath $image)) { throw 'Timed out waiting for the packaged-runtime screenshot.' }
@@ -68,11 +65,11 @@ finally {
     $timer.Stop()
 }
 
+$runtimeLog = [IO.File]::ReadAllText($log)
+if (-not $runtimeLog.Contains('Requested Goal 52 reference screenshot:')) { throw 'Packaged runtime did not log capture of the requested screenshot.' }
+if (-not $runtimeLog.Contains("Camera preset applied: name='$Camera'")) { throw "Packaged runtime did not apply the requested camera '$Camera'." }
 $cacheDirectory = Join-Path $projectSaved 'CollectedPSOs'
 $recordings = @(Get-ChildItem -LiteralPath $cacheDirectory -File -Filter '*.rec.upipelinecache' -ErrorAction SilentlyContinue)
-if ($recordings.Count -eq 0) {
-    throw "No recorded PSO cache was produced. Verify -logPSO and the project cache settings. Expected files in $cacheDirectory"
-}
 $copied = foreach ($record in $recordings) {
     $destination = Join-Path $out ("$Label-" + $record.Name)
     Copy-Item -LiteralPath $record.FullName -Destination $destination
@@ -96,6 +93,7 @@ $result = [ordered]@{
     runtime_log = [IO.Path]::GetRelativePath($repo, $log).Replace('\', '/')
     fps_samples_observed = $fps
     frames_over_500ms_samples = @([regex]::Matches($runtimeLog, 'frames_over_500ms=([0-9]+)') | ForEach-Object { [int]$_.Groups[1].Value })
+    new_graphics_pso_misses = ([regex]::Matches($runtimeLog, 'Encountered a new graphics PSO:')).Count
     pso_recordings = @($copied)
 }
 $result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $index -Encoding utf8

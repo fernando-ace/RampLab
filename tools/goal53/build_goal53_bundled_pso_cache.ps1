@@ -46,9 +46,9 @@ $combined = $stdoutTask.Result + [Environment]::NewLine + $stderrTask.Result
 [IO.File]::WriteAllText($log, $combined)
 if ($process.ExitCode -ne 0) { throw "ShaderPipelineCacheTools failed ($($process.ExitCode)); inspect $log" }
 if (-not (Test-Path -LiteralPath $destination)) { throw "Expansion did not produce $destination; inspect $log" }
-$match = [regex]::Match($combined, 'Wrote\s+(\d+)\s+binary PSOs\s+\(graphics:\s*(\d+)')
-if (-not $match.Success -or [int]$match.Groups[2].Value -eq 0) {
-    throw "Expansion did not report any usable graphics PSOs; inspect $log"
+$match = [regex]::Match($combined, 'Generated\s+(\d+)\s+stable PSOs total')
+if (-not $match.Success -or [int]$match.Groups[1].Value -eq 0 -or (Get-Item -LiteralPath $destination).Length -le 1024) {
+    throw "Expansion did not report usable stable PSOs; inspect $log"
 }
 $result = [ordered]@{
     output = [IO.Path]::GetRelativePath($repo, $destination).Replace('\', '/')
@@ -56,8 +56,7 @@ $result = [ordered]@{
     output_size_bytes = (Get-Item -LiteralPath $destination).Length
     stable_shader_key_files = @($keys | ForEach-Object { [IO.Path]::GetRelativePath($repo, $_.FullName).Replace('\', '/') })
     recorded_cache_files = @($recordings | ForEach-Object { [IO.Path]::GetRelativePath($repo, $_.FullName).Replace('\', '/') })
-    binary_pso_count = [int]$match.Groups[1].Value
-    graphics_pso_count = [int]$match.Groups[2].Value
+    generated_stable_pso_count = [int]$match.Groups[1].Value
     commandlet_log = [IO.Path]::GetRelativePath($repo, $log).Replace('\', '/')
 }
 $result | ConvertTo-Json -Depth 6
