@@ -383,7 +383,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // service camera only after the approach is underway. Camera timing
             // follows simulator time, while all service and movement decisions
             // remain owned by the C++ snapshot.
-            else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("Cinematic"); }
+            else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
             else if (Time >= 1800 && bBaggageChapterActive) {
                 DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
@@ -1717,12 +1717,14 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Demo Service Follow")
         || AppliedCameraPreset == TEXT("Demo Baggage Follow")
         || AppliedCameraPreset == TEXT("Cinematic")
+        || AppliedCameraPreset == TEXT("CEO Hero")
         || AppliedCameraPreset == TEXT("Ramp Level"))) {
         const auto* Snapshot = Subsystem->GetSnapshot();
         if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
             || AppliedCameraPreset == TEXT("Demo Taxi Follow")
             || AppliedCameraPreset == TEXT("Demo Stand Follow")
-            || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("Ramp Level"))) {
+            || AppliedCameraPreset == TEXT("Cinematic") || AppliedCameraPreset == TEXT("CEO Hero")
+            || AppliedCameraPreset == TEXT("Ramp Level"))) {
             auto Aircraft = std::ranges::find(Snapshot->aircraft, Subsystem->GetSelectedEntityId(),
                 [](const auto& Item) { return Item.id.value(); });
             const bool bDemoTaxi = AppliedCameraPreset == TEXT("Demo Taxi Follow");
@@ -1752,7 +1754,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             if (Aircraft != Snapshot->aircraft.end()) {
                 const auto Gate = std::ranges::find(Snapshot->gates, Aircraft->assigned_gate, &airside::GateSnapshot::id);
                 const auto Position = Aircraft->surface_position_m.value_or(Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
-                const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic");
+                const bool bCinematic = AppliedCameraPreset == TEXT("Cinematic")
+                    || AppliedCameraPreset == TEXT("CEO Hero");
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
                 const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : bDemoStand ? 280.0f : 180.0f);
                 const float FollowSpeed = bDemoTaxi ? 16.0f : bDemoStand ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
@@ -2230,6 +2233,11 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraDistance = 2500.0f; CameraYaw = 0.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Cinematic")) {
         CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 5600.0f; CameraYaw = -30.0f; CameraPitch = -10.0f;
+    } else if (bDemoAirport && Preset == TEXT("CEO Hero")) {
+        // Wider snapshot-follow composition for the internship showcase. The
+        // original Cinematic camera remains unchanged for the fixed suite.
+        CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 7400.0f;
+        CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 82000.0f; CameraYaw = -90.0f; CameraPitch = -40.0f;
     } else if (bDemoAirport && Preset == TEXT("Gate A2")) {

@@ -145,6 +145,8 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 5, 0)
                     [ SNew(SButton).Text(FText::FromString(TEXT("Cinematic"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Cinematic"))) ]
                     + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 5, 0)
+                    [ SNew(SButton).Text(FText::FromString(TEXT("CEO Hero"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("CEO Hero"))) ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 5, 0)
                     [ SNew(SButton).Text(FText::FromString(TEXT("GSE Yard"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Equipment Yard"))) ]
                     + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 5, 0)
                     [ SNew(SButton).Text(FText::FromString(TEXT("GSE Detail"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Equipment Detail"))) ]
