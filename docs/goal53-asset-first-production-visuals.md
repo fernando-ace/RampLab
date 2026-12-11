@@ -27,6 +27,8 @@ The UE 5.8.3 Win64 Development package built and cooked successfully. Its execut
 
 Direct review still fails the visual acceptance gate. Near-field foliage now has real leaf, branch, and trunk silhouettes, but the overview remains dominated by empty apron and flat green terrain; aircraft/service details are too small at airport scale, and the taxi composition overlaps aircraft. The fixed-view and warmed Overview performance samples pass the 45 FPS / zero-over-500-ms limits for this package. Goal 53 remains incomplete because airport-wide realism, the smooth 60–90-second presentation video, and a live walkthrough rehearsal are not yet accepted. The video cadence issue identified in v147 also remains open.
 
+The v153 recorder follow-up used the v152 package for 70 seconds at 4× simulator playback. It encoded 918 frames over 69.97 seconds (13.12 average FPS) against a 30 FPS target; runtime telemetry sampled 73.9–82.8 FPS with zero sampled frames over 500 ms. This slower playback test still only reached AX101's taxi-in near the end and did not include baggage recovery, so it is not a replacement demo cut. A Windows Desktop Duplication trial did not finish before the recorder timeout, and frame-blend interpolation produced visible double edges on moving baggage equipment; neither path is accepted. No simulation or operational logic changed and spend remains $0. These results narrow the remaining video issue to capture delivery and story timing rather than the packaged renderer's measured performance.
+
 | Goal 53 area | v152 result |
 |---|---|
 | CC0 near-field tree import and static scenery integration | **PASS.** Three textured LODs are imported; 74 support-area near-field instances use the true mesh with no collision or operational meaning. |
@@ -37,6 +39,8 @@ Direct review still fails the visual acceptance gate. Near-field foliage now has
 | Polished 60–90-second video and live walkthrough | **FAIL / NOT PROVEN.** v147 source cadence averages about 13 FPS; no presentation rehearsal has been recorded. |
 | Simulator authority, safety boundaries, KAUO, spending | **PRESERVED.** Simulator and route logic unchanged; KAUO remains `DATA_BLOCKED`; spend remains $0. |
 | Goal 53 completion | **NO.** Continue visual and demonstration iteration. |
+
+The [v153 recorder assessment](../evidence/goal53/internship-demo-readiness-20261211/v153-recorder-cadence-assessment.json) and contact sheet document the rejected 4× package capture. It is retained as a diagnostic, not a presentation deliverable.
 
 ## Previous review — v147 simulator-aligned demonstration cut — 2026-12-11
 

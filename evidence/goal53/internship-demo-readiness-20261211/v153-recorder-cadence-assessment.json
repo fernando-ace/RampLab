@@ -1,0 +1,67 @@
+{
+  "iteration": "v153-recorder-cadence-check",
+  "date": "2026-12-11",
+  "status": "REJECTED_DIAGNOSTIC_ONLY",
+  "runtime_executable_sha256": "0D6596C021B73197C54065A5392B51D1C6B8BCE79A145CEB2EAFB0382D849905",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "capture": {
+    "method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "video_path": "evidence/goal53/internship-demo-readiness-20261211/ramplab-v153-4x-cadence-diagnostic.mp4",
+    "metadata_path": "evidence/goal53/internship-demo-readiness-20261211/v153-recorder-cadence-runtime.json",
+    "duration_seconds": 70.0,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "playback_speed": 4.0,
+    "encoded_frames": 918,
+    "stream_average_fps": 13.12,
+    "video_sha256": "0A885D73B66C8AA34E433AF9FC421FEB72173FDBC212709CC3193A99479EAD25",
+    "video_size_bytes": 14571957,
+    "runtime_log": "evidence/goal53/internship-demo-readiness-20261211/v153-recorder-cadence-runtime.log",
+    "runtime_log_sha256": "FBACF63E2D3FE0023AC926EC5A7B4B8826E1A7A18FE647081EF64E9E5477D359",
+    "encoder_log": "evidence/goal53/internship-demo-readiness-20261211/v153-recorder-cadence-encoder.log",
+    "encoder_log_sha256": "B6B40B761D241D584B3B51A90E79C5C2CB08DB6EA02F2BB40F141FE1904EE5E9",
+    "metadata_sha256": "EEF58261E5D79F6F464E7B21529B46F7ECA85305659171F9639E545B673E95EC"
+  },
+  "runtime_telemetry": {
+    "approximate_fps_samples": [
+      73.9,
+      81.2,
+      82.7,
+      82.8,
+      82.4,
+      81.8,
+      81.4,
+      80.8
+    ],
+    "sample_min_fps": 73.9,
+    "sample_max_fps": 82.8,
+    "frames_over_500ms": [
+      "0"
+    ],
+    "taxi_in_logged": true,
+    "baggage_recovery_logged": false
+  },
+  "review": {
+    "contact_sheet": "evidence/goal53/internship-demo-readiness-20261211/v153-recorder-cadence-contact-sheet.jpg",
+    "contact_sheet_sha256": "E70400FAA7D02D70BB223759DDB3206C407E54AE5716551FA5F813720A1F2460",
+    "finding": "At 4x playback the runtime recording reaches AX101 taxi-in near the end but does not reach baggage recovery. The video is still 13.12 fps despite a 30 fps capture target.",
+    "video_acceptance": "FAIL"
+  },
+  "other_trials": [
+    {
+      "method": "Windows Desktop Duplication via FFmpeg ddagrab",
+      "result": "Timed out before producing a recording; do not select this path on the current machine."
+    },
+    {
+      "method": "Frame-blend interpolation to 30 fps",
+      "result": "Rejected after direct frame review because moving baggage equipment showed obvious double edges."
+    },
+    {
+      "method": "Motion-compensated optical flow",
+      "result": "Aborted; FFmpeg ran at about 0.105x realtime and would require roughly 11 minutes for 68 seconds of source."
+    }
+  ],
+  "spend_usd": 0,
+  "goal53_complete": false
+}
