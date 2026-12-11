@@ -161,6 +161,8 @@ private:
     int32 VideoCaptureTargetFrames{0};
     int32 VideoCaptureRequestedFrames{0};
     int32 VideoCaptureProcessedFrames{0};
+    int32 VideoCaptureViewportWidth{0};
+    int32 VideoCaptureViewportHeight{0};
     double VideoCaptureDelaySeconds{0.0};
     double VideoCaptureStartWallSeconds{0.0};
     double VideoCaptureNextFrameWallSeconds{0.0};

@@ -105,10 +105,10 @@ def main() -> None:
         while time.monotonic() < ready_deadline:
             if process.poll() is not None:
                 raise RuntimeError(f"Packaged runtime exited before its first viewport frame (code {process.returncode})")
-            if raw_frames.is_file() and raw_frames.stat().st_size >= 1920 * 1200 * 4:
+            if raw_frames.is_file() and raw_frames.stat().st_size >= 1024 * 1024:
                 break
             chunk_files = sorted(frames_dir.glob("chunk_*.bgra"))
-            if chunk_files and chunk_files[0].stat().st_size >= 1920 * 1200 * 4:
+            if chunk_files and chunk_files[0].stat().st_size >= 1024 * 1024:
                 break
             time.sleep(0.1)
         else:
@@ -129,7 +129,11 @@ def main() -> None:
         capture_manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
         if capture_manifest.get("status") != "complete" or capture_manifest.get("frame_count") != expected_frames:
             raise RuntimeError(f"Packaged runtime viewport capture is incomplete: {capture_manifest}")
-        expected_bytes = expected_frames * 1920 * 1200 * 4
+        viewport_width = int(capture_manifest.get("viewport_width", 0))
+        viewport_height = int(capture_manifest.get("viewport_height", 0))
+        if viewport_width <= 0 or viewport_height <= 0:
+            raise RuntimeError(f"Packaged runtime manifest has an invalid native viewport size: {capture_manifest}")
+        expected_bytes = expected_frames * viewport_width * viewport_height * 4
         if not raw_frames.is_file():
             chunk_files = sorted(frames_dir.glob("chunk_*.bgra"))
             actual_bytes = sum(chunk.stat().st_size for chunk in chunk_files)
@@ -147,8 +151,8 @@ def main() -> None:
             str(path).replace("\\", "/") for path in chunk_files)
         encode = [
             ffmpeg, "-y", "-hide_banner", "-f", "rawvideo", "-pixel_format", "bgra",
-            "-video_size", "1920x1200", "-framerate", str(args.fps), "-i", raw_input,
-            "-frames:v", str(expected_frames), "-an",
+            "-video_size", f"{viewport_width}x{viewport_height}", "-framerate", str(args.fps), "-i", raw_input,
+            "-vf", "scale=1920:1200:flags=lanczos", "-frames:v", str(expected_frames), "-an",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output),
         ]
@@ -178,6 +182,7 @@ def main() -> None:
             "window_title": window_title,
             "playback_speed": args.playback_speed,
             "resolution": f"{width}x{height}",
+            "native_viewport_resolution": f"{viewport_width}x{viewport_height}",
             "target_fps": args.fps,
             "frame_count": expected_frames,
             "capture_manifest": recorder.portable_path(manifest_path),

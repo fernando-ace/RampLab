@@ -303,7 +303,6 @@ void ARampLabWorldActor::BeginPlay()
                 VideoCaptureDirectory.Reset();
                 VideoCaptureTargetFrames = 0;
             } else {
-                VideoCaptureChunkBuffer.Reserve(1920 * 1200 * 4 * 30);
                 VideoCaptureWritesInFlight = MakeShared<FThreadSafeCounter, ESPMode::ThreadSafe>();
                 VideoCaptureWriteErrors = MakeShared<FThreadSafeCounter, ESPMode::ThreadSafe>();
                 bVideoCaptureEnabled = true;
@@ -414,6 +413,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             return FindAssignedService(*Snapshot, Aircraft.id, airside::ServiceType::Baggage) != nullptr
                 || FindAssignedService(*Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad) != nullptr;
         });
+        const auto PrimaryBaggageAircraft = std::ranges::find(Snapshot->aircraft, std::string("AX101"),
+            &airside::AircraftSnapshot::flight_number);
+        const bool bPrimaryBaggageServiceActive = PrimaryBaggageAircraft != Snapshot->aircraft.end()
+            && (FindActiveAssignedService(*Snapshot, PrimaryBaggageAircraft->id, airside::ServiceType::Baggage) != nullptr
+                || FindActiveAssignedService(*Snapshot, PrimaryBaggageAircraft->id, airside::ServiceType::BaggageLoad) != nullptr);
         if (bBaggageWorkAssigned) LastDemoBaggageWorkSimulationSecond = Time;
         const bool bBaggageChapterActive = bBaggageWorkAssigned
             || (LastDemoBaggageWorkSimulationSecond >= 0
@@ -456,19 +460,22 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
                 DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow");
             }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            // Keep the snapshot-follow baggage composition through the complete
-            // assigned service chapter. The separate low service camera showed
-            // a mostly black apron and lost the aircraft/tractor relationship
-            // in the packaged cut. Camera timing follows simulator time; service
-            // and movement decisions remain owned by the C++ snapshot.
+            // Enter the paired service composition only when the simulator
+            // reports AX101's baggage task active. During the long depot-to-stand
+            // approach, retain the wider airport view instead of tracking a
+            // tiny tractor across empty terrain. This is a camera cut only.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 1300 && bBaggageChapterActive) {
-                // Follow the snapshot-assigned baggage train as it approaches,
-                // recovers after the disruption, and completes aircraft service.
-                DesiredStage = 6; DesiredPreset = TEXT("Demo Baggage Follow");
+            else if (Time >= 1800 && bPrimaryBaggageServiceActive) {
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1800) {
                 // Keep the aircraft legible through the recovery-to-departure
                 // interval instead of leaving a long, empty establishing view.
+                DesiredStage = 8; DesiredPreset = TEXT("CEO Hero");
+            } else if (Time >= 1300 && bBaggageChapterActive) {
+                // Follow the primary aircraft while the assigned baggage
+                // resource is still on its long approach. The wide establishing
+                // shot has already opened the video; holding it here repeats a
+                // static composition and hides the turnaround story.
                 DesiredStage = 8; DesiredPreset = TEXT("CEO Hero");
             }
             // A short simulator-time hold prevents a camera cut for every gap
@@ -566,10 +573,16 @@ void ARampLabWorldActor::TickVideoCapture()
         const TSharedPtr<SViewport> ViewportWidget = GameEngine->SceneViewport->GetViewportWidget().Pin();
         if (!ViewportWidget.IsValid()
             || !FSlateApplication::Get().FindWidgetWindow(ViewportWidget.ToSharedRef()).IsValid()) return;
-        VideoFrameGrabber = MakeUnique<FFrameGrabber>(GameEngine->SceneViewport.ToSharedRef(), FIntPoint(1920, 1200), PF_B8G8R8A8, 4);
+        const FIntPoint NativeViewportSize = GameEngine->SceneViewport->GetSize();
+        if (NativeViewportSize.X <= 0 || NativeViewportSize.Y <= 0) return;
+        VideoCaptureViewportWidth = NativeViewportSize.X;
+        VideoCaptureViewportHeight = NativeViewportSize.Y;
+        VideoCaptureChunkBuffer.Reserve(VideoCaptureViewportWidth * VideoCaptureViewportHeight * 4 * 30);
+        VideoFrameGrabber = MakeUnique<FFrameGrabber>(
+            GameEngine->SceneViewport.ToSharedRef(), NativeViewportSize, PF_B8G8R8A8, 4);
         VideoFrameGrabber->StartCapturingFrames();
         UE_LOG(LogRampLab, Display, TEXT("Packaged async viewport frame grabber attached to live game window at %dx%d"),
-            GameEngine->SceneViewport->GetSize().X, GameEngine->SceneViewport->GetSize().Y);
+            VideoCaptureViewportWidth, VideoCaptureViewportHeight);
     }
 
     if (!bVideoCaptureScheduleInitialized) {
@@ -592,7 +605,8 @@ void ARampLabWorldActor::TickVideoCapture()
 
     TArray<FCapturedFrameData> CapturedFrames = VideoFrameGrabber->GetCapturedFrames();
     for (FCapturedFrameData& Frame : CapturedFrames) {
-        if (Frame.BufferSize != FIntPoint(1920, 1200) || Frame.ColorBuffer.Num() != 1920 * 1200) {
+        if (Frame.BufferSize != FIntPoint(VideoCaptureViewportWidth, VideoCaptureViewportHeight)
+            || Frame.ColorBuffer.Num() != VideoCaptureViewportWidth * VideoCaptureViewportHeight) {
             UE_LOG(LogRampLab, Error, TEXT("Packaged viewport returned invalid frame: %dx%d pixels=%d"),
                 Frame.BufferSize.X, Frame.BufferSize.Y, Frame.ColorBuffer.Num());
             bVideoCaptureFailed = true;
@@ -609,7 +623,7 @@ void ARampLabWorldActor::TickVideoCapture()
         }
     }
     constexpr int32 ChunkFrames = 30;
-    constexpr int32 BytesPerFrame = 1920 * 1200 * 4;
+    const int32 BytesPerFrame = VideoCaptureViewportWidth * VideoCaptureViewportHeight * 4;
     if (VideoCaptureChunkBuffer.Num() >= ChunkFrames * BytesPerFrame
         || (VideoCaptureProcessedFrames == VideoCaptureTargetFrames && !VideoCaptureChunkBuffer.IsEmpty())) {
         const FString ChunkPath = FPaths::Combine(VideoCaptureDirectory,
@@ -644,8 +658,9 @@ void ARampLabWorldActor::CompleteVideoCapture()
     const double ElapsedSeconds = FMath::Max(0.001, RuntimeWallSeconds - VideoCaptureStartWallSeconds);
     const double ObservedFps = static_cast<double>(VideoCaptureProcessedFrames) / ElapsedSeconds;
     const FString Manifest = FString::Printf(
-        TEXT("{\n  \"status\": \"complete\",\n  \"frame_count\": %d,\n  \"target_fps\": %d,\n  \"elapsed_wall_seconds\": %.6f,\n  \"observed_capture_fps\": %.6f,\n  \"runtime_tick_fps\": %.6f\n}\n"),
-        VideoCaptureProcessedFrames, VideoCaptureFps, ElapsedSeconds,
+        TEXT("{\n  \"status\": \"complete\",\n  \"frame_count\": %d,\n  \"target_fps\": %d,\n  \"viewport_width\": %d,\n  \"viewport_height\": %d,\n  \"elapsed_wall_seconds\": %.6f,\n  \"observed_capture_fps\": %.6f,\n  \"runtime_tick_fps\": %.6f\n}\n"),
+        VideoCaptureProcessedFrames, VideoCaptureFps, VideoCaptureViewportWidth,
+        VideoCaptureViewportHeight, ElapsedSeconds,
         ObservedFps, RuntimeWallSeconds > 0.0 ? static_cast<double>(RuntimeFrames) / RuntimeWallSeconds : 0.0);
     const FString ManifestPath = FPaths::Combine(VideoCaptureDirectory, TEXT("capture-complete.json"));
     if (!FFileHelper::SaveStringToFile(Manifest, *ManifestPath, FFileHelper::EEncodingOptions::ForceUTF8)) {
