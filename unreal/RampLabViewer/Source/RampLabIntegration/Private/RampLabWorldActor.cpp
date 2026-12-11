@@ -459,15 +459,19 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             } else if (Time >= 3000 && bTaxiChapterActive) {
                 DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow");
             }
+            else if (bPrimaryBaggageServiceActive) {
+                // Keep the paired aircraft/service composition through the
+                // simulator's full active task. A time-only cut previously
+                // switched away while baggage handling was still in progress.
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
+            }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
             // Enter the paired service composition only when the simulator
             // reports AX101's baggage task active. During the long depot-to-stand
             // approach, retain the wider airport view instead of tracking a
             // tiny tractor across empty terrain. This is a camera cut only.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 1800 && bPrimaryBaggageServiceActive) {
-                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
-            } else if (Time >= 1800) {
+            else if (Time >= 1800) {
                 // Keep the aircraft legible through the recovery-to-departure
                 // interval instead of leaving a long, empty establishing view.
                 DesiredStage = 8; DesiredPreset = TEXT("CEO Hero");

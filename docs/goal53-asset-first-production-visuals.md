@@ -19,7 +19,23 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v166 native-resolution viewport video capture — 2026-12-11
+## Current review — v167 active baggage camera hold — 2026-12-11
+
+I corrected the time-only camera cut that left AX101's service composition while a simulator task was still active. In the new v167 Win64 Development package, the director stayed on `Demo Service Follow` through AX101 baggage-load completion at simulation second 2,401, then returned to the aircraft hero and taxi-follow chapters. The change is presentation-only and follows the active service assignment in the authoritative snapshot. The [assessment](../evidence/goal53/internship-demo-readiness-20261211/v167-active-service-cut-assessment.json), [service frame](../evidence/goal53/internship-demo-readiness-20261211/v167-packaged-active-baggage-load.jpg), and [12-frame contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v167-packaged-camera-story-contact.jpg) preserve the packaged result. The associated 75-second packaged video is retained locally under `artifacts/goal53-demo-readiness-20261211/` and is not represented as a polished deliverable.
+
+The v167 run produced 2,250 frames at 29.91 FPS from the native 1536×960 viewport, encoded to 1920×1200; runtime tick averaged 82.21 FPS with zero sampled frames over 500 ms. Runtime events confirm active baggage-load completion before the director cut, followed by simulator taxi/departure. This is a single story-capture measurement, not a replacement for the canonical 12-view performance suite. Direct review finds the camera hold more coherent, but the airport still has extensive flat terrain/empty apron and the service vehicle remains small in context. The Goal 53 visual and employer-readiness gates therefore remain **FAIL / NOT READY**. The separate v166 section below records the original native-readback validation and frame-level critique.
+
+| Internship / original acceptance area | v167 result | Evidence / status |
+|---|---|---|
+| Packaged 60–90 second runtime capture | PASS as a technical capture | 75 seconds; 2,250 frames; 29.91 FPS capture cadence |
+| Active baggage camera hold | PASS for AX101 baggage load | Service composition retained through simulator completion at simulation second 2,401 |
+| Targeted runtime performance | PASS for this run only | 82.21 FPS average runtime tick; zero sampled frames over 500 ms |
+| Airport-wide Goal 53 visual gate | FAIL | Sparse terminal/apron context, flat terrain and limited visual density persist |
+| Polished employer video and live rehearsal | NOT READY | v167 remains an unpolished review cut; no rehearsal pass |
+| Simulator authority, safety, KAUO and spend | PRESERVED | Camera-only change; KAUO `DATA_BLOCKED`; $0 |
+| Goal 53 complete | NO | Visual, full-suite, polished video and live-workflow criteria remain open |
+
+### Previous review — v166 native-resolution viewport video capture — 2026-12-11
 
 The v166 UE 5.8.3 Win64 Development package validates a new asynchronous `FFrameGrabber` path that reads at the live viewport's native 1536×960 size and then encodes to the existing 1920×1200 video format. This avoids asking Unreal to read back a larger buffer than it renders. A 75-second run of the unchanged `internship_showcase.yaml` at 36× simulator playback produced exactly 2,250 frames, observed capture cadence 29.91 FPS, average runtime tick 86.80 FPS, and zero telemetry frames over 500 ms (maximum observed frame delta 0.226 s). The package runtime executable SHA-256 is `ebc9d3de375ef4dd38d163d5f4983e5ed02e2efe90ae1cf31d2cfc009d6d65bb`; the scenario SHA-256 remains `f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c`. The [v166 async video recorder](../tools/goal53/record_goal53_packaged_demo_engine_frames.py) binds capture manifest and video hashes in its local metadata; the full 75-second draft and raw BGRA frames are retained under the ignored `artifacts/goal53-demo-readiness-20261211/` directory.
 

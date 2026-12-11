@@ -1,0 +1,39 @@
+{
+  "package": "v167-active-service-cut Win64 Development",
+  "runtime_executable_sha256": "e91ffe25bbc5ea7e429e262c3a839c45281ffe64e3c06a23a5425616c89b89a0",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "video_artifact_local": "artifacts/goal53-demo-readiness-20261211/v167-active-service-cut-75s.mp4",
+  "video_sha256": "dbc021bb3a5414da4f2f21dc20e7151a8ffe32f9ababc684463e9088a9975f4b",
+  "video_duration_seconds": 75,
+  "native_viewport_resolution": "1536x960",
+  "encoded_resolution": "1920x1200",
+  "frame_count": 2250,
+  "capture_fps": 29.910775,
+  "runtime_tick_fps": 82.209192,
+  "capture_manifest_sha256": "4b424095303570c0065414c65b03949ef2a5104e9fbb9467f659bb524d95d757",
+  "runtime_log_sha256": "0245b2d2dc82aa2b3a306bb34c0f27c499010ff8841447735de6b960b045c140",
+  "observed_camera_sequence": [
+    {
+      "simulation_seconds": 1921,
+      "preset": "Demo Service Follow",
+      "evidence": "AX101 baggage load active"
+    },
+    {
+      "simulation_seconds": 2401,
+      "preset": "CEO Hero",
+      "evidence": "after simulator baggage load completion"
+    },
+    {
+      "simulation_seconds": 2480,
+      "preset": "Demo Taxi Follow",
+      "evidence": "departure taxi"
+    }
+  ],
+  "visual_review": "Camera holds paired service framing until active baggage load completes. Airport remains sparse with flat terrain and broad empty apron; equipment scale and material/environment quality remain below Goal 53 visual acceptance.",
+  "status": "VISUAL_GATE_BLOCKED; Goal 53 incomplete",
+  "simulator_authority_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
