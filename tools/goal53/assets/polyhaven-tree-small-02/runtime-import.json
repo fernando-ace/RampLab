@@ -1,0 +1,40 @@
+{
+  "asset": "/Game/Goal53/Environment/TreeSmall02Runtime/SM_PolyHavenTreeSmall02Runtime",
+  "source": "tools/goal53/assets/polyhaven-tree-small-02/SM_PolyHavenTreeSmall02.fbx",
+  "source_sha256": "552088F945AA5338A2195CB4610F8DBFB5FFEFD4BEE45A620DB7BD83D25CF5DE",
+  "license": "CC0 1.0 Universal; source provenance in acquisition-provenance.json",
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 74249
+    },
+    {
+      "lod": 1,
+      "triangles": 42885
+    },
+    {
+      "lod": 2,
+      "triangles": 42885
+    }
+  ],
+  "material_slots": [
+    {
+      "slot": "tree_small_02_branches",
+      "material": "/Game/Goal53/Environment/TreeSmall02Runtime/tree_small_02_branches.tree_small_02_branches"
+    },
+    {
+      "slot": "tree_small_02_leaves",
+      "material": "/Game/Goal53/Environment/TreeSmall02Runtime/tree_small_02_leaves.tree_small_02_leaves"
+    },
+    {
+      "slot": "tree_small_02_trunk",
+      "material": "/Game/Goal53/Environment/TreeSmall02Runtime/tree_small_02_trunk.tree_small_02_trunk"
+    }
+  ],
+  "bounds_cm": [
+    289.4308624267578,
+    426.97645568847656,
+    455.85605478286743
+  ],
+  "collision": "disabled for runtime foliage components"
+}
