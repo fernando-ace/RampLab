@@ -1,0 +1,53 @@
+{
+  "source_runtime": "Packaged Unreal Win64 Development capture; original runtime frames retained",
+  "source_video": "artifacts/goal53-demo-readiness-20261211/v169-close-service-angle-showcase-75s.mp4",
+  "source_video_sha256": "e00018a4a439993bc95389ce1e902a8f6bd57bb0b402e6b383094d07cc4b585e",
+  "source_metadata_sha256": "f5e3ea8ab0eeac13a2d60db49c816923e9352407da57b40ee9892342d843f000",
+  "source_capture_manifest_sha256": "f8f2125f2b8d17bef496a69d58468d939c35813a91684cb6a33e82a950707748",
+  "output_video": "evidence/goal53/internship-demo-readiness-20261211/v170-captioned-showcase.mp4",
+  "output_video_sha256": "f66fa9849310759a9a20562d8c83fee7ce206d20b512bfdd5948b6258ad047e8",
+  "output_video_bytes": 29898870,
+  "duration_seconds": 75,
+  "frame_count": 2250,
+  "encoded_resolution": "1920x1200",
+  "frame_rate": 30,
+  "subtitle_file": "evidence/goal53/internship-demo-readiness-20261211/v170-captioned-showcase.ass",
+  "subtitle_sha256": "4239b30a67af3927eef967c2ffedb864f0eff476338d18184737121b4912850d",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 6.0,
+      "text": "RAMP LAB  /  AIRSIDE OPERATIONS / Deterministic C++23 simulation  \u2022  Unreal viewer  \u2022  synthetic airport"
+    },
+    {
+      "start_seconds": 10.0,
+      "end_seconds": 17.0,
+      "text": "EQUIPMENT DISRUPTION / Simulator reassigns AX101 baggage work to BaggageCart-Backup"
+    },
+    {
+      "start_seconds": 28.0,
+      "end_seconds": 43.4,
+      "text": "BAGGAGE RECOVERY / Backup resource completes AX101's assigned load task"
+    },
+    {
+      "start_seconds": 43.5,
+      "end_seconds": 54.5,
+      "text": "TURNAROUND  \u2192  TAXI-OUT / Simulator-owned pushback and taxi route"
+    },
+    {
+      "start_seconds": 54.7,
+      "end_seconds": 60.5,
+      "text": "AX101 DEPARTED / Simulator records the completed departure"
+    },
+    {
+      "start_seconds": 70.0,
+      "end_seconds": 75.0,
+      "text": "SYNTHETIC DEMONSTRATION / KAUO remains DATA_BLOCKED  \u2022  no production capability implied"
+    }
+  ],
+  "caption_source": "Event times aligned to the hashed packaged-runtime log; subtitles add no simulator behavior",
+  "simulator_frames_synthesized_or_retimed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "status": "captioned packaged-runtime review cut; airport visual acceptance remains open"
+}

@@ -1,0 +1,20 @@
+﻿[Script Info]
+Title: RampLab packaged-runtime demonstration captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1200
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Banner,Segoe UI,34,&H00FFFFFF,&H000000FF,&H0010141C,&HAA10141C,-1,0,0,0,100,100,0,0,3,12,0,7,70,70,56,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.00,Banner,,0,0,0,,RAMP LAB  /  AIRSIDE OPERATIONS\NDeterministic C++23 simulation  •  Unreal viewer  •  synthetic airport
+Dialogue: 0,0:00:10.00,0:00:17.00,Banner,,0,0,0,,EQUIPMENT DISRUPTION\NSimulator reassigns AX101 baggage work to BaggageCart-Backup
+Dialogue: 0,0:00:28.00,0:00:43.40,Banner,,0,0,0,,BAGGAGE RECOVERY\NBackup resource completes AX101's assigned load task
+Dialogue: 0,0:00:43.50,0:00:54.50,Banner,,0,0,0,,TURNAROUND  →  TAXI-OUT\NSimulator-owned pushback and taxi route
+Dialogue: 0,0:00:54.70,0:01:00.50,Banner,,0,0,0,,AX101 DEPARTED\NSimulator records the completed departure
+Dialogue: 0,0:01:10.00,0:01:15.00,Banner,,0,0,0,,SYNTHETIC DEMONSTRATION\NKAUO remains DATA_BLOCKED  •  no production capability implied
