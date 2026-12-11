@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RampLabAirportPlacement.h"
+#include "FrameGrabber.h"
 
 #include <vector>
 
@@ -30,6 +31,7 @@ class RAMPLABINTEGRATION_API ARampLabWorldActor final : public AActor
 public:
     ARampLabWorldActor();
     virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     virtual void Tick(float DeltaSeconds) override;
     virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
 
@@ -42,6 +44,8 @@ private:
     void ReconcileFleet(const std::vector<airside::autonomy::FleetVehicleSnapshot>& Snapshots);
     void ToggleDebugVisualization();
     void MaybeCapture();
+    void TickVideoCapture();
+    void CompleteVideoCapture();
     void UpdateCamera(float DeltaSeconds);
     void ApplyCameraPreset(const FString& Preset);
     UStaticMeshComponent* CreateMeshComponent(const FString& Prefix, uint32 Id, UStaticMesh* Mesh);
@@ -143,10 +147,28 @@ private:
     int64 LastDemoBaggageWorkSimulationSecond{-1};
     float FollowVehicleDistanceOverrideCm{0.0f};
     bool bCaptureRun{false};
+    bool bVideoCaptureEnabled{false};
+    bool bVideoCaptureStopping{false};
+    bool bVideoCaptureComplete{false};
+    bool bVideoCaptureFailed{false};
+    bool bVideoCaptureScheduleInitialized{false};
     bool bFixedCameraPresentation{false};
     bool bDebugVisualization{false};
     int32 CaptureStage{0};
     float CaptureExitCountdown{-1.0f};
+    FString VideoCaptureDirectory;
+    int32 VideoCaptureFps{0};
+    int32 VideoCaptureTargetFrames{0};
+    int32 VideoCaptureRequestedFrames{0};
+    int32 VideoCaptureProcessedFrames{0};
+    double VideoCaptureDelaySeconds{0.0};
+    double VideoCaptureStartWallSeconds{0.0};
+    double VideoCaptureNextFrameWallSeconds{0.0};
+    TUniquePtr<FFrameGrabber> VideoFrameGrabber;
+    TArray<uint8> VideoCaptureChunkBuffer;
+    int32 VideoCaptureChunkIndex{0};
+    TSharedPtr<FThreadSafeCounter, ESPMode::ThreadSafe> VideoCaptureWritesInFlight;
+    TSharedPtr<FThreadSafeCounter, ESPMode::ThreadSafe> VideoCaptureWriteErrors;
     int32 DemoCameraStage{-1};
     FVector DemoCameraTransitionStartLocation{FVector::ZeroVector};
     FRotator DemoCameraTransitionStartRotation{FRotator::ZeroRotator};

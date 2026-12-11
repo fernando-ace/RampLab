@@ -16,6 +16,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/GameInstance.h"
+#include "Engine/GameEngine.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -24,11 +25,14 @@
 #include "InputCoreTypes.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
+#include "Async/Async.h"
+#include "Misc/FileHelper.h"
 #include "MaterialDomain.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 #include "UnrealClient.h"
+#include "Framework/Application/SlateApplication.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
@@ -273,6 +277,43 @@ void ARampLabWorldActor::BeginPlay()
     bCaptureRun = FParse::Param(FCommandLine::Get(), TEXT("RampLabCapture"));
     bFixedCameraPresentation = FParse::Param(FCommandLine::Get(), TEXT("RampLabFixedCamera"));
     bDebugVisualization = FParse::Param(FCommandLine::Get(), TEXT("RampLabDebug"));
+    int32 RequestedVideoCaptureFps = 0;
+    float RequestedVideoCaptureDelaySeconds = 0.0f;
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabVideoCaptureDir="), VideoCaptureDirectory);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabVideoCaptureFps="), RequestedVideoCaptureFps);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabVideoCaptureFrames="), VideoCaptureTargetFrames);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabVideoCaptureDelaySeconds="), RequestedVideoCaptureDelaySeconds);
+    if (!VideoCaptureDirectory.IsEmpty() || RequestedVideoCaptureFps != 0 || VideoCaptureTargetFrames != 0) {
+        if (VideoCaptureDirectory.IsEmpty() || RequestedVideoCaptureFps < 1 || RequestedVideoCaptureFps > 60
+            || VideoCaptureTargetFrames < 1 || VideoCaptureTargetFrames > 5400
+            || !FMath::IsFinite(RequestedVideoCaptureDelaySeconds)
+            || RequestedVideoCaptureDelaySeconds < 0.0f || RequestedVideoCaptureDelaySeconds > 30.0f) {
+            UE_LOG(LogRampLab, Error,
+                TEXT("Rejected invalid packaged video capture request: directory='%s' fps=%d frames=%d"),
+                *VideoCaptureDirectory, RequestedVideoCaptureFps, VideoCaptureTargetFrames);
+            VideoCaptureDirectory.Reset();
+            VideoCaptureTargetFrames = 0;
+        } else {
+            FPaths::NormalizeDirectoryName(VideoCaptureDirectory);
+            VideoCaptureFps = RequestedVideoCaptureFps;
+            VideoCaptureDelaySeconds = RequestedVideoCaptureDelaySeconds;
+            IFileManager::Get().MakeDirectory(*VideoCaptureDirectory, true);
+            const FString FirstChunkFilename = FPaths::Combine(VideoCaptureDirectory, TEXT("chunk_0000.bgra"));
+            if (IFileManager::Get().FileExists(*FirstChunkFilename)) {
+                VideoCaptureDirectory.Reset();
+                VideoCaptureTargetFrames = 0;
+            } else {
+                VideoCaptureChunkBuffer.Reserve(1920 * 1200 * 4 * 30);
+                VideoCaptureWritesInFlight = MakeShared<FThreadSafeCounter, ESPMode::ThreadSafe>();
+                VideoCaptureWriteErrors = MakeShared<FThreadSafeCounter, ESPMode::ThreadSafe>();
+                bVideoCaptureEnabled = true;
+            }
+            UE_LOG(LogRampLab, Display,
+                TEXT("Packaged async viewport frame capture %s: directory='%s' fps=%d target_frames=%d simulator authority unchanged"),
+                bVideoCaptureEnabled ? TEXT("enabled") : TEXT("unavailable"),
+                *VideoCaptureDirectory, VideoCaptureFps, VideoCaptureTargetFrames);
+        }
+    }
     auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);
     FString RequestedCameraPreset;
@@ -294,6 +335,16 @@ void ARampLabWorldActor::BeginPlay()
         if (InputComponent != nullptr)
             InputComponent->BindKey(EKeys::F3, IE_Pressed, this, &ARampLabWorldActor::ToggleDebugVisualization);
     }
+}
+
+void ARampLabWorldActor::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    if (VideoFrameGrabber) {
+        VideoFrameGrabber->StopCapturingFrames();
+        VideoFrameGrabber->Shutdown();
+        VideoFrameGrabber.Reset();
+    }
+    Super::EndPlay(EndPlayReason);
 }
 
 void ARampLabWorldActor::ToggleDebugVisualization()
@@ -405,22 +456,20 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
                 DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow");
             }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            // Hold on the aircraft stand while the assigned baggage vehicle
-            // travels from the depot. The earlier 1600 s cut exposed an empty
-            // vehicle-follow view under the hangar shadow; enter the paired
-            // service camera only after the approach is underway. Camera timing
-            // follows simulator time, while all service and movement decisions
-            // remain owned by the C++ snapshot.
+            // Keep the snapshot-follow baggage composition through the complete
+            // assigned service chapter. The separate low service camera showed
+            // a mostly black apron and lost the aircraft/tractor relationship
+            // in the packaged cut. Camera timing follows simulator time; service
+            // and movement decisions remain owned by the C++ snapshot.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 1420 && bBaggageChapterActive) {
-                // Keep the snapshot-assigned baggage vehicle and its aircraft
-                // paired in frame during service. The plane-only camera hid the
-                // active recovery and turnaround work in the packaged preview.
-                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
-            } else if (Time >= 1300 && bBaggageChapterActive) {
-                // Give the arriving baggage train a dedicated snapshot-follow
-                // shot before the paired aircraft/service composition begins.
+            else if (Time >= 1300 && bBaggageChapterActive) {
+                // Follow the snapshot-assigned baggage train as it approaches,
+                // recovers after the disruption, and completes aircraft service.
                 DesiredStage = 6; DesiredPreset = TEXT("Demo Baggage Follow");
+            } else if (Time >= 1800) {
+                // Keep the aircraft legible through the recovery-to-departure
+                // interval instead of leaving a long, empty establishing view.
+                DesiredStage = 8; DesiredPreset = TEXT("CEO Hero");
             }
             // A short simulator-time hold prevents a camera cut for every gap
             // between tasks in the shared baggage fleet. When the gap becomes
@@ -468,6 +517,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         }
     }
     MaybeCapture();
+    TickVideoCapture();
     if (CaptureExitCountdown >= 0.0f) {
         CaptureExitCountdown -= DeltaSeconds;
         if (CaptureExitCountdown <= 0.0f) {
@@ -505,6 +555,109 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         }
         bPerformanceReported = true;
     }
+}
+
+void ARampLabWorldActor::TickVideoCapture()
+{
+    if (!bVideoCaptureEnabled || bVideoCaptureFailed || bVideoCaptureComplete) return;
+    if (!VideoFrameGrabber) {
+        UGameEngine* GameEngine = Cast<UGameEngine>(GEngine);
+        if (GameEngine == nullptr || !GameEngine->SceneViewport.IsValid()) return;
+        const TSharedPtr<SViewport> ViewportWidget = GameEngine->SceneViewport->GetViewportWidget().Pin();
+        if (!ViewportWidget.IsValid()
+            || !FSlateApplication::Get().FindWidgetWindow(ViewportWidget.ToSharedRef()).IsValid()) return;
+        VideoFrameGrabber = MakeUnique<FFrameGrabber>(GameEngine->SceneViewport.ToSharedRef(), FIntPoint(1920, 1200), PF_B8G8R8A8, 4);
+        VideoFrameGrabber->StartCapturingFrames();
+        UE_LOG(LogRampLab, Display, TEXT("Packaged async viewport frame grabber attached to live game window at %dx%d"),
+            GameEngine->SceneViewport->GetSize().X, GameEngine->SceneViewport->GetSize().Y);
+    }
+
+    if (!bVideoCaptureScheduleInitialized) {
+        VideoCaptureStartWallSeconds = RuntimeWallSeconds + VideoCaptureDelaySeconds;
+        VideoCaptureNextFrameWallSeconds = VideoCaptureStartWallSeconds;
+        bVideoCaptureScheduleInitialized = true;
+    }
+    while (VideoCaptureRequestedFrames < VideoCaptureTargetFrames
+        && RuntimeWallSeconds + 1.0e-6 >= VideoCaptureNextFrameWallSeconds) {
+        VideoFrameGrabber->CaptureThisFrame(nullptr);
+        ++VideoCaptureRequestedFrames;
+        VideoCaptureNextFrameWallSeconds = VideoCaptureStartWallSeconds
+            + static_cast<double>(VideoCaptureRequestedFrames) / static_cast<double>(VideoCaptureFps);
+    }
+
+    if (VideoCaptureRequestedFrames >= VideoCaptureTargetFrames && !bVideoCaptureStopping) {
+        VideoFrameGrabber->StopCapturingFrames();
+        bVideoCaptureStopping = true;
+    }
+
+    TArray<FCapturedFrameData> CapturedFrames = VideoFrameGrabber->GetCapturedFrames();
+    for (FCapturedFrameData& Frame : CapturedFrames) {
+        if (Frame.BufferSize != FIntPoint(1920, 1200) || Frame.ColorBuffer.Num() != 1920 * 1200) {
+            UE_LOG(LogRampLab, Error, TEXT("Packaged viewport returned invalid frame: %dx%d pixels=%d"),
+                Frame.BufferSize.X, Frame.BufferSize.Y, Frame.ColorBuffer.Num());
+            bVideoCaptureFailed = true;
+            return;
+        }
+        VideoCaptureChunkBuffer.Append(reinterpret_cast<const uint8*>(Frame.ColorBuffer.GetData()),
+            Frame.ColorBuffer.Num() * sizeof(FColor));
+        ++VideoCaptureProcessedFrames;
+        if (VideoCaptureProcessedFrames == 1 || VideoCaptureProcessedFrames % VideoCaptureFps == 0
+            || VideoCaptureProcessedFrames == VideoCaptureTargetFrames) {
+            UE_LOG(LogRampLab, Display, TEXT("Packaged async viewport video frame captured: %d/%d elapsed_seconds=%.3f"),
+                VideoCaptureProcessedFrames, VideoCaptureTargetFrames,
+                RuntimeWallSeconds - VideoCaptureStartWallSeconds);
+        }
+    }
+    constexpr int32 ChunkFrames = 30;
+    constexpr int32 BytesPerFrame = 1920 * 1200 * 4;
+    if (VideoCaptureChunkBuffer.Num() >= ChunkFrames * BytesPerFrame
+        || (VideoCaptureProcessedFrames == VideoCaptureTargetFrames && !VideoCaptureChunkBuffer.IsEmpty())) {
+        const FString ChunkPath = FPaths::Combine(VideoCaptureDirectory,
+            FString::Printf(TEXT("chunk_%04d.bgra"), VideoCaptureChunkIndex++));
+        TArray<uint8> Chunk = MoveTemp(VideoCaptureChunkBuffer);
+        VideoCaptureChunkBuffer.Reserve(ChunkFrames * BytesPerFrame);
+        auto WritesInFlight = VideoCaptureWritesInFlight;
+        auto WriteErrors = VideoCaptureWriteErrors;
+        WritesInFlight->Increment();
+        Async(EAsyncExecution::ThreadPool, [ChunkPath, Chunk = MoveTemp(Chunk), WritesInFlight, WriteErrors]() mutable {
+            if (!FFileHelper::SaveArrayToFile(Chunk, *ChunkPath)) WriteErrors->Increment();
+            WritesInFlight->Decrement();
+        });
+    }
+    if (bVideoCaptureStopping && CapturedFrames.IsEmpty() && !VideoFrameGrabber->HasOutstandingFrames()) {
+        if (VideoCaptureProcessedFrames != VideoCaptureTargetFrames) {
+            bVideoCaptureFailed = true;
+            UE_LOG(LogRampLab, Error, TEXT("Packaged capture ended with %d/%d frames"), VideoCaptureProcessedFrames, VideoCaptureTargetFrames);
+        } else if (VideoCaptureWritesInFlight->GetValue() == 0) {
+            VideoFrameGrabber->Shutdown();
+            VideoFrameGrabber.Reset();
+            if (VideoCaptureWriteErrors->GetValue() == 0) CompleteVideoCapture();
+            else { bVideoCaptureFailed = true; UE_LOG(LogRampLab, Error, TEXT("Packaged frame writer failed with %d chunk errors"), VideoCaptureWriteErrors->GetValue()); }
+        }
+    }
+}
+
+void ARampLabWorldActor::CompleteVideoCapture()
+{
+    if (bVideoCaptureComplete || bVideoCaptureFailed) return;
+    bVideoCaptureComplete = true;
+    const double ElapsedSeconds = FMath::Max(0.001, RuntimeWallSeconds - VideoCaptureStartWallSeconds);
+    const double ObservedFps = static_cast<double>(VideoCaptureProcessedFrames) / ElapsedSeconds;
+    const FString Manifest = FString::Printf(
+        TEXT("{\n  \"status\": \"complete\",\n  \"frame_count\": %d,\n  \"target_fps\": %d,\n  \"elapsed_wall_seconds\": %.6f,\n  \"observed_capture_fps\": %.6f,\n  \"runtime_tick_fps\": %.6f\n}\n"),
+        VideoCaptureProcessedFrames, VideoCaptureFps, ElapsedSeconds,
+        ObservedFps, RuntimeWallSeconds > 0.0 ? static_cast<double>(RuntimeFrames) / RuntimeWallSeconds : 0.0);
+    const FString ManifestPath = FPaths::Combine(VideoCaptureDirectory, TEXT("capture-complete.json"));
+    if (!FFileHelper::SaveStringToFile(Manifest, *ManifestPath, FFileHelper::EEncodingOptions::ForceUTF8)) {
+        bVideoCaptureComplete = false;
+        bVideoCaptureFailed = true;
+        UE_LOG(LogRampLab, Error, TEXT("Failed to write packaged video capture manifest: %s"), *ManifestPath);
+        return;
+    }
+    UE_LOG(LogRampLab, Display,
+        TEXT("Packaged viewport frame capture complete: frames=%d target_fps=%d observed_fps=%.2f runtime_tick_fps=%.2f manifest='%s'"),
+        VideoCaptureProcessedFrames, VideoCaptureFps, ObservedFps,
+        RuntimeWallSeconds > 0.0 ? static_cast<double>(RuntimeFrames) / RuntimeWallSeconds : 0.0, *ManifestPath);
 }
 
 void ARampLabWorldActor::ReconcileFleet(const std::vector<airside::autonomy::FleetVehicleSnapshot>& Snapshots)
