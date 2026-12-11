@@ -4,7 +4,7 @@
 
 Goal 53's immediate objective is to make RampLab genuinely ready for a compelling 60–90 second demonstration and a reliable live walkthrough for a prospective employer at Autonoma.ai. Use the existing project and synthetic Demo Airport, prioritize the highest-impact presentation improvements, review previous attempts before changing direction, and iterate against actual packaged-runtime captures.
 
-These demonstration requirements are additive. They do not waive or lower any original Goal 53 visual, packaged-runtime, simulator regression, safety, or performance gate documented in the original brief and evidence. In particular, retain the original visual bar, all required packaged views, the fixed 13-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Passing tests, builds, FPS measurements, editor screenshots, or offline renders alone cannot establish completion.
+These demonstration requirements are additive. They do not waive or lower any original Goal 53 visual, packaged-runtime, simulator regression, safety, or performance gate documented in the original brief and evidence. In particular, retain the original visual bar, all required packaged views, the canonical fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. The original v130 fixed-suite index contains 12 views, matching the current capture runner; a previous report's “13-view” count was inaccurate and is corrected here without dropping a camera. Passing tests, builds, FPS measurements, editor screenshots, or offline renders alone cannot establish completion.
 
 Additional demonstration acceptance criteria:
 
@@ -19,7 +19,26 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v147 simulator-aligned demonstration cut — 2026-12-11
+## Current review — v152 CC0 near-field trees and packaged suite — 2026-12-11
+
+The synthetic airport now uses a textured, three-material CC0 Poly Haven tree mesh for static, non-colliding instances within 120 m of simulator-authored support-area footprints. The remaining distant foliage keeps the existing low-cost impostor. The [asset provenance/import manifest](../tools/goal53/assets/polyhaven-tree-small-02/runtime-import.json) records the source mesh, CC0 license, material slots, and 74,249 / 42,885 / 42,885 triangle LODs. The runtime report logs 74 true-mesh near-field instances and 2,010 distant impostors. This changes only visual scenery; the C++23 simulator, operational geometry, routes, and KAUO model are untouched.
+
+The UE 5.8.3 Win64 Development package built and cooked successfully. Its executable SHA-256 is `0D6596C021B73197C54065A5392B51D1C6B8BCE79A145CEB2EAFB0382D849905`. The direct capture suite covers all 12 views in the canonical v130 suite at 1920×1200. Actual runtime samples range from 70.9 to 87.9 FPS; every sampled view reports zero frames over 500 ms. A separate 45.52-second warmed Overview trace samples 60.2–64.2 FPS with zero frames over 500 ms. The [assessment](../evidence/goal53/internship-demo-readiness-20261211/v152-near-field-tree-assessment.json), [12-view contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v152-near-field-tree-fixed-contact-sheet.jpg), and [warmed trace](../evidence/goal53/runtime/v152-near-field-tree-warmed-overview-airport-overview-profile.utrace) bind this packaged result. Individual direct-runtime screenshots and logs use the `v152-near-field-tree-fixed-` prefix under `evidence/goal53/after/` and `evidence/goal53/runtime/`.
+
+Direct review still fails the visual acceptance gate. Near-field foliage now has real leaf, branch, and trunk silhouettes, but the overview remains dominated by empty apron and flat green terrain; aircraft/service details are too small at airport scale, and the taxi composition overlaps aircraft. The fixed-view and warmed Overview performance samples pass the 45 FPS / zero-over-500-ms limits for this package. Goal 53 remains incomplete because airport-wide realism, the smooth 60–90-second presentation video, and a live walkthrough rehearsal are not yet accepted. The video cadence issue identified in v147 also remains open.
+
+| Goal 53 area | v152 result |
+|---|---|
+| CC0 near-field tree import and static scenery integration | **PASS.** Three textured LODs are imported; 74 support-area near-field instances use the true mesh with no collision or operational meaning. |
+| Packaged runtime and canonical fixed views | **PASS.** UE 5.8.3 Win64 Development package; all 12 canonical fixed views captured directly at 1920×1200. |
+| Reference performance samples | **PASS for this package.** 70.9–87.9 FPS; zero sampled frames over 500 ms. |
+| Warmed Overview performance samples | **PASS for this package.** 60.2–64.2 FPS; zero sampled frames over 500 ms over 45.52 seconds. |
+| Airport-wide realism and visual quality | **FAIL.** Empty apron, flat terrain, sparse scenery, and overlapping aircraft framing remain visible in the direct package captures. |
+| Polished 60–90-second video and live walkthrough | **FAIL / NOT PROVEN.** v147 source cadence averages about 13 FPS; no presentation rehearsal has been recorded. |
+| Simulator authority, safety boundaries, KAUO, spending | **PRESERVED.** Simulator and route logic unchanged; KAUO remains `DATA_BLOCKED`; spend remains $0. |
+| Goal 53 completion | **NO.** Continue visual and demonstration iteration. |
+
+## Previous review — v147 simulator-aligned demonstration cut — 2026-12-11
 
 The v141 fixed camera timestamps were too late to frame the baggage disruption and assigned backup vehicle. In this iteration, the `internship_live_demo` director selects its baggage and taxi compositions from the live simulator snapshot state. The baggage follow holds the vehicle as the subject until it is genuinely near the aircraft; fixed Goal 53 views and other scenarios retain their existing camera behavior. This is presentation selection only: the C++23 simulator still owns assignments, routes, movement, turnarounds, and recovery. The YAML workload and airport graph are unchanged from v141.
 

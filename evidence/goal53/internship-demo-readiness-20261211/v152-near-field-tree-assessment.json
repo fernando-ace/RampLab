@@ -1,0 +1,279 @@
+{
+  "iteration": "v152-near-field-tree",
+  "captured_at": "2026-12-11",
+  "runtime": "Packaged Win64 Unreal Engine 5.8.3 Development",
+  "package_executable": "artifacts/goal53-demo-readiness-20261211/v152-near-field-tree-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "package_executable_sha256": "0D6596C021B73197C54065A5392B51D1C6B8BCE79A145CEB2EAFB0382D849905",
+  "source_commit_before_visual_worktree_change": "027de5974271b07da1bb4d74713ad6b5bea12b87",
+  "change": "Import and render the documented Poly Haven CC0 tree as non-colliding HISM scenery within 120 m of simulator-authored support-area footprints; preserve the existing low-cost CC0 impostor elsewhere.",
+  "asset": {
+    "mesh": "/Game/Goal53/Environment/TreeSmall02Runtime/SM_PolyHavenTreeSmall02Runtime",
+    "license": "CC0 1.0 Universal",
+    "provenance": "tools/goal53/assets/polyhaven-tree-small-02/runtime-import.json",
+    "lod_triangles": [
+      74249,
+      42885,
+      42885
+    ],
+    "material_slots": [
+      "branches",
+      "leaves",
+      "trunk"
+    ],
+    "near_field_instances": 74,
+    "existing_impostor_instances": 2010,
+    "collision": "disabled",
+    "simulator_authority_changed": false,
+    "operational_geometry_changed": false
+  },
+  "fixed_reference_suite": {
+    "view_count": 12,
+    "views": [
+      {
+        "id": "airport-overview",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-airport-overview.png",
+        "image_sha256": "6C61B9C850A7DE48C1BD0B1D37D51C5570C914D4507D8A380C390287E1ACFBFE",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-airport-overview.log",
+        "runtime_log_sha256": "45A1C83BF3F1DBB914517D89771D732F4BA18242B7D5C7E96E6F9C136459FBB5",
+        "fps_samples": [
+          73.5
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "apron-operation",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-apron-operation.png",
+        "image_sha256": "B37821ADC7EC1CE2D0B6594CB2C18540ED05AD19E122A4FECBE23823A3EACAC7",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-apron-operation.log",
+        "runtime_log_sha256": "B85C93F1946D42C13F6088FD365149D0D29498510EF009EE7613CC562FAD9948",
+        "fps_samples": [
+          80.3
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "active-aircraft-service",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-active-aircraft-service.png",
+        "image_sha256": "B9669CB046496911337538BCB0D7B8071DE0818DD700C2C0A2957E7FE97BEEBF",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-active-aircraft-service.log",
+        "runtime_log_sha256": "4A991D1B42CB4FF12269110CA55F461753D0C873CEC80F17BFC88C83699AF3B2",
+        "fps_samples": [
+          83.3,
+          82.7,
+          81.7,
+          81.5,
+          80.9,
+          82.3,
+          83.3,
+          84.0,
+          84.5,
+          84.9,
+          85.2,
+          85.5,
+          85.7,
+          85.9,
+          86.0,
+          86.2,
+          86.3
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "taxi-operation",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-taxi-operation.png",
+        "image_sha256": "531EB43191E8BDC2D36515AB8BEC3B7495E023ED7EA699CF7DD949C54947DE3D",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-taxi-operation.log",
+        "runtime_log_sha256": "9A46AFCFF5EB8A84182BE395E94CD440D7F21D1E5F6BDF6D5621DB78FA3AF903",
+        "fps_samples": [
+          79.2,
+          86.0,
+          87.9
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "runway-environment",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-runway-environment.png",
+        "image_sha256": "D7294CABDC049314EBEEA879278099C9CDE515892B658DA6513AF1835BA51397",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-runway-environment.log",
+        "runtime_log_sha256": "39A43F8A9C6E5382D80C0B2F5F3269B20BDCB7841CC152D70C8E62D2061F9DA1",
+        "fps_samples": [
+          74.7
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "low-angle-aircraft",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-low-angle-aircraft.png",
+        "image_sha256": "755BCF7288F47B6CAF528A1542A9FC70E32A9F8396D6A4BC9EB8375A07913647",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-low-angle-aircraft.log",
+        "runtime_log_sha256": "1FF922E54E7E4AB85EC86755ACBF104E2C9FC6A7783481E6FE3824F704D5206B",
+        "fps_samples": [
+          79.3
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-focused",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-gse-focused.png",
+        "image_sha256": "E1D8DDFDFA3045B3E0D254ED87A0E0E9E23504551FE48776A17C8D7D3CADB2B9",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-gse-focused.log",
+        "runtime_log_sha256": "002C4E6D46DD4082F0D3E71516BF87CEB45FAFCE56758DD5BA17048F676A34BB",
+        "fps_samples": [
+          77.3
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-active",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-gse-fuel-truck-active.png",
+        "image_sha256": "BF1703EA336988E32F6800D741FEA21C7D6F8414DEB398408A894EC342A3621B",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-gse-fuel-truck-active.log",
+        "runtime_log_sha256": "1024935148CBB7FEFD3AA17809B8BE5D9F1BD35D682C57F18EC02747AD121C6F",
+        "fps_samples": [
+          81.3
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-follow-side",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-gse-fuel-truck-follow-side.png",
+        "image_sha256": "EFEAFD584CEE47DB4F1D12CA9021261332C3E9572EF8F570999CC8D8B63A2152",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-gse-fuel-truck-follow-side.log",
+        "runtime_log_sha256": "B281434972F5D62EAF936048183E29C4CBD4DFC6968065787282FDB4DA2592EA",
+        "fps_samples": [
+          84.9
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "cinematic-hero",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-cinematic-hero.png",
+        "image_sha256": "C2DC6DC75CC8D72F5A6F4595FB9D1669F07A3E94C6ADB48566D8A4CED1F11A34",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-cinematic-hero.log",
+        "runtime_log_sha256": "EED71FA4FD02BB4F05C752B3A03D44D5945F0E9D229C5E67A90B395BE28ECB17",
+        "fps_samples": [
+          74.5
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "debug-mode-proof",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-debug-mode-proof.png",
+        "image_sha256": "1B7892B2CF090C6D87727FCED07EB617429BEE9A967EE404AD3730209FE5F99D",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-debug-mode-proof.log",
+        "runtime_log_sha256": "3C89FAC540ED28F5ECDA1E141A246301BD45D563921D906AA23EDA85ACA10BE9",
+        "fps_samples": [
+          70.9
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "presentation-mode-proof",
+        "image": "evidence/goal53/after/v152-near-field-tree-fixed-presentation-mode-proof.png",
+        "image_sha256": "932A192DE6228880A513B35AE32B9690EEE5AEFF195CC470AB5F8AEE1B56F38F",
+        "runtime_log": "evidence/goal53/runtime/v152-near-field-tree-fixed-presentation-mode-proof.log",
+        "runtime_log_sha256": "681017CC5C6A59687F7A29D6C46C3E43B23E31E2838BF723EF6B602746630935",
+        "fps_samples": [
+          74.1
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      }
+    ],
+    "sample_fps_min": 70.9,
+    "sample_fps_max": 87.9,
+    "required_fps_min": 45,
+    "frames_over_500ms_max": 0,
+    "required_frames_over_500ms_max": 0,
+    "status": "PASS_FOR_CAPTURED_SAMPLES"
+  },
+  "warmed_overview": {
+    "duration_seconds": 45.52,
+    "fps_samples": [
+      60.2,
+      62.5,
+      63.8,
+      64.2
+    ],
+    "sample_fps_min": 60.2,
+    "sample_fps_max": 64.2,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trace": "evidence/goal53/runtime/v152-near-field-tree-warmed-overview-airport-overview-profile.utrace",
+    "trace_sha256": "05A8413A1E4F3C7991CFBDBDFEC4FDC2859C91731D6A93B0D8DE8F27DE8A77B2",
+    "trace_size_bytes": 418228308,
+    "status": "PASS_FOR_CAPTURED_SAMPLES"
+  },
+  "visual_findings": [
+    "Real CC0 foliage now has a near-field 3D silhouette and textured branches, leaves, and trunk.",
+    "Overview remains sparse: large empty apron and flat green context dominate; aircraft/support equipment remain too small in the wide camera.",
+    "GSE-focused composition is unchanged; airport-wide visual acceptance remains FAIL."
+  ],
+  "other_goal_gates": {
+    "packaged_runtime": "PASS",
+    "original_fixed_view_performance_samples": "PASS",
+    "warmed_overview_performance_samples": "PASS",
+    "airport_wide_visual_acceptance": "FAIL",
+    "polished_60_90_second_video": "FAIL_CAPTURE_CADENCE_AND_VISUALS",
+    "live_walkthrough_rehearsal": "NOT_PROVEN",
+    "deterministic_regression": "NOT_RERUN_FOR_THIS_SCENERY_ONLY_CHANGE",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0,
+    "goal53_complete": false
+  },
+  "contact_sheet": "evidence/goal53/internship-demo-readiness-20261211/v152-near-field-tree-fixed-contact-sheet.jpg",
+  "contact_sheet_sha256": "8FDA63A6407DE19AA472FB72919EC80FC31C1DFA653F44805D7985B730B7865E",
+  "interpretation": "All fixed-reference view IDs from the canonical v130 index are present (12 total); no camera was removed. FPS and stall evidence are actual packaged-runtime telemetry. A 45-second warmed Overview trace is also actual packaged-runtime evidence. These samples do not pass the visual or internship-readiness gates.",
+  "project_config": {
+    "path": "unreal\\RampLabViewer\\Config\\DefaultEngine.ini",
+    "sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+    "working_tree_modified": true,
+    "note": "Package used the current worktree configuration; the file has pre-existing user-local edits, so this result is not a clean-config reproduction."
+  }
+}

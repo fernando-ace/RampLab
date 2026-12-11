@@ -156,6 +156,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
         TEXT("/Game/RampLab/Environment/SM_BroadleafTreeLOD.SM_BroadleafTreeLOD"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BroadleafTree(
         TEXT("/Game/RampLab/Environment/SM_BroadleafTree.SM_BroadleafTree"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> NearFieldBroadleafTree(
+        TEXT("/Game/Goal53/Environment/TreeSmall02Runtime/SM_PolyHavenTreeSmall02Runtime.SM_PolyHavenTreeSmall02Runtime"));
+    NearFieldBroadleafTreeMesh = NearFieldBroadleafTree.Object;
     BroadleafTreeMesh = PolyHavenTree.Succeeded() ? PolyHavenTree.Object
         : (BroadleafTreeLod.Succeeded() ? BroadleafTreeLod.Object : BroadleafTree.Object);
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> TreeCanopyA(
@@ -895,13 +898,25 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     StaticGeometry.Add(TreeInstances[Variant]);
                 }
+                UHierarchicalInstancedStaticMeshComponent* NearFieldTreeInstances = nullptr;
+                if (NearFieldBroadleafTreeMesh != nullptr) {
+                    NearFieldTreeInstances = NewObject<UHierarchicalInstancedStaticMeshComponent>(
+                        this, TEXT("DemoNearFieldBroadleafTrees"));
+                    NearFieldTreeInstances->SetupAttachment(SceneRoot);
+                    NearFieldTreeInstances->SetStaticMesh(NearFieldBroadleafTreeMesh);
+                    NearFieldTreeInstances->SetMobility(EComponentMobility::Static);
+                    NearFieldTreeInstances->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    NearFieldTreeInstances->SetCastShadow(false);
+                    StaticGeometry.Add(NearFieldTreeInstances);
+                }
                 int32 TreeCount = 0;
+                int32 NearFieldTreeCount = 0;
                 int32 ParkingCarCount = 0;
                 int32 ParkingStallCount = 0;
                 const double TerrainGradeOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm - 7.0;
                 const bool bUsingPolyHavenTree = !BroadleafTreeMaterials.IsEmpty();
                 auto AddTree = [&IsOnDesignSurface, &IsNearSupportFootprint, &ToLocal, TerrainGradeOffsetCm,
-                    TreeInstances, &TreeCount, bUsingPolyHavenTree](
+                    TreeInstances, &TreeCount, NearFieldTreeInstances, &NearFieldTreeCount, bUsingPolyHavenTree](
                     double X, double Y, uint32 Seed) {
                     uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
                     Pattern ^= Pattern >> 16;
@@ -912,12 +927,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Ground = ToLocal({X, Y},
                         DemoAirportTerrainHeightMeters(X, Y) * 100.0 + TerrainGradeOffsetCm);
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
-                    const float TreeScale = bUsingPolyHavenTree ? 2.0f : 1.0f;
+                    const bool bNearField = NearFieldTreeInstances != nullptr && IsNearSupportFootprint(Point, 120.0);
+                    const float TreeScale = bNearField ? 1.75f : (bUsingPolyHavenTree ? 2.0f : 1.0f);
                     const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
                     const float ScaleZ = TreeScale * (0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f);
                     const float Yaw = static_cast<float>((Pattern >> 20) % 360u);
-                    TreeInstances[Variant]->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Ground,
-                        FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ)));
+                    const FTransform TreeTransform(FRotator(0.0f, Yaw, 0.0f), Ground,
+                        FVector(ScaleXY, ScaleXY * (0.92f + 0.08f * ((Pattern >> 2) & 1u)), ScaleZ));
+                    if (bNearField) {
+                        NearFieldTreeInstances->AddInstance(TreeTransform);
+                        ++NearFieldTreeCount;
+                    } else {
+                        TreeInstances[Variant]->AddInstance(TreeTransform);
+                    }
                     ++TreeCount;
                 };
                 // Give the fixed Overview camera a legible, irregular treeline
@@ -2187,12 +2209,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 for (const FAirportBoxInstanceBatch& Batch : BoxInstanceBatches) {
                     if (Batch.Component != nullptr) BoxInstanceCount += Batch.Component->GetInstanceCount();
                 }
-                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instance_component=HISM tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
+                UE_LOG(LogRampLab, Display, TEXT("Demo Airport environment built from simulator design: regions=%d stands=%d support=%d runway=%d terrain_mesh=%s fence_instances=%d tree_mesh=%s tree_instance_component=HISM tree_instances=%d near_field_tree_mesh=%s near_field_tree_instances=%d fuel_storage_tanks=%d parking_stalls=%d parking_cars=%d runway_edge_lights=%d taxiway_edge_lights=%d segment_batches=%d segment_instances=%d box_batches=%d box_instances=%d; local meters at 100 cm/m; static dressing has no collision"),
                     static_cast<int32>(Design.regions.size()), static_cast<int32>(Design.stands.size()),
                     static_cast<int32>(Design.support_areas.size()), static_cast<int32>(Design.runways.size()),
                     DemoAirportTerrainMesh != nullptr ? *DemoAirportTerrainMesh->GetName() : TEXT("flat_fallback"),
                     FencePosts->GetInstanceCount(),
                     BroadleafTreeMesh != nullptr ? *BroadleafTreeMesh->GetName() : TEXT("missing"), TreeCount,
+                    NearFieldBroadleafTreeMesh != nullptr ? *NearFieldBroadleafTreeMesh->GetName() : TEXT("missing"), NearFieldTreeCount,
                     FuelStorageTankCount, ParkingStallCount, ParkingCarCount,
                     RunwayLightCount, TaxiwayLightCount, AirportSegmentBatches.Num(), AirportSegmentInstanceCount,
                     BoxInstanceBatches.Num(), BoxInstanceCount);
