@@ -1,0 +1,63 @@
+{
+  "iteration": "v140b",
+  "captured_at": "2026-12-11",
+  "runtime": "Packaged Win64 Unreal Engine 5.8.3 Development",
+  "capture_method": "FFmpeg Windows Graphics Capture filtered to packaged RampLabViewer window",
+  "video_path_local": "artifacts/goal53-demo-readiness-20261209/v140-event-aligned-camera/internship-live-demo-v140b.mp4",
+  "video_sha256": "3A501A6E30509BD3BDFDB59178946AA67526A7F9A776BAB91B8E61170BA614E4",
+  "contact_sheet": "v140b-packaged-contact-sheet.jpg",
+  "package_runtime_executable_sha256": "5E996FCCB07A29AD1697F33C3B55136B7E00305A02041405CC4BD77182B1CB01",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "resolution": "1920x1200",
+  "duration_seconds": 80,
+  "capture_fps": 30,
+  "playback_speed": 11.2,
+  "camera_sequence": [
+    {"simulator_seconds": 0, "preset": "CEO Hero", "purpose": "AX101 stand and aircraft opening"},
+    {"simulator_seconds": 220, "preset": "Demo Taxi Follow", "purpose": "AR401 arrival taxi"},
+    {"simulator_seconds": 490, "preset": "Demo Service Follow", "purpose": "AX101 baggage cart recovery and service"},
+    {"simulator_seconds": 532, "preset": "CEO Hero", "purpose": "turnaround close composition"},
+    {"simulator_seconds": 650, "preset": "Demo Taxi Follow", "purpose": "AX101 pushback and departure taxi"}
+  ],
+  "simulator_replay": {
+    "seed": 42,
+    "simulated_duration_seconds": 1770,
+    "event_digest": "2091688598190613244",
+    "event_stream_sha256_run_a": "E6FC73B662B28000A02184D23BA1723AD764A5018E27D76BECBB444AE48BE484",
+    "event_stream_sha256_run_b": "E6FC73B662B28000A02184D23BA1723AD764A5018E27D76BECBB444AE48BE484",
+    "completed_turnarounds": 2,
+    "failed_or_timed_out_turnarounds": 0,
+    "service_requests_completed": 12,
+    "service_requests_failed": 0,
+    "baggage_reassignments": 1,
+    "vehicle_collisions": 0,
+    "minimum_vehicle_separation_m": 12.017098,
+    "unresolved_deadlock": false,
+    "caveat": "Both flights miss schedule; workload illustrates deterministic service and recovery behavior, not optimized airline operations."
+  },
+  "capture_runtime_telemetry": {
+    "approximate_fps_samples": [72.5, 79.9, 80.1, 79.2, 78.9, 80.5, 82.7, 82.8, 82.3, 87.3, 88.1, 88.6, 88.0, 87.8],
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.237,
+    "scope": "This demo session sample does not substitute for the original fixed-camera and warmed Overview suites."
+  },
+  "assessment": {
+    "packaged_runtime_capture": "PASS",
+    "repeatable_deterministic_replay": "PASS",
+    "taxi_service_recovery_chapters_visible": "PARTIAL",
+    "airport_wide_visual_acceptance": "FAIL",
+    "original_fixed_view_performance_acceptance": "NOT_PROVEN_BY_THIS_CAPTURE",
+    "final_employer_video": "FAIL_NOT_READY",
+    "goal53_complete": false,
+    "kauo_status": "DATA_BLOCKED",
+    "operational_authority": "Deterministic C++23 simulator",
+    "spend_usd": 0
+  },
+  "visual_findings": [
+    "The aircraft stand composition is readable and the direct package capture shows simulator-backed taxi and service movement.",
+    "Large flat green areas and empty apron remain prominent at wide scale.",
+    "Ground equipment and baggage activity remain small relative to the scene; several shots have weak airport context or repeat a similar aircraft framing.",
+    "This is an engineering review draft, not a CEO-ready presentation video."
+  ]
+}

@@ -279,8 +279,13 @@ void ARampLabWorldActor::BeginPlay()
     const bool bHasRequestedCameraPreset = FParse::Value(FCommandLine::Get(), TEXT("RampLabCameraPreset="), RequestedCameraPreset)
         && !RequestedCameraPreset.IsEmpty();
     RequestedCameraPreset.ReplaceInline(TEXT("_"), TEXT(" "));
+    const bool bInternshipShowcase = bDemoAirport && Subsystem != nullptr
+        && Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase);
+    const bool bInternshipLiveDemo = bDemoAirport && Subsystem != nullptr
+        && Subsystem->GetScenarioName().Equals(TEXT("internship_live_demo"), ESearchCase::IgnoreCase);
     const FString InitialCameraPreset = bHasRequestedCameraPreset
-        ? RequestedCameraPreset : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"));
+        ? RequestedCameraPreset : ((bInternshipShowcase || bInternshipLiveDemo) ? TEXT("CEO Hero")
+            : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview")));
     if (bHasRequestedCameraPreset && Subsystem != nullptr)
         Subsystem->SetCameraPreset(InitialCameraPreset);
     ApplyCameraPreset(InitialCameraPreset);
@@ -374,6 +379,15 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         } else if (Subsystem->GetScenarioName().Equals(TEXT("high_capacity"), ESearchCase::IgnoreCase)) {
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
+        } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_live_demo"), ESearchCase::IgnoreCase)) {
+            // Curated, two-aircraft presentation workload. Camera timing
+            // only selects compositions; aircraft and service poses continue
+            // to come exclusively from the authoritative simulator snapshot.
+            if (Time >= 650) { DesiredStage = 4; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 532) { DesiredStage = 3; DesiredPreset = TEXT("CEO Hero"); }
+            else if (Time >= 490) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
+            else if (Time >= 220) { DesiredStage = 1; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else { DesiredStage = 0; DesiredPreset = TEXT("CEO Hero"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3600 && !bTaxiChapterActive) {
                 DesiredStage = 11; DesiredPreset = TEXT("CEO Establishing");
@@ -394,9 +408,10 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // remain owned by the C++ snapshot.
             else if (Time >= 2300) { DesiredStage = 8; DesiredPreset = TEXT("CEO Hero"); }
             else if (Time >= 1420 && bBaggageChapterActive) {
-                // Hold a higher, wider gate composition while the assigned
-                // baggage train reaches and serves the aircraft.
-                DesiredStage = 7; DesiredPreset = TEXT("Demo Stand Follow");
+                // Keep the snapshot-assigned baggage vehicle and its aircraft
+                // paired in frame during service. The plane-only camera hid the
+                // active recovery and turnaround work in the packaged preview.
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
             } else if (Time >= 1300 && bBaggageChapterActive) {
                 // Give the arriving baggage train a dedicated snapshot-follow
                 // shot before the paired aircraft/service composition begins.
@@ -1885,21 +1900,34 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 }
             }
             if (Vehicle == Snapshot->vehicles.end() && (bDemoServiceCamera || bDemoBaggageCamera)) {
-                for (const auto& Aircraft : Snapshot->aircraft) {
+                auto TrySelectBaggageAssignment = [&](const airside::AircraftSnapshot& Aircraft) {
+                    if (Vehicle != Snapshot->vehicles.end()) return;
                     const auto* ActiveBaggage = FindAssignedService(
                         *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
                     if (ActiveBaggage == nullptr)
                         ActiveBaggage = FindAssignedService(
                             *Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad);
-                    if (ActiveBaggage == nullptr) continue;
+                    if (ActiveBaggage == nullptr) return;
                     Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveBaggage->assigned_vehicle,
                         [](const auto& Item) { return Item.id; });
                     if (Vehicle != Snapshot->vehicles.end()) {
                         DemoBaggageVehicleId = Vehicle->id.value();
                         DemoBaggageAircraftId = Aircraft.id.value();
                         ServiceAircraft = &Aircraft;
-                        break;
                     }
+                };
+                // Keep the presentation camera on the disruption/recovery
+                // aircraft (AX101) through its baggage chapter rather than
+                // jumping between every concurrently scheduled turnaround.
+                if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)
+                    || Subsystem->GetScenarioName().Equals(TEXT("internship_live_demo"), ESearchCase::IgnoreCase)) {
+                    const auto PrimaryAircraft = std::ranges::find(Snapshot->aircraft, std::string("AX101"),
+                        &airside::AircraftSnapshot::flight_number);
+                    if (PrimaryAircraft != Snapshot->aircraft.end()) TrySelectBaggageAssignment(*PrimaryAircraft);
+                }
+                for (const auto& Aircraft : Snapshot->aircraft) {
+                    if (Vehicle != Snapshot->vehicles.end()) break;
+                    TrySelectBaggageAssignment(Aircraft);
                 }
                 // Keep following the last snapshot-assigned baggage vehicle through
                 // the short gaps between tasks; otherwise the general service
@@ -2307,7 +2335,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // as context. The earlier 220 m wide-lens shot made the aircraft look
         // stranded in empty turf; this remains presentation-only and follows
         // the simulator-authored aircraft transform.
-        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 9500.0f;
+        CameraFocus = ToWorld({200.0, 100.0}, 300.0f); CameraDistance = 12500.0f;
         CameraYaw = -164.0f; CameraPitch = -8.0f;
         CameraComponent->SetFieldOfView(45.0f);
     } else if (bDemoAirport && Preset == TEXT("Demo Stand Follow")) {

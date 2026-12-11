@@ -20,7 +20,7 @@ def sha256_bytes(data: bytes) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate a deterministic, single-turnaround internship presentation workload."
+        description="Generate a deterministic, two-aircraft internship presentation workload."
     )
     parser.add_argument("--check", action="store_true", help="verify generated outputs are current")
     args = parser.parse_args()
@@ -35,7 +35,11 @@ def main() -> None:
     primary["scheduled_arrival_seconds"] = 0
     primary["scheduled_departure_seconds"] = 480
     primary["target_off_block_seconds"] = 360
-    data["aircraft"] = [primary]
+    secondary = next(item for item in data["aircraft"] if item["id"] == "AR401")
+    secondary["scheduled_arrival_seconds"] = 220
+    secondary["scheduled_departure_seconds"] = 1600
+    secondary["target_off_block_seconds"] = 1300
+    data["aircraft"] = [primary, secondary]
 
     data["fleet"]["vehicles"].append({
         "id": "baggage_backup",
@@ -59,7 +63,7 @@ def main() -> None:
         "scenario_sha256": sha256_bytes(scenario_bytes),
         "modifications": [
             "preserve the canonical synthetic airport design and movement graph",
-            "use one canonical AX101 turnaround for a concise, legible presentation workload",
+            "use canonical AX101 and AR401 aircraft for one disruption/recovery and a second runway taxi-in",
             "add a same-class backup baggage resource at the existing maintenance yard",
             "disable the primary baggage cart during its active dispatch to demonstrate simulator-owned reassignment",
         ],

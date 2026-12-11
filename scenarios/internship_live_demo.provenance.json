@@ -3,10 +3,10 @@
   "source": "scenarios/ramplab_demo_airport.yaml",
   "source_sha256": "dd7b945686295f32e963e1e33d3dbac2f22b26e3e0636cb30bc6f48e0163f31c",
   "generation": "python tools/goal53/generate_internship_live_demo_scenario.py",
-  "scenario_sha256": "6a623ce0f56b5b2f2917c40c2957be602f0b0ce29620a92f71d4d7bae42fb148",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
   "modifications": [
     "preserve the canonical synthetic airport design and movement graph",
-    "use one canonical AX101 turnaround for a concise, legible presentation workload",
+    "use canonical AX101 and AR401 aircraft for one disruption/recovery and a second runway taxi-in",
     "add a same-class backup baggage resource at the existing maintenance yard",
     "disable the primary baggage cart during its active dispatch to demonstrate simulator-owned reassignment"
   ],
