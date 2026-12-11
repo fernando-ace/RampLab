@@ -6,6 +6,8 @@ RampLab is an airport ground-operations simulator built around a deterministic C
 
 **v170 presentation review cut:** [75-second captioned packaged-runtime video](evidence/goal53/internship-demo-readiness-20261211/v170-captioned-showcase.mp4), [captioned-file contact sheet](evidence/goal53/internship-demo-readiness-20261211/v170-captioned-contact.jpg), and [capture/caption provenance](evidence/goal53/internship-demo-readiness-20261211/v170-captioned-showcase.json). Captions narrate log-verified simulator events and preserve the runtime frames. This is a clearer engineering review cut, not employer-ready: airport-wide sparse scenery and flat terrain still fail the visual gate.
 
+**v171 live-launch proof:** the [one-command packaged demo launcher](tools/goal53/launch_goal53_live_demo.ps1) was exercised with the internship fixture; its [first-frame runtime capture](evidence/goal53/internship-demo-readiness-20261211/v171-live-workflow-startup.png) and [hash-bound assessment](evidence/goal53/internship-demo-readiness-20261211/v171-live-workflow-assessment.json) confirm actual package startup. Visual acceptance remains failed.
+
 ## Packaged runtime, current state
 
 The latest complete packaged-runtime fixed-view suite is v152. The v169 supplementary video tests a lower aircraft/baggage composition while covering the simulator's recovery and departure sequence. It improves close-shot legibility but shows why the airport-wide visual result still fails.

@@ -1,0 +1,22 @@
+{
+  "runtime": "actual packaged Unreal Win64 Development process",
+  "executable_path": "artifacts/goal53-demo-readiness-20261211/v169-close-service-angle-package/Windows/RampLabViewer.exe",
+  "executable_sha256": "5d84b6cba641187febf59120a05fc3da4315c051a67d790aa47a7581f3db6f10",
+  "scenario_path": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "seed": 42,
+  "playback_speed": 12,
+  "startup_command": "powershell -ExecutionPolicy Bypass -File tools/goal53/launch_goal53_live_demo.ps1",
+  "readiness_condition": "Runtime produced a non-empty first-frame screenshot; startup log confirms internship_showcase loaded from the specified scenario path.",
+  "startup_log_local_path": "artifacts/goal53-live-demo/20261211-092356-926.runtime.log",
+  "startup_log_sha256": "e0d372ce363935a7d6933ae934443ca5c296abe7040ed96ff44922993f1616cb",
+  "screenshot_path": "evidence/goal53/internship-demo-readiness-20261211/v171-live-workflow-startup.png",
+  "screenshot_sha256": "1fb0ea332728f758eaf4d3ec29f66a2220326057b8bd46e4ca8fc5e3a4683b59",
+  "screenshot_bytes": 1534744,
+  "runtime_controls": "control panel was not hidden by launcher arguments",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "visual_review": "FAIL: direct frame shows large empty pavement, flat green surroundings and small dispersed GSE; this validates launch only, not presentation readiness.",
+  "status": "packaged startup/readiness path verified; full employer rehearsal and visual acceptance remain incomplete",
+  "screenshot_resolution": "1536x960"
+}

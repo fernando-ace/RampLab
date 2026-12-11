@@ -1,0 +1,66 @@
+param(
+    [string]$Executable = '.\artifacts\goal53-demo-readiness-20261211\v169-close-service-angle-package\Windows\RampLabViewer.exe',
+    [string]$Scenario = '.\scenarios\internship_showcase.yaml',
+    [ValidateRange(1, 36)]
+    [int]$PlaybackSpeed = 12,
+    [ValidateRange(15, 300)]
+    [int]$StartupTimeoutSeconds = 180,
+    [switch]$Windowed
+)
+
+$ErrorActionPreference = 'Stop'
+$repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+Push-Location $repositoryRoot
+try {
+    $resolvedExecutable = (Resolve-Path $Executable).Path
+    $resolvedScenario = (Resolve-Path $Scenario).Path
+    $runtimeDirectory = Split-Path $resolvedExecutable -Parent
+    $runDirectory = Join-Path $repositoryRoot 'artifacts\goal53-live-demo'
+    New-Item -ItemType Directory -Path $runDirectory -Force | Out-Null
+    $runId = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
+    $logPath = Join-Path $runDirectory "$runId.runtime.log"
+    $firstFramePath = Join-Path $runDirectory "$runId.first-frame.png"
+
+    $arguments = @(
+        '-NoSplash',
+        '-ForceRes', '-ResX=1920', '-ResY=1200',
+        '-RampLabDemoAirport', '-RampLabDemo',
+        "-RampLabScenarioFile=`"$resolvedScenario`"",
+        "-RampLabPlaybackSpeed=$PlaybackSpeed",
+        "-RampLabScreenshot=`"$firstFramePath`"",
+        '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
+        "-abslog=`"$logPath`""
+    )
+    if (-not $Windowed) { $arguments += '-fullscreen' }
+
+    $process = Start-Process -FilePath $resolvedExecutable -ArgumentList $arguments `
+        -WorkingDirectory $runtimeDirectory -PassThru -WindowStyle Normal
+    $deadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
+    while ([DateTime]::UtcNow -lt $deadline) {
+        if ($process.HasExited) {
+            throw "Packaged demo exited during startup (exit $($process.ExitCode)). Log: $logPath"
+        }
+        if ((Test-Path -LiteralPath $firstFramePath) -and (Get-Item -LiteralPath $firstFramePath).Length -gt 4096) {
+            [pscustomobject]@{
+                Status = 'Ready: packaged viewport produced its first frame'
+                ProcessId = $process.Id
+                PlaybackSpeed = $PlaybackSpeed
+                Scenario = $resolvedScenario
+                RuntimeLog = $logPath
+                FirstFrame = $firstFramePath
+                Instructions = 'Viewer remains open with controls enabled. Close the RampLab window to end the demo.'
+            }
+            return
+        }
+        Start-Sleep -Milliseconds 250
+        $process.Refresh()
+    }
+
+    if (-not $process.HasExited) {
+        & taskkill.exe /PID $process.Id /T /F | Out-Null
+    }
+    throw "Packaged demo did not produce its startup frame within $StartupTimeoutSeconds seconds. Inspect: $logPath"
+}
+finally {
+    Pop-Location
+}
