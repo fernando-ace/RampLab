@@ -19,7 +19,24 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v167 active baggage camera hold — 2026-12-11
+## Current review — v169 paired service camera composition — 2026-12-11
+
+The v169 Win64 Development package applies a lower, tighter camera angle to the paired aircraft/baggage-train shot while retaining both entities in frame. The director still selects that shot from the active AX101 service snapshot and holds through baggage-load completion at simulation second 2,401; the camera then returns to the aircraft hero and taxi-follow chapters. This affects presentation only. A packaged 20-second preview at 60× exposed the angle but captured below the requested 30 FPS (27.21 FPS), so it is not used as performance or delivery evidence. The complete v169 take uses 36×: 75 seconds, 2,250 frames, 29.90 captured FPS from a native 1536×960 viewport, 1920×1200 encoded output, 82.43 average runtime tick FPS, zero sampled frames over 500 ms, and maximum sampled frame delta 0.238 seconds. The [v169 assessment](../evidence/goal53/internship-demo-readiness-20261211/v169-close-service-angle-assessment.json), [service frame](../evidence/goal53/internship-demo-readiness-20261211/v169-packaged-lower-service-angle.jpg), and [12-frame contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v169-packaged-showcase-contact.jpg) bind this packaged capture. The full video and log remain in the ignored local `artifacts/goal53-demo-readiness-20261211/` directory.
+
+Direct visual review finds the paired service shot more legible and cinematic without clipping the aircraft. However, the camera retains the same sparse ground/apron and simplified environment; wide airport views still fail the visual bar, and this remains an engineering review draft rather than a polished employer video. The latest complete fixed-view suite is still v152; the v169 runtime capture does not replace or rerun it. No simulator regression was run for this presentation-only adjustment; deterministic Release CTest 232/232 remains historical from v111. Goal 53 remains active and incomplete.
+
+| Internship / original acceptance area | v169 result | Evidence / status |
+|---|---|---|
+| Packaged 60–90 second runtime capture | PASS as a technical capture | 75 seconds; 2,250 frames; 29.90 capture FPS |
+| Active baggage framing through task completion | PASS for AX101 baggage load | Lower paired angle holds through task completion at simulation second 2,401 |
+| Targeted run performance | PASS for this take only | 82.43 average runtime tick FPS; zero sampled frames over 500 ms; max delta 0.238 s |
+| Canonical fixed-view performance suite | NOT RERUN | v152 remains the latest 12-view suite |
+| Airport-wide Goal 53 visual gate | FAIL | Flat terrain, empty apron and sparse environmental dressing persist |
+| Polished employer video and live rehearsal | NOT READY | v169 is an engineering review cut; no live rehearsal pass |
+| Simulator authority, safety, KAUO and spend | PRESERVED | Camera-only adjustment; KAUO remains `DATA_BLOCKED`; $0 |
+| Goal 53 complete | NO | Airport visual bar, full suite, final video and rehearsal remain open |
+
+### Previous review — v167 active baggage camera hold — 2026-12-11
 
 I corrected the time-only camera cut that left AX101's service composition while a simulator task was still active. In the new v167 Win64 Development package, the director stayed on `Demo Service Follow` through AX101 baggage-load completion at simulation second 2,401, then returned to the aircraft hero and taxi-follow chapters. The change is presentation-only and follows the active service assignment in the authoritative snapshot. The [assessment](../evidence/goal53/internship-demo-readiness-20261211/v167-active-service-cut-assessment.json), [service frame](../evidence/goal53/internship-demo-readiness-20261211/v167-packaged-active-baggage-load.jpg), and [12-frame contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v167-packaged-camera-story-contact.jpg) preserve the packaged result. The associated 75-second packaged video is retained locally under `artifacts/goal53-demo-readiness-20261211/` and is not represented as a polished deliverable.
 

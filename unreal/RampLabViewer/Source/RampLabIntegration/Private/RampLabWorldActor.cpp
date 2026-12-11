@@ -2230,7 +2230,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                                 PlaybackScaledFollowSpeed);
                         }
                         const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
-                            : FMath::Clamp(10000.0f + PairDistance * 0.10f, 10500.0f, 12500.0f);
+                            : FMath::Clamp(6600.0f + PairDistance * 0.05f, 6800.0f, 9000.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
@@ -2239,7 +2239,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                         }
-                        CameraPitch = bVehicleApproachingStand ? -11.0f : -22.0f;
+                        CameraPitch = bVehicleApproachingStand ? -11.0f : -7.0f;
                     } else {
                         auto Aircraft = std::ranges::find(Snapshot->aircraft,
                             Subsystem->GetSelectedEntityId(),

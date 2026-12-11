@@ -1,0 +1,28 @@
+{
+  "package": "v169 close service angle Win64 Development",
+  "runtime_executable_sha256": "be1836039e7ad44f4636032aa7fae1a484a263ceed8a1f7d3f671eb6be7a724e",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "video_artifact_local": "artifacts/goal53-demo-readiness-20261211/v169-close-service-angle-showcase-75s.mp4",
+  "video_sha256": "e00018a4a439993bc95389ce1e902a8f6bd57bb0b402e6b383094d07cc4b585e",
+  "video_duration_seconds": 75,
+  "native_viewport_resolution": "1536x960",
+  "encoded_resolution": "1920x1200",
+  "frame_count": 2250,
+  "capture_fps": 29.904255,
+  "runtime_tick_fps": 82.434421,
+  "capture_manifest_sha256": "f8f2125f2b8d17bef496a69d58468d939c35813a91684cb6a33e82a950707748",
+  "runtime_log_sha256": "a1e83b99da2c265763f159aa1dc4d6918c11d021281f383f62d5e342826333ee",
+  "maximum_sampled_frame_delta_seconds": 0.238,
+  "events": [
+    "BaggageCart-Backup was dispatched after the primary resource outage",
+    "AX101 baggage unload and load completed",
+    "AX101 pushed back, taxied, and departed"
+  ],
+  "visual_review": "The lower paired camera makes the baggage train more legible while retaining the aircraft within frame. Airport-wide views remain dominated by flat terrain and empty apron; the airport-wide visual gate remains failed.",
+  "status": "VISUAL_GATE_BLOCKED; Goal 53 incomplete",
+  "simulator_authority_changed": false,
+  "scenario_changed": false,
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
