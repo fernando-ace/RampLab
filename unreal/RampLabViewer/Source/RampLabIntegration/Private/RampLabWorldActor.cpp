@@ -383,10 +383,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // Curated, two-aircraft presentation workload. Camera timing
             // only selects compositions; aircraft and service poses continue
             // to come exclusively from the authoritative simulator snapshot.
-            if (Time >= 650) { DesiredStage = 4; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 532) { DesiredStage = 3; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 490) { DesiredStage = 2; DesiredPreset = TEXT("Demo Service Follow"); }
-            else if (Time >= 220) { DesiredStage = 1; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            if (Time >= 650) { DesiredStage = 5; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 532) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
+            else if (Time >= 490) { DesiredStage = 3; DesiredPreset = TEXT("Demo Service Follow"); }
+            else if (Time >= 243) { DesiredStage = 2; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (Time >= 210) { DesiredStage = 1; DesiredPreset = TEXT("Demo Service Follow"); }
             else { DesiredStage = 0; DesiredPreset = TEXT("CEO Hero"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3600 && !bTaxiChapterActive) {
@@ -2050,7 +2051,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                                 PlaybackScaledFollowSpeed);
                         }
                         const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
-                            : FMath::Clamp(11500.0f + PairDistance * 0.15f, 13000.0f, 16000.0f);
+                            : FMath::Clamp(10000.0f + PairDistance * 0.10f, 10500.0f, 12500.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
@@ -2143,7 +2144,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
     const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
     if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
-        const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow") ? 1.0f : 2.4f;
+        const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow")
+            || AppliedCameraPreset == TEXT("Demo Service Follow") ? 0.9f : 2.4f;
         DemoCameraTransitionElapsed = FMath::Min(BlendDurationSeconds,
             DemoCameraTransitionElapsed + DeltaSeconds);
         const float LinearAlpha = DemoCameraTransitionElapsed / BlendDurationSeconds;

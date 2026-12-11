@@ -19,6 +19,23 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v141 two service cuts — 2026-12-11
+
+The package director now uses shorter cuts around AX101's first baggage-recovery arrival and its second baggage service, then switches to the AX101 stand composition and pushback/taxi chapter. Snapshot and service assignment selection remain presentation-only. The deterministic simulator scenario, aircraft/vehicle speeds, route graph, safety logic, and KAUO model are unchanged. UE 5.8.3 Win64 Development build succeeded; the package runtime executable SHA-256 is `B71E701FD00AB67713A4660B9BC6AAFA652D841E67B375C70D709EEC95FAFF63`. The 80-second 1920×1200/30 fps packaged capture is retained locally at `artifacts/goal53-demo-readiness-20261209/v141-service-story/internship-live-demo-v141.mp4` (SHA-256 `61AB44C0E0FAF47BAB1DBA2E06EF9E7A8020F3666FC984F5A0AFFCFA064842A1`). The [v141 contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v141-packaged-contact-sheet.jpg) is the direct runtime visual review.
+
+Direct review confirms the new event cuts expose both baggage-service moments and taxi/pushback behavior, but does not meet the requested presentation bar: large uninterrupted green areas and empty apron remain dominant, the taxi sequence repeats nearly the same composition, and a light mast obstructs one of the close aircraft views. The clip remains an engineering draft, not an employer-ready video. During this capture, runtime telemetry measured 91.0–93.5 approximate FPS, zero sampled frames over 500 ms, and maximum frame delta 0.210 s. This is demo-session evidence only; the original fixed-view and warmed Overview acceptance suites are not passed by this sample. No live-demo rehearsal or final video edit has been validated. Goal 53 remains active and incomplete.
+
+| Goal 53 area | v141 result |
+|---|---|
+| Packaged-runtime capture | **PASS.** 80-second direct capture from the actual Win64 Development package. |
+| Snapshot-driven recovery/service/taxi chapter selection | **PARTIAL.** New cuts show the simulator's baggage assignment/recovery and taxi work; some transitions repeat shots or obstruct the aircraft. |
+| Airport-wide realism and visual quality | **FAIL.** Flat terrain, sparse apron context, and weak scene density remain. |
+| Capture-session performance sample | **PASS for this sample only.** 91.0–93.5 approximate FPS; zero frames over 500 ms. |
+| Original fixed-view and warmed Overview performance gates | **NOT PROVEN by v141.** |
+| Polished employer video and reliable live workflow | **FAIL.** No final edit or rehearsal; the clip is still a draft. |
+| Deterministic simulator, safety, KAUO status, spending | **PRESERVED.** Scenario replay evidence from v140b applies to this unchanged simulator scenario; KAUO remains `DATA_BLOCKED`; $0 spend. |
+| Goal 53 completion | **NO.** Continue without relaxing original criteria. |
+
 ## Current review — v140b event-aligned packaged demo — 2026-12-11
 
 The internship demonstration workload now schedules two canonical aircraft. AX101 experiences an active-dispatch baggage-cart outage and simulator reassignment to BaggageCart-Backup; AR401 lands, taxis to A4, turns around, and departs. The airport design and movement graph are copied unchanged from `ramplab_demo_airport.yaml`. A deterministic CLI replay completed both turnarounds and all 12 service requests on two runs; event-stream SHA-256 was `E6FC73B662B28000A02184D23BA1723AD764A5018E27D76BECBB444AE48BE484` on each. The replay reports one reassignment, zero failed requests, zero collisions, minimum vehicle separation 12.017 m, and no unresolved deadlock. Both flights were delayed, so this scenario demonstrates recovery and engine behavior, not optimized airline operations.
