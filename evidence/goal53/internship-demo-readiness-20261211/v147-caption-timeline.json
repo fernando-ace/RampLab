@@ -1,0 +1,32 @@
+[
+  {
+    "start_seconds": 0,
+    "end_seconds": 3,
+    "text": "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"
+  },
+  {
+    "start_seconds": 3,
+    "end_seconds": 14,
+    "text": "BAGGAGE DISRUPTION | SIMULATOR ASSIGNS BACKUP VEHICLE"
+  },
+  {
+    "start_seconds": 14,
+    "end_seconds": 28,
+    "text": "AIRCRAFT TAXI | VIEWER FOLLOWS C++ SNAPSHOTS"
+  },
+  {
+    "start_seconds": 28,
+    "end_seconds": 41,
+    "text": "BAGGAGE TRAIN MOVEMENT | SERVICE ASSIGNMENT CONTINUES"
+  },
+  {
+    "start_seconds": 41,
+    "end_seconds": 52,
+    "text": "AIRCRAFT ARRIVAL AND TURNAROUND | SHARED AIRSIDE RESOURCES"
+  },
+  {
+    "start_seconds": 52,
+    "end_seconds": 68,
+    "text": "AX101 DEPARTURE | ROUTE AND MOVEMENT FROM C++ ENGINE"
+  }
+]

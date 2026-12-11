@@ -1,0 +1,54 @@
+{
+  "iteration": "v147",
+  "captured_at": "2026-12-11",
+  "runtime": "Packaged Win64 Unreal Engine 5.8.3 Development",
+  "capture_method": "FFmpeg Windows Graphics Capture filtered to packaged RampLabViewer window; captions are text overlays on the direct package footage",
+  "package_runtime_executable_sha256": "afde28e49e9544ef8917c2320f55c83a806ee0b2f42958a2ee235f548bda3397",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "source_video_local": "artifacts/goal53-demo-readiness-20261209/v147-caption-ready-demo/internship-live-demo-v147-source.mp4",
+  "source_video_sha256": "c959cfa477633308f8ecca15337a2bfeb1a71ad4cc5e44b90ee2911fa3e37c75",
+  "captioned_review_video": "evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-captioned-review.mp4",
+  "captioned_video_sha256": "9dfe663153d5b44605e8c71024524d1743e0b6ef45c9666ecdbb7adf37971bc0",
+  "runtime_log_local": "artifacts/goal53-demo-readiness-20261209/v147-caption-ready-demo/internship-live-demo-v147-source.runtime.log",
+  "runtime_log_sha256": "64808be3d2ef4f31c094dae03d069d916f4be1fc8645a98d3a73053d55c2a273",
+  "contact_sheet": "evidence/goal53/internship-demo-readiness-20261211/v147-packaged-contact-sheet.jpg",
+  "resolution": "1920x1200",
+  "duration_seconds": 68,
+  "capture_fps": 30,
+  "playback_speed": 11.2,
+  "capture_runtime_telemetry": {
+    "approximate_fps_samples": [84.9, 92.5, 94.2, 92.8, 93.6, 95.1, 95.2, 93.8],
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.211,
+    "scope": "Demo capture only; does not replace the original fixed-view and warmed Overview performance gates."
+  },
+  "simulator_runtime_observations": {
+    "scenario_unchanged_from_v141": true,
+    "baggage_vehicle_unavailable_logged": true,
+    "backup_baggage_vehicle_reassignment_logged": true,
+    "aircraft_arrival_taxi_and_pushback_activity_logged": true,
+    "simulator_authority": "Deterministic C++23 simulator; Unreal selects cameras and renders snapshots/events.",
+    "replay_and_safety_reference": "v141-assessment.json records the unchanged scenario replay digest, completed turnarounds, service requests, collision count, separation, and deadlock status."
+  },
+  "visual_findings": [
+    "The updated director follows the live baggage assignment and simulator taxi state rather than relying on the earlier mistimed service cuts.",
+    "A vehicle-centered baggage follow keeps the active train legible during its approach, and the shortened cut avoids the blank post-departure ending seen in v145.",
+    "Large flat green areas and empty apron still dominate several direct runtime frames.",
+    "Taxi and service chapters repeat similar side compositions; one handoff briefly crops the aircraft.",
+    "Distant vegetation shows visible impostor artifacts and apron equipment remains too small at wide scale."
+  ],
+  "assessment": {
+    "packaged_runtime_capture": "PASS",
+    "snapshot_driven_camera_story": "PARTIAL_IMPROVEMENT",
+    "airport_wide_visual_acceptance": "FAIL",
+    "original_fixed_view_performance_acceptance": "NOT_PROVEN_BY_THIS_CAPTURE",
+    "captioned_video": "REVIEW_DRAFT_ONLY",
+    "employer_presentation_readiness": "FAIL_NOT_READY",
+    "live_walkthrough_rehearsal": "NOT_PROVEN",
+    "goal53_complete": false,
+    "kauo_status": "DATA_BLOCKED",
+    "operational_authority": "Deterministic C++23 simulator",
+    "spend_usd": 0
+  }
+}

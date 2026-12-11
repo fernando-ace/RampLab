@@ -1,0 +1,44 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "artifacts/goal53-demo-readiness-20261209/v147-caption-ready-demo/internship-live-demo-v147-source.mp4",
+  "source_sha256": "c959cfa477633308f8ecca15337a2bfeb1a71ad4cc5e44b90ee2911fa3e37c75",
+  "output": "evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-captioned-review.mp4",
+  "output_sha256": "9dfe663153d5b44605e8c71024524d1743e0b6ef45c9666ecdbb7adf37971bc0",
+  "fps": 30,
+  "duration_seconds": 68,
+  "caption_source": "evidence/goal53/internship-demo-readiness-20261211/v147-caption-timeline.json",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 3.0,
+      "text": "RAMPLAB | DETERMINISTIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 3.0,
+      "end_seconds": 14.0,
+      "text": "BAGGAGE DISRUPTION | SIMULATOR ASSIGNS BACKUP VEHICLE"
+    },
+    {
+      "start_seconds": 14.0,
+      "end_seconds": 28.0,
+      "text": "AIRCRAFT TAXI | VIEWER FOLLOWS C++ SNAPSHOTS"
+    },
+    {
+      "start_seconds": 28.0,
+      "end_seconds": 41.0,
+      "text": "BAGGAGE TRAIN MOVEMENT | SERVICE ASSIGNMENT CONTINUES"
+    },
+    {
+      "start_seconds": 41.0,
+      "end_seconds": 52.0,
+      "text": "AIRCRAFT ARRIVAL AND TURNAROUND | SHARED AIRSIDE RESOURCES"
+    },
+    {
+      "start_seconds": 52.0,
+      "end_seconds": 68.0,
+      "text": "AX101 DEPARTURE | ROUTE AND MOVEMENT FROM C++ ENGINE"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

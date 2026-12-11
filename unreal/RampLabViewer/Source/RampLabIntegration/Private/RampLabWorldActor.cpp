@@ -380,15 +380,19 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 5;
             DesiredPreset = TEXT("Overview");
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_live_demo"), ESearchCase::IgnoreCase)) {
-            // Curated, two-aircraft presentation workload. Camera timing
-            // only selects compositions; aircraft and service poses continue
-            // to come exclusively from the authoritative simulator snapshot.
-            if (Time >= 650) { DesiredStage = 5; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 532) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
-            else if (Time >= 490) { DesiredStage = 3; DesiredPreset = TEXT("Demo Service Follow"); }
-            else if (Time >= 243) { DesiredStage = 2; DesiredPreset = TEXT("Demo Taxi Follow"); }
-            else if (Time >= 210) { DesiredStage = 1; DesiredPreset = TEXT("Demo Service Follow"); }
-            else { DesiredStage = 0; DesiredPreset = TEXT("CEO Hero"); }
+            // Follow actual snapshot activity so the short employer demo shows
+            // the outage/reassignment while the assigned baggage vehicle is
+            // moving, instead of cutting to a service camera after the work is
+            // already over. Camera selection only; simulation state owns all
+            // operations and transforms.
+            if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Establishing"); }
+            else if (Time >= 650) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }
+            else if (bTaxiChapterActive && !bBaggageWorkAssigned) {
+                DesiredStage = 2; DesiredPreset = TEXT("Demo Taxi Follow");
+            } else if (bBaggageWorkAssigned) {
+                DesiredStage = 1; DesiredPreset = TEXT("Demo Baggage Follow");
+            } else if (Time < 75) { DesiredStage = 0; DesiredPreset = TEXT("CEO Establishing"); }
+            else { DesiredStage = 5; DesiredPreset = TEXT("CEO Hero"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3600 && !bTaxiChapterActive) {
                 DesiredStage = 11; DesiredPreset = TEXT("CEO Establishing");
@@ -1995,7 +1999,10 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         }
                         const FVector VehicleFromAircraft = VehicleWorldPosition - AircraftWorldPosition;
                         const float PairDistance = VehicleFromAircraft.Size2D();
-                        const bool bVehicleApproachingStand = PairDistance > 35000.0f;
+                        // Keep the baggage train centered until it is genuinely
+                        // close to the aircraft. A wide pair midpoint during the
+                        // long depot approach can point the camera at empty turf.
+                        const bool bVehicleApproachingStand = PairDistance > 15000.0f;
                         const FVector PairFocus = bVehicleApproachingStand
                             ? VehicleWorldPosition + FVector(0.0f, 0.0f, 260.0f)
                             : (VehicleWorldPosition + AircraftWorldPosition) * 0.5f + FVector(0.0f, 0.0f, 300.0f);
@@ -2007,7 +2014,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
                             const float DesiredYaw = FMath::RadiansToDegrees(
-                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 115.0f;
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                         } else {
@@ -2060,7 +2067,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                         }
-                        CameraPitch = bVehicleApproachingStand ? -11.0f : -14.0f;
+                        CameraPitch = bVehicleApproachingStand ? -11.0f : -22.0f;
                     } else {
                         auto Aircraft = std::ranges::find(Snapshot->aircraft,
                             Subsystem->GetSelectedEntityId(),

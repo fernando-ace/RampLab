@@ -19,7 +19,28 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v141 two service cuts — 2026-12-11
+## Current review — v147 simulator-aligned demonstration cut — 2026-12-11
+
+The v141 fixed camera timestamps were too late to frame the baggage disruption and assigned backup vehicle. In this iteration, the `internship_live_demo` director selects its baggage and taxi compositions from the live simulator snapshot state. The baggage follow holds the vehicle as the subject until it is genuinely near the aircraft; fixed Goal 53 views and other scenarios retain their existing camera behavior. This is presentation selection only: the C++23 simulator still owns assignments, routes, movement, turnarounds, and recovery. The YAML workload and airport graph are unchanged from v141.
+
+The Win64 Development package was built successfully and captured for 68 seconds at 1920×1200/30 fps and 11.2× playback. Its runtime executable SHA-256 is `afde28e49e9544ef8917c2320f55c83a806ee0b2f42958a2ee235f548bda3397`; the direct source clip SHA-256 is `c959cfa477633308f8ecca15337a2bfeb1a71ad4cc5e44b90ee2911fa3e37c75`. The captioned 68-second review copy and evidence sidecar are [here](../evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-captioned-review.mp4) and [here](../evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-captioned-review.json); the [capture assessment](../evidence/goal53/internship-demo-readiness-20261211/v147-captioned-assessment.json) binds package, scenario, video, and runtime log hashes. The [direct-runtime contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v147-packaged-contact-sheet.jpg) shows the reviewed frames.
+
+Direct review shows a clearer sequence of baggage-train movement, taxi, service, and pushback/departure activity, and the 68-second cut ends before the blank post-departure frame. It still fails the visual bar: flat green terrain and open apron dominate, the wide airport reads sparse, some aircraft compositions are cropped or repeated, and distant foliage shows impostor artifacts. Captions clarify the event story but do not make the scene itself presentation-ready. Runtime telemetry during this capture was 84.9–95.2 approximate FPS, zero frames over 500 ms, and a 0.211 s maximum sampled frame delta. These are demo-session samples only; the original fixed 13-view suite and warmed Overview gate remain unproven. No live rehearsal was completed. Goal 53 remains active and incomplete.
+
+| Goal 53 area | v147 result |
+|---|---|
+| Packaged-runtime capture | **PASS.** 68-second direct capture from the actual Win64 Development package. |
+| Disruption and simulator-owned recovery | **PASS for runtime event visibility.** Runtime log records the primary baggage vehicle outage and backup reassignment; previous identical-scenario replay evidence remains applicable. |
+| Camera story and event alignment | **PARTIAL IMPROVEMENT.** Baggage and taxi views follow live assignments/states; transitions still crop or repeat compositions. |
+| Airport-wide realism and visual acceptance | **FAIL.** Flat green terrain, open apron, sparse support activity, and foliage impostors remain visible. |
+| Capture-session performance sample | **PASS for this sample only.** 84.9–95.2 approximate FPS; zero frames over 500 ms; maximum delta 0.211 s. |
+| Original fixed-view and warmed Overview performance gates | **NOT PROVEN by v147.** The sample is not the original acceptance suite. |
+| Captioned video and employer presentation | **REVIEW DRAFT ONLY / FAIL.** The clip is captioned and packaged-runtime-derived, but its visual quality is not acceptable as the final employer demo. |
+| Live walkthrough rehearsal | **NOT PROVEN.** The runbook is documented; a clean live rehearsal remains outstanding. |
+| KAUO boundary, simulator authority, spend | **PRESERVED.** KAUO remains `DATA_BLOCKED`; the synthetic airport is separate; C++23 remains authoritative; spend is $0. |
+| Goal 53 completion | **NO.** Continue visual iteration and retain all original acceptance gates. |
+
+## Historical review — v141 two service cuts — 2026-12-11
 
 The package director now uses shorter cuts around AX101's first baggage-recovery arrival and its second baggage service, then switches to the AX101 stand composition and pushback/taxi chapter. Snapshot and service assignment selection remain presentation-only. The deterministic simulator scenario, aircraft/vehicle speeds, route graph, safety logic, and KAUO model are unchanged. UE 5.8.3 Win64 Development build succeeded; the package runtime executable SHA-256 is `B71E701FD00AB67713A4660B9BC6AAFA652D841E67B375C70D709EEC95FAFF63`. The 80-second 1920×1200/30 fps packaged capture is retained locally at `artifacts/goal53-demo-readiness-20261209/v141-service-story/internship-live-demo-v141.mp4` (SHA-256 `61AB44C0E0FAF47BAB1DBA2E06EF9E7A8020F3666FC984F5A0AFFCFA064842A1`). The [v141 contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v141-packaged-contact-sheet.jpg) is the direct runtime visual review.
 
