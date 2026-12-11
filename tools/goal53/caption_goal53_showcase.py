@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add evidence-aligned labels to a packaged-runtime Goal 53 recording."""
+"""Add evidence-aligned labels without manufacturing duplicate video frames."""
 from __future__ import annotations
 
 import argparse
@@ -46,7 +46,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="actual packaged-runtime capture")
     parser.add_argument("--output", type=Path, required=True, help="new output MP4; existing files are never overwritten")
-    parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--duration", type=int, default=90, help="output duration in seconds, from 60 to 90")
     parser.add_argument("--captions-json", type=Path,
                         help="optional evidence-aligned caption timeline; defaults to the legacy showcase timeline")
@@ -57,8 +56,6 @@ def main() -> None:
         parser.error(f"input video not found: {source}")
     if output.exists() or sidecar.exists():
         parser.error("refusing to overwrite output video or sidecar")
-    if not 1 <= args.fps <= 60:
-        parser.error("FPS must be between 1 and 60")
     if not 60 <= args.duration <= 90:
         parser.error("--duration must be between 60 and 90 seconds")
     captions = CAPTIONS
@@ -102,7 +99,7 @@ def main() -> None:
     command = [
         imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "warning", "-i", str(source),
         "-t", str(args.duration),
-        "-vf", ",".join(filters), "-r", str(args.fps), "-an", "-c:v", "libx264",
+        "-vf", ",".join(filters), "-fps_mode", "passthrough", "-an", "-c:v", "libx264",
         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         str(output),
     ]
@@ -113,7 +110,7 @@ def main() -> None:
         "source_sha256": digest(source),
         "output": output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
         "output_sha256": digest(output),
-        "fps": args.fps,
+        "frame_rate_mode": "variable; source presentation timestamps preserved without frame duplication",
         "duration_seconds": args.duration,
         "caption_source": str(args.captions_json.resolve().relative_to(ROOT)).replace("\\", "/")
             if args.captions_json and args.captions_json.resolve().is_relative_to(ROOT)

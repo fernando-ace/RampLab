@@ -8,17 +8,25 @@
   "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
   "source_video_local": "artifacts/goal53-demo-readiness-20261209/v147-caption-ready-demo/internship-live-demo-v147-source.mp4",
   "source_video_sha256": "c959cfa477633308f8ecca15337a2bfeb1a71ad4cc5e44b90ee2911fa3e37c75",
-  "captioned_review_video": "evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-captioned-review.mp4",
-  "captioned_video_sha256": "9dfe663153d5b44605e8c71024524d1743e0b6ef45c9666ecdbb7adf37971bc0",
+  "captioned_review_video": "evidence/goal53/internship-demo-readiness-20261211/ramplab-internship-showcase-v147-source-cadence-review.mp4",
+  "captioned_video_sha256": "ef49279c127ceb85b0ca043de56263a9bedbacccbfcf04811381edd5981ec81f",
   "runtime_log_local": "artifacts/goal53-demo-readiness-20261209/v147-caption-ready-demo/internship-live-demo-v147-source.runtime.log",
   "runtime_log_sha256": "64808be3d2ef4f31c094dae03d069d916f4be1fc8645a98d3a73053d55c2a273",
   "contact_sheet": "evidence/goal53/internship-demo-readiness-20261211/v147-packaged-contact-sheet.jpg",
   "resolution": "1920x1200",
   "duration_seconds": 68,
-  "capture_fps": 30,
   "playback_speed": 11.2,
   "capture_runtime_telemetry": {
-    "approximate_fps_samples": [84.9, 92.5, 94.2, 92.8, 93.6, 95.1, 95.2, 93.8],
+    "approximate_fps_samples": [
+      84.9,
+      92.5,
+      94.2,
+      92.8,
+      93.6,
+      95.1,
+      95.2,
+      93.8
+    ],
     "frames_over_500ms": 0,
     "maximum_frame_delta_seconds": 0.211,
     "scope": "Demo capture only; does not replace the original fixed-view and warmed Overview performance gates."
@@ -36,19 +44,26 @@
     "A vehicle-centered baggage follow keeps the active train legible during its approach, and the shortened cut avoids the blank post-departure ending seen in v145.",
     "Large flat green areas and empty apron still dominate several direct runtime frames.",
     "Taxi and service chapters repeat similar side compositions; one handoff briefly crops the aircraft.",
-    "Distant vegetation shows visible impostor artifacts and apron equipment remains too small at wide scale."
+    "Distant vegetation shows visible impostor artifacts and apron equipment remains too small at wide scale.",
+    "Video stream inspection found 13.08 average source fps despite 30 fps capture metadata; a cadence-preserving caption output avoids duplicate frames but does not repair the capture cadence."
   ],
   "assessment": {
     "packaged_runtime_capture": "PASS",
     "snapshot_driven_camera_story": "PARTIAL_IMPROVEMENT",
     "airport_wide_visual_acceptance": "FAIL",
     "original_fixed_view_performance_acceptance": "NOT_PROVEN_BY_THIS_CAPTURE",
-    "captioned_video": "REVIEW_DRAFT_ONLY",
+    "captioned_video": "REVIEW_DRAFT_CADENCE_LIMITED",
     "employer_presentation_readiness": "FAIL_NOT_READY",
     "live_walkthrough_rehearsal": "NOT_PROVEN",
     "goal53_complete": false,
     "kauo_status": "DATA_BLOCKED",
     "operational_authority": "Deterministic C++23 simulator",
     "spend_usd": 0
-  }
+  },
+  "capture_fps_metadata": 30,
+  "source_video_frame_count": 889,
+  "source_video_average_fps": 13.08,
+  "captioned_review_video_frame_count": 889,
+  "captioned_review_video_average_fps": 13.07,
+  "video_cadence_finding": "Capture metadata specified 30 fps but source has 889 frames over 67.97 seconds. The prior caption transcode duplicated frames to 30 fps; the current review preserves source presentation timestamps without duplication. Smooth-motion acceptance remains unproven."
 }
