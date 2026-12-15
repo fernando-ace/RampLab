@@ -1,0 +1,18 @@
+{
+  "review_date": "2026-12-15",
+  "disposition": "FAIL",
+  "evidence_type": "actual packaged Win64 Unreal Development runtime screenshot",
+  "screenshot": "v181-ceo-establishing-sim150.png",
+  "screenshot_sha256": "27172fef4b3de0b12e908cc34a44ae092b74ca80c2aa826a917f1d04ce1b2fcb",
+  "screenshot_resolution": "1536x960 native viewport",
+  "package_executable_sha256": "35ddcc62933ed37144ab637f0e8e468f8be40424f738c730ad9de84fca4154cc",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "playback_speed": 60.0,
+  "runtime_state_log_line": "[2026.12.15-23.41.35:283][176]LogRampLab: Display: Goal 52 screenshot state: simulation_seconds=150 aircraft=[AX101:1@G1,AR401:0@G4,AR502:0@G5] vehicles=[1:0,2:0,3:0]",
+  "camera_log_line": "[2026.12.15-23.41.32:654][  0]LogRampLab: Display: Camera preset applied: name='CEO Establishing' focus=V(X=-37000.00, Y=-28500.00, Z=195.00) distance_cm=14500.0 yaw=-36.0 pitch=-18.0",
+  "visual_review": "Aircraft absent; CEO Establishing view crops terminal roof/frontage and leaves large empty apron foreground; trees and service equipment remain too sparse at this framing.",
+  "decision": "Rejected. Reverted the temporary 14,500 cm / -18 degree camera variant to the prior 18,000 cm / -13 degree values. Do not repeat this close establishing framing.",
+  "preview_only": true,
+  "source_tree_note": "Package was built from the v179 temporary camera experiment and included the pre-existing unstaged local DefaultEngine.ini change; it is not an acceptance package."
+}

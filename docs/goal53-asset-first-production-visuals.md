@@ -19,6 +19,19 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v181 packaged establishing-camera check — 2026-12-15
+
+I tested the CEO Establishing preset in the actual Win64 packaged runtime with the unchanged synthetic `internship_showcase.yaml` scenario. The packaged screenshot at simulation second 150 shows no aircraft, crops the terminal frontage, and leaves a large empty apron in the foreground. This framing does not improve the visual gate. The [review screenshot](../evidence/goal53/internship-demo-readiness-20261215/v181-ceo-establishing-sim150.png) and [hash-bound assessment](../evidence/goal53/internship-demo-readiness-20261215/v181-ceo-establishing-assessment.json) record the result.
+
+The preview package was built from a temporary camera adjustment (14,500 cm / -18 degrees) and included the pre-existing local, unstaged `DefaultEngine.ini` change. I reverted the camera adjustment to its committed values (18,000 cm / -13 degrees); no acceptance camera, simulator behavior, safety logic, airport geometry, or KAUO state changed. This is a rejected camera experiment, not acceptance evidence or a new performance result. **The synthetic airport visual gate still fails and Goal 53 is not ready to present.** KAUO remains `DATA_BLOCKED`; spend remains $0.
+
+| Goal 53 area | v181 result |
+|---|---|
+| Packaged-runtime camera check | PASS as a direct runtime observation; scenario state logged at simulation second 150 |
+| CEO establishing composition | FAIL; no aircraft, terminal crop, empty apron dominates |
+| Original airport visual and presentation gates | FAIL / NOT READY |
+| Goal 53 completion | NO; continue with a materially different, evidence-led improvement |
+
 ## Current review — v178 wide paired baggage camera — 2026-12-11
 
 I reviewed three actual packaged-camera iterations after v174. The 90-second v175 take measured 27.78 captured FPS (below the 30 FPS capture target) and showed the whole aircraft but left its baggage train behind the wing; its [55-second frame](../evidence/goal53/internship-demo-readiness-20261211/v175-service-55s.png) preserves that comparison. The short v176 side-angle preview exposed the train but cropped the aircraft nose; the v177 wide-lens preview restored the aircraft but again hid most of the assigned train. These were not accepted as final footage.
