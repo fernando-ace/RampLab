@@ -1,0 +1,90 @@
+{
+  "source_runtime": "Packaged Unreal Win64 Development capture; original runtime frames retained",
+  "source_video": "artifacts/goal53-demo-readiness-20261211/v174-active-baggage-paired-follow-90s.mp4",
+  "source_video_sha256": "003ec92d6fa9eed7493fde9f2cf93be9d8359ed4f8b41cec8ee0829f0cb7ce93",
+  "source_metadata_sha256": "17b2f35118f10d882d412dbe5e31066c5eb81b195cdb68fa5f6de677df46db72",
+  "source_capture_manifest_sha256": "dec3ace5f0e9070e2be264db32b7cd257f0882eb8a6756c1d40f6fbf2f426bcb",
+  "output_video": "evidence/goal53/internship-demo-readiness-20261211/v174-captioned-service-follow-review.mp4",
+  "output_video_sha256": "dc675710ee5e0970e2a9a2540ac2c41aecbeeb59025d86f1e0816a918635ca45",
+  "output_video_bytes": 38875249,
+  "duration_seconds": 90,
+  "frame_count": 2700,
+  "encoded_resolution": "1920x1200",
+  "frame_rate": 30,
+  "subtitle_file": "evidence/goal53/internship-demo-readiness-20261211/v174-captioned-service-follow-review.ass",
+  "subtitle_sha256": "a9ad0d87261ae90c1680c162954ae0803cd07dc98e9fd19a942bc48adc95a8bf",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 6.0,
+      "text": "RAMP LAB  /  AIRSIDE OPERATIONS / Deterministic C++23 simulator  \u2022  Unreal presentation  \u2022  synthetic airport"
+    },
+    {
+      "start_seconds": 6.0,
+      "end_seconds": 16.0,
+      "text": "ARRIVAL AND GATE SEQUENCING / Aircraft states and taxi routes come from simulator snapshots"
+    },
+    {
+      "start_seconds": 29.0,
+      "end_seconds": 37.0,
+      "text": "BAGGAGE EQUIPMENT DISRUPTION / Assigned cart unavailable  \u2022  simulator reassigns AX101 to its backup"
+    },
+    {
+      "start_seconds": 37.0,
+      "end_seconds": 48.0,
+      "text": "TURNAROUND SERVICE / AX101 unload clears; the assigned baggage task proceeds"
+    },
+    {
+      "start_seconds": 49.0,
+      "end_seconds": 63.0,
+      "text": "BAGGAGE RECOVERY / Backup equipment completes AX101's assigned load task"
+    },
+    {
+      "start_seconds": 66.0,
+      "end_seconds": 77.0,
+      "text": "AX101  /  PUSHBACK AND DEPARTURE / Simulator-owned surface access and taxi-out"
+    },
+    {
+      "start_seconds": 77.0,
+      "end_seconds": 86.0,
+      "text": "AR401  /  SECOND DEPARTURE / AR502 continues into simulator taxi-out"
+    },
+    {
+      "start_seconds": 86.0,
+      "end_seconds": 90.0,
+      "text": "SYNTHETIC DEMONSTRATION / KAUO remains DATA_BLOCKED  \u2022  no production capability implied"
+    }
+  ],
+  "caption_source": "Event times aligned to the hashed packaged-runtime log; subtitles add no simulator behavior",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "status": "camera presentation partial improvement; Goal 53 remains incomplete",
+  "source_runtime_executable_sha256": "7738f399d6f546eb2720fbce367d53490ce9dfdce5be24d78142900404800215",
+  "source_scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "source_observed_capture_fps": 28.196071,
+  "source_runtime_tick_fps": 71.716671,
+  "source_capture_wall_seconds": 95.758024,
+  "source_timing_matches_output_cfr": false,
+  "source_to_output_playback_speed_ratio": 1.06398,
+  "source_video_frame_count": 2700,
+  "source_video_capture_manifest_sha256": "dec3ace5f0e9070e2be264db32b7cd257f0882eb8a6756c1d40f6fbf2f426bcb",
+  "actual_packaged_events": {
+    "backup_reassignment": "AX101 baggage task 3 reassigned from unavailable BaggageCart-1 to BaggageCart-Backup",
+    "completed_departures": [
+      "AX101",
+      "AR401"
+    ],
+    "third_aircraft": "AR502 starts taxi-out during the closing camera stage"
+  },
+  "runtime_performance": {
+    "telemetry_samples": 10,
+    "frames_over_500ms": 0,
+    "maximum_frame_delta_seconds": 0.4,
+    "average_runtime_tick_fps": 71.716671
+  },
+  "camera_change": "When simulator snapshot marks AX101 baggage service active, director uses Demo Baggage Follow to frame the assigned baggage vehicle with the assigned aircraft.",
+  "camera_visual_review": "Improved baggage-train scale and paired service visibility. Close shot clips an outer aircraft wing; airport scenery remains flat, sparse, and apron-dominated.",
+  "video_gate": "FAIL: source observed capture cadence 28.196 FPS, below the 30 FPS target; close-up composition and airport-wide presentation remain short of acceptance.",
+  "simulator_frames_synthesized": false,
+  "source_cadence_matches_encoded_cfr": false
+}

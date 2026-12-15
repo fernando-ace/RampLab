@@ -461,9 +461,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             }
             else if (bPrimaryBaggageServiceActive) {
                 // Keep the paired aircraft/service composition through the
-                // simulator's full active task. A time-only cut previously
-                // switched away while baggage handling was still in progress.
-                DesiredStage = 7; DesiredPreset = TEXT("Demo Service Follow");
+                // simulator's full active task, and dynamically follow the
+                // assigned vehicle alongside its aircraft. Both camera targets
+                // come from the authoritative snapshot; this remains a
+                // presentation-only choice.
+                DesiredStage = 7; DesiredPreset = TEXT("Demo Baggage Follow");
             }
             else if (Time >= 2480) { DesiredStage = 9; DesiredPreset = TEXT("Demo Taxi Follow"); }
             // Enter the paired service composition only when the simulator
@@ -2181,18 +2183,18 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                             PlaybackScaledFollowSpeed);
                         const float DesiredDistance = bVehicleApproachingStand ? 3600.0f
-                            : FMath::Clamp(4700.0f + PairDistance * 0.16f, 5200.0f, 7600.0f);
+                            : FMath::Clamp(5400.0f + PairDistance * 0.17f, 6000.0f, 8700.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
                             const float DesiredYaw = FMath::RadiansToDegrees(
-                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 115.0f;
+                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 65.0f;
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                         } else {
                             CameraYaw = 180.0f;
                         }
-                        CameraPitch = bVehicleApproachingStand ? -9.0f : -11.0f;
+                        CameraPitch = bVehicleApproachingStand ? -10.0f : -16.0f;
                     } else {
                         CameraFocus = FMath::VInterpTo(CameraFocus,
                             VehicleWorldPosition + FVector(0.0f, 0.0f, 240.0f), DeltaSeconds,
@@ -2541,7 +2543,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // pose for a short moving-equipment shot during the service chapter.
         CameraFocus = ToWorld({0.0, 430.0}, 180.0f);
         CameraDistance = 4200.0f; CameraYaw = 90.0f; CameraPitch = -8.0f;
-        CameraComponent->SetFieldOfView(50.0f);
+        CameraComponent->SetFieldOfView(60.0f);
     } else if (Preset == TEXT("Overview") || Preset == TEXT("KAUO Overview") || Preset == TEXT("KAUOOverview")) {
         CameraFocus = ToWorld({0.0, 10.0}); CameraDistance = 220000.0f; CameraYaw = -42.0f; CameraPitch = -68.0f;
     } else if (Preset == TEXT("Runway") || Preset == TEXT("KAUORunways")) {

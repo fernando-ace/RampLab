@@ -19,6 +19,44 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v178 wide paired baggage camera — 2026-12-11
+
+I reviewed three actual packaged-camera iterations after v174. The 90-second v175 take measured 27.78 captured FPS (below the 30 FPS capture target) and showed the whole aircraft but left its baggage train behind the wing; its [55-second frame](../evidence/goal53/internship-demo-readiness-20261211/v175-service-55s.png) preserves that comparison. The short v176 side-angle preview exposed the train but cropped the aircraft nose; the v177 wide-lens preview restored the aircraft but again hid most of the assigned train. These were not accepted as final footage.
+
+The current v178 packaged preview combines the side angle and 60-degree lens. It ran the unchanged `internship_showcase.yaml` at 60×, produced 900 native 1536×960 viewport frames over 30 seconds, and averaged 76.13 runtime tick FPS; four sampled runtime telemetry points reported zero frames over 500 ms and a maximum delta of 0.385 seconds. The [actual packaged frame](../evidence/goal53/internship-demo-readiness-20261211/v178-preview-last-frame.png) at simulation second 1,921 shows the full aircraft and the assigned baggage tractor with its trailer train in the same composition. The train remains comparatively small, and the airport still reads as a sparse apron: broad untextured green terrain, isolated tree groups, simple pavement and little operational context. The 28.82 observed capture FPS is for a short preview only and is not a performance or video acceptance result. Runtime executable SHA-256: `69eb284514f84b7c85843df1c3fa3154420d4d44ccef647c635d7c1104dbd0f4`; scenario SHA-256 is unchanged. The [preview assessment](../evidence/goal53/internship-demo-readiness-20261211/v178-camera-preview-assessment.json) binds the screenshot hash and limits.
+
+The best full-story timing artifact remains the [captioned v173 90-second packaged capture](../evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.mp4): 2,700 in-engine frames, 29.92 observed capture FPS, 75.79 average runtime tick FPS, and zero sampled frames over 500 ms. It demonstrates the simulator-backed backup reassignment, AX101 and AR401 departures, and AR502 taxi-out. It predates the v178 camera and does not clear the visual gate. The [v173 assessment](../evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.json) records the small 0.27% encoded-CFR timing compression. The canonical fixed-view suite remains v152, the latest live-launch proof remains v171, and there has not been a post-v178 full suite or operator-led rehearsal. Goal 53 is not ready for an employer presentation; KAUO remains `DATA_BLOCKED`, and spend remains $0.
+
+| Internship / original acceptance area | Current result |
+|---|---|
+| Aircraft and assigned baggage-train paired composition | IMPROVED in v178 preview; equipment scale is still small |
+| Full deterministic showcase video | v173 captures the whole story at 29.92 FPS, but uses the prior camera and fails the visual bar |
+| Airport-wide realism / three portfolio views | FAIL; flat terrain, sparse apron, and minimal environmental context |
+| Canonical 12-view performance suite after camera changes | NOT RERUN; v152 remains the latest complete suite |
+| Live-demo rehearsal | NOT VERIFIED; v171 verifies startup and first frame only |
+| Simulator authority, safety, KAUO, spend | PRESERVED; camera-only code changes, `DATA_BLOCKED`, $0 |
+| Full simulator regression after latest presentation changes | NOT RERUN; latest documented full Release CTest is 232/232 from 2026-11-29; simulator, scenario and safety sources remain untouched |
+| Goal 53 completion | FAIL / INCOMPLETE |
+
+The v178 package was built with `-skipcook` because only viewer C++ camera logic changed; it reused the project's cooked assets. As in earlier local packages, the build tree contained a pre-existing unstaged `DefaultEngine.ini` edit that is not part of Goal 53 commits.
+
+## Previous review — v174 snapshot-paired baggage camera experiment — 2026-12-11
+
+I changed only the Goal 53 presentation director: while an AX101 baggage service is active in the authoritative simulator snapshot, it now selects the existing `Demo Baggage Follow` camera, which follows the assigned baggage vehicle and pairs it with its assigned aircraft. The C++23 simulation, assignment/recovery, route and safety behavior are untouched. The v174 Win64 Development package built and cooked successfully. Its runtime executable SHA-256 is `7738f399d6f546eb2720fbce367d53490ce9dfdce5be24d78142900404800215`; the package was built from the current worktree, which also contained the unrelated pre-existing local `DefaultEngine.ini` edit. That user edit remains unstaged and is not part of the committed source change.
+
+The [captioned v174 package review](../evidence/goal53/internship-demo-readiness-20261211/v174-captioned-service-follow-review.mp4) contains 2,700 actual viewport frames over 90 encoded seconds at 1920×1200. The [contact sheet](../evidence/goal53/internship-demo-readiness-20261211/v174-captioned-service-follow-contact.jpg) and the full-resolution [55-second service frame](../evidence/goal53/internship-demo-readiness-20261211/v174-service-55s.png) show the improvement: the assigned tractor and all three trailers read much larger alongside the aircraft. The source package log proves AX101's cart outage and backup reassignment, then two completed departures and AR502 beginning taxi-out. Across ten runtime telemetry samples, average tick rate was 71.72 FPS, there were zero frames over 500 ms, and the largest sampled delta was 0.400 seconds. This is not the fixed 12-view performance-suite result.
+
+The pair shot now clips an outer aircraft wing, and the wide portions still show a flat green horizon and very sparse airport. The engine-frame manifest measured only **28.20 observed capture FPS** over 95.76 wall seconds; encoding those 2,700 frames at 30 CFR compresses the source timing by about 6.4%. Therefore v174's encoded 30 FPS does **not** pass the smooth-source-cadence gate. The camera experiment is a partial improvement, not an accepted final video or visual pass. The machine-readable [assessment](../evidence/goal53/internship-demo-readiness-20261211/v174-captioned-service-follow-review.json) records the source and package hashes, cadence change, limitations and zero-spend scope. The goal remains active and incomplete; KAUO remains `DATA_BLOCKED`.
+
+| Goal 53 requirement | v174 result |
+|---|---|
+| Snapshot-paired baggage vehicle visibility | IMPROVED; service close-up is clearer, but the aircraft wing is clipped |
+| Full showcase story | PASS as actual packaged behavior: outage/backup reassignment; AX101 and AR401 depart; AR502 enters taxi-out |
+| 30 FPS smooth source capture | FAIL; 28.20 observed FPS and 6.4% CFR speed-up |
+| Airport-wide realism / three portfolio views | FAIL; flat terrain and sparse apron remain |
+| Full reference/warmed performance suite after C++ viewer change | NOT RUN; latest complete suite remains v152 |
+| Goal 53 completion | FAIL / INCOMPLETE |
+
 ## Current review — v171 packaged live-demo startup path — 2026-12-11
 
 I added `tools/goal53/launch_goal53_live_demo.ps1` to make a local packaged walkthrough repeatable. It launches the v169 Win64 Development package against `internship_showcase.yaml` at 12x, with simulator-backed automatic camera cuts and the control panel enabled. It waits up to 180 seconds for a non-empty screenshot captured from the live game viewport rather than treating process/window creation as readiness. Each invocation writes an isolated runtime log and first-frame image under ignored `artifacts/goal53-live-demo/`; on timeout it terminates the launcher process tree. The [launcher](../tools/goal53/launch_goal53_live_demo.ps1) is parameterized for a newer package, playback rate, startup timeout, and windowed rehearsal.

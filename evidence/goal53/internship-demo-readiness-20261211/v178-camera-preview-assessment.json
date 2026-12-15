@@ -1,0 +1,23 @@
+{
+  "runtime": "Packaged Win64 Unreal Engine Development build",
+  "preview_only": true,
+  "capture_method": "In-engine FFrameGrabber viewport capture; not a desktop or offline render",
+  "runtime_executable_sha256": "69eb284514f84b7c85843df1c3fa3154420d4d44ccef647c635d7c1104dbd0f4",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "duration_seconds": 30,
+  "frame_count": 900,
+  "encoded_resolution": "1920x1200",
+  "native_viewport_resolution": "1536x960",
+  "target_fps": 30,
+  "observed_capture_fps": 28.822633,
+  "runtime_tick_fps": 76.128286,
+  "runtime_frames_over_500ms": 0,
+  "maximum_sampled_frame_delta_seconds": 0.385,
+  "screenshot": "evidence/goal53/internship-demo-readiness-20261211/v178-preview-last-frame.png",
+  "screenshot_sha256": "86a3638d9837cc24a8c06a6af07997c1e96e0698d18f7d2beef2fc76a218494e",
+  "screenshot_simulation_second": 1921,
+  "visual_review": "Full aircraft and assigned baggage tractor with trailer train fit in frame. The train remains small, the forward-looking angle is not a portfolio-quality service composition, and flat terrain, sparse apron, and minimal airport context remain obvious.",
+  "acceptance": "Not an acceptance capture: preview only; no fixed-view suite or final-video cadence result.",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
