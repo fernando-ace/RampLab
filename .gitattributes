@@ -10,3 +10,4 @@ evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-*.log -text
 evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-simulator-events.jsonl -text
 evidence/goal53/runtime/v237-presentation-suite-*.log -text
 evidence/goal53/runtime/v238-simulator-regression.log -text
+evidence/goal53/runtime/v241-turf-full-suite-*.log -text
