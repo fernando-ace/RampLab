@@ -1,0 +1,9 @@
+{
+  "capture_index": "evidence/goal53/runtime/v521-stand-cones-probe-index.json",
+  "base_source_commit": "02cdb6e597a81ce7f42814e44f3fde6bfe5ac7ab",
+  "modified_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "modified_source_sha256": "533c3d0e4c91d742f1b111dec3e41ec64778b1f7a7eb393a11d15f1e64473f26",
+  "game_binary_sha256": "e8b0257a6d427190bfe6a66b1457a9bb414f8cd9ca207445fc713b40c2124547",
+  "scope": "Code-only Development overlay, unchanged cooked content",
+  "review": "Cones appear at painted stand edges in packaged apron and service views. Airport-wide visual quality remains unproven."
+}

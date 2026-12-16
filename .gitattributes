@@ -114,3 +114,5 @@ artifacts/goal53-demo-readiness-20261217/v50[567]-field-*.runtime.log -text
 evidence/goal53/runtime/v509-film-audio-analysis.log -text
 
 evidence/goal53/runtime/v515-concrete-probe-*.log -text
+
+evidence/goal53/runtime/v521-stand-cones-probe-*.log -text

@@ -1,0 +1,127 @@
+{
+  "source_commit": "02cdb6e597a81ce7f42814e44f3fde6bfe5ac7ab",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-stand-cones-v520/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 67.3,
+    "reference_fps_max": 73.3,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "02cdb6e597a81ce7f42814e44f3fde6bfe5ac7ab",
+      "image": "evidence/goal53/after/v521-stand-cones-probe-apron-operation.png",
+      "image_sha256": "B78E97CBFBFA844DC1DD49B0619C6D14E16A7D15502F45F72D20177805F529B5",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v521-stand-cones-probe-apron-operation.log",
+      "runtime_log_sha256": "B6A6378A3DFC76A44BDE42279B288CC45D775E925DE6A8D987AC867DFE67E468",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "02cdb6e597a81ce7f42814e44f3fde6bfe5ac7ab",
+      "image": "evidence/goal53/after/v521-stand-cones-probe-active-aircraft-service.png",
+      "image_sha256": "2BFBFE6ED3455ADA0868A230107AD3FB658816CDC8710F9F2E595A3459C519DC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v521-stand-cones-probe-active-aircraft-service.log",
+      "runtime_log_sha256": "A5B52254E0587F7F7702B8B6A5CEC828F3BF400E4980E8546872D12ABDAA62B6",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        72.5,
+        75.2,
+        75.7,
+        75.9,
+        77.0,
+        77.7,
+        78.1,
+        78.4,
+        78.6,
+        78.8,
+        79.0,
+        79.1,
+        79.1,
+        79.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id_override": "3"
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "02cdb6e597a81ce7f42814e44f3fde6bfe5ac7ab",
+      "image": "evidence/goal53/after/v521-stand-cones-probe-gse-focused.png",
+      "image_sha256": "3131FFCC882854A7D1982704F82E08D83B12002CB395E46ECD87199A3EB582EA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v521-stand-cones-probe-gse-focused.log",
+      "runtime_log_sha256": "AEA0C2F76584E895A99684B4A3D96BC723A437D687D493F8DDF48CD5388B38C6",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

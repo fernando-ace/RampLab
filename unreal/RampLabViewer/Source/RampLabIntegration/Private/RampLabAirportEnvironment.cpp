@@ -265,6 +265,73 @@ FCesiumTokenResolution LoadCesiumToken()
     return {};
 }
 
+// Build the small stand-edge cones as batched geometry. These are visual-only
+// safety dressing and never participate in the simulator's clearance checks.
+struct FStandConeSection {
+    TArray<FVector> Vertices;
+    TArray<int32> Triangles;
+    TArray<FVector> Normals;
+    TArray<FVector2D> UVs;
+
+    void AddBand(const FVector& Origin, double Radius0, double Z0, double Radius1,
+        double Z1, bool bSquare) {
+        constexpr int32 Sides = 24;
+        const double DZ = Z1 - Z0;
+        const double DR = Radius1 - Radius0;
+        for (int32 Side = 0; Side <= Sides; ++Side) {
+            const double Angle = 2.0 * UE_PI * Side / Sides;
+            const double C = FMath::Cos(Angle), S = FMath::Sin(Angle);
+            const double X = bSquare ? FMath::Sign(C) * FMath::Sqrt(FMath::Abs(C)) : C;
+            const double Y = bSquare ? FMath::Sign(S) * FMath::Sqrt(FMath::Abs(S)) : S;
+            const FVector Normal = FVector(C * DZ, S * DZ, -DR).GetSafeNormal();
+            const int32 Index = Vertices.Num();
+            Vertices.Add(Origin + FVector(X * Radius0, Y * Radius0, Z0));
+            Vertices.Add(Origin + FVector(X * Radius1, Y * Radius1, Z1));
+            Normals.Add(Normal);
+            Normals.Add(Normal);
+            UVs.Add(FVector2D(static_cast<double>(Side) / Sides, 0.0));
+            UVs.Add(FVector2D(static_cast<double>(Side) / Sides, 1.0));
+            if (Side < Sides) {
+                Triangles.Append({Index, Index + 1, Index + 2, Index + 2, Index + 1, Index + 3});
+            }
+        }
+    }
+};
+
+UProceduralMeshComponent* CreateStandCones(AActor* Owner, USceneComponent* Parent,
+    const FName Name, const TArray<FVector>& Positions, UMaterialInterface* Rubber,
+    UMaterialInterface* Orange, UMaterialInterface* Reflective) {
+    FStandConeSection Base, Body, Bands;
+    for (const FVector& Position : Positions) {
+        Base.AddBand(Position, 24.0, 0.0, 25.0, 1.0, true);
+        Base.AddBand(Position, 25.0, 1.0, 25.0, 4.0, true);
+        Base.AddBand(Position, 25.0, 4.0, 23.0, 5.0, true);
+        Base.AddBand(Position, 23.0, 5.0, 13.0, 5.0, true);
+        Body.AddBand(Position, 15.0, 5.0, 14.0, 9.0, false);
+        Body.AddBand(Position, 14.0, 9.0, 11.6, 20.0, false);
+        Bands.AddBand(Position, 11.6, 20.0, 9.8, 29.0, false);
+        Body.AddBand(Position, 9.8, 29.0, 7.6, 41.0, false);
+        Bands.AddBand(Position, 7.6, 41.0, 6.0, 50.0, false);
+        Body.AddBand(Position, 6.0, 50.0, 3.6, 72.0, false);
+        Body.AddBand(Position, 3.6, 72.0, 3.6, 74.0, false);
+        Body.AddBand(Position, 3.6, 74.0, 2.4, 74.0, false);
+    }
+    auto* Mesh = NewObject<UProceduralMeshComponent>(Owner, Name);
+    Mesh->SetupAttachment(Parent);
+    Mesh->SetMobility(EComponentMobility::Static);
+    Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    const FStandConeSection* Sections[] = {&Base, &Body, &Bands};
+    UMaterialInterface* Materials[] = {Rubber, Orange, Reflective};
+    for (int32 Index = 0; Index < UE_ARRAY_COUNT(Sections); ++Index) {
+        const auto& Section = *Sections[Index];
+        Mesh->CreateMeshSection_LinearColor(Index, Section.Vertices, Section.Triangles,
+            Section.Normals, Section.UVs, {}, {}, false);
+        Mesh->SetMaterial(Index, Materials[Index]);
+    }
+    Mesh->RegisterComponent();
+    return Mesh;
+}
+
 } // namespace
 
 ARampLabAirportEnvironment::ARampLabAirportEnvironment()
@@ -1752,6 +1819,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 }
                 auto* StandSignBoard = CreateMaterial(FLinearColor(0.025f, 0.065f, 0.075f));
                 auto* StandSignFrame = CreateMaterial(FLinearColor(0.14f, 0.17f, 0.17f));
+                auto* ConeRubber = CreateMaterial(FLinearColor(0.025f, 0.028f, 0.030f));
+                auto* ConeOrange = CreateMaterial(FLinearColor(0.85f, 0.115f, 0.015f));
+                auto* ConeReflective = CreateMaterial(FLinearColor(0.72f, 0.76f, 0.72f));
                 UStaticMesh* StandBaggageCartVariants[] = {
                     RampLabBaggageTrailerMesh, RampLabBaggageTrailerVariant1Mesh,
                     RampLabBaggageTrailerVariant2Mesh, RampLabBaggageTrailerVariant3Mesh};
@@ -1840,6 +1910,17 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         {Center.x_m - 1.8, 245.0}, {Center.x_m + 1.8, 245.0},
                         0.25, TaxiMarking, 30.0);
 
+                    // Stand-edge dressing only. These cones have no collision or simulator identity.
+                    TArray<FVector> ConePositions;
+                    for (const double Side : {-1.0, 1.0}) {
+                        for (const double Along : {4.0, 15.0}) {
+                            ConePositions.Add(ToLocal({Center.x_m + Side * 26.1, MaxY - Along},
+                                OperationalLayerOffsetCm + 10.0));
+                        }
+                    }
+                    StaticGeometry.Add(CreateStandCones(this, SceneRoot,
+                        FName(*FString::Printf(TEXT("DemoStandSafetyCones_%s"), UTF8_TO_TCHAR(Stand.id.c_str()))),
+                        ConePositions, ConeRubber, ConeOrange, ConeReflective));
                     // Painted identifiers and short safety lines identify the
                     // stand from the apron without depicting its clearance
                     // polygon as an operational boundary.
