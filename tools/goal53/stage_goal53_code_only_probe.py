@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--base', required=True, type=Path)
     parser.add_argument('--executable', required=True, type=Path)
     parser.add_argument('--destination', required=True, type=Path)
+    parser.add_argument('--move-executable', action='store_true',
+                        help='Move the generated build executable into the probe to save disk space. The next build must relink.')
     args = parser.parse_args()
     base = args.base.resolve(strict=True)
     executable = args.executable.resolve(strict=True)
@@ -41,7 +43,10 @@ def main():
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         if relative == relative_exe:
-            shutil.copy2(executable, target)
+            if args.move_executable:
+                os.replace(executable, target)
+            else:
+                shutil.copy2(executable, target)
         elif source.suffix.lower() in {'.ucas', '.utoc', '.pak', '.dll', '.exe'}:
             os.link(source, target)
         else:

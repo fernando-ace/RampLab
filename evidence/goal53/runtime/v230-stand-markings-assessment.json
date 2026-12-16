@@ -1,0 +1,40 @@
+{
+  "version": "v230",
+  "source_base_commit": "c4df9b735c53d2c7f9e2612375b26d76784ff507",
+  "working_tree_build": true,
+  "runtime": "Win64 Development code-only probe using v224 cooked content",
+  "executable_sha256": "FE0E4BB19DD2CDBB90E08AC9730BEA32D6ECE7D846F13B336FD6431C6AF2359E",
+  "source_sha256": "3F21FC6CAD1B9DDF9F3B7A2CB1178E96EA49F5184D81BF4FBC7129179DC39BA9",
+  "views": [
+    {
+      "fps": [
+        69.9,
+        75.6
+      ],
+      "log_sha256": "0EF3FB65BB2BEEDB1AD1CD8C9A4FFF7015BF4864B332BD56952FE7D5B3D27DD3",
+      "log": "evidence/goal53/runtime/v230-stand-markings-ceo-establishing.log",
+      "image": "evidence/goal53/after/v230-stand-markings-ceo-establishing.png",
+      "frames_over_500ms": [
+        0,
+        0
+      ],
+      "image_sha256": "BB2872C86A0DFDEB9E35C762F8501A1E7EBADDE6E39E8FB86F988DCF2D4A3AC9"
+    },
+    {
+      "fps": [
+        81.8,
+        82.4
+      ],
+      "log_sha256": "C1ABA3E42203F57DAC828F98B56DD17823F6A65C0D03FE16DD00F0DFB9AEFB93",
+      "log": "evidence/goal53/runtime/v230-stand-markings-gate-a1.log",
+      "image": "evidence/goal53/after/v230-stand-markings-gate-a1.png",
+      "frames_over_500ms": [
+        0,
+        0
+      ],
+      "image_sha256": "B5CF734587373D5E5CD23A577A2F3E8697D56027D26EB2981542AF0560F4D322"
+    }
+  ],
+  "build": "Editor Development succeeded. Game Development succeeded with -NoDebugInfo -NoLinkerDebugInfo.",
+  "assessment": "Ground stand identifier and flat safety lines are visible. Airport-wide visual gate remains failed."
+}

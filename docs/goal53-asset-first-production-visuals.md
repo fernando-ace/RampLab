@@ -41,6 +41,12 @@ Both Editor and Win64 Development targets built successfully. This code-only pro
 
 The v226 terrain experiment produced a darker field without resolving its flat appearance. Its change was rejected. The simulator and safety sources remain unchanged, and KAUO remains `DATA_BLOCKED`.
 
+## Packaged review v230
+
+The viewer now adds a painted stand identifier and short safety lines beside each stand. These markings are visual only and do not change simulator clearances or routes. The [Gate A1 frame](../evidence/goal53/after/v230-stand-markings-gate-a1.png) shows the identifier and lines in the packaged runtime. The [establishing frame](../evidence/goal53/after/v230-stand-markings-ceo-establishing.png) still shows a broad, flat apron. The [assessment](../evidence/goal53/runtime/v230-stand-markings-assessment.json) records short probe results and hashes.
+
+The first marking probe showed raised lines. Their thickness and height were corrected before v230. Editor and Game targets succeeded, with `-NoDebugInfo -NoLinkerDebugInfo` on the Game build to fit the available disk space. The probe reused v224 cooked content. The visual gate remains failed pending broader review and a fresh cook.
+
 ## Current review — v224 terminal concourse — 2026-12-16
 
 The synthetic terminal now uses an original 210 × 46 m concourse, with a raised central atrium, two wings, glazing, structural mullions, roof seams, service doors, a canopy and rooftop plant. The mesh fits the existing terminal support pad at its authored scale and has three LODs. Its static placement adds no simulator entities, routes, collision or operational authority. The [generator](../tools/goal53/generate_original_terminal_concourse.py), [importer](../tools/goal53/import_original_terminal_concourse.py) and [provenance](../tools/goal53/assets/original-terminal-concourse/provenance.json) document the project-owned source.

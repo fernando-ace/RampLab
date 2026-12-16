@@ -600,6 +600,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
+    auto* StandSafetyPaint = CreateMaterial(FLinearColor(0.46f, 0.065f, 0.035f));
+    auto* StandNumberBacking = CreateMaterial(FLinearColor(0.055f, 0.060f, 0.055f));
     auto* Building = CreateMaterial(FLinearColor(0.32f, 0.35f, 0.36f));
     auto* BuildingRoof = CreateMaterial(FLinearColor(0.19f, 0.22f, 0.23f));
     auto* HangarFacade = HangarFacadeMaterial != nullptr
@@ -1457,6 +1459,34 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
+
+                    // Painted identifiers and short safety lines identify the
+                    // stand from the apron without depicting its clearance
+                    // polygon as an operational boundary.
+                    const double NumberX = Center.x_m + 6.0;
+                    const double NumberY = 225.0;
+                    AddLocalSegment(TEXT("DemoStandNumberPanel"), {NumberX, NumberY - 2.4},
+                        {NumberX, NumberY + 2.4}, 4.2, StandNumberBacking, 11.0, 0.01);
+                    auto* GroundNumber = NewObject<UTextRenderComponent>(this, *FString::Printf(
+                        TEXT("DemoGroundStand_%s"), UTF8_TO_TCHAR(Stand.id.c_str())));
+                    GroundNumber->SetupAttachment(SceneRoot);
+                    GroundNumber->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
+                    GroundNumber->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
+                    GroundNumber->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+                    GroundNumber->SetWorldSize(180.0f);
+                    GroundNumber->SetTextRenderColor(FColor(235, 187, 47));
+                    GroundNumber->SetWorldLocation(ToLocal({NumberX, NumberY}, OperationalLayerOffsetCm + 13.0));
+                    GroundNumber->SetWorldRotation(FRotator(90.0f, 90.0f, 0.0f));
+                    GroundNumber->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    GroundNumber->RegisterComponent();
+                    AirportMarkings.Add(GroundNumber);
+                    for (const double Side : {-1.0, 1.0}) {
+                        const double SideX = Center.x_m + Side * 25.5;
+                        AddLocalSegment(TEXT("DemoStandSafetySide"), {SideX, MaxY - 17.0},
+                            {SideX, MaxY - 3.0}, 0.20, StandSafetyPaint, 11.0, 0.01);
+                        AddLocalSegment(TEXT("DemoStandSafetyReturn"), {SideX, MaxY - 3.0},
+                            {SideX - Side * 3.0, MaxY - 3.0}, 0.20, StandSafetyPaint, 11.0, 0.01);
+                    }
 
                     // Static baggage-cart staging props sit outside the exact
                     // simulator stand polygon on the apron's terminal side.
