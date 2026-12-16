@@ -48,6 +48,23 @@ PEARL_CHAPTERS = (
     (68, 70, 'Three flight objectives completed'),
 )
 
+# Each shot names its actual packaged capture and source interval.
+GROUNDED_SHOTS = (('main', 0, 26), ('baggage', 32, 41),
+                  ('main', 42, 69), ('main', 74, 80), ('main', 8, 13))
+GROUNDED_CHAPTERS = (
+    (0, 3, 'Synthetic airport operations'),
+    (3, 12, 'Aircraft taxi | simulator routes'),
+    (12, 20, 'Turnarounds | shared service resources'),
+    (20, 26, 'Baggage cart unavailable | backup assigned'),
+    (26, 35, 'Baggage recovery | assigned train'),
+    (35, 45, 'Service completion | C++23 state'),
+    (45, 56, 'Departures | simulator-controlled taxi'),
+    (56, 62, 'Surface operations | departures'),
+    (62, 67, 'Final departure | simulator route'),
+    (67, 68, 'Three flight objectives completed'),
+    (68, 73, 'RampLab | deterministic airside simulation'),
+)
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -61,13 +78,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--timeline', choices=('current', 'v247', 'v263'), default='current')
+    parser.add_argument('--timeline', choices=('current', 'v247', 'v263', 'v271'), default='current')
+    parser.add_argument('--baggage-input', type=Path)
     args = parser.parse_args()
-    chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS}[args.timeline]
+    chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
+                'v271': GROUNDED_CHAPTERS}[args.timeline]
     cuts = PEARL_CUTS if args.timeline == 'v263' else CUTS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
         parser.error('Input must exist and output and metadata must be new')
+    if args.timeline == 'v271':
+        if not args.baggage_input or not args.baggage_input.is_file():
+            parser.error('v271 requires an existing --baggage-input capture')
+        shots = GROUNDED_SHOTS
+        sources = {'main': source, 'baggage': args.baggage_input.resolve()}
+    else:
+        shots = tuple(('main', start, end) for start, end in cuts)
+        sources = {'main': source}
     font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
     if not font.is_file():
         parser.error('Segoe UI Bold is required')
@@ -75,10 +102,10 @@ def main():
     command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'warning',
                '-filter_complex_threads', '2']
     filters = []
-    for index, (start, end) in enumerate(cuts):
-        command += ['-threads', '3', '-ss', str(start), '-t', str(end - start), '-i', str(source)]
+    for index, (name, start, end) in enumerate(shots):
+        command += ['-threads', '3', '-ss', str(start), '-t', str(end - start), '-i', str(sources[name])]
         filters.append(f'[{index}:v]setpts=PTS-STARTPTS,setsar=1[v{index}]')
-    inputs = ''.join(f'[v{i}]' for i in range(len(cuts)))
+    inputs = ''.join(f'[v{i}]' for i in range(len(shots)))
     overlay = [f"drawbox=x=40:y=38:w=770:h=102:color=0x111d27@0.80:t=fill",
                'drawbox=x=40:y=38:w=5:h=102:color=0xeab34d:t=fill',
                f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
@@ -86,20 +113,23 @@ def main():
     for start, end, title in chapters:
         overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':x=64:y=82:"
                        f"fontsize=30:fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
-    filters.append(f'{inputs}concat=n={len(cuts)}:v=1:a=0[cut]')
+    filters.append(f'{inputs}concat=n={len(shots)}:v=1:a=0[cut]')
     filters.append('[cut]' + ','.join(overlay) + '[out]')
     output.parent.mkdir(parents=True, exist_ok=True)
+    timing = ['-r', '30', '-fps_mode', 'cfr'] if args.timeline == 'v271' else ['-fps_mode', 'vfr']
     command += ['-filter_complex', ';'.join(filters), '-map', '[out]', '-an',
-                '-fps_mode', 'vfr', '-c:v', 'libx264', '-threads', '8', '-preset', 'fast', '-crf', '20',
+                *timing, '-c:v', 'libx264', '-threads', '8', '-preset', 'fast', '-crf', '20',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(output)]
     subprocess.run(command, check=True)
     metadata = {'status': 'Review draft from packaged runtime',
                 'source_video': source.relative_to(ROOT).as_posix() if source.is_relative_to(ROOT) else str(source),
                 'output_video': output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
                 'source_sha256': sha256(source),
-                'output_sha256': sha256(output), 'cuts_source_seconds': cuts,
-                'chapters_output_seconds': chapters, 'duration_seconds': sum(b-a for a,b in cuts),
-                'processing': 'Source cuts and text overlays; no generated scene frames',
+                'output_sha256': sha256(output), 'cuts_source_seconds': shots,
+                'source_captures': {name: {'path': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+                                           'sha256': sha256(path)} for name, path in sources.items()},
+                'chapters_output_seconds': chapters, 'duration_seconds': sum(b-a for _,a,b in shots),
+                'processing': 'Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.',
                 'visual_acceptance': 'Requires direct review', 'spend_usd': 0}
     output.with_suffix('.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
 

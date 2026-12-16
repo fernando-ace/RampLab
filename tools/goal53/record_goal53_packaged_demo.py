@@ -248,6 +248,7 @@ def main() -> None:
         "-t", f"{args.duration:g}",
         "-vf", "hwdownload,format=bgra,format=yuv420p", "-an",
         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
+        "-r", str(args.fps), "-fps_mode", "cfr",
         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output),
     ]
     capture_start = time.monotonic()
@@ -289,6 +290,7 @@ def main() -> None:
         "scenario": portable_path(scenario),
         "camera": args.camera,
         "rhi_override": args.rhi,
+        "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
         "camera_sequence": (
             {
                 "turnaround_disrupted": "overview > Gate A1 > simulator vehicle follow > cinematic aircraft",
