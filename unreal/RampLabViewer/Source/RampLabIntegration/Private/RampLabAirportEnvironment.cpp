@@ -19,6 +19,7 @@
 #include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
+#include "TextureResource.h"
 #include "Engine/World.h"
 #include "GeomTools.h"
 #include "HAL/FileManager.h"
@@ -42,6 +43,101 @@
 namespace {
 
 struct FCesiumTokenResolution { FString Token; FString Source; };
+
+// Periodic, warped value noise supplies broad moisture and growth variation
+// without the perfectly parallel mowing bands of the earlier field texture.
+uint32 FieldHash(int32 X, int32 Y, uint32 Seed)
+{
+    uint32 H = static_cast<uint32>(X) * 0x9e3779b9u
+        ^ static_cast<uint32>(Y) * 0x85ebca6bu ^ Seed;
+    H ^= H >> 16;
+    H *= 0x7feb352du;
+    H ^= H >> 15;
+    H *= 0x846ca68bu;
+    return H ^ (H >> 16);
+}
+
+double FieldNoise(double X, double Y, int32 Period, uint32 Seed)
+{
+    const int32 IX = FMath::FloorToInt(X);
+    const int32 IY = FMath::FloorToInt(Y);
+    const auto Wrap = [Period](int32 V) { return ((V % Period) + Period) % Period; };
+    const auto Sample = [Seed, &Wrap](int32 A, int32 B) {
+        return static_cast<double>(FieldHash(Wrap(A), Wrap(B), Seed)) / 2147483647.5 - 1.0;
+    };
+    const auto Smooth = [](double T) { return T * T * (3.0 - 2.0 * T); };
+    const double U = Smooth(X - IX), V = Smooth(Y - IY);
+    return FMath::Lerp(FMath::Lerp(Sample(IX, IY), Sample(IX + 1, IY), U),
+        FMath::Lerp(Sample(IX, IY + 1), Sample(IX + 1, IY + 1), U), V);
+}
+
+// A separate linear, world-projected map keeps broad concrete pours and
+// weathering visible at airport scale without repeating the fine slab pattern.
+UTexture2D* CreateDemoApronVariation()
+{
+    constexpr int32 Size = 512;
+    auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+    if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
+    Texture->SRGB = false;
+    Texture->NeverStream = true;
+    Texture->AddressX = TA_Wrap;
+    Texture->AddressY = TA_Wrap;
+    Texture->Filter = TF_Bilinear;
+    auto& Bulk = Texture->GetPlatformData()->Mips[0].BulkData;
+    auto* Pixels = static_cast<FColor*>(Bulk.Lock(LOCK_READ_WRITE));
+    for (int32 Y = 0; Y < Size; ++Y) {
+        for (int32 X = 0; X < Size; ++X) {
+            const double U = static_cast<double>(X) / Size;
+            const double V = static_cast<double>(Y) / Size;
+            const double A = U + 0.07 * FieldNoise(U * 4.0, V * 4.0, 4, 53101u);
+            const double B = V + 0.07 * FieldNoise(U * 4.0, V * 4.0, 4, 53102u);
+            const double Variation = 0.60 * FieldNoise(A * 6.0, B * 6.0, 6, 53103u)
+                + 0.28 * FieldNoise(A * 17.0, B * 17.0, 17, 53104u)
+                + 0.12 * FieldNoise(A * 41.0, B * 41.0, 41, 53105u);
+            const uint8 Value = static_cast<uint8>(FMath::Clamp(
+                FMath::RoundToInt(127.5 + 43.0 * Variation), 0, 255));
+            Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
+        }
+    }
+    Bulk.Unlock();
+    Texture->UpdateResource();
+    return Texture;
+}
+
+UTexture2D* CreateDemoFieldColor()
+{
+    constexpr int32 Size = 512;
+    auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+    if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
+    Texture->SRGB = true;
+    Texture->NeverStream = true;
+    Texture->AddressX = TA_Wrap;
+    Texture->AddressY = TA_Wrap;
+    Texture->Filter = TF_Bilinear;
+    auto& Bulk = Texture->GetPlatformData()->Mips[0].BulkData;
+    auto* Pixels = static_cast<FColor*>(Bulk.Lock(LOCK_READ_WRITE));
+    for (int32 Y = 0; Y < Size; ++Y) {
+        for (int32 X = 0; X < Size; ++X) {
+            const double U = static_cast<double>(X) / Size;
+            const double V = static_cast<double>(Y) / Size;
+            const double WarpX = FieldNoise(U * 4.0, V * 4.0, 4, 53001u) * 0.10;
+            const double WarpY = FieldNoise(U * 4.0, V * 4.0, 4, 53002u) * 0.10;
+            const double A = U + WarpX, B = V + WarpY;
+            const double Moisture = FieldNoise(A * 5.0, B * 5.0, 5, 53003u) * 0.65
+                + FieldNoise(A * 13.0, B * 13.0, 13, 53004u) * 0.35;
+            const double Growth = FieldNoise(A * 31.0, B * 31.0, 31, 53005u) * 0.70
+                + FieldNoise(A * 67.0, B * 67.0, 67, 53006u) * 0.30;
+            const auto Byte = [](double C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
+            Pixels[Y * Size + X] = FColor(
+                Byte(88.0 + 17.0 * Moisture + 7.0 * Growth),
+                Byte(103.0 + 13.0 * Moisture + 6.0 * Growth),
+                Byte(58.0 + 9.0 * Moisture + 4.0 * Growth));
+        }
+    }
+    Bulk.Unlock();
+    Texture->UpdateResource();
+    return Texture;
+}
 
 double DemoAirportTerrainBaseHeightMeters(double X, double Y)
 {
@@ -670,6 +766,28 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             if (const auto* Snapshot = Subsystem->GetSnapshot(); Snapshot != nullptr
                 && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
                 const auto& Design = *Snapshot->airport_design;
+                if (Apron != nullptr && ApronConcreteMaterial != nullptr) {
+                    DemoApronVariation = CreateDemoApronVariation();
+                    if (DemoApronVariation != nullptr) {
+                        Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronVariation);
+                        Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
+                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.20f);
+                    }
+                }
+                if (DemoTerrainMaterial != nullptr) {
+                    DemoFieldColor = CreateDemoFieldColor();
+                    if (DemoFieldColor != nullptr) {
+                        for (auto* BandMaterial : TerrainBandMaterials)
+                            if (BandMaterial != nullptr)
+                            {
+                                BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), DemoFieldColor);
+                                BandMaterial->SetScalarParameterValue(TEXT("MowContrast"), 0.0f);
+                            }
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("Synthetic field color: seeded periodic moisture and growth variation; visual only"));
+                    }
+                }
                 const auto ToLocal = [](airside::Point2d Point, double Z = 0.0) {
                     return FVector(Point.x_m * 100.0, -Point.y_m * 100.0, Z);
                 };

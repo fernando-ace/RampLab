@@ -116,6 +116,8 @@ private:
     UPROPERTY() TObjectPtr<UTexture2D> ApronWearTexture;
     UPROPERTY() TObjectPtr<UMaterialInterface> ServiceWearMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> AirfieldTurfTexture;
+    UPROPERTY(Transient) TObjectPtr<UTexture2D> DemoFieldColor;
+    UPROPERTY(Transient) TObjectPtr<UTexture2D> DemoApronVariation;
     UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
     UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;
     UPROPERTY() TObjectPtr<UTexture2D> SparseGrassDiffuseTexture;
