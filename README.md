@@ -93,7 +93,7 @@ The launcher waits until the packaged viewport produces a first frame and leaves
 - **Visual presentation: FAIL.** Packaged wide views still show flat green terrain, sparse airport dressing, and broad empty pavement. The current control-panel composition and airport density also need further work.
 - **Operational story: demonstrated in packaged Development footage.** The disruption and recovery are backed by simulator events; the v188 Shipping check was only a short startup test and did not exercise the full story.
 - **Performance: historical sampled PASS, rerun required.** v152 met the 45 FPS and 500 ms sample limits; later visual changes require the unchanged fixed-view and warmed-Overview suite.
-- **Live walkthrough: startup verified; full presenter rehearsal incomplete.** v188 opened fullscreen with the synthetic identity visible and no observed Windows Security prompt. Interactive camera switching was not verified in that run.
+- **Live walkthrough: startup verified; full presenter rehearsal incomplete.** v211 Shipping launched and advanced the packaged scenario, but Windows Security displayed a firewall prompt even with `-NoNetworking`; it was left untouched. See the [v211 assessment](evidence/goal53/internship-demo-readiness-20261216/v211-shipping-firewall-recheck/assessment.json). Interactive camera switching remains unverified.
 - **KAUO: `DATA_BLOCKED`.** No authoritative geometry or production capability is claimed.
 - **Spend: $0.** No purchases, paid services, or account-term acceptance are part of this work.
 

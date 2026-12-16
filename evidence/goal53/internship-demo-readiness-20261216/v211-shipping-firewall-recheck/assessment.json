@@ -1,0 +1,19 @@
+{
+  "iteration": "v211 Shipping live-demo firewall recheck",
+  "date": "2026-12-15",
+  "package": "artifacts/goal53-demo-readiness-20261216/shipping-live-demo/Windows/RampLabViewer.exe",
+  "package_sha256": "1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfeF49024cb67505dd525a7846c821d4036a27752a1243c",
+  "launch": "tools/goal53/launch_goal53_live_demo.ps1 -Executable <package> -PlaybackSpeed 12 -Windowed -NoNetworking (temporary local launcher option used for this check; not retained)",
+  "startup": "PASS; packaged viewport first-frame capture completed at 1920x1200 and scenario advanced to simulation time 00:05:30",
+  "first_frame": "artifacts/goal53-live-demo/20261215-220758-460.first-frame.png",
+  "first_frame_sha256": "3ff50f4b6d4bb0d28ad36cc1b77dd3af12276af6a328413375511466d4038d76",
+  "direct_window_observation": "Windows Security displayed its public/private network access prompt over the running viewer. The prompt was not accepted, dismissed, or otherwise interacted with. The process was stopped after observation.",
+  "networking_experiment": "Unreal -NoNetworking did not prevent the Windows Security prompt. A process-scoped Get-NetTCPConnection query returned no rows during the check.",
+  "visual_review": "The visible scene still has flat turf, broad empty apron pavement, and sparse dressing; no visual gate passes from this startup check.",
+  "camera_controls": "NOT VERIFIED; Windows Security prompt obstructed unobstructed presenter interaction",
+  "goal53_status": "INCOMPLETE",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
