@@ -20,6 +20,23 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v212 scored packaged-runtime cut — 2026-12-15
+
+I added an original, locally synthesized ambient score to the 81-second v210 review cut. The [v212 video](../artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) remains sourced entirely from the actual packaged-runtime v206 capture through v210's text-only trim/caption pass. The stream-copy mux made no video edits: decoding both cuts produced exactly 2,426 matching video-frame hashes, at 1920×1200 and 29.95 fps. The AAC stereo 48 kHz soundtrack decodes successfully; its EBU R128 normalization targets −22 LUFS, with a measured −23.6 dBFS mean and −9.3 dBFS peak by FFmpeg `volumedetect`. The [generation/mux script](../tools/goal53/add_goal53_original_score.py) and [hash-bound assessment](../artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.json) make the audio step reproducible without external samples, APIs, services, or spend.
+
+The v210 [contact sheet](../evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-contact.jpg) remains valid for v212 because decoded video frames are identical. It also shows the unresolved visual weakness: broad, empty apron; flat turf; sparse low-detail airport dressing; and distant GSE in the wide establishing cuts. The score's audio profile has been measured, but an editorial listening review has not been completed. This is a presentation improvement to an engineering review cut only; neither Goal 53's visual bar nor final-video acceptance passes. The earlier [v210 assessment](../evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-assessment.json) still records the direct visual finding.
+
+| Goal 53 area | v212 result |
+|---|---|
+| Packaged-runtime visual provenance | PASS for source lineage; all 2,426 decoded video frame hashes match v210 |
+| 60–90-second duration and output format | PASS; 81.00 s, 1920×1200, 29.95 fps, AAC stereo 48 kHz |
+| Score source, zero spend, and audio decode | PASS; original local procedural score; no external samples/services; AAC decode succeeded |
+| Subjective audio/editorial quality | NOT VERIFIED; listening review remains open |
+| Airport-wide visual and three portfolio views | FAIL; v210 direct-review findings remain unchanged |
+| Employer-ready final video / Goal 53 completion | NO; review draft only |
+
+KAUO remains `DATA_BLOCKED`; spend remains $0.
+
 ## Current review — v211 Shipping recheck with networking disabled — 2026-12-15
 
 I launched the existing Win64 Shipping executable at 12× in windowed mode with Unreal's `-NoNetworking` argument. The packaged scenario advanced to simulation time 00:05:30 and the launcher captured a 1920×1200 first frame. Direct inspection of the actual running window still showed the Windows Security firewall-access dialog above the viewer. I did not interact with the dialog or change firewall settings, and stopped the viewer process. A process-scoped TCP connection query returned no rows during the check; disabling networking did not clear the prompt. This result is consistent with an environment-specific prompt and means a safe interactive presenter rehearsal remains unverified.
