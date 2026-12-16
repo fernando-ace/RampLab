@@ -1,0 +1,39 @@
+{
+  "source_commit": "b4aff6bf100ed9282395d6deba26c3796a2824cf",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "CEO Establishing",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-clouds-v293/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 80.0,
+  "playback_speed": 10.0,
+  "screenshot_delay_seconds": 8.0,
+  "capture": {
+    "id": "v294-clouds-ceo-establishing",
+    "camera": "CEO Establishing",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "b4aff6bf100ed9282395d6deba26c3796a2824cf",
+    "image": "evidence/goal53/after/v294-clouds-ceo-establishing-v294-clouds-ceo-establishing.png",
+    "image_sha256": "899AF66D36CADC92A25D07093776DFAAC6B09EB19B367692AC8A37810D54E89D",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v294-clouds-ceo-establishing-v294-clouds-ceo-establishing.log",
+    "runtime_log_sha256": "7ABF8DF561E24E5F1FD111CD6784ABE3761968EBA5F43CB178B42175EABC4476",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      56.5
+    ],
+    "frames_over_500ms_samples": [
+      0
+    ]
+  }
+}
