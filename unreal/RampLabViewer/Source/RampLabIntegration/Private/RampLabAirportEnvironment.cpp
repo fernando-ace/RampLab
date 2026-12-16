@@ -1415,10 +1415,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 auto GroundedAssetZ = [](UStaticMesh* Mesh) {
                     return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
                 };
+                // Simulator stand footprints define clearances and aircraft
+                // placement, not painted perimeter markings. Render the
+                // operational lead-in below without tracing the entire safety
+                // polygon as a conspicuous white rectangle.
                 for (const auto& Stand : Design.stands) {
-                    for (std::size_t Index = 0; Index < Stand.footprint.size(); ++Index)
-                        AddLocalSegment(FString(TEXT("DemoStandOutline_")) + UTF8_TO_TCHAR(Stand.id.c_str()), Stand.footprint[Index],
-                            Stand.footprint[(Index + 1) % Stand.footprint.size()], 0.45, Marking, 28.0);
                     if (Stand.footprint.empty()) continue;
                     airside::Point2d Center{};
                     double MaxY = Stand.footprint.front().y_m;
