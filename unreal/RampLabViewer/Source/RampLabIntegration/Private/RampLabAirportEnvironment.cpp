@@ -640,7 +640,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 const double OperationalLayerOffsetCm = FRampLabAirportPlacement::Load().OperationalLayerHeightCm;
                 TMap<UMaterialInstanceDynamic*, UInstancedStaticMeshComponent*> AirportSegmentBatches;
                 int32 AirportSegmentInstanceCount = 0;
-                auto AddLocalSegment = [this, &ToLocal, OperationalLayerOffsetCm, &AirportSegmentBatches,
+                auto AddLocalSegment = [this, &ToLocal, OperationalLayerOffsetCm, Marking, TaxiMarking,
+                    StandSafetyPaint, &AirportSegmentBatches,
                     &AirportSegmentInstanceCount](const FString& Name, airside::Point2d A, airside::Point2d B,
                     double WidthMeters, UMaterialInstanceDynamic* Material, double HeightCm = 24.0,
                     double ThicknessScale = 0.12) {
@@ -666,7 +667,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Batch = &AirportSegmentBatches.Add(Material, NewBatch);
                     }
                     const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X));
-                    const FVector Center = (Start + End) * 0.5f + FVector(0.0, 0.0, OperationalLayerOffsetCm);
+                    FVector Center = (Start + End) * 0.5f + FVector(0.0, 0.0, OperationalLayerOffsetCm);
+                    if (Material == Marking || Material == TaxiMarking || Material == StandSafetyPaint) {
+                        // Paint is a thin surface layer above the 8 cm operational
+                        // pavement, 16 cm support pads, and road strips. Raised cubes read as
+                        // rails in low-angle aircraft views.
+                        Center.Z = OperationalLayerOffsetCm + 18.5;
+                        ThicknessScale = 0.002;
+                    }
                     (*Batch)->AddInstance(FTransform(FRotator(0.0f, Yaw, 0.0f), Center,
                         FVector(Delta.Size2D() / 100.0, WidthMeters, ThicknessScale)));
                     ++AirportSegmentInstanceCount;
@@ -2144,6 +2152,18 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double GroundOffsetCm = -OriginalAirsideOpsAnnexMesh->GetBoundingBox().Min.Z;
                     AddStaticAsset(TEXT("DemoVisualOnlyAirsideOpsAnnex"), OriginalAirsideOpsAnnexMesh,
                         ToLocal({380.0, 492.0}, GroundOffsetCm), FVector::OneVector);
+                    // A second workshop sits between the A1 and A2 service
+                    // corridors, giving the apron a nearby industrial frontage.
+                    // Its pad and access strip are visual-only scenery and do
+                    // not add routes, tasks, collision or simulator entities.
+                    const std::vector<airside::Point2d> WorkshopPad{
+                        {-350.0, 350.0}, {-250.0, 350.0}, {-250.0, 405.0}, {-350.0, 405.0}};
+                    const std::vector<airside::Point2d> WorkshopAccess{
+                        {-304.0, 405.0}, {-296.0, 405.0}, {-296.0, 426.5}, {-304.0, 426.5}};
+                    AddFootprint(TEXT("DemoVisualOnlyWorkshopPad"), WorkshopPad, Apron, 8.0);
+                    AddFootprint(TEXT("DemoVisualOnlyWorkshopAccess"), WorkshopAccess, ServiceRoadSurface, 8.0);
+                    AddStaticAsset(TEXT("DemoVisualOnlyApronWorkshop"), OriginalAirsideOpsAnnexMesh,
+                        ToLocal({-307.0, 377.0}, GroundOffsetCm + 10.0), FVector::OneVector);
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false"));
                 }
