@@ -928,8 +928,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     constexpr int32 GridSide = 201;
                     constexpr double StepMeters = 100.0;
                     auto Height = [](double X, double Y) {
-                        return DemoAirportTerrainBaseHeightMeters(X, Y)
-                            + DemoAirportLandscapeRiseMeters(X, Y) - 3.0;
+                        return DemoAirportTerrainHeightMeters(X, Y);
                     };
                     for (int32 Row = 0; Row < GridSide; ++Row) {
                         for (int32 Column = 0; Column < GridSide; ++Column) {
@@ -949,12 +948,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         for (int32 Column = 0; Column < GridSide - 1; ++Column) {
                             const int32 A = Row * GridSide + Column;
                             const int32 B = A + 1, C = A + GridSide, D = C + 1;
-                            Triangles.Append({A, C, B, B, C, D});
+                            Triangles.Append({A, C, B, B, C, D, B, C, A, D, C, B});
                         }
                     }
                     Landscape->CreateMeshSection(0, Vertices, Triangles, Normals, Uvs, Colors, Tangents, false);
-                    Landscape->SetMaterial(0, Turf);
-                    Landscape->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 7.0));
+                    // The static terrain lies 7 cm below grade. Keep this
+                    // continuous visual relief just above it so the field
+                    // material remains visible across the flat airfield too.
+                    UMaterialInterface* LandscapeMaterial = Turf;
+                    if (DemoTerrainMaterial != nullptr && DemoFieldColor != nullptr) {
+                        auto* Field = UMaterialInstanceDynamic::Create(DemoTerrainMaterial, this);
+                        Field->SetVectorParameterValue(TEXT("FieldColorLow"), TerrainFlatColors[0] * 0.42f);
+                        Field->SetVectorParameterValue(TEXT("FieldColorHigh"), TerrainFlatColors[0] * 1.30f);
+                        Field->SetTextureParameterValue(TEXT("FieldTexture"), DemoFieldColor);
+                        Field->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor::White);
+                        Field->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.25f);
+                        Field->SetScalarParameterValue(TEXT("MowContrast"), 0.04f);
+                        LandscapeMaterial = Field;
+                    }
+                    Landscape->SetMaterial(0, LandscapeMaterial);
+                    Landscape->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 1.0));
                     Landscape->RegisterComponent();
                     StaticGeometry.Add(Landscape);
                     UE_LOG(LogRampLab, Display,
