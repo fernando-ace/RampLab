@@ -1,0 +1,10 @@
+{
+  "status": "Packaged subsystem control check passed",
+  "package": "artifacts/goal53-mowing-subtle-v287/Windows/RampLabViewer.exe",
+  "binary_sha256": "A5332B8FC0F2D005A4FD44C330E33DBABB18004789F1DEEB8D0B875FB59F701D",
+  "runtime_log": "evidence/goal53/runtime/v290-packaged-control-check.runtime.log",
+  "runtime_log_sha256": "0B22A8439F35D4A79502123159FD736BCE6AB1D57329B24B3CBFB4CBADC48B81",
+  "observed_result": "[2026.12.16-11.26.48:511][ 48]LogRampLab: Display: RampLab control check: PASSED (Play/Pause, Reset, scenario selection, entity inspection, camera preset, comparison, operator speeds 1x/5x/10x/20x only)",
+  "ui_clicks_tested": false,
+  "exit_code": 0
+}

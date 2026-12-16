@@ -28,3 +28,5 @@ evidence/goal53/runtime/v274-live-launch.runtime.log -text
 evidence/goal53/runtime/v284-mowing-spot-*.log -text
 evidence/goal53/runtime/v286-mowing-fixed-spot-*.log -text
 evidence/goal53/runtime/v288-subtle-mowing-spot-*.log -text
+evidence/goal53/runtime/v289-subtle-mowing-full-suite-*.log -text
+evidence/goal53/runtime/v290-packaged-control-check.runtime.log -text
