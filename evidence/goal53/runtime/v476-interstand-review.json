@@ -1,0 +1,10 @@
+{
+  "assessment": "Four collisionless equipment-storage bays add modest apron context. Wide pavement and sparse terrain remain visible. This probe does not pass the airport-wide visual gate.",
+  "bays": 4,
+  "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "probe": "v476-interstand-probe-index.json",
+  "binary_sha256": "dfd8b86d40f25529c04fd32d56ec014b6333dc1cef3a3507ffbabec0594b15f9",
+  "source_state": "Interstand changes were uncommitted during capture.",
+  "simulator_changes": false,
+  "collision": false
+}

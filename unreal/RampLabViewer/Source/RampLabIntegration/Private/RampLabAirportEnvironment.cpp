@@ -1957,6 +1957,70 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         ++StandEquipmentBayIndex;
                     }
                 }
+                // Place collisionless equipment storage between adjacent
+                // stands. The clearance check excludes every authored road
+                // centerline, including aircraft taxi paths. These parked
+                // assets have no simulator identity or task assignment.
+                TArray<FVector2D> StandCenters;
+                for (const auto& Stand : Design.stands) {
+                    if (Stand.footprint.size() < 3) continue;
+                    FVector2D Center = FVector2D::ZeroVector;
+                    for (const auto& Point : Stand.footprint) Center += FVector2D(Point.x_m, Point.y_m);
+                    StandCenters.Add(Center / static_cast<double>(Stand.footprint.size()));
+                }
+                StandCenters.Sort([](const FVector2D& A, const FVector2D& B) { return A.X < B.X; });
+                int32 InterstandBayCount = 0;
+                for (int32 Index = 1; Index < StandCenters.Num(); ++Index) {
+                    const FVector2D A = StandCenters[Index - 1], B = StandCenters[Index];
+                    if (B.X - A.X < 100.0) continue;
+                    const FVector2D Center = (A + B) * 0.5;
+                    bool bClear = true;
+                    for (const auto& Road : Snapshot->roads) {
+                        std::vector<airside::Point2d> Points = Road.centerline;
+                        if (Points.size() < 2) {
+                            const auto From = std::ranges::find(Snapshot->road_nodes, Road.source, &airside::RoadNodeSnapshot::id);
+                            const auto To = std::ranges::find(Snapshot->road_nodes, Road.destination, &airside::RoadNodeSnapshot::id);
+                            if (From == Snapshot->road_nodes.end() || To == Snapshot->road_nodes.end()) continue;
+                            Points = {From->position_m, To->position_m};
+                        }
+                        for (std::size_t Segment = 1; Segment < Points.size(); ++Segment) {
+                            const auto P = Points[Segment - 1], Q = Points[Segment];
+                            const double DX = Q.x_m - P.x_m, DY = Q.y_m - P.y_m;
+                            const double LengthSquared = DX * DX + DY * DY;
+                            const double T = LengthSquared > 1e-6 ? FMath::Clamp(
+                                ((Center.X - P.x_m) * DX + (Center.Y - P.y_m) * DY) / LengthSquared, 0.0, 1.0) : 0.0;
+                            const double DistanceSquared = FMath::Square(Center.X - P.x_m - T * DX)
+                                + FMath::Square(Center.Y - P.y_m - T * DY);
+                            if (DistanceSquared < FMath::Square(18.0 + Road.width_m * 0.5)) bClear = false;
+                        }
+                    }
+                    if (!bClear) continue;
+                    for (const double Side : {-1.0, 1.0}) {
+                        AddLocalSegment(TEXT("DemoInterstandBayEdge"),
+                            {Center.X + Side * 14.0, Center.Y - 9.0},
+                            {Center.X + Side * 14.0, Center.Y + 9.0}, 0.14, Marking);
+                    }
+                    AddLocalSegment(TEXT("DemoInterstandBayStop"), {Center.X - 14.0, Center.Y + 9.0},
+                        {Center.X + 14.0, Center.Y + 9.0}, 0.18, TaxiMarking);
+                    for (int32 Hatch = 0; Hatch < 7; ++Hatch) {
+                        const double X = Center.X - 13.0 + Hatch * 4.0;
+                        AddLocalSegment(TEXT("DemoInterstandBayHatch"), {X, Center.Y + 9.5},
+                            {X + 1.5, Center.Y + 11.0}, 0.12, TaxiMarking);
+                    }
+                    UStaticMesh* Equipment[] = {
+                        Index % 2 ? RampLabFuelServiceTruckMesh.Get() : RampLabPushbackTractorMesh.Get(),
+                        RampLabBeltLoaderMesh.Get(), Cc0GroundPowerUnitMesh.Get()};
+                    for (int32 Slot = 0; Slot < UE_ARRAY_COUNT(Equipment); ++Slot) {
+                        UStaticMesh* Mesh = Equipment[Slot];
+                        if (Mesh == nullptr) continue;
+                        AddStaticAsset(FString::Printf(TEXT("DemoStaticInterstandEquipment_%d_%d"), Index, Slot),
+                            Mesh, ToLocal({Center.X + (Slot - 1) * 8.0, Center.Y}, GroundedAssetZ(Mesh)),
+                            FVector::OneVector, -90.0f);
+                    }
+                    ++InterstandBayCount;
+                }
+                UE_LOG(LogRampLab, Display,
+                    TEXT("GOAL53_INTERSTAND_STORAGE bays=%d static=true collision=false simulator_entity=false"), InterstandBayCount);
                 UE_LOG(LogRampLab, Display,
                     TEXT("Synthetic stand equipment dressing: parked_baggage_trains=%d parked_belt_loaders=%d static=true collision=false; no simulator entities added"),
                     StandEquipmentBayIndex, StandBeltLoaderCount);

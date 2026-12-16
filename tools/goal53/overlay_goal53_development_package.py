@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 
 
@@ -35,8 +36,13 @@ def main():
         rel = file.relative_to(source)
         target = output / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        os.link(binary if rel == relative else file, target)
-    record = {'method': 'NTFS hard links to immutable inputs', 'source_package': str(source),
+        # The Unreal linker can overwrite the build binary in place. Copy it
+        # so later builds cannot silently change an already captured package.
+        if rel == relative:
+            shutil.copy2(binary, target)
+        else:
+            os.link(file, target)
+    record = {'method': 'copied game binary and NTFS hard links to immutable cooked content', 'source_package': str(source),
               'binary_sha256': digest(binary), 'original_binary_sha256': digest(source / relative),
               'files': len(files), 'warning': 'Code-only overlay; do not modify linked files in place.'}
     output.with_suffix('.overlay.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')

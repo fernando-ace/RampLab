@@ -100,3 +100,8 @@ evidence/goal53/runtime/v452-presentation-full-*.log -text
 artifacts/goal53-demo-readiness-20261217/v45[456]-presentation-*.runtime.log -text
 evidence/goal53/runtime/v458-film-audio-analysis.log -text
 evidence/goal53/runtime/v459-simulator-regression.log -text
+evidence/goal53/runtime/v466-field-probe-*.log -text
+evidence/goal53/runtime/v470-apron-probe-*.log -text
+evidence/goal53/runtime/v473-material-diagnostic-*.log -text
+evidence/goal53/runtime/v476-interstand-probe-*.log -text
+evidence/goal53/runtime/v470-field-apron-rejected.patch -text

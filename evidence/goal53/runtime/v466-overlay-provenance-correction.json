@@ -1,0 +1,6 @@
+{
+  "affected_capture": "v466-field-probe-index.json",
+  "original_binary_sha256": "fdad28a4be401f5f4e2de4bf963f4cda88759476c68dfbc3e73c6f381951507c",
+  "issue": "The v465 overlay hard-linked the mutable Unreal build output. A later linker run changed that local binary in place. The captured images and logs remain intact, but the v465 local executable no longer reproduces them.",
+  "resolution": "The overlay script now copies the game binary and only hard-links immutable cooked content. v469 uses the corrected method."
+}

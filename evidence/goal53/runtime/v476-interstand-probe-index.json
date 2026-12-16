@@ -1,0 +1,127 @@
+{
+  "source_commit": "edf1a9a5ba3fdab5428635f98ee3cb493de32244",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-interstand-v475/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 63.8,
+    "reference_fps_max": 77.0,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "edf1a9a5ba3fdab5428635f98ee3cb493de32244",
+      "image": "evidence/goal53/after/v476-interstand-probe-airport-overview.png",
+      "image_sha256": "4D8AFB063E32BFC32B97E51B4A364B2DB436E5841BE7B07D2F591129B523F612",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v476-interstand-probe-airport-overview.log",
+      "runtime_log_sha256": "01FB77834D03B7AFFB8BCEED8CD41D75D39BBA6A41D7B8051D8AAEB51770B7AF",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "edf1a9a5ba3fdab5428635f98ee3cb493de32244",
+      "image": "evidence/goal53/after/v476-interstand-probe-active-aircraft-service.png",
+      "image_sha256": "74B1A13D2FE875F7FC16791DE25081F5E9A13D6101B84093D22E0BF9FFF8CD39",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v476-interstand-probe-active-aircraft-service.log",
+      "runtime_log_sha256": "C205BE9ED51FF1127B8F5CE387A78EB0B6E8301AB5EC7D3B789E5EFF840989C9",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        77.0,
+        79.2,
+        79.7,
+        79.5,
+        80.0,
+        80.4,
+        80.6,
+        80.7,
+        80.9,
+        81.0,
+        81.1,
+        81.2,
+        81.1,
+        81.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id_override": "3"
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "edf1a9a5ba3fdab5428635f98ee3cb493de32244",
+      "image": "evidence/goal53/after/v476-interstand-probe-gse-focused.png",
+      "image_sha256": "D7E1220C5D3B056B312825AAB8686FD9F25A0F95DCFD68FFF986DE1B4108ABA9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v476-interstand-probe-gse-focused.log",
+      "runtime_log_sha256": "5CA01009D7FBC830AD59F44CAB0E81CC8F461A70D417DF8E3504E8CF068B9822",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

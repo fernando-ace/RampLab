@@ -1,0 +1,51 @@
+diff --git a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+index 7ffc73fd..d8047fa2 100644
+--- a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
++++ b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+@@ -106,7 +106,7 @@ UTexture2D* CreateDemoApronVariation()
+ 
+ UTexture2D* CreateDemoFieldColor()
+ {
+-    constexpr int32 Size = 512;
++    constexpr int32 Size = 1024;
+     auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+     if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
+     Texture->SRGB = true;
+@@ -127,15 +127,17 @@ UTexture2D* CreateDemoFieldColor()
+                 + FieldNoise(A * 13.0, B * 13.0, 13, 53004u) * 0.35;
+             const double Growth = FieldNoise(A * 31.0, B * 31.0, 31, 53005u) * 0.70
+                 + FieldNoise(A * 67.0, B * 67.0, 67, 53006u) * 0.30;
++            const double Tufts = FieldNoise(A * 173.0, B * 173.0, 173, 53007u) * 0.65
++                + FieldNoise(A * 379.0, B * 379.0, 379, 53008u) * 0.35;
+             const auto Byte = [](double C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
+             // Dry patches shift toward straw while wetter ground stays cool.
+             // Retain independent growth detail so the field reads at both
+             // aircraft and overview distances without parallel mowing bands.
+-            const double Dryness = FMath::Clamp(-Moisture * 1.8, -1.0, 1.0);
++            const double Dryness = FMath::Clamp(-Moisture * 2.4, -1.0, 1.0);
+             Pixels[Y * Size + X] = FColor(
+-                Byte(88.0 - 20.0 * Dryness + 10.0 * Growth),
+-                Byte(103.0 - 19.0 * Dryness + 8.0 * Growth),
+-                Byte(58.0 - 13.0 * Dryness + 5.0 * Growth));
++                Byte(88.0 + 24.0 * Dryness + 9.0 * Growth + 5.0 * Tufts),
++                Byte(103.0 + 2.0 * Dryness + 10.0 * Growth + 6.0 * Tufts),
++                Byte(58.0 - 12.0 * Dryness + 6.0 * Growth + 4.0 * Tufts));
+         }
+     }
+     Bulk.Unlock();
+@@ -776,9 +778,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
+                         Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronVariation);
+                         Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
+                         Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
+-                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.09f);
+-                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.035f);
+-                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.04f);
++                        // At airport viewing distances the fine repeated PBR
++                        // maps alias into a visible diagonal lattice. Use the
++                        // world-projected weathering map for the broad apron.
++                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
++                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
++                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.0f);
+                         Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.45f);
+                     }
+                 }
