@@ -2163,7 +2163,31 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 // then view it from the service side of the aircraft.
                 const bool bVehicleOnlyFocus = FParse::Param(
                     FCommandLine::Get(), TEXT("RampLabFollowVehicleFocusOnly"));
-                if (bDemoBaggageCamera) {
+                if (bDemoBaggageCamera && ServiceAircraft != nullptr
+                    && FParse::Param(FCommandLine::Get(), TEXT("RampLabBaggageDetailCamera"))) {
+                    // Optional close shot of the snapshot-assigned tractor and its
+                    // attached carts. The camera stays on the side away from the
+                    // aircraft so the aircraft can remain in the background.
+                    if (const AStaticMeshActor* Tractor = VehicleActors.FindRef(Vehicle->id.value()).Get()) {
+                        const FVector Forward = Tractor->GetActorForwardVector().GetSafeNormal2D();
+                        const FVector Right(-Forward.Y, Forward.X, 0.0f);
+                        const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
+                            &airside::GateSnapshot::id);
+                        const auto Position = ServiceAircraft->surface_position_m.value_or(
+                            Gate == Snapshot->gates.end() ? airside::Vec2{} : Gate->position_m);
+                        const FVector AircraftPosition = ToWorld(Position, 300.0f);
+                        const float Side = FVector::DotProduct(Right, VehicleWorldPosition - AircraftPosition) >= 0.0f
+                            ? 1.0f : -1.0f;
+                        const FVector ViewDirection = -Right * Side;
+                        const float DesiredYaw = FMath::RadiansToDegrees(FMath::Atan2(ViewDirection.Y, ViewDirection.X));
+                        const FVector Focus = VehicleWorldPosition - Forward * 450.0f + FVector(0.0f, 0.0f, 110.0f);
+                        CameraFocus = FMath::VInterpTo(CameraFocus, Focus, DeltaSeconds, PlaybackScaledFollowSpeed);
+                        CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw, 90.0f * DeltaSeconds);
+                        CameraPitch = FMath::FInterpTo(CameraPitch, -12.0f, DeltaSeconds, 5.0f);
+                        CameraDistance = FMath::FInterpTo(CameraDistance, 2300.0f, DeltaSeconds, 5.0f);
+                        CameraComponent->SetFieldOfView(45.0f);
+                    }
+                } else if (bDemoBaggageCamera) {
                     if (ServiceAircraft != nullptr) {
                         const auto Gate = std::ranges::find(Snapshot->gates, ServiceAircraft->assigned_gate,
                             &airside::GateSnapshot::id);

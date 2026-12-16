@@ -33,6 +33,8 @@ def main() -> None:
     parser.add_argument("--camera")
     parser.add_argument("--start-second", type=int, default=0)
     parser.add_argument("--capture-delay", type=int, default=4)
+    parser.add_argument("--baggage-detail", action="store_true",
+                        help="Use the optional snapshot-assigned baggage train close camera")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     game, scenario, output = (p.resolve() for p in (args.executable, args.scenario, args.output))
@@ -47,6 +49,8 @@ def main() -> None:
         parser.error("Invalid simulation start second")
     if not 0.1 <= args.playback_speed <= 60:
         parser.error("Invalid playback speed")
+    if args.baggage_detail and args.camera != "Demo Baggage Follow":
+        parser.error("--baggage-detail requires --camera 'Demo Baggage Follow'")
     log_path = output.with_suffix(".runtime.log")
     encoder_log = output.with_suffix(".ffmpeg.log")
     metadata_path = output.with_suffix(".json")
@@ -76,6 +80,8 @@ def main() -> None:
         ]
         if args.start_second:
             command += [f"-RampLabCaptureStartSecond={args.start_second}"]
+        if args.baggage_detail:
+            command += ["-RampLabBaggageDetailCamera"]
         if args.camera:
             if any(c in args.camera for c in '"\r\n'):
                 parser.error("Invalid camera name")
@@ -207,7 +213,8 @@ def main() -> None:
                 "runtime_executable_sha256": recorder.file_sha256(runtime),
                 "scenario": recorder.portable_path(scenario),
                 "scenario_sha256": recorder.file_sha256(scenario),
-                "camera": args.camera, "playback_speed": args.playback_speed, "target_fps": fps,
+                "camera": args.camera, "baggage_detail_camera": args.baggage_detail,
+                "playback_speed": args.playback_speed, "target_fps": fps,
                 "simulation_start_second": args.start_second, "capture_delay_seconds": args.capture_delay,
                 "viewport_manifest": manifest, "adjacent_identical_raw_frames": duplicate_frames,
                 "preview_only": args.preview, "video": recorder.portable_path(output),
