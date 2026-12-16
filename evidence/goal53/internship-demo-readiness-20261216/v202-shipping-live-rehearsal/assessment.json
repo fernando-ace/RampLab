@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-12-15",
+  "status": "PARTIAL; live demonstration is not ready",
+  "source_commit": "60fef08b4a3e2b6f9b1d3afcbeed5b627a4b4928",
+  "runtime": "Packaged Win64 Unreal Engine 5.8.3 Shipping game",
+  "package_executable": "artifacts/goal53-demo-readiness-20261216/shipping-live-demo/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5",
+  "inner_game_binary_sha256": "625ccdc7594b4e5e2030720d8d564f844a0d06ab78297e6909689500603f5583",
+  "launch_script": "tools/goal53/launch_goal53_live_demo.ps1",
+  "launch_options": {
+    "playback_speed": 12,
+    "windowed": true,
+    "scenario": "scenarios/internship_showcase.yaml",
+    "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c"
+  },
+  "startup": {
+    "result": "PASS; launcher waited for the packaged world to render and wrote a screenshot",
+    "image": "evidence/goal53/internship-demo-readiness-20261216/v202-shipping-live-rehearsal/first-frame.png",
+    "image_sha256": "1045b9521ae95904804d79f89f83a549599f8b4932a5b2aad5c25d1b1de07dd9",
+    "resolution": "1536x960",
+    "visible_state": "Synthetic Demo Airport, aircraft in the taxi-follow view, operations panel and presenter controls"
+  },
+  "interactive_review": {
+    "result": "BLOCKED_BY_UNRESOLVED_OS_PROMPT",
+    "observation": "A Windows Security dialog asked whether to allow public and private network access for RampLab Viewer. The prompt was left unanswered; the demo process was stopped without granting access or changing firewall rules.",
+    "camera_button_switching": "NOT VERIFIED",
+    "complete_live_walkthrough": "NOT VERIFIED",
+    "shipping_runtime_performance": "NOT MEASURED"
+  },
+  "visual_review": "The actual packaged startup frame clearly shows the intended aircraft-follow composition and airport infrastructure, but a large simple turf foreground, sparse dressing, and simplified pavement remain visible; this frame does not pass the Goal 53 visual gate.",
+  "scope": "No simulator, viewer source, Windows firewall policy, or network rule was changed. KAUO remains DATA_BLOCKED. Spend is $0.",
+  "goal53_complete": false
+}
