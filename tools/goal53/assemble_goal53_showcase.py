@@ -25,6 +25,13 @@ CHAPTERS = (
     (63.6, 66, 'Three flight objectives completed'),
     (66, 71.5, 'RampLab | synthetic demonstration'),
 )
+LEGACY_CHAPTERS = (
+    (0, 3, 'Synthetic airport operations'), (3, 12, 'Aircraft taxi | simulator routes'),
+    (12, 20, 'Turnarounds | shared service resources'), (20, 26, 'Baggage outage | backup reassigned'),
+    (26, 34, 'Recovery | authoritative C++23 state'), (34, 40.5, 'Baggage handling | service in progress'),
+    (40.5, 55.5, 'Departures | simulator-controlled taxi'), (55.5, 62, 'Final departure | surface operations'),
+    (62, 66.5, 'Three flight objectives completed'), (66.5, 72, 'RampLab | synthetic demonstration'),
+)
 
 
 def sha256(path):
@@ -39,7 +46,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--timeline', choices=('current', 'v247'), default='current')
     args = parser.parse_args()
+    chapters = LEGACY_CHAPTERS if args.timeline == 'v247' else CHAPTERS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
         parser.error('Input must exist and output and metadata must be new')
@@ -58,7 +67,7 @@ def main():
                'drawbox=x=40:y=38:w=5:h=102:color=0xeab34d:t=fill',
                f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
                'x=64:y=49:fontsize=19:fontcolor=0xeab34d']
-    for start, end, title in CHAPTERS:
+    for start, end, title in chapters:
         overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':x=64:y=82:"
                        f"fontsize=30:fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
     filters.append(f'{inputs}concat=n={len(CUTS)}:v=1:a=0[cut]')
@@ -73,7 +82,7 @@ def main():
                 'output_video': output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
                 'source_sha256': sha256(source),
                 'output_sha256': sha256(output), 'cuts_source_seconds': CUTS,
-                'chapters_output_seconds': CHAPTERS, 'duration_seconds': sum(b-a for a,b in CUTS),
+                'chapters_output_seconds': chapters, 'duration_seconds': sum(b-a for a,b in CUTS),
                 'processing': 'Source cuts and text overlays; no generated scene frames',
                 'visual_acceptance': 'Requires direct review', 'spend_usd': 0}
     output.with_suffix('.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
