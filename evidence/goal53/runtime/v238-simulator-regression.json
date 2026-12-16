@@ -1,0 +1,13 @@
+{
+  "iteration": "v238-airfield-turf",
+  "date": "2026-12-16",
+  "command": "ctest --test-dir build -C Release --output-on-failure",
+  "exit_code": 0,
+  "tests_total": 232,
+  "tests_passed": 232,
+  "tests_failed": 0,
+  "elapsed_seconds": 157.24,
+  "log_sha256": "B2C341784B224254334F279E72715F7F3BA4A8A994E22F440D22F749C3B52818",
+  "execution_note": "Ran concurrently with Unreal compilation",
+  "kauo_status": "DATA_BLOCKED"
+}
