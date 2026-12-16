@@ -1,0 +1,10 @@
+{
+  "command": "ctest --test-dir artifacts/goal53-demo-readiness-20261207/cpp-build -C Release --output-on-failure",
+  "exit_code": 0,
+  "tests_total": 232,
+  "tests_failed": 0,
+  "tests_passed": 232,
+  "elapsed_seconds": 79.72,
+  "log_sha256": "0ce95a4b9aec50b40e67e58440ac6a7f193828b6ffc2c9db35886acc9e2180a5",
+  "kauo_status": "DATA_BLOCKED"
+}

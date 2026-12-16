@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-mowing-subtle-v287\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-slabs-cooked-v304\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_showcase.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,

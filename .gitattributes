@@ -40,3 +40,7 @@ evidence/goal53/runtime/v305-slabs-cooked-spot-*.log -text
 artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.runtime.log -text
 evidence/goal53/runtime/v322-slabs-full-suite-*.log -text
+evidence/goal53/runtime/v323-live-launch.runtime.log -text
+evidence/goal53/runtime/v330-simulator-regression.log -text
+artifacts/goal53-demo-readiness-20261217/v326-preroll-preview.runtime.log -text
+artifacts/goal53-demo-readiness-20261217/v329-hero-preview.runtime.log -text

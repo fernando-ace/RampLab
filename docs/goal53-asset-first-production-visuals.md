@@ -1,32 +1,33 @@
-# RampLab Goal 53 — Internship Demonstration Readiness
+# RampLab Goal 53 - Internship Demonstration Readiness
 
-## Current disposition — VISUAL_GATE_BLOCKED
+## Objective and acceptance criteria
 
-The objective is a compelling, reliable demonstration for a prospective Autonoma.ai internship discussion. The deterministic C++23 engine owns operational decisions and movement. The synthetic airport and Unreal camera cuts are presentation only. KAUO remains `DATA_BLOCKED`.
+Prepare a compelling, reliable RampLab demonstration for a prospective Autonoma.ai internship conversation. Use the synthetic Demo Airport and the deterministic C++23 engine. Unreal presents authoritative snapshots and events. KAUO remains `DATA_BLOCKED`. Spending and financial commitments are prohibited.
 
-The [v289 packaged suite](../evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) records the original 12 fixed views and warmed Overview at 1920×1200. Fixed-view samples were 60.5–75.2 FPS, warmed samples were 61.1–64.6 FPS, and no sampled frame exceeded 500 ms. These measurements apply to the test host. The package and local configuration are identified by hash in the index.
-
-The [active aircraft](../evidence/goal53/after/v289-subtle-mowing-full-suite-active-aircraft-service.png), [equipment yard](../evidence/goal53/after/v289-subtle-mowing-full-suite-gse-focused.png), and [overview](../evidence/goal53/after/v289-subtle-mowing-full-suite-airport-overview.png) are direct packaged captures. The pearl livery improves the aircraft silhouette, and the power unit rests on the pavement. Subtle mowing variation improves the field after the first shader cook and high-contrast iteration were rejected. The wide view still reads as large unbroken pavement and flat, sparse terrain. Aircraft gear and close equipment detail remain simplified. Three portfolio-quality views and the airport-wide realism gate have not been established.
-
-The [73-second review film](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) combines actual packaged captures, including a paired baggage-follow shot. Its [edit record](../artifacts/goal53-demo-readiness-20261217/v280-showcase-review.json) identifies both source builds and cuts. The main footage uses v260 and the baggage shot uses v267. The latter encoded at about 12.7 frames per second before constant-rate normalization, so that segment can appear less smooth. The [score record](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.json) verifies unchanged decoded video frames after audio was added. The [contact sheet](../evidence/goal53/v281-showcase-contact.jpg) shows useful service framing and remaining repeated compositions. Captions describe logged events. Subjective audio listening remains unverified.
-
-The [v291 live launch](../evidence/goal53/runtime/v291-live-launch-assessment.json) produced a first frame and stayed running through the 36× replay. The log records the cart outage, backup reassignment and three departures. The [v290 internal control check](../evidence/goal53/runtime/v290-packaged-control-check.json) passed. A separate interactive launch encountered a Windows Firewall prompt, which was left untouched. Manual click-through and presenter-led rehearsal remain unverified. The [runbook](goal53-internship-demo-runbook.md) documents the default v287 package and launch workflow.
-
-| Gate | Result |
+| Acceptance criterion | Current assessment |
 | --- | --- |
-| Airport-wide realism and three portfolio-quality packaged views | FAIL |
-| Original 12-view fixed suite and warmed Overview | PASS on test host |
-| At least 45 FPS and zero sampled frames over 500 ms | PASS on test host |
-| Deterministic simulation and safety regression | PASS, [232/232](../evidence/goal53/runtime/v238-simulator-regression.json) |
-| Unreal Editor and Win64 Development build, cook and package | PASS |
-| Taxi, service, disruption and recovery in packaged playback | PASS for logged scenario events; visual clarity remains limited |
-| 60–90 second video | REVIEW DRAFT, 73 seconds; visual continuity and audio listening remain open |
-| Live launch and full accelerated replay | PASS; manual controls unverified |
-| README, architecture and launch documentation | UPDATED |
-| KAUO | `DATA_BLOCKED` |
-| Spend | $0 |
+| Coherent, realistic airport with credible aircraft, GSE, pavement, lighting and environmental detail | FAIL. Close views have improved; wide apron and terrain remain sparse, and aircraft and equipment still show simplifications. |
+| Taxi, ground service, baggage and turnarounds visibly follow simulator state | PASS for recorded scenario and logged events. Presentation clarity remains limited in some views. |
+| Disruption and intelligent recovery visible and traceable to the simulator | PASS for cart outage and backup reassignment in the recorded scenario. |
+| Professional cinematic framing and smooth movement | PARTIAL. Native viewport recording improves frame continuity. Film uses 45x simulation playback and some shots repeat. |
+| Reliable live demonstration | PARTIAL. Automated launch and accelerated replay tested. Presenter-led control rehearsal remains unverified. |
+| 60-90 second real-runtime demonstration film | REVIEW DRAFT. [75-second film](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.json), [contact sheet](../evidence/goal53/v321-viewport-review-contact.jpg). Subjective audio review remains open. |
+| Polished README, architecture, screenshots and launch instructions | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
+| Original visual and runtime acceptance gates | Visual FAIL. Original 12 reference views and warmed Overview PASS on test host. Three portfolio-quality views and airport-wide realism remain unproven. |
+| Safety, deterministic regression and build validation | PASS for fresh [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json), Editor and Win64 Development build. |
+| KAUO and spending | `DATA_BLOCKED`, $0 |
 
-Goal 53 remains active. The visual gate and presenter-led rehearsal remain open. Safety validation and authoritative KAUO geometry are unchanged.
+## Current packaged evidence
+
+The [v322 suite](../evidence/goal53/runtime/v322-slabs-full-suite-index.json) records all 12 fixed views at 1920x1200, 54.9-70.8 FPS, warmed Overview samples of 58.3-61.2 FPS and zero sampled frames over 500 ms. These figures apply to the test host and v304 package. Inspect [Overview](../evidence/goal53/after/v322-slabs-full-suite-airport-overview.png), [active service](../evidence/goal53/after/v322-slabs-full-suite-active-aircraft-service.png) and [equipment](../evidence/goal53/after/v322-slabs-full-suite-gse-focused.png). The original slab texture became visible after rebuilding the Editor and recooking. Earlier cooks used a fallback texture.
+
+The film sources [v315](../artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.json) and [v316](../artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.json) are actual packaged viewport recordings. The edit preserves real frames, with an original locally synthesized score. The [edit record](../artifacts/goal53-demo-readiness-20261217/v320-viewport-review.json) describes the cuts. The visual review does not establish commercial-quality airport realism.
+
+An opt-in pre-roll replays the authoritative event queue for capture. The v325 code-only overlay used v304 cooked content and the newly built game binary. A fresh v324 cook failed with Zen insufficient storage. The [pre-roll preview](../evidence/goal53/v326-preroll-preview-contact.jpg) confirmed the outage and reassignment, but camera settling and shadowed equipment made the shot unsuitable for the film. A subsequent capture exhausted temporary disk space. The normal live workflow does not require pre-roll or raw video buffers. The [v323 live launch](../evidence/goal53/runtime/v323-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging one outage, one reassignment and three completed pushbacks. Manual controls remain unverified.
+
+## Current disposition - VISUAL_GATE_BLOCKED
+
+Goal 53 remains active. The original visual gate and presenter-led rehearsal remain open. Static scenery and presentation cameras have no operational authority. The simulator and safety checks remain unchanged.
 
 ## Historical packaged review v241
 

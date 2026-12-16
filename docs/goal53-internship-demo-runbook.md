@@ -2,7 +2,7 @@
 
 ## Current live launcher
 
-The launcher defaults to the local v287 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
+The launcher defaults to the local v304 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
@@ -13,6 +13,15 @@ At the default 10× speed, allow roughly six minutes for the full showcase. Use 
 **Readiness remains a review draft.** The [v289 suite](../evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v281 film](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) contains 73 seconds of packaged footage. The [v268 equipment review](../evidence/goal53/runtime/v268-grounded-gpu-spot-index.json) verifies the grounded power units. The airport-wide visual gate remains open. The [v290 internal control check](../evidence/goal53/runtime/v290-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal; a separate windowed launch encountered a firewall prompt that was left untouched. KAUO remains `DATA_BLOCKED` and spend is $0.
 
 Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
+
+## Presenter sequence
+
+1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4). Explain that it uses 45x simulation playback and edited camera cuts.
+2. Launch the live viewer with `launch_goal53_live_demo.ps1 -Windowed`. The default 10x playback takes roughly six minutes. For a shorter rehearsal use `-PlaybackSpeed 36`.
+3. Explain how C++23 produces snapshots and events. Point to the baggage-cart outage and backup reassignment, then the three departures. The [v323 launch assessment](../evidence/goal53/runtime/v323-live-launch-assessment.json) records a 110-second accelerated run with those events.
+4. Close the viewer when finished. Manual camera-button interaction and presenter-led rehearsal still need verification. If a security prompt appears, leave it for the presenter to resolve through the normal Windows process.
+
+The review film and live scene use synthetic airport data. Static scenery has no operational authority. The original visual gate remains open.
 
 ## What this demonstrates
 

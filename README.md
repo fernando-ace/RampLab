@@ -6,17 +6,17 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[Watch the 73-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v281-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
+[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft and service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v289-subtle-mowing-full-suite-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v289-subtle-mowing-full-suite-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v322-slabs-full-suite-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v322-slabs-full-suite-gse-focused.png) |
 
-The film is a review draft from actual packaged playback. It shows a simulator-driven baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
+The film is a review draft from actual packaged playback at 45x simulation speed. It shows a simulator-driven baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
 
-[Review the film contact sheet](evidence/goal53/v281-showcase-contact.jpg) · [View the airport overview](evidence/goal53/after/v289-subtle-mowing-full-suite-airport-overview.png)
+[Review the film contact sheet](evidence/goal53/v321-viewport-review-contact.jpg) · [View the airport overview](evidence/goal53/after/v322-slabs-full-suite-airport-overview.png)
 
-The [v289 fixed suite](evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) measured 60.5–75.2 FPS, with warmed Overview at 61.1–64.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
+The [v322 fixed suite](evidence/goal53/runtime/v322-slabs-full-suite-index.json) measured 60.5–75.2 FPS, with warmed Overview at 61.1–64.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
 
 ## Architecture
 

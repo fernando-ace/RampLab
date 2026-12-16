@@ -1,0 +1,15 @@
+{
+  "status": "first frame and accelerated replay observed",
+  "package": "artifacts/goal53-slabs-cooked-v304/Windows/RampLabViewer.exe",
+  "playback_speed": 36,
+  "windowed": true,
+  "observed_seconds": 110,
+  "process_alive": true,
+  "outage_log_matches": 1,
+  "reassignment_log_matches": 1,
+  "pushback_completion_log_matches": 3,
+  "manual_controls_verified": false,
+  "runtime_log": "evidence/goal53/runtime/v323-live-launch.runtime.log",
+  "first_frame": "evidence/goal53/after/v323-live-launch-first-frame.png",
+  "spend_usd": 0
+}
