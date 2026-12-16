@@ -841,7 +841,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 for (const auto& Runway : Design.runways) {
                     const FVector A = ToLocal(Runway.threshold_09), B = ToLocal(Runway.threshold_27);
                     const FVector Delta = B - A;
-                    AddBox(FString(TEXT("DemoRunwayShoulders_")) + UTF8_TO_TCHAR(Runway.id.c_str()), (A + B) * 0.5f,
+                    // The shoulder top must stay below the runway's 8 cm
+                    // surface. A centered 36 cm box otherwise covers the
+                    // asphalt and leaves paint nearly coplanar with it.
+                    AddBox(FString(TEXT("DemoRunwayShoulders_")) + UTF8_TO_TCHAR(Runway.id.c_str()),
+                        (A + B) * 0.5f + FVector(0.0, 0.0, -20.0),
                         FVector(Delta.Size2D() / 100.0, Runway.width_m + 12.0, 0.36),
                         FMath::RadiansToDegrees(FMath::Atan2(Delta.Y, Delta.X)), ShoulderMaterial, false);
                 }
