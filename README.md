@@ -1,22 +1,20 @@
 # RampLab Airside Sim
 
-RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine presentation viewer. It demonstrates aircraft taxiing, ground-service dispatch, baggage handling, turnarounds, and recovery from a baggage-cart outage in a synthetic airport.
+RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator story and packaged performance are verified on the test host. The airport-wide visual gate and interactive presenter rehearsal remain open. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulation and performance gates pass on the test host. Airport-wide visual sign-off and interactive presenter rehearsal remain open. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
-[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
+[75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
 
-| Aircraft and service | Ground equipment |
+| Aircraft service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v398-recovery-full-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v398-recovery-full-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v477-interstand-full-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v477-interstand-full-gse-focused.png) |
 
-The 75-second review film uses actual packaged viewport captures. The recovery camera follows the simulator-assigned backup baggage vehicle after the outage. The edit uses accelerated simulation playback and editorial captions. The airport-wide visual gate remains open, and the film is a review candidate.
+[Airport overview](evidence/goal53/after/v477-interstand-full-airport-overview.png) · [Film contact sheet](evidence/goal53/v463-presenter-review-contact.jpg) · [Complete runtime suite](evidence/goal53/runtime/v477-interstand-full-index.json)
 
-[Review the film contact sheet](evidence/goal53/v403-recovery-review-contact.jpg) · [View the airport overview](evidence/goal53/after/v398-recovery-full-airport-overview.png)
-
-The [v364 fixed suite](evidence/goal53/runtime/v398-recovery-full-index.json) measured 63.3–84.4 FPS, with warmed Overview at 67.3–69.9 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v330-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
+The film uses actual packaged viewport footage at accelerated playback speeds. Captions explain the recorded simulator events. The wide views still show sparse terrain and repeated pavement, and the live control rehearsal encountered a Windows Security prompt. No firewall permission was granted.
 
 ## Architecture
 
@@ -24,62 +22,43 @@ The [v364 fixed suite](evidence/goal53/runtime/v398-recovery-full-index.json) me
 flowchart LR
   Scenario[Validated synthetic scenario] --> Engine[Deterministic C++23 simulator]
   Safety[Routing and safety validation] --> Engine
-  Engine --> Snapshots[Authoritative snapshots and events]
-  Snapshots --> CLI[CLI, replay and regression tools]
-  Snapshots --> Adapter[Unreal presentation adapter]
-  Adapter --> Runtime[Packaged airport viewer]
-  Scenery[Visual-only synthetic scenery] --> Runtime
-  KAUO[Evidence-constrained KAUO model] -. separate; DATA_BLOCKED .-> Boundary[No inferred geometry or capability]
+  Engine --> State[Authoritative snapshots and events]
+  State --> CLI[CLI and regression tools]
+  State --> Adapter[Unreal presentation adapter]
+  Adapter --> Viewer[Packaged airport viewer]
+  Dressing[Visual-only synthetic scenery] --> Viewer
+  KAUO[Evidence-constrained KAUO] -. DATA_BLOCKED .-> Boundary[No inferred operational geometry]
 ```
 
-The simulator runs independently of Unreal. The viewer maps authoritative poses, routes, assignments, and service state to presentation actors. Static scenery has no collision or operational authority. The fictional Demo Airport is not a validated digital twin of KAUO.
+The simulator owns routes, assignments, vehicle states, service timing and recovery. Unreal renders snapshots and selects presentation cameras. Static scenery has no operational authority. The Demo Airport is fictional and is not a validated digital twin.
 
-## Run the simulator
+## Technical accomplishments
 
-From the repository root, generate-check the internship fixture, build the Release CLI, run the regression suite, and record an event stream:
+- Deterministic C++23 routing, resource contention, turnaround and disruption recovery.
+- Snapshot-driven aircraft and GSE presentation with articulated baggage trains.
+- Reproducible scenarios, packaged viewport capture and hash-bound evidence.
+- Original GSE and airport dressing alongside documented permissively licensed supporting assets.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v477-interstand-full-index.json). Fixed samples measured 62.4–82.2 FPS and warmed Overview 67.7–70.0 FPS on the test host, with zero sampled frames above 500 ms.
+
+## Run locally
+
+From the repository root, build and validate the simulator.
 
 ```powershell
-python tools\goal53\generate_internship_showcase_scenario.py --check
+python tools/goal53/generate_internship_showcase_scenario.py --check
 cmake -S . -B build
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-## Launch the packaged demo
+For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local Shipping package when available.
 
-The repeatable live workflow and Unreal packaging steps are in the [internship demo runbook](docs/goal53-internship-demo-runbook.md). After restoring the public, pinned CesiumForUnreal dependency and producing a packaged build, launch it with:
+## Documentation
 
-```powershell
-.\tools\goal53\restore_cesium_for_unreal.ps1
-.\tools\goal53\launch_goal53_live_demo.ps1 -Executable .\artifacts\<your-package>\Windows\RampLabViewer.exe
-```
-
-The launcher waits until the packaged viewport produces a first frame and leaves the controls available for the presenter. Use the runbook for build targets, expected prerequisites, capture options, camera controls, and current limitations.
-
-## Technical work
-
-- Deterministic C++23 airport operations, routing, resource contention, service turnarounds, and disruption recovery.
-- Snapshot-driven Unreal presentation with aircraft, original project-owned GSE, airport structures, PBR surfaces, and camera presets.
-- Reproducible synthetic scenarios, CLI event recording, regression tooling, packaged-runtime capture scripts, and a hash-bound evidence trail.
-- Publicly licensed supporting assets and source provenance documented in [`tools/goal53/assets/README.md`](tools/goal53/assets/README.md).
-
-## Readiness and scope
-
-- **Visual presentation: FAIL.** Wide views retain broad empty pavement, flat terrain and simplified aircraft.
-- **Simulation story: PASS in packaged playback.** The simulator records a cart outage, backup reassignment and three completed departures.
-- **Performance: PASS on the test host.** The v249 fixed suite and warmed Overview satisfy the unchanged 45 FPS and 500 ms sample gates.
-- **Live workflow: PARTIAL.** The [v252 launch](evidence/goal53/runtime/v252-live-launch-assessment.json) produced a first frame and ran the full accelerated scenario. Manual camera controls and presenter rehearsal remain unverified.
-- **KAUO: `DATA_BLOCKED`.** The synthetic airport is separate from evidence-constrained KAUO.
-- **Spend: $0.** No purchases or paid services were used.
-
-
-## Project documentation
-
-- [Goal 53 objective, evidence, and full pass/fail matrix](docs/goal53-asset-first-production-visuals.md)
-- [Internship demo runbook](docs/goal53-internship-demo-runbook.md)
-- [Packaged-runtime and before/after evidence](evidence/goal53/)
-- [Synthetic Demo Airport scenario](scenarios/internship_showcase.yaml)
+- [Goal 53 acceptance criteria and evidence matrix](docs/goal53-asset-first-production-visuals.md)
+- [Live demonstration and packaging runbook](docs/goal53-internship-demo-runbook.md)
+- [Synthetic scenario](scenarios/internship_showcase.yaml)
 - [Asset provenance and licensing](tools/goal53/assets/README.md)
 
-RampLab is a development demonstration. It is not a certified operational airport system, live airline-dispatch service, or validated KAUO digital twin.
+RampLab is a development demonstration. Operational deployment, certified airport geometry and live airline dispatch are outside its verified scope.

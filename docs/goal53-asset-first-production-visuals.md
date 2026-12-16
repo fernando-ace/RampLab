@@ -42,25 +42,29 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 
 ### Current assessment
 
-| Area | Assessment |
+| Gate | Result and evidence |
 | --- | --- |
-| Airport visuals and composition | FAIL. Close views have improved, but broad pavement and scene density remain weak. Three portfolio-worthy views are unproven. |
-| Operations and recovery | PASS for the recorded scenario and logged events. Some service interactions remain difficult to read at overview distance. |
-| Cinematic presentation and film | REVIEW DRAFT. [75-second packaged film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.json) and [contact sheet](../evidence/goal53/v403-recovery-review-contact.jpg). Subjective audio review remains open. |
-| Live workflow | PARTIAL. Automated launch and subsystem controls have been tested. Presenter-led rehearsal remains unverified. |
-| README and documentation | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
-| Runtime and regression | PASS on the test host for the [v398 fixed and warmed suite](../evidence/goal53/runtime/v398-recovery-full-index.json) and [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json). Editor and Win64 Development builds were verified. |
+| Airport-wide visual quality | FAIL. The [v477 overview](../evidence/goal53/after/v477-interstand-full-airport-overview.png) adds four clearance-checked static equipment bays. Broad pavement and turf remain sparse, and the apron pattern repeats. Three portfolio-worthy views remain unproven. |
+| Aircraft and GSE | PARTIAL. [Active service](../evidence/goal53/after/v477-interstand-full-active-aircraft-service.png) and [equipment yard](../evidence/goal53/after/v477-interstand-full-gse-focused.png) show recognizable aircraft and equipment. Simplified distant geometry and surface detail remain visible. |
+| Operations and recovery | PASS for the recorded scenario. [Showcase runtime log](../artifacts/goal53-demo-readiness-20261217/v454-presentation-showcase.runtime.log) records the cart outage, backup reassignment and three completed pushbacks. |
+| Cinematic film | REVIEW DRAFT. The [75-second film](../artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4) uses actual packaged footage and explanatory captions. The [contact sheet](../evidence/goal53/v463-presenter-review-contact.jpg) shows repeated service framing and sparse wide views. Subjective audio listening remains unverified. |
+| Live presenter workflow | PARTIAL. The [v453 Shipping launch](../evidence/goal53/runtime/v453-shipping-live-assessment.json) rendered a first frame. Windows Security displayed a firewall prompt during interactive review. No permission was granted and controls remain unverified. |
+| GitHub presentation | UPDATED. The [README](../README.md) includes architecture, runtime screenshots, the film and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the workflow and limitations. |
+| Performance | PASS for the [v477 full suite](../evidence/goal53/runtime/v477-interstand-full-index.json) on the test host. Fixed samples measured 62.4–82.2 FPS, warmed Overview 67.7–70.0 FPS, with zero sampled frames over 500 ms. |
+| Regression and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v459-simulator-regression.json). Simulator authority and safety sources remain unchanged. |
 | KAUO and spending | `DATA_BLOCKED`, $0. |
 
 ## Current packaged evidence
 
-The [v398 suite](../evidence/goal53/runtime/v398-recovery-full-index.json) records all 12 original fixed views and warmed Overview at 1920x1200 on the test host. Fixed samples measured 63.3–84.4 FPS, warmed samples 67.3–69.9 FPS, and zero sampled frames exceeded 500 ms. The [v395 game build](../evidence/goal53/runtime/v395-game-build.log) succeeded. The recovery camera follows the assigned backup vehicle using snapshot state.
+The [v452 suite](../evidence/goal53/runtime/v452-presentation-full-index.json) covers the 12 original fixed views and warmed Overview at 1920×1200. The v450 Development package used a fresh cook. The [v476 probe](../evidence/goal53/runtime/v476-interstand-probe-index.json) uses the same cooked content with the updated game binary and adds four visual-only equipment bays.
 
-The [v404 film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4) uses packaged footage from v400, v401 and v402. The [v403 edit](../artifacts/goal53-demo-readiness-20261217/v403-recovery-review.json) records the cuts. The score preserves all 1,800 decoded video frames. The [audio analysis](../evidence/goal53/runtime/v404-film-audio-analysis.json) records objective measurements. Subjective listening remains open.
+The [v463 film](../artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4) uses [v454](../artifacts/goal53-demo-readiness-20261217/v454-presentation-showcase.json), [v455](../artifacts/goal53-demo-readiness-20261217/v455-presentation-baggage.json) and [v456](../artifacts/goal53-demo-readiness-20261217/v456-presentation-taxi.json) viewport recordings. The [edit record](../artifacts/goal53-demo-readiness-20261217/v462-presenter-review.json) records cuts and hashes. The score preserves all 1,800 decoded video frames. The film predates the interstand dressing.
 
-The [v405 windowed launch](../evidence/goal53/runtime/v405-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging the outage, backup assignment and three completed pushbacks. Windows Security requested network access. No permission was granted. Manual presenter controls remain unverified.
+The field and apron experiment was rejected after visual review. The [v470 patch](../evidence/goal53/runtime/v470-field-apron-rejected.patch) records the trial, and the [overlay correction](../evidence/goal53/runtime/v466-overlay-provenance-correction.json) explains why the earlier local executable no longer reproduces v466. The corrected overlay copies the game binary. A [magenta diagnostic](../evidence/goal53/after/v473-material-diagnostic-cinematic-hero.png) confirmed that the apron material receives runtime parameters.
 
-### Earlier packaged evidence
+Additional [stand](../evidence/goal53/runtime/v460-presentation-stand-review.json) and [service](../evidence/goal53/runtime/v461-presentation-service-review.json) camera recordings were rejected for static framing and building occlusion respectively.
+
+## Earlier packaged evidence
 
 The [v364 suite](../evidence/goal53/runtime/v364-rural-relief-full-index.json) records all 12 fixed views and warmed Overview at 1920x1200. Fixed samples measured 63.0-84.9 FPS, warmed samples 66.7-69.6 FPS, and zero sampled frames exceeded 500 ms. These figures apply to the test host. Inspect [Overview](../evidence/goal53/after/v364-rural-relief-full-airport-overview.png), [active service](../evidence/goal53/after/v364-rural-relief-full-active-aircraft-service.png) and [equipment](../evidence/goal53/after/v364-rural-relief-full-gse-focused.png).
 

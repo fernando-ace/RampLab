@@ -1,66 +1,53 @@
 # Goal 53 internship demonstration runbook
 
-## Current live launcher
+## Present the demo
 
-The launcher defaults to the local v396 Win64 Development code-overlay package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and requests that Unreal UDP messaging transport be disabled for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
+1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
+2. Launch the local Shipping viewer from the repository root with the command below. The launcher waits for a rendered first frame. The package is a local build artifact.
+3. Introduce the synthetic airport and the simulator snapshot boundary. Follow the baggage task through the cart outage, backup reassignment and three completed departures. Use the Development logs for event evidence.
+4. Close the viewer after the demonstration. Keep the film available as a fallback.
 
 ```powershell
-.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
+.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed -PlaybackSpeed 36
 ```
 
-At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
+The default playback speed is 10×. A 36× run takes roughly 110 seconds after startup. Use `-FixedCamera 'Demo Baggage Follow'` for a fixed service view. The compact presenter panel can be expanded in the viewer. Manual control rehearsal remains unverified because a Windows Security firewall prompt appeared during the Shipping launch. No permission was granted or firewall setting changed. Resolve any prompt through the normal Windows process before presenting.
 
-**Readiness remains a review draft.** The [v398 suite](../evidence/goal53/runtime/v398-recovery-full-index.json) passed fixed and warmed performance gates on the test host. The [v404 film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v405 launch](../evidence/goal53/runtime/v405-live-launch-assessment.json) verified startup and event progression. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
+## Build the viewer
 
-Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
-
-## Rebuild the current scene
-
-The local v396 package is a code-only overlay using previously validated cooked content. The optional v354 baggage-detail package overlays v337 with the new camera code. The v362 package adds rural relief. On a fresh checkout, restore Cesium and build a complete package with the current source. The launcher can use that package through `-Executable`.
+Installations require Unreal Engine 5.8 and the Visual Studio C++ toolchain. Restore the pinned, publicly available CesiumForUnreal source into the project if absent. The synthetic airport needs no ion account. The following builds a Shipping viewer at the launcher's default location.
 
 ```powershell
 .\tools\goal53\restore_cesium_for_unreal.ps1
+python tools\goal53\generate_internship_showcase_scenario.py --check
 $project = (Resolve-Path '.\unreal\RampLabViewer\RampLabViewer.uproject').Path
-$archive = Join-Path $PWD 'artifacts\goal53-current-package'
-& 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output -unattended
-.\tools\goal53\launch_goal53_live_demo.ps1 -Executable .\artifacts\goal53-current-package\Windows\RampLabViewer.exe -Windowed
+$archive = Join-Path $PWD 'artifacts\goal53-presenter-shipping-v453'
+& 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output -unattended
+.\tools\goal53\launch_goal53_live_demo.ps1 -Executable "$archive\Windows\RampLabViewer.exe" -Windowed
 ```
 
-For code-only changes with identical content, configuration and plugins, `overlay_goal53_development_package.py` can reuse a validated cooked package and the newly built monolithic binary. The output uses NTFS hard links. Keep the source and overlay immutable. Changes to content or cook settings require a fresh cook. The [v337 overlay record](../evidence/goal53/runtime/v337-package-overlay.json) identifies the tested binary.
+For trace and performance evidence, build a separate Development package using the same command with `-clientconfig=Development` and a different archive directory. Run `capture_goal53_packaged_suite.py` with that executable, the internship scenario and a new label. Include `--warmed-overview` for the original warmed gate.
 
 ## Rebuild the review film
 
-The source recordings and their metadata are in `artifacts/goal53-demo-readiness-20261217`. The edit uses actual viewport frames, captions and a locally synthesized score. Outputs must be new files. The following commands reproduce the edit using the pinned local FFmpeg helper.
+The v463 film uses v454 showcase, v455 baggage and v456 taxi captures from the v450 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v462-presenter-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
 
 ```powershell
 python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
 $media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v400 --input "$media/v400-recovery-showcase.mp4" --baggage-input "$media/v400-recovery-showcase.mp4" --taxi-input "$media/v402-recovery-taxi.mp4" --baggage-detail-input "$media/v401-recovery-baggage.mp4" --output "$media/rebuilt-paced-review.mp4"
-python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-paced-review.mp4" --output "$media/rebuilt-paced-scored-review.mp4" --duration 75
+python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v454-presentation-showcase.mp4" --baggage-input "$media/v454-presentation-showcase.mp4" --taxi-input "$media/v456-presentation-taxi.mp4" --baggage-detail-input "$media/v455-presentation-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
+python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-presenter-review.mp4" --output "$media/rebuilt-presenter-scored.mp4" --duration 75
 ```
 
-The source captures use accelerated simulation playback. Camera cuts and captions are editorial. The recorded event log establishes the outage and reassignment. The score has objective loudness measurements and still needs subjective listening review.
+## Evidence and limitations
 
-The optional baggage close-follow camera is available in v354 and v362 or a fresh build of the current source. It activates when the director selects the baggage follow view. The [v360 launch](../evidence/goal53/runtime/v360-baggage-detail-live-assessment.json) verified a first frame with the fixed camera. Manual controls still require rehearsal.
+The [v477 suite](../evidence/goal53/runtime/v477-interstand-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v453 Shipping launch](../evidence/goal53/runtime/v453-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
 
-```powershell
-.\tools\goal53\launch_goal53_live_demo.ps1 -Executable .\artifacts\goal53-rural-relief-v362\Windows\RampLabViewer.exe -Windowed -BaggageDetail
-```
+The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. The Unreal viewer renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 
-## Presenter sequence
+## Historical build notes
 
-1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4). Explain that it uses edited packaged-runtime shots at 45x and 5x simulation playback.
-2. Launch the live viewer with `launch_goal53_live_demo.ps1 -Windowed`. The default 10x playback takes roughly six minutes. For a shorter rehearsal use `-PlaybackSpeed 36`.
-3. Explain how C++23 produces snapshots and events. Point to the baggage-cart outage and backup reassignment, then the three departures. The [v340 launch assessment](../evidence/goal53/runtime/v340-live-launch-assessment.json) records a 110-second accelerated run with those events.
-4. Close the viewer when finished. Manual camera-button interaction and presenter-led rehearsal still need verification. If a security prompt appears, leave it for the presenter to resolve through the normal Windows process.
-
-The review film and live scene use synthetic airport data. Static scenery has no operational authority. The original visual gate remains open.
-
-## What this demonstrates
-
-The C++23 simulator owns scenario time, route plans, vehicle state, service assignment, disruption events, replanning, and turnaround completion. The Unreal viewer renders snapshots and events and selects camera presets from simulator time; it does not decide operations or move actors independently. Seed 42 produces staggered AX101, AR401 and AR502 arrivals, gate service, baggage-cart outage and backup reassignment, a baggage-duration change, taxi-out and three completed departures. The [repeat-run CLI record](../evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-simulator-regression.json) confirms the same event digest on two runs, one reassignment, zero unresolved service requests or collisions, and 23.6 m minimum vehicle separation. All three flights incur delays (average departure delay about 17.7 minutes) and average turnaround is about 43 minutes; present this as an engine and recovery demonstration, not optimized airline operations. The [latest Goal 53 report](goal53-asset-first-production-visuals.md) states the failed visual gate and measured performance results.
-
-The airport is synthetic scenery. It is not a validated operational digital twin. KAUO remains `DATA_BLOCKED`; no authoritative geometry or operational capability is implied. No spending or account actions are part of this workflow.
+Older package paths and assessments below are retained for evidence history.
 
 ## Optional Windows D3D12 PSO cache collection
 

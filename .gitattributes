@@ -105,3 +105,5 @@ evidence/goal53/runtime/v470-apron-probe-*.log -text
 evidence/goal53/runtime/v473-material-diagnostic-*.log -text
 evidence/goal53/runtime/v476-interstand-probe-*.log -text
 evidence/goal53/runtime/v470-field-apron-rejected.patch -text
+
+evidence/goal53/runtime/v477-interstand-full-*.log -text
