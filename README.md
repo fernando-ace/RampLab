@@ -6,17 +6,17 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
+[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft and service | Ground equipment |
 | --- | --- |
 | ![Packaged active aircraft service](evidence/goal53/after/v339-connected-frontage-full-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v339-connected-frontage-full-gse-focused.png) |
 
-The film is a review draft from actual packaged playback at 45x simulation speed on the earlier v304 package. It shows a simulator-driven baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
+The film is a 75-second review draft from the v337 packaged runtime. Edited shots use 45x playback and a 5x taxi segment. The simulator records a baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
 
-[Review the film contact sheet](evidence/goal53/v321-viewport-review-contact.jpg) · [View the airport overview](evidence/goal53/after/v339-connected-frontage-full-airport-overview.png)
+[Review the film contact sheet](evidence/goal53/v350-paced-review-contact-small.jpg) · [View the airport overview](evidence/goal53/after/v339-connected-frontage-full-airport-overview.png)
 
-The [v339 fixed suite](evidence/goal53/runtime/v339-connected-frontage-full-index.json) measured 60.5–75.2 FPS, with warmed Overview at 61.1–64.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
+The [v339 fixed suite](evidence/goal53/runtime/v339-connected-frontage-full-index.json) measured 63.7–84.3 FPS, with warmed Overview at 68.0–70.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v330-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
 
 ## Architecture
 

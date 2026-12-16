@@ -51,3 +51,5 @@ artifacts/goal53-demo-readiness-20261217/v344-connected-showcase.runtime.log -te
 artifacts/goal53-demo-readiness-20261217/v345-connected-baggage.runtime.log -text
 
 artifacts/goal53-demo-readiness-20261217/v348-slow-taxi.runtime.log -text
+
+artifacts/goal53-demo-readiness-20261217/v352-slow-service.runtime.log -text

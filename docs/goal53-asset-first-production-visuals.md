@@ -9,9 +9,9 @@ Prepare a compelling, reliable RampLab demonstration for a prospective Autonoma.
 | Coherent, realistic airport with credible aircraft, GSE, pavement, lighting and environmental detail | FAIL. Close views have improved; wide apron and terrain remain sparse, and aircraft and equipment still show simplifications. |
 | Taxi, ground service, baggage and turnarounds visibly follow simulator state | PASS for recorded scenario and logged events. Presentation clarity remains limited in some views. |
 | Disruption and intelligent recovery visible and traceable to the simulator | PASS for cart outage and backup reassignment in the recorded scenario. |
-| Professional cinematic framing and smooth movement | PARTIAL. Native viewport recording improves frame continuity. Film uses 45x simulation playback and some shots repeat. |
+| Professional cinematic framing and smooth movement | PARTIAL. Native viewport recording improves frame continuity. The film combines 45x playback with a 5x taxi shot. Some service shots remain visually static. |
 | Reliable live demonstration | PARTIAL. Automated launch and accelerated replay tested. Presenter-led control rehearsal remains unverified. |
-| 60-90 second real-runtime demonstration film | REVIEW DRAFT. [75-second film](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.json), [contact sheet](../evidence/goal53/v321-viewport-review-contact.jpg). Subjective audio review remains open. |
+| 60-90 second real-runtime demonstration film | REVIEW DRAFT. [75-second film](../artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.json), [contact sheet](../evidence/goal53/v350-paced-review-contact-small.jpg). Subjective audio review remains open. |
 | Polished README, architecture, screenshots and launch instructions | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
 | Original visual and runtime acceptance gates | Visual FAIL. Original 12 reference views and warmed Overview PASS on test host. Three portfolio-quality views and airport-wide realism remain unproven. |
 | Safety, deterministic regression and build validation | PASS for fresh [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json), Editor and Win64 Development build. |
@@ -23,7 +23,7 @@ The [v339 suite](../evidence/goal53/runtime/v339-connected-frontage-full-index.j
 
 The v337 package is a code-only overlay of v304 cooked content with the newly built game binary. Both Editor and Win64 Development targets built successfully. The original slab texture required a rebuilt Editor and a fresh v304 cook. Earlier cooks used a fallback texture.
 
-The film uses the earlier v304 build. Its sources [v315](../artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.json) and [v316](../artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.json) are actual packaged viewport recordings. The edit preserves real frames, with an original locally synthesized score. The [edit record](../artifacts/goal53-demo-readiness-20261217/v320-viewport-review.json) describes the cuts. The visual review does not establish commercial-quality airport realism.
+The film uses the v337 packaged runtime. Its sources [v344](../artifacts/goal53-demo-readiness-20261217/v344-connected-showcase.json), [v345](../artifacts/goal53-demo-readiness-20261217/v345-connected-baggage.json) and [v348](../artifacts/goal53-demo-readiness-20261217/v348-slow-taxi.json) are actual packaged viewport recordings at 45x and 5x playback. The [edit record](../artifacts/goal53-demo-readiness-20261217/v350-paced-review.json) describes the cuts. The scored film preserves all 1,800 decoded video frames. The [audio measurement](../evidence/goal53/runtime/v351-film-audio-analysis.json) reports -21.89 LUFS integrated and -9.33 dBTP. Subjective listening remains unverified. The visual review does not establish commercial-quality airport realism.
 
 An opt-in pre-roll replays the authoritative event queue for capture. The v325 code-only overlay used v304 cooked content and the newly built game binary. A fresh v324 cook failed with Zen insufficient storage. The [pre-roll preview](../evidence/goal53/v326-preroll-preview-contact.jpg) confirmed the outage and reassignment, but camera settling and shadowed equipment made the shot unsuitable for the film. A subsequent capture exhausted temporary disk space. The normal live workflow does not require pre-roll or raw video buffers. The [v340 live launch](../evidence/goal53/runtime/v340-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging one outage, one reassignment and three completed pushbacks. Manual controls remain unverified.
 
@@ -38,7 +38,9 @@ An opt-in pre-roll replays the authoritative event queue for capture. The v325 c
 | Environment | FAIL. The airport has identifiable facilities and a sky, while terrain and repeated frontage remain sparse. |
 | Composition | FAIL. The service and equipment views are useful for explanation. Three portfolio-quality views have not been established. |
 
-The [v341 control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed subsystem actions. It did not exercise manual UI clicks. The latest live launch and fixed suite use the v337 overlay. The review film still uses the earlier v304 scene.
+The [v341 control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed subsystem actions. It did not exercise manual UI clicks. The latest live launch, fixed suite and review film use the v337 overlay.
+
+A slower [v352 baggage follow experiment](../evidence/goal53/v352-service-contact.jpg) was excluded from the film because the composition showed little visible movement. Its local preview is not acceptance evidence.
 
 ## Current disposition - VISUAL_GATE_BLOCKED
 

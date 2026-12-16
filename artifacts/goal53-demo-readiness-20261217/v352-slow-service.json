@@ -1,0 +1,28 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-connected-frontage-v337/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "2137e4fd2bf2163d8f789839299519a68fd021db39c05432a068c99d90eda081",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Baggage Follow",
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 1930,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 360,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 15.218482,
+    "observed_capture_fps": 23.655447,
+    "runtime_tick_fps": 86.536215
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-demo-readiness-20261217/v352-slow-service.mp4",
+  "video_sha256": "0dfc5e1b4eb5753eef1396d029c3a9f57a04878d896deb68f9e15429ed3308cb",
+  "spend_usd": 0
+}

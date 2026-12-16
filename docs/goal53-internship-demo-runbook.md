@@ -10,7 +10,7 @@ The launcher defaults to the local v337 Win64 Development code-overlay package a
 
 At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
 
-**Readiness remains a review draft.** The [v289 suite](../evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v281 film](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) contains 73 seconds of packaged footage. The [v268 equipment review](../evidence/goal53/runtime/v268-grounded-gpu-spot-index.json) verifies the grounded power units. The airport-wide visual gate remains open. The [v290 internal control check](../evidence/goal53/runtime/v290-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal; a separate windowed launch encountered a firewall prompt that was left untouched. KAUO remains `DATA_BLOCKED` and spend is $0.
+**Readiness remains a review draft.** The [v339 suite](../evidence/goal53/runtime/v339-connected-frontage-full-index.json) passed fixed and warmed performance gates on the test host. The [v351 film](../artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v341 internal control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
 
 Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
 
@@ -28,9 +28,22 @@ $archive = Join-Path $PWD 'artifacts\goal53-current-package'
 
 For code-only changes with identical content, configuration and plugins, `overlay_goal53_development_package.py` can reuse a validated cooked package and the newly built monolithic binary. The output uses NTFS hard links. Keep the source and overlay immutable. Changes to content or cook settings require a fresh cook. The [v337 overlay record](../evidence/goal53/runtime/v337-package-overlay.json) identifies the tested binary.
 
+## Rebuild the review film
+
+The source recordings and their metadata are in `artifacts/goal53-demo-readiness-20261217`. The edit uses actual viewport frames, captions and a locally synthesized score. Outputs must be new files. The following commands reproduce the edit using the pinned local FFmpeg helper.
+
+```powershell
+python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
+$media = 'artifacts/goal53-demo-readiness-20261217'
+python tools/goal53/assemble_goal53_showcase.py --timeline v348 --input "$media/v344-connected-showcase.mp4" --baggage-input "$media/v345-connected-baggage.mp4" --taxi-input "$media/v348-slow-taxi.mp4" --output "$media/rebuilt-paced-review.mp4"
+python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-paced-review.mp4" --output "$media/rebuilt-paced-scored-review.mp4" --duration 75
+```
+
+The source captures use accelerated simulation playback. Camera cuts and captions are editorial. The recorded event log establishes the outage and reassignment. The score has objective loudness measurements and still needs subjective listening review.
+
 ## Presenter sequence
 
-1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v321-viewport-scored-review.mp4). Explain that it uses 45x simulation playback and edited camera cuts.
+1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v351-paced-scored-review.mp4). Explain that it uses edited packaged-runtime shots at 45x and 5x simulation playback.
 2. Launch the live viewer with `launch_goal53_live_demo.ps1 -Windowed`. The default 10x playback takes roughly six minutes. For a shorter rehearsal use `-PlaybackSpeed 36`.
 3. Explain how C++23 produces snapshots and events. Point to the baggage-cart outage and backup reassignment, then the three departures. The [v340 launch assessment](../evidence/goal53/runtime/v340-live-launch-assessment.json) records a 110-second accelerated run with those events.
 4. Close the viewer when finished. Manual camera-button interaction and presenter-led rehearsal still need verification. If a security prompt appears, leave it for the presenter to resolve through the normal Windows process.
