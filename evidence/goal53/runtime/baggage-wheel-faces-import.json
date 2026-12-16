@@ -1,0 +1,437 @@
+{
+  "static_mesh_only": true,
+  "imported": [
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTractor.fbx",
+      "source_fbx_sha256": "53C5833A8CED4086A010D7A5ED4BD1540EE80CDF3EBDF2491A1C5875BC20E947",
+      "lod_count": 3,
+      "lod0_triangles": 107072,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___chassis_graphite",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___safety_amber_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_safety_amber_enamel.MI_gse_safety_amber_enamel"
+        },
+        {
+          "slot": "GSE___deep_amber_panels",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "GSE___reflective_safety_tape",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___LED_lens",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "slot": "GSE___seat_vinyl",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "slot": "GSE___smoked_laminated_glass",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "slot": "GSE___tail_lamp",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE45FB6758) {x: 149.250004, y: 72.000004, z: 80.000731}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant1",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTractor_Variant1.fbx",
+      "source_fbx_sha256": "ED466F883BDE1C37D82EEA7D18D187B5C06CA700861792B967512EC1CF2DEC7C",
+      "lod_count": 3,
+      "lod0_triangles": 103240,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___chassis_graphite_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___airline_services_blue_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_airline_services_blue_enamel.MI_gse_airline_services_blue_enamel"
+        },
+        {
+          "slot": "GSE___deep_amber_panels_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___reflective_safety_tape_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___LED_lens_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        },
+        {
+          "slot": "GSE___seat_vinyl_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "slot": "GSE___smoked_laminated_glass_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "slot": "GSE___tail_lamp_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FDD8E262D8) {x: 156.549995, y: 82.471504, z: 114.580648}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant2",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTractor_Variant2.fbx",
+      "source_fbx_sha256": "8B6D5CD9289F707F379267196CD8B7483E1D144C0EF4B9B1E3C603412E81BC74",
+      "lod_count": 3,
+      "lod0_triangles": 114184,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___chassis_graphite_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___aviation_white_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_aviation_white_enamel.MI_gse_aviation_white_enamel"
+        },
+        {
+          "slot": "GSE___deep_amber_panels_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___reflective_safety_tape_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___LED_lens_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        },
+        {
+          "slot": "GSE___seat_vinyl_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "slot": "GSE___smoked_laminated_glass_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "slot": "GSE___tail_lamp_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE45FBC358) {x: 156.549995, y: 82.471504, z: 114.580648}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTractor_Variant3",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTractor_Variant3.fbx",
+      "source_fbx_sha256": "A8E5299162592656BE0BAED49772290CFA464FF7E1B5F0B033AAFE03E0E1B5BC",
+      "lod_count": 3,
+      "lod0_triangles": 110200,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___chassis_graphite_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___safety_red_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel.MI_gse_safety_red_enamel"
+        },
+        {
+          "slot": "GSE___deep_amber_panels_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___reflective_safety_tape_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___LED_lens_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        },
+        {
+          "slot": "GSE___seat_vinyl_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_seat_vinyl.MI_gse_seat_vinyl"
+        },
+        {
+          "slot": "GSE___smoked_laminated_glass_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_smoked_laminated_glass.MI_gse_smoked_laminated_glass"
+        },
+        {
+          "slot": "GSE___tail_lamp_003",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FDDB1C82D8) {x: 156.549995, y: 82.471504, z: 114.580648}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer.fbx",
+      "source_fbx_sha256": "6BCC56AA8C4C216852BCAC7ECE933022D8BBF98DFCC2FD6719E9D02D3D415EAF",
+      "lod_count": 3,
+      "lod0_triangles": 80504,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___reflective_safety_tape",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___chassis_graphite",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "Trailer___graphite_weather_curtain",
+          "asset": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___tail_lamp",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___deep_amber_panels",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "Baggage___navy_textile",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_navy_textile.MI_baggage_navy_textile"
+        },
+        {
+          "slot": "Baggage___canvas",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_canvas.MI_baggage_canvas"
+        },
+        {
+          "slot": "Baggage___oxblood_textile",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_oxblood_textile.MI_baggage_oxblood_textile"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE45FBBD98) {x: 271.150002, y: 94.233604, z: 85.580187}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant1",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer_Variant1.fbx",
+      "source_fbx_sha256": "6B838DC5E9A2555B3B3A62955E3B5C0884CD554F3A691800EE56F22E2D77330E",
+      "lod_count": 3,
+      "lod0_triangles": 80504,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___reflective_safety_tape_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___chassis_graphite_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "Trailer___graphite_weather_curtain_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___tail_lamp_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___deep_amber_panels_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "Baggage___navy_textile_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_navy_textile.MI_baggage_navy_textile"
+        },
+        {
+          "slot": "Baggage___canvas_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_canvas.MI_baggage_canvas"
+        },
+        {
+          "slot": "Baggage___oxblood_textile_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_oxblood_textile.MI_baggage_oxblood_textile"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy_001",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE527F6648) {x: 271.150002, y: 94.233604, z: 85.580187}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant2",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer_Variant2.fbx",
+      "source_fbx_sha256": "9887061B66790D5521662FE120278B74D7391DDBB61F915BC604448FB014E93C",
+      "lod_count": 3,
+      "lod0_triangles": 79992,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___reflective_safety_tape_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___chassis_graphite_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "Trailer___graphite_weather_curtain_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___tail_lamp_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___deep_amber_panels_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "Baggage___canvas_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_canvas.MI_baggage_canvas"
+        },
+        {
+          "slot": "Baggage___oxblood_textile_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_oxblood_textile.MI_baggage_oxblood_textile"
+        },
+        {
+          "slot": "Baggage___navy_textile_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_navy_textile.MI_baggage_navy_textile"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy_002",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE4AFD4798) {x: 271.150002, y: 94.233604, z: 85.580187}>"
+    },
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabBaggageTrailer_Variant3",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabBaggageTrailer_Variant3.fbx",
+      "source_fbx_sha256": "A9B64688312425679AE7BBF9203CBD6FA9CF0BF66EAD8877DD3E9D1A50D8E5CC",
+      "lod_count": 3,
+      "lod0_triangles": 81648,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___reflective_safety_tape",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___chassis_graphite",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "Trailer___graphite_weather_curtain",
+          "asset": "/Game/Goal53/GSE/PBR/MI_trailer_graphite_weather_curtain.MI_trailer_graphite_weather_curtain"
+        },
+        {
+          "slot": "GSE___tail_lamp",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___deep_amber_panels",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_deep_amber_panels.MI_gse_deep_amber_panels"
+        },
+        {
+          "slot": "Baggage___canvas",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_canvas.MI_baggage_canvas"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "Baggage___oxblood_textile",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_oxblood_textile.MI_baggage_oxblood_textile"
+        },
+        {
+          "slot": "Baggage___navy_textile",
+          "asset": "/Game/Goal53/GSE/PBR/MI_baggage_navy_textile.MI_baggage_navy_textile"
+        },
+        {
+          "slot": "GSE___wheel_alloy",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x000001FE4AFDE858) {x: 271.150002, y: 94.233604, z: 85.580187}>"
+    }
+  ]
+}
