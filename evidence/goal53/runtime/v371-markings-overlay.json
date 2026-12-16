@@ -1,0 +1,17 @@
+{
+  "method": "NTFS hard-linked code-only overlay",
+  "source_package": "artifacts/goal53-rural-relief-v362/Windows",
+  "output_package": "artifacts/goal53-markings-v371/Windows",
+  "source_commit": "366ccf1f",
+  "binary_sha256": "1746b7bdb5cc56a2a4a9bfd103f1dee9e496844f4d2b9e38e3d8a2d68b6a7237",
+  "build_log": "evidence/goal53/runtime/v370-game-build.log",
+  "build_flags": [
+    "-WaitMutex",
+    "-NoHotReload",
+    "-NoDebugInfo",
+    "-MaxParallelActions=6"
+  ],
+  "scope": "Visual service-road edges and stand stop bars derived from existing synthetic airport design",
+  "simulator_geometry_changed": false,
+  "spend_usd": 0
+}

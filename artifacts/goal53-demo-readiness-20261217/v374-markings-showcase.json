@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-markings-v371/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "1746b7bdb5cc56a2a4a9bfd103f1dee9e496844f4d2b9e38e3d8a2d68b6a7237",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": null,
+  "baggage_detail_camera": false,
+  "playback_speed": 45.0,
+  "target_fps": 24,
+  "simulation_start_second": 0,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 2040,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 85.214332,
+    "observed_capture_fps": 23.939635,
+    "runtime_tick_fps": 75.948463
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v374-markings-showcase.mp4",
+  "video_sha256": "8f53920ed05bedaeb6b0fd82a9e8a01ea23c86de542c775c92499bb2eae0d16b",
+  "spend_usd": 0
+}
