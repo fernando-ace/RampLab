@@ -43,6 +43,23 @@ A supplementary packaged [active Overview at simulation second 1490](../evidence
 
 KAUO remains `DATA_BLOCKED`; spend remains $0.
 
+## Current review — v202 Shipping live-demo rehearsal — 2026-12-15
+
+I relaunched the existing Win64 Shipping package through the documented [live-demo launcher](../tools/goal53/launch_goal53_live_demo.ps1) at 12× playback in windowed mode. The launcher correctly waited for a rendered viewport and produced a clean 1536×960 first frame with the synthetic airport, aircraft-follow composition, operations panel, and presenter controls. The package and scenario hashes and screenshot are recorded in the [v202 assessment](../evidence/goal53/internship-demo-readiness-20261216/v202-shipping-live-rehearsal/assessment.json).
+
+During direct inspection of the running window, Windows Security displayed a prompt asking to allow public/private network access for RampLab Viewer. I left the prompt unanswered, made no firewall or network-policy changes, and stopped the process. This disagrees with the prior v188 observation that no prompt appeared, so treat firewall behavior as environment-dependent and unresolved. The presenter’s camera-button switching and full live walkthrough remain unverified. The first frame itself still shows an extensive simple turf foreground and sparse environment; it is not a visual acceptance pass.
+
+| Goal 53 area | v202 result |
+|---|---|
+| Shipping package startup and readiness detection | PASS; the actual packaged viewport produced a hash-bound 1536×960 first frame |
+| Windows Security / firewall prompt | UNRESOLVED; observed over the live session and left unanswered |
+| Camera-button operation and full walkthrough | NOT VERIFIED; prompt prevented unobstructed presenter interaction |
+| Shipping performance and full-session recovery story | NOT MEASURED in this rehearsal |
+| Original airport-wide visual acceptance | FAIL; flat turf, broad pavement, and sparse dressing remain visible |
+| Goal 53 completion | NO; visual, video, runtime, and live-rehearsal gates remain open |
+
+KAUO remains `DATA_BLOCKED`; spend remains $0. The original Goal 53 criteria and performance thresholds are unchanged.
+
 ## Current review — v192 packaged performance suite — 2026-12-16
 
 I reran all 12 unchanged Goal 53 reference cameras in the actual Win64 Development package built from the v190 service-camera source. The run used the unchanged `internship_showcase.yaml`, project-default D3D12, 1920×1200, presentation/debug modes as originally defined, and left the shared runtime manifest and pre-existing local capture-tool edits untouched. All 12 views passed the original 45 FPS floor: 33 runtime telemetry samples ranged from 56.7 to 75.2 FPS, and every sampled `frames_over_500ms` value was zero. The independent [v192 fixed-suite index](../evidence/goal53/runtime/v192-service-side-full-suite-index.json) binds each actual screenshot and log to the package, scenario, and source commit. The [review contact sheet](../evidence/goal53/internship-demo-readiness-20261216/v192-full-suite-contact.jpg) contains all 12 captures.
