@@ -1,0 +1,81 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v246-workshop-showcase-source.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v250-workshop-captioned-review.mp4",
+  "source_sha256": "977277f099a378bf0b73ecfe6f41382fb9f56f0339e4a95c60175e24ce771f14",
+  "output_sha256": "c25409262c0c7883b363608c0378d6a413f2589277a79556aed6ec8d6b47345f",
+  "cuts_source_seconds": [
+    [
+      0,
+      26
+    ],
+    [
+      34,
+      63
+    ],
+    [
+      66,
+      77
+    ],
+    [
+      78.5,
+      84
+    ]
+  ],
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "Synthetic airport operations"
+    ],
+    [
+      3,
+      12,
+      "Aircraft taxi | simulator routes"
+    ],
+    [
+      12,
+      20,
+      "Turnarounds | shared service resources"
+    ],
+    [
+      20,
+      26,
+      "Baggage cart unavailable | backup assigned"
+    ],
+    [
+      26,
+      34,
+      "Recovery | authoritative C++23 state"
+    ],
+    [
+      34,
+      40.5,
+      "Baggage handling | service in progress"
+    ],
+    [
+      40.5,
+      55,
+      "Departures | simulator-controlled taxi"
+    ],
+    [
+      55,
+      63.6,
+      "Final departure | surface operations"
+    ],
+    [
+      63.6,
+      66,
+      "Three flight objectives completed"
+    ],
+    [
+      66,
+      71.5,
+      "RampLab | synthetic demonstration"
+    ]
+  ],
+  "duration_seconds": 71.5,
+  "processing": "Source cuts and text overlays; no generated scene frames",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}

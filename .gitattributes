@@ -13,3 +13,4 @@ evidence/goal53/runtime/v238-simulator-regression.log -text
 evidence/goal53/runtime/v241-turf-full-suite-*.log -text
 artifacts/goal53-demo-readiness-20261217/v246-workshop-showcase-source.runtime.log -text
 evidence/goal53/runtime/v249-workshop-full-suite-*.log -text
+evidence/goal53/runtime/v252-live-launch.runtime.log -text
