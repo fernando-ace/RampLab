@@ -25,3 +25,6 @@ evidence/goal53/runtime/v268-grounded-gpu-spot-*.log -text
 evidence/goal53/runtime/v269-grounded-gpu-full-suite-*.log -text
 artifacts/goal53-demo-readiness-20261217/v270-baggage-follow-source.runtime.log -text
 evidence/goal53/runtime/v274-live-launch.runtime.log -text
+evidence/goal53/runtime/v284-mowing-spot-*.log -text
+evidence/goal53/runtime/v286-mowing-fixed-spot-*.log -text
+evidence/goal53/runtime/v288-subtle-mowing-spot-*.log -text
