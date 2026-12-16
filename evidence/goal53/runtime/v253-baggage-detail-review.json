@@ -1,0 +1,27 @@
+{
+  "status": "Rejected for final edit",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "executable": "artifacts/goal53-workshop-v245/Windows/RampLabViewer.exe",
+    "runtime_executable": "artifacts/goal53-workshop-v245/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "dc177b9e4cf8f6bccfd1586f0aa8a3cf661ed401adf12e9c3ce2999a41e5997e",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "camera": "Baggage Train Detail",
+    "rhi_override": "default",
+    "camera_sequence": "one-shot camera override",
+    "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+    "playback_speed": 10.0,
+    "resolution": "1920x1200",
+    "target_fps": 30,
+    "startup_settle_seconds": 4.0,
+    "expected_frames": 300,
+    "preview_only": true,
+    "capture_wall_seconds": 11.02,
+    "video": "artifacts/goal53-demo-readiness-20261217/v253-baggage-detail-preview.mp4"
+  },
+  "frame": "evidence/goal53/after/v253-baggage-detail-preview.png",
+  "frame_sha256": "915b443aa9e8772eee5a867c958854676fb6b9ef673887abb575d59bd1099f4e",
+  "video_sha256": "7f4341acd22243da8bcd6d044dde1e8c3564c303eae2e4ad4444f61266821e0f",
+  "review": "Dedicated camera shows parked equipment at useful scale, but the foreground power unit appears suspended and obscures the train. The shot does not show simulator-driven service movement. Retain the paired service footage in v251 pending a stronger detail composition."
+}
