@@ -1,0 +1,10 @@
+{
+  "video": "artifacts\\goal53-demo-readiness-20261217\\v351-paced-scored-review.mp4",
+  "sha256": "08599ad018356f2898ff7950beb87e5840d39e81c66537fc7b48404c1aa9ead4",
+  "method": "FFmpeg loudnorm EBU R128 input measurement",
+  "integrated_lufs": -21.89,
+  "true_peak_dbtp": -9.33,
+  "loudness_range_lu": 2.7,
+  "subjective_audio_review": "not performed",
+  "spend_usd": 0
+}

@@ -1,0 +1,28 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-connected-frontage-v337/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "2137e4fd2bf2163d8f789839299519a68fd021db39c05432a068c99d90eda081",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Taxi Follow",
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 530,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 720,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 30.280286,
+    "observed_capture_fps": 23.777847,
+    "runtime_tick_fps": 80.009387
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-demo-readiness-20261217/v348-slow-taxi.mp4",
+  "video_sha256": "758ca873d7924dad21638c3ac3bd4b9fa3a7eb571166b8010c0c2fa960f45e08",
+  "spend_usd": 0
+}
