@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-apron-wear-v234\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-turf-v238\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_showcase.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -14,6 +14,8 @@ $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Push-Location $repositoryRoot
 try {
     $resolvedExecutable = (Resolve-Path $Executable).Path
+    $gameBinary = Join-Path (Split-Path $resolvedExecutable -Parent) 'RampLabViewer\Binaries\Win64\RampLabViewer.exe'
+    if (Test-Path -LiteralPath $gameBinary) { $resolvedExecutable = $gameBinary }
     $resolvedScenario = (Resolve-Path $Scenario).Path
     $runtimeDirectory = Split-Path $resolvedExecutable -Parent
     $runDirectory = Join-Path $repositoryRoot 'artifacts\goal53-live-demo'

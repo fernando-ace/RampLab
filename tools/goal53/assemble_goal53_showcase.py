@@ -1,0 +1,79 @@
+"""Assemble a captioned review film from genuine packaged-runtime footage."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'artifacts/goal53-demo-readiness-20261206/video-tooling'))
+import imageio_ffmpeg
+
+# Source seconds refer to the v240 Windows Graphics Capture recording.
+CUTS = ((0, 26), (34, 63), (66, 77), (78.5, 84))
+CHAPTERS = (
+    (0, 3, 'Synthetic airport operations'),
+    (3, 12, 'Aircraft taxi | simulator routes'),
+    (12, 20, 'Turnarounds | shared service resources'),
+    (20, 26, 'Baggage outage | backup reassigned'),
+    (26, 34, 'Recovery | authoritative C++23 state'),
+    (34, 40.5, 'Baggage handling | service in progress'),
+    (40.5, 55.5, 'Departures | simulator-controlled taxi'),
+    (55.5, 62, 'Final departure | surface operations'),
+    (62, 66.5, 'Three flight objectives completed'),
+    (66.5, 72, 'RampLab | synthetic demonstration'),
+)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    source, output = args.input.resolve(), args.output.resolve()
+    if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
+        parser.error('Input must exist and output and metadata must be new')
+    font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
+    if not font.is_file():
+        parser.error('Segoe UI Bold is required')
+    font_arg = font.as_posix().replace(':', r'\:')
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'warning']
+    filters = []
+    for index, (start, end) in enumerate(CUTS):
+        command += ['-ss', str(start), '-t', str(end - start), '-i', str(source)]
+        filters.append(f'[{index}:v]setpts=PTS-STARTPTS,setsar=1[v{index}]')
+    inputs = ''.join(f'[v{i}]' for i in range(len(CUTS)))
+    overlay = [f"drawbox=x=40:y=38:w=770:h=102:color=0x111d27@0.80:t=fill",
+               'drawbox=x=40:y=38:w=5:h=102:color=0xeab34d:t=fill',
+               f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
+               'x=64:y=49:fontsize=19:fontcolor=0xeab34d']
+    for start, end, title in CHAPTERS:
+        overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':x=64:y=82:"
+                       f"fontsize=30:fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
+    filters.append(f'{inputs}concat=n={len(CUTS)}:v=1:a=0[cut]')
+    filters.append('[cut]' + ','.join(overlay) + '[out]')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    command += ['-filter_complex', ';'.join(filters), '-map', '[out]', '-an',
+                '-fps_mode', 'vfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
+                '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(output)]
+    subprocess.run(command, check=True)
+    metadata = {'status': 'Review draft from packaged runtime', 'source_sha256': sha256(source),
+                'output_sha256': sha256(output), 'cuts_source_seconds': CUTS,
+                'chapters_output_seconds': CHAPTERS, 'duration_seconds': sum(b-a for a,b in CUTS),
+                'processing': 'Source cuts and text overlays; no generated scene frames',
+                'visual_acceptance': 'Requires direct review', 'spend_usd': 0}
+    output.with_suffix('.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
