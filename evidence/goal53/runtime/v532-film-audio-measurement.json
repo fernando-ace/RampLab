@@ -1,0 +1,9 @@
+{
+  "video": "artifacts/goal53-demo-readiness-v528/v532-scored-review.mp4",
+  "sha256": "9158de585c60c98b9210609fca0dbb730d960e7fd3a7123983f7d53682174dc8",
+  "measurement": "FFmpeg loudnorm input measurement",
+  "integrated_lufs": -21.89,
+  "true_peak_dbtp": -9.33,
+  "loudness_range_lu": 2.7,
+  "subjective_listening": "Unverified"
+}
