@@ -38,7 +38,7 @@ The simulator owns routes, assignments, vehicle states, service timing and recov
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v504-field-full-index.json). Fixed samples measured 62.4–82.2 FPS and warmed Overview 67.7–70.0 FPS on the test host, with zero sampled frames above 500 ms.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v504-field-full-index.json). Fixed samples measured 59.6–79.9 FPS and warmed Overview 64.9–67.1 FPS on the test host, with zero sampled frames above 500 ms.
 
 ## Run locally
 

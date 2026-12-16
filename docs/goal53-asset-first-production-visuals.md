@@ -5147,6 +5147,10 @@ To address the v207 cut's weak first image, I tested the frame sequence at the o
 
 This improves the opening and pacing only. The shots still show sparse terrain, extensive empty pavement, small distant equipment and limited visual variety; there is no soundtrack. It remains a local untracked review cut and is not the final employer video. The actual runtime footage and simulator event sequence are unchanged; baggage-cart outage recovery and all three departures remain evidenced in the source capture. No simulator, safety, airport-design, KAUO, or runtime performance behavior changed. The Goal 53 visual and employer-readiness gates remain **FAIL / INCOMPLETE**.
 
+## Apron material probe
+
+The [v515 packaged probes](../evidence/goal53/runtime/v515-concrete-probe-index.json) remove the slab atlas assignment and use the project-owned concrete albedo. Three views measured 61.1–74.2 FPS with zero sampled frames over 500 ms. The active-service image still shows repeated surface detail, and the overview remains sparse. This is a three-view probe, not a replacement for the full v504 suite or a visual sign-off. The [source provenance](../evidence/goal53/runtime/v515-concrete-source-provenance.json) identifies the code-only overlay.
+
 ## Continuous field surface review
 
 The original relief mesh sat three meters below the static terrain across the flat airport, hiding its material. The revised relief follows the same height function as the tree roots and sits just below paved surfaces. The [source provenance](../evidence/goal53/runtime/v504-source-provenance.json) explains why the capture index records the previous commit. The full packaged suite passed performance thresholds. The visual gate remains open because the apron and airport-wide composition still lack sufficient detail.
