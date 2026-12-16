@@ -1,0 +1,35 @@
+{
+  "capture_metadata": {
+    "runtime": "Packaged Win64 Unreal Development",
+    "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+    "executable": "artifacts/goal53-presentation-v450/Windows/RampLabViewer.exe",
+    "runtime_executable_sha256": "33e6a7549c0f2121688d39cdbb9b75d7c3e53a3bace62098c5919f2e3777cb07",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+    "camera": "Demo Service Follow",
+    "baggage_detail_camera": false,
+    "playback_speed": 5.0,
+    "target_fps": 24,
+    "simulation_start_second": 1550,
+    "capture_delay_seconds": 8,
+    "viewport_manifest": {
+      "status": "complete",
+      "frame_count": 1440,
+      "target_fps": 24,
+      "viewport_width": 1536,
+      "viewport_height": 960,
+      "elapsed_wall_seconds": 60.213618,
+      "observed_capture_fps": 23.914856,
+      "runtime_tick_fps": 85.58304
+    },
+    "adjacent_identical_raw_frames": 0,
+    "preview_only": false,
+    "video": "artifacts/goal53-demo-readiness-20261217/v461-presentation-service.mp4",
+    "video_sha256": "322287c2ccc8599c0f06584bb033f0aff38f0b29b3c4d2d305b1fc14fdd64523",
+    "spend_usd": 0
+  },
+  "contact_sheet": "evidence/goal53/v461-presentation-service-contact.jpg",
+  "assessment": "Camera clips through buildings and produces obstructed frames; rejected for the film.",
+  "selected_for_film": false,
+  "raw_recording": "local artifact; regenerate using capture_metadata settings"
+}

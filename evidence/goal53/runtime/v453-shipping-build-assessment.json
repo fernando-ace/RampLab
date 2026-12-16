@@ -1,0 +1,12 @@
+{
+  "shipping_build": "Succeeded",
+  "shipping_stage": "Succeeded with -skipbuild -skipcook using v450 cooked content",
+  "development_fresh_cook": "v450 BuildCookRun succeeded",
+  "shipping_binary_sha256": "41780d0a09f07979d83f91c5421a985a0f666a22f5fab0bf387398c805c2891a",
+  "logs": {
+    "artifacts/goal53-v453-shipping-build.log": "5ae5b680c1543a9f7616d8c2d084d9aa1d9cd7b0ffa71d87b277bcd9c5bf3725",
+    "artifacts/goal53-v453-shipping-package.log": "a9b86f45d89248cac3da941f82c91f50c854c5ae588b971944b035a50f51f18d",
+    "artifacts/goal53-v450-package.log": "054e59e539f519a3ac6c5c9786d40293b8466e99866388e55b11f95d2fd5b5c6"
+  },
+  "spend_usd": 0
+}

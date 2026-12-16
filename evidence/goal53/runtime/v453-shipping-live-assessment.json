@@ -1,0 +1,18 @@
+{
+  "status": "first frame verified; interactive rehearsal blocked by Windows Security prompt",
+  "package": "artifacts/goal53-presenter-shipping-v453/Windows/RampLabViewer.exe",
+  "shipping_binary_sha256": "41780d0a09f07979d83f91c5421a985a0f666a22f5fab0bf387398c805c2891a",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "playback_speed": 36,
+  "process_id_at_launch": 47640,
+  "first_frame": "evidence/goal53/after/v453-shipping-live-first-frame.png",
+  "first_frame_sha256": "5f42b416ebd0761fa066c49e37a53a193177d1af09aeb6071ec9c05c645544e3",
+  "tcp_listeners_observed": 0,
+  "udp_endpoints_observed": 0,
+  "windows_security_prompt_observed": true,
+  "permission_granted": false,
+  "manual_controls_verified": false,
+  "shipping_logging_available": false,
+  "spend_usd": 0,
+  "limitation": "Windows Security overlay prevented control interaction. No firewall permissions or settings were changed. Development runtime logs verify recovery separately."
+}
