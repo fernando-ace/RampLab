@@ -70,6 +70,22 @@ def main():
                 if y < bottom and is_white_paint(original[x, y]):
                     pixels[x, y] = (153, 116, 64)
 
+    # Carry the fuselage colors onto the two UV islands for the tail fin.
+    # Restrict the sweep to the original navy paint to preserve island edges.
+    for top, bottom in ((0, 220), (400, 585)):
+        for x in range(720, 990):
+            for y in range(top, bottom):
+                r, g, b = original[x, y]
+                if not (r < 80 and 25 < g < 90 and b > g + 12):
+                    continue
+                local_y = y - top
+                sweep = 172.0 - 0.72 * (x - 760) + 0.0008 * (x - 850) ** 2
+                distance = local_y - sweep
+                if -8 <= distance <= 4:
+                    pixels[x, y] = (117, 156, 171)
+                elif 8 <= distance <= 10:
+                    pixels[x, y] = (183, 142, 78)
+
     scale = 2
     result = result.resize((2048, 2048), Image.Resampling.LANCZOS)
     detail = Image.new("RGBA", result.size)
@@ -100,7 +116,7 @@ def main():
         "upstream": "A320_nologo by amvlab, CC BY 4.0",
         "source_url": "https://github.com/amvlab/aircraft-models",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "changes": "Pearl enamel, narrow blue and gold cheatline, subtle panel joints and access panels; 2048px resampling.",
+        "changes": "Pearl enamel, narrow blue and gold cheatline, tail sweep, subtle panel joints and access panels; 2048px resampling.",
         "generator": Path(__file__).resolve().relative_to(ROOT).as_posix(),
         "output": OUTPUT.relative_to(ROOT).as_posix(),
         "output_sha256": digest(OUTPUT),

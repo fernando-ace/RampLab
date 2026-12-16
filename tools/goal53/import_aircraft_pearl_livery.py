@@ -23,29 +23,26 @@ if not texture:
 material_path = f"{DESTINATION}/{MATERIAL}"
 material = (unreal.EditorAssetLibrary.load_asset(material_path)
             if unreal.EditorAssetLibrary.does_asset_exist(material_path) else None)
-if material:
-    # Reuse the generated material on subsequent imports.
-    unreal.MaterialEditingLibrary.delete_all_material_expressions(material)
-else:
+if not material:
     material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
         MATERIAL, DESTINATION, unreal.Material, unreal.MaterialFactoryNew())
-if not material:
-    raise RuntimeError("Pearl material creation failed")
-sample = unreal.MaterialEditingLibrary.create_material_expression(
-    material, unreal.MaterialExpressionTextureSample, -400, 0)
-sample.set_editor_property("texture", texture)
-roughness = unreal.MaterialEditingLibrary.create_material_expression(
-    material, unreal.MaterialExpressionConstant, -400, 200)
-roughness.set_editor_property("r", 0.48)
-for expression, output, prop in (
-    (sample, "RGB", unreal.MaterialProperty.MP_BASE_COLOR),
-    (roughness, "", unreal.MaterialProperty.MP_ROUGHNESS),
-):
-    if not unreal.MaterialEditingLibrary.connect_material_property(expression, output, prop):
-        raise RuntimeError(f"Could not connect {prop}")
-errors = unreal.MaterialEditingLibrary.recompile_material(material)
-if errors:
-    raise RuntimeError(str(errors))
+    if not material:
+        raise RuntimeError("Pearl material creation failed")
+    sample = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionTextureSample, -400, 0)
+    sample.set_editor_property("texture", texture)
+    roughness = unreal.MaterialEditingLibrary.create_material_expression(
+        material, unreal.MaterialExpressionConstant, -400, 200)
+    roughness.set_editor_property("r", 0.48)
+    for expression, output, prop in (
+        (sample, "RGB", unreal.MaterialProperty.MP_BASE_COLOR),
+        (roughness, "", unreal.MaterialProperty.MP_ROUGHNESS),
+    ):
+        if not unreal.MaterialEditingLibrary.connect_material_property(expression, output, prop):
+            raise RuntimeError(f"Could not connect {prop}")
+    errors = unreal.MaterialEditingLibrary.recompile_material(material)
+    if errors:
+        raise RuntimeError(str(errors))
 if not unreal.EditorAssetLibrary.save_asset(material_path, only_if_is_dirty=False):
     raise RuntimeError("Could not save pearl material")
 unreal.log("GOAL53_PEARL_LIVERY_IMPORTED " + material_path)
