@@ -1,0 +1,54 @@
+{
+  "status": "captioned presentation draft; source is actual packaged-runtime footage",
+  "source": "artifacts/goal53-demo-readiness-20261216/service-camera-side-story-v191.mp4",
+  "source_sha256": "d5146c60ad6fe500490315f0234546ac77570ed6b285a11bbc6aa3982e24a65e",
+  "output": "evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4",
+  "output_sha256": "0a44786be3fca6c57d4d0094ff6f4941a6a58c4b23eb566bf380e91dcb2958c5",
+  "frame_rate_mode": "variable; source presentation timestamps preserved without frame duplication",
+  "duration_seconds": 90,
+  "caption_source": "evidence/goal53/internship-demo-readiness-20261216/v191-caption-timeline.json",
+  "captions": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 8.0,
+      "text": "RAMPLAB | SYNTHETIC AIRPORT OPERATIONS"
+    },
+    {
+      "start_seconds": 8.0,
+      "end_seconds": 18.0,
+      "text": "ARRIVAL AND TAXI | C++23 SIMULATION SNAPSHOTS"
+    },
+    {
+      "start_seconds": 18.0,
+      "end_seconds": 29.0,
+      "text": "TURNAROUND STARTS | SHARED SERVICE RESOURCES"
+    },
+    {
+      "start_seconds": 29.0,
+      "end_seconds": 36.0,
+      "text": "DISRUPTION | PRIMARY BAGGAGE CART UNAVAILABLE"
+    },
+    {
+      "start_seconds": 36.0,
+      "end_seconds": 48.0,
+      "text": "TASK REASSIGNED | BACKUP CART DISPATCHED BY SIMULATOR"
+    },
+    {
+      "start_seconds": 48.0,
+      "end_seconds": 65.0,
+      "text": "BAGGAGE SERVICE | TRACTOR AND TRAIN FOLLOW LIVE SNAPSHOTS"
+    },
+    {
+      "start_seconds": 65.0,
+      "end_seconds": 79.0,
+      "text": "PUSHBACK AND TAXI-OUT | ROUTES FROM THE SIMULATOR"
+    },
+    {
+      "start_seconds": 79.0,
+      "end_seconds": 90.0,
+      "text": "SIMULATED DEMO AIRPORT | KAUO REMAINS DATA BLOCKED"
+    }
+  ],
+  "render_claims": "text overlays only; no frames or scene elements were generated",
+  "visual_acceptance": "not implied; inspect the underlying packaged frames and Goal 53 gates"
+}

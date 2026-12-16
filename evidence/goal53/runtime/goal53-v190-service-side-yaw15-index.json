@@ -1,0 +1,47 @@
+{
+  "source_commit": "338b693a24ddfe45a77b1c1107b2a7ec4baf7848",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "Demo Baggage Follow",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-demo-readiness-20261216/service-camera-side-package/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 1921.0,
+  "playback_speed": 36.0,
+  "screenshot_delay_seconds": 53.361111111111114,
+  "capture": {
+    "id": "goal53-v190-service-side-yaw15",
+    "camera": "Demo Baggage Follow",
+    "mode": "presentation",
+    "playback_speed": 36.0,
+    "graphics_rhi_override": "default",
+    "source_commit": "338b693a24ddfe45a77b1c1107b2a7ec4baf7848",
+    "image": "evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png",
+    "image_sha256": "97DAD1A7704634524CC6E170DA9ED733EEB491BE1C07FCD8FD45560F4AD242DF",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.log",
+    "runtime_log_sha256": "F4111FC5639185516EFB8C3DE9AE9DBA98B7CA6EFD6A7FAB9B11E86FF3C95FA4",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      56.9,
+      63.0,
+      64.1,
+      64.0,
+      64.4,
+      64.0
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

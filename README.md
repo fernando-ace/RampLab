@@ -14,13 +14,17 @@ These images and the video come from the actual Unreal packaged runtime. The 90-
 
 [Watch the 90-second packaged-runtime review cut](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.mp4) · [v173 hash and capture assessment](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.json) · [v188 Shipping startup assessment](evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json)
 
+The latest side-angle camera iteration has a separate [90-second captioned packaged-runtime review draft](evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4) and [review assessment](evidence/goal53/internship-demo-readiness-20261216/v190-v191-assessment.json). It makes the baggage train easier to see but remains below the visual bar, averages 28.66 captured FPS against the 30 FPS video target, and does not visibly frame the outage/reassignment. It is not the final employer video.
+
 The latest complete fixed-view performance suite is v152. Its 12 packaged views measured 70.9–87.9 FPS; a 45.52-second warmed Overview measured 60.2–64.2 FPS. No sampled frame exceeded 500 ms. These historical measurements do not replace a rerun after later visual changes. See the [v152 assessment](evidence/goal53/internship-demo-readiness-20261211/v152-near-field-tree-assessment.json) and the [v173 event-story capture](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.json).
 
 ## What the demo exercises
 
 The synthetic `RampLab Demo Airport` scenario exercises aircraft arrival and taxi, ground-service dispatch, baggage handling, turnarounds, a baggage-cart outage, backup resource reassignment, and departures. A repeat-run CLI record preserves the deterministic event digest and recovery result. The current scenario has measurable delays; present it as an engine and disruption-recovery demonstration, not as an optimized airline-operation result.
 
-![Packaged aircraft and assigned baggage equipment in the same view](evidence/goal53/internship-demo-readiness-20261211/v178-preview-last-frame.png)
+![Packaged v190 three-quarter side view of the aircraft and assigned baggage tractor-trailer train; airport scene still sparse](evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png)
+
+[v190 service-view capture index](evidence/goal53/runtime/goal53-v190-service-side-yaw15-index.json) · [v191 review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
 
 ## Architecture
 

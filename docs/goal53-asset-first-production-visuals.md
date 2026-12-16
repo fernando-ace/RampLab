@@ -20,6 +20,26 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v190 service camera and v191 packaged review cut — 2026-12-16
+
+The v190 iteration changes only the `Demo Baggage Follow` presentation camera, using a side three-quarter angle and wider active-pair distance. In the actual Win64 Development package, the [v190 service frame](../evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png) keeps the aircraft and its baggage tractor/trailer train together more clearly than the earlier v178 nose-on view. The [capture index and runtime log](../evidence/goal53/runtime/goal53-v190-service-side-yaw15-index.json) bind it to source `338b693a24ddfe45a77b1c1107b2a7ec4baf7848`, the packaged executable, and the unchanged internship scenario. Six supplemental view samples measured 56.9–64.4 FPS with zero sampled frames over 500 ms; this is not the fixed 12-view suite or warmed-Overview gate.
+
+The same packaged build produced a 90-second 1920×1200 runtime session. I reviewed the [captioned video draft](../evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4) and its [direct packaged-frame contact sheet](../evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg). The captions correspond to runtime-log events; they are text overlays only. The session log records the primary baggage-cart outage, reassignment to `BaggageCart-Backup`, completed backup service tasks, two completed pushbacks, and AR502 beginning pushback/taxi-out. Its runtime samples were 68.8–79.2 approximate FPS with zero frames over 500 ms. These are supplementary demo-session readings only. Windows Graphics Capture produced 2,579 frames in 90 seconds (28.66 average FPS) against the 30 FPS capture target, with ten dropped frames.
+
+Direct review shows a real camera improvement, but the story still repeats broad views of a sparse airport. Empty gray apron and flat green terrain dominate; the outage and reassignment are not framed as visible service events, and the video ends before all departures finish. Captions make the simulator story easier to follow but do not repair the weak visuals. The video is retained as a review draft, not an employer-ready deliverable. The full package hashes, event list, exact scope limits, and matrix are in the [v190/v191 assessment](../evidence/goal53/internship-demo-readiness-20261216/v190-v191-assessment.json). **The original visual gate still fails, the capture misses its 30 FPS target, and Goal 53 remains incomplete.** KAUO remains `DATA_BLOCKED`; spend remains $0.
+
+| Goal 53 area | v190/v191 result |
+|---|---|
+| UE 5.8.3 packaged Win64 Development build | PASS; exact source/package hashes recorded |
+| Aircraft and assigned baggage train in a packaged service view | IMPROVED; side three-quarter shot reduces wing occlusion |
+| Airport-wide visual acceptance | FAIL; empty apron, flat field, sparse environment remain dominant |
+| Baggage outage and simulator reassignment | PASS in same-session runtime log; event not visibly framed |
+| 90-second packaged video | REVIEW DRAFT; 28.66 average captured FPS, repetitive composition, incomplete final departure |
+| Demo-session runtime sample | 68.8–79.2 approximate FPS, zero sampled frames over 500 ms; supplementary only |
+| Original fixed 12-view / warmed-Overview FPS gates | NOT RERUN; v152 remains historical evidence |
+| Simulator authority, safety, KAUO, spending | PRESERVED; no operational logic changed, KAUO `DATA_BLOCKED`, spend $0 |
+| Goal 53 completion | NO; presentation visuals, polished video, full performance suite, and live walkthrough remain open |
+
 ## Current review — v188 Shipping live-demo launch — 2026-12-15
 
 I built and launched a UE 5.8.3 Win64 Shipping package from the current project and the unchanged `internship_showcase.yaml` fixture. `BuildCookRun` succeeded for the Editor Development and Game Shipping targets. The archived package executable SHA-256 is `1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5`; the exact build log is retained with the package. The actual packaged [first-frame capture](../evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/first-frame.png) is 1536×960, and the [assessment](../evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json) binds the package, scenario, image hashes, launch command, and observations.

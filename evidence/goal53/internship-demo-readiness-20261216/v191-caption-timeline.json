@@ -1,0 +1,10 @@
+[
+  {"start_seconds": 0, "end_seconds": 8, "text": "RAMPLAB | SYNTHETIC AIRPORT OPERATIONS"},
+  {"start_seconds": 8, "end_seconds": 18, "text": "ARRIVAL AND TAXI | C++23 SIMULATION SNAPSHOTS"},
+  {"start_seconds": 18, "end_seconds": 29, "text": "TURNAROUND STARTS | SHARED SERVICE RESOURCES"},
+  {"start_seconds": 29, "end_seconds": 36, "text": "DISRUPTION | PRIMARY BAGGAGE CART UNAVAILABLE"},
+  {"start_seconds": 36, "end_seconds": 48, "text": "TASK REASSIGNED | BACKUP CART DISPATCHED BY SIMULATOR"},
+  {"start_seconds": 48, "end_seconds": 65, "text": "BAGGAGE SERVICE | TRACTOR AND TRAIN FOLLOW LIVE SNAPSHOTS"},
+  {"start_seconds": 65, "end_seconds": 79, "text": "PUSHBACK AND TAXI-OUT | ROUTES FROM THE SIMULATOR"},
+  {"start_seconds": 79, "end_seconds": 90, "text": "SIMULATED DEMO AIRPORT | KAUO REMAINS DATA BLOCKED"}
+]

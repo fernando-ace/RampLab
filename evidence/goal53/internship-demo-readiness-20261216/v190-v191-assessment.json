@@ -1,0 +1,64 @@
+{
+  "status": "review draft; Goal 53 remains incomplete",
+  "source_commit": "338b693a24ddfe45a77b1c1107b2a7ec4baf7848",
+  "package": {
+    "build": "UE 5.8.3 Win64 Development BuildCookRun succeeded",
+    "build_log": "artifacts/goal53-demo-readiness-20261216/service-camera-side-build.log",
+    "launcher": "artifacts/goal53-demo-readiness-20261216/service-camera-side-package/Windows/RampLabViewer.exe",
+    "launcher_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+    "runtime_executable_sha256": "75a6f93a427e07b22433307de3f3039a5f36fa3a2752b51481a9f00facc1ab00",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C"
+  },
+  "packaged_service_view": {
+    "capture": "v190; actual Win64 Development packaged runtime; Demo Baggage Follow at simulation second 1921; 1920x1200",
+    "image": "evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png",
+    "image_sha256": "97DAD1A7704634524CC6E170DA9ED733EEB491BE1C07FCD8FD45560F4AD242DF",
+    "index": "evidence/goal53/runtime/goal53-v190-service-side-yaw15-index.json",
+    "runtime_log": "evidence/goal53/runtime/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.log",
+    "visual_review": "The changed three-quarter side camera keeps the aircraft and assigned baggage train readable together and reduces wing occlusion relative to v178. The frame still has a dominant empty gray stand, flat green surroundings, sparse dressing, and distant small equipment; it fails the original airport-wide visual gate."
+  },
+  "packaged_story_review": {
+    "source_video": "artifacts/goal53-demo-readiness-20261216/service-camera-side-story-v191.mp4",
+    "source_sha256": "D5146C60AD6FE500490315F0234546AC77570ED6B285A11BBC6AA3982E24A65E",
+    "captioned_review_video": "evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4",
+    "captioned_video_sha256": "0A44786BE3FCA6C57D4D0094FF6F4941A6A58C4B23EB566BF380E91DCB2958C5",
+    "captioned_video_metadata": "evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.json",
+    "caption_timeline": "evidence/goal53/internship-demo-readiness-20261216/v191-caption-timeline.json",
+    "contact_sheet": "evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg",
+    "duration_seconds": 90,
+    "resolution": "1920x1200",
+    "windows_capture_target_fps": 30,
+    "encoded_frames": 2579,
+    "encoded_average_fps": 28.66,
+    "dropped_frames": 10,
+    "runtime_log": "artifacts/goal53-demo-readiness-20261216/service-camera-side-story-v191.runtime.log",
+    "runtime_simulation_seconds_at_end": 3380,
+    "events_verified_in_same_packaged_session": [
+      "BaggageCart-1 became unavailable",
+      "AX101 baggage task was reassigned to BaggageCart-Backup",
+      "backup baggage service tasks started and completed",
+      "AX101 and AR401 completed pushback; AR502 began pushback/taxi-out"
+    ],
+    "sampled_runtime_fps": {
+      "minimum": 68.8,
+      "maximum": 79.2,
+      "frames_over_500ms": 0,
+      "scope": "supplementary samples from this 90-second Development demo session; not the unchanged fixed-view or warmed-Overview acceptance suite"
+    },
+    "visual_review": "The captioned cut communicates the scenario and includes a clearer side-angle aircraft/train composition. It still repeats wide, sparsely dressed apron shots, leaves most of the airport visually empty, does not show the cart outage/reassignment itself as an on-screen service event, and ends before all departures finish. The 28.66 fps average misses the 30 fps capture target. This is a review draft, not a presentation-ready final video. Captions identify log-verified events but do not substitute for visible action.",
+    "caption_edit": "Text overlays only on footage from the actual packaged runtime; source timestamps preserved without frame duplication."
+  },
+  "acceptance_matrix": {
+    "packaged_build": "PASS",
+    "service_pair_camera_readability": "IMPROVED; original visual gate FAIL",
+    "taxi_and_turnaround_activity": "PARTIAL; visible in packaged footage, not all flights complete",
+    "disruption_and_recovery": "PASS in simulator runtime log; event itself not visibly framed",
+    "90_second_video": "PASS as a captured review artifact; FAIL as polished employer-ready video (28.66 fps, repetitive framing, scene deficiencies)",
+    "fixed_12_view_and_warmed_overview_performance": "NOT RERUN in this capture iteration; v152 remains historical only",
+    "simulator_authority_and_safety": "No simulator or operational-authority code changed in this camera/evidence iteration; scenario and safety checks unchanged",
+    "kauo": "DATA_BLOCKED; preserved",
+    "spend_usd": 0,
+    "goal53_complete": false
+  }
+}
