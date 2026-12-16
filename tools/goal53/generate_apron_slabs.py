@@ -30,7 +30,7 @@ def main() -> None:
         offset = (row % 2) * (PANEL // 2)
         for col in range(SIZE // PANEL):
             panels.append((col * PANEL + offset, row * PANEL,
-                           rng.randint(-6, 6), rng.randint(8, 15),
+                           rng.randint(-18, 18), rng.randint(18, 28),
                            rng.random() < 0.82, rng.random() < 0.75))
     for tile_y in (-SIZE, 0, SIZE, SIZE * 2):
         for tile_x in (-SIZE, 0, SIZE, SIZE * 2):
