@@ -20,6 +20,30 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v215 chained baggage trailer presentation — 2026-12-17
+
+I rebuilt and captured the internship showcase from the actual packaged Win64 Unreal Development runtime after replacing the viewer's trailer-history reset with a chained hitch presentation adapter. Each cart origin is derived from the preceding rendered hitch; its visual heading is constrained to a ±50° drawbar articulation. Tractor pose, route, service assignment, vehicle selection, and movement remain sourced from the deterministic C++ simulator snapshot. The adapter does not mutate simulator state or add operational decisions.
+
+The [v215 package](../artifacts/goal53-trailer-chain-v215/Windows/RampLabViewer.exe) was built and cooked locally. Its runtime executable SHA-256 is `782176E62BF9CE5C225569EF7353BCAA46100155C1DA11F77DC161EE9B99B07F`; the showcase scenario SHA-256 is `F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C`. The actual 90-second, 1920×1200, 30 FPS Windows Graphics Capture is `artifacts/goal53-demo-readiness-20261217/v215-full-showcase-trailer-chain.mp4` (SHA-256 `9674965867F4F9F6CB9AB51243D83141FC85C5AE75F196A6630A1F6C727B6792`). The [runtime log](../evidence/goal53/runtime/v215-full-showcase-trailer-chain.runtime.log), [capture metadata](../evidence/goal53/runtime/v215-full-showcase-trailer-chain.json), [review contact sheet](../evidence/goal53/internship-demo-readiness-20261217/v215-contact.jpg), and [paired baggage-service frame](../evidence/goal53/internship-demo-readiness-20261217/v215-baggage-service-frame-38s.jpg) record the review. The video encoder produced 2,698 frames and reported 15 dropped input frames; the resulting clip is 89.96 seconds. This is a review candidate, not an accepted final employer video.
+
+In the like-for-like accelerated showcase logs, the old viewer-side `baggage trailer history rebased` event fell from 23 in v214 to zero in v215. V215 instead logs 12 articulation constraints when the sampled path requests more than the authored hitch limit; requested angles range from −87.40° to 91.66°, with all rendered requests limited to ±50°. The 38-second packaged-runtime frame directly shows the aircraft and three-cart train in one composition without a visible disconnected cart. This improves continuity, but does not prove every turn in the full video is visually smooth; the remaining extreme requested turns also warrant careful treatment in the viewer.
+
+Ten runtime telemetry samples ranged from 67.1 to 79.4 approximate FPS. Every sample reported zero frames over 500 ms; the logged maximum frame delta was 0.400 seconds. The scenario reached all three departures and reported `safe_failures=0`, `aircraft_collisions=0`, and `aircraft_ground_collisions=0`. These observations do not substitute for the canonical fixed 12-view suite or warmed Overview performance gate.
+
+Direct inspection of the packaged-runtime contact sheet still **FAILS** the airport-wide visual gate. The fictional terminal and hangars read as an airport backdrop, and the close service shot makes the aircraft and baggage train legible, but wide compositions show large empty gray apron and flat green terrain; some intermediate cuts crop the aircraft or leave equipment too small to read. This capture therefore does not meet the requested realistic, CEO-ready visual bar and is not the final 60–90 second presentation video. The README and presentation claims remain limited accordingly.
+
+| v215 check | Result |
+|---|---|
+| Packaged Win64 Development build/cook and 90-second native runtime capture | PASS |
+| Viewer trailer reset/snap events | PASS for this trace: 0 rebases, down from 23 in v214 |
+| Coupled trailer presentation | Improved; 12 bounded articulation events, full-turn smoothness not yet established |
+| Showcase service/recovery and three departures | PASS in runtime trace; safety failures and collisions are zero |
+| Capture telemetry | 67.1–79.4 approximate FPS; no logged samples over 500 ms |
+| Original airport-wide visual gates / polished employer video | **FAIL**; airport density, materials, shot continuity, and final video quality remain below acceptance |
+| Goal 53 completion | **NO**; keep active and continue iterating |
+
+KAUO remains `DATA_BLOCKED`; spend remains $0.
+
 ## Current review — v213 fixed baggage-follow camera — 2026-12-16
 
 I captured the current camera-only change in the actual packaged Development Game at the default project RHI, with `-RampLabFixedCamera`, the unchanged seed-42 showcase scenario, 36× playback, and the baggage-follow camera targeting simulation second 1,921. The native Unreal screenshot was taken at second 1,974. The [v213 runtime frame](../evidence/goal53/after/goal53-v213-fixed-baggage-follow.png), [runtime log](../evidence/goal53/runtime/goal53-v213-fixed-baggage-follow.log), and [hash-bound comparison](../evidence/goal53/runtime/goal53-v213-camera-comparison.json) bind the observation to the packaged binary and scenario hashes.

@@ -1620,65 +1620,65 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
                 PreviousCartPositions.Init(FVector::ZeroVector, Carts->Num());
                 CartRollDegrees.Init(0.0f, Carts->Num());
             }
+            const float VehicleGroundPlaneZ = Position.Z - VehicleGroundOffsetCm;
+            FVector ParentHitchPosition = RenderPosition
+                + Smooth.RotateVector(FVector(TractorRearCouplingX, 0.0f, 0.0f));
+            if (!Carts->IsEmpty() && (*Carts)[0] != nullptr) {
+                const UStaticMesh* FirstCartMesh = (*Carts)[0]->GetStaticMeshComponent()->GetStaticMesh();
+                const float FirstCartGroundOffsetCm = bTevyVehicle ? 4.0f
+                    : (FirstCartMesh != nullptr ? -FirstCartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
+                ParentHitchPosition.Z = VehicleGroundPlaneZ + FirstCartGroundOffsetCm;
+            }
+            float ParentHitchYaw = Smooth.Yaw;
             for (int32 CartIndex = 0; CartIndex < Carts->Num(); ++CartIndex) {
                 AStaticMeshActor* Cart = (*Carts)[CartIndex];
                 if (Cart == nullptr) continue;
                 const float DistanceBehindCm = -TractorToFirstTrailerCm
                     - CartIndex * TrailerToTrailerSpacingCm;
-                FVector CartPathPosition;
-                float CartPathYaw = Smooth.Yaw;
-                bool bHasTrailPose = SampleBaggageTrailPose(
-                    Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
-                if (!bHasTrailPose) {
-                    CartPathPosition = RenderPosition + Smooth.RotateVector(
-                        FVector(-DistanceBehindCm, 0.0f, 0.0f));
-                }
-                float ArticulationDegrees = FMath::Abs(
-                    FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
-                // A baggage-train hitch cannot fold through a near-reversal.
-                // A new service assignment can move a rendered tug between
-                // nearby apron positions without a large-enough translation to
-                // trip the jump guard above. If that discontinuous history
-                // would fold the trailer past a plausible drawbar angle, reseed
-                // only the viewer's bounded path from the current simulator
-                // snapshot pose and render heading. This does not modify or
-                // predict simulator movement.
+                FVector SampledPathPosition;
+                float SampledPathYaw = ParentHitchYaw;
+                const bool bHasTrailPose = SampleBaggageTrailPose(
+                    Trail, DistanceBehindCm, SampledPathPosition, SampledPathYaw);
+                const float RequestedArticulationDegrees = bHasTrailPose
+                    ? FMath::FindDeltaAngleDegrees(ParentHitchYaw, SampledPathYaw) : 0.0f;
+                // Keep every project-owned trailer physically connected to the
+                // preceding hitch. The old independent path samples could
+                // exceed the drawbar limit during a tight turn or service
+                // reassignment and then snap the entire visual history back to
+                // the tractor. Constrain each visual joint instead; the tractor
+                // pose and all operational movement still come from simulator
+                // snapshots, while cart origins are derived from the authored
+                // couplings and the recorded tractor path.
                 constexpr float MaximumBaggageTrailerArticulationDegrees = 50.0f;
-                if (bHasTrailPose && !bSimulatorTrailUsed
-                    && ArticulationDegrees > MaximumBaggageTrailerArticulationDegrees) {
-                    // A changing vehicle heading with no rendered translation
-                    // is not a towing path. Keep the last trailer pose until a
-                    // new traveled segment exists instead of reseeding every
-                    // frame while the tractor turns or is reassigned in place.
-                    if (!bTrailAdvanced) continue;
-                    UE_LOG(LogRampLab, Display,
-                        TEXT("Goal53 baggage trailer history rebased: vehicle_id=%u cart_index=%d sim_seconds=%.2f observed_articulation_degrees=%.2f reason=implausible_drawbar_fold"),
-                        Vehicle.id.value(), CartIndex,
-                        static_cast<double>(Snapshot.simulation_time.count()), ArticulationDegrees);
-                    Trail.Reset();
-                    const FVector Forward = Smooth.Vector();
-                    for (int32 Step = 48; Step >= 0; --Step)
-                        Trail.Add(RenderPosition - Forward * (Step * 25.0f));
-                    bHasTrailPose = SampleBaggageTrailPose(
-                        Trail, DistanceBehindCm, CartPathPosition, CartPathYaw);
-                    ArticulationDegrees = FMath::Abs(
-                        FMath::FindDeltaAngleDegrees(Smooth.Yaw, CartPathYaw));
-                }
-                if (bHasTrailPose && ArticulationDegrees >= 2.0f) {
+                const float ArticulationDegrees = FMath::Clamp(RequestedArticulationDegrees,
+                    -MaximumBaggageTrailerArticulationDegrees,
+                    MaximumBaggageTrailerArticulationDegrees);
+                const float CartPathYaw = ParentHitchYaw + ArticulationDegrees;
+                const FQuat CartRotation = FRotator(0.0f, CartPathYaw, 0.0f).Quaternion();
+                const FVector DrawbarOffset = CartRotation.RotateVector(
+                    FVector(TrailerDrawbarCouplingX, 0.0f, 0.0f));
+                FVector CartPathPosition = ParentHitchPosition - DrawbarOffset;
+                const UStaticMesh* CartMesh = Cart->GetStaticMeshComponent()->GetStaticMesh();
+                const float CartGroundOffsetCm = bTevyVehicle ? 4.0f
+                    : (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
+                CartPathPosition.Z = VehicleGroundPlaneZ + CartGroundOffsetCm;
+                if (bHasTrailPose && FMath::Abs(RequestedArticulationDegrees)
+                    > MaximumBaggageTrailerArticulationDegrees) {
                     double& LastReportSeconds = BaggageVehicleArticulationLogSeconds.FindOrAdd(Vehicle.id.value());
                     if (RuntimeWallSeconds - LastReportSeconds >= 1.0) {
                         UE_LOG(LogRampLab, Display,
-                            TEXT("Goal53 baggage trailer articulation: vehicle_id=%u cart_index=%d sim_seconds=%.2f heading_delta_degrees=%.2f"),
+                            TEXT("Goal53 baggage trailer articulation constrained: vehicle_id=%u cart_index=%d sim_seconds=%.2f requested_degrees=%.2f rendered_degrees=%.2f"),
                             Vehicle.id.value(), CartIndex,
-                            static_cast<double>(Snapshot.simulation_time.count()), ArticulationDegrees);
+                            static_cast<double>(Snapshot.simulation_time.count()),
+                            RequestedArticulationDegrees, ArticulationDegrees);
                         LastReportSeconds = RuntimeWallSeconds;
                     }
                 }
-                const UStaticMesh* CartMesh = Cart->GetStaticMeshComponent()->GetStaticMesh();
-                CartPathPosition.Z += bTevyVehicle ? 4.0f
-                    : (CartMesh != nullptr ? -CartMesh->GetBoundingBox().Min.Z : 0.0f) + 4.0f;
                 Cart->SetActorLocation(CartPathPosition);
                 Cart->SetActorRotation(FRotator(0.0f, CartPathYaw, 0.0f));
+                ParentHitchPosition = CartPathPosition
+                    + CartRotation.RotateVector(FVector(TrailerReceiverCouplingX, 0.0f, 0.0f));
+                ParentHitchYaw = CartPathYaw;
                 if (bTevyVehicle) {
                     const float TravelCm = PreviousCartPositions[CartIndex].IsNearlyZero()
                         ? 0.0f : FVector::Dist2D(PreviousCartPositions[CartIndex], CartPathPosition);
