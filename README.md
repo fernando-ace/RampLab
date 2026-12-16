@@ -6,6 +6,8 @@ RampLab is an airport ground-operations simulation built around a deterministic 
 
 ## Packaged-runtime evidence
 
+The [v241 fixed suite](evidence/goal53/runtime/v241-turf-full-suite-index.json) measured 65.4–85.7 FPS, with warmed Overview at 68.0–73.9 FPS and zero sampled frames over 500 ms. The [fresh simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The airport-wide visual gate remains open. KAUO remains `DATA_BLOCKED`.
+
 These images and the video come from the actual Unreal packaged runtime. The 81-second review cut communicates taxiing, baggage service, a cart outage, simulator-driven backup reassignment, recovery, and departures. It remains an engineering draft, not the final employer-ready film: the airport-wide visual gate remains failed.
 
 | Aircraft and terminal | Baggage disruption and recovery |
@@ -16,9 +18,9 @@ These images and the video come from the actual Unreal packaged runtime. The 81-
 
 The [v210 81-second source cut](artifacts/goal53-demo-readiness-20261215/v210-pacings-improved-review-draft.mp4) removes a weak nine-second opening, retimes the captions, and preserves actual packaged-runtime footage of the logged baggage-cart outage, backup reassignment, and three departures. The new [v212 scored review cut](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) adds an original offline-synthesized ambient score; a decoded-frame hash check confirms all 2,426 video frames match v210 exactly. Audio decoding and level measurement pass, but the score still needs editorial listening. The [v210 visual assessment](evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-assessment.json) remains controlling: airport-wide scenery is sparse, so neither cut is an employer-ready film.
 
-The latest unchanged 12-view fixed suite is v209. Its 1920×1200 packaged captures measured 59.7–86.9 FPS over 62 telemetry samples, with zero recorded samples over 500 ms; a separate 35.59-second warmed Overview measured 71.1–72.9 FPS, also with zero recorded samples over 500 ms. The [v209 index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) bind the captures to source `6f99b118` and the unchanged scenario. The package inherited the worktree-modified `DefaultEngine.ini`, whose contents were not committed. The Overview still shows a large empty apron and flat turf; recognizable close-range GSE does not meet the production-quality airport-wide bar. The visual gate therefore remains failed.
+The earlier [v209 index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json) and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) retain the previous performance and visual comparison. The package inherited the worktree-modified `DefaultEngine.ini`, whose contents were not committed. Close-range GSE is recognizable, while the wide airport remains below the visual bar.
 
-### Current gate review (v209)
+### Earlier gate review (v209)
 
 | Gate | Result |
 |---|---|

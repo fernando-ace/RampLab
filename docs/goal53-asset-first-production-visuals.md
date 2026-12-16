@@ -1,5 +1,11 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
+## Current packaged review
+
+The [v241 fixed suite](../evidence/goal53/runtime/v241-turf-full-suite-index.json) measured 65.4–85.7 FPS across the 12 original views. Warmed Overview measured 68.0–73.9 FPS. All sampled frame counts over 500 ms were zero. The package uses an original landscape-scale turf map and the apron wear map. The [v241 taxi view](../evidence/goal53/after/v241-turf-full-suite-taxi-operation.png) and [overview](../evidence/goal53/after/v241-turf-full-suite-airport-overview.png) still show sparse airport context and a simplified aircraft appearance. Visual acceptance remains open.
+
+The [fresh simulator regression](../evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. KAUO remains `DATA_BLOCKED`. The v241 package inherited the local `DefaultEngine.ini` configuration, whose contents are excluded from these commits. The index records its hash.
+
 ## Updated objective and acceptance criteria
 
 Goal 53's immediate objective is to make RampLab genuinely ready for a compelling 60–90 second demonstration and a reliable live walkthrough for a prospective employer at Autonoma.ai. Evaluate the result as a simulation technology CEO assessing a prospective software engineering intern: the presentation must be visually compelling, while clearly proving the engineering behind it. Use the existing project and synthetic Demo Airport, prioritize the highest-impact presentation improvements, review previous attempts before changing direction, and iterate against actual packaged-runtime captures.
