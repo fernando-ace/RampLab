@@ -1,0 +1,18 @@
+{
+  "method": "NTFS hard-linked code-only overlay of v337 cooked content",
+  "source_package": "artifacts/goal53-connected-frontage-v337/Windows",
+  "output_package": "artifacts/goal53-baggage-detail-v354/Windows",
+  "binary_sha256": "779235495a2a1bf5660e0635d67daf554c51af2f8153efcdde2ecf5246e6dcd5",
+  "original_binary_sha256": "2137e4fd2bf2163d8f789839299519a68fd021db39c05432a068c99d90eda081",
+  "source_commit": "a2592dff",
+  "build_target": "RampLabViewer Win64 Development",
+  "build_flags": [
+    "-WaitMutex",
+    "-NoHotReload",
+    "-NoDebugInfo",
+    "-MaxParallelActions=6"
+  ],
+  "build_log": "evidence/goal53/runtime/v353-game-build.log",
+  "scope": "Optional presentation camera only; fixed reference cameras and simulator unchanged",
+  "spend_usd": 0
+}
