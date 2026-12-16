@@ -47,6 +47,8 @@ def main() -> None:
     parser.add_argument("--input", type=Path, required=True, help="actual packaged-runtime capture")
     parser.add_argument("--output", type=Path, required=True, help="new output MP4; existing files are never overwritten")
     parser.add_argument("--duration", type=int, default=90, help="output duration in seconds, from 60 to 90")
+    parser.add_argument("--source-start-seconds", type=float, default=0.0,
+                        help="trim this many seconds from the start of the packaged capture before captioning")
     parser.add_argument("--captions-json", type=Path,
                         help="optional evidence-aligned caption timeline; defaults to the legacy showcase timeline")
     args = parser.parse_args()
@@ -58,6 +60,8 @@ def main() -> None:
         parser.error("refusing to overwrite output video or sidecar")
     if not 60 <= args.duration <= 90:
         parser.error("--duration must be between 60 and 90 seconds")
+    if not 0 <= args.source_start_seconds < 3600:
+        parser.error("--source-start-seconds must be in [0, 3600)")
     captions = CAPTIONS
     if args.captions_json is not None:
         captions_path = args.captions_json.resolve()
@@ -97,7 +101,12 @@ def main() -> None:
         )
     output.parent.mkdir(parents=True, exist_ok=True)
     command = [
-        imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "warning", "-i", str(source),
+        imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "warning",
+    ]
+    if args.source_start_seconds > 0:
+        command += ["-ss", f"{args.source_start_seconds:g}"]
+    command += [
+        "-i", str(source),
         "-t", str(args.duration),
         "-vf", ",".join(filters), "-fps_mode", "passthrough", "-an", "-c:v", "libx264",
         "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
@@ -112,6 +121,7 @@ def main() -> None:
         "output_sha256": digest(output),
         "frame_rate_mode": "variable; source presentation timestamps preserved without frame duplication",
         "duration_seconds": args.duration,
+        "source_start_seconds": args.source_start_seconds,
         "caption_source": str(args.captions_json.resolve().relative_to(ROOT)).replace("\\", "/")
             if args.captions_json and args.captions_json.resolve().is_relative_to(ROOT)
             else (str(args.captions_json.resolve()) if args.captions_json else "built-in legacy timeline"),

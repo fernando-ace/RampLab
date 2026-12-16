@@ -1,0 +1,13 @@
+[
+  {"start_seconds": 0, "end_seconds": 3, "text": "RAMPLAB | DETERMINISTIC AIRSIDE OPERATIONS"},
+  {"start_seconds": 3, "end_seconds": 8, "text": "ARRIVAL AND TAXI | ROUTES FROM THE C++23 SIMULATOR"},
+  {"start_seconds": 8, "end_seconds": 11, "text": "TURNAROUND TASKS | SHARED GSE RESOURCES"},
+  {"start_seconds": 11, "end_seconds": 15, "text": "DISRUPTION AND RECOVERY | BACKUP BAGGAGE CART DISPATCHED"},
+  {"start_seconds": 15, "end_seconds": 31, "text": "SERVICE TASKS ADVANCE FROM AUTHORITATIVE SIMULATOR STATE"},
+  {"start_seconds": 31, "end_seconds": 38, "text": "BAGGAGE HANDLING | TRACTOR AND TRAILER TRAIN AT THE AIRCRAFT"},
+  {"start_seconds": 38, "end_seconds": 47, "text": "AX101 | TURNAROUND COMPLETE, DEPARTURE SEQUENCE BEGINS"},
+  {"start_seconds": 47, "end_seconds": 57, "text": "AX101 AND AR401 | DEPARTURES SEQUENCED BY THE SIMULATOR"},
+  {"start_seconds": 57, "end_seconds": 69, "text": "AR502 | TAXI-OUT AND SIMULATOR-CONTROLLED RUNWAY ACCESS"},
+  {"start_seconds": 69, "end_seconds": 75, "text": "AR502 DEPARTED | ALL THREE FLIGHTS COMPLETED"},
+  {"start_seconds": 75, "end_seconds": 81, "text": "SYNTHETIC DEMO AIRPORT | KAUO REMAINS DATA_BLOCKED"}
+]

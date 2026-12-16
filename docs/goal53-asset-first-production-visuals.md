@@ -4965,3 +4965,10 @@ A 90-second captioned cut (`v207`) exists locally as a review draft made from ac
 | Goal 53 complete | NO | Original visual gate and employer-presentation deliverables remain open |
 
 Goal 53 remains active and incomplete. Continue airport-wide visual improvements against real packaged captures, then recreate and directly inspect the final video, rehearse the live workflow, and preserve all original numerical, safety, and data-separation requirements.
+
+
+### Internship-demo continuation — v210 video pacing review — 2026-12-15
+
+To address the v207 cut's weak first image, I tested the frame sequence at the opening and removed the first nine seconds, which begin on a cropped aircraft and broad empty pavement. The reproducible [caption pipeline](../tools/goal53/caption_goal53_showcase.py) now accepts a source trim offset. The [v210 caption timeline](../tools/goal53/captions_goal53_v210.json) preserves event captions against the same actual packaged-runtime footage. The resulting 81-second local review video is `artifacts/goal53-demo-readiness-20261215/v210-pacings-improved-review-draft.mp4`, SHA-256 `cbea26ebcbec1446b10c013ab3696a81b349ab220b1bcfa2abc6359290d6b3b8`. It is 1920×1200 at 29.95 average FPS, contains 2,426 decoded frames, and has no audio. The [contact sheet](../evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-contact.jpg) and [machine-readable assessment](../evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-assessment.json) preserve direct frame review and source/output hashes.
+
+This improves the opening and pacing only. The shots still show sparse terrain, extensive empty pavement, small distant equipment and limited visual variety; there is no soundtrack. It remains a local untracked review cut and is not the final employer video. The actual runtime footage and simulator event sequence are unchanged; baggage-cart outage recovery and all three departures remain evidenced in the source capture. No simulator, safety, airport-design, KAUO, or runtime performance behavior changed. The Goal 53 visual and employer-readiness gates remain **FAIL / INCOMPLETE**.
