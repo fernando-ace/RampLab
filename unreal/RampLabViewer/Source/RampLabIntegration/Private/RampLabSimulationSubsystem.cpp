@@ -758,6 +758,19 @@ bool URampLabSimulationSubsystem::LoadSelectedScenario()
         while (Simulation->next_event_time() && *Simulation->next_event_time() == airside::SimTime::zero()) {
             if (!Simulation->advance()) break;
         }
+        // Optional capture pre-roll replays the same authoritative event queue.
+        // Normal launches and scenario selection remain unchanged without this flag.
+        double CaptureStartSecond = 0.0;
+        if (!ScenarioFileOverride.IsEmpty() &&
+            FParse::Value(FCommandLine::Get(), TEXT("RampLabCaptureStartSecond="), CaptureStartSecond) &&
+            FMath::IsFinite(CaptureStartSecond) && CaptureStartSecond > 0.0 && CaptureStartSecond <= 3600.0) {
+            const auto Target = airside::SimTime{static_cast<airside::SimTime::rep>(CaptureStartSecond)};
+            while (const auto Next = Simulation->next_event_time()) {
+                if (*Next > Target || !Simulation->advance()) break;
+            }
+            PlaybackSeconds = static_cast<double>(Target.count());
+            UE_LOG(LogRampLab, Display, TEXT("Capture pre-roll replayed to %.0f simulation seconds"), PlaybackSeconds);
+        }
         ReconcileSnapshot();
         if (!Snapshot->vehicles.empty()) {
             SelectedEntityKind = TEXT("vehicle");
