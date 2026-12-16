@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "093229397ab88b3a0e614d85e731c39a7c12a4fc4f285af82532a92841712065",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Taxi Follow",
+  "baggage_detail_camera": false,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 530,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 240,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 10.211179,
+    "observed_capture_fps": 23.503653,
+    "runtime_tick_fps": 80.530308
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-demo-readiness-20261217/v366-rural-taxi.mp4",
+  "video_sha256": "de8bf78c0263acbdf08da93ffde5151868ce5336e7bf65fd2693c3ef3111cb82",
+  "spend_usd": 0
+}

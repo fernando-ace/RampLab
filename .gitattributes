@@ -59,3 +59,9 @@ evidence/goal53/runtime/v353-game-build.log -text
 evidence/goal53/runtime/v359-baggage-detail-full-*.log -text
 
 evidence/goal53/runtime/v360-baggage-detail-live.runtime.log -text
+
+evidence/goal53/runtime/v361-game-build.log -text
+evidence/goal53/runtime/v364-rural-relief-full-*.log -text
+artifacts/goal53-demo-readiness-20261217/v365-rural-showcase.runtime.log -text
+artifacts/goal53-demo-readiness-20261217/v366-rural-taxi.runtime.log -text
+artifacts/goal53-demo-readiness-20261217/v367-rural-baggage.runtime.log -text

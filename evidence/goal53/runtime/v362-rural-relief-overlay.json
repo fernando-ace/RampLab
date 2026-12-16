@@ -1,0 +1,17 @@
+{
+  "method": "NTFS hard-linked code-only overlay",
+  "source_package": "artifacts/goal53-baggage-detail-v354/Windows",
+  "output_package": "artifacts/goal53-rural-relief-v362/Windows",
+  "source_commit": "3e449551",
+  "binary_sha256": "093229397ab88b3a0e614d85e731c39a7c12a4fc4f285af82532a92841712065",
+  "build_log": "evidence/goal53/runtime/v361-game-build.log",
+  "build_flags": [
+    "-WaitMutex",
+    "-NoHotReload",
+    "-NoDebugInfo",
+    "-MaxParallelActions=6"
+  ],
+  "geometry": "201x201 continuous grid, 80,000 triangles, non-colliding visual relief outside level airport",
+  "simulator_geometry_changed": false,
+  "spend_usd": 0
+}

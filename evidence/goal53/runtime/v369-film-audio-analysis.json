@@ -1,0 +1,10 @@
+{
+  "video": "artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4",
+  "sha256": "193070ceb8355762f8e4e18d91f78ba35a4a57b40b7ee9e8d308fb7495b0324f",
+  "method": "FFmpeg loudnorm EBU R128 input measurement",
+  "integrated_lufs": -21.89,
+  "true_peak_dbtp": -9.33,
+  "loudness_range_lu": 2.7,
+  "subjective_audio_review": "not performed",
+  "spend_usd": 0
+}

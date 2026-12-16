@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "093229397ab88b3a0e614d85e731c39a7c12a4fc4f285af82532a92841712065",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 1260,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 240,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 10.246723,
+    "observed_capture_fps": 23.422122,
+    "runtime_tick_fps": 87.965398
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-demo-readiness-20261217/v367-rural-baggage.mp4",
+  "video_sha256": "65e87fb9dbf001f99801fd107947c492bca2c97b6507e461901cd6dad229011c",
+  "spend_usd": 0
+}

@@ -1,0 +1,480 @@
+{
+  "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario_override": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "audio_disabled_for_capture": true,
+  "package": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366673920,
+      "sha256": "093229397AB88B3A0E614D85E731C39A7C12A4FC4F285AF82532A92841712065"
+    },
+    {
+      "path": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10708104,
+      "sha256": "E153DB66C47AD7CC644BB109FAC36C1481D2E06EE2ED56142647A9673BC8C313"
+    },
+    {
+      "path": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 280988944,
+      "sha256": "5F0A84B6FBF90E11581CBB878ECC94A241C082964D04BE40173BA2B66044B99D"
+    },
+    {
+      "path": "artifacts/goal53-rural-relief-v362/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 252756,
+      "sha256": "1613869915AA5E58ED14638C936EB34181A37BC48B7B3895C4672E1BCA4B25BF"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "build_log": {
+    "path": "evidence/goal53/runtime/v361-game-build.log",
+    "sha256": "10ED7A76028F7CC6B4E8872B53F469B25C78E5BA80972781C878E4409262222B"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 63.0,
+    "reference_fps_max": 84.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      66.7,
+      69.2,
+      69.6,
+      69.6
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-airport-overview.png",
+      "image_sha256": "7178E3483C66A61801999F90422A82ACAE95740B1ECCB69236092A46EAE98FFE",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-airport-overview.log",
+      "runtime_log_sha256": "5347AA6A63CB7C5AD05DEAA23001914982F43E87AFB52617ADDA5137C18FAD30",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-apron-operation.png",
+      "image_sha256": "5EF2E77073E535C8DE0F1CE99D129DB7DC7F5FB6BA0A1373A079E402E5A2B857",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-apron-operation.log",
+      "runtime_log_sha256": "D35242610D48302498A104371D8869CC0EF6FEAD3DE798A46E945CCCD0A574A7",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-active-aircraft-service.png",
+      "image_sha256": "502B631A5A2E00D9B3B6B4C8A96580B66D020C2DD330A6FF8FE0B69B037A4CDD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-active-aircraft-service.log",
+      "runtime_log_sha256": "A540C5F4ABFDE303A95D9EB4C768676B6492D00339EB4B4943318F28BF4C5050",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        79.4,
+        82.2,
+        82.8,
+        82.6,
+        82.4,
+        82.4,
+        82.4,
+        82.3,
+        81.9,
+        81.9,
+        81.9,
+        81.9,
+        81.7,
+        81.2,
+        80.9,
+        80.8,
+        80.8,
+        80.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-taxi-operation.png",
+      "image_sha256": "C51F87D3E944DD77933D12C91536A564527E72673BF52B1722EC8EB794825B8E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-taxi-operation.log",
+      "runtime_log_sha256": "4B716A233AE3D4216ECB0EC2439769DFBEB0EA0D12A9DD2FADF083C55714949E",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        83.1,
+        84.9,
+        84.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-runway-environment.png",
+      "image_sha256": "8F4E7EF8EFC212180B599AE119F4553AE2025FF90DA2A05AD1A3B77A91C0EEE9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-runway-environment.log",
+      "runtime_log_sha256": "EE0383071AF8708DC5A0BA151C711192ED9E8E5B6AC5DC981B31336641A7D511",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        76.6,
+        77.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-low-angle-aircraft.png",
+      "image_sha256": "4F87BFE69277A7FF4FA859F6E28242561D7844B93826BF66EC377DFD2EF7D115",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-low-angle-aircraft.log",
+      "runtime_log_sha256": "8B8F862D37479E48245DB560BC20BB98530064BD3B6D9351CADD03134F76370A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        67.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-gse-focused.png",
+      "image_sha256": "36D2F813603F9ABAE9038FEB1F945811700BB3564AA1672C751F32BB78FB0AF7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-gse-focused.log",
+      "runtime_log_sha256": "4A33AF025A7CE9CC428EBAD534AF59F2F512409B0D892FD6C7736545224CAF90",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-gse-fuel-truck-active.png",
+      "image_sha256": "805BA0F4DD57683D08DF6F528A6528368E04ABB8A0175E1D49F596E214AF0608",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "844B0C7324A966667110B7A5710B1EF6E0762F6C9031D1FD711F09E0C191E68A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        79.3,
+        81.6,
+        81.8,
+        81.6,
+        81.6,
+        81.7,
+        81.6,
+        81.5,
+        81.1,
+        81.2,
+        81.2,
+        81.2,
+        80.9,
+        80.8,
+        80.8,
+        80.5
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-gse-fuel-truck-follow-side.png",
+      "image_sha256": "EF50B585D8AC7D2BBB9580E5AFEE66537D68C33AF6F82D9B081F1C6C9279A9ED",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "D39AC6E80BE7140984EC99FF45E6E3857BC8AB66A599B157F5D5636AD408A2B6",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        78.8,
+        81.1,
+        81.7,
+        81.7,
+        81.6,
+        81.6,
+        81.4,
+        81.4,
+        81.1,
+        81.2,
+        81.2,
+        81.2,
+        80.9,
+        80.8,
+        80.7,
+        80.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-cinematic-hero.png",
+      "image_sha256": "C08F7B1356D17D94F6C6EE791890284F3EDF2E4FD89970C17BF25088883A773A",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-cinematic-hero.log",
+      "runtime_log_sha256": "316DD32C4A8D48A4297605AE8B418692BD56A0C7CB0AE1057520160A499E807D",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-debug-mode-proof.png",
+      "image_sha256": "A5E656AD2AC13268C03004411E1686CDBC6007385AD09DDC1D50B66562F52745",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-debug-mode-proof.log",
+      "runtime_log_sha256": "321CF6325254C595A704E8FB129F7413891E8FD119BDE3FC84B5C82347F5405C",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        63.0
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+      "image": "evidence/goal53/after/v364-rural-relief-full-presentation-mode-proof.png",
+      "image_sha256": "450F9D02EAA6D97C7A501574F58D504B33DC204CD4B89850A9C2FDA333DB23C8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-presentation-mode-proof.log",
+      "runtime_log_sha256": "10AE7D06EB54F4D7AF0E9CF1DC375A1A896EAB48B0857774A949B8CA3DC9B0D1",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "3e449551aaf1626f1becaef97e0610e1a47b11e6",
+    "image": "evidence/goal53/after/v364-rural-relief-full-warmed30-airport-overview.png",
+    "image_sha256": "4B37DE88C68BAC1CB5155DFB51AF69B4C788D2463CFCB0D486E163ACDEC6A23E",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v364-rural-relief-full-warmed30-airport-overview.log",
+    "runtime_log_sha256": "5D064F946A2B3B4919BF7C6ADFF1A6A5070818CE060BF143C650B48588DB2888",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      66.7,
+      69.2,
+      69.6,
+      69.6
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
