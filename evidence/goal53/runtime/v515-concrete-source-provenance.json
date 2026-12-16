@@ -1,0 +1,26 @@
+{
+  "scope": "Development code-only overlay; cooked assets unchanged",
+  "capture_index": "evidence/goal53/runtime/v515-concrete-probe-index.json",
+  "base_source_commit": "f03300984f4dc8291a321493621a4748a4f3a69f",
+  "modified_source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "modified_source_sha256": "a1a7a9424c788b7ba2804eb7cead07f6394492a3b59c7360e3f10a4a9bd8a5d7",
+  "game_binary_sha256": "a0ccaebcc3c01eeef19808b78f2f76f6ff869a854abee0fda4cf2136569490ef",
+  "visual_review": "Removed the slab atlas assignment. Three packaged probes remain visually sparse; the active service view still shows repeated surface detail. No full gate pass claimed.",
+  "probe_mean_absolute_rgb_difference_vs_v504": {
+    "overview": [
+      0.47,
+      0.46,
+      0.49
+    ],
+    "active_service": [
+      2.65,
+      2.51,
+      2.47
+    ],
+    "hero": [
+      0.013,
+      0.012,
+      0.012
+    ]
+  }
+}

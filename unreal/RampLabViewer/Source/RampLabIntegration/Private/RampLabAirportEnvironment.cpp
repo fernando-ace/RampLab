@@ -678,8 +678,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // albedo, normal, and roughness set with independent macro variation.
     auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
         FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
-    if (Apron != nullptr && ApronWearTexture != nullptr) {
-        Apron->SetTextureParameterValue(TEXT("SurfaceTexture"), ApronWearTexture);
+    if (Apron != nullptr && ConcreteTexture != nullptr) {
+        // The slab atlas repeats a high-contrast 8 m square grid across the
+        // entire apron. Use the seamless concrete aggregate here and retain
+        // independent macro wear and the localized service stains below.
+        Apron->SetTextureParameterValue(TEXT("SurfaceTexture"), ConcreteTexture);
         Apron->SetScalarParameterValue(TEXT("SurfaceAlbedoWorldUvPerCentimeter"), 1.0f / 12800.0f);
     }
     const FLinearColor TerrainFlatColors[] = {
