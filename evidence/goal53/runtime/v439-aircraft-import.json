@@ -1,0 +1,41 @@
+{
+  "source": "Intermediate/goal53-static-fbx/amvlab-a320-no-donor-panels.fbx",
+  "source_bytes": 2265900,
+  "asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+  "mesh_bounds_cm": "<Struct 'Vector' (0x000001F96B14E198) {x: 1773.935547, y: 1884.069458, z: 656.105463}>",
+  "lod_count": 3,
+  "lod_triangle_counts": [
+    25465,
+    10198,
+    3824
+  ],
+  "materials_preserved_by_index": [
+    {
+      "index": 0,
+      "slot": "01_-_Default",
+      "asset": "/Game/Goal53/Aircraft/M_AmvlabA320Livery.M_AmvlabA320Livery"
+    },
+    {
+      "index": 1,
+      "slot": "steel",
+      "asset": "/Game/Goal53/Aircraft/steel.steel"
+    },
+    {
+      "index": 2,
+      "slot": "alloy",
+      "asset": "/Game/Goal53/Aircraft/alloy.alloy"
+    },
+    {
+      "index": 3,
+      "slot": "dark",
+      "asset": "/Game/Goal53/Aircraft/dark.dark"
+    }
+  ],
+  "added_cc0_gear_bay_material": null,
+  "import_materials": false,
+  "import_textures": false,
+  "static_mesh": true,
+  "source_sha256": "a310b3fb2f37c5271ead436e82d5e9379d4e9786e738d62c04d909a801fd7bd6",
+  "uasset_sha256": "f94a1f8ad65395e8083f630d4a06de63a1b2c49c2f4d8c00facd8fd84e3fa8cd",
+  "change": "Removed mismatched horizontal donor bay panels; retained fitted wheel and strut assemblies."
+}

@@ -109,6 +109,14 @@ if abs(measured_track-A320_MAIN_TRACK_M)>0.01:
     raise RuntimeError(f'A320 main-gear track fit failed: {measured_track:.3f} m')
 if abs(measured_wheelbase-A320_WHEELBASE_M)>0.01:
     raise RuntimeError(f'A320 gear wheelbase fit failed: {measured_wheelbase:.3f} m')
+# The donor bay shells are flat open panels from a different airframe. Their
+# horizontal orientation leaves conspicuous floating plates in the A320 view.
+# Keep the fitted wheel and strut assemblies and omit those donor panels.
+for obj in list(gear):
+    if obj.name.startswith(('bay-right', 'bay-left', 'bay-nose')):
+        gear.remove(obj)
+        bpy.data.objects.remove(obj, do_unlink=True)
+
 # The donor gear geometry is well detailed but its original aircraft has a
 # lower belly than this A320. Bridge the measured gap with authored oleo struts
 # so the donated wheels attach to the A320 instead of hanging below it.
@@ -250,7 +258,7 @@ print('GOAL53_A320_GEAR_ADAPTER',json.dumps({
         'target_nose_to_main_wheelbase_m':A320_WHEELBASE_M,
         'measured_nose_to_main_wheelbase_m':round(measured_wheelbase,3),
         'donor_main_axle_adjustments':fit_measurements},
-    'license':'original RampLab-authored connection geometry; donor gear and matching gear-bay shells remain CC0'}))
+    'license':'original RampLab-authored connection geometry; donor gear remains CC0; mismatched bay shells omitted'}))
 # Preserve all world positions as joined mesh geometry, including original source materials.
 for obj in [*gear,*extensions,airframe]:
     world=obj.matrix_world.copy()
@@ -298,4 +306,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear and paired source gear-bay shells to the published A320 7.590 m main track and 12.640 m wheelbase','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links','added two authored real-time LOD meshes']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase; omitted mismatched horizontal donor bay shells','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links','added two authored real-time LOD meshes']}))

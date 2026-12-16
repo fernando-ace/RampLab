@@ -30,8 +30,8 @@ if not mesh:
 old_slots = list(mesh.get_editor_property("static_materials"))
 materials = [slot.get_editor_property("material_interface") for slot in old_slots]
 slot_names = [str(slot.get_editor_property("material_slot_name")) for slot in old_slots]
-if len(materials) != 4 or any(material is None for material in materials):
-    raise RuntimeError(f"Refusing import: expected four bound existing aircraft materials, got {len(materials)}")
+if len(materials) not in (4, 5) or any(material is None for material in materials):
+    raise RuntimeError(f"Refusing import: expected four or five bound existing aircraft materials, got {len(materials)}")
 
 options = unreal.FbxImportUI()
 options.set_editor_property("import_mesh", True)
@@ -65,12 +65,13 @@ new_names = [str(slot.get_editor_property("material_slot_name")) for slot in new
 old_by_name = dict(zip(slot_names, materials, strict=True))
 if len(new_names) != len(set(new_names)):
     raise RuntimeError(f"Refusing import with duplicate material slots: {new_names}")
-if set(new_names) != set(slot_names) | {"shell"}:
+if set(new_names) not in (set(slot_names) - {"shell"}, set(slot_names) | {"shell"}):
     raise RuntimeError(
         f"Refusing unexpected material-slot change: existing={slot_names}, candidate={new_names}"
     )
-gear_bay_material = unreal.EditorAssetLibrary.load_asset(GEAR_BAY_MATERIAL_PATH)
-if not gear_bay_material:
+gear_bay_material = (unreal.EditorAssetLibrary.load_asset(GEAR_BAY_MATERIAL_PATH)
+                     if "shell" in new_names else None)
+if "shell" in new_names and not gear_bay_material:
     raise RuntimeError(f"Expected existing CC0 shell material: {GEAR_BAY_MATERIAL_PATH}")
 for slot, name in zip(new_slots, new_names, strict=True):
     material = old_by_name.get(name, gear_bay_material)
@@ -93,7 +94,7 @@ result = {
          "asset": old_by_name.get(name, gear_bay_material).get_path_name()}
         for index, name in enumerate(new_names)
     ],
-    "added_cc0_gear_bay_material": gear_bay_material.get_path_name(),
+    "added_cc0_gear_bay_material": gear_bay_material.get_path_name() if gear_bay_material else None,
     "import_materials": False,
     "import_textures": False,
     "static_mesh": True,
