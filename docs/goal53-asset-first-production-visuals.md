@@ -20,6 +20,27 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v200 fuel-service camera and unchanged full suite — 2026-12-16
+
+I corrected the dedicated fuel-service capture timing and focus: both original `Follow Vehicle` references now capture during AR502's simulator-authored Fueling task, select FuelTruck-1 from the snapshot, and use a wider aircraft-biased paired composition. The viewer camera change affects presentation only. In the new packaged frame, the complete aircraft and assigned fuel truck are visible together with the synthetic FBO and hangar in the background. The hash-bound 1920×1200 [v200 packaged frame](../evidence/goal53/after/v200-full-suite-after-fuel-camera-gse-fuel-truck-active.png) records this focused improvement.
+
+I rebuilt and cooked Win64 Development from source `791caee8368f64fef98ed241588e93cf9c859b9b` using Unreal Engine 5.8.3. BuildCookRun succeeded. The unchanged 12-view suite then ran against that package and the unchanged `internship_showcase.yaml`. It produced 62 FPS samples from 55.0 to 80.6, with zero sampled frames over 500 ms. A separate 35-second warmed Overview capture sampled 64.3–67.6 FPS, with zero long-frame samples. The [v200 package-bound index](../evidence/goal53/runtime/v200-full-suite-after-fuel-camera-index.json) binds screenshots, runtime logs, scenario, package hash, camera targets, and telemetry; the [12-view contact sheet](../evidence/goal53/internship-demo-readiness-20261216/v200-full-suite-contact.jpg) shows the actual packaged captures.
+
+The new fuel-service composition is an improvement, but the wide [Airport Overview capture](../evidence/goal53/after/v200-full-suite-after-fuel-camera-airport-overview.png) still shows an extensive empty apron, broad featureless grass, sparse distant structures, and very little visible airside activity. The airport-wide visual gate remains failed. This camera change does not complete the original visual bar, employer-ready 60–90 second video, or rehearsed live walkthrough. The [v200 assessment](../evidence/goal53/internship-demo-readiness-20261216/v200-performance-and-visual-assessment.json) records the exact scope and outcome.
+
+| Goal 53 area | v200 result |
+|---|---|
+| Original fixed 12-view suite | PASS; 12/12, 62 samples, 55.0–80.6 FPS, zero sampled frames over 500 ms |
+| 35-second warmed Overview sample | PASS; 64.3–67.6 FPS, zero sampled frames over 500 ms |
+| Fuel-service close-up | IMPROVED; full aircraft and assigned fuel truck appear together during logged simulator fueling |
+| Airport-wide visual acceptance | FAIL; empty apron and sparse airport context remain dominant |
+| Packaged build | PASS; Unreal Engine 5.8.3 Win64 Development BuildCookRun succeeded |
+| Simulator regression | Last verified 232/232 Release CTest in v192; no simulator or safety source changed for this viewer-only iteration |
+| Employer video and live rehearsal | NOT READY; v191 remains a review draft and full presenter rehearsal remains open |
+| Goal 53 completion | NO; original visual and presentation gates remain unmet |
+
+KAUO remains `DATA_BLOCKED`; spend remains $0.
+
 ## Current review — v192 packaged performance suite — 2026-12-16
 
 I reran all 12 unchanged Goal 53 reference cameras in the actual Win64 Development package built from the v190 service-camera source. The run used the unchanged `internship_showcase.yaml`, project-default D3D12, 1920×1200, presentation/debug modes as originally defined, and left the shared runtime manifest and pre-existing local capture-tool edits untouched. All 12 views passed the original 45 FPS floor: 33 runtime telemetry samples ranged from 56.7 to 75.2 FPS, and every sampled `frames_over_500ms` value was zero. The independent [v192 fixed-suite index](../evidence/goal53/runtime/v192-service-side-full-suite-index.json) binds each actual screenshot and log to the package, scenario, and source commit. The [review contact sheet](../evidence/goal53/internship-demo-readiness-20261216/v192-full-suite-contact.jpg) contains all 12 captures.

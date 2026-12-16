@@ -1,0 +1,265 @@
+{
+  "status": "PERFORMANCE_PASS_VISUAL_GATE_FAIL_GOAL53_INCOMPLETE",
+  "source_commit": "791caee8368f64fef98ed241588e93cf9c859b9b",
+  "package": "artifacts/goal53-demo-readiness-20261216/v199-fuel-camera-composition-package/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "resolution": "1920x1200",
+  "fixed_12_view_suite": {
+    "count": 12,
+    "fps_sample_count": 62,
+    "minimum_fps": 55.0,
+    "maximum_fps": 80.6,
+    "threshold_fps": 45.0,
+    "pass": true,
+    "frames_over_500ms_samples": 0,
+    "pass_zero_long_frames": true,
+    "results": [
+      {
+        "id": "airport-overview",
+        "fps": [
+          55.0
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "apron-operation",
+        "fps": [
+          64.4
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "active-aircraft-service",
+        "fps": [
+          68.9,
+          72.8,
+          74.3,
+          74.7,
+          74.1,
+          74.3,
+          74.4,
+          74.4,
+          74.5,
+          74.6,
+          74.7,
+          74.8,
+          74.8,
+          74.9,
+          74.9,
+          74.9,
+          74.9,
+          74.9
+        ],
+        "frames_over_500ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "taxi-operation",
+        "fps": [
+          65.9,
+          70.9,
+          71.6
+        ],
+        "frames_over_500ms": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "runway-environment",
+        "fps": [
+          61.3,
+          64.7
+        ],
+        "frames_over_500ms": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "low-angle-aircraft",
+        "fps": [
+          73.5
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "gse-focused",
+        "fps": [
+          73.0
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-active",
+        "fps": [
+          74.6,
+          77.7,
+          78.0,
+          78.4,
+          79.0,
+          79.3,
+          79.7,
+          79.9,
+          80.1,
+          80.2,
+          80.4,
+          80.5,
+          80.5,
+          80.6,
+          80.6,
+          80.4
+        ],
+        "frames_over_500ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-follow-side",
+        "fps": [
+          71.8,
+          74.6,
+          74.6,
+          74.8,
+          75.1,
+          75.2,
+          75.5,
+          75.5,
+          75.6,
+          75.8,
+          76.0,
+          76.0,
+          76.1,
+          76.2,
+          76.2,
+          76.1
+        ],
+        "frames_over_500ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "cinematic-hero",
+        "fps": [
+          64.7
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "debug-mode-proof",
+        "fps": [
+          60.7
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      },
+      {
+        "id": "presentation-mode-proof",
+        "fps": [
+          65.8
+        ],
+        "frames_over_500ms": [
+          0
+        ]
+      }
+    ]
+  },
+  "warmed_overview_capture": {
+    "recording_seconds": 35,
+    "fps_samples": [
+      64.3,
+      66.9,
+      67.6,
+      67.5
+    ],
+    "minimum_fps": 64.3,
+    "maximum_fps": 67.6,
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  "visual_review": {
+    "fuel_service_pairing": "improved; complete aircraft and assigned fuel truck visible together during the logged AR502 Fueling interval",
+    "airport_overview": "FAIL; extensive empty concrete apron, broad featureless grass fields, distant small airport buildings, sparse aircraft/ground activity",
+    "overall_visual_gate": "FAIL"
+  },
+  "simulator_authority": "C++23 snapshot and event driven; camera target changes only presentation and does not alter operational decisions or actor movement",
+  "simulator_regression": {
+    "last_verified": "232/232 Release CTest in v192 on 2026-12-16; no simulator or safety sources changed since",
+    "rerun_for_this_viewer_camera_change": false
+  },
+  "build": {
+    "engine": "Unreal Engine 5.8.3",
+    "target": "Win64 Development packaged game",
+    "result": "BuildCookRun succeeded"
+  },
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "goal53_complete": false
+}
