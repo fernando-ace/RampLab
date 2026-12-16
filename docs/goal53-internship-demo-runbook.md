@@ -1,5 +1,15 @@
 # Goal 53 internship demonstration runbook
 
+## Current live launcher
+
+The launcher defaults to the local v234 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building a package elsewhere.
+
+```powershell
+.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
+```
+
+At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` for a stationary camera selection when explaining a particular operation. The launcher waits for a rendered screenshot and prints the runtime log path. The Windows firewall prompt has previously appeared even with networking disabled. Leave any such prompt unanswered and use the recorded video if it interrupts the presentation. Live interaction and firewall behavior still require a successful rehearsal on the presentation machine.
+
 **Readiness: not ready for an employer presentation.** The latest unchanged 12-view packaged suite is [v209](../evidence/goal53/runtime/v209-stand-markings-full-suite-index.json): 59.7–86.9 FPS across 62 samples, with zero recorded samples over 500 ms. The [v209 contact sheet](../evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg) confirms performance passes on this host while the airport-wide visual gate still fails: wide views show broad empty apron, flat turf, and sparse dressing. The committed [v210 source cut](../artifacts/goal53-demo-readiness-20261215/v210-pacings-improved-review-draft.mp4) and [v212 scored review cut](../artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) are both 81 seconds of actual packaged-runtime footage; v212's 2,426 decoded frames match v210, and its original local score decodes at the measured AAC level. Subjective audio review remains open. Airport-wide visuals remain below the gate, so neither is an employer-ready film. The [v211 Shipping recheck](../evidence/goal53/internship-demo-readiness-20261216/v211-shipping-firewall-recheck/assessment.json) advanced the scenario and captured a first frame, but disabling Unreal networking did not clear the Windows Security firewall prompt. It was left unanswered; interactive camera switching and a complete live walkthrough remain unverified. Do not accept or bypass the prompt as part of this workflow. KAUO remains `DATA_BLOCKED`; spend is $0. The one-command startup workflow is documented below. See the [current pass/fail report](goal53-asset-first-production-visuals.md).
 
 ## What this demonstrates
