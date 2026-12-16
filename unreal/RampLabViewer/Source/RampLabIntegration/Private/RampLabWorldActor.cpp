@@ -2229,13 +2229,19 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                                 VehicleWorldPosition + FVector(0.0f, 0.0f, 260.0f), DeltaSeconds,
                                 PlaybackScaledFollowSpeed);
                         } else {
-                            const FVector PairFocus = (VehicleWorldPosition + AircraftWorldPosition) * 0.5f
+                            // Bias the joint composition toward the aircraft:
+                            // its full wing and tail span need room beside the
+                            // much smaller service vehicle in the same frame.
+                            const FVector PairFocus = FMath::Lerp(
+                                VehicleWorldPosition, AircraftWorldPosition, 0.62f)
                                 + FVector(0.0f, 0.0f, 300.0f);
                             CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                                 PlaybackScaledFollowSpeed);
                         }
                         const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
-                            : FMath::Clamp(6600.0f + PairDistance * 0.05f, 6800.0f, 9000.0f);
+                            : FollowVehicleDistanceOverrideCm > 0.0f
+                                ? FMath::Clamp(FollowVehicleDistanceOverrideCm, 6800.0f, 14000.0f)
+                                : FMath::Clamp(6600.0f + PairDistance * 0.05f, 6800.0f, 9000.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();

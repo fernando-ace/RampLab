@@ -33,16 +33,17 @@ if FOLLOW_VEHICLE_DISTANCE_CM:
         raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be between 1500 and 260000")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 CAPTURE_NO_SOUND = os.environ.get("RAMPLAB_CAPTURE_NO_SOUND", "").strip().lower() in {"1", "true", "yes"}
+CAPTURE_CAMERA_DIAGNOSTICS = os.environ.get(
+    "RAMPLAB_CAPTURE_CAMERA_DIAGNOSTICS", "").strip().lower() in {"1", "true", "yes"}
 WRITE_SHARED_CAPTURE_MANIFEST = os.environ.get(
     "RAMPLAB_CAPTURE_WRITE_SHARED_MANIFEST", "1").strip().lower() not in {"0", "false", "no"}
 VIEWS = [
     ("airport-overview", "Airport Overview", 8.0, False, 10.0),
     ("apron-operation", "Apron", 7.0, False, 10.0),
-    # Capture the live AX101 service phase at normal speed. The former 85 s
-    # delay showed the aircraft at stand before the vehicle-side service window;
-    # logs at about 140 s show the active service association without fast-forward
-    # motion streaks.
-    ("active-aircraft-service", "Follow Vehicle", 140.0, False, 1.0),
+    # Capture the baggage-load phase after AX101's outage/reassignment and
+    # baggage-unload service. The vehicle is still approaching at sim 1,400;
+    # 170 wall seconds at 10x samples the same fixed view during the later load.
+    ("active-aircraft-service", "Follow Vehicle", 170.0, False, 10.0),
     # Baseline pushback/taxi is active after 400 simulation seconds. Run this
     # evidence view at 20x for 24 seconds so its actual screenshot shows that
     # simulator-authored motion, rather than an early parked-at-stand state.
@@ -50,8 +51,11 @@ VIEWS = [
     ("runway-environment", "Runway", 9.0, False, 10.0),
     ("low-angle-aircraft", "Ramp Level", 6.5, False, 10.0),
     ("gse-focused", "Equipment Yard", 6.5, False, 10.0),
-    ("gse-fuel-truck-active", "Follow Vehicle", 5.7, False, 10.0),
-    ("gse-fuel-truck-follow-side", "Follow Vehicle", 5.7, False, 10.0),
+    # These dedicated fuel-service views start in the middle of AR502's
+    # simulator-authored fueling window. Vehicle 1 is FuelTruck-1 in the
+    # snapshot; the override affects camera focus only, never movement/tasks.
+    ("gse-fuel-truck-active", "Follow Vehicle", 149.0, False, 10.0, 1, 9500.0),
+    ("gse-fuel-truck-follow-side", "Follow Vehicle", 149.0, False, 10.0, 1, 9500.0),
     ("cinematic-hero", "Cinematic", 6.5, False, 10.0),
     ("debug-mode-proof", "Cinematic", 8.0, True, 10.0),
     ("presentation-mode-proof", "Cinematic", 8.0, False, 10.0),
@@ -67,8 +71,10 @@ def png_dimensions(path: Path) -> tuple[int,int]:
     if len(header) != 24 or header[:8] != b'\x89PNG\r\n\x1a\n':
         raise ValueError(f"Invalid PNG header: {path}")
     return int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')
-def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,object]:
-    view_id,camera,delay,debug,playback_speed=view
+def capture(view: tuple, source_commit: str) -> dict[str,object]:
+    view_id,camera,delay,debug,playback_speed,*camera_override=view
+    follow_vehicle_id = camera_override[0] if camera_override else None
+    follow_vehicle_distance_cm = camera_override[1] if len(camera_override) > 1 else None
     image=OUTPUT_IMAGES/f"{LABEL}-{view_id}.png"
     log=OUTPUT_LOGS/f"{LABEL}-{view_id}.log"
     reuse_existing=image.is_file() and log.is_file()
@@ -78,9 +84,11 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
         OUTPUT_IMAGES.mkdir(parents=True,exist_ok=True); OUTPUT_LOGS.mkdir(parents=True,exist_ok=True)
         cvar_arg=f' -ExecCmds="{CAPTURE_CVARS}"' if CAPTURE_CVARS else ""
         scenario_arg=f' -RampLabScenarioFile="{Path(SCENARIO_OVERRIDE).resolve()}" ' if SCENARIO_OVERRIDE else ""
-        follow_arg=f' -RampLabFollowVehicleId={FOLLOW_VEHICLE_ID}' if FOLLOW_VEHICLE_ID else ""
-        follow_distance_arg=(f' -RampLabFollowVehicleDistanceCm={FOLLOW_VEHICLE_DISTANCE_CM}'
-                             if FOLLOW_VEHICLE_DISTANCE_CM else "")
+        effective_follow_id = follow_vehicle_id or FOLLOW_VEHICLE_ID
+        effective_follow_distance = follow_vehicle_distance_cm or FOLLOW_VEHICLE_DISTANCE_CM
+        follow_arg=f' -RampLabFollowVehicleId={effective_follow_id}' if effective_follow_id else ""
+        follow_distance_arg=(f' -RampLabFollowVehicleDistanceCm={effective_follow_distance}'
+                             if effective_follow_distance else "")
         cmd=(f'"{GAME}" -windowed -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport '
              f'{scenario_arg}'
              f'-RampLabPlaybackSpeed={playback_speed:g} -abslog="{log}" -RampLabScreenshot="{image}" '
@@ -90,6 +98,7 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
              f'{" -RampLabDebug" if debug else ""}'
              f'{follow_arg}'
              f'{follow_distance_arg}'
+             f'{" -RampLabCameraDiagnostics" if CAPTURE_CAMERA_DIAGNOSTICS else ""}'
              f'{" -d3d11" if CAPTURE_RHI == "d3d11" else ""}'
              f'{cvar_arg}')
         proc=subprocess.Popen(cmd,executable=str(GAME),cwd=GAME.parent)
@@ -124,12 +133,15 @@ def capture(view: tuple[str,str,float,bool], source_commit: str) -> dict[str,obj
             except ValueError: pass
     return {"id":view_id,"camera":camera,"mode":"debug" if debug else "presentation",
         "playback_speed":playback_speed,
+        "camera_follow_vehicle_id":follow_vehicle_id,
+        "camera_follow_vehicle_distance_cm":follow_vehicle_distance_cm,
         "graphics_rhi_override":CAPTURE_RHI,
         "source_commit":source_commit,
         "image":str(image.relative_to(ROOT)).replace('\\','/'),"image_sha256":sha(image),
         "resolution":f"{width}x{height}",
         "runtime_log":str(log.relative_to(ROOT)).replace('\\','/'),"runtime_log_sha256":sha(log),
         "audio_disabled_for_capture":CAPTURE_NO_SOUND,
+        "camera_diagnostics_enabled":CAPTURE_CAMERA_DIAGNOSTICS,
         "simulation_state_captured":"Goal 52 screenshot state:" in log_text,
         "fps_samples_observed":perf,"frames_over_500ms_samples":stalls}
 def main()->None:
