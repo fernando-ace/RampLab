@@ -1,0 +1,68 @@
+{
+  "id": "goal53-v213-fixed-baggage-follow",
+  "purpose": "Packaged-runtime camera-only comparison against v190; not a Goal 53 visual-gate pass.",
+  "runtime": "Win64 packaged Game, Development build, default packaged RHI (D3D12).",
+  "source_base_commit": "9e17632c72274811fb852e174b0b85512bcc5ea0",
+  "source_file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+  "source_file_sha256": "C0F7C7101DA53AEBE17A55EAF9667ED26BB3647C6BD7C1C2A766B8E939F5E22E",
+  "package_executable": "artifacts/goal53-camera-v213-baggage-tightening/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "runtime_game": "artifacts/goal53-camera-v213-baggage-tightening/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_game_sha256": "ECA15A4FB5F66B82B451B2B4A3046AC16745377BDAC4124FAD0A932244C8AAFA",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "launch": "-RampLabDemoAirport -RampLabDemo -RampLabFixedCamera -RampLabCameraPreset=Demo Baggage Follow -RampLabPlaybackSpeed=36",
+  "camera": "Demo Baggage Follow",
+  "target_simulation_seconds": 1921.0,
+  "captured_simulation_seconds": 1974.0,
+  "resolution": "1920x1200",
+  "graphics_rhi_override": null,
+  "image": "evidence/goal53/after/goal53-v213-fixed-baggage-follow.png",
+  "image_sha256": "FB805557882695D4AFC52E46E1E5CC997ED37BC3A24A13E2975EE4D4D103D9E7",
+  "runtime_log": "evidence/goal53/runtime/goal53-v213-fixed-baggage-follow.log",
+  "runtime_log_sha256": "72A5EB40461AA0AE309AEE79DB9321EEDE4BB2B05F846DAEFFDBD7524B8B6CD8",
+  "performance_sample_count": 6,
+  "approximate_fps_samples": [
+    75.1,
+    77.3,
+    77.7,
+    77.6,
+    78.3,
+    78.2
+  ],
+  "approximate_fps_min": 75.1,
+  "approximate_fps_max": 78.3,
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "frames_over_500ms_total": 0,
+  "maximum_frame_delta_seconds_samples": [
+    0.131,
+    0.131,
+    0.131,
+    0.131,
+    0.131,
+    0.368
+  ],
+  "comparison": {
+    "baseline_v190_image": "evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png",
+    "baseline_v190_sha256": "97DAD1A7704634524CC6E170DA9ED733EEB491BE1C07FCD8FD45560F4AD242DF",
+    "finding": "The tighter paired shot increases the aircraft and baggage-train scale while keeping the complete aircraft and train visible in this controlled packaged capture. The train occupies approximately one-fifth of the frame versus roughly one-seventh in v190. This improves the service close-up only; the broad empty apron, flat terrain, and overall airport realism gates still fail.",
+    "visual_gate": "FAIL; no acceptance threshold changed."
+  },
+  "simulator_authority": "Unchanged. Camera follows simulator snapshot entities; no operational movement or decision was added.",
+  "limitations": [
+    "This is one camera-focused runtime capture, not the canonical 12-view suite or a fresh warmed-Overview performance run.",
+    "Screenshot state is simulation second 1974; the camera stage targets second 1921. Vehicle snapshot states are recorded in the log.",
+    "Airport-wide visual gate remains failed."
+  ],
+  "spend_usd": 0,
+  "kauo": "DATA_BLOCKED",
+  "runtime_log_trailing_whitespace_normalized": true,
+  "runtime_log_note": "Trailing whitespace at ends of runtime-log lines was removed for clean text diffs; substantive log records are unchanged."
+}

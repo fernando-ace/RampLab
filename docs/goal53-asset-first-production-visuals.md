@@ -20,6 +20,22 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v213 fixed baggage-follow camera — 2026-12-16
+
+I captured the current camera-only change in the actual packaged Development Game at the default project RHI, with `-RampLabFixedCamera`, the unchanged seed-42 showcase scenario, 36× playback, and the baggage-follow camera targeting simulation second 1,921. The native Unreal screenshot was taken at second 1,974. The [v213 runtime frame](../evidence/goal53/after/goal53-v213-fixed-baggage-follow.png), [runtime log](../evidence/goal53/runtime/goal53-v213-fixed-baggage-follow.log), and [hash-bound comparison](../evidence/goal53/runtime/goal53-v213-camera-comparison.json) bind the observation to the packaged binary and scenario hashes.
+
+Direct comparison with [v190](../evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png) shows the aircraft and assigned baggage train larger while the complete aircraft and trailer train remain inside this fixed-camera frame. The trailer train grows from roughly one-seventh to roughly one-fifth of image width. This is a useful service-chapter camera improvement, not evidence that the equipment itself meets the production-quality gate. The wide apron remains largely empty, the pavement and turf remain visibly flat, and the overall airport visual gate still fails.
+
+Six runtime telemetry samples ranged from 75.1 to 78.3 approximate FPS, with zero samples over 500 ms and a maximum logged frame delta of 0.368 seconds. These single-view readings do not replace the canonical 12-view suite or warmed Overview measurement. The deterministic simulator, scenario, movement authority, safety checks, and KAUO boundary are unchanged; KAUO remains `DATA_BLOCKED` and spend remains $0.
+
+| v213 check | Result |
+|---|---|
+| Packaged Development runtime and native 1920×1200 capture | PASS |
+| Complete aircraft and baggage train in paired view | PASS for this captured frame |
+| Runtime telemetry for this capture | 75.1–78.3 FPS; zero recorded samples over 500 ms |
+| Original Goal 53 airport-wide visual gates | FAIL; unchanged |
+| Canonical fixed suite, warmed Overview, full demo and live rehearsal | Still required; v213 does not substitute |
+
 ## Current review — v212 scored packaged-runtime cut — 2026-12-15
 
 I added an original, locally synthesized ambient score to the 81-second v210 review cut. The [v212 video](../artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) remains sourced entirely from the actual packaged-runtime v206 capture through v210's text-only trim/caption pass. The stream-copy mux made no video edits: decoding both cuts produced exactly 2,426 matching video-frame hashes, at 1920×1200 and 29.95 fps. The AAC stereo 48 kHz soundtrack decodes successfully; its EBU R128 normalization targets −22 LUFS, with a measured −23.6 dBFS mean and −9.3 dBFS peak by FFmpeg `volumedetect`. The [generation/mux script](../tools/goal53/add_goal53_original_score.py) and [hash-bound assessment](../artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.json) make the audio step reproducible without external samples, APIs, services, or spend.

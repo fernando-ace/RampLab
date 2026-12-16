@@ -2182,8 +2182,14 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             : (VehicleWorldPosition + AircraftWorldPosition) * 0.5f + FVector(0.0f, 0.0f, 300.0f);
                         CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                             PlaybackScaledFollowSpeed);
+                        // The v190 packaged frame preserved the full aircraft
+                        // but left the assigned baggage train too small for a
+                        // service chapter. Tighten the paired view by about
+                        // twenty percent while retaining the broad-side angle
+                        // and full aircraft context; this remains a camera-only
+                        // presentation change.
                         const float DesiredDistance = bVehicleApproachingStand ? 3600.0f
-                            : FMath::Clamp(7800.0f + PairDistance * 0.12f, 8200.0f, 10200.0f);
+                            : FMath::Clamp(6200.0f + PairDistance * 0.08f, 6600.0f, 8100.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
