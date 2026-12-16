@@ -1,0 +1,14 @@
+{
+  "status": "First frame verified; interactive rehearsal blocked by observed Windows Security prompt",
+  "package": "artifacts/goal53-presenter-shipping-v510/Windows/RampLabViewer.exe",
+  "shipping_binary_sha256": "c23a8632226baf4d31cb40031f3e9e8aaf72ebd82b29470ec2f1bd6607aabde5",
+  "first_frame": "evidence/goal53/after/v518-shipping-live-first-frame.png",
+  "first_frame_sha256": "0adde488e762f44f4b1d74e635a4f3b05dc2138ac4b8c96ff88717411d33ac2b",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "playback_speed": 10,
+  "windows_security_prompt_observed": true,
+  "permission_granted": false,
+  "manual_controls_verified": false,
+  "diagnostics": "An initial launch failed with 0xC0000006 while disk space was exhausted. After lossless compression of three historical binaries, the launcher produced a first frame. A subsequent short startup netstat sample observed no endpoints for the process; the prompt cause remains unconfirmed.",
+  "spend_usd": 0
+}
