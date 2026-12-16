@@ -2163,7 +2163,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddFootprint(TEXT("DemoVisualOnlyWorkshopPad"), WorkshopPad, Apron, 8.0);
                     AddFootprint(TEXT("DemoVisualOnlyWorkshopAccess"), WorkshopAccess, ServiceRoadSurface, 8.0);
                     AddStaticAsset(TEXT("DemoVisualOnlyApronWorkshop"), OriginalAirsideOpsAnnexMesh,
-                        ToLocal({-307.0, 377.0}, GroundOffsetCm + 10.0), FVector::OneVector);
+                        ToLocal({-293.0, 377.0}, GroundOffsetCm + 10.0), FVector::OneVector, 180.0f);
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false"));
                 }
