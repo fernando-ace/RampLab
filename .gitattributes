@@ -19,3 +19,4 @@ evidence/goal53/runtime/v256-pearl-full-suite-*.log -text
 evidence/goal53/runtime/v258-tail-spot-*.log -text
 evidence/goal53/runtime/v259-tail-full-suite-*.log -text
 evidence/goal53/runtime/v261-service-wear-spot-*.log -text
+evidence/goal53/runtime/v262-service-wear-full-suite-*.log -text
