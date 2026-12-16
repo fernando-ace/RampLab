@@ -2173,6 +2173,26 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                // Three passenger lounges face the synthetic apron. Their pads
+                // occupy the gaps between the existing service-spur corridors.
+                // These are presentation-only buildings, with no collision,
+                // simulator footprint, route, gate, or operational authority.
+                if (TerminalConcourseMesh != nullptr) {
+                    const double GroundOffsetCm = -TerminalConcourseMesh->GetBoundingBox().Min.Z;
+                    for (int32 Bay = 0; Bay < 3; ++Bay) {
+                        const double X = -100.0 + Bay * 200.0;
+                        const std::vector<airside::Point2d> Pad{
+                            {X - 45.0, 347.0}, {X + 45.0, 347.0},
+                            {X + 45.0, 403.0}, {X - 45.0, 403.0}};
+                        AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungePad_%d"), Bay), Pad, Apron, 8.0);
+                        AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
+                            TerminalConcourseMesh, ToLocal({X, 376.0}, GroundOffsetCm + 8.0),
+                            FVector(0.40, 0.78, 1.0), 180.0f);
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("Synthetic passenger frontage: three static lounge modules, no collision or simulator entities"));
+                }
+
                 // Fill the landside gap between the terminal and the simulator's
                 // maintenance pad with a project-authored hangar. This is static
                 // synthetic-airport scenery only: it has no simulator identity,
