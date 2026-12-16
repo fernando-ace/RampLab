@@ -1349,6 +1349,23 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 AddLocalSegment(TEXT("DemoServiceRoadDash"), {Start.x_m + UnitX * Along, Start.y_m + UnitY * Along},
                                     {Start.x_m + UnitX * DashEnd, Start.y_m + UnitY * DashEnd}, 0.20, Centerline, 26.0);
                             }
+                            // Paint the edges of the simulator's existing
+                            // service roads. Leave junctions open and use
+                            // the authored width, so the paint never defines
+                            // a new route or changes vehicle clearance.
+                            const double Inset = FMath::Min(0.45, Road.width_m * 0.12);
+                            const double HalfLane = Road.width_m * 0.5 - Inset;
+                            const double Trim = FMath::Min(6.0, Length * 0.25);
+                            if (HalfLane > 0.5 && Length > Trim * 2.0 + 1.0) {
+                                for (const double Side : {-1.0, 1.0}) {
+                                    const double OffsetX = -UnitY * HalfLane * Side;
+                                    const double OffsetY = UnitX * HalfLane * Side;
+                                    AddLocalSegment(TEXT("DemoServiceRoadEdge"),
+                                        {Start.x_m + UnitX * Trim + OffsetX, Start.y_m + UnitY * Trim + OffsetY},
+                                        {End.x_m - UnitX * Trim + OffsetX, End.y_m - UnitY * Trim + OffsetY},
+                                        0.13, Marking, 26.0);
+                                }
+                            }
                         }
                         if (Road.aircraft_allowed) {
                             const double SideX = -UnitY * Road.width_m * 0.5;
@@ -1602,7 +1619,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AirportMarkings.Add(Label);
                     }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
-                        {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, Marking, 30.0);
+                        {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, TaxiMarking, 30.0);
+                    AddLocalSegment(FString(TEXT("DemoStandStopBar_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
+                        {Center.x_m - 1.8, 245.0}, {Center.x_m + 1.8, 245.0},
+                        0.25, TaxiMarking, 30.0);
 
                     // Painted identifiers and short safety lines identify the
                     // stand from the apron without depicting its clearance
