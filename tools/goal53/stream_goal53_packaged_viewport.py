@@ -106,8 +106,18 @@ def main() -> None:
                         time.sleep(0.05)
                     else:
                         raise TimeoutError(f"Timed out waiting for {chunk.name}")
+                    # Unreal may have written the last byte while its file handle
+                    # is still open without read sharing on Windows.
+                    while True:
+                        try:
+                            stream = chunk.open("rb")
+                            break
+                        except PermissionError:
+                            if time.monotonic() >= deadline or game_process.poll() is not None:
+                                raise
+                            time.sleep(0.05)
                     try:
-                        with chunk.open("rb") as stream:
+                        with stream:
                             for _ in range(CHUNK_FRAMES):
                                 frame = stream.read(frame_bytes)
                                 if len(frame) != frame_bytes:
@@ -122,7 +132,14 @@ def main() -> None:
                     # has been consumed. No project assets or previous captures are touched.
                     if chunk.resolve().parent != directory or not re.fullmatch(r"chunk_\d{4}\.bgra", chunk.name):
                         raise RuntimeError("Unexpected temporary chunk path")
-                    chunk.unlink()
+                    while True:
+                        try:
+                            chunk.unlink()
+                            break
+                        except PermissionError:
+                            if time.monotonic() >= deadline:
+                                raise
+                            time.sleep(0.05)
                     if sum(p.stat().st_size for p in directory.glob("chunk_*.bgra")) > 1_200_000_000:
                         raise RuntimeError("Capture backlog exceeded the temporary storage limit")
                 encoder.stdin.close()
