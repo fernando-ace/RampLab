@@ -128,10 +128,14 @@ UTexture2D* CreateDemoFieldColor()
             const double Growth = FieldNoise(A * 31.0, B * 31.0, 31, 53005u) * 0.70
                 + FieldNoise(A * 67.0, B * 67.0, 67, 53006u) * 0.30;
             const auto Byte = [](double C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
+            // Dry patches shift toward straw while wetter ground stays cool.
+            // Retain independent growth detail so the field reads at both
+            // aircraft and overview distances without parallel mowing bands.
+            const double Dryness = FMath::Clamp(-Moisture * 1.8, -1.0, 1.0);
             Pixels[Y * Size + X] = FColor(
-                Byte(88.0 + 17.0 * Moisture + 7.0 * Growth),
-                Byte(103.0 + 13.0 * Moisture + 6.0 * Growth),
-                Byte(58.0 + 9.0 * Moisture + 4.0 * Growth));
+                Byte(88.0 - 20.0 * Dryness + 10.0 * Growth),
+                Byte(103.0 - 19.0 * Dryness + 8.0 * Growth),
+                Byte(58.0 - 13.0 * Dryness + 5.0 * Growth));
         }
     }
     Bulk.Unlock();
@@ -772,7 +776,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronVariation);
                         Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
                         Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.20f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.09f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.035f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.04f);
+                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.45f);
                     }
                 }
                 if (DemoTerrainMaterial != nullptr) {
@@ -783,6 +790,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             {
                                 BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), DemoFieldColor);
                                 BandMaterial->SetScalarParameterValue(TEXT("MowContrast"), 0.0f);
+                                BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.90f);
                             }
                         UE_LOG(LogRampLab, Display,
                             TEXT("Synthetic field color: seeded periodic moisture and growth variation; visual only"));
