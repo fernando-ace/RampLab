@@ -16,7 +16,21 @@ These images and the video come from the actual Unreal packaged runtime. The 90-
 
 The latest side-angle camera iteration has a separate [90-second captioned packaged-runtime review draft](evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4) and [review assessment](evidence/goal53/internship-demo-readiness-20261216/v190-v191-assessment.json). It makes the baggage train easier to see but remains below the visual bar, averages 28.66 captured FPS against the 30 FPS video target, and does not visibly frame the outage/reassignment. It is not the final employer video.
 
-The latest complete fixed-view performance suite is v200. Its 12 actual packaged views measured 55.0–80.6 FPS across 62 samples, with zero sampled frames over 500 ms. A separate 35-second warmed Overview sampled 64.3–67.6 FPS with zero long-frame samples. The [v200 index](evidence/goal53/runtime/v200-full-suite-after-fuel-camera-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261216/v200-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261216/v200-performance-and-visual-assessment.json) bind the captures to source `791caee8` and the unchanged scenario. The fuel-service view now frames the complete aircraft and assigned truck during simulator fueling ([packaged screenshot](evidence/goal53/after/v200-full-suite-after-fuel-camera-gse-fuel-truck-active.png)). The Overview still shows sparse airport context and extensive empty apron, so Goal 53 remains incomplete.
+The latest unchanged 12-view fixed suite is v209. Its 1920×1200 packaged captures measured 59.7–86.9 FPS over 62 telemetry samples, with zero recorded samples over 500 ms; a separate 35.59-second warmed Overview measured 71.1–72.9 FPS, also with zero recorded samples over 500 ms. The [v209 index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) bind the captures to source `6f99b118` and the unchanged scenario. The package inherited the worktree-modified `DefaultEngine.ini`, whose contents were not committed. The Overview still shows a large empty apron and flat turf; recognizable close-range GSE does not meet the production-quality airport-wide bar. The visual gate therefore remains failed.
+
+### Current gate review (v209)
+
+| Gate | Result |
+|---|---|
+| 12-view packaged runtime, 1920×1200 | PASS |
+| Fixed-view FPS >=45 | PASS on this host: 59.7–86.9 FPS across 62 samples |
+| Warmed Overview FPS >=45 | PASS: 71.1–72.9 FPS over 35.59 seconds |
+| Recorded frame samples >500 ms | PASS: zero across fixed and warmed captures |
+| Airport realism and three portfolio-quality views | FAIL: apron is sparse, terrain flat, airport dressing low density |
+| 90-second packaged story with simulator disruption/recovery | Review draft exists; not employer-ready |
+| Full live walkthrough rehearsal | INCOMPLETE |
+
+The [full v209 evidence index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) preserve the current pass/fail boundary. These performance results used the recorded package, which inherited the local worktree `DefaultEngine.ini` modification; no clean tracked-config claim is made. Goal 53 remains active because visual quality, final video, and presenter rehearsal gates are not met.
 
 ## What the demo exercises
 

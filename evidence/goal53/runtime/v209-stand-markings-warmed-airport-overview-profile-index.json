@@ -1,0 +1,38 @@
+{
+  "runtime": "packaged Win64 Development game",
+  "source_commit": "6f99b118aeff048f9cd29c3b555675943f8c21a1",
+  "camera": "Airport Overview",
+  "scenario_override": null,
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "recording_seconds": 35.59,
+  "executable": "artifacts/goal53-demo-readiness-20261215/v204-stand-markings-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "executable_sha256": "906CBEA4779A5BE3E8FAFBD55C924A75833F330A437E12038B96249F02592026",
+  "image": "evidence/goal53/after/v209-stand-markings-warmed-airport-overview-profile.png",
+  "image_sha256": "0A8628253ABE41080A0357DE9D2B0A84ED73C4D025ACF8F18C8302341CBCCA4D",
+  "runtime_log": "evidence/goal53/runtime/v209-stand-markings-warmed-airport-overview-profile.log",
+  "runtime_log_sha256": "5783116813052aa11037ee91ad5247260c2d0c492b10915207d15c53b7172aa7",
+  "trace": "evidence/goal53/runtime/v209-stand-markings-warmed-airport-overview-profile.utrace",
+  "trace_sha256": "034AC12AF303D7DBB8AA50A9F76BB4F3C8531EE4B1958A4ACE9ED023BEC8865E",
+  "trace_size_bytes": 311378030,
+  "fps_samples_observed": [
+    71.1,
+    71.7,
+    72.9
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0
+  ],
+  "simulation_state_captured": true,
+  "trace_channels": [
+    "cpu",
+    "gpu",
+    "frame",
+    "log",
+    "bookmark"
+  ],
+  "exec_cvars": null,
+  "trace_retention": "Raw 311 MB Unreal Insights trace is local-only and excluded from Git; its SHA-256 is retained here, and compact telemetry is included in the v209 suite assessment."
+}

@@ -1,0 +1,604 @@
+{
+  "run": "v209-stand-markings-full-suite",
+  "captured_local_date": "2026-12-15",
+  "runtime": "Packaged Unreal Engine 5.8.3 Win64 Development, 1920x1200",
+  "source_commit": "6f99b118aeff048f9cd29c3b555675943f8c21a1",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "package_launcher": "artifacts/goal53-demo-readiness-20261215/v204-stand-markings-package/Windows/RampLabViewer.exe",
+  "package_launcher_sha256": "5d84b6cba641187febf59120a05fc3da4315c051a67d790aa47a7581f3db6f10",
+  "game_binary": "artifacts/goal53-demo-readiness-20261215/v204-stand-markings-package/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "game_binary_sha256": "906cbea4779a5be3e8fafbd55c924a75833f330a437e12038b96249f02592026",
+  "package_build_log": "artifacts/goal53-demo-readiness-20261215/v204-stand-markings-package.log",
+  "package_build_log_sha256": "280fa14e3a029105c15ebe477080b656ad0b225ccff01d4620919eae2f7d113a",
+  "working_tree_configuration_note": "This package inherited the pre-existing worktree DefaultEngine.ini modification; that file was not included in source commit 6f99b118.",
+  "fixed_views": [
+    {
+      "view": "airport-overview",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-airport-overview.png",
+      "image_sha256": "9b7410bba2d229385e0fa6106bda224a48c58f76805ad098943cd41ba073503e",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-airport-overview.log",
+      "runtime_log_sha256": "7187253db38b4f8d54466f2995446c9b703c31868f23e75c1fc900fad3503d11",
+      "fps_samples": [
+        {
+          "fps": 71.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.152
+        }
+      ]
+    },
+    {
+      "view": "apron-operation",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-apron-operation.png",
+      "image_sha256": "1a3eaac2139a90f8e37467b5b8f60afd777469708c124c10d1ea98f550c881bc",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-apron-operation.log",
+      "runtime_log_sha256": "223a6558affdd978eb087d49ea19d9a494e6ef825761f9a2674533d98668591a",
+      "fps_samples": [
+        {
+          "fps": 76.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.192
+        }
+      ]
+    },
+    {
+      "view": "active-aircraft-service",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-active-aircraft-service.png",
+      "image_sha256": "5176d367399cf856d86b3c45eebaa48c44e6e73d3f19dd375307bcd4ebb2a31f",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-active-aircraft-service.log",
+      "runtime_log_sha256": "054e2d7dc093b351532a7f02e9d6825501e559fd5171a840c4fc70d72223df3b",
+      "fps_samples": [
+        {
+          "fps": 80.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 83.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 85.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 85.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 85.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 85.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 85.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.0,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.3,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        },
+        {
+          "fps": 86.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.263
+        }
+      ]
+    },
+    {
+      "view": "taxi-operation",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-taxi-operation.png",
+      "image_sha256": "766f0b2a349efde3506145f849f302ddacf9d329a3df1a2a4766379c1d5aa037",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-taxi-operation.log",
+      "runtime_log_sha256": "cbe064f6535a83dccda8849a55a4c92436199a268a156fb3e2793965fc90537a",
+      "fps_samples": [
+        {
+          "fps": 78.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.231
+        },
+        {
+          "fps": 82.3,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.231
+        },
+        {
+          "fps": 83.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.231
+        }
+      ]
+    },
+    {
+      "view": "runway-environment",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-runway-environment.png",
+      "image_sha256": "8d2edeb0591075e7fa79225851d32dac2c86aae7916ca4a5038f20df168986b0",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-runway-environment.log",
+      "runtime_log_sha256": "90b161dbdce4a921de8628923f77ec064eb21045d9c1fba6ea438d8abcd799a7",
+      "fps_samples": [
+        {
+          "fps": 71.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.158
+        },
+        {
+          "fps": 76.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.266
+        }
+      ]
+    },
+    {
+      "view": "low-angle-aircraft",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-low-angle-aircraft.png",
+      "image_sha256": "3759060847dde16efc65e47affbcfc1de98dd07247690b0a2394849a641efc8c",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-low-angle-aircraft.log",
+      "runtime_log_sha256": "4f12ab8bd076c7c885cee3210698724fc6f5cce438ee443058920c1c68050302",
+      "fps_samples": [
+        {
+          "fps": 77.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.172
+        }
+      ]
+    },
+    {
+      "view": "gse-focused",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-gse-focused.png",
+      "image_sha256": "6db9fa3bbfbc5a17dd2aae1879588f8a86478f7e5c26925fc1a638f5635b4151",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-gse-focused.log",
+      "runtime_log_sha256": "81366f32c736c4213a366921761e407b6efe7a189264b81805f1285ea215af9b",
+      "fps_samples": [
+        {
+          "fps": 67.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.188
+        }
+      ]
+    },
+    {
+      "view": "gse-fuel-truck-active",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-gse-fuel-truck-active.png",
+      "image_sha256": "8a54c7cd8a09cf8f6b927af9b411724647c4f46969e1815ec5d9c2bf4c29731a",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "53567e072ec3e96c9a9d884e14a5d3d0855e37af299b3abc5aba02d43edb65dd",
+      "fps_samples": [
+        {
+          "fps": 76.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 81.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 82.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 83.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 84.3,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 84.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 84.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.5,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 86.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 86.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.162
+        },
+        {
+          "fps": 85.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.347
+        }
+      ]
+    },
+    {
+      "view": "gse-fuel-truck-follow-side",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-gse-fuel-truck-follow-side.png",
+      "image_sha256": "0139b05735099ab69e47c4483399c3352ac78554387430f65753c5b135bfb950",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "d52504290fea4873793ec09f2aa3429b6974b527803c929b62a9c4ef02609c19",
+      "fps_samples": [
+        {
+          "fps": 81.3,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 84.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 84.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 85.1,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 85.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 85.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 85.9,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.2,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.6,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.202
+        },
+        {
+          "fps": 86.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.338
+        }
+      ]
+    },
+    {
+      "view": "cinematic-hero",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-cinematic-hero.png",
+      "image_sha256": "6ea7cfde45ae18d2f95a03144441f73753ced607b528e1498a5ed8d041aea22d",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-cinematic-hero.log",
+      "runtime_log_sha256": "47f7a2847b3058c76664b6bcfe88d3385406e2a4489f46bfdc0f7f84df34a1bf",
+      "fps_samples": [
+        {
+          "fps": 60.8,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4
+        }
+      ]
+    },
+    {
+      "view": "debug-mode-proof",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-debug-mode-proof.png",
+      "image_sha256": "016a63a18bcb9749817d4d2ea011e496878e10c072170bfbb2c43d4b0b142bcf",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-debug-mode-proof.log",
+      "runtime_log_sha256": "2ef18c2a44459a09ffeb47bd23df22b3e1937420568c7e99d4b52ecd3a80b858",
+      "fps_samples": [
+        {
+          "fps": 60.4,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.268
+        }
+      ]
+    },
+    {
+      "view": "presentation-mode-proof",
+      "resolution": "1920x1200",
+      "image": "evidence/goal53/after/v209-stand-markings-full-suite-presentation-mode-proof.png",
+      "image_sha256": "ff6dd17c3078b5ee4936c8c33dd8e0ad0e7ccccbae805bd1be68d77daf34c039",
+      "runtime_log": "evidence/goal53/runtime/v209-stand-markings-full-suite-presentation-mode-proof.log",
+      "runtime_log_sha256": "e1bac9c820a971b78c8927150e1ed8ac234cfbc00bba56695d76b4e33e96552f",
+      "fps_samples": [
+        {
+          "fps": 59.7,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.329
+        }
+      ]
+    }
+  ],
+  "fixed_view_count": 12,
+  "telemetry_sample_count": 62,
+  "fps_min": 59.7,
+  "fps_max": 86.9,
+  "fps_samples": [
+    71.5,
+    76.1,
+    80.1,
+    83.4,
+    85.2,
+    85.8,
+    85.2,
+    85.6,
+    85.9,
+    86.0,
+    86.2,
+    86.3,
+    86.5,
+    86.5,
+    86.6,
+    86.7,
+    86.8,
+    86.9,
+    86.9,
+    86.9,
+    78.1,
+    82.3,
+    83.5,
+    71.7,
+    76.4,
+    77.4,
+    67.5,
+    76.4,
+    81.4,
+    82.8,
+    83.6,
+    84.3,
+    84.5,
+    84.8,
+    85.1,
+    85.2,
+    85.5,
+    85.7,
+    85.7,
+    85.9,
+    86.1,
+    86.1,
+    85.8,
+    81.3,
+    84.4,
+    84.6,
+    85.1,
+    85.7,
+    85.6,
+    85.9,
+    86.2,
+    86.2,
+    86.4,
+    86.6,
+    86.7,
+    86.7,
+    86.8,
+    86.7,
+    86.4,
+    60.8,
+    60.4,
+    59.7
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fixed_view_fps_gate": "PASS for this host/package; all 12 fixed views sampled at or above 45 FPS",
+  "long_frame_gate": "PASS for recorded telemetry; zero samples over 500 ms",
+  "warmed_overview": {
+    "index": "evidence/goal53/runtime/v209-stand-markings-warmed-airport-overview-profile-index.json",
+    "fps_samples_observed": [
+      71.1,
+      71.7,
+      72.9
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0
+    ],
+    "duration_seconds": 35.59,
+    "image_sha256": "0A8628253ABE41080A0357DE9D2B0A84ED73C4D025ACF8F18C8302341CBCCA4D",
+    "runtime_log_sha256": "5783116813052aa11037ee91ad5247260c2d0c492b10915207d15c53b7172aa7",
+    "trace_sha256": "034AC12AF303D7DBB8AA50A9F76BB4F3C8531EE4B1958A4ACE9ED023BEC8865E",
+    "trace_size_bytes": 311378030
+  },
+  "visual_gate": "FAIL on direct review: wide overview remains dominated by empty pavement and flat turf; sparse/low-detail dressing and small aircraft/GSE; GSE close view is recognizable but not production-realistic",
+  "simulator_authority": "Preserved; no simulator/scenario source or safety/routing behavior changed",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "runtime_log_normalization": "Removed trailing whitespace only from copied Unreal logs; all line content retained."
+}

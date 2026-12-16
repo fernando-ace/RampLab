@@ -1,0 +1,28 @@
+{
+  "run": "v209 stand-markings full fixed-view suite",
+  "source_commit": "6f99b118aeff048f9cd29c3b555675943f8c21a1",
+  "runtime": "Packaged Unreal Engine 5.8.3 Win64 Development, 1920x1200",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "package_game_sha256": "906cbea4779a5be3e8fafbd55c924a75833f330a437e12038b96249f02592026",
+  "capture_index": "evidence/goal53/runtime/v209-stand-markings-full-suite-index.json",
+  "contact_sheet": "evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg",
+  "fixed_views": 12,
+  "telemetry_samples": 62,
+  "fps_min": 59.7,
+  "fps_max": 86.9,
+  "fixed_view_fps_gate": "PASS",
+  "warmed_overview_fps_samples": [
+    71.1,
+    71.7,
+    72.9
+  ],
+  "warmed_overview_gate": "PASS (35.59 s; all samples >=45 FPS)",
+  "sampled_frames_over_500ms": "0 across all fixed and warmed telemetry",
+  "direct_visual_assessment": "FAIL. Overview: apron occupies most of the frame and is largely empty, with a flat green world and sparse stylized dressing. Apron: structures and equipment are grouped but substantial bare pavement and repeated surface texture remain. Equipment Yard: recognizable baggage tractors, multi-cart trains, tug and service equipment, but simplified materials and low-detail forms remain below production-quality visual standard. Other camera views do not cure these airport-wide deficiencies.",
+  "commit_configuration_limitation": "Packaged build inherited the worktree-modified DefaultEngine.ini; the source commit does not include that local file.",
+  "simulator_regression": "No simulator code changed; carry forward latest Release CTest 232/232 from v192; not rerun for this presentation-only change.",
+  "authority_safety": "Preserved; simulator and safety/routing source unchanged.",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0,
+  "goal53_disposition": "INCOMPLETE; original airport visual gate, final employer-ready video, and a full live presenter rehearsal remain open."
+}
