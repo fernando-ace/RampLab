@@ -89,3 +89,5 @@ evidence/goal53/runtime/v430-apron-probe-*.log -text
 evidence/goal53/runtime/v431-apron-hero-*.log -text
 evidence/goal53/runtime/v432-apron-full-*.log -text
 evidence/goal53/runtime/v428-game-build.log -text
+artifacts/goal53-demo-readiness-20261217/v43[345]-field-*.runtime.log -text
+evidence/goal53/runtime/v437-audio-analysis.log -text

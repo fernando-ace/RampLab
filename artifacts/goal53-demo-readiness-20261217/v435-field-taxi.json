@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-apron-variation-v429/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "e85c11316bddd3d2e7c1c78774097172e675ce531f3af90126c2dcf01a6279d4",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Taxi Follow",
+  "baggage_detail_camera": false,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 530,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 1440,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 60.252366,
+    "observed_capture_fps": 23.899477,
+    "runtime_tick_fps": 75.714483
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v435-field-taxi.mp4",
+  "video_sha256": "ee45c5dd604d324f9856b0927deecd128f2046c2c66e6cbbb9252d9b8fffa3b0",
+  "spend_usd": 0
+}
