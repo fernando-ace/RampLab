@@ -33,7 +33,8 @@ if not already_connected:
     lateral.set_editor_property("g", True)
     lateral.set_editor_property("b", False)
     lateral.set_editor_property("a", False)
-    editing.connect_material_expressions(position, "", lateral, "Input")
+    if not editing.connect_material_expressions(position, "", lateral, ""):
+        raise RuntimeError("Could not connect world position to lateral mask")
     scale = node(unreal.MaterialExpressionConstant, -800, 1570)
     scale.set_editor_property("r", 1.0 / 2400.0)
     phase = node(unreal.MaterialExpressionMultiply, -590, 1400)
@@ -41,7 +42,8 @@ if not already_connected:
     editing.connect_material_expressions(scale, "", phase, "B")
     wave = node(unreal.MaterialExpressionSine, -400, 1400)
     wave.set_editor_property("period", 1.0)
-    editing.connect_material_expressions(phase, "", wave, "Input")
+    if not editing.connect_material_expressions(phase, "", wave, ""):
+        raise RuntimeError("Could not connect phase to sine")
     contrast = node(unreal.MaterialExpressionScalarParameter, -400, 1580)
     contrast.set_editor_property("parameter_name", "MowContrast")
     contrast.set_editor_property("default_value", 0.09)
@@ -57,6 +59,17 @@ if not already_connected:
     editing.connect_material_expressions(base, str(output_name), color, "A")
     editing.connect_material_expressions(factor, "", color, "B")
     editing.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+else:
+    # Older editor versions expose unary material pins as unnamed inputs.
+    wave = next(n for n in nodes if type(n).__name__ == "MaterialExpressionSine")
+    if not any(editing.get_inputs_for_material_expression(material, wave)):
+        phase = next(n for n in nodes if n.get_name() == "MaterialExpressionMultiply_6")
+        lateral = editing.get_inputs_for_material_expression(material, phase)[0]
+        position = editing.create_material_expression(material, unreal.MaterialExpressionWorldPosition, -1000, 1400)
+        if not editing.connect_material_expressions(position, "", lateral, ""):
+            raise RuntimeError("Could not repair lateral mask input")
+        if not editing.connect_material_expressions(phase, "", wave, ""):
+            raise RuntimeError("Could not repair sine input")
 
 errors = editing.recompile_material(material)
 if errors:
