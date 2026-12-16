@@ -1,0 +1,17 @@
+{
+  "video": "artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4",
+  "sha256": "e67ae1dc115be19f55c5e5a8a996acaa74b4499ba6fa3b1b0cb0bb7f12fdffbf",
+  "measurement": {
+    "input_i": "-21.89",
+    "input_tp": "-9.33",
+    "input_lra": "2.70",
+    "input_thresh": "-32.01",
+    "output_i": "-21.85",
+    "output_tp": "-9.50",
+    "output_lra": "2.50",
+    "output_thresh": "-31.94",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.15"
+  },
+  "subjective_listening_review": "unverified"
+}

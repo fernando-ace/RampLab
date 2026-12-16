@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-recovery-camera-v396/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "bfe6abb9c2bb26ae6e866118095be88e416b740ba7fede059c16743413919077",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": null,
+  "baggage_detail_camera": false,
+  "playback_speed": 45.0,
+  "target_fps": 24,
+  "simulation_start_second": 0,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 2040,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 85.249571,
+    "observed_capture_fps": 23.929739,
+    "runtime_tick_fps": 76.54829
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v400-recovery-showcase.mp4",
+  "video_sha256": "994652c8a7984d3db834ea5a1df459b1ea0719a0769ae50730e826d4e74fcd45",
+  "spend_usd": 0
+}

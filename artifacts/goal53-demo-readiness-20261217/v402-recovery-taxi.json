@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-recovery-camera-v396/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "bfe6abb9c2bb26ae6e866118095be88e416b740ba7fede059c16743413919077",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Follow Aircraft",
+  "baggage_detail_camera": false,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 530,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 1440,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 60.249652,
+    "observed_capture_fps": 23.900553,
+    "runtime_tick_fps": 89.064037
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v402-recovery-taxi.mp4",
+  "video_sha256": "b4707376c03fb5c17083d45f5452c9d1026a1b1f0dc849a18363b7b026010789",
+  "spend_usd": 0
+}

@@ -1,0 +1,17 @@
+{
+  "status": "packaged windowed launch and accelerated replay",
+  "package": "artifacts/goal53-recovery-camera-v396/Windows/RampLabViewer.exe",
+  "playback_speed": 36,
+  "observed_seconds": 110,
+  "process_alive": true,
+  "outage_log_matches": 1,
+  "reassignment_log_matches": 1,
+  "pushback_completion_log_matches": 3,
+  "manual_controls_verified": false,
+  "spend_usd": 0,
+  "runtime_log": "evidence/goal53/runtime/v405-live-launch.runtime.log",
+  "first_frame": "evidence/goal53/after/v405-live-launch-first-frame.png",
+  "runtime_log_sha256": "0d4b1e1413922f1bc2d84fc9c2f94e6715454fb5cb199d41ede75e80d7f8faa6",
+  "first_frame_sha256": "4e49aa2542da9dd4e87d205eada40dc16ff9e8ffbdc80f8ac2b3870be22e88ef",
+  "limitation": "Windowed launch and event progression verified. Windows Security prompted for network access; no permission was granted. Manual controls remain unverified."
+}
