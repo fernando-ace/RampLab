@@ -47,10 +47,11 @@ def main():
     if not font.is_file():
         parser.error('Segoe UI Bold is required')
     font_arg = font.as_posix().replace(':', r'\:')
-    command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'warning']
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'warning',
+               '-filter_complex_threads', '2']
     filters = []
     for index, (start, end) in enumerate(CUTS):
-        command += ['-ss', str(start), '-t', str(end - start), '-i', str(source)]
+        command += ['-threads', '3', '-ss', str(start), '-t', str(end - start), '-i', str(source)]
         filters.append(f'[{index}:v]setpts=PTS-STARTPTS,setsar=1[v{index}]')
     inputs = ''.join(f'[v{i}]' for i in range(len(CUTS)))
     overlay = [f"drawbox=x=40:y=38:w=770:h=102:color=0x111d27@0.80:t=fill",
@@ -64,7 +65,7 @@ def main():
     filters.append('[cut]' + ','.join(overlay) + '[out]')
     output.parent.mkdir(parents=True, exist_ok=True)
     command += ['-filter_complex', ';'.join(filters), '-map', '[out]', '-an',
-                '-fps_mode', 'vfr', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
+                '-fps_mode', 'vfr', '-c:v', 'libx264', '-threads', '8', '-preset', 'fast', '-crf', '20',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(output)]
     subprocess.run(command, check=True)
     metadata = {'status': 'Review draft from packaged runtime', 'source_sha256': sha256(source),
