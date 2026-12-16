@@ -1,0 +1,105 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v263-pearl-showcase-source.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v280-showcase-review.mp4",
+  "source_sha256": "a4c14d13e405ae023b50df4ae5b45efbea6095a914b026dd46b06c403a91a97a",
+  "output_sha256": "c991ef23fe44488538305d2dea621d1e8c50ac666b8ed3d2a5bc9445f79ef54e",
+  "cuts_source_seconds": [
+    [
+      "main",
+      0,
+      26
+    ],
+    [
+      "baggage",
+      32,
+      41
+    ],
+    [
+      "main",
+      42,
+      69
+    ],
+    [
+      "main",
+      74,
+      80
+    ],
+    [
+      "main",
+      8,
+      13
+    ]
+  ],
+  "source_captures": {
+    "main": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v263-pearl-showcase-source.mp4",
+      "sha256": "a4c14d13e405ae023b50df4ae5b45efbea6095a914b026dd46b06c403a91a97a"
+    },
+    "baggage": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v270-baggage-follow-source.mp4",
+      "sha256": "b7f103565e722be772ab4b8368c4c05b9290a339195e82529431fcaab64a22e4"
+    }
+  },
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "Synthetic airport operations"
+    ],
+    [
+      3,
+      12,
+      "Aircraft taxi | simulator routes"
+    ],
+    [
+      12,
+      20,
+      "Turnarounds | shared service resources"
+    ],
+    [
+      20,
+      26,
+      "Baggage cart unavailable | backup assigned"
+    ],
+    [
+      26,
+      35,
+      "Baggage recovery | assigned train"
+    ],
+    [
+      35,
+      45,
+      "Service completion | C++23 state"
+    ],
+    [
+      45,
+      56,
+      "Departures | simulator-controlled taxi"
+    ],
+    [
+      56,
+      62,
+      "Surface operations | departures"
+    ],
+    [
+      62,
+      67,
+      "Final departure | simulator route"
+    ],
+    [
+      67,
+      68,
+      "Three flight objectives completed"
+    ],
+    [
+      68,
+      73,
+      "RampLab | deterministic airside simulation"
+    ]
+  ],
+  "duration_seconds": 73,
+  "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}

@@ -1,0 +1,24 @@
+{
+  "status": "Packaged startup and full accelerated replay verified; manual control input and presenter rehearsal unverified",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "package": "artifacts/goal53-grounded-gpu-v267/Windows/RampLabViewer.exe",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "playback_speed": 36,
+  "windowed": true,
+  "viewer_running_after_110_seconds": true,
+  "startup_frame": "evidence/goal53/after/v274-live-launch-first-frame.png",
+  "runtime_log": "evidence/goal53/runtime/v274-live-launch.runtime.log",
+  "observed_log_lines": [
+    "[2026.12.16-10.41.31:351][181]LogRampLab: turnaround TO-AX101 vehicle BaggageCart-1 unavailable",
+    "[2026.12.16-10.41.31:352][181]LogRampLab: turnaround TO-AX101 task 3 reassigned to BaggageCart-Backup",
+    "[2026.12.16-10.42.15:354][303]LogRampLab: AX101 state ReadyForPushback -> Departed",
+    "[2026.12.16-10.42.25:464][245]LogRampLab: AR401 state ReadyForPushback -> Departed",
+    "[2026.12.16-10.42.43:575][  5]LogRampLab: AR502 state ReadyForPushback -> Departed",
+    "[2026.12.16-10.42.43:598][  5]LogRampLab: Display: Surface runtime validation: arrivals=3 departures=3/3 runway_operations=6 queue_max=1 arrival_wait_s=52 departure_wait_s=0 occupied_s=1320 utilization=0.346 arrival_taxi_s=393 arrival_taxi_m=1560.0 departure_taxi_s=557 departure_taxi_m=2210.0 throughput_per_hour=2.827 reroutes=0 waits=0 wait_seconds=54 taxi_seconds=950 taxi_distance_m=3770.0 runway_queue_seconds=52 safe_failures=0 aircraft_collisions=0 aircraft_ground_collisions=0 minimum_aircraft_separation_m=30.000 minimum_aircraft_ground_separation_m=199.977",
+    "[2026.12.16-10.42.43:603][  6]LogRampLab: Display: Internship demo camera stage=11 preset=CEO Establishing simulation_seconds=3820"
+  ],
+  "manual_controls_tested": false,
+  "spend_usd": 0,
+  "startup_frame_sha256": "cb7f0581ab4a03a08493257d57bd3c86761b0292bd6a4b33e04e1c03443c4b5e",
+  "runtime_log_sha256": "c1bff6c9122474392a319556a889a0fef9e5497374065826a1f20f7f1cb174ea"
+}
