@@ -1,0 +1,133 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v480-interstand-showcase.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v483-interstand-review.mp4",
+  "source_sha256": "4efc3ed9cf7861041e830a2f42fea09a71550955c2cf4bcdff0557a1371fac77",
+  "output_sha256": "5e0d2613e2fb1e5810043f72835120a23f2190c03c797a14103971e94a2e1f6e",
+  "cuts_source_seconds": [
+    [
+      "main",
+      0,
+      7
+    ],
+    [
+      "taxi",
+      0,
+      8
+    ],
+    [
+      "main",
+      15,
+      23
+    ],
+    [
+      "baggage_detail",
+      1,
+      7
+    ],
+    [
+      "baggage",
+      40,
+      42
+    ],
+    [
+      "main",
+      35,
+      60
+    ],
+    [
+      "main",
+      63,
+      82
+    ]
+  ],
+  "source_captures": {
+    "main": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v480-interstand-showcase.mp4",
+      "sha256": "4efc3ed9cf7861041e830a2f42fea09a71550955c2cf4bcdff0557a1371fac77"
+    },
+    "baggage": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v480-interstand-showcase.mp4",
+      "sha256": "4efc3ed9cf7861041e830a2f42fea09a71550955c2cf4bcdff0557a1371fac77"
+    },
+    "taxi": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v482-interstand-taxi.mp4",
+      "sha256": "84304f4e66268ffa174b7ef86d1eb1a5054bcb4c7515edc71e54ce0f737aaff2"
+    },
+    "baggage_detail": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v481-interstand-baggage.mp4",
+      "sha256": "573579b7781a462120e9ff24b4677f8efaa668970961e8fa5a8cc8c7c1b715b6"
+    }
+  },
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "RampLab | Airside simulation"
+    ],
+    [
+      3,
+      11,
+      "01  Taxi | C++23 route state"
+    ],
+    [
+      11,
+      19,
+      "02  Aircraft movement | deterministic replay"
+    ],
+    [
+      19,
+      23,
+      "03  Turnaround | shared ground resources"
+    ],
+    [
+      23,
+      27,
+      "04  Baggage cart unavailable"
+    ],
+    [
+      27,
+      29,
+      "05  Backup assigned | simulator recovery"
+    ],
+    [
+      29,
+      35,
+      "06  Baggage service | backup en route"
+    ],
+    [
+      35,
+      43,
+      "07  Turnaround | service completion"
+    ],
+    [
+      43,
+      51,
+      "08  Aircraft surface movement"
+    ],
+    [
+      51,
+      57,
+      "09  Taxi-out | simulator-controlled"
+    ],
+    [
+      57,
+      64,
+      "10  Departures | shared runway"
+    ],
+    [
+      64,
+      71,
+      "11  Aircraft departures"
+    ],
+    [
+      71,
+      75,
+      "RampLab | C++23 simulation + Unreal viewer"
+    ]
+  ],
+  "duration_seconds": 75,
+  "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}

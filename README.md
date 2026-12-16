@@ -6,15 +6,15 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
+[75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v484-interstand-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v484-interstand-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
 | ![Packaged active aircraft service](evidence/goal53/after/v477-interstand-full-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v477-interstand-full-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v477-interstand-full-airport-overview.png) · [Film contact sheet](evidence/goal53/v463-presenter-review-contact.jpg) · [Complete runtime suite](evidence/goal53/runtime/v477-interstand-full-index.json)
+[Airport overview](evidence/goal53/after/v477-interstand-full-airport-overview.png) · [Film contact sheet](evidence/goal53/v484-interstand-review-contact.jpg) · [Complete runtime suite](evidence/goal53/runtime/v477-interstand-full-index.json)
 
-The film uses actual packaged viewport footage at accelerated playback speeds. Captions explain the recorded simulator events. The wide views still show sparse terrain and repeated pavement, and the live control rehearsal encountered a Windows Security prompt. No firewall permission was granted.
+The 75-second review film uses actual packaged viewport footage at accelerated playback speeds. Captions explain the recorded simulator events. The wide views still show sparse terrain and repeated pavement, and the live control rehearsal encountered a Windows Security prompt. No firewall permission was granted.
 
 ## Architecture
 

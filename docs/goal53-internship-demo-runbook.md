@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v463-presenter-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
+1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v484-interstand-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
 2. Launch the local Shipping viewer from the repository root with the command below. The launcher waits for a rendered first frame. The package is a local build artifact.
 3. Introduce the synthetic airport and the simulator snapshot boundary. Follow the baggage task through the cart outage, backup reassignment and three completed departures. Use the Development logs for event evidence.
 4. Close the viewer after the demonstration. Keep the film available as a fallback.
@@ -21,7 +21,7 @@ Installations require Unreal Engine 5.8 and the Visual Studio C++ toolchain. Res
 .\tools\goal53\restore_cesium_for_unreal.ps1
 python tools\goal53\generate_internship_showcase_scenario.py --check
 $project = (Resolve-Path '.\unreal\RampLabViewer\RampLabViewer.uproject').Path
-$archive = Join-Path $PWD 'artifacts\goal53-presenter-shipping-v453'
+$archive = Join-Path $PWD 'artifacts\goal53-presenter-shipping-v478'
 & 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output -unattended
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable "$archive\Windows\RampLabViewer.exe" -Windowed
 ```
@@ -30,18 +30,18 @@ For trace and performance evidence, build a separate Development package using t
 
 ## Rebuild the review film
 
-The v463 film uses v454 showcase, v455 baggage and v456 taxi captures from the v450 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v462-presenter-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
+The v484 film uses v480 showcase, v481 baggage and v482 taxi captures from the v475 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v483-interstand-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
 
 ```powershell
 python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
 $media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v454-presentation-showcase.mp4" --baggage-input "$media/v454-presentation-showcase.mp4" --taxi-input "$media/v456-presentation-taxi.mp4" --baggage-detail-input "$media/v455-presentation-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
+python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v480-interstand-showcase.mp4" --baggage-input "$media/v480-interstand-showcase.mp4" --taxi-input "$media/v482-interstand-taxi.mp4" --baggage-detail-input "$media/v481-interstand-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-presenter-review.mp4" --output "$media/rebuilt-presenter-scored.mp4" --duration 75
 ```
 
 ## Evidence and limitations
 
-The [v477 suite](../evidence/goal53/runtime/v477-interstand-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v453 Shipping launch](../evidence/goal53/runtime/v453-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
+The [v477 suite](../evidence/goal53/runtime/v477-interstand-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v485 Shipping launch](../evidence/goal53/runtime/v485-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
 
 The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. The Unreal viewer renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 

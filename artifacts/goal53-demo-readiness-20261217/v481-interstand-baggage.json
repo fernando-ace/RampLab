@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-interstand-v475/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "dfd8b86d40f25529c04fd32d56ec014b6333dc1cef3a3507ffbabec0594b15f9",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 1220,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 1440,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 60.223182,
+    "observed_capture_fps": 23.911058,
+    "runtime_tick_fps": 79.257014
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v481-interstand-baggage.mp4",
+  "video_sha256": "573579b7781a462120e9ff24b4677f8efaa668970961e8fa5a8cc8c7c1b715b6",
+  "spend_usd": 0
+}

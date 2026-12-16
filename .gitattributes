@@ -107,3 +107,5 @@ evidence/goal53/runtime/v476-interstand-probe-*.log -text
 evidence/goal53/runtime/v470-field-apron-rejected.patch -text
 
 evidence/goal53/runtime/v477-interstand-full-*.log -text
+artifacts/goal53-demo-readiness-20261217/v48[012]-interstand-*.runtime.log -text
+evidence/goal53/runtime/v484-film-audio-analysis.log -text
