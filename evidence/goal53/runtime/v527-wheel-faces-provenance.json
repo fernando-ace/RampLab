@@ -1,0 +1,14 @@
+{
+  "source_commit": "32587355bcea9d1ea012dba20f41a1d9ab2c2e75",
+  "capture_index": "evidence/goal53/runtime/v527-wheel-faces-full-index.json",
+  "game_binary_sha256": "e8b0257a6d427190bfe6a66b1457a9bb414f8cd9ca207445fc713b40c2124547",
+  "cooked_containers": {
+    "global.ucas": "a5e558f01c7ce41e2886c88eea3436305368282ac5fb0eecdb6a9edb9c3eeb62",
+    "global.utoc": "db6ba1cf052ffe116c1047f42fe1091a02a87b97505afa15bcc13afc93ee6643",
+    "RampLabViewer-Windows.pak": "e906e5ca8c64d03c1952de1c4b7c2d8e79f756078ce2d69c6469b0109cde0aeb",
+    "RampLabViewer-Windows.ucas": "5ccb6668698632d1a4a9931a84b6b0424c0cac9091141e5bcd02eebf430abfbb",
+    "RampLabViewer-Windows.utoc": "152a0b732e530724a71f64cad36e0f919d927f06d1b35bcb0dd8329a84e5e805"
+  },
+  "review": "The packaged GSE yard shows outboard wheel hubs. Apron repetition and sparse airport composition remain visible.",
+  "scope": "Fresh Development cook and package; host-specific performance measurements."
+}

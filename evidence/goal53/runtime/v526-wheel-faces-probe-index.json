@@ -1,0 +1,127 @@
+{
+  "source_commit": "32587355bcea9d1ea012dba20f41a1d9ab2c2e75",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-wheel-faces-v525/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 50.2,
+    "reference_fps_max": 55.6,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "32587355bcea9d1ea012dba20f41a1d9ab2c2e75",
+      "image": "evidence/goal53/after/v526-wheel-faces-probe-apron-operation.png",
+      "image_sha256": "1620F319CACF5EAE0F8C3C5B7887976C1D7C215C71F465681F495ED58D275974",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v526-wheel-faces-probe-apron-operation.log",
+      "runtime_log_sha256": "0E931302D3E5091C1F9B0E82DC8EE0EBB2E19749A5DF7BF80330942CBB40074A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        50.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "32587355bcea9d1ea012dba20f41a1d9ab2c2e75",
+      "image": "evidence/goal53/after/v526-wheel-faces-probe-active-aircraft-service.png",
+      "image_sha256": "EABD684DA1044D2077AB89944C7B57888C0CB5083598034990620ED3B55628E1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v526-wheel-faces-probe-active-aircraft-service.log",
+      "runtime_log_sha256": "8A66B495A5015D9D2E7AFF8BD733C4A1B9FA4DC5E4088F83333579770E626CBA",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.6,
+        58.9,
+        59.6,
+        60.0,
+        60.8,
+        61.4,
+        61.7,
+        62.0,
+        62.3,
+        62.5,
+        62.6,
+        62.8,
+        62.8,
+        62.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id_override": "3"
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "32587355bcea9d1ea012dba20f41a1d9ab2c2e75",
+      "image": "evidence/goal53/after/v526-wheel-faces-probe-gse-focused.png",
+      "image_sha256": "75C0AD444C6D8B09B4F29413CDBC87DEEFCF37C27EE1B1E6897C0E6D70433FE9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v526-wheel-faces-probe-gse-focused.log",
+      "runtime_log_sha256": "F0F890B9CC96A984FFCE6C095A0B8F300F4E772C3243B9D354B315D7C5171B65",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

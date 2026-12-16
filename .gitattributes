@@ -116,3 +116,6 @@ evidence/goal53/runtime/v509-film-audio-analysis.log -text
 evidence/goal53/runtime/v515-concrete-probe-*.log -text
 
 evidence/goal53/runtime/v521-stand-cones-probe-*.log -text
+
+evidence/goal53/runtime/v526-wheel-faces-probe-*.log -text
+evidence/goal53/runtime/v527-wheel-faces-full-*.log -text
