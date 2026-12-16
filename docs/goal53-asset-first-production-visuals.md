@@ -2,22 +2,50 @@
 
 ## Objective and acceptance criteria
 
-Prepare a compelling, reliable RampLab demonstration for a prospective Autonoma.ai internship conversation. Use the synthetic Demo Airport and the deterministic C++23 engine. Unreal presents authoritative snapshots and events. KAUO remains `DATA_BLOCKED`. Spending and financial commitments are prohibited.
+### Internship demonstration readiness
 
-| Acceptance criterion | Current assessment |
+Prepare RampLab for a compelling, reliable demonstration to the CEO of Autonoma.ai during an internship conversation. Use the existing synthetic Demo Airport and the deterministic C++23 simulator. Evaluate the result from the perspective of a simulation technology CEO assessing a prospective software engineering intern. Prioritize the improvements with the greatest visible and explanatory impact, using lessons from previous packaged reviews.
+
+### Acceptance criteria
+
+| Criterion | Evidence required to pass |
 | --- | --- |
-| Coherent, realistic airport with credible aircraft, GSE, pavement, lighting and environmental detail | FAIL. Close views have improved; wide apron and terrain remain sparse, and aircraft and equipment still show simplifications. |
-| Taxi, ground service, baggage and turnarounds visibly follow simulator state | PASS for recorded scenario and logged events. Presentation clarity remains limited in some views. |
-| Disruption and intelligent recovery visible and traceable to the simulator | PASS for cart outage and backup reassignment in the recorded scenario. |
-| Professional cinematic framing and smooth movement | PARTIAL. Native viewport recording improves frame continuity. The film combines 45x playback with 5x taxi and baggage close-follow shots. Some service shots remain visually static. |
-| Reliable live demonstration | PARTIAL. Automated launch and accelerated replay tested. Presenter-led control rehearsal remains unverified. |
-| 60-90 second real-runtime demonstration film | REVIEW DRAFT. [75-second film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.json), [contact sheet](../evidence/goal53/v368-rural-review-contact.jpg). Subjective audio review remains open. |
-| Polished README, architecture, screenshots and launch instructions | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
-| Original visual and runtime acceptance gates | Visual FAIL. Original 12 reference views and warmed Overview PASS on test host. Three portfolio-quality views and airport-wide realism remain unproven. |
-| Safety, deterministic regression and build validation | PASS for fresh [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json), Editor and Win64 Development build. |
-| KAUO and spending | `DATA_BLOCKED`, $0 |
+| Realistic airport presentation | Directly review packaged-runtime captures for a coherent airport comparable in presentation style to Autoverse. Aircraft, GSE, pavement, markings, infrastructure, lighting and terrain must read credibly. Retain all original views and establish at least three portfolio-worthy views. |
+| Visible operations | Show aircraft taxiing, ground service equipment movement, baggage handling and turnarounds. Match visible actions to authoritative simulator snapshots and events. |
+| Disruption and recovery | Show a disruption and intelligent recovery, including the cart outage and backup reassignment when using the current scenario. Verify the sequence against simulator events. |
+| Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Avoid distracting debug overlays and repetitive shots. |
+| Demonstration film | Deliver and review a compelling 60–90 second video sourced from actual packaged runtime footage. Record source provenance, continuity and review findings. |
+| Live demonstration | Rehearse the documented packaged launch and presenter workflow through the disruption and recovery. Record results and any limitations. |
+| GitHub presentation | Review the README for an accurate architecture diagram, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit synthetic capability boundaries. |
+| Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record build, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
+
+### Scope and completion
+
+Unreal presents simulator snapshots and events. Operational movement, decisions and recovery remain under C++23 authority. Preserve safety validation and the separation between synthetic scenery and evidence-constrained KAUO geometry.
+
+Prefer original or legally usable assets and the existing architecture. Missing production-quality assets, KAUO data limitations and optional architectural expansion must not prevent work on the synthetic demonstration. Spend is strictly zero. Do not purchase assets or services, start paid trials, accept account terms or make financial commitments.
+
+Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
+
+### Current assessment
+
+| Area | Assessment |
+| --- | --- |
+| Airport visuals and composition | FAIL. Close views have improved, but broad pavement and scene density remain weak. Three portfolio-worthy views are unproven. |
+| Operations and recovery | PASS for the recorded scenario and logged events. Some service interactions remain difficult to read at overview distance. |
+| Cinematic presentation and film | REVIEW DRAFT. [75-second packaged film](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.json) and [contact sheet](../evidence/goal53/v377-markings-review-contact.jpg). Subjective audio review remains open. |
+| Live workflow | PARTIAL. Automated launch and subsystem controls have been tested. Presenter-led rehearsal remains unverified. |
+| README and documentation | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
+| Runtime and regression | PASS on the test host for the [v373 fixed and warmed suite](../evidence/goal53/runtime/v373-markings-full-index.json) and [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json). Editor and Win64 Development builds were verified. |
+| KAUO and spending | `DATA_BLOCKED`, $0. |
 
 ## Current packaged evidence
+
+The [v373 suite](../evidence/goal53/runtime/v373-markings-full-index.json) records the 12 fixed views and warmed Overview at 1920x1200 on the test host. Fixed samples measured 63.0–84.3 FPS, warmed samples 67.0–69.1 FPS, and zero sampled frames exceeded 500 ms. The [v371 overlay](../evidence/goal53/runtime/v371-markings-overlay.json) adds visual service-road edges and stand lead-in and stop markings. The [v370 game build](../evidence/goal53/runtime/v370-game-build.log) succeeded.
+
+The [v378 film](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.mp4) uses packaged footage from v374, v375 and v376. The [v377 edit](../artifacts/goal53-demo-readiness-20261217/v377-markings-review.json) records the cuts. The score preserves all 1,800 decoded video frames. The [audio analysis](../evidence/goal53/runtime/v378-film-audio-analysis.json) records objective measurements. Subjective listening remains open.
+
+### Earlier packaged evidence
 
 The [v364 suite](../evidence/goal53/runtime/v364-rural-relief-full-index.json) records all 12 fixed views and warmed Overview at 1920x1200. Fixed samples measured 63.0-84.9 FPS, warmed samples 66.7-69.6 FPS, and zero sampled frames exceeded 500 ms. These figures apply to the test host. Inspect [Overview](../evidence/goal53/after/v364-rural-relief-full-airport-overview.png), [active service](../evidence/goal53/after/v364-rural-relief-full-active-aircraft-service.png) and [equipment](../evidence/goal53/after/v364-rural-relief-full-gse-focused.png).
 
@@ -28,6 +56,8 @@ The [v369 film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-re
 The [v340 live launch](../evidence/goal53/runtime/v340-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging one outage, one reassignment and three completed pushbacks. The [v360 windowed launch](../evidence/goal53/runtime/v360-baggage-detail-live-assessment.json) verified a first frame with the optional camera on v354. Manual controls remain unverified.
 
 ## Packaged visual review
+
+The following visual assessment is from v364. The subsequent v371 markings improve close-range navigation cues while the broader visual gate remains open.
 
 | Original visual gate | Assessment from v364 |
 | --- | --- |
@@ -49,39 +79,6 @@ Goal 53 remains active. The original visual gate and presenter-led rehearsal rem
 The [v241 fixed suite](../evidence/goal53/runtime/v241-turf-full-suite-index.json) measured 65.4–85.7 FPS across the 12 original views. Warmed Overview measured 68.0–73.9 FPS. All sampled frame counts over 500 ms were zero. The package uses an original landscape-scale turf map and the apron wear map. The [v241 taxi view](../evidence/goal53/after/v241-turf-full-suite-taxi-operation.png) and [overview](../evidence/goal53/after/v241-turf-full-suite-airport-overview.png) still show sparse airport context and a simplified aircraft appearance. Visual acceptance remains open.
 
 The [fresh simulator regression](../evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. KAUO remains `DATA_BLOCKED`. The v241 package inherited the local `DefaultEngine.ini` configuration, whose contents are excluded from these commits. The index records its hash.
-
-## Updated objective and acceptance criteria
-
-Goal 53's immediate objective is to make RampLab genuinely ready for a compelling 60–90 second demonstration and a reliable live walkthrough for a prospective employer at Autonoma.ai. Evaluate the result as a simulation technology CEO assessing a prospective software engineering intern: the presentation must be visually compelling, while clearly proving the engineering behind it. Use the existing project and synthetic Demo Airport, prioritize the highest-impact presentation improvements, review previous attempts before changing direction, and iterate against actual packaged-runtime captures.
-
-These demonstration requirements are additive. They do not waive or lower any original Goal 53 visual, packaged-runtime, simulator regression, safety, or performance gate documented in the original brief and evidence. In particular, retain the original visual bar, all required packaged views, the canonical fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. The original v130 fixed-suite index contains 12 views, matching the current capture runner; a previous report's “13-view” count was inaccurate and is corrected here without dropping a camera. Passing tests, builds, FPS measurements, editor screenshots, or offline renders alone cannot establish completion.
-
-Additional demonstration acceptance criteria:
-
-- The synthetic airport reads as a coherent, realistic place, with professional lighting, environmental detail, believable aircraft and GSE, strong overview and close compositions, and smooth plausible motion. Aim for Autoverse-like presentation clarity without implying equivalent production capability.
-- The actual packaged runtime clearly demonstrates aircraft taxiing, ground-service dispatch and movement, baggage handling, aircraft turnarounds, and an operational disruption with intelligent recovery.
-- The deterministic C++23 simulator remains the sole operational authority. Viewer poses, assignments, routes, service state, and recovery come from authoritative snapshots/events; do not add Unreal-authored operational movement or unsupported decisions.
-- Deliver and review an accurate, polished 60–90 second video captured from the packaged runtime. Document and verify a repeatable live-demo workflow.
-- Polish the GitHub README with an accurate architecture diagram, technical accomplishments, packaged-runtime screenshots, demo instructions, and clear distinctions between synthetic/simulated and production-ready capabilities.
-- Preserve deterministic regression and all safety checks. Keep KAUO `DATA_BLOCKED`, do not invent its authoritative geometry or weaken validation, and keep the synthetic Demo Airport clearly separate from KAUO.
-- Spend remains strictly zero. Do not purchase assets or services, start paid trials, incur charges, accept account terms, or request manual asset installation merely because production assets are unavailable. Prefer original project-owned and legally usable assets. Do not copy proprietary models or branding. Investigate dependency/import blockers through available public or local methods without account interaction or unrelated environment changes.
-- Keep reports and evidence current with packaged builds and hashes, direct visual review, exact performance measurements, simulator/regression results, video and live-demo paths, limitations, and a gate-by-gate pass/fail matrix. Preserve unrelated user work.
-- Avoid unnecessary architectural expansion; deliver the strongest end-to-end demonstration through the existing simulator and viewer architecture wherever possible. Missing production-quality assets, KAUO data limitations, and optional architecture work are not reasons to stop the synthetic demonstration. Continue with original or lawfully available assets and clearly disclose any visual or capability limitations.
-
-Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
-
-### Internship demonstration acceptance checklist
-
-| Deliverable | Evidence required to pass |
-|---|---|
-| Airport presentation | Direct review of actual packaged captures: coherent airport, believable aircraft and GSE, continuous pavement, infrastructure and terrain, smooth movement, and at least three portfolio-worthy views. Retain all original capture views. |
-| Simulation story | Packaged playback visibly shows taxiing, ground service movement, baggage handling, a turnaround, and disruption recovery. Match the events to simulator snapshots or logs; the viewer remains presentation only. |
-| Performance and safety | Run the fixed 12-view suite and warmed Overview: at least 45 FPS and zero sampled frames over 500 ms. Record build results, deterministic regression, safety checks and KAUO `DATA_BLOCKED`. |
-| Video | Review a 60–90 second edit sourced from the packaged runtime for visual quality, continuity and accurate simulation claims. Record source, output and review evidence. |
-| Live demonstration | Rehearse the documented launch and controls against the packaged build, including the disruption and recovery. Record startup and any environment limitations. |
-| GitHub presentation | Review README architecture diagram, real runtime screenshots, technical accomplishments, launch instructions and explicit synthetic capability boundaries. |
-
-Use the checklist alongside the original gates below. Prioritize changes by their visible impact on the demonstration. Record failed or unverified rows explicitly; a passing build or test run cannot turn an unreviewed visual or live demonstration into a pass.
 
 ## Packaged review v227
 
