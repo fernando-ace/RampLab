@@ -1,0 +1,8 @@
+{
+  "status": "Packaged subsystem control check passed",
+  "binary_sha256": "2137E4FD2BF2163D8F789839299519A68FD021DB39C05432A068C99D90EDA081",
+  "runtime_log": "evidence/goal53/runtime/v341-packaged-control-check.runtime.log",
+  "runtime_log_sha256": "A518043E8E011F89B8F10873FFF084FA1E9316F8EC994B3ACDD7B83094232AAF",
+  "ui_clicks_tested": false,
+  "exit_code": 0
+}

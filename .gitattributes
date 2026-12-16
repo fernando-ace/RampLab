@@ -46,3 +46,4 @@ artifacts/goal53-demo-readiness-20261217/v326-preroll-preview.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v329-hero-preview.runtime.log -text
 evidence/goal53/runtime/v339-connected-frontage-full-*.log -text
 evidence/goal53/runtime/v340-live-launch.runtime.log -text
+evidence/goal53/runtime/v341-packaged-control-check.runtime.log -text
