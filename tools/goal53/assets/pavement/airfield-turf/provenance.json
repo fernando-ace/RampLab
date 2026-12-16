@@ -1,0 +1,12 @@
+{
+  "generator": "tools/goal53/generate_airfield_turf.py",
+  "seed": 530238,
+  "tile_meters": 960,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "seamless": true,
+  "license": "Original RampLab project-owned procedural image",
+  "sha256": "EFDAB003244169FD5933DA2CA53DE045A76AE39FF52FE2DFDD2B17D469BC6A03"
+}

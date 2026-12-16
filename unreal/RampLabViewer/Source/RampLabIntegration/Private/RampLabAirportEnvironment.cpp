@@ -315,6 +315,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UTexture2D> ApronWear(
         TEXT("/Game/Goal53/Materials/Pavement/apron-wear/T_RampLabApronWear.T_RampLabApronWear"));
     ApronWearTexture = ApronWear.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> AirfieldTurf(
+        TEXT("/Game/Goal53/Materials/Pavement/airfield-turf/T_RampLabAirfieldTurf.T_RampLabAirfieldTurf"));
+    AirfieldTurfTexture = AirfieldTurf.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
     AsphaltTexture = Asphalt.Object;
@@ -604,6 +607,18 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
             }
         }
         TerrainBandMaterials[Band] = BandMaterial;
+    }
+    // Landscape-scale mowing and moisture variation remains legible from
+    // overview distances. The existing PBR normal and roughness inputs retain
+    // their authored close-range treatment.
+    if (DemoTerrainMaterial != nullptr && AirfieldTurfTexture != nullptr) {
+        for (auto* BandMaterial : TerrainBandMaterials) {
+            if (BandMaterial == nullptr) continue;
+            BandMaterial->SetTextureParameterValue(TEXT("FieldTexture"), AirfieldTurfTexture);
+            BandMaterial->SetVectorParameterValue(TEXT("FieldTextureTint"), FLinearColor::White);
+            BandMaterial->SetScalarParameterValue(TEXT("FieldDetailStrength"), 0.68f);
+            BandMaterial->SetScalarParameterValue(TEXT("WorldUvPerCentimeter"), 1.0f / 96000.0f);
+        }
     }
     auto* Marking = CreateMaterial(FLinearColor(0.84f, 0.84f, 0.78f));
     auto* TaxiMarking = CreateMaterial(FLinearColor(0.92f, 0.62f, 0.08f));
