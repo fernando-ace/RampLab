@@ -95,3 +95,7 @@ evidence/goal53/runtime/v442-aircraft-panels-probe-*.log -text
 evidence/goal53/runtime/v447-editor-build.log -text
 evidence/goal53/runtime/v448-game-build.log -text
 evidence/goal53/runtime/v449-editor-final-build.log -text
+evidence/goal53/runtime/v451-presentation-probe-*.log -text
+evidence/goal53/runtime/v452-presentation-full-*.log -text
+artifacts/goal53-demo-readiness-20261217/v45[456]-presentation-*.runtime.log -text
+evidence/goal53/runtime/v458-film-audio-analysis.log -text
