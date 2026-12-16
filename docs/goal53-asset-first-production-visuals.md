@@ -20,6 +20,19 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+### Internship demonstration acceptance checklist
+
+| Deliverable | Evidence required to pass |
+|---|---|
+| Airport presentation | Direct review of actual packaged captures: coherent airport, believable aircraft and GSE, continuous pavement, infrastructure and terrain, smooth movement, and at least three portfolio-worthy views. Retain all original capture views. |
+| Simulation story | Packaged playback visibly shows taxiing, ground service movement, baggage handling, a turnaround, and disruption recovery. Match the events to simulator snapshots or logs; the viewer remains presentation only. |
+| Performance and safety | Run the fixed 12-view suite and warmed Overview: at least 45 FPS and zero sampled frames over 500 ms. Record build results, deterministic regression, safety checks and KAUO `DATA_BLOCKED`. |
+| Video | Review a 60–90 second edit sourced from the packaged runtime for visual quality, continuity and accurate simulation claims. Record source, output and review evidence. |
+| Live demonstration | Rehearse the documented launch and controls against the packaged build, including the disruption and recovery. Record startup and any environment limitations. |
+| GitHub presentation | Review README architecture diagram, real runtime screenshots, technical accomplishments, launch instructions and explicit synthetic capability boundaries. |
+
+Use the checklist alongside the original gates below. Prioritize changes by their visible impact on the demonstration. Record failed or unverified rows explicitly; a passing build or test run cannot turn an unreviewed visual or live demonstration into a pass.
+
 ## Current review — v224 terminal concourse — 2026-12-16
 
 The synthetic terminal now uses an original 210 × 46 m concourse, with a raised central atrium, two wings, glazing, structural mullions, roof seams, service doors, a canopy and rooftop plant. The mesh fits the existing terminal support pad at its authored scale and has three LODs. Its static placement adds no simulator entities, routes, collision or operational authority. The [generator](../tools/goal53/generate_original_terminal_concourse.py), [importer](../tools/goal53/import_original_terminal_concourse.py) and [provenance](../tools/goal53/assets/original-terminal-concourse/provenance.json) document the project-owned source.
