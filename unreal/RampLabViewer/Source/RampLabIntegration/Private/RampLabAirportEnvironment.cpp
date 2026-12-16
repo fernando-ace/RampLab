@@ -43,7 +43,7 @@ namespace {
 
 struct FCesiumTokenResolution { FString Token; FString Source; };
 
-double DemoAirportTerrainHeightMeters(double X, double Y)
+double DemoAirportTerrainBaseHeightMeters(double X, double Y)
 {
     const double SideDistance = std::max(std::abs(X) - 900.0, 0.0);
     const double EndDistance = std::max(std::abs(Y) - 1600.0, 0.0);
@@ -61,6 +61,31 @@ double DemoAirportTerrainHeightMeters(double X, double Y)
     const double EdgeY = 1.0 - FMath::Clamp((std::abs(Y) / 25000.0 - 0.82) / 0.18, 0.0, 1.0);
     const auto SmoothEdge = [](double Value) { return Value * Value * (3.0 - 2.0 * Value); };
     return Relief * Elevation * SmoothEdge(EdgeX) * SmoothEdge(EdgeY);
+}
+
+double DemoAirportLandscapeRiseMeters(double X, double Y)
+{
+    const double Distance = std::hypot(std::max(std::abs(X) - 900.0, 0.0),
+        std::max(std::abs(Y) - 1600.0, 0.0));
+    const auto Smooth = [](double T) {
+        T = FMath::Clamp(T, 0.0, 1.0);
+        return T * T * (3.0 - 2.0 * T);
+    };
+    // Broad, overlapping field ridges begin outside the level airport. The
+    // outer fade returns the overlay below the existing terrain at its edge.
+    const double Edge = (1.0 - Smooth((std::abs(X) - 8500.0) / 1500.0))
+        * (1.0 - Smooth((std::abs(Y) - 8500.0) / 1500.0));
+    const double Ridges = 0.58
+        + 0.24 * std::sin(X * 0.0018 + 0.8 * std::cos(Y * 0.0011))
+        + 0.18 * std::cos(Y * 0.0021 - X * 0.0007);
+    return 85.0 * Smooth(Distance / 1000.0) * Ridges * Edge;
+}
+
+double DemoAirportTerrainHeightMeters(double X, double Y)
+{
+    // Tree roots follow the visible overlay where it rises above the base.
+    return DemoAirportTerrainBaseHeightMeters(X, Y)
+        + FMath::Max(0.0, DemoAirportLandscapeRiseMeters(X, Y) - 3.0);
 }
 
 FString ReadTokenFromFile(const FString& Path)
@@ -752,6 +777,57 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     TerrainGround->RegisterComponent();
                     StaticGeometry.Add(TerrainGround);
+
+                    // A continuous, non-colliding landscape layer adds low
+                    // rural ridges beyond the operational airport. It starts
+                    // below the original ground and fades below it at every
+                    // outer edge, leaving all airport surfaces on grade.
+                    auto* Landscape = NewObject<UProceduralMeshComponent>(
+                        this, TEXT("DemoVisualOnlyRuralRelief"));
+                    Landscape->SetupAttachment(SceneRoot);
+                    Landscape->SetMobility(EComponentMobility::Static);
+                    Landscape->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Landscape->SetCastShadow(false);
+                    TArray<FVector> Vertices, Normals;
+                    TArray<FVector2D> Uvs;
+                    TArray<FColor> Colors;
+                    TArray<FProcMeshTangent> Tangents;
+                    TArray<int32> Triangles;
+                    constexpr int32 GridSide = 201;
+                    constexpr double StepMeters = 100.0;
+                    auto Height = [](double X, double Y) {
+                        return DemoAirportTerrainBaseHeightMeters(X, Y)
+                            + DemoAirportLandscapeRiseMeters(X, Y) - 3.0;
+                    };
+                    for (int32 Row = 0; Row < GridSide; ++Row) {
+                        for (int32 Column = 0; Column < GridSide; ++Column) {
+                            const double X = (Column - 100) * StepMeters;
+                            const double Y = (Row - 100) * StepMeters;
+                            const double Z = Height(X, Y);
+                            const double Dx = (Height(X + 5.0, Y) - Height(X - 5.0, Y)) / 10.0;
+                            const double Dy = (Height(X, Y + 5.0) - Height(X, Y - 5.0)) / 10.0;
+                            Vertices.Add(FVector(X * 100.0, -Y * 100.0, Z * 100.0));
+                            Normals.Add(FVector(-Dx, Dy, 1.0).GetSafeNormal());
+                            Uvs.Add(FVector2D(X / 100.0, Y / 100.0));
+                            Colors.Add(FColor::White);
+                            Tangents.Add(FProcMeshTangent(FVector(1.0, 0.0, Dx).GetSafeNormal(), false));
+                        }
+                    }
+                    for (int32 Row = 0; Row < GridSide - 1; ++Row) {
+                        for (int32 Column = 0; Column < GridSide - 1; ++Column) {
+                            const int32 A = Row * GridSide + Column;
+                            const int32 B = A + 1, C = A + GridSide, D = C + 1;
+                            Triangles.Append({A, C, B, B, C, D});
+                        }
+                    }
+                    Landscape->CreateMeshSection(0, Vertices, Triangles, Normals, Uvs, Colors, Tangents, false);
+                    Landscape->SetMaterial(0, Turf);
+                    Landscape->SetWorldLocation(FVector(0.0, 0.0, Placement.OperationalLayerHeightCm - 7.0));
+                    Landscape->RegisterComponent();
+                    StaticGeometry.Add(Landscape);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_RURAL_RELIEF vertices=%d triangles=%d airport_grade_unchanged=true collision=false"),
+                        Vertices.Num(), Triangles.Num() / 3);
                 } else {
                     AddBox(TEXT("DemoAirport_Turf"), FVector(0, 0, -115), FVector(5000, 4000, 2), 0, Turf);
                 }
