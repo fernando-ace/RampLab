@@ -1,0 +1,13 @@
+{
+  "asset": "/Game/Goal53/Environment/SM_RampLabTerminalConcourse",
+  "source_sha256": "F81EE3E062E241BFEFA662A41BC79077FF0A5D52079BEBC803003742367E7B43",
+  "lods": 3,
+  "material_slots": 9,
+  "bounds_extent_cm": [
+    10500.0,
+    2300.0,
+    860.0003092254483
+  ],
+  "collision": "disabled",
+  "license": "Original project-owned"
+}

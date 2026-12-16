@@ -200,6 +200,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalTerminal(
         TEXT("/Game/Goal53/Environment/SM_RampLabFboTerminal.SM_RampLabFboTerminal"));
     OriginalFboTerminalMesh = OriginalTerminal.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> TerminalConcourse(
+        TEXT("/Game/Goal53/Environment/SM_RampLabTerminalConcourse.SM_RampLabTerminalConcourse"));
+    TerminalConcourseMesh = TerminalConcourse.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarSilver(
         TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarSilver.SM_RampLabParkedCarSilver"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBlue(
@@ -1885,7 +1888,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const FVector Size(Bounds.X * (Area.kind == "terminal_apron" ? 0.72 : 0.64),
                         Bounds.Y * 0.30, Area.kind == "terminal_apron" ? 10.0 : 8.0);
                     const bool bUsesTerminalAsset = Area.kind == "terminal_apron"
-                        && (Cc0AirportTerminalNoBridgesMesh != nullptr
+                        && (TerminalConcourseMesh != nullptr || Cc0AirportTerminalNoBridgesMesh != nullptr
                             || OriginalFboTerminalMesh != nullptr || Cc0AirportTerminalMesh != nullptr);
                     const bool bUsesHangarAsset = Area.kind == "maintenance_overflow"
                         && (OriginalMaintenanceHangarMesh != nullptr || Cc0AircraftHangarMesh != nullptr);
@@ -1898,6 +1901,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     if (!bUsesTerminalAsset && !bUsesHangarAsset)
                         AddBox(FString(TEXT("DemoBuilding_")) + Id, Location, Size, 0.0f,
                             StructureSurface);
+                    if (Area.kind == "terminal_apron" && TerminalConcourseMesh != nullptr) {
+                        // This original concourse is authored at metre scale.
+                        // Ground its foundation on the existing support pad;
+                        // it is static visual dressing with no routing role.
+                        AddStaticAsset(TEXT("DemoRampLabTerminalConcourse"), TerminalConcourseMesh,
+                            FVector(Location.X, Location.Y, -TerminalConcourseMesh->GetBoundingBox().Min.Z),
+                            FVector::OneVector, 180.0f);
+                        const FVector TowerBase = Location + FVector(
+                            Size.X * 0.72 * 100.0, Size.Y * 1.55 * 100.0, -500.0);
+                        if (ControlTowerMesh != nullptr)
+                            AddStaticAsset(TEXT("DemoRampLabControlTower"), ControlTowerMesh,
+                                TowerBase, FVector::OneVector);
+                        UE_LOG(LogRampLab, Display, TEXT("GOAL53_TERMINAL_CONCOURSE asset=%s scale=1 footprint_m=210x46 collision=false"),
+                            *TerminalConcourseMesh->GetPathName());
+                        continue;
+                    }
                     if (Area.kind == "terminal_apron" && bUsesTerminalAsset) {
                         // Prefer the original project-authored FBO terminal. Its
                         // pivot is on the foundation, and its apron facade points

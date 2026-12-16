@@ -1,0 +1,102 @@
+{
+  "base_commit": "4b838c0389ce45c005b01109ea747bf633d57ee0",
+  "working_tree_build": true,
+  "runtime": "Win64 Development packaged Unreal",
+  "package_executable": {
+    "path": "artifacts/goal53-terminal-concourse-v224/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "bytes": 366657024,
+    "sha256": "7EF3DBCA1F254271451D4628A14FE89481E0E3C7ECB60A73143FCC239E3F9593"
+  },
+  "scenario": {
+    "path": "scenarios/internship_showcase.yaml",
+    "bytes": 33877,
+    "sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C"
+  },
+  "source_inputs": [
+    {
+      "path": "tools/goal53/generate_original_terminal_concourse.py",
+      "bytes": 7921,
+      "sha256": "EBDCDC8DA1020C9391187683C2D4E25D7EFAE76D32F33865BE1D5863F9A80647"
+    },
+    {
+      "path": "tools/goal53/import_original_terminal_concourse.py",
+      "bytes": 2261,
+      "sha256": "6EE4C20C1D13332015FEE08978076FDFD6FBC097B101E7BE0282113D1DC40EE8"
+    },
+    {
+      "path": "tools/goal53/assets/original-terminal-concourse/SM_RampLabTerminalConcourse.fbx",
+      "bytes": 597068,
+      "sha256": "F81EE3E062E241BFEFA662A41BC79077FF0A5D52079BEBC803003742367E7B43"
+    },
+    {
+      "path": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+      "bytes": 183609,
+      "sha256": "539DDAAECF5935FF3664BA0A71DDBFDB27EED3F2825B45F8619781947483C8C4"
+    },
+    {
+      "path": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+      "bytes": 175592,
+      "sha256": "0BD47B60D2CDA290A8947BBA94D34A3F6F0ABC08FDA7FF22683FECC4C80AA92D"
+    },
+    {
+      "path": "unreal/RampLabViewer/Source/RampLabIntegration/Public/RampLabAirportEnvironment.h",
+      "bytes": 6346,
+      "sha256": "6B74CD265FBCF09BCB46DC0AAA8CBE0043DC922E3971FC8395B80F7712235847"
+    },
+    {
+      "path": "unreal/RampLabViewer/Config/DefaultEngine.ini",
+      "bytes": 1086,
+      "sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6"
+    }
+  ],
+  "views": [
+    {
+      "camera": "ceo-establishing",
+      "image": {
+        "path": "evidence/goal53/after/v224-concourse-ceo-establishing.png",
+        "bytes": 2146496,
+        "sha256": "36580A797934B75B8E3B3B02E55F7F70F29D55BBD7E1AD444EFA5DFED281C2D6"
+      },
+      "runtime_log": {
+        "path": "evidence/goal53/runtime/v224-concourse-ceo-establishing.log",
+        "bytes": 95662,
+        "sha256": "EBE6A6D1D722ECC8A79D4014ABBD169363C080676674FAF7F270652CAA341252"
+      },
+      "fps_samples": [
+        57.6,
+        63.2
+      ],
+      "sampled_frames_over_500ms": 0,
+      "resolution": "1920x1200"
+    },
+    {
+      "camera": "portfolio-overview",
+      "image": {
+        "path": "evidence/goal53/after/v224-concourse-portfolio-overview.png",
+        "bytes": 2276851,
+        "sha256": "C3566C7A76B4ABE78A9EDC4FB1755BE9DFAEA2876D9AD26AE539F8FFFF904C23"
+      },
+      "runtime_log": {
+        "path": "evidence/goal53/runtime/v224-concourse-portfolio-overview.log",
+        "bytes": 94516,
+        "sha256": "EC27D61E3F9807BFD2A278129415F46C3DA4ADE66ECA5259CF52042EE53C1160"
+      },
+      "fps_samples": [
+        62.7
+      ],
+      "sampled_frames_over_500ms": 0,
+      "resolution": "1920x1200"
+    }
+  ],
+  "assessment": {
+    "terminal": "Improved scale and glazed airside elevation; original static asset, three LODs",
+    "limitations": [
+      "Broad grass buffer and sparse apron still dominate wide views",
+      "Pavement lattice remains visible"
+    ],
+    "visual_gate": "FAIL",
+    "full_fixed_suite": "not rerun for v224",
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0
+  }
+}

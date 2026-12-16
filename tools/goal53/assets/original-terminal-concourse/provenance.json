@@ -1,0 +1,28 @@
+{
+  "asset": "SM_RampLabTerminalConcourse",
+  "generator": "tools/goal53/generate_original_terminal_concourse.py",
+  "license": "Original project-owned geometry and materials; no third-party inputs.",
+  "dimensions_m": [
+    210,
+    46,
+    17.3
+  ],
+  "units": "metres; +Y faces apron",
+  "blender_version": "5.2.3 LTS",
+  "lods": [
+    {
+      "lod": 0,
+      "polygons": 15204
+    },
+    {
+      "lod": 1,
+      "polygons": 9651
+    },
+    {
+      "lod": 2,
+      "polygons": 3795
+    }
+  ],
+  "source": "tools/goal53/assets/original-terminal-concourse/SM_RampLabTerminalConcourse.fbx",
+  "sha256": "F81EE3E062E241BFEFA662A41BC79077FF0A5D52079BEBC803003742367E7B43"
+}
