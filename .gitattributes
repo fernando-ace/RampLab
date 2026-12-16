@@ -34,3 +34,4 @@ evidence/goal53/runtime/v290-packaged-control-check.runtime.log -text
 evidence/goal53/runtime/v291-live-launch.runtime.log -text
 evidence/goal53/runtime/v294-clouds-*.log -text
 evidence/goal53/runtime/v295-clouds-full-suite-*.log -text
+evidence/goal53/runtime/v299-slabs-spot-*.log -text
