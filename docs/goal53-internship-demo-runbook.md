@@ -2,7 +2,7 @@
 
 ## Current live launcher
 
-The launcher defaults to the local v337 Win64 Development code-overlay package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
+The launcher defaults to the local v396 Win64 Development code-overlay package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and requests that Unreal UDP messaging transport be disabled for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
@@ -10,13 +10,13 @@ The launcher defaults to the local v337 Win64 Development code-overlay package a
 
 At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
 
-**Readiness remains a review draft.** The [v364 suite](../evidence/goal53/runtime/v364-rural-relief-full-index.json) passed fixed and warmed performance gates on the test host. The [v369 film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v341 internal control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
+**Readiness remains a review draft.** The [v398 suite](../evidence/goal53/runtime/v398-recovery-full-index.json) passed fixed and warmed performance gates on the test host. The [v404 film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v405 launch](../evidence/goal53/runtime/v405-live-launch-assessment.json) verified startup and event progression. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
 
 Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
 
 ## Rebuild the current scene
 
-The local v337 package is a code-only overlay on the v304 cooked content. The optional v354 baggage-detail package overlays v337 with the new camera code. The v362 package adds rural relief. On a fresh checkout, restore Cesium and build a complete package with the current source. The launcher can use that package through `-Executable`.
+The local v396 package is a code-only overlay using previously validated cooked content. The optional v354 baggage-detail package overlays v337 with the new camera code. The v362 package adds rural relief. On a fresh checkout, restore Cesium and build a complete package with the current source. The launcher can use that package through `-Executable`.
 
 ```powershell
 .\tools\goal53\restore_cesium_for_unreal.ps1
@@ -35,7 +35,7 @@ The source recordings and their metadata are in `artifacts/goal53-demo-readiness
 ```powershell
 python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
 $media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v356 --input "$media/v365-rural-showcase.mp4" --baggage-input "$media/v365-rural-showcase.mp4" --taxi-input "$media/v366-rural-taxi.mp4" --baggage-detail-input "$media/v367-rural-baggage.mp4" --output "$media/rebuilt-paced-review.mp4"
+python tools/goal53/assemble_goal53_showcase.py --timeline v400 --input "$media/v400-recovery-showcase.mp4" --baggage-input "$media/v400-recovery-showcase.mp4" --taxi-input "$media/v402-recovery-taxi.mp4" --baggage-detail-input "$media/v401-recovery-baggage.mp4" --output "$media/rebuilt-paced-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-paced-review.mp4" --output "$media/rebuilt-paced-scored-review.mp4" --duration 75
 ```
 

@@ -71,3 +71,9 @@ evidence/goal53/runtime/v373-markings-full-*.log -text
 artifacts/goal53-demo-readiness-20261217/v374-markings-showcase.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v375-markings-taxi.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v376-markings-baggage.runtime.log -text
+
+evidence/goal53/runtime/v398-recovery-full-*.log -text
+evidence/goal53/runtime/v386-game-build.log -text
+evidence/goal53/runtime/v395-game-build.log -text
+evidence/goal53/runtime/v405-live-launch.runtime.log -text
+artifacts/goal53-demo-readiness-20261217/v40[012]-recovery-*.runtime.log -text

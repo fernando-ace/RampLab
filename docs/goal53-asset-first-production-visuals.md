@@ -33,17 +33,19 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 | --- | --- |
 | Airport visuals and composition | FAIL. Close views have improved, but broad pavement and scene density remain weak. Three portfolio-worthy views are unproven. |
 | Operations and recovery | PASS for the recorded scenario and logged events. Some service interactions remain difficult to read at overview distance. |
-| Cinematic presentation and film | REVIEW DRAFT. [75-second packaged film](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.json) and [contact sheet](../evidence/goal53/v377-markings-review-contact.jpg). Subjective audio review remains open. |
+| Cinematic presentation and film | REVIEW DRAFT. [75-second packaged film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4), [provenance](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.json) and [contact sheet](../evidence/goal53/v403-recovery-review-contact.jpg). Subjective audio review remains open. |
 | Live workflow | PARTIAL. Automated launch and subsystem controls have been tested. Presenter-led rehearsal remains unverified. |
 | README and documentation | UPDATED. See [README](../README.md) and [runbook](goal53-internship-demo-runbook.md). |
-| Runtime and regression | PASS on the test host for the [v373 fixed and warmed suite](../evidence/goal53/runtime/v373-markings-full-index.json) and [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json). Editor and Win64 Development builds were verified. |
+| Runtime and regression | PASS on the test host for the [v398 fixed and warmed suite](../evidence/goal53/runtime/v398-recovery-full-index.json) and [232/232 regression](../evidence/goal53/runtime/v330-simulator-regression.json). Editor and Win64 Development builds were verified. |
 | KAUO and spending | `DATA_BLOCKED`, $0. |
 
 ## Current packaged evidence
 
-The [v373 suite](../evidence/goal53/runtime/v373-markings-full-index.json) records the 12 fixed views and warmed Overview at 1920x1200 on the test host. Fixed samples measured 63.0–84.3 FPS, warmed samples 67.0–69.1 FPS, and zero sampled frames exceeded 500 ms. The [v371 overlay](../evidence/goal53/runtime/v371-markings-overlay.json) adds visual service-road edges and stand lead-in and stop markings. The [v370 game build](../evidence/goal53/runtime/v370-game-build.log) succeeded.
+The [v398 suite](../evidence/goal53/runtime/v398-recovery-full-index.json) records all 12 original fixed views and warmed Overview at 1920x1200 on the test host. Fixed samples measured 63.3–84.4 FPS, warmed samples 67.3–69.9 FPS, and zero sampled frames exceeded 500 ms. The [v395 game build](../evidence/goal53/runtime/v395-game-build.log) succeeded. The recovery camera follows the assigned backup vehicle using snapshot state.
 
-The [v378 film](../artifacts/goal53-demo-readiness-20261217/v378-markings-scored-review.mp4) uses packaged footage from v374, v375 and v376. The [v377 edit](../artifacts/goal53-demo-readiness-20261217/v377-markings-review.json) records the cuts. The score preserves all 1,800 decoded video frames. The [audio analysis](../evidence/goal53/runtime/v378-film-audio-analysis.json) records objective measurements. Subjective listening remains open.
+The [v404 film](../artifacts/goal53-demo-readiness-20261217/v404-recovery-scored-review.mp4) uses packaged footage from v400, v401 and v402. The [v403 edit](../artifacts/goal53-demo-readiness-20261217/v403-recovery-review.json) records the cuts. The score preserves all 1,800 decoded video frames. The [audio analysis](../evidence/goal53/runtime/v404-film-audio-analysis.json) records objective measurements. Subjective listening remains open.
+
+The [v405 windowed launch](../evidence/goal53/runtime/v405-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging the outage, backup assignment and three completed pushbacks. Windows Security requested network access. No permission was granted. Manual presenter controls remain unverified.
 
 ### Earlier packaged evidence
 
