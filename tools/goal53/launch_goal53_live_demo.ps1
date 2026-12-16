@@ -1,8 +1,9 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-demo-readiness-20261211\v169-close-service-angle-package\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-apron-wear-v234\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_showcase.yaml',
     [ValidateRange(1, 36)]
-    [int]$PlaybackSpeed = 12,
+    [int]$PlaybackSpeed = 10,
+    [string]$FixedCamera = '',
     [ValidateRange(15, 300)]
     [int]$StartupTimeoutSeconds = 180,
     [switch]$Windowed
@@ -27,12 +28,15 @@ try {
         '-RampLabDemoAirport', '-RampLabDemo',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
-        '-RampLabCameraPreset=Demo_Taxi_Follow',
-        '-RampLabFixedCamera',
+        '-UDPMESSAGING_TRANSPORT_ENABLE=0',
         "-RampLabScreenshot=`"$firstFramePath`"",
         '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
         "-abslog=`"$logPath`""
     )
+    if ($FixedCamera) {
+        if ($FixedCamera -notmatch '^[A-Za-z0-9_ ]+$') { throw 'Invalid camera preset.' }
+        $arguments += "-RampLabCameraPreset=$($FixedCamera.Replace(' ', '_'))", '-RampLabFixedCamera'
+    }
     if (-not $Windowed) { $arguments += '-fullscreen' }
 
     $process = Start-Process -FilePath $resolvedExecutable -ArgumentList $arguments `
