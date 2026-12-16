@@ -9,6 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import queue
+import threading
 import shutil
 import subprocess
 import tempfile
@@ -57,7 +59,9 @@ def main() -> None:
         parser.error("Duration and FPS must produce whole capture chunks")
     if shutil.disk_usage(output.parent).free < 400 * 1024**2:
         parser.error("At least 400 MiB free is required for capture")
-    game_process = encoder = None
+    game_process = encoder = writer = None
+    writer_errors = []
+    pending = queue.Queue(maxsize=16)
     duplicate_frames = 0
     previous_hash = None
     with tempfile.TemporaryDirectory(prefix="ramplab-viewport-", dir=output.parent) as temporary:
@@ -104,13 +108,43 @@ def main() -> None:
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output),
                 ], stdin=subprocess.PIPE, stderr=log, stdout=subprocess.DEVNULL)
                 assert encoder.stdin is not None
+
+                def encode_pending():
+                    try:
+                        while True:
+                            data = pending.get()
+                            if data is None:
+                                break
+                            encoder.stdin.write(data)
+                    except (OSError, ValueError) as exc:
+                        writer_errors.append(exc)
+                    finally:
+                        try:
+                            encoder.stdin.close()
+                        except OSError:
+                            pass
+
+                writer = threading.Thread(target=encode_pending, daemon=True)
+                writer.start()
+
+                def enqueue(data):
+                    while time.monotonic() < deadline:
+                        if writer_errors or not writer.is_alive():
+                            raise RuntimeError("Encoder stopped accepting frames")
+                        try:
+                            pending.put(data, timeout=0.1)
+                            return
+                        except queue.Full:
+                            pass
+                    raise TimeoutError("Encoder backlog did not drain")
+
                 for index in range(total_frames // CHUNK_FRAMES):
                     chunk = directory / f"chunk_{index:04d}.bgra"
                     expected = frame_bytes * CHUNK_FRAMES
                     while time.monotonic() < deadline:
                         if shutil.disk_usage(directory).free < 128 * 1024**2:
                             raise RuntimeError("Capture stopped to preserve free disk space")
-                        if encoder.poll() is not None:
+                        if encoder.poll() is not None or writer_errors:
                             raise RuntimeError("Encoder exited early; inspect its log")
                         if game_process.poll() is not None:
                             raise RuntimeError("Game exited during capture")
@@ -122,8 +156,6 @@ def main() -> None:
                         time.sleep(0.05)
                     else:
                         raise TimeoutError(f"Timed out waiting for {chunk.name}")
-                    # Unreal may have written the last byte while its file handle
-                    # is still open without read sharing on Windows.
                     while True:
                         try:
                             stream = chunk.open("rb")
@@ -132,20 +164,16 @@ def main() -> None:
                             if time.monotonic() >= deadline or game_process.poll() is not None:
                                 raise
                             time.sleep(0.05)
-                    try:
-                        with stream:
-                            for _ in range(CHUNK_FRAMES):
-                                frame = stream.read(frame_bytes)
-                                if len(frame) != frame_bytes:
-                                    raise RuntimeError("Incomplete viewport frame")
-                                digest = hashlib.sha256(frame).digest()
-                                duplicate_frames += int(digest == previous_hash)
-                                previous_hash = digest
-                                encoder.stdin.write(frame)
-                    except BrokenPipeError as exc:
-                        raise RuntimeError("Encoder stopped accepting frames") from exc
-                    # Only remove the temporary chunk created by this run after it
-                    # has been consumed. No project assets or previous captures are touched.
+                    with stream:
+                        data = stream.read(expected)
+                    if len(data) != expected:
+                        raise RuntimeError("Incomplete viewport chunk")
+                    view = memoryview(data)
+                    for offset in range(0, expected, frame_bytes):
+                        digest = hashlib.sha256(view[offset:offset + frame_bytes]).digest()
+                        duplicate_frames += int(digest == previous_hash)
+                        previous_hash = digest
+                    view.release()
                     if chunk.resolve().parent != directory or not re.fullmatch(r"chunk_\d{4}\.bgra", chunk.name):
                         raise RuntimeError("Unexpected temporary chunk path")
                     while True:
@@ -156,9 +184,12 @@ def main() -> None:
                             if time.monotonic() >= deadline:
                                 raise
                             time.sleep(0.05)
-                    if sum(p.stat().st_size for p in directory.glob("chunk_*.bgra")) > 1_200_000_000:
-                        raise RuntimeError("Capture backlog exceeded the temporary storage limit")
-                encoder.stdin.close()
+                    enqueue(data)
+                    del data
+                enqueue(None)
+                writer.join(timeout=180)
+                if writer.is_alive() or writer_errors:
+                    raise RuntimeError("Encoder did not finish successfully")
                 if encoder.wait(timeout=180) != 0:
                     raise RuntimeError("Encoder failed; inspect its log")
             manifest_path = directory / "capture-complete.json"
@@ -190,6 +221,8 @@ def main() -> None:
                 encoder.wait()
             if game_process is not None and game_process.poll() is None:
                 recorder.terminate_process_tree(game_process)
+            if writer is not None:
+                writer.join(timeout=10)
 
 
 if __name__ == "__main__":
