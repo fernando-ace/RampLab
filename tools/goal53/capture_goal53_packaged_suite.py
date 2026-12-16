@@ -45,7 +45,11 @@ def main() -> int:
                         help="capture the unchanged 35-second warmed Overview sample")
     parser.add_argument("--warmed-overview-only", action="store_true",
                         help="capture only the unchanged 35-second warmed Overview sample")
+    parser.add_argument("--minimum-capture-delay", type=float, default=0.0,
+                        help="wait at least this many seconds for short views to finish rendering")
     args = parser.parse_args()
+    if args.minimum_capture_delay < 0:
+        parser.error("minimum capture delay must be nonnegative")
 
     executable = args.executable.resolve()
     scenario = args.scenario.resolve()
@@ -81,12 +85,14 @@ def main() -> int:
         parser.error("unknown view ID(s): " + ", ".join(sorted(unknown)))
 
     results = []
-    for view_id, camera, original_delay, debug, speed in capture.VIEWS:
+    for view in capture.VIEWS:
+        view_id, camera, original_delay, debug, speed, *camera_override = view
         if view_id not in requested:
             continue
         delay, vehicle_id = VIEW_OVERRIDES.get(view_id, (original_delay, ""))
+        delay = max(delay, args.minimum_capture_delay)
         capture.FOLLOW_VEHICLE_ID = vehicle_id
-        result = capture.capture((view_id, camera, delay, debug, speed), source_commit)
+        result = capture.capture((view_id, camera, delay, debug, speed, *camera_override), source_commit)
         result["screenshot_delay_seconds"] = delay
         result["follow_vehicle_id_override"] = vehicle_id or None
         results.append(result)
