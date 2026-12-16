@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-wheel-faces-v525/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "e8b0257a6d427190bfe6a66b1457a9bb414f8cd9ca207445fc713b40c2124547",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 1220,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 1440,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 60.218482,
+    "observed_capture_fps": 23.912924,
+    "runtime_tick_fps": 68.650325
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-v528/v529-baggage.mp4",
+  "video_sha256": "ccdc605d8957cf3602787274e91fc74dd8035bbd98b4f953b842461aec634973",
+  "spend_usd": 0
+}
