@@ -221,19 +221,25 @@ def make_oleo_extension(name: str, x: float, y: float, lower_z: float, upper_z: 
 extensions=[]
 support_measurements=[]
 for side in ('right','left'):
+    # The donor main strut retracts far inboard on its original airframe.
+    # Build the extended A320 leg over the fitted axle instead of retaining
+    # that long diagonal arm. Keep the detailed donor tires and hubs.
     strut=next(obj for obj in gear if obj.name==f'gear-main-{side}/steel')
-    points=[strut.matrix_world@vertex.co for vertex in strut.data.vertices]
-    top=max(point.z for point in points)
-    top_points=[point for point in points if point.z>=top-0.03]
-    attach_x=sum(point.x for point in top_points)/len(top_points)
-    attach_y=sum(point.y for point in top_points)/len(top_points)
+    wheel_center=fitted_axles[side]
+    attach_x,attach_y=wheel_center.x,wheel_center.y
     underside=airframe_underside_z(attach_x,attach_y)
+    axle_z=wheel_center.z
+    gear.remove(strut)
+    bpy.data.objects.remove(strut,do_unlink=True)
     support_measurements.append({
         'gear':f'main-{side}','x_m':round(attach_x,3),'y_m':round(attach_y,3),
-        'donor_top_m':round(top,3),'airframe_underside_m':round(underside,3),
-        'connector_m':round(underside-top,3)})
+        'axle_m':round(axle_z,3),'airframe_underside_m':round(underside,3),
+        'connector_m':round(underside-axle_z,3)})
     extensions.extend(make_oleo_extension(
-        f'A320_MainGear_{side}',attach_x,attach_y,top,underside))
+        f'A320_MainGear_{side}',attach_x,attach_y,axle_z,underside))
+    extensions.append(make_cylinder_between(f'A320_MainGear_{side}_axle',
+        Vector((attach_x-0.32,attach_y,axle_z)),
+        Vector((attach_x+0.32,attach_y,axle_z)),0.105,20))
 nose_strut=next(obj for obj in gear if obj.name=='gear-nose/steel')
 nose_points=[nose_strut.matrix_world@vertex.co for vertex in nose_strut.data.vertices]
 nose_top=max(point.z for point in nose_points)
@@ -306,4 +312,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase; omitted mismatched horizontal donor bay shells','added measured telescoping oleo cylinders, collars, body-side drag braces and axle-side torque links','added two authored real-time LOD meshes']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase; omitted mismatched horizontal donor bay shells','replaced inboard donor main struts with axle-aligned telescoping oleo cylinders, collars, drag braces and torque links','added two authored real-time LOD meshes']}))

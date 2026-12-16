@@ -1,0 +1,41 @@
+{
+  "source": "Intermediate/goal53-static-fbx/amvlab-a320-aligned-gear.fbx",
+  "source_bytes": 2213804,
+  "asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+  "mesh_bounds_cm": "<Struct 'Vector' (0x00000230C2C53CD8) {x: 1773.935547, y: 1884.069458, z: 656.105463}>",
+  "lod_count": 3,
+  "lod_triangle_counts": [
+    25089,
+    10048,
+    3768
+  ],
+  "materials_preserved_by_index": [
+    {
+      "index": 0,
+      "slot": "01_-_Default",
+      "asset": "/Game/Goal53/Aircraft/M_AmvlabA320Livery.M_AmvlabA320Livery"
+    },
+    {
+      "index": 1,
+      "slot": "steel",
+      "asset": "/Game/Goal53/Aircraft/steel.steel"
+    },
+    {
+      "index": 2,
+      "slot": "alloy",
+      "asset": "/Game/Goal53/Aircraft/alloy.alloy"
+    },
+    {
+      "index": 3,
+      "slot": "dark",
+      "asset": "/Game/Goal53/Aircraft/dark.dark"
+    }
+  ],
+  "added_cc0_gear_bay_material": null,
+  "import_materials": false,
+  "import_textures": false,
+  "static_mesh": true,
+  "source_sha256": "fabb561156e36dc2e7aed93e729fe163573281250eadcf9720f6258aefbb18c7",
+  "uasset_sha256": "ba9996d17da5e587390d84578a1cfcc160c617b555fbed7e83caa0e015186d8c",
+  "change": "Replaced long inboard donor main struts with axle-aligned authored A320 struts; retained donor wheels and hubs."
+}
