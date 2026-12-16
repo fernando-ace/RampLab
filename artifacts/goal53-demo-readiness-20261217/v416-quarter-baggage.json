@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-hero-composition-v412/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "8a17bc43c933ffa4ee47cbd664406cdaaa5279ae6eb32cdc02788eaeb0ae662c",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "playback_speed": 5.0,
+  "target_fps": 24,
+  "simulation_start_second": 1220,
+  "capture_delay_seconds": 8,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 1440,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 60.23817,
+    "observed_capture_fps": 23.905109,
+    "runtime_tick_fps": 77.677992
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v416-quarter-baggage.mp4",
+  "video_sha256": "d1c900990623a9d68be8dc2d181b450d58335b3ad2d37d07215eb0de5a6a6a07",
+  "spend_usd": 0
+}

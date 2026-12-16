@@ -1,0 +1,128 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v415-quarter-showcase.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v418-quarter-review.mp4",
+  "source_sha256": "c3e233a1e1c8e086badb1aee61ee7b50466ad753b6eaf721c20350db11d4cabb",
+  "output_sha256": "6e8cbdfb98b0b2c8c4c8d70078e0c7bc1651dfe59293fd2be2c45ed8b32ebade",
+  "cuts_source_seconds": [
+    [
+      "main",
+      0,
+      7
+    ],
+    [
+      "taxi",
+      0,
+      8
+    ],
+    [
+      "main",
+      15,
+      23
+    ],
+    [
+      "baggage_detail",
+      1,
+      7
+    ],
+    [
+      "baggage",
+      40,
+      42
+    ],
+    [
+      "main",
+      35,
+      60
+    ],
+    [
+      "main",
+      63,
+      82
+    ]
+  ],
+  "source_captures": {
+    "main": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v415-quarter-showcase.mp4",
+      "sha256": "c3e233a1e1c8e086badb1aee61ee7b50466ad753b6eaf721c20350db11d4cabb"
+    },
+    "baggage": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v415-quarter-showcase.mp4",
+      "sha256": "c3e233a1e1c8e086badb1aee61ee7b50466ad753b6eaf721c20350db11d4cabb"
+    },
+    "taxi": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v417-quarter-taxi.mp4",
+      "sha256": "6470ccea68a457e52ef98473683cd76c5546ca843ab9ae752ff53b4103ef1454"
+    },
+    "baggage_detail": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v416-quarter-baggage.mp4",
+      "sha256": "d1c900990623a9d68be8dc2d181b450d58335b3ad2d37d07215eb0de5a6a6a07"
+    }
+  },
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "Synthetic airport operations"
+    ],
+    [
+      3,
+      11,
+      "Airport surface | simulator routes"
+    ],
+    [
+      11,
+      19,
+      "Aircraft taxi | deterministic state"
+    ],
+    [
+      19,
+      23,
+      "Turnaround | shared ground services"
+    ],
+    [
+      23,
+      29,
+      "Cart outage | backup reassigned"
+    ],
+    [
+      29,
+      35,
+      "Baggage service | recovery underway"
+    ],
+    [
+      35,
+      43,
+      "Turnaround | service completion"
+    ],
+    [
+      43,
+      51,
+      "Aircraft surface movement"
+    ],
+    [
+      51,
+      57,
+      "Taxi-out | simulator-controlled"
+    ],
+    [
+      57,
+      64,
+      "Departure | shared runway"
+    ],
+    [
+      64,
+      71,
+      "Aircraft departures"
+    ],
+    [
+      71,
+      75,
+      "Final departure | RampLab"
+    ]
+  ],
+  "duration_seconds": 75,
+  "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}

@@ -77,3 +77,11 @@ evidence/goal53/runtime/v386-game-build.log -text
 evidence/goal53/runtime/v395-game-build.log -text
 evidence/goal53/runtime/v405-live-launch.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v40[012]-recovery-*.runtime.log -text
+
+evidence/goal53/runtime/v409-aircraft-axis-*.log -text
+evidence/goal53/runtime/v410-aircraft-axis-full-*.log -text
+evidence/goal53/runtime/v406-game-build.log -text
+evidence/goal53/runtime/v411-game-build.log -text
+evidence/goal53/runtime/v413-hero-front-quarter-*.log -text
+evidence/goal53/runtime/v414-hero-recovery-quarter-*.log -text
+artifacts/goal53-demo-readiness-20261217/v41[567]-quarter-*.runtime.log -text
