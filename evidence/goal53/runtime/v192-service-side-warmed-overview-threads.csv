@@ -1,0 +1,79 @@
+Id,Name,Group
+1196447025,GPU1,GPU
+1196447026,GPU2,GPU
+1448235845,VerseSampling,Verse
+16777216,Game Frames,Frame Tracks
+16777217,Rendering Frames,Frame Tracks
+65536,GPU0-Graphics0,GPU
+65538,GPU0-Copy0,GPU
+65537,GPU0-Compute0,GPU
+2,GameThread,
+26,RHIThread,Render
+27,RenderThread 0,Render
+28,RTHeartBeat 0,Render
+64,FAsyncLoadingThread,AsyncLoading
+4,BackgroundThreadPool #0,BackgroundThreadPool
+5,BackgroundThreadPool #1,BackgroundThreadPool
+17,IOThreadPool #0,IOThreadPool
+18,IOThreadPool #1,IOThreadPool
+19,IOThreadPool #2,IOThreadPool
+20,IOThreadPool #3,IOThreadPool
+41,PSOPrecompilePool #0,PSOPrecompilePool
+42,PSOPrecompilePool #1,PSOPrecompilePool
+43,PSOPrecompilePool #2,PSOPrecompilePool
+44,PSOPrecompilePool #3,PSOPrecompilePool
+45,PSOPrecompilePool #4,PSOPrecompilePool
+46,PSOPrecompilePool #5,PSOPrecompilePool
+47,PSOPrecompilePool #6,PSOPrecompilePool
+48,PSOPrecompilePool #7,PSOPrecompilePool
+49,PSOPrecompilePool #8,PSOPrecompilePool
+50,PSOPrecompilePool #9,PSOPrecompilePool
+51,PSOPrecompilePool #10,PSOPrecompilePool
+52,PSOPrecompilePool #11,PSOPrecompilePool
+53,PSOPrecompilePool #12,PSOPrecompilePool
+54,PSOPrecompilePool #13,PSOPrecompilePool
+55,PSOPrecompilePool #14,PSOPrecompilePool
+56,PSOPrecompilePool #15,PSOPrecompilePool
+57,PSOPrecompilePool #16,PSOPrecompilePool
+6,Foreground Worker #0,Foreground Workers
+11,Foreground Worker #1,Foreground Workers
+12,Foreground Worker (Standby #0),Foreground Workers
+7,Background Worker #0,Background Workers
+10,Background Worker #1,Background Workers
+29,Background Worker #2,Background Workers
+30,Background Worker #3,Background Workers
+31,Background Worker #4,Background Workers
+32,Background Worker #5,Background Workers
+34,Background Worker #7,Background Workers
+58,Background Worker #13,Background Workers
+59,Background Worker #14,Background Workers
+60,Background Worker #15,Background Workers
+61,Background Worker #16,Background Workers
+62,Background Worker #17,Background Workers
+70,Background Worker (Standby #0),Background Workers
+71,Background Worker (Standby #1),Background Workers
+66,AudioMixerNullCallbackThread,
+69,AudioDeviceThread(1),
+23,WindowsRawInputThread,
+24,RHIInterruptThread,
+25,RHISubmissionThread,
+68,AudioMixerRenderThread(1),
+8,FHeartBeatThread,
+21,IoService,
+22,IoDispatcher,
+13,FMediaTicker,
+14,HttpManagerThread,
+15,OnlineAsyncTaskThreadNull DefaultInstance(1),
+16,OutputDeviceRedirector,
+40,RHIFrameFlipStatTrackingRunnable,
+63,FMessageBus.DefaultBus.Router,
+65,ScreenSaverInhibitor,
+33,Background Worker #6,
+35,Background Worker #8,
+36,Background Worker #9,
+37,Background Worker #10,
+38,Background Worker #11,
+39,Background Worker #12,
+9,FAsyncWriter_v192-service-side-warmed-overview-airport-overview-profile,
+67,WasapiServiceWatcher,
+3,Trace,

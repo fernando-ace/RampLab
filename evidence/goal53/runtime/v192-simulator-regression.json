@@ -1,0 +1,12 @@
+{
+  "iteration": "v192-service-side-camera",
+  "date": "2026-12-16",
+  "command": "ctest --test-dir build -C Release --output-on-failure",
+  "exit_code": 0,
+  "tests_total": 232,
+  "tests_passed": 232,
+  "tests_failed": 0,
+  "elapsed_seconds": 88.34,
+  "scope": "Existing deterministic C++23 simulator and safety regression suite; no simulator source or scenario changes were made in the camera/evidence iteration.",
+  "kauo_status": "DATA_BLOCKED"
+}

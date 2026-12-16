@@ -1,0 +1,68 @@
+{
+  "trace": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile.utrace",
+  "trace_sha256": "D0E71BF779A27226D38CF75EBA452006D261967EA870E7126EF762D57861ADE6",
+  "trace_size_bytes": 506466819,
+  "insights_executable": "C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealInsights.exe",
+  "warm_interval_seconds": [
+    15,
+    59
+  ],
+  "warm_interval_duration_seconds": 44,
+  "image": "evidence/goal53/after/v192-service-side-warmed-overview-airport-overview-profile.png",
+  "image_sha256": "2C0CBD32F292906669E68E1D3919BBB832A11BCDDB4FFE2B6D05A9248589DB37",
+  "runtime_log": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile.log",
+  "runtime_log_sha256": "237248CE628AA942CF9AA9DCBCAA654F6C350219E561C2FD7B5933452ED54185",
+  "profile_index": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile-index.json",
+  "profile_index_sha256": "E893F1AE1846E5EE77E7196B1A630A866AA1E354225080A386B63DAE6E65729C",
+  "exports": {
+    "v192-service-side-warmed-overview-threads.csv": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-threads.csv",
+      "sha256": "85F945CC63FEEFF8830BD25F318BC92D8F9A288BB033FD1BECA1B2867B983FD4",
+      "size_bytes": 2739
+    },
+    "v192-service-side-warmed-overview-timers.csv": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-timers.csv",
+      "sha256": "80D198D88E46C3458244C955E18B6D0433E906F7819DCF306D994B02ACBFDE4A",
+      "size_bytes": 553074
+    },
+    "v192-service-side-warmed-overview-cpu-warm-stats.csv": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-cpu-warm-stats.csv",
+      "sha256": "D2848C5113F6E52C7C5042FA60851676141ED36E5455EFA2B1FB636CCD553E66",
+      "size_bytes": 39111
+    },
+    "v192-service-side-warmed-overview-gpu-warm-stats.csv": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-gpu-warm-stats.csv",
+      "sha256": "FF2C70306D0C0AFEDB1EF44ABB2AA817EA2CD694340060D7ACCE355E0E1DE680",
+      "size_bytes": 11991
+    },
+    "v192-service-side-warmed-overview-analysis.log": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-analysis.log",
+      "sha256": "C4E5217E0889FBB22ADE145E28D65E6037F13A8440C1229086B903D69816CD12",
+      "size_bytes": 53947
+    },
+    "v192-service-side-warmed-overview-exports.rsp": {
+      "path": "evidence/goal53/runtime/v192-service-side-warmed-overview-exports.rsp",
+      "sha256": "35F0F2480157821D5028DFFD935BEAF2BA6ACFEB2E1B553C56E6DFA883120407",
+      "size_bytes": 908
+    }
+  },
+  "gpu_frame_stats": {
+    "count": 2812,
+    "min_ms": 1.978,
+    "max_ms": 19.89,
+    "average_ms": 15.486,
+    "median_ms": 15.367
+  },
+  "cpu_game_loop_frame_stats": {
+    "count": 2811,
+    "min_ms": 7.633,
+    "max_ms": 24.831,
+    "average_ms": 15.652,
+    "median_ms": 15.624
+  },
+  "analysis_caveats": [
+    "Unreal Insights reported MemAlloc tag-tracker errors.",
+    "GPU profiler reported interleaved/reversed events; exported timing statistics completed."
+  ],
+  "raw_trace_committed": false
+}

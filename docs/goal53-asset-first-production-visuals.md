@@ -20,6 +20,26 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
+## Current review — v192 packaged performance suite — 2026-12-16
+
+I reran all 12 unchanged Goal 53 reference cameras in the actual Win64 Development package built from the v190 service-camera source. The run used the unchanged `internship_showcase.yaml`, project-default D3D12, 1920×1200, presentation/debug modes as originally defined, and left the shared runtime manifest and pre-existing local capture-tool edits untouched. All 12 views passed the original 45 FPS floor: 33 runtime telemetry samples ranged from 56.7 to 75.2 FPS, and every sampled `frames_over_500ms` value was zero. The independent [v192 fixed-suite index](../evidence/goal53/runtime/v192-service-side-full-suite-index.json) binds each actual screenshot and log to the package, scenario, and source commit. The [review contact sheet](../evidence/goal53/internship-demo-readiness-20261216/v192-full-suite-contact.jpg) contains all 12 captures.
+
+The separate 60.73-second packaged warmed Overview trace sampled 59.6–63.1 FPS with zero sampled frames over 500 ms. Unreal Insights exported CPU and GPU frame statistics for seconds 15–59: `FEngineLoop::Tick` averaged 15.652 ms (median 15.624, maximum 24.831); GPU `Frame` averaged 15.486 ms (median 15.367, maximum 19.890). The raw 506,466,819-byte trace remains local; the hash-bound profile index, exported summaries, and analysis record are retained. Unreal Insights also logged MemAlloc tag-tracker errors and out-of-order/interleaved GPU events. The CPU/GPU summary exports completed, so treat the exported timing data as measured evidence with that analysis caveat, not as a clean trace free of warnings.
+
+Direct image review still fails the original visual gate. The overview and apron views remain dominated by empty gray pavement and flat green terrain; the airport environment is sparse. The active-service image shows a baggage train, but the two canonical fuel-truck-follow captures occur before fueling and show mostly terrain. The GSE yard view has more readable equipment silhouettes but does not compensate for the airport-wide scene deficiency. Performance passes do not change that visual result.
+
+| Goal 53 area | v192 result |
+|---|---|
+| Unchanged 12-view reference suite | PASS; 12/12 views, 56.7–75.2 FPS, zero sampled frames over 500 ms |
+| Warmed Overview performance | PASS; 60.73 seconds, 59.6–63.1 FPS, zero sampled frames over 500 ms |
+| Unreal Insights frame timing | Measured; CPU frame average 15.652 ms / maximum 24.831 ms; GPU frame average 15.486 ms / maximum 19.890 ms; trace ordering/tag warnings disclosed |
+| Airport-wide visual acceptance | FAIL; empty apron, flat field, sparse airport context remain dominant |
+| Fuel-truck-follow imagery | FAIL as a visual proof; two reference captures precede fueling and show mostly terrain |
+| Simulator regression | PASS; current Release CTest 232/232 in 88.34 seconds; deterministic and safety checks preserved |
+| Goal 53 completion | NO; visual presentation, polished employer video, and live walkthrough remain open |
+
+The full [v192 performance and visual assessment](../evidence/goal53/internship-demo-readiness-20261216/v192-performance-and-visual-assessment.json) records the gate scope, hashes, exact metrics, and review findings. The current [Release CTest record](../evidence/goal53/runtime/v192-simulator-regression.json) captures the 232/232 result. KAUO remains `DATA_BLOCKED`; spend remains $0.
+
 ## Current review — v190 service camera and v191 packaged review cut — 2026-12-16
 
 The v190 iteration changes only the `Demo Baggage Follow` presentation camera, using a side three-quarter angle and wider active-pair distance. In the actual Win64 Development package, the [v190 service frame](../evidence/goal53/after/goal53-v190-service-side-yaw15-goal53-v190-service-side-yaw15.png) keeps the aircraft and its baggage tractor/trailer train together more clearly than the earlier v178 nose-on view. The [capture index and runtime log](../evidence/goal53/runtime/goal53-v190-service-side-yaw15-index.json) bind it to source `338b693a24ddfe45a77b1c1107b2a7ec4baf7848`, the packaged executable, and the unchanged internship scenario. Six supplemental view samples measured 56.9–64.4 FPS with zero sampled frames over 500 ms; this is not the fixed 12-view suite or warmed-Overview gate.

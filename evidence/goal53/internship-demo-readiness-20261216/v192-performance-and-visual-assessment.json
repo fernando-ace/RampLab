@@ -1,0 +1,230 @@
+{
+  "status": "performance gates pass; visual and presentation gates remain incomplete",
+  "source_commit": "f483860ded702f741896b6a5130174aff5266471",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "fixed_12_view_suite": {
+    "index": "evidence/goal53/runtime/v192-service-side-full-suite-index.json",
+    "count": 12,
+    "fps_sample_count": 33,
+    "minimum_fps": 56.7,
+    "maximum_fps": 75.2,
+    "views_below_45fps": [],
+    "sampled_frames_over_500ms": 0,
+    "result": "PASS",
+    "view_results": [
+      {
+        "id": "airport-overview",
+        "fps_samples_observed": [
+          59.8
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "apron-operation",
+        "fps_samples_observed": [
+          65.6
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "active-aircraft-service",
+        "fps_samples_observed": [
+          70.1,
+          73.3,
+          73.8,
+          73.5,
+          73.5,
+          73.6,
+          73.6,
+          73.6,
+          73.5,
+          73.5,
+          73.6,
+          73.5,
+          73.4,
+          73.2,
+          73.4,
+          73.4,
+          73.5,
+          73.2
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "taxi-operation",
+        "fps_samples_observed": [
+          72.7,
+          75.1,
+          75.2
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "runway-environment",
+        "fps_samples_observed": [
+          67.7,
+          69.9
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "low-angle-aircraft",
+        "fps_samples_observed": [
+          62.4
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-focused",
+        "fps_samples_observed": [
+          61.6
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-active",
+        "fps_samples_observed": [
+          70.2
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "gse-fuel-truck-follow-side",
+        "fps_samples_observed": [
+          70.2
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "cinematic-hero",
+        "fps_samples_observed": [
+          58.7
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      },
+      {
+        "id": "debug-mode-proof",
+        "fps_samples_observed": [
+          56.7,
+          59.3
+        ],
+        "frames_over_500ms_samples": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "presentation-mode-proof",
+        "fps_samples_observed": [
+          60.3
+        ],
+        "frames_over_500ms_samples": [
+          0
+        ]
+      }
+    ]
+  },
+  "warmed_overview": {
+    "profile_index": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile-index.json",
+    "runtime_log": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile.log",
+    "trace": "evidence/goal53/runtime/v192-service-side-warmed-overview-airport-overview-profile.utrace",
+    "trace_sha256": "D0E71BF779A27226D38CF75EBA452006D261967EA870E7126EF762D57861ADE6",
+    "trace_size_bytes": 506466819,
+    "duration_seconds": 60.73,
+    "warm_interval_seconds": [
+      15,
+      59
+    ],
+    "fps_samples": [
+      59.6,
+      61.1,
+      62.4,
+      62.8,
+      62.9,
+      63.1
+    ],
+    "minimum_fps": 59.6,
+    "maximum_fps": 63.1,
+    "sampled_frames_over_500ms": 0,
+    "cpu_frame_timing": {
+      "count": 2811,
+      "min_ms": 7.633,
+      "max_ms": 24.831,
+      "average_ms": 15.652,
+      "median_ms": 15.624
+    },
+    "gpu_frame_timing": {
+      "count": 2812,
+      "min_ms": 1.978,
+      "max_ms": 19.89,
+      "average_ms": 15.486,
+      "median_ms": 15.367
+    },
+    "raw_trace_committed": false,
+    "analysis_notes": "Unreal Insights exported CPU and GPU timing tables for the 15\u201359 second warm interval. The analysis log also reports MemAlloc tag tracker errors and out-of-order/interleaved GPU events; timing statistics exported, but the raw trace is retained locally only."
+  },
+  "visual_review": {
+    "airport_wide_visual_gate": "FAIL",
+    "observations": [
+      "Airport overview and apron remain dominated by empty gray pavement and flat green terrain.",
+      "Environment dressing and terminal/hangar density remain sparse at airport scale.",
+    "The two canonical fuel-truck follow screenshots sample before fueling begins and show mostly terrain. The active-service view shows baggage equipment, but the overall service set still lacks a clear packaged aircraft/fuel-truck service composition.",
+      "GSE-focused yard is more legible, but most other views do not constitute portfolio-ready material."
+    ],
+    "contact_sheet": "evidence/goal53/internship-demo-readiness-20261216/v192-full-suite-contact.jpg"
+  },
+  "simulator_and_boundary": {
+    "simulator_logic_changed": false,
+    "safety_checks_changed": false,
+    "release_ctest": {
+      "record": "evidence/goal53/runtime/v192-simulator-regression.json",
+      "tests_total": 232,
+      "tests_passed": 232,
+      "tests_failed": 0,
+      "elapsed_seconds": 88.34
+    },
+    "kauo": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "goal53_complete": false
+}
