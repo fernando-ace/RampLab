@@ -1769,7 +1769,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                         for (int32 Gpu = 0; Gpu < 2; ++Gpu) {
                             AddStaticAsset(TEXT("DemoCC0ParkedGroundPowerUnit"), Cc0GroundPowerUnitMesh,
-                                ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0}, 70.0),
+                                ToLocal({Center.X + (Gpu == 0 ? -22.0 : 22.0), DepotMinY + 18.0},
+                                    GroundedZ(Cc0GroundPowerUnitMesh)),
                                 FVector::OneVector);
                         }
                         if (Gpl2GoldhofertPushbackMesh != nullptr) {
