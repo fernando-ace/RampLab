@@ -809,8 +809,6 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         auto* Actor = CreateMirrorActor(TEXT("Aircraft"), Aircraft.id.value(),
             bHasDedicatedModel ? SelectedAircraftMesh : SphereMesh.Get());
         Actor->SetActorScale3D(bHasDedicatedModel ? FVector::OneVector : FVector(31.0f, 3.35f, 3.35f));
-        if (bHasDedicatedModel && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/")))
-            Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         if (!bUseAmvlabVariant && bHasDedicatedModel
             && SelectedAircraftMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
@@ -1330,9 +1328,16 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const FRotator FuselageTarget = PlanRotation;
         const FVector Position = (Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate")
             ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, PresentationDeltaSeconds, 4.0f) : TargetPosition;
-        const FRotator FuselageRotation = FMath::RInterpTo(Actor->GetActorRotation(), FuselageTarget, PresentationDeltaSeconds, 4.0f);
+        // StaticMeshActor's mesh is its root. Apply the FBX axis correction
+        // to each rendered pose, and interpolate in simulator heading space.
+        const FQuat MeshAlignment = bUsesImportedAircraft
+            ? FRotator(0.0f, -90.0f, 0.0f).Quaternion() : FQuat::Identity;
+        const FRotator CurrentFuselageRotation =
+            (Actor->GetActorQuat() * MeshAlignment.Inverse()).Rotator();
+        const FRotator FuselageRotation = FMath::RInterpTo(
+            CurrentFuselageRotation, FuselageTarget, PresentationDeltaSeconds, 4.0f);
         Actor->SetActorLocation(Position);
-        Actor->SetActorRotation(FuselageRotation);
+        Actor->SetActorRotation(FuselageRotation.Quaternion() * MeshAlignment);
         if (Wings != nullptr) {
             Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
             Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, PresentationDeltaSeconds, 4.0f));
