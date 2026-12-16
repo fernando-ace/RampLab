@@ -279,10 +279,13 @@ def raised_text(name, body, loc, size, mat, side):
 
 def tire(name, x, y, z, radius, width):
     cyl(name + " | carcass", (x,y,z), radius, width, M["rubber"], "Y", 40, .014)
-    torus(name + " | sidewall bead", (x, y-width*.51, z), radius*.80, radius*.055, M["rubber"])
-    cyl(name + " | alloy dish", (x,y-width*.53,z), radius*.53, width*.08, M["rim"], "Y", 32, .008)
-    cyl(name + " | hub", (x,y-width*.59,z), radius*.19, width*.1, M["metal"], "Y", 24, .006)
-    # Separate raised shoulder blocks make the rubber read as a working tire at close range.
+    # Outboard wheel faces are visible on both sides of a vehicle. A
+    # centered steer wheel exposes both faces.
+    faces = (-1, 1) if abs(y) < 1e-6 else ((-1,) if y < 0 else (1,))
+    for face in faces:
+        torus(name + " | sidewall bead", (x,y+face*width*.51,z), radius*.80, radius*.055, M["rubber"])
+        cyl(name + " | alloy dish", (x,y+face*width*.53,z), radius*.53, width*.08, M["rim"], "Y", 32, .008)
+        cyl(name + " | hub", (x,y+face*width*.59,z), radius*.19, width*.1, M["metal"], "Y", 24, .006)
     for side in (-1, 1):
         for i in range(18):
             a = math.tau * i / 18
@@ -290,10 +293,11 @@ def tire(name, x, y, z, radius, width):
             tread = box(name + " | tread", (xx, y+side*width*.24, zz),
                         (radius*.18, width*.48, radius*.075), M["rubber"], .008)
             tread.rotation_euler[1] = -a
-    for i in range(8):
-        a = math.tau * i/8
-        cyl(name + " | lug", (x+math.sin(a)*radius*.36,y-width*.59,z+math.cos(a)*radius*.36),
-            radius*.045, width*.04, M["darkmetal"], "Y", 10, .002)
+    for face in faces:
+        for i in range(8):
+            a = math.tau * i/8
+            cyl(name + " | lug", (x+math.sin(a)*radius*.36, y+face*width*.59, z+math.cos(a)*radius*.36),
+                radius*.045, width*.04, M["darkmetal"], "Y", 10, .002)
 
 
 def merge_export(name, objects, destination, scale=(1.0, 1.0, 1.0)):
