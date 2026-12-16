@@ -46,7 +46,7 @@ if not already_connected:
         raise RuntimeError("Could not connect phase to sine")
     contrast = node(unreal.MaterialExpressionScalarParameter, -400, 1580)
     contrast.set_editor_property("parameter_name", "MowContrast")
-    contrast.set_editor_property("default_value", 0.09)
+    contrast.set_editor_property("default_value", 0.025)
     amount = node(unreal.MaterialExpressionMultiply, -190, 1400)
     editing.connect_material_expressions(wave, "", amount, "A")
     editing.connect_material_expressions(contrast, "", amount, "B")
@@ -71,6 +71,11 @@ else:
         if not editing.connect_material_expressions(phase, "", wave, ""):
             raise RuntimeError("Could not repair sine input")
 
+contrast = next(n for n in editing.get_material_expressions(material)
+                if type(n).__name__ == "MaterialExpressionScalarParameter"
+                and str(n.get_editor_property("parameter_name")) == "MowContrast")
+contrast.set_editor_property("default_value", 0.025)
+
 errors = editing.recompile_material(material)
 if errors:
     raise RuntimeError("Terrain material compilation failed: " + str(errors))
@@ -78,7 +83,7 @@ if not unreal.EditorAssetLibrary.save_asset(DEST, only_if_is_dirty=False):
     raise RuntimeError("Could not save terrain material")
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 record = {"source": SOURCE, "material": DEST, "period_m": 24.0,
-          "relative_brightness_amplitude": 0.09, "texture_samples_added": 0,
+          "relative_brightness_amplitude": 0.025, "texture_samples_added": 0,
           "license": "Original RampLab material graph with existing CC0 PBR inputs",
           "purpose": "Visual-only mowing direction across synthetic airfield turf"}
 OUTPUT.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

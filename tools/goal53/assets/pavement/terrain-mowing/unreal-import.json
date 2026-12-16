@@ -2,7 +2,7 @@
   "source": "/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV6",
   "material": "/Game/RampLab/Materials/M_DemoAirportTerrainMowing",
   "period_m": 24.0,
-  "relative_brightness_amplitude": 0.09,
+  "relative_brightness_amplitude": 0.025,
   "texture_samples_added": 0,
   "license": "Original RampLab material graph with existing CC0 PBR inputs",
   "purpose": "Visual-only mowing direction across synthetic airfield turf"
