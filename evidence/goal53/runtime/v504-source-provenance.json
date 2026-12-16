@@ -1,0 +1,11 @@
+{
+  "suite": "v504-field-full-index.json",
+  "source_commit": "a84d85fb3051d7362c6aca3e5f7422de4d7bc352",
+  "source_file_git_blob": "5bc5bea4f61c361563b6301bf42349bfac7b0258",
+  "game_binary_sha256": "e9826c47f02728f18edcbf3fb66e51aa4bb430d337ddaba1dbd3ee46c91d4e67",
+  "build": "Win64 Development, code-only overlay on v450 cooked content",
+  "index_source_commit_note": "The capture began before the source commit was created. The committed source file matches the compiled working tree. The index records the prior HEAD.",
+  "visual_review": "Continuous field detail is visible in the packaged views. Broad apron repetition and sparse airport composition remain. Visual acceptance remains open.",
+  "simulator_geometry_changed": false,
+  "spend_usd": 0
+}

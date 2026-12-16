@@ -41,7 +41,7 @@ python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-present
 
 ## Evidence and limitations
 
-The [v477 suite](../evidence/goal53/runtime/v477-interstand-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v485 Shipping launch](../evidence/goal53/runtime/v485-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
+The [v504 suite](../evidence/goal53/runtime/v504-field-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v485 Shipping launch](../evidence/goal53/runtime/v485-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
 
 The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. The Unreal viewer renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 
