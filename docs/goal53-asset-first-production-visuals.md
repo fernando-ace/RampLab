@@ -20,7 +20,28 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v187 packaged live-launch and synthetic identity — 2026-12-15
+## Current review — v188 Shipping live-demo launch — 2026-12-15
+
+I built and launched a UE 5.8.3 Win64 Shipping package from the current project and the unchanged `internship_showcase.yaml` fixture. `BuildCookRun` succeeded for the Editor Development and Game Shipping targets. The archived package executable SHA-256 is `1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5`; the exact build log is retained with the package. The actual packaged [first-frame capture](../evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/first-frame.png) is 1536×960, and the [assessment](../evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json) binds the package, scenario, image hashes, launch command, and observations.
+
+I inspected the running Shipping window directly. The synthetic-airport label, operation panel, aircraft states, and advancing scenario were visible; no Windows Security firewall dialog appeared. A process-scoped listener check found zero listening sockets for this executable and no listener on port 1985. UE 5.8 Development's Trace control source binds its listener to all interfaces, matching the earlier Development-run interruption; the Shipping result avoids that listener without changing firewall policy. The earlier dialog's exact cause is not proven, so treat this as a verified clean launch for this build, not a universal firewall guarantee. No permission or firewall setting was accepted or changed.
+
+The live view still contains the broad flat terrain, sparse airport dressing, large empty pavement, and oversized control panel. It is not a visual-gate pass. The short Shipping check did not run through the baggage-cart outage and recovery, did not verify camera-button switching, and emitted no runtime frame log or performance measurements; the existing Development capture suite remains necessary for FPS gates and detailed event evidence. The v173 Development capture remains the strongest full-story video, but its scenery still fails presentation acceptance.
+
+| Goal 53 area | v188 result |
+|---|---|
+| Editor Development and packaged Game Shipping build | PASS; exact archived BuildCookRun log retained |
+| Actual packaged live startup at 12× | PASS; first viewport frame and advancing simulator UI observed |
+| Synthetic-airport identity and control panel | PASS; read directly in the live window |
+| Windows Security prompt / process TCP listeners | PASS for this Shipping process; no dialog observed, zero listeners, port 1985 absent |
+| Disruption/recovery and camera-button live walkthrough | NOT VERIFIED by this short run |
+| Original 45 FPS / zero >500 ms gates | NOT MEASURED in this Shipping launch; Development suite remains authoritative |
+| Original airport-wide visual gate and employer video | FAIL; flat open environment and sparse apron persist |
+| Goal 53 complete | NO; continue visual and presentation work |
+
+Use the Shipping package for live presentation startup, and Development packages for the canonical captures and runtime diagnostics. Reproduction steps are in the [internship demo runbook](goal53-internship-demo-runbook.md). The archived package remains under ignored local artifacts; only the hash-bound assessment and first-frame evidence are tracked.
+
+## Previous review — v187 packaged live-launch and synthetic identity — 2026-12-15
 
 The packaged startup workflow now passes `-RampLabCameraPreset=Demo_Taxi_Follow` and `-RampLabFixedCamera`, so it opens on the arriving aircraft and does not immediately cut back to the empty establishing angle. The presenter camera buttons still call the simulation subsystem's camera-preset setter, and the world actor applies changed presets with the automatic director held. I exercised the launcher against package v187 at 12×; it reported ready after its first rendered viewport frame. The [first-frame screenshot](../evidence/goal53/internship-demo-readiness-20261215/v187-live-launch-first-frame.png) and [hash-bound assessment](../evidence/goal53/internship-demo-readiness-20261215/v187-live-launch-assessment.json) retain the executable/scenario hashes and simulator state. The frame is more engaging than the former static establishing opener, but the flat green surroundings and sparse airport dressing still fail the visual gate.
 

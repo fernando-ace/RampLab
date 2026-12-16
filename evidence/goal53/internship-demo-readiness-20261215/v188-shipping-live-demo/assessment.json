@@ -1,0 +1,37 @@
+{
+  "review_date": "2026-12-15",
+  "disposition": "PARTIAL",
+  "runtime": "Packaged Win64 Unreal Engine 5.8.3 Shipping game",
+  "build_command": "RunUAT BuildCookRun -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive",
+  "buildcookrun_log": "artifacts/goal53-demo-readiness-20261216/shipping-live-demo/buildcookrun.log",
+  "build_success": true,
+  "package_executable": "artifacts/goal53-demo-readiness-20261216/shipping-live-demo/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "launch_script": "tools/goal53/launch_goal53_live_demo.ps1",
+  "playback_speed": 12,
+  "first_frame": "evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/first-frame.png",
+  "first_frame_sha256": "32f82272425ab3b89b9c356b16fde2b5f7fc3a90a3dc991ca8a1fa6ee85e0fec",
+  "first_frame_resolution": "1536x960",
+  "live_window_observation": "Shipping process opened the live demo window; synthetic airport identity, operations panel and advancing simulator state were visible. No Windows Security firewall dialog was observed.",
+  "listener_check": {
+    "checked_process": "RampLabViewer-Win64-Shipping.exe",
+    "process_listeners": 0,
+    "port_1985_listener": false
+  },
+  "permission_or_firewall_changes": "None",
+  "simulation_story": "Live startup advanced to the active-aircraft/service phase; disruption and backup reassignment are not proven by this short live check and remain supported only by earlier Development packaged-story evidence.",
+  "limitations": [
+    "Flat green terrain, sparse scenery and broad empty apron still fail visual acceptance.",
+    "Shipping runtime emitted no per-frame runtime log in this launch; no performance gate is claimed from this check.",
+    "Existing Development 12-view performance suite remains the authoritative FPS evidence and requires rerun after later visual changes.",
+    "No operator rehearsal of camera-button switching was completed."
+  ],
+  "goal53_complete": false,
+  "live_windowed": false,
+  "fullscreen_window_observation": "Launcher default fullscreen mode opened the packaged application; synthetic operations panel and advancing state were visible; no Windows Security dialog was present.",
+  "inner_game_binary": "artifacts/goal53-demo-readiness-20261216/shipping-live-demo/Windows/RampLabViewer/Binaries/Win64/RampLabViewer-Win64-Shipping.exe",
+  "inner_game_binary_sha256": "625ccdc7594b4e5e2030720d8d564f844a0d06ab78297e6909689500603f5583",
+  "buildcookrun_log_sha256": "dc6aacdc4bd2e2ca37063099093e8259ddd85dd180a0a7240d637f3e10ecdd36"
+}
