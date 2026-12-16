@@ -312,6 +312,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UTexture2D> Concrete(
         TEXT("/Game/Goal53/Materials/Pavement/original-ramp-lab-concrete/T_RampLabConcreteAlbedo.T_RampLabConcreteAlbedo"));
     ConcreteTexture = Concrete.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> ApronWear(
+        TEXT("/Game/Goal53/Materials/Pavement/apron-wear/T_RampLabApronWear.T_RampLabApronWear"));
+    ApronWearTexture = ApronWear.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> Asphalt(
         TEXT("/Game/Goal53/Materials/Pavement/asphalt_01/asphalt_01_diff_1k.asphalt_01_diff_1k"));
     AsphaltTexture = Asphalt.Object;
@@ -536,6 +539,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
     // albedo, normal, and roughness set with independent macro variation.
     auto* Apron = CreatePavementMaterial(ConcreteTexture, FLinearColor(0.62f, 0.63f, 0.64f),
         FLinearColor(0.22f, 0.23f, 0.24f), 0.94f, 0.84f);
+    if (Apron != nullptr && ApronWearTexture != nullptr) {
+        Apron->SetTextureParameterValue(TEXT("SurfaceTexture"), ApronWearTexture);
+        Apron->SetScalarParameterValue(TEXT("SurfaceAlbedoWorldUvPerCentimeter"), 1.0f / 12800.0f);
+    }
     const FLinearColor TerrainFlatColors[] = {
         FLinearColor(0.095f, 0.135f, 0.043f), FLinearColor(0.101f, 0.139f, 0.046f),
         FLinearColor(0.107f, 0.144f, 0.049f), FLinearColor(0.114f, 0.149f, 0.053f),
@@ -928,11 +935,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     X += (static_cast<double>((Pattern >> 4) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     Y += (static_cast<double>((Pattern >> 12) & 0xffffu) / 65535.0 - 0.5) * 12.0;
                     const airside::Point2d Point{X, Y};
-                    if (IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
+                    // Keep the airfield clear of isolated trees. Planting is
+                    // confined to the landside and the distant perimeter.
+                    if ((FMath::Abs(X) < 750.0 && Y > -80.0 && Y < 440.0)
+                        || IsOnDesignSurface(Point) || IsNearSupportFootprint(Point, 20.0)) return;
                     const FVector Ground = ToLocal({X, Y},
                         DemoAirportTerrainHeightMeters(X, Y) * 100.0 + TerrainGradeOffsetCm);
                     const int32 Variant = static_cast<int32>((Pattern >> 24) % UE_ARRAY_COUNT(TreeInstances));
-                    const bool bNearField = NearFieldTreeInstances != nullptr && IsNearSupportFootprint(Point, 120.0);
+                    const bool bNearField = NearFieldTreeInstances != nullptr && IsNearSupportFootprint(Point, 45.0);
                     const float TreeScale = bNearField ? 1.75f : (bUsingPolyHavenTree ? 2.0f : 1.0f);
                     const float ScaleXY = TreeScale * (0.82f + static_cast<float>((Pattern >> 6) % 42u) / 100.0f);
                     const float ScaleZ = TreeScale * (0.84f + static_cast<float>((Pattern >> 14) % 38u) / 100.0f);

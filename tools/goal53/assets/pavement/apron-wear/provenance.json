@@ -1,0 +1,12 @@
+{
+  "generator": "tools/goal53/generate_apron_wear.py",
+  "seed": 530231,
+  "tile_meters": 128,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "seamless": true,
+  "license": "Original RampLab project-owned procedural image",
+  "sha256": "E3AD6C945582E5AE9352BC584CC053A11A8C4DE4BB7224C70E13F81DF3A3F648"
+}
