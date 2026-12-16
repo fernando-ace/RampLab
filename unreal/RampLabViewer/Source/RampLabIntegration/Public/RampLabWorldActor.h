@@ -68,6 +68,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryAmberMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryForestMaterial;
     UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiverySlateMaterial;
+    UPROPERTY() TObjectPtr<UMaterialInterface> AircraftLiveryPearlMaterial;
     UPROPERTY() TObjectPtr<UStaticMesh> FuelServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> BaggageServiceVehicleMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> PushbackServiceVehicleMesh;

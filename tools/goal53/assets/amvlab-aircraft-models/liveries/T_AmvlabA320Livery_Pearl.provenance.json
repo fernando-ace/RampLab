@@ -1,0 +1,11 @@
+{
+  "source": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Slate.png",
+  "source_sha256": "2be68277e5601b02e4f995ec5ce2c95093b66efcfac3dfb4e5ea412d7fdefcc4",
+  "upstream": "A320_nologo by amvlab, CC BY 4.0",
+  "source_url": "https://github.com/amvlab/aircraft-models",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Pearl enamel, narrow blue and gold cheatline, subtle panel joints and access panels; 2048px resampling.",
+  "generator": "tools/goal53/generate_aircraft_pearl_livery.py",
+  "output": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Pearl.png",
+  "output_sha256": "cb6be6a50c2bd26f73d789e816fd8c953a62b58cdf358784a7863048b1e22830"
+}
