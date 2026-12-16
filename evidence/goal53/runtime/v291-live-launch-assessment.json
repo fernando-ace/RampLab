@@ -1,0 +1,26 @@
+{
+  "status": "Packaged startup and accelerated replay verified; interactive click-through and presenter rehearsal unverified",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "package": "artifacts/goal53-mowing-subtle-v287/Windows/RampLabViewer.exe",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "playback_speed": 36,
+  "windowed": true,
+  "viewer_running_after_110_seconds": true,
+  "startup_frame": "evidence/goal53/after/v291-live-launch-first-frame.png",
+  "runtime_log": "evidence/goal53/runtime/v291-live-launch.runtime.log",
+  "observed_log_lines": [
+    "[2026.12.16-11.28.12:570][987]LogRampLab: turnaround TO-AX101 vehicle BaggageCart-1 unavailable",
+    "[2026.12.16-11.28.12:570][987]LogRampLab: turnaround TO-AX101 task 3 reassigned to BaggageCart-Backup",
+    "[2026.12.16-11.28.56:567][867]LogRampLab: AX101 state ReadyForPushback -> Departed",
+    "[2026.12.16-11.29.06:688][760]LogRampLab: AR401 state ReadyForPushback -> Departed",
+    "[2026.12.16-11.29.24:795][404]LogRampLab: AR502 state ReadyForPushback -> Departed",
+    "[2026.12.16-11.29.24:818][404]LogRampLab: Display: Surface runtime validation: arrivals=3 departures=3/3 runway_operations=6 queue_max=1 arrival_wait_s=52 departure_wait_s=0 occupied_s=1320 utilization=0.346 arrival_taxi_s=393 arrival_taxi_m=1560.0 departure_taxi_s=557 departure_taxi_m=2210.0 throughput_per_hour=2.827 reroutes=0 waits=0 wait_seconds=54 taxi_seconds=950 taxi_distance_m=3770.0 runway_queue_seconds=52 safe_failures=0 aircraft_collisions=0 aircraft_ground_collisions=0 minimum_aircraft_separation_m=30.000 minimum_aircraft_ground_separation_m=199.977",
+    "[2026.12.16-11.29.24:821][405]LogRampLab: Display: Internship demo camera stage=11 preset=CEO Establishing simulation_seconds=3820"
+  ],
+  "manual_controls_tested": false,
+  "interactive_limitation": "A separate windowed launch displayed a Windows Firewall permission prompt. No permission was granted and no clicks were attempted.",
+  "internal_control_check": "evidence/goal53/runtime/v290-packaged-control-check.json",
+  "spend_usd": 0,
+  "startup_frame_sha256": "27be20e5f00f6c69390a87412a660312ffaeb35da1c61932e7fe4035b3345c01",
+  "runtime_log_sha256": "562a28eee8a486b56d932353634517b2521cbece8cc3dc110d5c45f2435e67f8"
+}
