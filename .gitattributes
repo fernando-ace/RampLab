@@ -57,3 +57,5 @@ artifacts/goal53-demo-readiness-20261217/v352-slow-service.runtime.log -text
 artifacts/goal53-demo-readiness-20261217/v356-baggage-detail.runtime.log -text
 evidence/goal53/runtime/v353-game-build.log -text
 evidence/goal53/runtime/v359-baggage-detail-full-*.log -text
+
+evidence/goal53/runtime/v360-baggage-detail-live.runtime.log -text

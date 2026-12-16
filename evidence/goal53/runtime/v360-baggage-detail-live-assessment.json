@@ -1,0 +1,16 @@
+{
+  "status": "Packaged viewport first frame observed and test process closed",
+  "package": "artifacts/goal53-baggage-detail-v354/Windows/RampLabViewer.exe",
+  "binary_sha256": "779235495a2a1bf5660e0635d67daf554c51af2f8153efcdde2ecf5246e6dcd5",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "playback_speed": 5,
+  "fixed_camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "windowed": true,
+  "runtime_log": "evidence/goal53/runtime/v360-baggage-detail-live.runtime.log",
+  "runtime_log_sha256": "4f09147afcc32e4d534e538cc97cef8b331ba371afa4cc56debf68ce9972d27e",
+  "first_frame": "evidence/goal53/after/v360-baggage-detail-live-first-frame.png",
+  "first_frame_sha256": "7d65162b0418d5f35b7131bd0413723a08f71748257705a4b9dea9b89f0259f3",
+  "ui_clicks_tested": false,
+  "spend_usd": 0
+}

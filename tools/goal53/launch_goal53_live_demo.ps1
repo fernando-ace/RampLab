@@ -6,7 +6,8 @@ param(
     [string]$FixedCamera = '',
     [ValidateRange(15, 300)]
     [int]$StartupTimeoutSeconds = 180,
-    [switch]$Windowed
+    [switch]$Windowed,
+    [switch]$BaggageDetail
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +40,7 @@ try {
         if ($FixedCamera -notmatch '^[A-Za-z0-9_ ]+$') { throw 'Invalid camera preset.' }
         $arguments += "-RampLabCameraPreset=$($FixedCamera.Replace(' ', '_'))", '-RampLabFixedCamera'
     }
+    if ($BaggageDetail) { $arguments += '-RampLabBaggageDetailCamera' }
     if (-not $Windowed) { $arguments += '-fullscreen' }
 
     $process = Start-Process -FilePath $resolvedExecutable -ArgumentList $arguments `
