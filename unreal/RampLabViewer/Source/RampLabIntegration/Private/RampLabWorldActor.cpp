@@ -2183,12 +2183,15 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                             PlaybackScaledFollowSpeed);
                         const float DesiredDistance = bVehicleApproachingStand ? 3600.0f
-                            : FMath::Clamp(5400.0f + PairDistance * 0.17f, 6000.0f, 8700.0f);
+                            : FMath::Clamp(7800.0f + PairDistance * 0.12f, 8200.0f, 10200.0f);
                         CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
                         if (!bVehicleApproachingStand && !VehicleFromAircraft.IsNearlyZero()) {
                             const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                            // Bias toward a broad side view of the aircraft and
+                            // its assigned train. The previous nose-on angle
+                            // let the wing hide the baggage equipment.
                             const float DesiredYaw = FMath::RadiansToDegrees(
-                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 65.0f;
+                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 15.0f;
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                         } else {
