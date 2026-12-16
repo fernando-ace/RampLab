@@ -2,48 +2,45 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v509-field-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
-2. Launch the local Shipping viewer from the repository root with the command below. The launcher waits for a rendered first frame. The package is a local build artifact.
-3. Introduce the synthetic airport and the simulator snapshot boundary. Follow the baggage task through the cart outage, backup reassignment and three completed departures. Use the Development logs for event evidence.
-4. Close the viewer after the demonstration. Keep the film available as a fallback.
+1. Open the [75-second review film](../artifacts/goal53-demo-readiness-v528/v532-scored-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
+3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl) records the sequence.
+4. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
 
 ```powershell
-.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed -PlaybackSpeed 36
+.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default playback speed is 10×. A 36× run takes roughly 110 seconds after startup. Use `-FixedCamera 'Demo Baggage Follow'` for a fixed service view. The compact presenter panel can be expanded in the viewer. Manual control rehearsal remains unverified because a Windows Security firewall prompt appeared during the Shipping launch. No permission was granted or firewall setting changed. Resolve any prompt through the normal Windows process before presenting.
+The default uses the local v538 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [90-second Shipping capture](../artifacts/goal53-demo-readiness-v539/v539-live-shipping.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
 
 ## Build the viewer
 
-Installations require Unreal Engine 5.8 and the Visual Studio C++ toolchain. Restore the pinned, publicly available CesiumForUnreal source into the project if absent. The synthetic airport needs no ion account. The following builds a Shipping viewer at the launcher's default location.
+The build requires Unreal Engine 5.8 and the Visual Studio C++ toolchain. Restore the pinned public CesiumForUnreal source if absent. The synthetic scenario needs no ion account. Choose new output directories for each build.
 
 ```powershell
 .\tools\goal53\restore_cesium_for_unreal.ps1
-python tools\goal53\generate_internship_showcase_scenario.py --check
-$project = (Resolve-Path '.\unreal\RampLabViewer\RampLabViewer.uproject').Path
-$archive = Join-Path $PWD 'artifacts\goal53-presenter-shipping-v510'
-& 'C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive "-archivedirectory=$archive" -utf8output -unattended
-.\tools\goal53\launch_goal53_live_demo.ps1 -Executable "$archive\Windows\RampLabViewer.exe" -Windowed
+python tools\goal53\generate_internship_live_demo_scenario.py --check
+.\tools\goal53\package_goal53_presenter.ps1 -ArchiveDirectory 'artifacts/goal53-presenter-shipping-local' -CookDirectory 'artifacts/c53-local'
+.\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-For trace and performance evidence, build a separate Development package using the same command with `-clientconfig=Development` and a different archive directory. Run `capture_goal53_packaged_suite.py` with that executable, the internship scenario and a new label. Include `--warmed-overview` for the original warmed gate.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542, whose game executable matched v538. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
-The v509 film uses v505 showcase, v506 baggage and v507 taxi captures from the v503 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v508-field-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
+The [edit record](../artifacts/goal53-demo-readiness-v528/v531-review.json) records source hashes and shot intervals. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files. The video tooling must be installed locally as described in `tools/goal53/record_goal53_video_requirements.txt`.
 
 ```powershell
-python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
-$media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v505-field-showcase.mp4" --baggage-input "$media/v505-field-showcase.mp4" --taxi-input "$media/v507-field-taxi.mp4" --baggage-detail-input "$media/v506-field-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
-python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-presenter-review.mp4" --output "$media/rebuilt-presenter-scored.mp4" --duration 75
+$media = 'artifacts/goal53-demo-readiness-v528'
+python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v528-showcase.mp4" --baggage-input "$media/v528-showcase.mp4" --taxi-input "$media/v530-taxi.mp4" --baggage-detail-input "$media/v529-baggage.mp4" --output "$media/rebuilt-review.mp4"
+python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-review.mp4" --output "$media/rebuilt-scored.mp4" --duration 75
 ```
 
 ## Evidence and limitations
 
-The [v504 suite](../evidence/goal53/runtime/v504-field-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v459 C++ regression](../evidence/goal53/runtime/v459-simulator-regression.json) passed 232/232. The [v511 Shipping launch](../evidence/goal53/runtime/v511-shipping-live-assessment.json) reached a first frame. The Development recording logs verify the outage, reassignment and completed pushbacks. The visual gate and manual controls remain open.
+The [v527 suite](../evidence/goal53/runtime/v527-wheel-faces-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v541 C++ regression](../artifacts/goal53-demo-readiness-v539/v541-ctest.log) passed 232/232. The [Shipping provenance](../evidence/goal53/runtime/v538-live-shipping-provenance.json) binds the package, frame, capture and event evidence. Visual sign-off and manual controls remain open.
 
-The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. The Unreal viewer renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
+The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. Unreal renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 
 ## Historical build notes
 

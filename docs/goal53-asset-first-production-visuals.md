@@ -44,17 +44,17 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 
 | Gate | Result and evidence |
 | --- | --- |
-| Airport-wide visual quality | FAIL. The [v504 overview](../evidence/goal53/after/v504-field-full-airport-overview.png) shows continuous textured field relief and four clearance-checked static equipment bays. Broad apron areas remain sparse and the pavement pattern repeats. Three portfolio-worthy views remain unproven. |
-| Aircraft and GSE | PARTIAL. [Active service](../evidence/goal53/after/v504-field-full-active-aircraft-service.png) and [equipment yard](../evidence/goal53/after/v504-field-full-gse-focused.png) show recognizable aircraft and equipment. Simplified distant geometry and surface detail remain visible. |
-| Operations and recovery | PASS for the recorded scenario. [Showcase runtime log](../artifacts/goal53-demo-readiness-20261217/v505-field-showcase.runtime.log) records the cart outage, backup reassignment and three completed pushbacks. |
-| Cinematic film | REVIEW DRAFT. The [75-second film](../artifacts/goal53-demo-readiness-20261217/v509-field-scored-review.mp4) uses actual packaged footage and explanatory captions. The [contact sheet](../evidence/goal53/v509-field-review-contact.jpg) shows repeated service framing and sparse wide views. Subjective audio listening remains unverified. |
-| Live presenter workflow | PARTIAL. The [v518 Shipping launch](../evidence/goal53/runtime/v518-shipping-live-assessment.json) rendered a first frame. Windows Security displayed a firewall prompt during interactive review. No permission was granted and controls remain unverified. |
-| GitHub presentation | UPDATED. The [README](../README.md) includes architecture, runtime screenshots, the film and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the workflow and limitations. |
-| Performance | PASS for the [v504 full suite](../evidence/goal53/runtime/v504-field-full-index.json) on the test host. Fixed samples measured 59.6–79.9 FPS, warmed Overview 64.9–67.1 FPS, with zero sampled frames over 500 ms. |
-| Regression and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v459-simulator-regression.json). Simulator authority and safety sources remain unchanged. |
+| Airport-wide visual quality | FAIL. The [v527 overview](../evidence/goal53/after/v527-wheel-faces-full-airport-overview.png) and [v539 contact sheet](../evidence/goal53/v539-live-shipping-contact.jpg) show sparse apron space and repeating pavement. Three portfolio-worthy views remain unproven. |
+| Aircraft and GSE | PARTIAL. [Active service](../evidence/goal53/after/v527-wheel-faces-full-active-aircraft-service.png) and [equipment yard](../evidence/goal53/after/v527-wheel-faces-full-gse-focused.png) show recognizable assets with updated outboard wheel hardware. Aircraft gear and distant detail remain simplified. |
+| Operations and recovery | PASS for the recorded scenarios. The [live event trace](../artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl) records the outage and backup reassignment. Both live turnarounds completed with zero collisions and zero unresolved requests. Repeated event bytes match. The longer [showcase capture](../artifacts/goal53-demo-readiness-v528/v528-showcase.json) records the packaged run. |
+| Cinematic film | REVIEW DRAFT. The [75-second film](../artifacts/goal53-demo-readiness-v528/v532-scored-review.mp4) uses packaged footage, captions and original audio. [Contact sheet](../evidence/goal53/v532-wheel-review-contact.jpg) shows repeated framing and sparse wide views. Subjective audio listening remains unverified. |
+| Live presenter workflow | PARTIAL. [v538 provenance](../evidence/goal53/runtime/v538-live-shipping-provenance.json) records the Shipping opening and a [90-second viewport capture](../artifacts/goal53-demo-readiness-v539/v539-live-shipping.json). Windows displayed a firewall permission prompt during interactive rehearsal. Controls remain unverified. Disabling unused messaging plugins in a separate test did not remove the prompt, so that change was reverted. |
+| GitHub presentation | UPDATED. The [README](../README.md) and [runbook](goal53-internship-demo-runbook.md) link runtime evidence and distinguish synthetic capabilities. |
+| Performance | PASS for the [v527 full suite](../evidence/goal53/runtime/v527-wheel-faces-full-index.json) on the test host. Fixed samples measured 51.1–64.7 FPS, warmed Overview 54.8–56.8 FPS, with zero sampled frames over 500 ms. Shipping video capture ran at 27.6 tick FPS with readback and encoding active and is not the performance test. |
+| Regression and safety | PASS for [232/232 tests](../artifacts/goal53-demo-readiness-v539/v541-ctest.log). Simulator authority and safety checks remain unchanged. |
 | KAUO and spending | `DATA_BLOCKED`, $0. |
 
-## Current packaged evidence
+## Earlier packaged evidence
 
 The [v452 suite](../evidence/goal53/runtime/v452-presentation-full-index.json) covers the 12 original fixed views and warmed Overview at 1920×1200. The v450 Development package used a fresh cook. The [v476 probe](../evidence/goal53/runtime/v476-interstand-probe-index.json) uses the same cooked content with the updated game binary and adds four visual-only equipment bays.
 
