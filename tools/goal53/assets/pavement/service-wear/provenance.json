@@ -1,0 +1,8 @@
+{
+  "generator": "tools/goal53/generate_apron_service_wear.py",
+  "seed": 530260,
+  "size_pixels": 1024,
+  "footprint_m": 44.0,
+  "license": "Original project-owned procedural texture",
+  "sha256": "3cb9d48287e9dbe27c8307950769f182b27b70333a56c60887685ebaa27bab82"
+}

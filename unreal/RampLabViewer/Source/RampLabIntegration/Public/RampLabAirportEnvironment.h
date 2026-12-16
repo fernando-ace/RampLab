@@ -114,6 +114,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInterface> FboFacadeConcreteMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> ConcreteTexture;
     UPROPERTY() TObjectPtr<UTexture2D> ApronWearTexture;
+    UPROPERTY() TObjectPtr<UMaterialInterface> ServiceWearMaterial;
     UPROPERTY() TObjectPtr<UTexture2D> AirfieldTurfTexture;
     UPROPERTY() TObjectPtr<UTexture2D> AsphaltTexture;
     UPROPERTY() TObjectPtr<UTexture2D> GrassTexture;

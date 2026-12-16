@@ -315,6 +315,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UTexture2D> ApronWear(
         TEXT("/Game/Goal53/Materials/Pavement/apron-wear/T_RampLabApronWear.T_RampLabApronWear"));
     ApronWearTexture = ApronWear.Object;
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ServiceWear(
+        TEXT("/Game/Goal53/Materials/Pavement/service-wear/M_RampLabServiceWear.M_RampLabServiceWear"));
+    ServiceWearMaterial = ServiceWear.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> AirfieldTurf(
         TEXT("/Game/Goal53/Materials/Pavement/airfield-turf/T_RampLabAirfieldTurf.T_RampLabAirfieldTurf"));
     AirfieldTurfTexture = AirfieldTurf.Object;
@@ -1453,6 +1456,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 auto GroundedAssetZ = [](UStaticMesh* Mesh) {
                     return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
                 };
+                int32 ServiceWearVariant = 0;
                 // Simulator stand footprints define clearances and aircraft
                 // placement, not painted perimeter markings. Render the
                 // operational lead-in below without tracing the entire safety
@@ -1465,6 +1469,35 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (const auto& Point : Stand.footprint) MaxY = FMath::Max(MaxY, Point.y_m);
                     Center.x_m /= static_cast<double>(Stand.footprint.size());
                     Center.y_m /= static_cast<double>(Stand.footprint.size());
+                    // Collisionless surface dressing sits just above the apron.
+                    // It has no simulator identity and does not define routes.
+                    if (ServiceWearMaterial != nullptr) {
+                        constexpr double HalfSizeM = 22.0;
+                        const double Z = OperationalLayerOffsetCm + 9.5;
+                        TArray<FVector> Vertices = {
+                            ToLocal({Center.x_m - HalfSizeM, Center.y_m + HalfSizeM}, Z),
+                            ToLocal({Center.x_m + HalfSizeM, Center.y_m + HalfSizeM}, Z),
+                            ToLocal({Center.x_m + HalfSizeM, Center.y_m - HalfSizeM}, Z),
+                            ToLocal({Center.x_m - HalfSizeM, Center.y_m - HalfSizeM}, Z)};
+                        const TArray<int32> Triangles = {0, 2, 1, 0, 3, 2};
+                        const TArray<FVector> Normals = {FVector::UpVector, FVector::UpVector,
+                            FVector::UpVector, FVector::UpVector};
+                        const bool bMirror = (ServiceWearVariant++ % 2) != 0;
+                        const float U0 = bMirror ? 1.0f : 0.0f;
+                        const float U1 = 1.0f - U0;
+                        const TArray<FVector2D> UVs = {FVector2D(U0, 0), FVector2D(U1, 0),
+                            FVector2D(U1, 1), FVector2D(U0, 1)};
+                        auto* Wear = NewObject<UProceduralMeshComponent>(this, *FString::Printf(
+                            TEXT("DemoStandServiceWear_%s"), UTF8_TO_TCHAR(Stand.id.c_str())));
+                        Wear->SetupAttachment(SceneRoot);
+                        Wear->SetMobility(EComponentMobility::Static);
+                        Wear->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Wear->SetCastShadow(false);
+                        Wear->CreateMeshSection_LinearColor(0, Vertices, Triangles, Normals, UVs, {}, {}, false);
+                        Wear->SetMaterial(0, ServiceWearMaterial);
+                        Wear->RegisterComponent();
+                        StaticGeometry.Add(Wear);
+                    }
                     // Stand identifiers are fixed, collisionless gate signs
                     // at the outer edge of each simulator-defined footprint.
                     const FVector SignBase = ToLocal({Center.x_m, MaxY + 2.0}, 0.0);
