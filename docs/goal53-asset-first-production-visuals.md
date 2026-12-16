@@ -8,6 +8,8 @@ The original operations workshop adds a service frontage to the apron, and the t
 
 The [71.5-second v251 review film](../artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.mp4) uses genuine packaged footage. Its [source and score record](../artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.json) verifies 2,145 unchanged decoded frames. The corrected completion caption begins after the logged third objective. Audio measured -21.8 LUFS and -9.3 dBFS true peak. The [contact sheet](../evidence/goal53/internship-demo-readiness-20261217-v251-contact.jpg) shows the repeated aircraft composition and small service equipment. This remains a review draft. Subjective audio listening is unverified.
 
+The [v253 baggage detail preview](../evidence/goal53/runtime/v253-baggage-detail-review.json) was rejected for the film. It shows parked equipment at useful scale, but the foreground power unit appears suspended and obscures the train. The shot does not demonstrate simulator-driven service movement.
+
 The [v252 live launch](../evidence/goal53/runtime/v252-live-launch-assessment.json) produced a rendered first frame and remained running through the full 36× replay. The log records the cart outage, backup reassignment and three departures. Interactive controls and a presenter-led rehearsal remain unverified. The default 10× workflow and packaging instructions are in the [runbook](goal53-internship-demo-runbook.md).
 
 | Gate | Result |
