@@ -14,7 +14,7 @@ These images and the video come from the actual Unreal packaged runtime. The 90-
 
 [Watch the 90-second packaged-runtime review cut](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.mp4) · [v173 hash and capture assessment](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.json) · [v188 Shipping startup assessment](evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json)
 
-The latest side-angle camera iteration has a separate [90-second captioned packaged-runtime review draft](evidence/goal53/internship-demo-readiness-20261216/v191-captioned-review-draft.mp4) and [review assessment](evidence/goal53/internship-demo-readiness-20261216/v190-v191-assessment.json). It makes the baggage train easier to see but remains below the visual bar, averages 28.66 captured FPS against the 30 FPS video target, and does not visibly frame the outage/reassignment. It is not the final employer video.
+A newer 90-second v207 captioned cut exists in the local ignored artifact folder; it records the baggage-cart outage, backup reassignment, and three completed departures. Direct review still finds rough wide compositions, sparse airport context, awkward transitions, and no soundtrack, so it is not the final employer video and is not published from this README. The latest committed video remains the [v173 packaged-runtime review cut](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-full-scenario.mp4), also clearly labeled as an engineering draft.
 
 The latest unchanged 12-view fixed suite is v209. Its 1920×1200 packaged captures measured 59.7–86.9 FPS over 62 telemetry samples, with zero recorded samples over 500 ms; a separate 35.59-second warmed Overview measured 71.1–72.9 FPS, also with zero recorded samples over 500 ms. The [v209 index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) bind the captures to source `6f99b118` and the unchanged scenario. The package inherited the worktree-modified `DefaultEngine.ini`, whose contents were not committed. The Overview still shows a large empty apron and flat turf; recognizable close-range GSE does not meet the production-quality airport-wide bar. The visual gate therefore remains failed.
 
@@ -38,9 +38,9 @@ The synthetic `RampLab Demo Airport` scenario exercises aircraft arrival and tax
 
 | Active synthetic airport overview | Fuel service pairing |
 | --- | --- |
-| ![Packaged active overview with three simulator aircraft; the apron remains sparse](evidence/goal53/after/v201-active-overview-1490-v201-active-overview-1490.png) | ![Packaged v200 view of the complete aircraft and simulator-assigned fuel truck](evidence/goal53/after/v200-full-suite-after-fuel-camera-gse-fuel-truck-active.png) |
+| ![Latest packaged airport overview; the apron remains sparse](evidence/goal53/after/v209-stand-markings-full-suite-airport-overview.png) | ![Packaged v209 view of aircraft service and simulator-assigned ground equipment](evidence/goal53/after/v209-stand-markings-full-suite-gse-fuel-truck-active.png) |
 
-[v200 12-view capture index](evidence/goal53/runtime/v200-full-suite-after-fuel-camera-index.json) · [v201 active overview capture](evidence/goal53/runtime/v201-active-overview-1490-index.json) · [v200 contact sheet](evidence/goal53/internship-demo-readiness-20261216/v200-full-suite-contact.jpg) · [v191 video review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
+[v209 12-view capture index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json) · [v209 contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg) · [v191 video review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
 
 ## Architecture
 
