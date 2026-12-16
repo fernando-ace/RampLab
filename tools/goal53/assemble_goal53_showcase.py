@@ -17,13 +17,13 @@ CHAPTERS = (
     (0, 3, 'Synthetic airport operations'),
     (3, 12, 'Aircraft taxi | simulator routes'),
     (12, 20, 'Turnarounds | shared service resources'),
-    (20, 26, 'Baggage outage | backup reassigned'),
+    (20, 26, 'Baggage cart unavailable | backup assigned'),
     (26, 34, 'Recovery | authoritative C++23 state'),
     (34, 40.5, 'Baggage handling | service in progress'),
-    (40.5, 55.5, 'Departures | simulator-controlled taxi'),
-    (55.5, 62, 'Final departure | surface operations'),
-    (62, 66.5, 'Three flight objectives completed'),
-    (66.5, 72, 'RampLab | synthetic demonstration'),
+    (40.5, 55, 'Departures | simulator-controlled taxi'),
+    (55, 63.6, 'Final departure | surface operations'),
+    (63.6, 66, 'Three flight objectives completed'),
+    (66, 71.5, 'RampLab | synthetic demonstration'),
 )
 
 
