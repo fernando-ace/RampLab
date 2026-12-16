@@ -19,11 +19,26 @@ Prepare a compelling, reliable RampLab demonstration for a prospective Autonoma.
 
 ## Current packaged evidence
 
-The [v322 suite](../evidence/goal53/runtime/v322-slabs-full-suite-index.json) records all 12 fixed views at 1920x1200, 54.9-70.8 FPS, warmed Overview samples of 58.3-61.2 FPS and zero sampled frames over 500 ms. These figures apply to the test host and v304 package. Inspect [Overview](../evidence/goal53/after/v322-slabs-full-suite-airport-overview.png), [active service](../evidence/goal53/after/v322-slabs-full-suite-active-aircraft-service.png) and [equipment](../evidence/goal53/after/v322-slabs-full-suite-gse-focused.png). The original slab texture became visible after rebuilding the Editor and recooking. Earlier cooks used a fallback texture.
+The [v339 suite](../evidence/goal53/runtime/v339-connected-frontage-full-index.json) records all 12 fixed views and warmed Overview at 1920x1200. Fixed samples measured 63.7-84.3 FPS, warmed samples 68.0-70.6 FPS, and zero sampled frames exceeded 500 ms. These figures apply to the test host. Inspect [Overview](../evidence/goal53/after/v339-connected-frontage-full-airport-overview.png), [active service](../evidence/goal53/after/v339-connected-frontage-full-active-aircraft-service.png) and [equipment](../evidence/goal53/after/v339-connected-frontage-full-gse-focused.png). The connected passenger lounge pads and service access improve the apron frontage. The wide view still shows excessive open pavement, sparse terrain and repeated buildings. Aircraft gear and GSE retain simplified details.
 
-The film sources [v315](../artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.json) and [v316](../artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.json) are actual packaged viewport recordings. The edit preserves real frames, with an original locally synthesized score. The [edit record](../artifacts/goal53-demo-readiness-20261217/v320-viewport-review.json) describes the cuts. The visual review does not establish commercial-quality airport realism.
+The v337 package is a code-only overlay of v304 cooked content with the newly built game binary. Both Editor and Win64 Development targets built successfully. The original slab texture required a rebuilt Editor and a fresh v304 cook. Earlier cooks used a fallback texture.
 
-An opt-in pre-roll replays the authoritative event queue for capture. The v325 code-only overlay used v304 cooked content and the newly built game binary. A fresh v324 cook failed with Zen insufficient storage. The [pre-roll preview](../evidence/goal53/v326-preroll-preview-contact.jpg) confirmed the outage and reassignment, but camera settling and shadowed equipment made the shot unsuitable for the film. A subsequent capture exhausted temporary disk space. The normal live workflow does not require pre-roll or raw video buffers. The [v323 live launch](../evidence/goal53/runtime/v323-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging one outage, one reassignment and three completed pushbacks. Manual controls remain unverified.
+The film uses the earlier v304 build. Its sources [v315](../artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.json) and [v316](../artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.json) are actual packaged viewport recordings. The edit preserves real frames, with an original locally synthesized score. The [edit record](../artifacts/goal53-demo-readiness-20261217/v320-viewport-review.json) describes the cuts. The visual review does not establish commercial-quality airport realism.
+
+An opt-in pre-roll replays the authoritative event queue for capture. The v325 code-only overlay used v304 cooked content and the newly built game binary. A fresh v324 cook failed with Zen insufficient storage. The [pre-roll preview](../evidence/goal53/v326-preroll-preview-contact.jpg) confirmed the outage and reassignment, but camera settling and shadowed equipment made the shot unsuitable for the film. A subsequent capture exhausted temporary disk space. The normal live workflow does not require pre-roll or raw video buffers. The [v340 live launch](../evidence/goal53/runtime/v340-live-launch-assessment.json) produced a first frame and remained running for 110 seconds at 36x, logging one outage, one reassignment and three completed pushbacks. Manual controls remain unverified.
+
+## Packaged visual review
+
+| Original visual gate | Assessment from v339 |
+| --- | --- |
+| Aircraft | PARTIAL. The fuselage and livery read clearly in the hero view. Landing gear and close-range surface details remain simplified. |
+| GSE | PARTIAL. The equipment yard shows recognizable tractors, trailers and a loader. Active service is harder to read at overview distance. |
+| Ground | FAIL. Slab texture and markings are visible close up. Large stretches of pavement remain visually uniform. |
+| Density | FAIL. Connected lounge pads and equipment add context. The apron still has substantial empty space. |
+| Environment | FAIL. The airport has identifiable facilities and a sky, while terrain and repeated frontage remain sparse. |
+| Composition | FAIL. The service and equipment views are useful for explanation. Three portfolio-quality views have not been established. |
+
+The [v341 control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed subsystem actions. It did not exercise manual UI clicks. The latest live launch and fixed suite use the v337 overlay. The review film still uses the earlier v304 scene.
 
 ## Current disposition - VISUAL_GATE_BLOCKED
 
