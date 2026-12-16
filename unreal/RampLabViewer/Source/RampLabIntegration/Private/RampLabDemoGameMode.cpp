@@ -9,6 +9,7 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
+#include "Components/VolumetricCloudComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/World.h"
@@ -17,12 +18,16 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
 #include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInterface.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 
 ARampLabDemoGameMode::ARampLabDemoGameMode()
 {
     DefaultPawnClass = nullptr;
+    // Keep the engine cloud material in the packaged dependency graph.
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> CloudMaterial(
+        TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst"));
 }
 
 void ARampLabDemoGameMode::BeginPlay()
@@ -65,6 +70,17 @@ void ARampLabDemoGameMode::BeginPlay()
             if (auto* ScreenPercentage = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) {
                 ScreenPercentage->Set(100.0f, ECVF_SetByCode);
                 UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport render scale set: screen_percentage=100 output_resolution_preserved=true"));
+            }
+            // Synthetic presentation only. A distant cloud layer gives the
+            // low-angle demo cameras a readable sky without changing the
+            // simulator or any airport geometry.
+            if (auto* Clouds = GetWorld()->SpawnActor<AVolumetricCloud>()) {
+                if (auto* CloudComponent = Clouds->FindComponentByClass<UVolumetricCloudComponent>()) {
+                    CloudComponent->SetLayerBottomAltitude(2.0f);
+                    CloudComponent->SetLayerHeight(1.5f);
+                    CloudComponent->SetViewSampleCountScale(0.5f);
+                    CloudComponent->SetShadowViewSampleCountScale(0.5f);
+                }
             }
             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
                 auto* Fog = Haze->GetComponent();
