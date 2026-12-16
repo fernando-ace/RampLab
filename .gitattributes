@@ -37,3 +37,6 @@ evidence/goal53/runtime/v295-clouds-full-suite-*.log -text
 evidence/goal53/runtime/v299-slabs-spot-*.log -text
 evidence/goal53/runtime/v302-slabs-tuned-spot-*.log -text
 evidence/goal53/runtime/v305-slabs-cooked-spot-*.log -text
+artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.runtime.log -text
+artifacts/goal53-demo-readiness-20261217/v316-viewport-baggage.runtime.log -text
+evidence/goal53/runtime/v322-slabs-full-suite-*.log -text
