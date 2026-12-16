@@ -2,7 +2,7 @@
 
 ## Current live launcher
 
-The launcher defaults to the local v267 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
+The launcher defaults to the local v287 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
@@ -10,9 +10,9 @@ The launcher defaults to the local v267 Win64 Development package and the `inter
 
 At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
 
-**Readiness remains a review draft.** The [v269 suite](../evidence/goal53/runtime/v269-grounded-gpu-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v281 film](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) contains 73 seconds of packaged footage. The [v268 equipment review](../evidence/goal53/runtime/v268-grounded-gpu-spot-index.json) verifies the grounded power units. The airport-wide visual gate remains open. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
+**Readiness remains a review draft.** The [v289 suite](../evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v281 film](../artifacts/goal53-demo-readiness-20261217/v281-scored-review.mp4) contains 73 seconds of packaged footage. The [v268 equipment review](../evidence/goal53/runtime/v268-grounded-gpu-spot-index.json) verifies the grounded power units. The airport-wide visual gate remains open. The [v290 internal control check](../evidence/goal53/runtime/v290-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal; a separate windowed launch encountered a firewall prompt that was left untouched. KAUO remains `DATA_BLOCKED` and spend is $0.
 
-Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v274](../evidence/goal53/runtime/v274-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
+Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
 
 ## What this demonstrates
 

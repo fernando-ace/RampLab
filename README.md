@@ -10,13 +10,13 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 | Aircraft and service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v269-grounded-gpu-full-suite-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v269-grounded-gpu-full-suite-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v289-subtle-mowing-full-suite-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v289-subtle-mowing-full-suite-gse-focused.png) |
 
 The film is a review draft from actual packaged playback. It shows a simulator-driven baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
 
-[Review the film contact sheet](evidence/goal53/v281-showcase-contact.jpg) · [View the airport overview](evidence/goal53/after/v269-grounded-gpu-full-suite-airport-overview.png)
+[Review the film contact sheet](evidence/goal53/v281-showcase-contact.jpg) · [View the airport overview](evidence/goal53/after/v289-subtle-mowing-full-suite-airport-overview.png)
 
-The [v262 fixed suite](evidence/goal53/runtime/v269-grounded-gpu-full-suite-index.json) measured 55.6–76.7 FPS, with warmed Overview at 58.5–61.7 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
+The [v289 fixed suite](evidence/goal53/runtime/v289-subtle-mowing-full-suite-index.json) measured 60.5–75.2 FPS, with warmed Overview at 61.1–64.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
 
 ## Architecture
 
