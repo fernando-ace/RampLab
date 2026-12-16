@@ -301,7 +301,7 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AsphaltSurface(
         TEXT("/Game/RampLab/Materials/M_AirportAsphaltColorProjected.M_AirportAsphaltColorProjected"));
     AsphaltColorMaterial = AsphaltSurface.Object;
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainFieldsV6.M_DemoAirportTerrainFieldsV6"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> TerrainSurface(TEXT("/Game/RampLab/Materials/M_DemoAirportTerrainMowing.M_DemoAirportTerrainMowing"));
     DemoTerrainMaterial = TerrainSurface.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> HangarFacade(
         TEXT("/Game/RampLab/Materials/M_DemoAirportHangarFacade.M_DemoAirportHangarFacade"));
