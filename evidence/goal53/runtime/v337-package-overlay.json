@@ -1,0 +1,18 @@
+{
+  "method": "NTFS hard links to immutable inputs",
+  "source_package": "artifacts/goal53-slabs-cooked-v304/Windows",
+  "binary_sha256": "2137e4fd2bf2163d8f789839299519a68fd021db39c05432a068c99d90eda081",
+  "original_binary_sha256": "1103b59957484a969d7a1f0b9fa8d435515d5b29bcae8ab77dee7db9fa16f487",
+  "files": 82,
+  "warning": "Code-only overlay; do not modify linked files in place.",
+  "output_package": "artifacts/goal53-connected-frontage-v337/Windows",
+  "source_commit": "34c0a0f773ba6346d082b100740ab31964ada7d1",
+  "build_targets": [
+    "RampLabViewer Win64 Development",
+    "RampLabViewerEditor Win64 Development"
+  ],
+  "build_results": [
+    "Succeeded",
+    "Succeeded"
+  ]
+}
