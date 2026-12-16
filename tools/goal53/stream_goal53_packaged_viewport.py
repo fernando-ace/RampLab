@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -25,6 +26,7 @@ def main() -> None:
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--duration", type=int, default=75)
+    parser.add_argument("--fps", type=int, choices=(24, 30), default=30)
     parser.add_argument("--playback-speed", type=float, default=45)
     parser.add_argument("--camera")
     parser.add_argument("--start-second", type=int, default=0)
@@ -49,8 +51,12 @@ def main() -> None:
     if any(p.exists() for p in (output, log_path, encoder_log, metadata_path)):
         parser.error("Output files must be new")
     output.parent.mkdir(parents=True, exist_ok=True)
-    fps = 30
+    fps = args.fps
     total_frames = args.duration * fps
+    if total_frames % CHUNK_FRAMES:
+        parser.error("Duration and FPS must produce whole capture chunks")
+    if shutil.disk_usage(output.parent).free < 400 * 1024**2:
+        parser.error("At least 400 MiB free is required for capture")
     game_process = encoder = None
     duplicate_frames = 0
     previous_hash = None
@@ -102,6 +108,8 @@ def main() -> None:
                     chunk = directory / f"chunk_{index:04d}.bgra"
                     expected = frame_bytes * CHUNK_FRAMES
                     while time.monotonic() < deadline:
+                        if shutil.disk_usage(directory).free < 128 * 1024**2:
+                            raise RuntimeError("Capture stopped to preserve free disk space")
                         if encoder.poll() is not None:
                             raise RuntimeError("Encoder exited early; inspect its log")
                         if game_process.poll() is not None:
@@ -168,7 +176,7 @@ def main() -> None:
                 "runtime_executable_sha256": recorder.file_sha256(runtime),
                 "scenario": recorder.portable_path(scenario),
                 "scenario_sha256": recorder.file_sha256(scenario),
-                "camera": args.camera, "playback_speed": args.playback_speed,
+                "camera": args.camera, "playback_speed": args.playback_speed, "target_fps": fps,
                 "simulation_start_second": args.start_second, "capture_delay_seconds": args.capture_delay,
                 "viewport_manifest": manifest, "adjacent_identical_raw_frames": duplicate_frames,
                 "preview_only": args.preview, "video": recorder.portable_path(output),
