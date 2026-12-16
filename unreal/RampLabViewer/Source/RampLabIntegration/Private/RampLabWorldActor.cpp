@@ -2031,6 +2031,34 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         }
                     }
                 }
+                if (AppliedCameraPreset == TEXT("CEO Hero")) {
+                    // Keep the showcase on a front three-quarter view. The fixed
+                    // acceptance cameras retain their authored compositions.
+                    const airside::Vec2 Ahead{
+                        Position.x_m + std::cos(Aircraft->surface_heading_rad),
+                        Position.y_m + std::sin(Aircraft->surface_heading_rad)};
+                    const FVector Forward = (ToWorld(Ahead) - ToWorld(Position)).GetSafeNormal2D();
+                    const FVector Right(-Forward.Y, Forward.X, 0.0f);
+                    const FVector LookDirection = FRotator(0.0f, CameraYaw, 0.0f).Vector();
+                    float Side = FVector::DotProduct(-LookDirection, Right) >= 0.0f ? 1.0f : -1.0f;
+                    if (Snapshot->airport_design.has_value()) {
+                        const auto Terminal = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                            [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+                        if (Terminal != Snapshot->airport_design->support_areas.end()) {
+                            double X = 0.0, Y = 0.0;
+                            for (const auto& Point : Terminal->footprint) { X += Point.x_m; Y += Point.y_m; }
+                            const double Count = static_cast<double>(Terminal->footprint.size());
+                            const FVector Context = (ToWorld({X / Count, Y / Count}) - TargetFocus).GetSafeNormal2D();
+                            const double ContextSide = FVector::DotProduct(Context, Right);
+                            if (FMath::Abs(ContextSide) > 0.25)
+                                Side = ContextSide > 0.0 ? -1.0f : 1.0f;
+                        }
+                    }
+                    const FVector Look = -(Forward + Right * Side).GetSafeNormal2D();
+                    const float DesiredYaw = FMath::RadiansToDegrees(FMath::Atan2(Look.Y, Look.X));
+                    CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw, 40.0f * DeltaSeconds);
+                    CameraPitch = FMath::FInterpTo(CameraPitch, -12.0f, DeltaSeconds, 3.0f);
+                }
                 CameraFocus = FMath::VInterpTo(CameraFocus, TargetFocus, CameraFollowDeltaSeconds, FollowSpeed);
                 if (bDemoTaxi && FParse::Param(FCommandLine::Get(), TEXT("RampLabTaxiCameraDiagnostics"))) {
                     static double LastTaxiCameraProbeSeconds = -1.0;
