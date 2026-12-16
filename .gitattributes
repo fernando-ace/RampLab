@@ -15,3 +15,4 @@ artifacts/goal53-demo-readiness-20261217/v246-workshop-showcase-source.runtime.l
 evidence/goal53/runtime/v249-workshop-full-suite-*.log -text
 evidence/goal53/runtime/v252-live-launch.runtime.log -text
 evidence/goal53/runtime/v255-pearl-spot-*.log -text
+evidence/goal53/runtime/v256-pearl-full-suite-*.log -text
