@@ -2085,8 +2085,23 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             if (Vehicle == Snapshot->vehicles.end() && (bDemoServiceCamera || bDemoBaggageCamera)) {
                 auto TrySelectBaggageAssignment = [&](const airside::AircraftSnapshot& Aircraft) {
                     if (Vehicle != Snapshot->vehicles.end()) return;
-                    const auto* ActiveBaggage = FindAssignedService(
-                        *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
+                    // A reassigned baggage task is the clearest view of
+                    // recovery. Read the simulator's reassignment count and
+                    // assigned vehicle without changing dispatch or movement.
+                    const airside::ServiceTaskSnapshot* ActiveBaggage = nullptr;
+                    const auto Turnaround = std::ranges::find(Snapshot->turnarounds, Aircraft.id,
+                        &airside::TurnaroundSnapshot::aircraft);
+                    if (Turnaround != Snapshot->turnarounds.end()) {
+                        const auto Reassigned = std::ranges::find_if(Turnaround->tasks, [](const auto& Task) {
+                            return Task.reassignments > 0 && Task.assigned_vehicle && !Task.completed_at
+                                && (Task.type == airside::ServiceType::Baggage
+                                    || Task.type == airside::ServiceType::BaggageLoad);
+                        });
+                        if (Reassigned != Turnaround->tasks.end()) ActiveBaggage = &*Reassigned;
+                    }
+                    if (ActiveBaggage == nullptr)
+                        ActiveBaggage = FindAssignedService(
+                            *Snapshot, Aircraft.id, airside::ServiceType::Baggage);
                     if (ActiveBaggage == nullptr)
                         ActiveBaggage = FindAssignedService(
                             *Snapshot, Aircraft.id, airside::ServiceType::BaggageLoad);
@@ -2094,6 +2109,11 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     Vehicle = std::ranges::find(Snapshot->vehicles, *ActiveBaggage->assigned_vehicle,
                         [](const auto& Item) { return Item.id; });
                     if (Vehicle != Snapshot->vehicles.end()) {
+                        if (ActiveBaggage->reassignments > 0 && DemoBaggageVehicleId != Vehicle->id.value())
+                            UE_LOG(LogRampLab, Display,
+                                TEXT("GOAL53_RECOVERY_CAMERA flight=%s vehicle=%s reassignments=%llu presentation_only=true"),
+                                UTF8_TO_TCHAR(Aircraft.flight_number.c_str()), UTF8_TO_TCHAR(Vehicle->name.c_str()),
+                                static_cast<unsigned long long>(ActiveBaggage->reassignments));
                         DemoBaggageVehicleId = Vehicle->id.value();
                         DemoBaggageAircraftId = Aircraft.id.value();
                         ServiceAircraft = &Aircraft;
