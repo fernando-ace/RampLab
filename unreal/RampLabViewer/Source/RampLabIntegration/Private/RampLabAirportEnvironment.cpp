@@ -1420,10 +1420,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 }
 
                 for (const auto& Runway : Design.runways) {
-                    const double HalfLength = Runway.length_m * 0.5;
                     const double HalfWidth = Runway.width_m * 0.5;
-                    const double CenterX = (Runway.threshold_09.x_m + Runway.threshold_27.x_m) * 0.5;
-                    const double CenterY = (Runway.threshold_09.y_m + Runway.threshold_27.y_m) * 0.5;
                     const double RunwayDX = Runway.threshold_27.x_m - Runway.threshold_09.x_m;
                     const double RunwayDY = Runway.threshold_27.y_m - Runway.threshold_09.y_m;
                     const double RunwayLength = FMath::Sqrt(RunwayDX * RunwayDX + RunwayDY * RunwayDY);
@@ -1440,44 +1437,82 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             ++RunwayLightCount;
                         }
                     }
-                    AddLocalSegment(TEXT("DemoRunwayEdgeNorth"), {CenterX - HalfLength, CenterY + HalfWidth - 1.0},
-                        {CenterX + HalfLength, CenterY + HalfWidth - 1.0}, 0.8, Marking, 34.0);
-                    AddLocalSegment(TEXT("DemoRunwayEdgeSouth"), {CenterX - HalfLength, CenterY - HalfWidth + 1.0},
-                        {CenterX + HalfLength, CenterY - HalfWidth + 1.0}, 0.8, Marking, 34.0);
-                    for (double X = -HalfLength + 40.0; X < HalfLength - 24.0; X += 60.0)
-                        AddLocalSegment(TEXT("DemoRunwayCenterline"), {CenterX + X, CenterY},
-                            {CenterX + FMath::Min(X + 30.0, HalfLength - 20.0), CenterY}, 0.45, Marking, 35.0);
-                    for (const double End : {-1.0, 1.0}) {
-                        const double ThresholdX = CenterX + End * (HalfLength - 9.0);
-                        for (int32 Stripe = 0; Stripe < 8; ++Stripe) {
-                            const double Y = CenterY + (Stripe - 3.5) * (Runway.width_m - 6.0) / 8.0;
-                            AddLocalSegment(TEXT("DemoRunwayThreshold"), {ThresholdX, Y}, {ThresholdX + End * 1.5, Y},
-                                1.0, Marking, 35.0);
+                    // Paint is projected in the runway's own frame. The
+                    // markings remain visual-only and follow the authored
+                    // thresholds and width even if the runway is rotated.
+                    const double ForwardX = RunwayDX / RunwayLength;
+                    const double ForwardY = RunwayDY / RunwayLength;
+                    const double RightX = ForwardY, RightY = -ForwardX;
+                    auto RunwayPoint = [&](double Along, double Across) -> airside::Point2d {
+                        return {Runway.threshold_09.x_m + ForwardX * Along + RightX * Across,
+                            Runway.threshold_09.y_m + ForwardY * Along + RightY * Across};
+                    };
+                    for (const double Side : {-1.0, 1.0}) {
+                        AddLocalSegment(TEXT("DemoRunwayEdge"), RunwayPoint(0.0, Side * (HalfWidth - 0.9)),
+                            RunwayPoint(RunwayLength, Side * (HalfWidth - 0.9)), 0.9, Marking);
+                    }
+                    for (double Along = 90.0; Along + 30.0 < RunwayLength - 90.0; Along += 60.0)
+                        AddLocalSegment(TEXT("DemoRunwayCenterline"), RunwayPoint(Along, 0.0),
+                            RunwayPoint(Along + 30.0, 0.0), 0.9, Marking);
+                    const int32 StripeCount = Runway.width_m >= 45.0 ? 12 : 8;
+                    const double StripePitch = (Runway.width_m - 4.0) / StripeCount;
+                    for (const double End : {0.0, RunwayLength}) {
+                        const double Direction = End == 0.0 ? 1.0 : -1.0;
+                        for (int32 Stripe = 0; Stripe < StripeCount; ++Stripe) {
+                            const double Across = (Stripe - (StripeCount - 1) * 0.5) * StripePitch;
+                            AddLocalSegment(TEXT("DemoRunwayThreshold"), RunwayPoint(End + Direction * 6.0, Across),
+                                RunwayPoint(End + Direction * 36.0, Across), 1.8, Marking);
+                        }
+                        if (RunwayLength > 800.0) {
+                            const double Aim = RunwayLength >= 1200.0 ? 300.0 : 150.0;
+                            for (const double Side : {-1.0, 1.0}) {
+                                const double Across = Side * HalfWidth * 0.56;
+                                AddLocalSegment(TEXT("DemoRunwayAimingPoint"), RunwayPoint(End + Direction * Aim, Across),
+                                    RunwayPoint(End + Direction * (Aim + 30.0), Across), 4.0, Marking);
+                            }
                         }
                     }
                     FString FirstDesignation, SecondDesignation;
-                    if (Runway.designation.find('/') != std::string::npos) {
-                        const auto Split = Runway.designation.find('/');
-                        FirstDesignation = UTF8_TO_TCHAR(Runway.designation.substr(0, Split).c_str());
-                        SecondDesignation = UTF8_TO_TCHAR(Runway.designation.substr(Split + 1).c_str());
-                    }
-                    const TPair<FString, double> Designations[] = {{FirstDesignation, -1.0}, {SecondDesignation, 1.0}};
+                    const FString Designation = UTF8_TO_TCHAR(Runway.designation.c_str());
+                    Designation.Split(TEXT("/"), &FirstDesignation, &SecondDesignation);
+                    // Flat stroke outlines keep numbers on the pavement and
+                    // orient them for the corresponding approach direction.
+                    auto PaintDigit = [&](TCHAR Digit, double End, double Direction, double Center) {
+                        auto Stroke = [&](double X0, double Y0, double X1, double Y1) {
+                            AddLocalSegment(TEXT("DemoRunwayDigit"),
+                                RunwayPoint(End + Direction * (46.0 + Y0), Direction * (Center + X0)),
+                                RunwayPoint(End + Direction * (46.0 + Y1), Direction * (Center + X1)),
+                                0.75, Marking);
+                        };
+                        if (Digit == '0' || Digit == '9') {
+                            const double Bottom = Digit == '9' ? 4.4 : 1.0;
+                            Stroke(-1.6, Bottom + 0.7, -1.6, 7.3);
+                            Stroke(-1.6, 7.3, -0.9, 8.0);
+                            Stroke(-0.9, 8.0, 0.9, 8.0);
+                            Stroke(0.9, 8.0, 1.6, 7.3);
+                            Stroke(1.6, 7.3, 1.6, Bottom + 0.7);
+                            Stroke(1.6, Bottom + 0.7, 0.9, Bottom);
+                            Stroke(0.9, Bottom, -0.9, Bottom);
+                            Stroke(-0.9, Bottom, -1.6, Bottom + 0.7);
+                            if (Digit == '9') {
+                                Stroke(1.6, 5.0, 1.6, 1.7);
+                                Stroke(1.6, 1.7, 0.9, 1.0);
+                                Stroke(0.9, 1.0, -1.2, 1.0);
+                            }
+                        } else if (Digit == '2') {
+                            Stroke(-1.6, 7.2, -0.9, 8.0); Stroke(-0.9, 8.0, 0.9, 8.0);
+                            Stroke(0.9, 8.0, 1.6, 7.2); Stroke(1.6, 7.2, 1.6, 5.8);
+                            Stroke(1.6, 5.8, -1.6, 1.0); Stroke(-1.6, 1.0, 1.6, 1.0);
+                        } else if (Digit == '7') {
+                            Stroke(-1.6, 8.0, 1.6, 8.0); Stroke(1.6, 8.0, -1.0, 1.0);
+                        }
+                    };
                     for (int32 EndIndex = 0; EndIndex < 2; ++EndIndex) {
-                        const auto& Designation = Designations[EndIndex];
-                        if (Designation.Key.IsEmpty()) continue;
-                        const FVector DesignationLocation = ToLocal({CenterX + Designation.Value * (HalfLength - 56.0), CenterY}, 39.0);
-                        auto* Number = NewObject<UTextRenderComponent>(this, *FString::Printf(TEXT("DemoRunwayDesignation_%d"), EndIndex));
-                        Number->SetupAttachment(SceneRoot);
-                        Number->SetText(FText::FromString(Designation.Key));
-                        Number->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
-                        Number->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
-                        Number->SetWorldSize(1350.0f);
-                        Number->SetTextRenderColor(FColor(238, 237, 222));
-                        Number->SetWorldLocation(DesignationLocation);
-                        Number->SetWorldRotation(FRotator::ZeroRotator);
-                        Number->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                        Number->RegisterComponent();
-                        AirportMarkings.Add(Number);
+                        const FString& Digits = EndIndex == 0 ? FirstDesignation : SecondDesignation;
+                        const double End = EndIndex == 0 ? 0.0 : RunwayLength;
+                        const double Direction = EndIndex == 0 ? 1.0 : -1.0;
+                        for (int32 Index = 0; Index < Digits.Len(); ++Index)
+                            PaintDigit(Digits[Index], End, Direction, (Index - (Digits.Len() - 1) * 0.5) * 5.2);
                     }
                 }
 
