@@ -28,6 +28,8 @@ I rebuilt and cooked Win64 Development from source `791caee8368f64fef98ed241588e
 
 The new fuel-service composition is an improvement, but the wide [Airport Overview capture](../evidence/goal53/after/v200-full-suite-after-fuel-camera-airport-overview.png) still shows an extensive empty apron, broad featureless grass, sparse distant structures, and very little visible airside activity. The airport-wide visual gate remains failed. This camera change does not complete the original visual bar, employer-ready 60–90 second video, or rehearsed live walkthrough. The [v200 assessment](../evidence/goal53/internship-demo-readiness-20261216/v200-performance-and-visual-assessment.json) records the exact scope and outcome.
 
+A supplementary packaged [active Overview at simulation second 1490](../evidence/goal53/after/v201-active-overview-1490-v201-active-overview-1490.png) shows three simulator aircraft with service/taxi context and measured 55.9–61.3 FPS with zero sampled long frames. It is a useful live-turnaround establishing shot, but the apron remains too empty for the original visual bar. Its [capture index](../evidence/goal53/runtime/v201-active-overview-1490-index.json) records package, scenario, timing, and hashes; the fixed Overview camera gate is unchanged.
+
 | Goal 53 area | v200 result |
 |---|---|
 | Original fixed 12-view suite | PASS; 12/12, 62 samples, 55.0–80.6 FPS, zero sampled frames over 500 ms |

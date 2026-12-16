@@ -22,9 +22,11 @@ The latest complete fixed-view performance suite is v200. Its 12 actual packaged
 
 The synthetic `RampLab Demo Airport` scenario exercises aircraft arrival and taxi, ground-service dispatch, baggage handling, turnarounds, a baggage-cart outage, backup resource reassignment, and departures. A repeat-run CLI record preserves the deterministic event digest and recovery result. The Release simulator regression was rerun on 2026-12-16: 232/232 passed, including deterministic and safety coverage ([result](evidence/goal53/runtime/v192-simulator-regression.json)). The current scenario has measurable delays; present it as an engine and disruption-recovery demonstration, not as an optimized airline-operation result.
 
-![Packaged v200 view of the complete aircraft and simulator-assigned fuel truck at the synthetic FBO; the airport overview remains sparse](evidence/goal53/after/v200-full-suite-after-fuel-camera-gse-fuel-truck-active.png)
+| Active synthetic airport overview | Fuel service pairing |
+| --- | --- |
+| ![Packaged active overview with three simulator aircraft; the apron remains sparse](evidence/goal53/after/v201-active-overview-1490-v201-active-overview-1490.png) | ![Packaged v200 view of the complete aircraft and simulator-assigned fuel truck](evidence/goal53/after/v200-full-suite-after-fuel-camera-gse-fuel-truck-active.png) |
 
-[v200 12-view capture index](evidence/goal53/runtime/v200-full-suite-after-fuel-camera-index.json) · [v200 contact sheet](evidence/goal53/internship-demo-readiness-20261216/v200-full-suite-contact.jpg) · [v191 video review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
+[v200 12-view capture index](evidence/goal53/runtime/v200-full-suite-after-fuel-camera-index.json) · [v201 active overview capture](evidence/goal53/runtime/v201-active-overview-1490-index.json) · [v200 contact sheet](evidence/goal53/internship-demo-readiness-20261216/v200-full-suite-contact.jpg) · [v191 video review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
 
 ## Architecture
 

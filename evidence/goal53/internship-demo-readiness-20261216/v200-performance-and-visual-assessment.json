@@ -261,5 +261,47 @@
   },
   "kauo_status": "DATA_BLOCKED",
   "spend_usd": 0,
-  "goal53_complete": false
+  "goal53_complete": false,
+  "supplemental_live_overview_capture": {
+    "index": "evidence/goal53/runtime/v201-active-overview-1490-index.json",
+    "target_simulation_seconds": 1490,
+    "camera": "Airport Overview",
+    "fps_samples": [
+      55.9,
+      59.8,
+      60.5,
+      60.6,
+      61.0,
+      61.3,
+      61.2,
+      61.0,
+      60.9,
+      60.9,
+      60.9,
+      60.7,
+      60.5,
+      60.4,
+      60.3,
+      60.1
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "visual_review": "shows three simulator aircraft with service and taxi context, but airport-wide composition remains sparse"
+  }
 }
