@@ -19,6 +19,19 @@ Prepare RampLab for a compelling, reliable demonstration to the CEO of Autonoma.
 | GitHub presentation | Review the README for an accurate architecture diagram, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit synthetic capability boundaries. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record build, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
+### Visual and presentation sign-off
+
+Review the actual packaged runtime from the perspective of a simulation technology CEO. Record a pass, fail or unverified result for each item below, with links to the captures or rehearsal evidence.
+
+- Aircraft have credible silhouettes, cockpit, landing gear, materials and shadows at overview, apron and low camera distances. Use visual variation without changing simulator identities.
+- Baggage tractors, carts, tugs and service vehicles are recognizable without labels. Show their movement and service interactions against authoritative snapshots.
+- Pavement reads as continuous airport surfaces with credible markings. Infrastructure, terrain and lighting form a coherent airport, and major routes remain clear.
+- Review overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. At least three must be suitable for a public project page.
+- Review the 60–90 second packaged-runtime film for framing, continuity, smooth movement, readable recovery and accurate claims. Rehearse the live launch, camera controls and disruption recovery, including a fallback if the live run fails.
+- The README must explain architecture, technical accomplishments, runtime evidence and launch steps. Clearly label synthetic capabilities and evidence limitations.
+
+A visual failure or unverified live rehearsal prevents completion even when builds and tests pass. Keep the original fixed-view performance thresholds, safety validation and deterministic regression intact. Do not expand the architecture or wait for KAUO data or premium assets when the synthetic demo can be improved independently. No purchases, subscriptions, paid APIs, billable services, payment trials or acceptance of account terms are authorized.
+
 ### Scope and completion
 
 Unreal presents simulator snapshots and events. Operational movement, decisions and recovery remain under C++23 authority. Preserve safety validation and the separation between synthetic scenery and evidence-constrained KAUO geometry.
