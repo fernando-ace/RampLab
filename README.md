@@ -1,48 +1,22 @@
 # RampLab Airside Sim
 
-RampLab is an airport ground-operations simulation built around a deterministic C++23 engine and an Unreal Engine presentation viewer. The simulator owns aircraft and vehicle state, routes, service assignments, resource contention, and disruption recovery. Unreal presents simulator snapshots and events; it does not make operational decisions or author vehicle movement.
+RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine presentation viewer. It demonstrates aircraft taxiing, ground-service dispatch, baggage handling, turnarounds, and recovery from a baggage-cart outage in a synthetic airport.
 
-> **Goal 53 is active and RampLab is not yet ready for an employer presentation.** The strongest current demo proves the simulator story, but the packaged airport still looks sparse and unfinished at wide scale. All original visual, runtime, safety, and performance acceptance thresholds remain in force.
+> **Goal 53 remains active.** The simulator story and packaged performance are verified on the test host. The airport-wide visual gate and interactive presenter rehearsal remain open. KAUO remains `DATA_BLOCKED`.
 
-## Packaged-runtime evidence
+## Demonstration
 
-The [v241 fixed suite](evidence/goal53/runtime/v241-turf-full-suite-index.json) measured 65.4–85.7 FPS, with warmed Overview at 68.0–73.9 FPS and zero sampled frames over 500 ms. The [fresh simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The airport-wide visual gate remains open. KAUO remains `DATA_BLOCKED`.
+[Watch the 71.5-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.json) · [Live launch evidence](evidence/goal53/runtime/v252-live-launch-assessment.json)
 
-These images and the video come from the actual Unreal packaged runtime. The 81-second review cut communicates taxiing, baggage service, a cart outage, simulator-driven backup reassignment, recovery, and departures. It remains an engineering draft, not the final employer-ready film: the airport-wide visual gate remains failed.
-
-| Aircraft and terminal | Baggage disruption and recovery |
+| Aircraft and service | Baggage equipment |
 | --- | --- |
-| ![Packaged Development runtime: aircraft and synthetic terminal](evidence/goal53/after/v227-establishing-probe-ceo-establishing.png) | ![Contact sheet from the 90-second packaged-runtime simulator story](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-contact.jpg) |
+| ![Packaged active aircraft service](evidence/goal53/after/v249-workshop-full-suite-active-aircraft-service.png) | ![Packaged ground equipment view](evidence/goal53/after/v249-workshop-full-suite-gse-focused.png) |
 
-[Watch the latest 81-second scored review cut](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) · [v212 source/score assessment](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.json) · [v210 visual contact sheet](evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-contact.jpg) · [v188 Shipping startup assessment](evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json)
+The film is an engineering review draft. It shows a simulator-driven outage, backup assignment and departures. The wide airport views still lack the environmental density and aircraft fidelity required for final presentation acceptance.
 
-The [v210 81-second source cut](artifacts/goal53-demo-readiness-20261215/v210-pacings-improved-review-draft.mp4) removes a weak nine-second opening, retimes the captions, and preserves actual packaged-runtime footage of the logged baggage-cart outage, backup reassignment, and three departures. The new [v212 scored review cut](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) adds an original offline-synthesized ambient score; a decoded-frame hash check confirms all 2,426 video frames match v210 exactly. Audio decoding and level measurement pass, but the score still needs editorial listening. The [v210 visual assessment](evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-assessment.json) remains controlling: airport-wide scenery is sparse, so neither cut is an employer-ready film.
+[View the film contact sheet](evidence/goal53/internship-demo-readiness-20261217-v251-contact.jpg) · [View the airport overview](evidence/goal53/after/v249-workshop-full-suite-airport-overview.png)
 
-The earlier [v209 index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json) and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) retain the previous performance and visual comparison. The package inherited the worktree-modified `DefaultEngine.ini`, whose contents were not committed. Close-range GSE is recognizable, while the wide airport remains below the visual bar.
-
-### Earlier gate review (v209)
-
-| Gate | Result |
-|---|---|
-| 12-view packaged runtime, 1920×1200 | PASS |
-| Fixed-view FPS >=45 | PASS on this host: 59.7–86.9 FPS across 62 samples |
-| Warmed Overview FPS >=45 | PASS: 71.1–72.9 FPS over 35.59 seconds |
-| Recorded frame samples >500 ms | PASS: zero across fixed and warmed captures |
-| Airport realism and three portfolio-quality views | FAIL: apron is sparse, terrain flat, airport dressing low density |
-| 90-second packaged story with simulator disruption/recovery | Review draft exists; not employer-ready |
-| Full live walkthrough rehearsal | INCOMPLETE |
-
-The [full v209 evidence index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json), [contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg), and [assessment](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-assessment.json) preserve the current pass/fail boundary. These performance results used the recorded package, which inherited the local worktree `DefaultEngine.ini` modification; no clean tracked-config claim is made. Goal 53 remains active because visual quality, final video, and presenter rehearsal gates are not met.
-
-## What the demo exercises
-
-The synthetic `RampLab Demo Airport` scenario exercises aircraft arrival and taxi, ground-service dispatch, baggage handling, turnarounds, a baggage-cart outage, backup resource reassignment, and departures. A repeat-run CLI record preserves the deterministic event digest and recovery result. The Release simulator regression was rerun on 2026-12-16: 232/232 passed, including deterministic and safety coverage ([result](evidence/goal53/runtime/v192-simulator-regression.json)). The current scenario has measurable delays; present it as an engine and disruption-recovery demonstration, not as an optimized airline-operation result.
-
-| Active synthetic airport overview | Fuel service pairing |
-| --- | --- |
-| ![Latest packaged airport overview; the apron remains sparse](evidence/goal53/after/v209-stand-markings-full-suite-airport-overview.png) | ![Packaged v209 view of aircraft service and simulator-assigned ground equipment](evidence/goal53/after/v209-stand-markings-full-suite-gse-fuel-truck-active.png) |
-
-[v209 12-view capture index](evidence/goal53/runtime/v209-stand-markings-full-suite-index.json) · [v209 contact sheet](evidence/goal53/internship-demo-readiness-20261215/v209-full-suite-contact.jpg) · [v191 video review contact sheet](evidence/goal53/internship-demo-readiness-20261216/v191-review-contact.jpg)
+The [v249 fixed suite](evidence/goal53/runtime/v249-workshop-full-suite-index.json) measured 61.0–87.8 FPS, with warmed Overview at 62.6–65.6 FPS and zero sampled frames over 500 ms. The [fresh simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited the local project configuration recorded by hash in the suite index.
 
 ## Architecture
 
@@ -92,14 +66,13 @@ The launcher waits until the packaged viewport produces a first frame and leaves
 
 ## Readiness and scope
 
-- **Visual presentation: FAIL.** Packaged wide views still show flat green terrain, sparse airport dressing, and broad empty pavement. The current control-panel composition and airport density also need further work.
-- **Operational story: demonstrated in packaged Development footage.** The disruption and recovery are backed by simulator events; the v188 Shipping check was only a short startup test and did not exercise the full story.
-- **Performance: historical sampled PASS, rerun required.** v152 met the 45 FPS and 500 ms sample limits; later visual changes require the unchanged fixed-view and warmed-Overview suite.
-- **Live walkthrough: startup verified; full presenter rehearsal incomplete.** v211 Shipping launched and advanced the packaged scenario, but Windows Security displayed a firewall prompt even with `-NoNetworking`; it was left untouched. See the [v211 assessment](evidence/goal53/internship-demo-readiness-20261216/v211-shipping-firewall-recheck/assessment.json). Interactive camera switching remains unverified.
-- **KAUO: `DATA_BLOCKED`.** No authoritative geometry or production capability is claimed.
-- **Spend: $0.** No purchases, paid services, or account-term acceptance are part of this work.
+- **Visual presentation: FAIL.** Wide views retain broad empty pavement, flat terrain and simplified aircraft.
+- **Simulation story: PASS in packaged playback.** The simulator records a cart outage, backup reassignment and three completed departures.
+- **Performance: PASS on the test host.** The v249 fixed suite and warmed Overview satisfy the unchanged 45 FPS and 500 ms sample gates.
+- **Live workflow: PARTIAL.** The [v252 launch](evidence/goal53/runtime/v252-live-launch-assessment.json) produced a first frame and ran the full accelerated scenario. Manual camera controls and presenter rehearsal remain unverified.
+- **KAUO: `DATA_BLOCKED`.** The synthetic airport is separate from evidence-constrained KAUO.
+- **Spend: $0.** No purchases or paid services were used.
 
-Goal 53 is complete only when the original visual and runtime gates pass and the actual packaged airport, polished 60–90 second demonstration, deterministic technical story, performance evidence, and live workflow are compelling and verified. Tests or documentation alone cannot establish readiness.
 
 ## Project documentation
 

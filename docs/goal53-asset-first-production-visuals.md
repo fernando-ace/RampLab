@@ -1,6 +1,35 @@
 # RampLab Goal 53 — Internship Demonstration Readiness
 
-## Current packaged review
+## Current disposition — VISUAL_GATE_BLOCKED
+
+The updated internship objective remains active. The [v249 packaged suite](../evidence/goal53/runtime/v249-workshop-full-suite-index.json) records all 12 fixed views and warmed Overview at 1920×1200. Fixed-view samples were 61.0–87.8 FPS, warmed samples were 62.6–65.6 FPS, and no sampled frame exceeded 500 ms. The Win64 Development package was freshly cooked at `artifacts/goal53-workshop-v245/Windows/RampLabViewer.exe` from source commit `68a1ce59`. The index records executable, scenario and configuration hashes. The build inherited the local project configuration, whose contents are excluded from commits.
+
+The original operations workshop adds a service frontage to the apron, and the turf map and flattened markings improve local composition. The [active service view](../evidence/goal53/after/v249-workshop-full-suite-active-aircraft-service.png) still shows simplified aircraft geometry and broad empty pavement. The [overview](../evidence/goal53/after/v249-workshop-full-suite-airport-overview.png) remains sparse, with flat terrain and isolated buildings. Three portfolio-quality views and the airport-wide realism gate have not been established.
+
+The [71.5-second v251 review film](../artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.mp4) uses genuine packaged footage. Its [source and score record](../artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.json) verifies 2,145 unchanged decoded frames. The corrected completion caption begins after the logged third objective. Audio measured -21.8 LUFS and -9.3 dBFS true peak. The [contact sheet](../evidence/goal53/internship-demo-readiness-20261217-v251-contact.jpg) shows the repeated aircraft composition and small service equipment. This remains a review draft. Subjective audio listening is unverified.
+
+The [v252 live launch](../evidence/goal53/runtime/v252-live-launch-assessment.json) produced a rendered first frame and remained running through the full 36× replay. The log records the cart outage, backup reassignment and three departures. Interactive controls and a presenter-led rehearsal remain unverified. The default 10× workflow and packaging instructions are in the [runbook](goal53-internship-demo-runbook.md).
+
+| Gate | Result |
+| --- | --- |
+| Original aircraft, GSE, pavement, terrain and airport realism | FAIL |
+| Three portfolio-quality packaged views | FAIL |
+| Packaged fixed suite and warmed Overview | PASS on test host |
+| At least 45 FPS and zero sampled frames over 500 ms | PASS on test host |
+| Simulator regression and safety | PASS, [232/232](../evidence/goal53/runtime/v238-simulator-regression.json) |
+| Unreal Editor and Win64 Development build, cook and package | PASS |
+| Snapshot-driven operational story and disruption | PASS in packaged playback |
+| 60–90 second video | REVIEW DRAFT, visual acceptance open |
+| Live launch and replay | PASS at 36×, interactive rehearsal unverified |
+| README and documentation | UPDATED |
+| KAUO | `DATA_BLOCKED` |
+| Spend | $0 |
+
+The deterministic C++23 simulator retains operational authority. Scenery is visual only. No safety thresholds or authoritative KAUO geometry changed. Goal 53 cannot be marked complete until the original visual gate and presenter workflow pass.
+
+
+
+## Historical packaged review v241
 
 The [v241 fixed suite](../evidence/goal53/runtime/v241-turf-full-suite-index.json) measured 65.4–85.7 FPS across the 12 original views. Warmed Overview measured 68.0–73.9 FPS. All sampled frame counts over 500 ms were zero. The package uses an original landscape-scale turf map and the apron wear map. The [v241 taxi view](../evidence/goal53/after/v241-turf-full-suite-taxi-operation.png) and [overview](../evidence/goal53/after/v241-turf-full-suite-airport-overview.png) still show sparse airport context and a simplified aircraft appearance. Visual acceptance remains open.
 
