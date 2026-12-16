@@ -1,0 +1,21 @@
+{
+  "status": "scored review draft; original packaged-runtime visual gate remains independent",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v346-connected-review.mp4",
+  "source_sha256": "c3f4596248436fc180dcd793568abddfb3fd83e72db98a6d299aff79d0b52d89",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v347-connected-scored-review.mp4",
+  "output_sha256": "96d2af9d4da1219071518228e99f337ed90d1c7b583a933477828afd0718cdbc",
+  "duration_seconds": 75.0,
+  "decoded_video_frames": 1800,
+  "decoded_video_frame_hashes_identical_to_source": true,
+  "audio": {
+    "format": "AAC stereo 48 kHz 192 kbps",
+    "normalization": "EBU R128 loudness normalization to -22 LUFS integrated, -1.5 dBTP ceiling",
+    "provenance": "original locally synthesized ambient score; Python standard library only; no external samples or services",
+    "composition": "soft five-voice extended-chord pads, restrained pulse and sparse bell accents; 1.4-second fade-in and 2-second fade-out",
+    "story_alignment": "quieter chord during the baggage disruption, resolving harmonies through recovery and departures"
+  },
+  "video_processing": "video stream copied from source without frame creation, interpolation, cropping, or scene modification",
+  "visual_acceptance": "not implied; review the source packaged-runtime footage and all original Goal 53 gates",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
