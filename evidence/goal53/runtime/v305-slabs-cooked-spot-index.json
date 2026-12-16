@@ -1,0 +1,101 @@
+{
+  "source_commit": "a1f43a2492cce9934006a73a524f90adbc2f62dd",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-slabs-cooked-v304/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 65.4,
+    "reference_fps_max": 75.7,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "a1f43a2492cce9934006a73a524f90adbc2f62dd",
+      "image": "evidence/goal53/after/v305-slabs-cooked-spot-airport-overview.png",
+      "image_sha256": "1336BE025E0FEE442B5C15F3AF5E31D00F8CB5F861FA812654CC721FD53F6D4D",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v305-slabs-cooked-spot-airport-overview.log",
+      "runtime_log_sha256": "27DF29EE91E17CA918150292F390A94D0C49A87230E97A0709AD1F4AA0C226A8",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "a1f43a2492cce9934006a73a524f90adbc2f62dd",
+      "image": "evidence/goal53/after/v305-slabs-cooked-spot-apron-operation.png",
+      "image_sha256": "F1B24F848DEF873E4D377C2EBA83BB260A30865FFB723928914BCF664B98FD93",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v305-slabs-cooked-spot-apron-operation.log",
+      "runtime_log_sha256": "A12DBECB600369EFCAD7765F21E00D550D82ADD843F75F6168B6888D08432154",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "a1f43a2492cce9934006a73a524f90adbc2f62dd",
+      "image": "evidence/goal53/after/v305-slabs-cooked-spot-low-angle-aircraft.png",
+      "image_sha256": "A7D2DDE7E903489BF0BBF4217A020D0D9425215E24A578A5369835E3475381FB",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v305-slabs-cooked-spot-low-angle-aircraft.log",
+      "runtime_log_sha256": "BF1218349014E478B68D1660BD2275306AC10C4788B6033162145F92656F7AF7",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}
