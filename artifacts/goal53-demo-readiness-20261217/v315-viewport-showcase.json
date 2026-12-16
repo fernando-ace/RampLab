@@ -1,0 +1,25 @@
+{
+  "runtime": "Packaged Win64 Unreal Development",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-slabs-cooked-v304/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "1103b59957484a969d7a1f0b9fa8d435515d5b29bcae8ab77dee7db9fa16f487",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "camera": null,
+  "playback_speed": 45.0,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 2460,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 82.253865,
+    "observed_capture_fps": 29.907409,
+    "runtime_tick_fps": 56.794854
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.mp4",
+  "video_sha256": "80a023333ff89391c19b9bec40727d69c12d5c28899bea0520ae796c2afde85a",
+  "spend_usd": 0
+}

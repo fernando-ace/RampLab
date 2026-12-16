@@ -1,0 +1,105 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v315-viewport-showcase.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v320-viewport-review.mp4",
+  "source_sha256": "80a023333ff89391c19b9bec40727d69c12d5c28899bea0520ae796c2afde85a",
+  "output_sha256": "162a0f3d92e9d801fd9c1b425d2fe35c7b7b6edc66a0a468ac97a797baf8bf99",
+  "cuts_source_seconds": [
+    [
+      "main",
+      0,
+      23
+    ],
+    [
+      "baggage",
+      40,
+      48
+    ],
+    [
+      "main",
+      35,
+      60
+    ],
+    [
+      "main",
+      63,
+      82
+    ]
+  ],
+  "source_captures": {
+    "main": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v315-viewport-showcase.mp4",
+      "sha256": "80a023333ff89391c19b9bec40727d69c12d5c28899bea0520ae796c2afde85a"
+    },
+    "baggage": {
+      "path": "artifacts\\goal53-demo-readiness-20261217\\v316-viewport-baggage.mp4",
+      "sha256": "a724aa7d54932997d61d8fe166f492a0ef6c3999a1d69a3b70d484bc9d4e65df"
+    }
+  },
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "Synthetic airport operations"
+    ],
+    [
+      3,
+      11,
+      "Airport surface | simulator routes"
+    ],
+    [
+      11,
+      19,
+      "Aircraft taxi | deterministic state"
+    ],
+    [
+      19,
+      23,
+      "Turnaround | shared ground services"
+    ],
+    [
+      23,
+      27,
+      "Cart unavailable | backup assigned"
+    ],
+    [
+      27,
+      35,
+      "Baggage service | assigned resources"
+    ],
+    [
+      35,
+      43,
+      "Turnaround | service completion"
+    ],
+    [
+      43,
+      51,
+      "Aircraft surface movement"
+    ],
+    [
+      51,
+      57,
+      "Taxi-out | simulator-controlled"
+    ],
+    [
+      57,
+      64,
+      "Departure | shared runway"
+    ],
+    [
+      64,
+      71,
+      "Aircraft departures"
+    ],
+    [
+      71,
+      75,
+      "Final departure | RampLab"
+    ]
+  ],
+  "duration_seconds": 75,
+  "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}
