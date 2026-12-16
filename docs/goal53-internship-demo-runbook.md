@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v484-interstand-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
+1. Open the [75-second review film](../artifacts/goal53-demo-readiness-20261217/v509-field-scored-review.mp4). It uses packaged Unreal viewport footage at 45× and 5× simulation playback. Captions explain the C++23 event sequence.
 2. Launch the local Shipping viewer from the repository root with the command below. The launcher waits for a rendered first frame. The package is a local build artifact.
 3. Introduce the synthetic airport and the simulator snapshot boundary. Follow the baggage task through the cart outage, backup reassignment and three completed departures. Use the Development logs for event evidence.
 4. Close the viewer after the demonstration. Keep the film available as a fallback.
@@ -30,12 +30,12 @@ For trace and performance evidence, build a separate Development package using t
 
 ## Rebuild the review film
 
-The v484 film uses v480 showcase, v481 baggage and v482 taxi captures from the v475 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v483-interstand-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
+The v509 film uses v505 showcase, v506 baggage and v507 taxi captures from the v503 Development package. The [edit metadata](../artifacts/goal53-demo-readiness-20261217/v508-field-review.json) records shot intervals and source hashes. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files.
 
 ```powershell
 python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
 $media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v480-interstand-showcase.mp4" --baggage-input "$media/v480-interstand-showcase.mp4" --taxi-input "$media/v482-interstand-taxi.mp4" --baggage-detail-input "$media/v481-interstand-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
+python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v505-field-showcase.mp4" --baggage-input "$media/v505-field-showcase.mp4" --taxi-input "$media/v507-field-taxi.mp4" --baggage-detail-input "$media/v506-field-baggage.mp4" --output "$media/rebuilt-presenter-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-presenter-review.mp4" --output "$media/rebuilt-presenter-scored.mp4" --duration 75
 ```
 
