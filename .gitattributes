@@ -16,3 +16,4 @@ evidence/goal53/runtime/v249-workshop-full-suite-*.log -text
 evidence/goal53/runtime/v252-live-launch.runtime.log -text
 evidence/goal53/runtime/v255-pearl-spot-*.log -text
 evidence/goal53/runtime/v256-pearl-full-suite-*.log -text
+evidence/goal53/runtime/v258-tail-spot-*.log -text
