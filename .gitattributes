@@ -11,3 +11,4 @@ evidence/goal53/runtime/goal53-v89-clean-repeat-20261208-simulator-events.jsonl 
 evidence/goal53/runtime/v237-presentation-suite-*.log -text
 evidence/goal53/runtime/v238-simulator-regression.log -text
 evidence/goal53/runtime/v241-turf-full-suite-*.log -text
+artifacts/goal53-demo-readiness-20261217/v246-workshop-showcase-source.runtime.log -text

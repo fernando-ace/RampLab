@@ -113,8 +113,8 @@ def score_sample(seconds: float, duration: float) -> tuple[float, float]:
     return left, right
 
 
-def synthesize_wav(path: Path, duration: int) -> None:
-    total_frames = SAMPLE_RATE * duration
+def synthesize_wav(path: Path, duration: float) -> None:
+    total_frames = round(SAMPLE_RATE * duration)
     block_frames = SAMPLE_RATE
     with wave.open(str(path), "wb") as output:
         output.setnchannels(2)
@@ -140,7 +140,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="reviewed actual packaged-runtime MP4")
     parser.add_argument("--output", type=Path, required=True, help="new scored review cut; never overwritten")
-    parser.add_argument("--duration", type=int, default=81, help="cut duration in seconds, from 60 to 90")
+    parser.add_argument("--duration", type=float, default=81, help="cut duration in seconds, from 60 to 90")
     args = parser.parse_args()
     source, output = args.input.resolve(), args.output.resolve()
     metadata_path = output.with_suffix(".json")

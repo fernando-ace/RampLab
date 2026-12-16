@@ -68,7 +68,10 @@ def main():
                 '-fps_mode', 'vfr', '-c:v', 'libx264', '-threads', '8', '-preset', 'fast', '-crf', '20',
                 '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(output)]
     subprocess.run(command, check=True)
-    metadata = {'status': 'Review draft from packaged runtime', 'source_sha256': sha256(source),
+    metadata = {'status': 'Review draft from packaged runtime',
+                'source_video': source.relative_to(ROOT).as_posix() if source.is_relative_to(ROOT) else str(source),
+                'output_video': output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
+                'source_sha256': sha256(source),
                 'output_sha256': sha256(output), 'cuts_source_seconds': CUTS,
                 'chapters_output_seconds': CHAPTERS, 'duration_seconds': sum(b-a for a,b in CUTS),
                 'processing': 'Source cuts and text overlays; no generated scene frames',
