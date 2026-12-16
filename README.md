@@ -6,17 +6,17 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[Watch the 71.5-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.json) · [Live launch evidence](evidence/goal53/runtime/v252-live-launch-assessment.json)
+[Watch the 70-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v265-pearl-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v265-pearl-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
 
-| Aircraft and service | Baggage equipment |
+| Aircraft and service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v249-workshop-full-suite-active-aircraft-service.png) | ![Packaged ground equipment view](evidence/goal53/after/v249-workshop-full-suite-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v262-service-wear-full-suite-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v268-grounded-gpu-spot-gse-focused.png) |
 
-The film is an engineering review draft. It shows a simulator-driven outage, backup assignment and departures. The wide airport views still lack the environmental density and aircraft fidelity required for final presentation acceptance.
+The film is a review draft from actual packaged playback. It shows a simulator-driven baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
 
-[View the film contact sheet](evidence/goal53/internship-demo-readiness-20261217-v251-contact.jpg) · [View the airport overview](evidence/goal53/after/v249-workshop-full-suite-airport-overview.png)
+[Review the film contact sheet](evidence/goal53/v265-pearl-scored-contact.jpg) · [View the airport overview](evidence/goal53/after/v262-service-wear-full-suite-airport-overview.png)
 
-The [v249 fixed suite](evidence/goal53/runtime/v249-workshop-full-suite-index.json) measured 61.0–87.8 FPS, with warmed Overview at 62.6–65.6 FPS and zero sampled frames over 500 ms. The [fresh simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited the local project configuration recorded by hash in the suite index.
+The [v262 fixed suite](evidence/goal53/runtime/v262-service-wear-full-suite-index.json) measured 69.0–82.3 FPS, with warmed Overview at 69.0–73.1 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v238-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
 
 ## Architecture
 

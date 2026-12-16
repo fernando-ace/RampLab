@@ -2,17 +2,17 @@
 
 ## Current live launcher
 
-The launcher defaults to the local v245 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building a package elsewhere.
+The launcher defaults to the local v267 Win64 Development package and the `internship_showcase` fixture. It uses the automatic snapshot-aware camera director, keeps the control panel available, and disables Unreal UDP messaging transport for the offline demo. The package is a local build artifact. Supply `-Executable` after building elsewhere.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` for a stationary camera selection when explaining a particular operation. The launcher waits for a rendered screenshot and prints the runtime log path. The Windows firewall prompt has previously appeared even with networking disabled. Leave any such prompt unanswered and use the recorded video if it interrupts the presentation. Live interaction and firewall behavior still require a successful rehearsal on the presentation machine.
+At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
 
-**Readiness: review draft only.** The [v249 suite](../evidence/goal53/runtime/v249-workshop-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v251 film](../artifacts/goal53-demo-readiness-20261217/v251-workshop-scored-review.mp4) is 71.5 seconds of packaged footage. The airport-wide visual gate remains open. The [v252 launch assessment](../evidence/goal53/runtime/v252-live-launch-assessment.json) verifies startup and full accelerated replay at 36×. Manual controls and presenter rehearsal remain unverified. KAUO remains `DATA_BLOCKED` and spend is $0.
+**Readiness remains a review draft.** The [v262 suite](../evidence/goal53/runtime/v262-service-wear-full-suite-index.json) passed the fixed and warmed performance gates on the test host. The [v265 film](../artifacts/goal53-demo-readiness-20261217/v265-pearl-scored-review.mp4) contains 70 seconds of packaged footage. The [v268 equipment review](../evidence/goal53/runtime/v268-grounded-gpu-spot-index.json) verifies the grounded power units. The airport-wide visual gate remains open. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
 
-For a live walkthrough, launch the local package using the command above and allow roughly six minutes at 10×. Explain the simulator's cart outage and backup assignment as the camera follows the service. The viewer is presentation only. Keep the review film available if Windows Security interrupts the launch. Leave firewall prompts unanswered. For another machine, build the package using the instructions below and pass its executable with `-Executable`.
+Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v252](../evidence/goal53/runtime/v252-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
 
 ## What this demonstrates
 
