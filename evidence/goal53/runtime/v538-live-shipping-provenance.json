@@ -1,0 +1,31 @@
+{
+  "source_commit": "757e30e49f8282d6d9fd7c1ec8a8bcfb21b6d593",
+  "configuration": "Win64 Shipping",
+  "package_files": {
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer.exe": "1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Binaries/Win64/RampLabViewer-Win64-Shipping.exe": "6be671d4a49ddc3f7e3782574f86f105430afe391483a42b6a6d2e2714add986",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Content/Paks/global.ucas": "a5e558f01c7ce41e2886c88eea3436305368282ac5fb0eecdb6a9edb9c3eeb62",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Content/Paks/global.utoc": "db6ba1cf052ffe116c1047f42fe1091a02a87b97505afa15bcc13afc93ee6643",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak": "7e1321a5e4bb6772b356164abf36c68d3a69477a6d45c1b380c341304ed02939",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas": "2c8620221d8a2138ddf2387ccfe42d044fe96159f37912dbf188ede87691f6aa",
+    "artifacts/goal53-presenter-shipping-v538/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc": "788db93136cb337f0c2d3f593d0acc8d219edf3ceb3833e6ba43fe2f15ed7797"
+  },
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "opening_frame": "evidence/goal53/after/v538-live-shipping-opening.png",
+  "opening_frame_sha256": "9970a823cde7d7f6c879813db9263c59f12a5674c80a5b8ec2f8f114e1eaeca2",
+  "capture": "artifacts/goal53-demo-readiness-v539/v539-live-shipping.json",
+  "capture_sha256": "3a040b7fb0914c00ff7bc8ebfdf4cfc2396b38c2f461d443407cb05ffaeb70b2",
+  "events": "artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl",
+  "events_sha256": "e6fc73b662b28000a02184d23ba1723ad764a5018e27d76becbb444ae48be484",
+  "repeat_event_bytes_identical": true,
+  "regression_log": "artifacts/goal53-demo-readiness-v539/v541-ctest.log",
+  "regression_log_sha256": "1f6a5513d32c07661a6dc95c39cb967cbfb9abf2445b38a7088b719a6cf68405",
+  "regression_tests_passed": 232,
+  "capture_runtime_tick_fps": 27.58234,
+  "capture_overhead_note": "Viewport readback and encoding were active; use the separate v527 fixed/warmed suite for acceptance performance.",
+  "build_note": "Cooked with SkipZenStore to a short output path, staged Shipping, then rebuilt the live camera change against the same cooked content.",
+  "live_review": "First frame and contact sheet inspected. Opening frames aircraft; vehicle-follow shots and wide pavement remain repetitive. Interactive controls and Windows security prompts require rehearsal.",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}

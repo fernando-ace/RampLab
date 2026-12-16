@@ -122,3 +122,6 @@ evidence/goal53/runtime/v527-wheel-faces-full-*.log -text
 
 artifacts/goal53-demo-readiness-v528/*.runtime.log -text
 artifacts/goal53-demo-readiness-v528/*.ffmpeg.log -text
+
+artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl -text
+artifacts/goal53-demo-readiness-v539/v540-live-metrics.json -text
