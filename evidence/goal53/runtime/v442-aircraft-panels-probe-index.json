@@ -1,0 +1,127 @@
+{
+  "source_commit": "0e4a0f6cb2cc350099009c14437d3ff5bc265942",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-aircraft-panels-v441/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 54.2,
+    "reference_fps_max": 55.2,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "0e4a0f6cb2cc350099009c14437d3ff5bc265942",
+      "image": "evidence/goal53/after/v442-aircraft-panels-probe-active-aircraft-service.png",
+      "image_sha256": "96F2DC77D43081A736573581D8B641A258066F6CFC4C387B95200D8FA8187BA1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v442-aircraft-panels-probe-active-aircraft-service.log",
+      "runtime_log_sha256": "B65C863FB0B8AE0158C9F35CCEB1BED8E181A837DB912F1FE3E323BEBB160845",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.4,
+        60.1,
+        61.0,
+        61.3,
+        62.0,
+        62.5,
+        62.9,
+        63.3,
+        63.5,
+        63.7,
+        63.9,
+        64.0,
+        64.0,
+        63.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id_override": "3"
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "0e4a0f6cb2cc350099009c14437d3ff5bc265942",
+      "image": "evidence/goal53/after/v442-aircraft-panels-probe-low-angle-aircraft.png",
+      "image_sha256": "7B3A98FB7AA71120793594DF6608D4C9D53F65185102BCD2C0F81899D1BEEAB1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v442-aircraft-panels-probe-low-angle-aircraft.log",
+      "runtime_log_sha256": "F47E3A9DD8A4BC647B4965444D45C54846D0D2F821CA6E0C3B5FDE99932BDB05",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        55.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "0e4a0f6cb2cc350099009c14437d3ff5bc265942",
+      "image": "evidence/goal53/after/v442-aircraft-panels-probe-cinematic-hero.png",
+      "image_sha256": "D5B39C71E1FB92BBFD0A8C2511AE97AB2D3C1D725EF9796F1BE5F17B3DE7F434",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v442-aircraft-panels-probe-cinematic-hero.log",
+      "runtime_log_sha256": "B7EF66661191F2E1A014F97B5CFC153E6363E417CD30763C11948D1E0B7ABDD7",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        54.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}
