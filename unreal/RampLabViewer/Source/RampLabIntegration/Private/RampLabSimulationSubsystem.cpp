@@ -18,6 +18,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SExpandableArea.h"
 
 #include <algorithm>
 #include <array>
@@ -620,20 +621,28 @@ void URampLabSimulationSubsystem::SetPlaybackSpeed(double NewSpeed)
 void URampLabSimulationSubsystem::AttachControlPanel()
 {
     if (!ControlPanel.IsValid() && GEngine != nullptr && GEngine->GameViewport != nullptr) {
+        const bool bCompactControls = FParse::Param(FCommandLine::Get(), TEXT("RampLabCompactControls"));
+        TSharedRef<SWidget> PanelBody = SNew(SBox)
+            .WidthOverride(455.0f)
+            .HeightOverride(850.0f)
+            [ SNew(SRampLabControlPanel).Subsystem(this) ];
+        TSharedRef<SWidget> PanelContent = PanelBody;
+        if (bCompactControls) {
+            PanelContent = SNew(SBox).WidthOverride(455.0f)
+                [
+                    SNew(SExpandableArea)
+                    .AreaTitle(FText::FromString(TEXT("RampLab  /  Presenter controls")))
+                    .InitiallyCollapsed(true)
+                    .BodyContent()[ PanelBody ]
+                ];
+        }
         ControlPanel =
             SNew(SOverlay)
             + SOverlay::Slot()
             .HAlign(HAlign_Left)
             .VAlign(VAlign_Top)
             .Padding(12.0f)
-            [
-                SNew(SBox)
-                .WidthOverride(455.0f)
-                .HeightOverride(850.0f)
-                [
-                    SNew(SRampLabControlPanel).Subsystem(this)
-                ]
-            ];
+            [ PanelContent ];
         GEngine->GameViewport->AddViewportWidgetContent(ControlPanel.ToSharedRef(), 100);
     }
     InitializeViewer();

@@ -28,10 +28,10 @@ try {
     $arguments = @(
         '-NoSplash',
         '-ForceRes', '-ResX=1920', '-ResY=1200',
-        '-RampLabDemoAirport', '-RampLabDemo',
+        '-RampLabDemoAirport', '-RampLabDemo', '-RampLabCompactControls',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
-        '-DisablePlugins=UdpMessaging',
+        '-DisablePlugins=UdpMessaging,TcpMessaging',
         '-UDPMESSAGING_TRANSPORT_ENABLE=0',
         "-RampLabScreenshot=`"$firstFramePath`"",
         '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
@@ -42,7 +42,8 @@ try {
         $arguments += "-RampLabCameraPreset=$($FixedCamera.Replace(' ', '_'))", '-RampLabFixedCamera'
     }
     if ($BaggageDetail) { $arguments += '-RampLabBaggageDetailCamera' }
-    if (-not $Windowed) { $arguments += '-fullscreen' }
+    if ($Windowed) { $arguments += '-windowed' }
+    else { $arguments += '-fullscreen' }
 
     $process = Start-Process -FilePath $resolvedExecutable -ArgumentList $arguments `
         -WorkingDirectory $runtimeDirectory -PassThru -WindowStyle Normal
