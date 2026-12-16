@@ -1,0 +1,83 @@
+{
+  "source_commit": "5bce533143781ba55023f26fc574e8029a6e5ec8",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-grounded-gpu-v267/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 2,
+    "reference_fps_min": 68.5,
+    "reference_fps_max": 71.7,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "5bce533143781ba55023f26fc574e8029a6e5ec8",
+      "image": "evidence/goal53/after/v268-grounded-gpu-spot-gse-focused.png",
+      "image_sha256": "C2B610E53FC029A19C79CC1553819E1A98C02C67BF59C475BB108887482132AF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v268-grounded-gpu-spot-gse-focused.log",
+      "runtime_log_sha256": "ED07948CA0DC1AF21C5428668A853E353478036B8970D8AF9D74D6D2B8C2A378",
+      "audio_disabled_for_capture": false,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.7,
+        76.4,
+        77.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 20.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "5bce533143781ba55023f26fc574e8029a6e5ec8",
+      "image": "evidence/goal53/after/v268-grounded-gpu-spot-cinematic-hero.png",
+      "image_sha256": "99CB11363C27303F7C90997C445B461D33B5850C19DFBBA4D74D1E6AB6614AB7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v268-grounded-gpu-spot-cinematic-hero.log",
+      "runtime_log_sha256": "4B8F521C8F928306EF07E9D0BE786BF8264E29DF03FD0DB7C3B2358969D84989",
+      "audio_disabled_for_capture": false,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.5,
+        72.7,
+        72.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 20.0,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}
