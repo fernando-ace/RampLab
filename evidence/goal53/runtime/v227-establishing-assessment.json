@@ -1,0 +1,25 @@
+{
+  "version": "v227",
+  "source_base_commit": "6429658fbe93623d62506b753c6ea9d6475b3ecd",
+  "working_tree_build": true,
+  "runtime": "Win64 Development code-only probe using v224 cooked content",
+  "executable_sha256": "EA312CF5AABF3303AC695D80E30B881DE703CB204D8FB5B51E7D0EADCA85395E",
+  "base_executable_sha256": "7EF3DBCA1F254271451D4628A14FE89481E0E3C7ECB60A73143FCC239E3F9593",
+  "source_sha256": "580A9CA105D9747182CFB63CB4FB6C91287274D9FF56FA84AEFEC5A149EA950E",
+  "image": "evidence/goal53/after/v227-establishing-probe-ceo-establishing.png",
+  "image_sha256": "D17560838554870DFAF898C4981199865EB36A8972D511DDCB4E46752817C5C8",
+  "log": "evidence/goal53/runtime/v227-establishing-probe-ceo-establishing.log",
+  "log_sha256": "BEC727736784141C7B77478900401721D4A53444D2852004F6A6427864178B3D",
+  "camera": "CEO Establishing",
+  "resolution": "1920x1200",
+  "fps_samples": [
+    68.8,
+    76.3
+  ],
+  "frames_over_500ms_samples": [
+    0,
+    0
+  ],
+  "assessment": "Aircraft and terminal are more legible together. Flat apron, sparse terrain and side-on wings remain visible. Visual gate fails.",
+  "scope": "Short packaged probe only. Fixed suite, warmed Overview, final video and live rehearsal remain unverified for this build."
+}

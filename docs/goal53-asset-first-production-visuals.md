@@ -33,6 +33,14 @@ Goal 53 is complete only when every original gate and every additional demonstra
 
 Use the checklist alongside the original gates below. Prioritize changes by their visible impact on the demonstration. Record failed or unverified rows explicitly; a passing build or test run cannot turn an unreviewed visual or live demonstration into a pass.
 
+## Packaged review v227
+
+The establishing camera now frames the aircraft and terminal together at a larger scale. The [packaged frame](../evidence/goal53/after/v227-establishing-probe-ceo-establishing.png) and [assessment](../evidence/goal53/runtime/v227-establishing-assessment.json) show the result. The shot improves the readability of the aircraft and terminal, while the flat pavement, sparse terrain and side view of the wings remain visible. The airport visual gate still fails.
+
+Both Editor and Win64 Development targets built successfully. This code-only probe used the v224 cooked content with the newly built executable. The short capture sampled 68.8–76.3 FPS with zero samples over 500 ms. It does not establish the full fixed suite, warmed Overview, final video or live rehearsal for this build. The [staging script](../tools/goal53/stage_goal53_code_only_probe.py) links unchanged cooked containers and binaries to reduce disk use. A final acceptance build requires a fresh cook.
+
+The v226 terrain experiment produced a darker field without resolving its flat appearance. Its change was rejected. The simulator and safety sources remain unchanged, and KAUO remains `DATA_BLOCKED`.
+
 ## Current review — v224 terminal concourse — 2026-12-16
 
 The synthetic terminal now uses an original 210 × 46 m concourse, with a raised central atrium, two wings, glazing, structural mullions, roof seams, service doors, a canopy and rooftop plant. The mesh fits the existing terminal support pad at its authored scale and has three LODs. Its static placement adds no simulator entities, routes, collision or operational authority. The [generator](../tools/goal53/generate_original_terminal_concourse.py), [importer](../tools/goal53/import_original_terminal_concourse.py) and [provenance](../tools/goal53/assets/original-terminal-concourse/provenance.json) document the project-owned source.

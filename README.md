@@ -8,9 +8,9 @@ RampLab is an airport ground-operations simulation built around a deterministic 
 
 These images and the video come from the actual Unreal packaged runtime. The 81-second review cut communicates taxiing, baggage service, a cart outage, simulator-driven backup reassignment, recovery, and departures. It remains an engineering draft, not the final employer-ready film: the airport-wide visual gate remains failed.
 
-| Airport and taxi | Baggage disruption and recovery |
+| Aircraft and terminal | Baggage disruption and recovery |
 | --- | --- |
-| ![Packaged Shipping runtime: synthetic airport and aircraft taxi view](evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/first-frame.png) | ![Contact sheet from the 90-second packaged-runtime simulator story](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-contact.jpg) |
+| ![Packaged Development runtime: aircraft and synthetic terminal](evidence/goal53/after/v227-establishing-probe-ceo-establishing.png) | ![Contact sheet from the 90-second packaged-runtime simulator story](evidence/goal53/internship-demo-readiness-20261211/v173-captioned-contact.jpg) |
 
 [Watch the latest 81-second scored review cut](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.mp4) · [v212 source/score assessment](artifacts/goal53-demo-readiness-20261215/v212-original-score-review-draft.json) · [v210 visual contact sheet](evidence/goal53/internship-demo-readiness-20261215/v210-paced-review-contact.jpg) · [v188 Shipping startup assessment](evidence/goal53/internship-demo-readiness-20261215/v188-shipping-live-demo/assessment.json)
 
