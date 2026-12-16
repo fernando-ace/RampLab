@@ -27,6 +27,8 @@ try {
         '-RampLabDemoAirport', '-RampLabDemo',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
+        '-RampLabCameraPreset=Demo_Taxi_Follow',
+        '-RampLabFixedCamera',
         "-RampLabScreenshot=`"$firstFramePath`"",
         '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
         "-abslog=`"$logPath`""

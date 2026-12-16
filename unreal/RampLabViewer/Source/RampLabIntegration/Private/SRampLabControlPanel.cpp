@@ -41,7 +41,11 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     SNew(STextBlock)
                     .Text_Lambda([this]() {
                         const auto* Subsystem = SimulationSubsystem.Get();
-                        return FText::FromString(Subsystem != nullptr && Subsystem->GetScenarioName().Equals(TEXT("ramplab_demo_airport"), ESearchCase::IgnoreCase)
+                        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+                        const bool bSyntheticDemoAirport = Snapshot != nullptr
+                            && Snapshot->airport_design.has_value()
+                            && Snapshot->airport_design->name == "RampLab Demo Airport";
+                        return FText::FromString(bSyntheticDemoAirport
                             ? TEXT("RAMPLAB DEMO AIRPORT  /  SYNTHETIC OPERATIONS")
                             : TEXT("AUBURN UNIVERSITY REGIONAL AIRPORT  /  KAUO"));
                     })

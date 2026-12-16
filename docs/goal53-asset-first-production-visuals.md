@@ -19,7 +19,22 @@ Additional demonstration acceptance criteria:
 
 Goal 53 is complete only when every original gate and every additional demonstration criterion above is satisfied by reviewed evidence, including compelling packaged visuals, the polished video, and a reliable live-demo workflow. Otherwise keep the goal active and continue meaningful work; document verified progress and the smallest remaining blocker. Missing production assets and KAUO data limitations alone do not block completion of the synthetic demonstration. If an unavoidable permission, payment, or licensing issue genuinely prevents further work, identify the exact missing capability, why lawful zero-spend alternatives are insufficient, the minimum required action, and whether work can resume immediately afterward. No financial commitment is authorized.
 
-## Current review — v181 packaged establishing-camera check — 2026-12-15
+## Current review — v187 packaged live-launch and synthetic identity — 2026-12-15
+
+The packaged startup workflow now passes `-RampLabCameraPreset=Demo_Taxi_Follow` and `-RampLabFixedCamera`, so it opens on the arriving aircraft and does not immediately cut back to the empty establishing angle. The presenter camera buttons still call the simulation subsystem's camera-preset setter, and the world actor applies changed presets with the automatic director held. I exercised the launcher against package v187 at 12×; it reported ready after its first rendered viewport frame. The [first-frame screenshot](../evidence/goal53/internship-demo-readiness-20261215/v187-live-launch-first-frame.png) and [hash-bound assessment](../evidence/goal53/internship-demo-readiness-20261215/v187-live-launch-assessment.json) retain the executable/scenario hashes and simulator state. The frame is more engaging than the former static establishing opener, but the flat green surroundings and sparse airport dressing still fail the visual gate.
+
+I corrected the control-panel heading to read the loaded airport design. In the packaged runtime it displayed `RAMPLAB DEMO AIRPORT / SYNTHETIC OPERATIONS` for the synthetic internship fixture, instead of misidentifying the scene as KAUO. Both `RampLabViewerEditor` and packaged `RampLabViewer` compiled, and UE 5.8.3 `BuildCookRun` completed successfully. A Windows Security firewall dialog appeared over the live viewer during the same verification. I did not accept or dismiss it; therefore the camera-button interaction was not verified, and the live UI workflow is not yet clear of this system prompt. The camera handler and preset propagation are confirmed in source, but that is not a substitute for an operator rehearsal.
+
+| Goal 53 area | v187 result |
+|---|---|
+| Unreal Editor/Game builds and package | PASS; BuildCookRun succeeded |
+| Packaged live-launch readiness | PASS; first viewport frame captured with the synthetic scenario at 12× |
+| Synthetic airport identity in control panel | PASS; packaged panel showed the fictional airport label |
+| Live camera-button operation | NOT VERIFIED; a Windows Security firewall dialog prevented unobstructed interaction |
+| Airport visual gate / polished 60–90 second employer video | FAIL; the airport remains flat and sparse; no new final video was produced |
+| Goal 53 completion | NO; continue without changing any acceptance thresholds |
+
+## Previous review — v181 packaged establishing-camera check — 2026-12-15
 
 I tested the CEO Establishing preset in the actual Win64 packaged runtime with the unchanged synthetic `internship_showcase.yaml` scenario. The packaged screenshot at simulation second 150 shows no aircraft, crops the terminal frontage, and leaves a large empty apron in the foreground. This framing does not improve the visual gate. The [review screenshot](../evidence/goal53/internship-demo-readiness-20261215/v181-ceo-establishing-sim150.png) and [hash-bound assessment](../evidence/goal53/internship-demo-readiness-20261215/v181-ceo-establishing-assessment.json) record the result.
 

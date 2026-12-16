@@ -37,7 +37,7 @@ $runLog = Join-Path $PWD 'artifacts\goal53-demo-readiness-20261208\live-showcase
 & $viewer -d3d11 -fullscreen -ForceRes -ResX=1920 -ResY=1200 -NoSplash -RampLabDemoAirport -RampLabDemo "-RampLabScenarioFile=$scenario" -RampLabPlaybackSpeed=10 -RampLabHideControlPanel "-abslog=$runLog"
 ```
 
-For the current packaged-runtime build, the one-command launcher starts the internship scenario at a presentation-friendly 12x rate, keeps the control panel enabled, and waits for a first-frame screenshot before reporting readiness. It writes a separate startup log and readiness frame under the ignored `artifacts/goal53-live-demo/` directory; close the RampLab window to stop the run. Pass `-Executable` to select a newer package, or `-Windowed` for a rehearsal on a smaller display:
+For the current packaged-runtime build, the one-command launcher starts the internship scenario at a presentation-friendly 12x rate, opens on the snapshot-following `Demo Taxi Follow` view, keeps the control panel enabled, and waits for a first-frame screenshot before reporting readiness. The camera director is held so its automatic establishing cut cannot point away from the arriving aircraft. The camera buttons remain wired to presenter-selected presets, but interactive switching has not yet been verified in this package run. A Windows Security firewall prompt appeared over the viewer; it was left unanswered. The launcher writes a separate startup log and readiness frame under the ignored `artifacts/goal53-live-demo/` directory; close the RampLab window to stop the run. Pass `-Executable` to select a newer package, or `-Windowed` for a rehearsal on a smaller display:
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1

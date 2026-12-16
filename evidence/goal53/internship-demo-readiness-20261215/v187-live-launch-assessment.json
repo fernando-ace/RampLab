@@ -1,0 +1,23 @@
+{
+  "review_date": "2026-12-15",
+  "disposition": "PARTIAL",
+  "runtime": "Packaged Win64 Unreal Development game",
+  "package": "artifacts/goal53-demo-readiness-20261215/v187-live-demo-fix-package/Windows/RampLabViewer.exe",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "package_executable_sha256": "5d84b6cba641187febf59120a05fc3da4315c051a67d790aa47a7581f3db6f10",
+  "game_binary_sha256": "9b3ac76e1815978d7c59dee26fdee647ff7f31362dce29fa8a13c0c301d3ea44",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "playback_speed": 12,
+  "screenshot": "v187-live-launch-first-frame.png",
+  "screenshot_sha256": "20c5ed65b5b163a9be08db743fcdaf9b7c53eb21c920e0cc278c40402e0b88b7",
+  "resolution": "1536x960 native viewport",
+  "runtime_state_log_line": "[2026.12.16-00.05.15:355][156]LogRampLab: Display: Goal 52 screenshot state: simulation_seconds=31 aircraft=[AX101:1@G1,AR401:0@G4,AR502:0@G5] vehicles=[1:0,2:0,3:0]",
+  "camera_log_line": "[2026.12.16-00.05.12:647][  0]LogRampLab: Display: Camera preset applied: name='Demo Taxi Follow' focus=V(X=20000.00, Y=-10000.00, Z=330.00) distance_cm=12500.0 yaw=-164.0 pitch=-8.0",
+  "build": "UE 5.8.3 Win64 Development; Editor and Game targets succeeded; BuildCookRun BUILD SUCCESSFUL",
+  "camera_review": "Snapshot-following taxi opening visibly frames the arriving aircraft with the synthetic terminal and runway behind it; the surrounding landscape remains flat and sparse, so this is not a visual-gate pass.",
+  "synthetic_airport_ui_label": "The packaged control panel displayed RAMPLAB DEMO AIRPORT / SYNTHETIC OPERATIONS when captured in the full application window.",
+  "firewall_prompt": "Windows Security firewall access dialog appeared over the full application window; no permission was accepted or dismissed. Full-window capture is retained only in ignored local artifacts because it includes the system dialog.",
+  "live_camera_button_interaction": "Not verified by clicking; source path sets the requested camera preset and the actor observes subsystem preset changes while automatic director is disabled.",
+  "goal53_complete": false
+}
