@@ -1,0 +1,72 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-demo-readiness-20261217/v263-pearl-showcase-source.mp4",
+  "output_video": "artifacts/goal53-demo-readiness-20261217/v264-pearl-showcase-review.mp4",
+  "source_sha256": "a4c14d13e405ae023b50df4ae5b45efbea6095a914b026dd46b06c403a91a97a",
+  "output_sha256": "a4f839308944a236408dc95233f10468acae597651d74257cfbc99bfc6e5d769",
+  "cuts_source_seconds": [
+    [
+      0,
+      31
+    ],
+    [
+      38,
+      69
+    ],
+    [
+      74,
+      82
+    ]
+  ],
+  "chapters_output_seconds": [
+    [
+      0,
+      3,
+      "Synthetic airport operations"
+    ],
+    [
+      3,
+      12,
+      "Aircraft taxi | simulator routes"
+    ],
+    [
+      12,
+      21,
+      "Turnarounds | shared service resources"
+    ],
+    [
+      21,
+      31,
+      "Baggage cart unavailable | backup assigned"
+    ],
+    [
+      31,
+      45,
+      "Recovery | authoritative C++23 state"
+    ],
+    [
+      45,
+      56,
+      "Departures | simulator-controlled taxi"
+    ],
+    [
+      56,
+      62,
+      "Surface operations | departures"
+    ],
+    [
+      62,
+      68,
+      "Final departure | simulator route"
+    ],
+    [
+      68,
+      70,
+      "Three flight objectives completed"
+    ]
+  ],
+  "duration_seconds": 70,
+  "processing": "Source cuts and text overlays; no generated scene frames",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}
