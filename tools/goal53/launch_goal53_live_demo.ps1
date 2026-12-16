@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-connected-frontage-v337\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-recovery-camera-v396\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_showcase.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -31,6 +31,7 @@ try {
         '-RampLabDemoAirport', '-RampLabDemo',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
+        '-DisablePlugins=UdpMessaging',
         '-UDPMESSAGING_TRANSPORT_ENABLE=0',
         "-RampLabScreenshot=`"$firstFramePath`"",
         '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
