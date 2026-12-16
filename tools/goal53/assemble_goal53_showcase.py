@@ -33,6 +33,21 @@ LEGACY_CHAPTERS = (
     (62, 66.5, 'Three flight objectives completed'), (66.5, 72, 'RampLab | synthetic demonstration'),
 )
 
+# v263 was recorded at 45×. These cuts retain the outage, recovery and all
+# three departures while removing the longest repeated service composition.
+PEARL_CUTS = ((0, 31), (38, 69), (74, 82))
+PEARL_CHAPTERS = (
+    (0, 3, 'Synthetic airport operations'),
+    (3, 12, 'Aircraft taxi | simulator routes'),
+    (12, 21, 'Turnarounds | shared service resources'),
+    (21, 31, 'Baggage cart unavailable | backup assigned'),
+    (31, 45, 'Recovery | authoritative C++23 state'),
+    (45, 56, 'Departures | simulator-controlled taxi'),
+    (56, 62, 'Surface operations | departures'),
+    (62, 68, 'Final departure | simulator route'),
+    (68, 70, 'Three flight objectives completed'),
+)
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -46,9 +61,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--timeline', choices=('current', 'v247'), default='current')
+    parser.add_argument('--timeline', choices=('current', 'v247', 'v263'), default='current')
     args = parser.parse_args()
-    chapters = LEGACY_CHAPTERS if args.timeline == 'v247' else CHAPTERS
+    chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS}[args.timeline]
+    cuts = PEARL_CUTS if args.timeline == 'v263' else CUTS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
         parser.error('Input must exist and output and metadata must be new')
@@ -59,10 +75,10 @@ def main():
     command = [imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'warning',
                '-filter_complex_threads', '2']
     filters = []
-    for index, (start, end) in enumerate(CUTS):
+    for index, (start, end) in enumerate(cuts):
         command += ['-threads', '3', '-ss', str(start), '-t', str(end - start), '-i', str(source)]
         filters.append(f'[{index}:v]setpts=PTS-STARTPTS,setsar=1[v{index}]')
-    inputs = ''.join(f'[v{i}]' for i in range(len(CUTS)))
+    inputs = ''.join(f'[v{i}]' for i in range(len(cuts)))
     overlay = [f"drawbox=x=40:y=38:w=770:h=102:color=0x111d27@0.80:t=fill",
                'drawbox=x=40:y=38:w=5:h=102:color=0xeab34d:t=fill',
                f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
@@ -70,7 +86,7 @@ def main():
     for start, end, title in chapters:
         overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':x=64:y=82:"
                        f"fontsize=30:fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
-    filters.append(f'{inputs}concat=n={len(CUTS)}:v=1:a=0[cut]')
+    filters.append(f'{inputs}concat=n={len(cuts)}:v=1:a=0[cut]')
     filters.append('[cut]' + ','.join(overlay) + '[out]')
     output.parent.mkdir(parents=True, exist_ok=True)
     command += ['-filter_complex', ';'.join(filters), '-map', '[out]', '-an',
@@ -81,8 +97,8 @@ def main():
                 'source_video': source.relative_to(ROOT).as_posix() if source.is_relative_to(ROOT) else str(source),
                 'output_video': output.relative_to(ROOT).as_posix() if output.is_relative_to(ROOT) else str(output),
                 'source_sha256': sha256(source),
-                'output_sha256': sha256(output), 'cuts_source_seconds': CUTS,
-                'chapters_output_seconds': chapters, 'duration_seconds': sum(b-a for a,b in CUTS),
+                'output_sha256': sha256(output), 'cuts_source_seconds': cuts,
+                'chapters_output_seconds': chapters, 'duration_seconds': sum(b-a for a,b in cuts),
                 'processing': 'Source cuts and text overlays; no generated scene frames',
                 'visual_acceptance': 'Requires direct review', 'spend_usd': 0}
     output.with_suffix('.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
