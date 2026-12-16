@@ -2182,12 +2182,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (int32 Bay = 0; Bay < 3; ++Bay) {
                         const double X = -100.0 + Bay * 200.0;
                         const std::vector<airside::Point2d> Pad{
-                            {X - 45.0, 347.0}, {X + 45.0, 347.0},
+                            {X - 45.0, 320.0}, {X + 45.0, 320.0},
                             {X + 45.0, 403.0}, {X - 45.0, 403.0}};
+                        const std::vector<airside::Point2d> Access{
+                            {X + 36.0, 403.0}, {X + 42.0, 403.0},
+                            {X + 42.0, 426.5}, {X + 36.0, 426.5}};
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungePad_%d"), Bay), Pad, Apron, 8.0);
+                        AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungeAccess_%d"), Bay),
+                            Access, ServiceRoadSurface, 8.0);
+                        const double WidthScale[] = {0.36, 0.42, 0.38};
+                        const double LoungeY[] = {378.0, 374.0, 380.0};
                         AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
-                            TerminalConcourseMesh, ToLocal({X, 376.0}, GroundOffsetCm + 8.0),
-                            FVector(0.40, 0.78, 1.0), 180.0f);
+                            TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
+                            FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
                     }
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic passenger frontage: three static lounge modules, no collision or simulator entities"));
