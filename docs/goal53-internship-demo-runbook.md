@@ -10,13 +10,13 @@ The launcher defaults to the local v337 Win64 Development code-overlay package a
 
 At the default 10× speed, allow roughly six minutes for the full showcase. Use `-FixedCamera 'Demo Baggage Follow'` to hold the service camera. The launcher waits for a rendered screenshot and prints the runtime log path. Introduce the synthetic airport, explain the cart outage and backup assignment from the simulator event list, then follow service and taxi-out. The viewer is presentation only.
 
-**Readiness remains a review draft.** The [v339 suite](../evidence/goal53/runtime/v359-baggage-detail-full-index.json) passed fixed and warmed performance gates on the test host. The [v351 film](../artifacts/goal53-demo-readiness-20261217/v358-detail-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v341 internal control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
+**Readiness remains a review draft.** The [v364 suite](../evidence/goal53/runtime/v364-rural-relief-full-index.json) passed fixed and warmed performance gates on the test host. The [v369 film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4) contains 75 seconds of packaged footage. The airport-wide visual gate remains open. The [v341 internal control check](../evidence/goal53/runtime/v341-packaged-control-check.json) passed. Interactive presenter controls still require a rehearsal. KAUO remains `DATA_BLOCKED` and spend is $0.
 
 Keep the review film available as a fallback. If Windows Security prompts for firewall access, leave the prompt unanswered and use the film. The 36× launch check is recorded in [v291](../evidence/goal53/runtime/v291-live-launch-assessment.json). On another machine, build the package using the instructions below and pass its executable with `-Executable`.
 
 ## Rebuild the current scene
 
-The local v337 package is a code-only overlay on the v304 cooked content. The optional v354 baggage-detail package overlays v337 with the new camera code. On a fresh checkout, restore Cesium and build a complete package with the current source. The launcher can use that package through `-Executable`.
+The local v337 package is a code-only overlay on the v304 cooked content. The optional v354 baggage-detail package overlays v337 with the new camera code. The v362 package adds rural relief. On a fresh checkout, restore Cesium and build a complete package with the current source. The launcher can use that package through `-Executable`.
 
 ```powershell
 .\tools\goal53\restore_cesium_for_unreal.ps1
@@ -35,21 +35,21 @@ The source recordings and their metadata are in `artifacts/goal53-demo-readiness
 ```powershell
 python -m pip install -r tools/goal53/record_goal53_video_requirements.txt --target artifacts/goal53-demo-readiness-20261206/video-tooling
 $media = 'artifacts/goal53-demo-readiness-20261217'
-python tools/goal53/assemble_goal53_showcase.py --timeline v356 --input "$media/v344-connected-showcase.mp4" --baggage-input "$media/v345-connected-baggage.mp4" --taxi-input "$media/v348-slow-taxi.mp4" --baggage-detail-input "$media/v356-baggage-detail.mp4" --output "$media/rebuilt-paced-review.mp4"
+python tools/goal53/assemble_goal53_showcase.py --timeline v356 --input "$media/v365-rural-showcase.mp4" --baggage-input "$media/v365-rural-showcase.mp4" --taxi-input "$media/v366-rural-taxi.mp4" --baggage-detail-input "$media/v367-rural-baggage.mp4" --output "$media/rebuilt-paced-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-paced-review.mp4" --output "$media/rebuilt-paced-scored-review.mp4" --duration 75
 ```
 
 The source captures use accelerated simulation playback. Camera cuts and captions are editorial. The recorded event log establishes the outage and reassignment. The score has objective loudness measurements and still needs subjective listening review.
 
-The optional baggage close-follow camera is available in v354 or a fresh build of the current source. It activates when the director selects the baggage follow view. The [v360 launch](../evidence/goal53/runtime/v360-baggage-detail-live-assessment.json) verified a first frame with the fixed camera. Manual controls still require rehearsal.
+The optional baggage close-follow camera is available in v354 and v362 or a fresh build of the current source. It activates when the director selects the baggage follow view. The [v360 launch](../evidence/goal53/runtime/v360-baggage-detail-live-assessment.json) verified a first frame with the fixed camera. Manual controls still require rehearsal.
 
 ```powershell
-.\tools\goal53\launch_goal53_live_demo.ps1 -Executable .\artifacts\goal53-baggage-detail-v354\Windows\RampLabViewer.exe -Windowed -BaggageDetail
+.\tools\goal53\launch_goal53_live_demo.ps1 -Executable .\artifacts\goal53-rural-relief-v362\Windows\RampLabViewer.exe -Windowed -BaggageDetail
 ```
 
 ## Presenter sequence
 
-1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v358-detail-scored-review.mp4). Explain that it uses edited packaged-runtime shots at 45x and 5x simulation playback.
+1. Open the [75-second packaged-runtime review film](../artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4). Explain that it uses edited packaged-runtime shots at 45x and 5x simulation playback.
 2. Launch the live viewer with `launch_goal53_live_demo.ps1 -Windowed`. The default 10x playback takes roughly six minutes. For a shorter rehearsal use `-PlaybackSpeed 36`.
 3. Explain how C++23 produces snapshots and events. Point to the baggage-cart outage and backup reassignment, then the three departures. The [v340 launch assessment](../evidence/goal53/runtime/v340-live-launch-assessment.json) records a 110-second accelerated run with those events.
 4. Close the viewer when finished. Manual camera-button interaction and presenter-led rehearsal still need verification. If a security prompt appears, leave it for the presenter to resolve through the normal Windows process.

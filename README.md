@@ -6,17 +6,17 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v358-detail-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v358-detail-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
+[Watch the 75-second packaged-runtime review film](artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-20261217/v369-rural-scored-review.json) · [Demo runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft and service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v359-baggage-detail-full-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v359-baggage-detail-full-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v364-rural-relief-full-active-aircraft-service.png) | ![Packaged ground equipment](evidence/goal53/after/v364-rural-relief-full-gse-focused.png) |
 
-The 75-second review draft combines v337 packaged footage with a v354 close-follow shot of the simulator-assigned baggage train. Edited shots use 45x playback and 5x taxi and baggage segments. The simulator records a baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
+The 75-second review draft uses the v362 packaged scene, including a close-follow shot of the simulator-assigned baggage train. Edited shots use 45x playback and 5x taxi and baggage segments. The simulator records a baggage-cart outage, backup assignment and departures. The airport-wide visual gate remains open. The close views have improved, while the wide views still show sparse terrain and large uninterrupted pavement.
 
-[Review the film contact sheet](evidence/goal53/v357-detail-review-contact.jpg) · [View the airport overview](evidence/goal53/after/v359-baggage-detail-full-airport-overview.png)
+[Review the film contact sheet](evidence/goal53/v368-rural-review-contact.jpg) · [View the airport overview](evidence/goal53/after/v364-rural-relief-full-airport-overview.png)
 
-The [v359 fixed suite](evidence/goal53/runtime/v359-baggage-detail-full-index.json) measured 63.4–84.5 FPS, with warmed Overview at 68.8–71.0 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v330-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
+The [v364 fixed suite](evidence/goal53/runtime/v364-rural-relief-full-index.json) measured 63.0–84.9 FPS, with warmed Overview at 66.7–69.6 FPS and zero sampled frames over 500 ms. The [simulator regression](evidence/goal53/runtime/v330-simulator-regression.json) passed 232/232. The package inherited a local project configuration recorded by hash in the suite index.
 
 ## Architecture
 
