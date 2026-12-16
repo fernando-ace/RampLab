@@ -71,14 +71,20 @@ double DemoAirportLandscapeRiseMeters(double X, double Y)
         T = FMath::Clamp(T, 0.0, 1.0);
         return T * T * (3.0 - 2.0 * T);
     };
-    // Broad, overlapping field ridges begin outside the level airport. The
-    // outer fade returns the overlay below the existing terrain at its edge.
+    // Use a warped elliptical basin to avoid a rectangular, wall-like
+    // horizon. The distance mask keeps the complete operational area flat.
+    const double Radius = std::hypot(X / 1450.0, Y / 2400.0);
+    const double Warp = 0.20 * std::sin(X * 0.0013 + Y * 0.0007)
+        + 0.16 * std::cos(Y * 0.0016 - X * 0.0005);
+    const double Basin = Smooth((Radius - 1.20 + Warp) / 1.15);
+    const double GradeMask = Smooth(Distance / 650.0);
     const double Edge = (1.0 - Smooth((std::abs(X) - 8500.0) / 1500.0))
         * (1.0 - Smooth((std::abs(Y) - 8500.0) / 1500.0));
-    const double Ridges = 0.58
-        + 0.24 * std::sin(X * 0.0018 + 0.8 * std::cos(Y * 0.0011))
-        + 0.18 * std::cos(Y * 0.0021 - X * 0.0007);
-    return 85.0 * Smooth(Distance / 1000.0) * Ridges * Edge;
+    const double Ridges = 0.56
+        + 0.23 * std::sin(X * 0.0018 + 0.8 * std::cos(Y * 0.0011))
+        + 0.17 * std::cos(Y * 0.0021 - X * 0.0007)
+        + 0.10 * std::sin((X - Y * 0.6) * 0.0041);
+    return 88.0 * Basin * GradeMask * Ridges * Edge;
 }
 
 double DemoAirportTerrainHeightMeters(double X, double Y)
@@ -1147,6 +1153,35 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         UE_ARRAY_COUNT(CampusGroves), UE_ARRAY_COUNT(CampusGroves) * TreesPerCampusGrove,
                         CampusMinX, CampusMinY, CampusMaxX, CampusMaxY);
                 }
+                // Distant woodland follows the rolling terrain. Irregular,
+                // overlapping stands break up the bare horizon without placing
+                // trees on the operational airport or adding simulator entities.
+                struct FWoodlandStand { double X, Y, RadiusX, RadiusY, Angle; };
+                constexpr FWoodlandStand Woodland[] = {
+                    {-2150, -1250, 310, 145, 0.5}, {-1650, -2400, 380, 155, 1.2},
+                    {-650, -3100, 430, 180, 0.2}, {850, -2750, 330, 170, -0.5},
+                    {2200, -1550, 380, 155, 0.8}, {2450, -150, 300, 165, 1.5},
+                    {2050, 1250, 370, 175, 1.0}, {1450, 2450, 410, 180, -0.7},
+                    {350, 2900, 420, 165, 0.3}, {-800, 2650, 390, 190, -0.5},
+                    {-1850, 1900, 360, 160, 0.8}, {-2450, 550, 340, 160, 1.4}
+                };
+                constexpr uint32 TreesPerWoodland = 360;
+                constexpr double WoodlandGoldenAngle = 2.39996322972865332;
+                for (uint32 Stand = 0; Stand < UE_ARRAY_COUNT(Woodland); ++Stand) {
+                    const auto& Patch = Woodland[Stand];
+                    const double C = std::cos(Patch.Angle), S = std::sin(Patch.Angle);
+                    for (uint32 Tree = 0; Tree < TreesPerWoodland; ++Tree) {
+                        const double Angle = WoodlandGoldenAngle * Tree + Stand * 0.83;
+                        const double Radius = std::sqrt((Tree + 0.5) / TreesPerWoodland)
+                            * (1.0 + 0.13 * std::sin(3.0 * Angle + Stand)
+                                + 0.08 * std::cos(5.0 * Angle));
+                        const double U = Patch.RadiusX * Radius * std::cos(Angle);
+                        const double V = Patch.RadiusY * Radius * std::sin(Angle);
+                        AddTree(Patch.X + C * U - S * V, Patch.Y + S * U + C * V,
+                            0x53b80000u + Stand * TreesPerWoodland + Tree);
+                    }
+                }
+
                 // Populate all static instances before registering each HISM so
                 // Unreal builds one spatial cluster tree per material variant.
                 for (UHierarchicalInstancedStaticMeshComponent* Trees : TreeInstances) {
