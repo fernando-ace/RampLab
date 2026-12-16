@@ -314,7 +314,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     ConcreteTexture = Concrete.Object;
     static ConstructorHelpers::FObjectFinder<UTexture2D> ApronWear(
         TEXT("/Game/Goal53/Materials/Pavement/apron-wear/T_RampLabApronWear.T_RampLabApronWear"));
-    ApronWearTexture = ApronWear.Object;
+    static ConstructorHelpers::FObjectFinder<UTexture2D> ApronSlabs(
+        TEXT("/Game/Goal53/Materials/Pavement/apron-slabs/T_RampLabApronSlabs.T_RampLabApronSlabs"));
+    ApronWearTexture = ApronSlabs.Succeeded() ? ApronSlabs.Object : ApronWear.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> ServiceWear(
         TEXT("/Game/Goal53/Materials/Pavement/service-wear/M_RampLabServiceWear.M_RampLabServiceWear"));
     ServiceWearMaterial = ServiceWear.Object;

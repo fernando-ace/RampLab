@@ -1,0 +1,15 @@
+{
+  "generator": "tools/goal53/generate_apron_slabs.py",
+  "source": "tools/goal53/assets/pavement/apron-wear/apron_wear.png",
+  "source_sha256": "E3AD6C945582E5AE9352BC584CC053A11A8C4DE4BB7224C70E13F81DF3A3F648",
+  "seed": 530296,
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "tile_meters": 128,
+  "panel_meters": 8.0,
+  "method": "Staggered, subtly varied concrete panels with intermittent softened joints.",
+  "license": "Original RampLab procedural texture, derived from project-owned apron wear.",
+  "sha256": "E5AC5F9A57BB85B4D2461907BEA1528B1CEA457F714357E8132AA700AE32802D"
+}
