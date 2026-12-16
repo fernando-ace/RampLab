@@ -443,13 +443,13 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // moving, instead of cutting to a service camera after the work is
             // already over. Camera selection only; simulation state owns all
             // operations and transforms.
-            if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Establishing"); }
+            if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
             else if (Time >= 650) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (bTaxiChapterActive && !bBaggageWorkAssigned) {
                 DesiredStage = 2; DesiredPreset = TEXT("Demo Taxi Follow");
             } else if (bBaggageWorkAssigned) {
                 DesiredStage = 1; DesiredPreset = TEXT("Demo Baggage Follow");
-            } else if (Time < 75) { DesiredStage = 0; DesiredPreset = TEXT("CEO Establishing"); }
+            } else if (Time < 75) { DesiredStage = 0; DesiredPreset = TEXT("CEO Hero"); }
             else { DesiredStage = 5; DesiredPreset = TEXT("CEO Hero"); }
         } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
             if (Time >= 3600 && !bTaxiChapterActive) {

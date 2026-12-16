@@ -1,6 +1,6 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-presenter-shipping-v510\Windows\RampLabViewer.exe',
-    [string]$Scenario = '.\scenarios\internship_showcase.yaml',
+    [string]$Executable = '.\artifacts\goal53-presenter-shipping-v538\Windows\RampLabViewer.exe',
+    [string]$Scenario = '.\scenarios\internship_live_demo.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
     [string]$FixedCamera = '',

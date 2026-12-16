@@ -38,7 +38,11 @@ def main() -> None:
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     game, scenario, output = (p.resolve() for p in (args.executable, args.scenario, args.output))
-    runtime = game.parent / "RampLabViewer/Binaries/Win64/RampLabViewer.exe"
+    binary_dir = game.parent / "RampLabViewer/Binaries/Win64"
+    candidates = ((binary_dir / "RampLabViewer-Win64-Shipping.exe", "Shipping"),
+                  (binary_dir / "RampLabViewer.exe", "Development"))
+    runtime, configuration = next(((path, name) for path, name in candidates if path.is_file()),
+                                  (binary_dir / "RampLabViewer.exe", "Development"))
     if not game.is_file() or not runtime.is_file() or not scenario.is_file():
         parser.error("Packaged game and scenario must exist")
     if not (3 <= args.duration <= 30 if args.preview else 60 <= args.duration <= 90):
@@ -91,9 +95,24 @@ def main() -> None:
             game_process = subprocess.Popen(command, cwd=game.parent)
             deadline = time.monotonic() + args.duration + 180
             dimensions = None
-            while time.monotonic() < deadline:
+            initialization_deadline = min(deadline, time.monotonic() + 60)
+            while time.monotonic() < initialization_deadline:
                 if game_process.poll() is not None:
                     raise RuntimeError("Packaged game exited before capture started")
+                if configuration == "Shipping":
+                    # Shipping normally compiles out UE logging. The first complete
+                    # raw chunk supplies its dimensions for the requested 8:5 viewport.
+                    first_chunk = directory / "chunk_0000.bgra"
+                    if first_chunk.exists():
+                        import math
+                        byte_count = first_chunk.stat().st_size
+                        if byte_count and byte_count % (CHUNK_FRAMES * 4 * 5) == 0:
+                            pixels = byte_count // (CHUNK_FRAMES * 4)
+                            height = math.isqrt(pixels * 5 // 8)
+                            width = height * 8 // 5
+                            if height * width == pixels and width * 5 == height * 8:
+                                dimensions = (width, height)
+                                break
                 if log_path.exists():
                     match = re.search(r"async viewport frame grabber attached to live game window at (\d+)x(\d+)",
                                       log_path.read_text(encoding="utf-8", errors="replace"))
@@ -207,7 +226,7 @@ def main() -> None:
             if manifest.get("status") != "complete" or manifest.get("frame_count") != total_frames:
                 raise RuntimeError("Viewport capture manifest did not confirm completion")
             record = {
-                "runtime": "Packaged Win64 Unreal Development",
+                "runtime": f"Packaged Win64 Unreal {configuration}",
                 "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
                 "executable": recorder.portable_path(game),
                 "runtime_executable_sha256": recorder.file_sha256(runtime),
