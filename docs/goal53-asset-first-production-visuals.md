@@ -5209,3 +5209,9 @@ The [75-second review film](../evidence/goal53/ramplab-internship-v586-review.mp
 The event HUD reports timestamped simulator history. The film combines separate runs and accelerated playback speeds, so it is an edited demonstration of the scenario rather than a continuous real-time session. The [main capture](../evidence/goal53/runtime/v580-hud-showcase.json), [hero capture](../evidence/goal53/runtime/v583-hero.json), and [baggage capture](../evidence/goal53/runtime/v584-baggage.json) identify the packaged executable and capture settings.
 
 Direct review finds the event story easier to follow. Wide views still show sparse terrain and large empty apron areas, and the service shots repeat similar aircraft compositions. Three portfolio-ready views and employer-ready visual sign-off remain unproven. The v579 fixed and warmed performance suite passed on this host. Manual presenter controls remain unverified. Goal 53 stays active and incomplete, with KAUO DATA_BLOCKED and zero spend.
+
+## v590 establishing-shot review
+
+The [75-second v590 film](../evidence/goal53/ramplab-internship-v590-review.mp4) opens with the terminal frontage from the [v588 packaged camera probe](../evidence/goal53/runtime/v588-establishing.json). The [edit record](../evidence/goal53/runtime/v589-review.json) and [score record](../evidence/goal53/runtime/v590-scored-review.json) identify the sources and verify 1,800 unchanged decoded frames after audio muxing. The [contact sheet](../evidence/goal53/v590-review-contact.jpg) shows the revised opening.
+
+The terminal frontage makes the opening more legible. Sparse apron and terrain, repeated service composition and simplified distant scenery remain visible. The original visual gate stays failed and manual control rehearsal stays unverified.
