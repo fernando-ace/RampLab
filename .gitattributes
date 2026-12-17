@@ -127,3 +127,5 @@ artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl -text
 artifacts/goal53-demo-readiness-v539/v540-live-metrics.json -text
 
 evidence/goal53/runtime/v548-joints-material-*.log -text
+
+evidence/goal53/runtime/v553-film-audio-analysis.log -text

@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../artifacts/goal53-demo-readiness-v528/v532-scored-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v553-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl) records the sequence.
 4. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -38,7 +38,7 @@ python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-review.
 
 ## Evidence and limitations
 
-The [v527 suite](../evidence/goal53/runtime/v527-wheel-faces-full-index.json) passed the fixed and warmed performance thresholds on the test host. The [v541 C++ regression](../artifacts/goal53-demo-readiness-v539/v541-ctest.log) passed 232/232. The [Shipping provenance](../evidence/goal53/runtime/v538-live-shipping-provenance.json) binds the package, frame, capture and event evidence. Visual sign-off and manual controls remain open.
+The [v548 suite](../evidence/goal53/runtime/v548-joints-material-index.json) passed the fixed and warmed performance thresholds on the test host. The [v541 C++ regression](../artifacts/goal53-demo-readiness-v539/v541-ctest.log) passed 232/232. The [Shipping provenance](../evidence/goal53/runtime/v538-live-shipping-provenance.json) binds the package, frame, capture and event evidence. Visual sign-off and manual controls remain open.
 
 The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. Unreal renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 

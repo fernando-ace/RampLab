@@ -6,15 +6,15 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[75-second packaged-runtime review film](artifacts/goal53-demo-readiness-v528/v532-scored-review.mp4) · [Film provenance](artifacts/goal53-demo-readiness-v528/v532-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
+[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v553-review.mp4) · [Film provenance](evidence/goal53/runtime/v553-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
 | ![Packaged active aircraft service](evidence/goal53/after/v548-joints-material-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v548-joints-material-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v548-joints-material-airport-overview.png) · [Film contact sheet](evidence/goal53/v532-wheel-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v548-joints-material-index.json)
+[Airport overview](evidence/goal53/after/v548-joints-material-airport-overview.png) · [Film contact sheet](evidence/goal53/v553-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v548-joints-material-index.json)
 
-The film uses actual packaged viewport footage at accelerated simulation speeds. Captions explain the recorded events. A separate [90-second Shipping live run](artifacts/goal53-demo-readiness-v539/v539-live-shipping.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v539-live-shipping-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and pavement detail repeats. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
+The film uses actual packaged viewport footage at accelerated simulation speeds. Captions explain the recorded events. A separate [Shipping live-run provenance](evidence/goal53/runtime/v538-live-shipping-provenance.json) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v539-live-shipping-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
 ## Architecture
 
