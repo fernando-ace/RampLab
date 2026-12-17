@@ -1070,66 +1070,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddFootprint(FString(TEXT("DemoSurface_")) + UTF8_TO_TCHAR(Region.id.c_str()), Region.footprint, Surface, 8.0);
                 }
 
-                // Visual-only apron perimeter paint. Leave the authored aircraft
-                // and service-road crossings open. These stripes do not define
-                // movement permissions or change the simulator surface graph.
-                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4) {
-                    double MinX = ApronRegion->footprint.front().x_m;
-                    double MaxX = MinX;
-                    double EdgeY = ApronRegion->footprint.front().y_m;
-                    for (const auto& Point : ApronRegion->footprint) {
-                        MinX = FMath::Min(MinX, Point.x_m);
-                        MaxX = FMath::Max(MaxX, Point.x_m);
-                        EdgeY = FMath::Min(EdgeY, Point.y_m);
-                    }
-                    TArray<FVector2D> Openings;
-                    for (const auto& Road : Snapshot->roads) {
-                        std::vector<airside::Point2d> Points = Road.centerline;
-                        if (Points.size() < 2) {
-                            const auto From = std::ranges::find(Snapshot->road_nodes, Road.source, &airside::RoadNodeSnapshot::id);
-                            const auto To = std::ranges::find(Snapshot->road_nodes, Road.destination, &airside::RoadNodeSnapshot::id);
-                            if (From == Snapshot->road_nodes.end() || To == Snapshot->road_nodes.end()) continue;
-                            Points = {From->position_m, To->position_m};
-                        }
-                        const double Margin = Road.width_m * 0.5 + 3.0;
-                        for (std::size_t Index = 1; Index < Points.size(); ++Index) {
-                            const auto A = Points[Index - 1], B = Points[Index];
-                            const double DY = B.y_m - A.y_m;
-                            double T0 = 0.0, T1 = 1.0;
-                            const double Band = Margin + 1.0;
-                            if (FMath::Abs(DY) < 0.001) {
-                                if (FMath::Abs(A.y_m - EdgeY) > Band) continue;
-                            } else {
-                                const double U = (EdgeY - Band - A.y_m) / DY;
-                                const double V = (EdgeY + Band - A.y_m) / DY;
-                                T0 = FMath::Max(0.0, FMath::Min(U, V));
-                                T1 = FMath::Min(1.0, FMath::Max(U, V));
-                                if (T0 > T1) continue;
-                            }
-                            const double X0 = A.x_m + (B.x_m - A.x_m) * T0;
-                            const double X1 = A.x_m + (B.x_m - A.x_m) * T1;
-                            Openings.Emplace(FMath::Min(X0, X1) - Margin, FMath::Max(X0, X1) + Margin);
-                        }
-                    }
-                    Openings.Sort([](const FVector2D& A, const FVector2D& B) { return A.X < B.X; });
-                    const auto PaintEdge = [&](double X0, double X1) {
-                        if (X1 - X0 < 2.0) return;
-                        AddLocalSegment(TEXT("DemoApronPerimeterSolid"), {X0, EdgeY + 0.8},
-                            {X1, EdgeY + 0.8}, 0.22, TaxiMarking);
-                        for (double X = X0; X + 1.5 < X1; X += 3.0) {
-                            AddLocalSegment(TEXT("DemoApronPerimeterDash"), {X, EdgeY + 1.5},
-                                {X + 1.5, EdgeY + 1.5}, 0.22, TaxiMarking);
-                        }
-                    };
-                    double Cursor = MinX + 1.0;
-                    for (const auto& Opening : Openings) {
-                        const double Start = FMath::Min(MaxX - 1.0, Opening.X);
-                        if (Start > Cursor) PaintEdge(Cursor, Start);
-                        Cursor = FMath::Max(Cursor, Opening.Y);
-                    }
-                    if (Cursor < MaxX - 1.0) PaintEdge(Cursor, MaxX - 1.0);
-                }
-
                 // Sparse sealed construction joints give the synthetic apron a
                 // readable physical scale. They are visual-only and sit below
                 // the painted markings and service wear. The rectangular bounds
