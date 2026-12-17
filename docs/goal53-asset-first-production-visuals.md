@@ -5249,3 +5249,9 @@ The [75-second review film](../evidence/goal53/ramplab-internship-v618-review.mp
 The v619 packaged establishing view revealed the imported terminal was facing away from the apron. The v620 build corrects the terminal and lounge orientation and reframes the demo-only establishing and hero cameras. Compare the [rear-facing trial](../evidence/goal53/after/v619-rear-frontage-establishing.png) with the [corrected frontage](../evidence/goal53/after/v620-frontage-establishing.png) and [hero view](../evidence/goal53/after/v620-frontage-hero.png). The [build record](../evidence/goal53/runtime/v620-frontage-build.json) identifies both source hashes.
 
 The [v621 packaged suite](../evidence/goal53/runtime/v621-frontage-camera-full-index.json) passed all 12 fixed views at 1920x1200 with simulator state. Fixed samples measured 60.8 to 81.5 FPS, warmed Overview 64.7 to 66.8 FPS, with zero sampled frames above 500 ms. The camera changes affect demo presets only. The visual gate and manual interaction sign-off remain open.
+
+## v625 live opening and Shipping build
+
+The live director now opens on the terminal when no taxi or baggage work is active. CEO Hero follows the rendered aircraft bounds with playback-aware smoothing. The [Shipping first frame](../evidence/goal53/after/v625-shipping-live-first-frame.png) shows the revised opening. The [build and launch record](../evidence/goal53/runtime/v625-live-camera-build-and-launch.json) identifies both successful builds and the local code-only overlays. The launcher defaults to this local Shipping package.
+
+Computer Use could not capture the native game window or accessibility tree, so manual control interaction remains unverified. The launched process was closed after the check. The v621 fixed suite predates this demo-only camera change. KAUO remains DATA_BLOCKED and spend remains zero.

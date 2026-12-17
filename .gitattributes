@@ -162,3 +162,6 @@ evidence/goal53/runtime/v620-frontage-*.log -text
 
 
 evidence/goal53/runtime/v621-frontage-camera-*.log -text
+
+
+evidence/goal53/runtime/v624-live-camera-*-build.log -text

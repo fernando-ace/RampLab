@@ -1,0 +1,26 @@
+{
+  "base_commit": "477e5f0fc4cef05bbc21c01f84c8edd7870748ae",
+  "working_tree_build": true,
+  "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp",
+  "source_sha256": "a76a70d4e8334458dd20a6adeaea09988df33b84c45f623fd718f2316626deee",
+  "build_logs": {
+    "Development": {
+      "log": "evidence/goal53/runtime/v624-live-camera-development-build.log",
+      "sha256": "85c58e671774798aebf3c19ecd1a311d9e4d505a5b7c27320232c0332e9bf8d6"
+    },
+    "Shipping": {
+      "log": "evidence/goal53/runtime/v624-live-camera-shipping-build.log",
+      "sha256": "fd06caffea4b6277e3a12391d0460cc3712562d3214698f86fd0bbdc9bf14e7e"
+    }
+  },
+  "development_binary_sha256": "54d5e9ce764ccc076cba656d0b1ee755c0ee0c35b11457b690e046e5ad7573d1",
+  "shipping_binary_sha256": "ea9aefa93013e5965141dc6e41a8f1d3b7246f27233c5cd1027675034338851a",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "first_frame": "evidence/goal53/after/v625-shipping-live-first-frame.png",
+  "first_frame_sha256": "f983876080d53a1a54b1e2352269fd3352ea2ab02e83c978774e2f007acf643f",
+  "launch": "Windowed Shipping, 10x, presenter controls enabled",
+  "manual_controls": "Unverified. Computer Use accessibility and window capture timed out.",
+  "package_method": "Code-only overlays on immutable v579 Development and v578 Shipping cooked content",
+  "spend_usd": 0
+}

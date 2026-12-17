@@ -443,7 +443,10 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // moving, instead of cutting to a service camera after the work is
             // already over. Camera selection only; simulation state owns all
             // operations and transforms.
-            if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
+            if (Time < 40 && !bBaggageWorkAssigned && !bTaxiChapterActive) {
+                DesiredStage = 0; DesiredPreset = TEXT("CEO Establishing");
+            }
+            else if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
             else if (Time >= 650) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }
             else if (bTaxiChapterActive && !bBaggageWorkAssigned) {
                 DesiredStage = 2; DesiredPreset = TEXT("Demo Taxi Follow");
@@ -1994,9 +1997,17 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 const bool bRampLevel = AppliedCameraPreset == TEXT("Ramp Level");
                 const float FocusHeightCm = bCinematic ? 520.0f : (bRampLevel ? 250.0f : bDemoTaxi ? 300.0f : bDemoStand ? 280.0f : 180.0f);
                 const float FollowSpeed = bDemoTaxi ? 16.0f : bDemoStand ? 8.0f : bCinematic || bRampLevel ? 2.0f : 3.0f;
+                const bool bCeoHero = AppliedCameraPreset == TEXT("CEO Hero");
                 const float CameraFollowDeltaSeconds = DeltaSeconds * static_cast<float>(
-                    FMath::Max(1.0, bDemoTaxi ? Subsystem->GetPlaybackSpeed() : 1.0));
+                    FMath::Max(1.0, bDemoTaxi ? Subsystem->GetPlaybackSpeed()
+                        : bCeoHero ? FMath::Sqrt(Subsystem->GetPlaybackSpeed()) : 1.0));
                 FVector TargetFocus = ToWorld(Position, FocusHeightCm);
+                if (bCeoHero) {
+                    if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
+                        if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
+                            TargetFocus = Mesh->Bounds.Origin;
+                    }
+                }
                 if (bDemoTaxi || bDemoStand) {
                     if (const AStaticMeshActor* RenderedAircraft = AircraftActors.FindRef(Aircraft->id.value()).Get()) {
                         if (const UStaticMeshComponent* Mesh = RenderedAircraft->GetStaticMeshComponent())
