@@ -5243,3 +5243,9 @@ The [v616 full suite](../evidence/goal53/runtime/v616-terminal-links-full-index.
 ## v618 packaged review film
 
 The [75-second review film](../evidence/goal53/ramplab-internship-v618-review.mp4) refreshes all source shots from the v615 packaged viewer. The [capture provenance](../evidence/goal53/runtime/v617-film-capture-provenance.json), [edit record](../evidence/goal53/runtime/v617-film-edit.json) and [score verification](../evidence/goal53/ramplab-internship-v618-review.json) identify the sources and confirm 1,800 decoded frames survived audio muxing unchanged. The [contact sheet](../evidence/goal53/v618-review-contact.jpg) shows the opening and shot sequence. The capture uses accelerated simulation and edited runs. Repeated aircraft composition and a sparse opening remain visible. Subjective audio review and employer-ready sign-off remain open.
+
+## v621 corrected frontage and camera suite
+
+The v619 packaged establishing view revealed the imported terminal was facing away from the apron. The v620 build corrects the terminal and lounge orientation and reframes the demo-only establishing and hero cameras. Compare the [rear-facing trial](../evidence/goal53/after/v619-rear-frontage-establishing.png) with the [corrected frontage](../evidence/goal53/after/v620-frontage-establishing.png) and [hero view](../evidence/goal53/after/v620-frontage-hero.png). The [build record](../evidence/goal53/runtime/v620-frontage-build.json) identifies both source hashes.
+
+The [v621 packaged suite](../evidence/goal53/runtime/v621-frontage-camera-full-index.json) passed all 12 fixed views at 1920x1200 with simulator state. Fixed samples measured 60.8 to 81.5 FPS, warmed Overview 64.7 to 66.8 FPS, with zero sampled frames above 500 ms. The camera changes affect demo presets only. The visual gate and manual interaction sign-off remain open.
