@@ -126,6 +126,8 @@ def main() -> None:
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--camera", help="Optional one-shot camera override; omit to use the runtime demo sequence")
+    parser.add_argument("--presenter-hud", action="store_true", help="Include the simulator event panel in the window capture")
+    parser.add_argument("--start-second", type=int, default=0, help="Replay the authoritative scenario to this capture start time")
     parser.add_argument("--rhi", choices=("default", "d3d11"), default="default",
                         help="Optional Direct3D 11 compatibility trial; default preserves the packaged project RHI")
     parser.add_argument("--camera-diagnostics", action="store_true",
@@ -169,6 +171,8 @@ def main() -> None:
         parser.error("FPS or playback speed is outside supported bounds")
     if not 0 <= args.startup_settle_seconds <= 30:
         parser.error("--startup-settle-seconds must be between 0 and 30")
+    if not 0 <= args.start_second <= 3600:
+        parser.error("--start-second must be between 0 and 3600")
     output.parent.mkdir(parents=True, exist_ok=True)
 
     command = [
@@ -182,6 +186,10 @@ def main() -> None:
     ]
     if args.rhi == "d3d11":
         command.append("-d3d11")
+    if args.presenter_hud:
+        command.append("-RampLabPresenterHUD")
+    if args.start_second:
+        command.append(f"-RampLabCaptureStartSecond={args.start_second}")
     if args.camera:
         if any(char in args.camera for char in '"\r\n'):
             parser.error("camera preset cannot contain a quote or newline")
@@ -289,6 +297,8 @@ def main() -> None:
         "runtime_executable_sha256": file_sha256(runtime_game),
         "scenario": portable_path(scenario),
         "camera": args.camera,
+        "presenter_hud": args.presenter_hud,
+        "simulation_preroll_seconds": args.start_second,
         "rhi_override": args.rhi,
         "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
         "camera_sequence": (
