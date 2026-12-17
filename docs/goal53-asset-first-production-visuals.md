@@ -6,6 +6,10 @@
 
 Prepare RampLab for a compelling, reliable demonstration to the CEO of Autonoma.ai during an internship conversation. Use the existing synthetic Demo Airport and the deterministic C++23 simulator. Evaluate the result from the perspective of a simulation technology CEO assessing a prospective software engineering intern. Prioritize the improvements with the greatest visible and explanatory impact, using lessons from previous packaged reviews.
 
+### Presentation priorities
+
+The immediate deliverable is a credible internship demonstration for Autonoma.ai. Prioritize visible airport realism, readable operational decisions and a polished presentation sequence using the existing synthetic scenario. Continue improving the demo with available zero-cost resources even when premium assets or KAUO evidence are unavailable. Preserve the original safety and performance thresholds.
+
 ### Acceptance criteria
 
 | Criterion | Evidence required to pass |
@@ -44,13 +48,13 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v667-service-angle-airport-overview.png) and [cinematic view](../evidence/goal53/after/v667-service-angle-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
-| Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v666-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) records simulator state. Visual clarity across all views remains open. |
+| Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v674-stand-sign-airport-overview.png) and [cinematic view](../evidence/goal53/after/v674-stand-sign-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
+| Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v666-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v674-stand-sign-full-index.json) records simulator state. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded event evidence. The [live event trace](../evidence/goal53/runtime/v568-live-events.jsonl) and [Shipping readiness frame](../evidence/goal53/after/v578-shipping-hud-ready.png) show the outage and reassignment. Live manual interaction remains unverified. |
 | Cinematic presentation and film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v666-review.mp4), [contact sheet](../evidence/goal53/v666-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v666-review.json) document packaged footage. Repeated framing and sparse wide views remain. Subjective audio review is open. |
-| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v670-service-shipping-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v670-service-shipping-provenance.json) verify launch. Manual controls remain unverified. |
+| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v677-sign-shipping-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v677-sign-shipping-provenance.json) verify launch. Manual controls remain unverified. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v630 suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) covers 12 fixed views at 48.0–77.1 FPS and warmed Overview at 63.8–65.6 FPS, with zero sampled frames over 500 ms. |
+| Runtime performance | PASS on the test host. The [v674 suite](../evidence/goal53/runtime/v674-stand-sign-full-index.json) covers 12 fixed views at 58.0–79.9 FPS and warmed Overview at 64.0–66.6 FPS, with zero sampled frames over 500 ms. |
 | Determinism and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v631-ctest.log). Existing simulator authority and safety checks remain intact. KAUO remains `DATA_BLOCKED` and spend is zero. |
 
 Goal 53 remains active. The visual and live rehearsal gates prevent completion.
@@ -5311,4 +5315,10 @@ The [75-second film](../evidence/goal53/ramplab-internship-v666-review.mp4) adds
 
 The demo service camera now frames nearby assigned equipment from the aircraft front quarter. The [packaged service frame](../evidence/goal53/after/v663-service-front-quarter.png) shows the aircraft and baggage train together. The change affects camera composition only. The original fixed Follow Vehicle view remains unchanged.
 
-The [v667 full suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) captured all 12 fixed views with simulator state. Fixed samples measured 48.0–77.1 FPS and warmed Overview 63.8–65.6 FPS, with zero sampled frames above 500 ms. The [Shipping launch record](../evidence/goal53/runtime/v670-service-shipping-provenance.json) verifies the [first frame](../evidence/goal53/after/v670-service-shipping-first-frame.png). Manual control rehearsal remains open. Visual sign-off remains open.
+The [v667 full suite](../evidence/goal53/runtime/v674-stand-sign-full-index.json) captured all 12 fixed views with simulator state. Fixed samples measured 58.0–79.9 FPS and warmed Overview 64.0–66.6 FPS, with zero sampled frames above 500 ms. The [Shipping launch record](../evidence/goal53/runtime/v677-sign-shipping-provenance.json) verifies the [first frame](../evidence/goal53/after/v677-sign-shipping-first-frame.png). Manual control rehearsal remains open. Visual sign-off remains open.
+
+## v674 stand signage and Shipping validation
+
+The [service frame](../evidence/goal53/after/v673-stand-sign-service.png) shows smaller signs at the stand edge. The [v674 suite](../evidence/goal53/runtime/v674-stand-sign-full-index.json) passed all 12 fixed views at 58.0–79.9 FPS and warmed Overview at 64.0–66.6 FPS, with zero sampled frames over 500 ms. The [Shipping launch record](../evidence/goal53/runtime/v677-sign-shipping-provenance.json) verifies the [first frame](../evidence/goal53/after/v677-sign-shipping-first-frame.png). Manual controls remain unverified.
+
+Direct review of the packaged overview, service, equipment, hero, taxi and runway views still shows broad empty apron areas, repeated aircraft and simplified distant terrain. The visual gate remains open. The v666 film predates the sign adjustment.

@@ -1,0 +1,18 @@
+{
+  "development_suite": "evidence/goal53/runtime/v674-stand-sign-full-index.json",
+  "shipping_build_log": "evidence/goal53/runtime/v675-stand-sign-shipping-build.log",
+  "shipping_binary_sha256": "b70ae832b09bf96ac673553e4a5928b96edbe3c6dd573bab2b6c8ed06da25464",
+  "shipping_package": "artifacts/goal53-sign-shipping-v676/Windows",
+  "first_frame": "evidence/goal53/after/v677-sign-shipping-first-frame.png",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "launch_result": "Windowed Shipping produced a first frame; launched process closed after capture.",
+  "manual_controls": "Unverified. Launch did not include manual interaction.",
+  "sha256": {
+    "evidence/goal53/runtime/v674-stand-sign-full-index.json": "18473a4286354c9ac97b1802e58213e1ea73826f5b96841b3178864615a10ec2",
+    "evidence/goal53/runtime/v675-stand-sign-shipping-build.log": "765da4f98e0c40e953055f46028af24d23ea922f98913fa3a71af011797c1ffb",
+    "evidence/goal53/after/v677-sign-shipping-first-frame.png": "d5fa47ffa341b8038c24c4acd578ea9be89dc39128626a748b0d760406e228a0",
+    "scenarios/internship_live_demo.yaml": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08"
+  },
+  "spend_usd": 0
+}
