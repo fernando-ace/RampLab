@@ -199,3 +199,6 @@ evidence/goal53/runtime/v697-context-shipping-build.log -text
 
 evidence/goal53/runtime/v704-presenter-trace-build.log -text
 evidence/goal53/runtime/v705-presenter-trace-shipping-build.log -text
+
+evidence/goal53/runtime/v709-presenter-trace-*.log -text
+evidence/goal53/runtime/v707-live-presenter-trace.json -text

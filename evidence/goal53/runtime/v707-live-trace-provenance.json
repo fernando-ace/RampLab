@@ -14,5 +14,10 @@
   },
   "manual_controls": "Unverified",
   "prior_probe": "Shipping does not emit the requested UE log by default. The opt-in presenter receipt provides completion evidence.",
-  "spend_usd": 0
+  "spend_usd": 0,
+  "sha256_basis": "Working-tree bytes at build or capture. Git canonical source hashes are provided separately for checkout verification.",
+  "git_source_sha256": {
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabSimulationSubsystem.cpp": "e18b8df98a90caa3fa28832c49f9eb5bec181dedb1bf69b1eb2380416db427cf",
+    "unreal/RampLabViewer/Source/RampLabIntegration/Public/RampLabSimulationSubsystem.h": "308fb0face9efcff347081ea6bb33f356e46d8912b9f5939a40474bec0047386"
+  }
 }

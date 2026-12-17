@@ -11,7 +11,7 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v698 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
+The default uses the local v706 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
 
 ## Build the viewer
 
@@ -158,3 +158,15 @@ python tools/goal53/rebuild_goal53_internship_film.py --output-directory artifac
 ```
 
 Use a new, empty output directory. The context camera emphasizes the airport frontage. Use `Demo Service Follow` for the front-quarter equipment view. Omit `-FixedCamera` for the automatic live presentation sequence.
+
+## Verify a live run
+
+The launcher returns a process ID and a `PresenterTrace` path. The Shipping viewer writes this receipt when the scenario finishes. Keep the viewer open until it appears. Verify the path returned by the launcher using the command below.
+
+```powershell
+$demo = .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
+# After the simulation finishes
+python tools/goal53/verify_goal53_presenter_trace.py $demo.PresenterTrace
+```
+
+The receipt checks completed turnarounds, the matching outage and reassignment, departure events, collisions and unresolved requests. [v707](../evidence/goal53/runtime/v707-live-presenter-trace.json) passed on the test host. Shipping may omit Unreal's runtime log. Manual camera and control rehearsal remains open.
