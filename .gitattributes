@@ -217,3 +217,11 @@ evidence/goal53/runtime/v720-light-*.log -text
 evidence/goal53/runtime/v723-warm-presenter-trace.json -text
 
 evidence/goal53/runtime/v731-warm-reference-*.log -text
+
+evidence/goal53/runtime/v738-cargo-development-build.log -text
+evidence/goal53/runtime/v741-cargo-*.log -text
+evidence/goal53/runtime/v739-cargo-court-*.log -text
+evidence/goal53/runtime/v740-cargo-reference-*.log -text
+
+evidence/goal53/runtime/v744-shipping-cargo-live-trace.json -text
+evidence/goal53/runtime/v740-cargo-reference-index.json -text

@@ -1,0 +1,22 @@
+{
+  "source_commit": "b0dd1ff594d3f66ca101ad84767082434f1ff7ef",
+  "method": "Code-only Development and Shipping overlays on previously cooked v719 and v722 content. Source changes were built before the source commit and committed unchanged.",
+  "development_package": "artifacts/goal53-cargo-court-dev-v739/Windows",
+  "development_binary_sha256": "6d9a215ca42fbb92de0b2e44eadbc70b308182f5f254268ed6993933771da9e1",
+  "shipping_package": "artifacts/goal53-cargo-shipping-v742/Windows",
+  "shipping_binary_sha256": "2a083214486285ed7b876bce3779f7c6fedf999d9c877406ab814360fbe661a1",
+  "files_sha256": {
+    "evidence/goal53/runtime/v738-cargo-development-build.log": "1114a84d50339313932ba6787f8b8a67a916e79ea77e84b5aca316739f9b9de5",
+    "evidence/goal53/runtime/v741-cargo-shipping-build.log": "f3b1e8c8950ac9e2d2f2c31d5507d539c5ada596eecfd0b560b0bdb46b5d42be",
+    "evidence/goal53/runtime/v741-cargo-ctest.log": "11730458e0f9e5f2feb0889d8c51a60a5393aa06e52c1a6c9cc9d28a214d80d0",
+    "evidence/goal53/after/v739-cargo-court-cargo-court.png": "2a02b16d523442498ed06e4866e6d888e4ba9419a88cdf6911f2dcebab2cffe3",
+    "evidence/goal53/runtime/v739-cargo-court-cargo-court.log": "c315e133ad12b43e83e231b22266f2a6797b353658e4d612b8f207f21359775f",
+    "evidence/goal53/after/v743-shipping-cargo-court.png": "349ce6b520dafee24ad021658705a0e9602e75bcd2ef9fd97edc9b17ac2f7dd5",
+    "evidence/goal53/after/v744-shipping-cargo-live-first-frame.png": "d75eb0466be882d6f326658b3f7f7ff6f93a7bb8b1df3baa7fa14212fbdcee07",
+    "evidence/goal53/runtime/v744-shipping-cargo-live-trace.json": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+    "evidence/goal53/runtime/v740-cargo-reference-index.json": "5706646d18a8968a6d16e9c0e802ffc591100bbfb7adc0e6933eba51570dd130"
+  },
+  "review": "Cargo doors face the court. ULD dollies and parked tractors are visual-only. The court adds airport context; wide apron space remains sparse.",
+  "manual_controls": "unverified",
+  "spend_usd": 0
+}
