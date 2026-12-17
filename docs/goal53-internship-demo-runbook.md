@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v702-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v729-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -11,7 +11,7 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v706 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
+The default uses the local v722 warm-light Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available as a fallback.
 
 ## Build the viewer
 
@@ -24,7 +24,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v669 package uses a code-only overlay on the Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v722 package includes the warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
@@ -149,7 +149,7 @@ The [v586 review film](../evidence/goal53/ramplab-internship-v633-review.mp4) co
 
 ## Current film rebuild and camera options
 
-The [v702 review film](../evidence/goal53/ramplab-internship-v702-review.mp4) combines the terminal-context shot, front-quarter baggage view and recorded event inset. Use the [edit record](../evidence/goal53/runtime/v700-context-film-edit.json) to identify each local source capture. The rebuild checks their hashes before rendering.
+The [v702 review film](../evidence/goal53/ramplab-internship-v729-review.mp4) combines the terminal-context shot, front-quarter baggage view and recorded event inset. Use the [edit record](../evidence/goal53/runtime/v700-context-film-edit.json) to identify each local source capture. The rebuild checks their hashes before rendering.
 
 ```powershell
 python tools/goal53/rebuild_goal53_internship_film.py --check
@@ -170,3 +170,15 @@ python tools/goal53/verify_goal53_presenter_trace.py $demo.PresenterTrace
 ```
 
 The receipt checks completed turnarounds, the matching outage and reassignment, departure events, collisions and unresolved requests. [v707](../evidence/goal53/runtime/v707-live-presenter-trace.json) passed on the test host. Shipping may omit Unreal's runtime log. Manual camera and control rehearsal remains open.
+
+## Warm-light film and live evidence
+
+The [75-second review film](../evidence/goal53/ramplab-internship-v729-review.mp4) uses actual packaged Shipping footage from separate accelerated runs. Its event inset is an edit of recorded C++ events. The [source manifest](../evidence/goal53/runtime/v728-warm-film-sources.json) and [film record](../evidence/goal53/ramplab-internship-v729-review.json) bind the capture and output hashes. Wide views still show sparse terrain and apron space. The [v723 live receipt](../evidence/goal53/runtime/v723-warm-presenter-trace.json) verifies recovery and two turnarounds. Manual interaction remains unverified.
+
+Rebuild from the locally captured source files with the free video tooling described in the capture requirements. Use a new output directory.
+
+```powershell
+python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v728-warm-film-sources.json --output-directory artifacts/NEW
+```
+
+Use `-Daylight` for the reference lighting profile. The default launcher uses warm lighting. If the local v722 package is absent, build a new package as above and pass its executable with `-Executable`.
