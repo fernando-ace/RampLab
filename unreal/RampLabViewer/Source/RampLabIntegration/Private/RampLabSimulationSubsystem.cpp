@@ -19,6 +19,10 @@
 #include "Widgets/SOverlay.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SExpandableArea.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/Text/STextBlock.h"
+#include "Styling/CoreStyle.h"
 
 #include <algorithm>
 #include <array>
@@ -133,6 +137,10 @@ void URampLabSimulationSubsystem::Initialize(FSubsystemCollectionBase& Collectio
 
 void URampLabSimulationSubsystem::Deinitialize()
 {
+    if (PresenterHud.IsValid() && GEngine != nullptr && GEngine->GameViewport != nullptr) {
+        GEngine->GameViewport->RemoveViewportWidgetContent(PresenterHud.ToSharedRef());
+    }
+    PresenterHud.Reset();
     if (ControlPanel.IsValid() && GEngine != nullptr && GEngine->GameViewport != nullptr) {
         GEngine->GameViewport->RemoveViewportWidgetContent(ControlPanel.ToSharedRef());
     }
@@ -551,6 +559,25 @@ bool URampLabSimulationSubsystem::IsTickable() const
 void URampLabSimulationSubsystem::on_event(const airside::SimulationEventRecord& Event) noexcept
 {
     try {
+        // Presentation only. Keep the latest disruption and its subsequent
+        // recovery events together without inferring any simulator decisions.
+        if (Event.type == airside::SimulationEventType::TurnaroundVehicleUnavailable) {
+            PresenterTurnaroundId = UTF8_TO_TCHAR(Event.turnaround_id.c_str());
+            PresenterTaskId = Event.task ? TOptional<uint32>(Event.task->value()) : TOptional<uint32>();
+            PresenterMilestones.Reset();
+            PresenterMilestones.Add(FString::Printf(TEXT("%lld s   %s / %s unavailable"),
+                static_cast<long long>(Event.timestamp.count()), UTF8_TO_TCHAR(Event.aircraft_name.c_str()),
+                UTF8_TO_TCHAR(Event.vehicle_name.c_str())));
+        } else if (!PresenterTurnaroundId.IsEmpty() && PresenterTurnaroundId == UTF8_TO_TCHAR(Event.turnaround_id.c_str())) {
+            if (Event.type == airside::SimulationEventType::TurnaroundTaskReassigned && PresenterMilestones.Num() == 1
+                && PresenterTaskId.IsSet() && Event.task && Event.task->value() == PresenterTaskId.GetValue()) {
+                PresenterMilestones.Add(FString::Printf(TEXT("%lld s   Backup assigned / %s"),
+                    static_cast<long long>(Event.timestamp.count()), UTF8_TO_TCHAR(Event.vehicle_name.c_str())));
+            } else if (Event.type == airside::SimulationEventType::TurnaroundReadyForDeparture && PresenterMilestones.Num() == 2) {
+                PresenterMilestones.Add(FString::Printf(TEXT("%lld s   %s ready for departure"),
+                    static_cast<long long>(Event.timestamp.count()), UTF8_TO_TCHAR(Event.aircraft_name.c_str())));
+            }
+        }
         const FString Message = UTF8_TO_TCHAR(airside::format_event(Event).c_str());
         RecentEvents.Add(Message);
         RecentEventIsRecoveryLifecycle.Add(false);
@@ -648,6 +675,48 @@ void URampLabSimulationSubsystem::AttachControlPanel()
     InitializeViewer();
 }
 
+void URampLabSimulationSubsystem::AttachPresenterHud()
+{
+    if (PresenterHud.IsValid() || GEngine == nullptr || GEngine->GameViewport == nullptr) return;
+    TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 5)
+        [ SNew(STextBlock).Text(FText::FromString(TEXT("RAMPLAB  /  SIMULATOR EVENTS")))
+          .Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+          .ColorAndOpacity(FLinearColor(0.34f, 0.77f, 0.88f)) ];
+    for (int32 Index = 0; Index < 3; ++Index) {
+        Rows->AddSlot().AutoHeight().Padding(0, 2)
+        [
+            SNew(STextBlock)
+            .Visibility_Lambda([this, Index]() {
+                return PresenterMilestones.IsValidIndex(Index) ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+            })
+            .Text_Lambda([this, Index]() {
+                return FText::FromString(PresenterMilestones.IsValidIndex(Index) ? PresenterMilestones[Index] : FString());
+            })
+            .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14))
+            .ColorAndOpacity(FLinearColor::White)
+        ];
+    }
+    Rows->AddSlot().AutoHeight()
+    [
+        SNew(STextBlock)
+        .Visibility_Lambda([this]() { return PresenterMilestones.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+        .Text(FText::FromString(TEXT("Waiting for a reported disruption")))
+        .Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
+        .ColorAndOpacity(FLinearColor(0.72f, 0.77f, 0.80f))
+    ];
+    PresenterHud = SNew(SOverlay)
+        + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(24)
+        [
+            SNew(SBorder)
+            .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+            .BorderBackgroundColor(FLinearColor(0.012f, 0.025f, 0.034f, 0.93f))
+            .Padding(FMargin(16, 10))
+            [ Rows ]
+        ];
+    GEngine->GameViewport->AddViewportWidgetContent(PresenterHud.ToSharedRef(), 110);
+}
+
 void URampLabSimulationSubsystem::InitializeViewer()
 {
     if (bViewerReady) return;
@@ -689,6 +758,9 @@ const airside::autonomy::AutonomyScenario* URampLabSimulationSubsystem::GetAuton
 
 bool URampLabSimulationSubsystem::LoadSelectedScenario()
 {
+    PresenterMilestones.Reset();
+    PresenterTurnaroundId.Reset();
+    PresenterTaskId.Reset();
     try {
         AutonomySimulation.Reset();
         FleetSimulation.Reset(); FleetSnapshots.clear();

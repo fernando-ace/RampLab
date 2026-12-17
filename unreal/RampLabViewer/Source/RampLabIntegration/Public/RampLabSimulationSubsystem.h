@@ -36,6 +36,7 @@ public:
     void SetGeospatialStatus(const FString& Status) { GeospatialStatus = Status; }
     void SetPlaybackSpeed(double NewSpeed);
     void AttachControlPanel();
+    void AttachPresenterHud();
     void InitializeViewer();
 
     [[nodiscard]] bool IsReady() const noexcept { return Simulation != nullptr || AutonomySimulation != nullptr || FleetSimulation != nullptr; }
@@ -53,6 +54,7 @@ public:
     [[nodiscard]] const std::vector<airside::autonomy::FleetVehicleSnapshot>& GetFleetSnapshots() const noexcept { return FleetSnapshots; }
     [[nodiscard]] const airside::autonomy::FleetMetrics& GetFleetMetrics() const noexcept { return FleetMetricsSnapshot; }
     [[nodiscard]] const TArray<FString>& GetRecentEvents() const noexcept { return RecentEvents; }
+    [[nodiscard]] const TArray<FString>& GetPresenterMilestones() const noexcept { return PresenterMilestones; }
     [[nodiscard]] uint64 GetSeed() const noexcept { return Seed; }
     [[nodiscard]] FString GetScenarioName() const { return ScenarioName; }
     [[nodiscard]] FString GetStatusText() const { return StatusText; }
@@ -88,6 +90,10 @@ private:
     TArray<FString> RecentEvents;
     TArray<bool> RecentEventIsRecoveryLifecycle;
     TSharedPtr<SWidget> ControlPanel;
+    TSharedPtr<SWidget> PresenterHud;
+    TArray<FString> PresenterMilestones;
+    FString PresenterTurnaroundId;
+    TOptional<uint32> PresenterTaskId;
     FString ScenarioName;
     FString SelectedScenarioKey{TEXT("baseline")};
     FString ScenarioFileOverride;

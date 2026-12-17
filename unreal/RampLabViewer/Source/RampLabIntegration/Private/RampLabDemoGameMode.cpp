@@ -96,6 +96,8 @@ void ARampLabDemoGameMode::BeginPlay()
             Subsystem->InitializeViewer();
         else
             Subsystem->AttachControlPanel();
+        if (FParse::Param(FCommandLine::Get(), TEXT("RampLabPresenterHUD")))
+            Subsystem->AttachPresenterHud();
     }
 
     if (auto* Controller = GetWorld()->GetFirstPlayerController()) {

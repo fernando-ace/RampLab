@@ -605,7 +605,10 @@ void ARampLabAirportEnvironment::BeginPlay()
                             }
                         }
                     }
-                    FScreenshotRequest::RequestScreenshot(ScreenshotPath, false, false);
+                    // The reference suite remains scene-only. Presenter HUD
+                    // captures explicitly include the viewport's Slate layer.
+                    const bool bShowPresenterUi = FParse::Param(FCommandLine::Get(), TEXT("RampLabPresenterHUD"));
+                    FScreenshotRequest::RequestScreenshot(ScreenshotPath, bShowPresenterUi, false);
                     UE_LOG(LogRampLab, Display, TEXT("Requested Goal 52 reference screenshot: %s"), *ScreenshotPath);
                 }), static_cast<float>(ScreenshotSettleSeconds), false);
             }

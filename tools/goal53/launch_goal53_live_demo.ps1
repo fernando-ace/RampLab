@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-presenter-shipping-v565\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-presenter-shipping-v578\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_live_demo.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -34,7 +34,7 @@ try {
     $arguments = @(
         '-NoSplash',
         '-ForceRes', '-ResX=1920', '-ResY=1200',
-        '-RampLabDemoAirport', '-RampLabDemo', '-RampLabCompactControls',
+        '-RampLabDemoAirport', '-RampLabDemo', '-RampLabCompactControls', '-RampLabPresenterHUD',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
         '-DisablePlugins=UdpMessaging,TcpMessaging',
