@@ -232,3 +232,7 @@ evidence/goal53/runtime/v748-*-check.log -text
 evidence/goal53/runtime/v752-camera-hold-reference-*.log -text
 evidence/goal53/runtime/v752-camera-hold-reference-index.json -text
 evidence/goal53/runtime/v751-camera-hold-live-trace.json -text
+
+evidence/goal53/runtime/v757-service-lane-*.log -text
+evidence/goal53/runtime/v757-service-lane-reference-index.json -text
+evidence/goal53/runtime/v758-service-lane-*.json -text

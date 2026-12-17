@@ -1,0 +1,17 @@
+{
+  "source_commit": "32e0853d112810c47c3ae9340cd966c313a32c5c",
+  "development_binary_sha256": "4b6540bf143606b15f84240bc3e64b1ac267705f7c8c95f8737c278c8b4bda4c",
+  "shipping_binary_sha256": "4a04f3740793732552488bfb090dbd4786e7d01ce2d92f0fa0bcc4e5e389d92c",
+  "method": "Code-only overlays on immutable cooked content; paint has no simulator authority.",
+  "files_sha256": {
+    "evidence/goal53/runtime/v757-service-lane-reference-index.json": "263a3bfa4256093eb95f937fd3a8e6066a17ec86af41f0967e80af8320cd346f",
+    "evidence/goal53/runtime/v758-service-lane-live-trace.json": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+    "evidence/goal53/after/v758-service-lane-shipping-first-frame.png": "c0dfc7ace1ad5106a339e7105a79168a277d4374062df7c362aad36b7d5c2b19",
+    "evidence/goal53/runtime/v757-service-lane-development-build.log": "1acd86d97e87248628539fec3e00cbab2d5421ad94e7e435fa9ea05e7490037a",
+    "evidence/goal53/runtime/v757-service-lane-editor-build.log": "d254d300990d5828c8fc40e886bc07bb0f93b5e0bd1d90643254da2660a09aa7",
+    "evidence/goal53/runtime/v757-service-lane-shipping-build.log": "b25369000413987ebf08a59ce633901337e6c44195c9d0f34667123ecda27f1b"
+  },
+  "visual_review": "Service-lane edges and arrows improve apron orientation. Wide views remain sparse and terrain remains simplified.",
+  "live_result": "Shipping completed 2/2 turnarounds with one reassignment, zero collisions and zero unresolved requests. Manual UI clicks unverified.",
+  "spend_usd": 0
+}

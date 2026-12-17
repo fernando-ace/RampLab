@@ -24,7 +24,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v750 package includes the warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v755 package includes the warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
