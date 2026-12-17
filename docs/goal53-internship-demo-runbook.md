@@ -11,7 +11,7 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v625 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
+The default uses the local v646 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
 
 ## Build the viewer
 
@@ -24,7 +24,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v625 package uses a code-only overlay on the Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v646 package uses a code-only overlay on the Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 

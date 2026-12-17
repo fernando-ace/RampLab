@@ -1,0 +1,18 @@
+{
+  "development_suite": "evidence/goal53/runtime/v644-parked-bridges-full-index.json",
+  "shipping_build_log": "evidence/goal53/runtime/v645-parked-bridge-shipping-build.log",
+  "shipping_binary_sha256": "0474df272c166e3b87a8fc666cadd47ac5301a371549c7f50e084325675530e9",
+  "shipping_package": "artifacts/goal53-bridge-shipping-v646/Windows",
+  "first_frame": "evidence/goal53/after/v647-parked-bridges-shipping-first-frame.png",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "launch_result": "Windowed Shipping produced first frame; process closed after capture.",
+  "manual_controls": "Unverified. Launch did not include manual interaction.",
+  "shipping_log": "Unavailable in this Shipping configuration.",
+  "sha256": {
+    "evidence/goal53/runtime/v644-parked-bridges-full-index.json": "ed35428ae79776699506e13bd894fd44aa2fde4d19fbddf47935805c960a9406",
+    "evidence/goal53/runtime/v645-parked-bridge-shipping-build.log": "611e005dca00757574cf8ac1d9e37362ffb9be742dab41f0e230b0a906e3f97f",
+    "evidence/goal53/after/v647-parked-bridges-shipping-first-frame.png": "e456dcca2c5c5bc3fc42a43ed356477d7e698a9ed4fd78040b208cfbdbe7d905",
+    "scenarios/internship_live_demo.yaml": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08"
+  }
+}

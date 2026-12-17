@@ -2,7 +2,7 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator passes regression. The v630 fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off and manual interaction rehearsal remain open. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The v644 fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off and manual interaction rehearsal remain open. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
@@ -10,9 +10,9 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 | Aircraft service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v630-live-camera-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v630-live-camera-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v644-parked-bridges-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v644-parked-bridges-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v630-live-camera-airport-overview.png) · [Film contact sheet](evidence/goal53/v633-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v630-live-camera-full-index.json)
+[Airport overview](evidence/goal53/after/v644-parked-bridges-airport-overview.png) · [Film contact sheet](evidence/goal53/v633-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v644-parked-bridges-full-index.json)
 
 The review film combines actual packaged viewport footage from separate runs at accelerated simulation speeds. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
@@ -51,7 +51,7 @@ sequenceDiagram
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains and original wheel hardware.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v631-ctest.log) and [13-view performance evidence](evidence/goal53/runtime/v630-live-camera-full-index.json). The v630 fixed samples measured 50.5 to 76.6 FPS and warmed Overview 64.8 to 67.2 FPS on the test host, with zero sampled frames above 500 ms.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v631-ctest.log) and [13-view performance evidence](evidence/goal53/runtime/v644-parked-bridges-full-index.json). The v644 fixed samples measured 60.3 to 79.3 FPS and warmed Overview 64.1 to 66.3 FPS on the test host, with zero sampled frames above 500 ms.
 
 ## Run locally
 
@@ -65,7 +65,7 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v625 Shipping package and the shorter live scenario.
+For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v646 Shipping package and the shorter live scenario.
 
 ## Documentation
 

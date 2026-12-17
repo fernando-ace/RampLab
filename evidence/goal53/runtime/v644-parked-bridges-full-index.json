@@ -1,0 +1,488 @@
+{
+  "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario_override": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "audio_disabled_for_capture": true,
+  "package": "artifacts/goal53-bridge-v642/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-bridge-v642/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366735360,
+      "sha256": "829B6F0B018A7077086A3EAF8924F0574B68FDEC93140022829B498127EFD590"
+    },
+    {
+      "path": "artifacts/goal53-bridge-v642/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10708104,
+      "sha256": "E906E5CA8C64D03C1952DE1C4B7C2D8E79F756078CE2D69C6469B0109CDE0AEB"
+    },
+    {
+      "path": "artifacts/goal53-bridge-v642/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 280864016,
+      "sha256": "5CCB6668698632D1A4A9931A84B6B0424C0CAC9091141E5BCD02EEBF430ABFBB"
+    },
+    {
+      "path": "artifacts/goal53-bridge-v642/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 252744,
+      "sha256": "152A0B732E530724A71F64CAD36E0F919D927F06D1B35BCB0DD8329A84E5E805"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "build_log": {
+    "path": "evidence/goal53/runtime/v641-parked-bridge-build.log",
+    "sha256": "FF64B1835B1F5B9131BB5EAA0609F0BDE9E33F987785BC0CB5CC9EF1324A389A"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 60.3,
+    "reference_fps_max": 79.3,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      64.1,
+      65.6,
+      66.2,
+      66.3
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-airport-overview.png",
+      "image_sha256": "E130636D6E45066942E0D6FB135A196C70F2322A6FA3317BDC2E96B1C4E21866",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-airport-overview.log",
+      "runtime_log_sha256": "9EBAE429E306D3F19408D72C2A315E07A6526768A8D4718DA427E8920F07494B",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-apron-operation.png",
+      "image_sha256": "F5C0538DF7FD38DA7DC62BCFEBD11B4FB00F0200727CF1C8855F779A1C38B619",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-apron-operation.log",
+      "runtime_log_sha256": "02E92F60CE640589A956133A25E355CD3B6CF05A9567CB6233D7FC13BA89F0AF",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        70.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-active-aircraft-service.png",
+      "image_sha256": "E64CD45311FBD43C225911A3B654C9CB9BED1AFE5662FC2689E701B3654A64E0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-active-aircraft-service.log",
+      "runtime_log_sha256": "4AD322917124717F6EEC0F12AF72D0807C81A8903EC42CA5283386565D030A62",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        76.5,
+        78.8,
+        79.1,
+        78.0,
+        78.0,
+        78.1,
+        78.1,
+        78.0,
+        77.5,
+        77.6,
+        77.7,
+        77.7,
+        77.5,
+        77.2,
+        77.0,
+        76.8,
+        76.8,
+        76.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-taxi-operation.png",
+      "image_sha256": "5EAA3AC9C06F2C3E59FF1DD1B3E1DBA9AC9B2CBC598CFA4D4D4C251FADFE2E53",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-taxi-operation.log",
+      "runtime_log_sha256": "0E4880050B6425C9F75E6833C06226E85A76774321D270D608FD0966E14F60CB",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        77.9,
+        79.3,
+        78.1,
+        76.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-runway-environment.png",
+      "image_sha256": "DBC8C009DC423D53AC0E15C87E54A7EA3FCDA51FEA98D777B9BCEBC713CD93A0",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-runway-environment.log",
+      "runtime_log_sha256": "657E9576445D42A74CD0EFB11ABEC94D9E43DDD2E8CE9918E9F4B522D987A659",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.8,
+        73.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-low-angle-aircraft.png",
+      "image_sha256": "B8419EE3F6A037A32192B22421DEEF168D502B6B2BEB1D23BF1EF0A516E0DEE4",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-low-angle-aircraft.log",
+      "runtime_log_sha256": "9BB319E1E41E0ECD9FC689D36AA5726BE02A05D19991B7004B6AA785027C02AB",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-gse-focused.png",
+      "image_sha256": "511C0A349266FC503D5F377100C401AFCA68ADAE8DAE801269A7334CDAA262AD",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-gse-focused.log",
+      "runtime_log_sha256": "82F7CDECF0B35E5800EEC2EC13526E0D932FA59EF841ACE6AF246B91CCC7D42C",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        74.0,
+        75.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-gse-fuel-truck-active.png",
+      "image_sha256": "A3081F34B80E7844BF8066028F24097AB6CD170BCABC9F8800B8EDF411C6C77F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "E3A931F9583BBB0491D6DB87AF8EA2EB7B50DED753716FBBB8D9E9DFB5F6461A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        75.1,
+        77.1,
+        77.8,
+        77.6,
+        77.9,
+        78.3,
+        78.4,
+        78.6,
+        78.3,
+        78.4,
+        78.6,
+        78.5,
+        78.2,
+        78.2,
+        78.2,
+        77.8
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-gse-fuel-truck-follow-side.png",
+      "image_sha256": "4BBFB9BE490A1DA3455E2A0A72FA3108703AEE83F0E1DB44DE706B5C94600CB9",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "F1052A06137AC8E59C331F56581CAC4800EB4AE652C2BBAB74F0C896C1B8316D",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        73.9,
+        76.1,
+        76.5,
+        76.4,
+        77.0,
+        77.4,
+        77.4,
+        77.6,
+        77.3,
+        77.5,
+        77.6,
+        77.7,
+        77.4,
+        77.4,
+        77.4,
+        77.1
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-cinematic-hero.png",
+      "image_sha256": "1E2FD6A5571491FFCC9F5F9AF7FF5BF4D6D80A003FBB2DADBD51F0B0DA357CA1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-cinematic-hero.log",
+      "runtime_log_sha256": "8B651B6BE62512973B1C5E02B69DF89734DFB94E00B1CCC20921A8DEC87BD6CE",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-debug-mode-proof.png",
+      "image_sha256": "DF6E9E3917A67028889E4DA11EACAE6290488FFEF673A4BD2801033C1CA8ED04",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-debug-mode-proof.log",
+      "runtime_log_sha256": "3C23371126CA8772C3D90A6DBD1612AFC2548696B1831E5EC82C0C34F335D82E",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.3,
+        62.6
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+      "image": "evidence/goal53/after/v644-parked-bridges-presentation-mode-proof.png",
+      "image_sha256": "D1BFFCC8F36F668318059CF5731B03B6BBF756F15A6FFBDF3039462AF1C87E8E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-presentation-mode-proof.log",
+      "runtime_log_sha256": "B24D1B55B8B7EA9D53F6527274558B8D10234E20471D6D1799DB0AD6AE0BEF6A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        64.4,
+        65.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "b0cd711562f434a49f95a5f5c5280068807458a2",
+    "image": "evidence/goal53/after/v644-parked-bridges-warmed30-airport-overview.png",
+    "image_sha256": "98AB99F1DC7F582FEDD56CCFA5EFEC687D08F1CE3CA4F032CD591297EA5FAED1",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v644-parked-bridges-warmed30-airport-overview.log",
+    "runtime_log_sha256": "F3D5BC2D2FFF4C4C5FA62D5398AD0A8661BA9DE179D918B5D56BB3E9816FB557",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      64.1,
+      65.6,
+      66.2,
+      66.3
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
