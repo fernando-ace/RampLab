@@ -112,6 +112,15 @@ PRESENTATION_CHAPTERS = (
 )
 
 
+# The equipment insert is explicitly identified as static staging.
+EQUIPMENT_CHAPTERS = (
+    (0, 4, 'RampLab | Airside simulation'),
+    (4, 8, 'Equipment yard | staged belt loader'),
+    (8, 15, '01  Taxi | C++23 route state'),
+    (15, 19, '02  Aircraft movement | deterministic replay'),
+) + PRESENTATION_CHAPTERS[3:]
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open('rb') as stream:
@@ -124,36 +133,44 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--timeline', choices=('current', 'v247', 'v263', 'v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462'), default='current')
+    parser.add_argument('--timeline', choices=('current', 'v247', 'v263', 'v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570'), default='current')
     parser.add_argument('--baggage-input', type=Path)
     parser.add_argument('--taxi-input', type=Path)
     parser.add_argument('--baggage-detail-input', type=Path)
+    parser.add_argument('--equipment-input', type=Path)
     args = parser.parse_args()
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
                 'v348': VIEWPORT_CHAPTERS, 'v356': VIEWPORT_CHAPTERS, 'v400': RECOVERY_CHAPTERS,
-                'v462': PRESENTATION_CHAPTERS}[args.timeline]
+                'v462': PRESENTATION_CHAPTERS, 'v570': EQUIPMENT_CHAPTERS}[args.timeline]
     cuts = PEARL_CUTS if args.timeline == 'v263' else CUTS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
         parser.error('Input must exist and output and metadata must be new')
-    if args.timeline in ('v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462'):
+    if args.timeline in ('v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570'):
         if not args.baggage_input or not args.baggage_input.is_file():
             parser.error('v271 requires an existing --baggage-input capture')
-        shots = VIEWPORT_SHOTS if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462') else GROUNDED_SHOTS
+        shots = VIEWPORT_SHOTS if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570') else GROUNDED_SHOTS
         sources = {'main': source, 'baggage': args.baggage_input.resolve()}
-        if args.timeline in ('v348', 'v356', 'v400', 'v462'):
+        if args.timeline in ('v348', 'v356', 'v400', 'v462', 'v570'):
             if not args.taxi_input or not args.taxi_input.is_file():
                 parser.error('v348 requires an existing --taxi-input capture')
             sources['taxi'] = args.taxi_input.resolve()
             shots = (('main', 0, 7), ('taxi', 0, 8), ('main', 15, 23),
                      ('baggage', 40, 48), ('main', 35, 60), ('main', 63, 82))
-        if args.timeline in ('v356', 'v400', 'v462'):
+        if args.timeline in ('v356', 'v400', 'v462', 'v570'):
             if not args.baggage_detail_input or not args.baggage_detail_input.is_file():
                 parser.error('v356 requires an existing --baggage-detail-input capture')
             sources['baggage_detail'] = args.baggage_detail_input.resolve()
             shots = (('main', 0, 7), ('taxi', 0, 8), ('main', 15, 23),
                      ('baggage_detail', 1, 7), ('baggage', 40, 42),
+                     ('main', 35, 60), ('main', 63, 82))
+        if args.timeline == 'v570':
+            if not args.equipment_input or not args.equipment_input.is_file():
+                parser.error('v570 requires an existing --equipment-input capture')
+            sources['equipment'] = args.equipment_input.resolve()
+            shots = (('main', 0, 4), ('equipment', 0, 4), ('taxi', 0, 7),
+                     ('main', 15, 23), ('baggage_detail', 1, 7), ('baggage', 40, 42),
                      ('main', 35, 60), ('main', 63, 82))
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
@@ -173,14 +190,14 @@ def main():
                'drawbox=x=40:y=38:w=5:h=102:color=0xeab34d:t=fill',
                f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
                'x=64:y=49:fontsize=19:fontcolor=0xeab34d']
-    if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462'):
+    if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570'):
         overlay = [
             'drawbox=x=40:y=ih-132:w=690:h=92:color=0x111d27@0.86:t=fill',
             'drawbox=x=40:y=ih-132:w=5:h=92:color=0xeab34d:t=fill',
             f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  AIRSIDE SIMULATION':"
             'x=62:y=h-122:fontsize=17:fontcolor=0xeab34d',
         ]
-    if args.timeline == 'v462':
+    if args.timeline in ('v462', 'v570'):
         overlay = [
             'drawbox=x=40:y=ih-154:w=790:h=114:color=0x111d27@0.90:t=fill',
             'drawbox=x=40:y=ih-154:w=5:h=114:color=0xeab34d:t=fill',
@@ -202,19 +219,22 @@ def main():
             'Three synthetic flights complete their departures',
             'Presentation viewer renders simulator state  /  synthetic demo',
         )
+        if args.timeline == 'v570':
+            notes = (notes[0], 'Static equipment staged in the synthetic yard',
+                     notes[1], notes[2], *notes[3:])
         for (start, end, _), note in zip(chapters, notes, strict=True):
             overlay.append(f"drawtext=fontfile='{font_arg}':text='{note}':x=62:y=h-78:"
                            f"fontsize=17:fontcolor=0xd2dce2:enable='gte(t,{start})*lt(t,{end})'")
     for start, end, title in chapters:
-        position = 'x=62:y=h-95:fontsize=25' if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462') else 'x=64:y=82:fontsize=30'
-        if args.timeline == 'v462':
+        position = 'x=62:y=h-95:fontsize=25' if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570') else 'x=64:y=82:fontsize=30'
+        if args.timeline in ('v462', 'v570'):
             position = 'x=62:y=h-116:fontsize=27'
         overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':{position}:"
                        f"fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
     filters.append(f'{inputs}concat=n={len(shots)}:v=1:a=0[cut]')
     filters.append('[cut]' + ','.join(overlay) + '[out]')
     output.parent.mkdir(parents=True, exist_ok=True)
-    timing = (['-r', '24', '-fps_mode', 'cfr'] if args.timeline in ('v344', 'v348', 'v356', 'v400', 'v462') else
+    timing = (['-r', '24', '-fps_mode', 'cfr'] if args.timeline in ('v344', 'v348', 'v356', 'v400', 'v462', 'v570') else
               ['-r', '30', '-fps_mode', 'cfr'] if args.timeline in ('v271', 'v315') else ['-fps_mode', 'vfr'])
     command += ['-filter_complex', ';'.join(filters), '-map', '[out]', '-an',
                 *timing, '-c:v', 'libx264', '-threads', '8', '-preset', 'fast', '-crf', '20',

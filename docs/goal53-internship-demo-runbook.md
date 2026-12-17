@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v562-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v573-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -28,13 +28,13 @@ The packaging script uses a short filesystem cook path and stages a Shipping pac
 
 ## Rebuild the review film
 
-The [v561 edit record](../evidence/goal53/runtime/v561-review.json) records source hashes and shot intervals. The source recordings remain local under artifacts. The score is synthesized locally and the video frames are stream-copied. Install the free local video tooling described in tools/goal53/record_goal53_video_requirements.txt. Choose new output paths for each run.
+The [v561 edit record](../evidence/goal53/runtime/v572-review.json) records source hashes and shot intervals. The source recordings remain local under artifacts. The score is synthesized locally and the video frames are stream-copied. Install the free local video tooling described in tools/goal53/record_goal53_video_requirements.txt. Choose new output paths for each run.
 
-After building a Development package, capture the showcase and two detail views with tools/goal53/stream_goal53_packaged_viewport.py. The v558–v560 capture records in evidence/goal53/runtime record the exact speeds, start times and camera options. The following commands reproduce the edit from those local captures.
+After building a Development package, capture the showcase and two detail views with tools/goal53/stream_goal53_packaged_viewport.py. The v558-v560 and v571 capture records in evidence/goal53/runtime record the exact speeds, start times and camera options. The following commands reproduce the edit from those local captures.
 
 ```powershell
 $media = 'artifacts/goal53-demo-readiness-v558'
-python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v558-showcase.mp4" --baggage-input "$media/v559-baggage.mp4" --taxi-input "$media/v560-taxi.mp4" --baggage-detail-input "$media/v559-baggage.mp4" --output "$media/rebuilt-review.mp4"
+python tools/goal53/assemble_goal53_showcase.py --timeline v570 --input "$media/v558-showcase.mp4" --baggage-input "$media/v559-baggage.mp4" --taxi-input "$media/v560-taxi.mp4" --baggage-detail-input "$media/v559-baggage.mp4" --equipment-input "$media/v571-loader-detail.mp4" --output "$media/rebuilt-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-review.mp4" --output "$media/rebuilt-scored.mp4" --duration 75
 ```
 

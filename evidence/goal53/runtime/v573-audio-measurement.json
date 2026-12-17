@@ -1,0 +1,6 @@
+{
+  "integrated_lufs": -21.8,
+  "true_peak_dbfs": -9.3,
+  "method": "FFmpeg ebur128=peak=true",
+  "subjective_listening": "unverified"
+}
