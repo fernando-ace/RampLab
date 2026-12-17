@@ -1,0 +1,23 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-presenter-hud-v579/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-presenter-hud-v579/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "ebc2fe9ddfbc7c8803e2547a0e331f93b1c1ec8e815627f009349cc2f2e752b8",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": "CEO Hero",
+  "presenter_hud": true,
+  "simulation_preroll_seconds": 1200,
+  "rhi_override": "default",
+  "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
+  "camera_sequence": "one-shot camera override",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "target_fps": 24,
+  "startup_settle_seconds": 0.0,
+  "expected_frames": 288,
+  "preview_only": true,
+  "capture_wall_seconds": 14.12,
+  "video": "artifacts/goal53-demo-readiness-v580/v583-hero.mp4"
+}
