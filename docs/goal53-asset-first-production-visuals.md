@@ -1,61 +1,31 @@
 # RampLab Goal 53 - Internship Demonstration Readiness
 
-## Objective and acceptance criteria
+## Active objective and acceptance criteria
 
-### Internship demonstration readiness
+Prepare the most compelling realistic RampLab demonstration achievable with the existing project for a prospective internship conversation with the CEO of Autonoma.ai. Evaluate the actual presentation from the perspective of a simulation technology CEO assessing a software engineering intern.
 
-This is the active Goal 53 continuation objective. Earlier sections and capture reports retain their historical results. Evaluate completion using the criteria below and the unchanged original safety and runtime gates.
-
-The immediate audience is the CEO of Autonoma.ai in an internship conversation. Aim for the most impressive realistic demonstration achievable with the existing project, using a coherent synthetic airport comparable in presentation style to Autoverse. Show taxiing, ground service equipment, baggage handling and turnarounds, including an operational disruption and intelligent recovery driven by the deterministic C++23 engine. Use cinematic framing, realistic lighting, environmental detail and smooth movement. Make the technical boundary and simulated capabilities clear.
-
-
-Prepare RampLab for a compelling, reliable demonstration to the CEO of Autonoma.ai during an internship conversation. Use the existing synthetic Demo Airport and the deterministic C++23 simulator. Evaluate the result from the perspective of a simulation technology CEO assessing a prospective software engineering intern. Prioritize the improvements with the greatest visible and explanatory impact, using lessons from previous packaged reviews.
-
-### Presentation priorities
-
-The immediate deliverable is a credible internship demonstration for Autonoma.ai. Prioritize visible airport realism, readable operational decisions and a polished presentation sequence using the existing synthetic scenario. Continue improving the demo with available zero-cost resources even when premium assets or KAUO evidence are unavailable. Preserve the original safety and performance thresholds.
+Use the fictional Demo Airport and authoritative deterministic C++23 simulator. Prioritize visible realism, clear operational decisions and a reliable presentation workflow. Review previous Goal 53 captures and favor changes with the greatest visual and explanatory impact. Synthetic capabilities must remain clearly distinguished from production-ready or certified capabilities.
 
 ### Acceptance criteria
 
 | Criterion | Evidence required to pass |
 | --- | --- |
-| Realistic airport presentation | Directly review packaged-runtime captures for a coherent airport comparable in presentation style to Autoverse. Aircraft, GSE, pavement, markings, infrastructure, lighting and terrain must read credibly. Retain all original views and establish at least three portfolio-worthy views. |
-| Visible operations | Show aircraft taxiing, ground service equipment movement, baggage handling and turnarounds. Match visible actions to authoritative simulator snapshots and events. |
-| Disruption and recovery | Show a disruption and intelligent recovery, including the cart outage and backup reassignment when using the current scenario. Verify the sequence against simulator events. |
-| Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Avoid distracting debug overlays and repetitive shots. |
-| Demonstration film | Deliver and review a compelling 60–90 second video sourced from actual packaged runtime footage. Record source provenance, continuity and review findings. |
-| Live demonstration | Rehearse the documented packaged launch and presenter workflow through the disruption and recovery. Record results and any limitations. |
-| GitHub presentation | Review the README for an accurate architecture diagram, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit synthetic capability boundaries. |
-| Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record build, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
+| Airport realism | Inspect actual packaged-runtime overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. Aircraft, equipment, pavement, infrastructure, lighting and terrain must form a coherent, credible airport comparable in presentation style to Autoverse. At least three views must be portfolio-worthy. |
+| Operational demonstration | Show aircraft taxiing, GSE movement, baggage handling and turnarounds. Verify visible actions against authoritative C++23 snapshots and events. |
+| Disruption and recovery | Show an operational disruption and intelligent recovery, including the baggage-cart outage and backup reassignment in the current scenario. Verify the sequence against simulator events. |
+| Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Keep presentation views free of distracting debug clutter. |
+| Demonstration video | Deliver and critically review a compelling 60–90 second video sourced from actual packaged runtime footage. Record provenance, continuity, framing and recovery readability. |
+| Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Document the workflow, observed results and a fallback if the live run fails. |
+| GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
+| Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
-### Deliverables and decision rule
+### Scope and completion decision
 
-- Publish-ready repository documentation with architecture diagrams, technical accomplishments, actual runtime screenshots and clear local instructions. Preparing the README does not authorize pushing or publishing.
-- A compelling 60–90 second demonstration video from actual packaged runtime footage, with traceable provenance and a reliable live demonstration workflow.
-- Inspect actual packaged captures iteratively and record the remaining visual deficiencies. A successful build, passing tests, editor views or offline renders alone cannot establish readiness.
-- Prioritize high-impact improvements. Do not wait for production assets, KAUO data or unnecessary architectural expansion when the synthetic demonstration can progress.
-- Zero spending is authorized. Do not purchase assets, initiate subscriptions or paid services, or make financial commitments.
+Unreal renders simulator snapshots and events and selects presentation cameras. Operational movement, assignments and recovery remain under C++23 authority. Preserve safety validation and the separation between synthetic scenery and evidence-constrained KAUO geometry.
 
-### Visual and presentation sign-off
+Do not let unavailable production assets, KAUO data or unnecessary architectural expansion prevent a compelling synthetic demonstration. Prioritize high-impact improvements using original or legally usable zero-cost resources. No spending, purchases, subscriptions, paid services, payment trials, acceptance of account terms or financial commitments are authorized.
 
-Review the actual packaged runtime from the perspective of a simulation technology CEO. Record a pass, fail or unverified result for each item below, with links to the captures or rehearsal evidence.
-
-- Aircraft have credible silhouettes, cockpit, landing gear, materials and shadows at overview, apron and low camera distances. Use visual variation without changing simulator identities.
-- Baggage tractors, carts, tugs and service vehicles are recognizable without labels. Show their movement and service interactions against authoritative snapshots.
-- Pavement reads as continuous airport surfaces with credible markings. Infrastructure, terrain and lighting form a coherent airport, and major routes remain clear.
-- Review overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. At least three must be suitable for a public project page.
-- Review the 60–90 second packaged-runtime film for framing, continuity, smooth movement, readable recovery and accurate claims. Rehearse the live launch, camera controls and disruption recovery, including a fallback if the live run fails.
-- The README must explain architecture, technical accomplishments, runtime evidence and launch steps. Clearly label synthetic capabilities and evidence limitations.
-
-A visual failure or unverified live rehearsal prevents completion even when builds and tests pass. Keep the original fixed-view performance thresholds, safety validation and deterministic regression intact. Do not expand the architecture or wait for KAUO data or premium assets when the synthetic demo can be improved independently. No purchases, subscriptions, paid APIs, billable services, payment trials or acceptance of account terms are authorized.
-
-### Scope and completion
-
-Unreal presents simulator snapshots and events. Operational movement, decisions and recovery remain under C++23 authority. Preserve safety validation and the separation between synthetic scenery and evidence-constrained KAUO geometry.
-
-Prefer original or legally usable assets and the existing architecture. Missing production-quality assets, KAUO data limitations and optional architectural expansion must not prevent work on the synthetic demonstration. Spend is strictly zero. Do not purchase assets or services, start paid trials, accept account terms or make financial commitments.
-
-Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
+Inspect actual packaged captures iteratively and record pass, fail or unverified results. Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow genuinely pass the criteria above. Passing automated tests, builds, editor screenshots or offline renders alone cannot establish readiness. Preserve failed and historical evidence.
 
 ### Current acceptance matrix
 
@@ -63,11 +33,11 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 | --- | --- |
 | Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v709-presenter-trace-airport-overview.png) and [cinematic view](../evidence/goal53/after/v709-presenter-trace-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
 | Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v702-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v709-presenter-trace-full-index.json) records simulator state. Visual clarity across all views remains open. |
-| Disruption and recovery | PASS for recorded event evidence. The [live event trace](../evidence/goal53/runtime/v568-live-events.jsonl) and [Shipping readiness frame](../evidence/goal53/after/v578-shipping-hud-ready.png) show the outage and reassignment. The [Shipping receipt](../evidence/goal53/runtime/v707-live-presenter-trace.json) confirms two completed turnarounds, one reassignment and zero collisions or unresolved requests. Manual interaction remains unverified. |
-| Cinematic presentation and film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v702-review.mp4), [contact sheet](../evidence/goal53/v702-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v702-review.json) document packaged footage. Repeated framing and sparse wide views remain. Subjective audio review is open. |
-| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v707-live-trace-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v707-live-trace-provenance.json) verify launch. Manual controls remain unverified. |
+| Disruption and recovery | PASS for recorded event evidence. The [live event trace](../evidence/goal53/runtime/v568-live-events.jsonl) and [Shipping readiness frame](../evidence/goal53/after/v578-shipping-hud-ready.png) show the outage and reassignment. The [v751 Shipping receipt](../evidence/goal53/runtime/v751-camera-hold-live-trace.json) confirms two completed turnarounds, one reassignment and zero collisions or unresolved requests. The packaged camera-hold check passed across an automatic cut and resumed the director. Manual UI clicks remain unverified. |
+| Cinematic presentation and film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v729-review.mp4), [contact sheet](../evidence/goal53/v729-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v729-review.json) document packaged footage. Repeated framing and sparse wide views remain. Subjective audio review is open. |
+| Live workflow | PARTIAL. The [v751 Shipping first frame](../evidence/goal53/after/v751-camera-hold-live-first-frame.png) and [provenance](../evidence/goal53/runtime/v751-camera-hold-provenance.json) verify launch. The packaged camera-hold check passed across an automatic cut and resumed the director. Manual UI clicks remain unverified. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v709 suite](../evidence/goal53/runtime/v709-presenter-trace-full-index.json) covers 12 fixed views at 45.4–79.9 FPS and warmed Overview at 63.4–65.9 FPS, with zero sampled frames over 500 ms. |
+| Runtime performance | PASS on the test host. The [v752 suite](../evidence/goal53/runtime/v752-camera-hold-reference-index.json) covers 12 fixed views at 59.7–79.8 FPS and warmed Overview at 62.6–65.7 FPS, with zero sampled frames over 500 ms. |
 | Determinism and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v631-ctest.log). Existing simulator authority and safety checks remain intact. KAUO remains `DATA_BLOCKED` and spend is zero. |
 
 Goal 53 remains active. The visual and live rehearsal gates prevent completion.
