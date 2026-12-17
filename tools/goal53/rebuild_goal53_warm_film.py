@@ -35,6 +35,10 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     record = json.loads(args.sources.read_text(encoding="utf-8"))
+    event_record = record.get("events")
+    events = ROOT / event_record["path"] if event_record else EVENTS
+    if event_record and (not events.is_file() or digest(events) != event_record["sha256"]):
+        parser.error("Missing or changed simulator event trace")
     sources = record["source_captures"]
     paths = {}
     names = ["main", *FLAGS] + (["departure"] if "departure" in sources else [])
@@ -60,12 +64,12 @@ def main():
     if "departure" in paths:
         flags.extend(("--departure-input", paths["departure"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
-        "--output", edit, "--service-detail-start", 8, "--context-start", 8, *flags)
+        "--output", edit, "--service-detail-start", 8, "--context-start", record.get("context_start", 8), *flags)
     run("add_goal53_original_score.py", "--input", edit, "--output", score, "--duration", 75)
-    run("add_goal53_recovery_trace.py", "--input", score, "--events", EVENTS, "--output", final)
+    run("add_goal53_recovery_trace.py", "--input", score, "--events", events, "--output", final)
     (output / "film-provenance.json").write_text(json.dumps({
         "status": "Packaged warm-light review film",
-        "source_captures": sources, "events_sha256": digest(EVENTS),
+        "source_captures": sources, "events_sha256": digest(events),
         "review_sha256": digest(final), "spend_usd": 0,
     }, indent=2) + "\n", encoding="utf-8")
 
