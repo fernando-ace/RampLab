@@ -14,7 +14,7 @@ FLAGS = {
     "hero": "--hero-input", "live_baggage": "--live-baggage-input",
     "establishing": "--establishing-input", "stand": "--stand-input",
     "close_baggage": "--close-baggage-input", "service_detail": "--service-detail-input",
-    "context": "--context-input", "departure": "--departure-input",
+    "context": "--context-input",
 }
 
 
@@ -37,7 +37,8 @@ def main():
     record = json.loads(args.sources.read_text(encoding="utf-8"))
     sources = record["source_captures"]
     paths = {}
-    for name in ("main", *FLAGS):
+    names = ["main", *FLAGS] + (["departure"] if "departure" in sources else [])
+    for name in names:
         entry = sources[name]
         path = ROOT / entry["path"]
         if not path.is_file() or digest(path) != entry["sha256"]:
@@ -56,6 +57,8 @@ def main():
     flags = []
     for name, flag in FLAGS.items():
         flags.extend((flag, paths[name]))
+    if "departure" in paths:
+        flags.extend(("--departure-input", paths["departure"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
         "--output", edit, "--service-detail-start", 8, "--context-start", 8, *flags)
     run("add_goal53_original_score.py", "--input", edit, "--output", score, "--duration", 75)
