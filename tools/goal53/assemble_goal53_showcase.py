@@ -143,6 +143,7 @@ def main():
     parser.add_argument('--establishing-input', type=Path)
     parser.add_argument('--stand-input', type=Path, help='Optional packaged overhead stand shot for the v589 edit')
     parser.add_argument('--close-baggage-input', type=Path, help='Optional packaged close baggage-train shot for the v589 edit')
+    parser.add_argument('--service-detail-input', type=Path, help='Optional packaged front-quarter service view for the v589 edit')
     args = parser.parse_args()
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
@@ -205,6 +206,13 @@ def main():
                     '04  Baggage cart outage | backup train' if start == 23 else
                     '05  AX101 | baggage service' if start == 27 else title)
                     for start, end, title in chapters)
+            if args.service_detail_input:
+                if not args.service_detail_input.is_file():
+                    parser.error('--service-detail-input must be an existing packaged capture')
+                sources['service_detail'] = args.service_detail_input.resolve()
+                # Replace four seconds of the repeated service view while preserving
+                # the 75-second timeline and its simulator-event captions.
+                shots = shots[:8] + (('service_detail', 3, 7), ('main', 39, 51)) + shots[9:]
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}
