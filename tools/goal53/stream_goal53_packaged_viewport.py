@@ -30,6 +30,7 @@ def main() -> None:
     parser.add_argument("--duration", type=int, default=75)
     parser.add_argument("--fps", type=int, choices=(24, 30), default=30)
     parser.add_argument("--playback-speed", type=float, default=45)
+    parser.add_argument("--cinematic-light", action="store_true", help="Use warm synthetic presentation lighting")
     parser.add_argument("--camera")
     parser.add_argument("--start-second", type=int, default=0)
     parser.add_argument("--capture-delay", type=int, default=4)
@@ -82,6 +83,8 @@ def main() -> None:
             f"-RampLabVideoCaptureFrames={total_frames}", f"-RampLabVideoCaptureDelaySeconds={args.capture_delay}",
             "-RampLabHideControlPanel", f'-abslog="{log_path}"',
         ]
+        if args.cinematic_light:
+            command += ["-RampLabCinematicLight"]
         if args.start_second:
             command += [f"-RampLabCaptureStartSecond={args.start_second}"]
         if args.baggage_detail:
@@ -233,6 +236,7 @@ def main() -> None:
                 "scenario": recorder.portable_path(scenario),
                 "scenario_sha256": recorder.file_sha256(scenario),
                 "camera": args.camera, "baggage_detail_camera": args.baggage_detail,
+                "cinematic_light": args.cinematic_light,
                 "playback_speed": args.playback_speed, "target_fps": fps,
                 "simulation_start_second": args.start_second, "capture_delay_seconds": args.capture_delay,
                 "viewport_manifest": manifest, "adjacent_identical_raw_frames": duplicate_frames,

@@ -127,6 +127,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--camera", help="Optional one-shot camera override; omit to use the runtime demo sequence")
     parser.add_argument("--baggage-detail", action="store_true", help="Use the runtime's close baggage-train camera")
+    parser.add_argument("--cinematic-light", action="store_true", help="Use the warm synthetic presentation lighting")
     parser.add_argument("--presenter-hud", action="store_true", help="Include the simulator event panel in the window capture")
     parser.add_argument("--start-second", type=int, default=0, help="Replay the authoritative scenario to this capture start time")
     parser.add_argument("--rhi", choices=("default", "d3d11"), default="default",
@@ -189,6 +190,8 @@ def main() -> None:
     ]
     if args.rhi == "d3d11":
         command.append("-d3d11")
+    if args.cinematic_light:
+        command.append("-RampLabCinematicLight")
     if args.presenter_hud:
         command.append("-RampLabPresenterHUD")
     if args.baggage_detail:
@@ -304,6 +307,7 @@ def main() -> None:
         "camera": args.camera,
         "baggage_detail_camera": args.baggage_detail,
         "presenter_hud": args.presenter_hud,
+        "cinematic_light": args.cinematic_light,
         "simulation_preroll_seconds": args.start_second,
         "rhi_override": args.rhi,
         "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",

@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-trace-shipping-v706\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-cinematic-light-shipping-v722\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_live_demo.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -7,7 +7,8 @@ param(
     [ValidateRange(15, 300)]
     [int]$StartupTimeoutSeconds = 180,
     [switch]$Windowed,
-    [switch]$BaggageDetail
+    [switch]$BaggageDetail,
+    [switch]$Daylight
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,6 +50,7 @@ try {
         if ($FixedCamera -notmatch '^[A-Za-z0-9_ ]+$') { throw 'Invalid camera preset.' }
         $arguments += "-RampLabCameraPreset=$($FixedCamera.Replace(' ', '_'))", '-RampLabFixedCamera'
     }
+    if (-not $Daylight) { $arguments += '-RampLabCinematicLight' }
     if ($BaggageDetail) { $arguments += '-RampLabBaggageDetailCamera' }
     if ($Windowed) { $arguments += '-windowed' }
     else { $arguments += '-fullscreen' }
@@ -64,6 +66,7 @@ try {
             [pscustomobject]@{
                 Status = 'Ready: packaged viewport produced its first frame'
                 ProcessId = $process.Id
+                Lighting = $(if ($Daylight) { 'Daylight' } else { 'Warm afternoon' })
                 PlaybackSpeed = $PlaybackSpeed
                 Scenario = $resolvedScenario
                 RuntimeLog = $logPath
