@@ -44,13 +44,13 @@ Goal 53 is complete only when the visual and technical demonstration, film, READ
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v644-parked-bridges-airport-overview.png) and [cinematic view](../evidence/goal53/after/v644-parked-bridges-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
-| Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v666-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v644-parked-bridges-full-index.json) records simulator state. Visual clarity across all views remains open. |
+| Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v667-service-angle-airport-overview.png) and [cinematic view](../evidence/goal53/after/v667-service-angle-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
+| Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v666-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) records simulator state. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded event evidence. The [live event trace](../evidence/goal53/runtime/v568-live-events.jsonl) and [Shipping readiness frame](../evidence/goal53/after/v578-shipping-hud-ready.png) show the outage and reassignment. Live manual interaction remains unverified. |
 | Cinematic presentation and film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v666-review.mp4), [contact sheet](../evidence/goal53/v666-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v666-review.json) document packaged footage. Repeated framing and sparse wide views remain. Subjective audio review is open. |
-| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v647-parked-bridges-shipping-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v647-parked-bridge-shipping-provenance.json) verify launch. Manual controls remain unverified. |
+| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v670-service-shipping-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v670-service-shipping-provenance.json) verify launch. Manual controls remain unverified. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v630 suite](../evidence/goal53/runtime/v644-parked-bridges-full-index.json) covers 12 fixed views at 60.3–79.3 FPS and warmed Overview at 64.1–66.3 FPS, with zero sampled frames over 500 ms. |
+| Runtime performance | PASS on the test host. The [v630 suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) covers 12 fixed views at 48.0–77.1 FPS and warmed Overview at 63.8–65.6 FPS, with zero sampled frames over 500 ms. |
 | Determinism and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v631-ctest.log). Existing simulator authority and safety checks remain intact. KAUO remains `DATA_BLOCKED` and spend is zero. |
 
 Goal 53 remains active. The visual and live rehearsal gates prevent completion.
@@ -5305,3 +5305,10 @@ The [75-second review film](../evidence/goal53/ramplab-internship-v650-review.mp
 ## v666 front-quarter service film
 
 The [75-second film](../evidence/goal53/ramplab-internship-v666-review.mp4) adds a front-quarter view of the assigned baggage train and aircraft during the service sequence. The [capture provenance](../evidence/goal53/runtime/v663-service-angle-provenance.json), [edit record](../evidence/goal53/runtime/v665-film-edit.json) and [score verification](../evidence/goal53/ramplab-internship-v666-review.json) identify the sources and verify 1,800 unchanged decoded frames after audio muxing. The [contact sheet](../evidence/goal53/v666-review-contact.jpg) shows improved service framing alongside remaining repetitive wide shots. This is a review draft. Manual controls and subjective audio listening remain unverified.
+
+
+## v667 service angle and runtime validation
+
+The demo service camera now frames nearby assigned equipment from the aircraft front quarter. The [packaged service frame](../evidence/goal53/after/v663-service-front-quarter.png) shows the aircraft and baggage train together. The change affects camera composition only. The original fixed Follow Vehicle view remains unchanged.
+
+The [v667 full suite](../evidence/goal53/runtime/v667-service-angle-full-index.json) captured all 12 fixed views with simulator state. Fixed samples measured 48.0–77.1 FPS and warmed Overview 63.8–65.6 FPS, with zero sampled frames above 500 ms. The [Shipping launch record](../evidence/goal53/runtime/v670-service-shipping-provenance.json) verifies the [first frame](../evidence/goal53/after/v670-service-shipping-first-frame.png). Manual control rehearsal remains open. Visual sign-off remains open.

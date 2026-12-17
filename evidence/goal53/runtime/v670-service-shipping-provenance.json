@@ -1,0 +1,17 @@
+{
+  "development_suite": "evidence/goal53/runtime/v667-service-angle-full-index.json",
+  "shipping_build_log": "evidence/goal53/runtime/v668-service-angle-shipping-build.log",
+  "shipping_binary_sha256": "734a0d715cc40d9d1c510df459e05d5bcc125d489af391c66a1b31c454e76033",
+  "shipping_package": "artifacts/goal53-service-shipping-v669/Windows",
+  "first_frame": "evidence/goal53/after/v670-service-shipping-first-frame.png",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "launch_result": "Windowed Shipping produced a first frame; process closed after capture.",
+  "manual_controls": "Unverified. Launch did not include manual interaction.",
+  "sha256": {
+    "evidence/goal53/runtime/v667-service-angle-full-index.json": "ec9744a026bb26f111f0642dd86c9d10bb9ae9fe9231356705efbe7a580d3e47",
+    "evidence/goal53/runtime/v668-service-angle-shipping-build.log": "173ec590e086ba51ef56a936b82740ac2cb3d6367f5d7b0271f6b89782db110d",
+    "evidence/goal53/after/v670-service-shipping-first-frame.png": "1f61ad8e76f2db6a47a546580678c40a4be9270dc0d44f362d2b0e725a57b0b5",
+    "scenarios/internship_live_demo.yaml": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08"
+  }
+}
