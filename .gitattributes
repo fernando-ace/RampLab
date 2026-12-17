@@ -153,3 +153,6 @@ evidence/goal53/runtime/v614-localized-pours-*.log -text
 
 
 evidence/goal53/runtime/v615-terminal-links-*.log -text
+
+
+evidence/goal53/runtime/v616-terminal-links-*.log -text
