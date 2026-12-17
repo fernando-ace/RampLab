@@ -14,8 +14,8 @@ SHOTS = {
     "stand": ("Demo Stand Follow", 1400, 5, 7, False),
     "close_baggage": ("Demo Baggage Follow", 1280, 5, 10, True),
     "live_baggage": ("Demo Baggage Follow", 1280, 5, 10, False),
-    "service_detail": ("Demo Service Follow", 1280, 5, 10, False),
-    "context": ("Demo Service Context", 1280, 5, 11, False),
+    "service_detail": ("Demo Service Follow", 1250, 5, 12, False),
+    "context": ("Demo Service Context", 1250, 5, 12, False),
     "hero": ("CEO Hero", 1200, 10, 14, False),
 }
 
@@ -53,6 +53,8 @@ def main():
                    "--output", str(video), "--camera", camera, "--start-second", str(start),
                    "--playback-speed", str(speed), "--duration", str(duration), "--fps", "30",
                    "--cinematic-light", "--preview"]
+        if name in ("service_detail", "context"):
+            command.extend(("--startup-settle-seconds", "10"))
         if detail:
             command.append("--baggage-detail")
         print("Capturing " + name, flush=True)

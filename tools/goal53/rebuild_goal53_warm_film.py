@@ -57,7 +57,7 @@ def main():
     for name, flag in FLAGS.items():
         flags.extend((flag, paths[name]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
-        "--output", edit, *flags)
+        "--output", edit, "--service-detail-start", 8, "--context-start", 8, *flags)
     run("add_goal53_original_score.py", "--input", edit, "--output", score, "--duration", 75)
     run("add_goal53_recovery_trace.py", "--input", score, "--events", EVENTS, "--output", final)
     (output / "film-provenance.json").write_text(json.dumps({

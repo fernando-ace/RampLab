@@ -145,7 +145,11 @@ def main():
     parser.add_argument('--close-baggage-input', type=Path, help='Optional packaged close baggage-train shot for the v589 edit')
     parser.add_argument('--service-detail-input', type=Path, help='Optional packaged front-quarter service view for the v589 edit')
     parser.add_argument('--context-input', type=Path, help='Optional packaged terminal-context service shot')
+    parser.add_argument('--service-detail-start', type=float, default=3, help='Source start for the service shot')
+    parser.add_argument('--context-start', type=float, default=5, help='Source start for the context shot')
     args = parser.parse_args()
+    if args.service_detail_start < 0 or args.context_start < 0:
+        parser.error('Shot start times must be nonnegative')
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
                 'v348': VIEWPORT_CHAPTERS, 'v356': VIEWPORT_CHAPTERS, 'v400': RECOVERY_CHAPTERS,
@@ -213,7 +217,7 @@ def main():
                 sources['service_detail'] = args.service_detail_input.resolve()
                 # Replace four seconds of the repeated service view while preserving
                 # the 75-second timeline and its simulator-event captions.
-                shots = shots[:8] + (('service_detail', 3, 7), ('main', 39, 51)) + shots[9:]
+                shots = shots[:8] + (('service_detail', args.service_detail_start, args.service_detail_start + 4), ('main', 39, 51)) + shots[9:]
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}
@@ -221,7 +225,7 @@ def main():
         if args.timeline != 'v589' or not args.context_input.is_file():
             parser.error('--context-input requires v589 and an existing packaged capture')
         sources['context'] = args.context_input.resolve()
-        shots = shots[:3] + (('context', 5, 9),) + shots[4:]
+        shots = shots[:3] + (('context', args.context_start, args.context_start + 4),) + shots[4:]
         chapters = tuple((start, end, '02  Airport context | service activity' if start == 15 else title)
                          for start, end, title in chapters)
     font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
