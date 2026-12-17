@@ -40,7 +40,22 @@ Prefer original or legally usable assets and the existing architecture. Missing 
 
 Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
 
-### Latest packaged assessment — v578 and v579
+### Current acceptance matrix
+
+| Criterion | Status and evidence |
+| --- | --- |
+| Airport realism and three portfolio views | FAIL. The [Overview](../evidence/goal53/after/v630-live-camera-airport-overview.png) and [cinematic view](../evidence/goal53/after/v630-live-camera-cinematic-hero.png) show the current synthetic scene. Wide apron density and distant terrain remain weak. Three portfolio-worthy views have not been demonstrated. |
+| Taxi, baggage and turnarounds | PARTIAL. The [packaged baggage close-up](../evidence/goal53/after/v632-close-baggage-train.png) and [film](../evidence/goal53/ramplab-internship-v633-review.mp4) show snapshot-driven activity. The [runtime suite](../evidence/goal53/runtime/v630-live-camera-full-index.json) records simulator state. Visual clarity across all views remains open. |
+| Disruption and recovery | PASS for recorded event evidence. The [live event trace](../evidence/goal53/runtime/v568-live-events.jsonl) and [Shipping readiness frame](../evidence/goal53/after/v578-shipping-hud-ready.png) show the outage and reassignment. Live manual interaction remains unverified. |
+| Cinematic presentation and film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v633-review.mp4), [contact sheet](../evidence/goal53/v633-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v633-review.json) document packaged footage. Repeated framing and sparse wide views remain. Subjective audio review is open. |
+| Live workflow | PARTIAL. The [Shipping first frame](../evidence/goal53/after/v625-shipping-live-first-frame.png) and [build and launch record](../evidence/goal53/runtime/v625-live-camera-build-and-launch.json) verify launch. Manual controls remain unverified. |
+| GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
+| Runtime performance | PASS on the test host. The [v630 suite](../evidence/goal53/runtime/v630-live-camera-full-index.json) covers 12 fixed views at 50.5–76.6 FPS and warmed Overview at 64.8–67.2 FPS, with zero sampled frames over 500 ms. |
+| Determinism and safety | PASS for [232/232 C++ tests](../evidence/goal53/runtime/v631-ctest.log). Existing simulator authority and safety checks remain intact. KAUO remains `DATA_BLOCKED` and spend is zero. |
+
+Goal 53 remains active. The visual and live rehearsal gates prevent completion.
+
+### Historical packaged assessment — v578 and v579
 
 | Gate | Result |
 | --- | --- |
