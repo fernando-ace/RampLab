@@ -1,0 +1,23 @@
+{
+  "runtime": "Packaged Win64 Unreal Development build",
+  "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+  "executable": "artifacts/goal53-cooked-macro-v592/Windows/RampLabViewer.exe",
+  "runtime_executable": "artifacts/goal53-cooked-macro-v592/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+  "runtime_executable_sha256": "0c2a21a73cfc09a3f7451baf8e575ff49860d90621f10d24428735ba15ca8a13",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "camera": "CEO Hero",
+  "presenter_hud": true,
+  "simulation_preroll_seconds": 1200,
+  "rhi_override": "default",
+  "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
+  "camera_sequence": "one-shot camera override",
+  "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+  "playback_speed": 10.0,
+  "resolution": "1920x1200",
+  "target_fps": 24,
+  "startup_settle_seconds": 0.0,
+  "expected_frames": 144,
+  "preview_only": true,
+  "capture_wall_seconds": 8.08,
+  "video": "artifacts/goal53-demo-readiness-v580/v593-cooked-macro-hero.mp4"
+}

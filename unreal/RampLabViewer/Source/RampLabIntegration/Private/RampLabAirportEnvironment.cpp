@@ -71,39 +71,6 @@ double FieldNoise(double X, double Y, int32 Period, uint32 Seed)
         FMath::Lerp(Sample(IX, IY + 1), Sample(IX + 1, IY + 1), U), V);
 }
 
-// A separate linear, world-projected map keeps broad concrete pours and
-// weathering visible at airport scale without repeating the fine slab pattern.
-UTexture2D* CreateDemoApronVariation()
-{
-    constexpr int32 Size = 512;
-    auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
-    if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
-    Texture->SRGB = false;
-    Texture->NeverStream = true;
-    Texture->AddressX = TA_Wrap;
-    Texture->AddressY = TA_Wrap;
-    Texture->Filter = TF_Bilinear;
-    auto& Bulk = Texture->GetPlatformData()->Mips[0].BulkData;
-    auto* Pixels = static_cast<FColor*>(Bulk.Lock(LOCK_READ_WRITE));
-    for (int32 Y = 0; Y < Size; ++Y) {
-        for (int32 X = 0; X < Size; ++X) {
-            const double U = static_cast<double>(X) / Size;
-            const double V = static_cast<double>(Y) / Size;
-            const double A = U + 0.07 * FieldNoise(U * 4.0, V * 4.0, 4, 53101u);
-            const double B = V + 0.07 * FieldNoise(U * 4.0, V * 4.0, 4, 53102u);
-            const double Variation = 0.60 * FieldNoise(A * 6.0, B * 6.0, 6, 53103u)
-                + 0.28 * FieldNoise(A * 17.0, B * 17.0, 17, 53104u)
-                + 0.12 * FieldNoise(A * 41.0, B * 41.0, 41, 53105u);
-            const uint8 Value = static_cast<uint8>(FMath::Clamp(
-                FMath::RoundToInt(127.5 + 43.0 * Variation), 0, 255));
-            Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
-        }
-    }
-    Bulk.Unlock();
-    Texture->UpdateResource();
-    return Texture;
-}
-
 UTexture2D* CreateDemoFieldColor()
 {
     constexpr int32 Size = 512;
@@ -844,16 +811,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 && Snapshot->airport_design.has_value() && Snapshot->airport_design->name == "RampLab Demo Airport") {
                 const auto& Design = *Snapshot->airport_design;
                 if (Apron != nullptr && ApronConcreteMaterial != nullptr) {
-                    DemoApronVariation = CreateDemoApronVariation();
-                    if (DemoApronVariation != nullptr) {
-                        Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronVariation);
-                        Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
-                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.8f);
-                    }
+                    // Retain the cooked, project-authored Fourier macro texture
+                    // from the apron material. Replacing it with interpolated
+                    // value noise reintroduces visible square cells at distance.
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.8f);
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_APRON_MACRO source=cooked_material tile_m=2048 amplitude=0.8 runtime_override=false"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
