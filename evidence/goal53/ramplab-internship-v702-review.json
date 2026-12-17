@@ -1,0 +1,26 @@
+{
+  "status": "review draft",
+  "source": "artifacts/goal53-context-scored-v701.mp4",
+  "source_sha256": "4a8983a7dc79d8b8d04b179d7bd48a5e471eb742ec296b080b403ac7b5e7570f",
+  "events": "evidence/goal53/runtime/v681-showcase-film-events.jsonl",
+  "events_sha256": "ea6e0231ba6f35dbf4e09c07128bde90f2b33f54997c7367294eb9d1a4a23f42",
+  "output": "evidence/goal53/ramplab-internship-v702-review.mp4",
+  "output_sha256": "bd0050cd5ea9a33dc7cdd63727abf56b72b184184e75d754d06ad6956ae34064",
+  "event_sequences": [
+    112,
+    114,
+    120
+  ],
+  "overlay_seconds": [
+    23,
+    35
+  ],
+  "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+  "spend_usd": 0,
+  "duration_seconds": 75,
+  "decoded_video_frames": 1800,
+  "edit_record": "evidence/goal53/runtime/v700-context-film-edit.json",
+  "score_record": "evidence/goal53/runtime/v701-context-film-score.json",
+  "context_capture": "evidence/goal53/runtime/v694-service-context-provenance.json",
+  "review": "Inspected terminal-context shot and recorded recovery inset. Wide views remain sparse; live and audio sign-off remain open."
+}

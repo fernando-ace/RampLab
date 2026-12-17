@@ -144,6 +144,7 @@ def main():
     parser.add_argument('--stand-input', type=Path, help='Optional packaged overhead stand shot for the v589 edit')
     parser.add_argument('--close-baggage-input', type=Path, help='Optional packaged close baggage-train shot for the v589 edit')
     parser.add_argument('--service-detail-input', type=Path, help='Optional packaged front-quarter service view for the v589 edit')
+    parser.add_argument('--context-input', type=Path, help='Optional packaged terminal-context service shot')
     args = parser.parse_args()
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
@@ -216,6 +217,13 @@ def main():
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}
+    if args.context_input:
+        if args.timeline != 'v589' or not args.context_input.is_file():
+            parser.error('--context-input requires v589 and an existing packaged capture')
+        sources['context'] = args.context_input.resolve()
+        shots = shots[:3] + (('context', 5, 9),) + shots[4:]
+        chapters = tuple((start, end, '02  Airport context | service activity' if start == 15 else title)
+                         for start, end, title in chapters)
     font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
     if not font.is_file():
         parser.error('Segoe UI Bold is required')
