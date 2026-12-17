@@ -98,6 +98,7 @@ private:
     FString SelectedScenarioKey{TEXT("baseline")};
     FString ScenarioFileOverride;
     FString LiveStateFileOverride;
+    FString PresenterTracePath;
     FString StatusText;
     FString ComparisonText;
     FString FinalResultText;

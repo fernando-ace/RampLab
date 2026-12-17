@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-context-shipping-v698\Windows\RampLabViewer.exe',
+    [string]$Executable = '.\artifacts\goal53-trace-shipping-v706\Windows\RampLabViewer.exe',
     [string]$Scenario = '.\scenarios\internship_live_demo.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -30,6 +30,7 @@ try {
     $runId = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
     $logPath = Join-Path $runDirectory "$runId.runtime.log"
     $firstFramePath = Join-Path $runDirectory "$runId.first-frame.png"
+    $tracePath = Join-Path $runDirectory "$runId.presenter-trace.json"
 
     $arguments = @(
         '-NoSplash',
@@ -41,6 +42,7 @@ try {
         '-UDPMESSAGING_TRANSPORT_ENABLE=0',
         "-RampLabScreenshot=`"$firstFramePath`"",
         '-RampLabScreenshotDelaySeconds=1', '-RampLabScreenshotSettleSeconds=1.5',
+        "-RampLabPresenterTrace=`"$tracePath`"",
         "-abslog=`"$logPath`""
     )
     if ($FixedCamera) {
@@ -65,6 +67,7 @@ try {
                 PlaybackSpeed = $PlaybackSpeed
                 Scenario = $resolvedScenario
                 RuntimeLog = $logPath
+                PresenterTrace = $tracePath
                 FirstFrame = $firstFramePath
                 Instructions = 'Viewer remains open with controls enabled. Close the RampLab window to end the demo.'
             }

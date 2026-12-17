@@ -196,3 +196,6 @@ evidence/goal53/runtime/v690-service-context-build.log -text
 evidence/goal53/runtime/v694-service-context-runtime.log -text
 evidence/goal53/runtime/v696-service-context-*.log -text
 evidence/goal53/runtime/v697-context-shipping-build.log -text
+
+evidence/goal53/runtime/v704-presenter-trace-build.log -text
+evidence/goal53/runtime/v705-presenter-trace-shipping-build.log -text

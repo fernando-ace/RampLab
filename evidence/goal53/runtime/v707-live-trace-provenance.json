@@ -1,0 +1,18 @@
+{
+  "status": "Shipping automatic live scenario completed",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "shipping_package": "artifacts/goal53-trace-shipping-v706/Windows",
+  "shipping_binary_sha256": "63e90dff3d4d27c90d363264193c601382d40b7bfc435967229f071a9ade0022",
+  "sha256": {
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabSimulationSubsystem.cpp": "ae04dd76010c987d0a17b0e99e7cae87f0eb8713a544cc68a4159d4297c36f81",
+    "unreal/RampLabViewer/Source/RampLabIntegration/Public/RampLabSimulationSubsystem.h": "ef675400af0a72b72eecf4dcd3e200d53bb642af7913458636b8961ac0c978d5",
+    "evidence/goal53/runtime/v704-presenter-trace-build.log": "c2e6ac85dd984cc65842a976be904c7d5453937c02aaccbcbccfea97d2ec70e5",
+    "evidence/goal53/runtime/v705-presenter-trace-shipping-build.log": "8d95c580c9de172a1b1e6bcba4b04dec1fddacabb421236cc1d431dca6f6c4cd",
+    "evidence/goal53/runtime/v707-live-presenter-trace.json": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+    "evidence/goal53/after/v707-live-trace-first-frame.png": "7801bacfc21347f8725f92a791ffdf4a8d8ca7dc32387284b8f1a81ea2de9878"
+  },
+  "manual_controls": "Unverified",
+  "prior_probe": "Shipping does not emit the requested UE log by default. The opt-in presenter receipt provides completion evidence.",
+  "spend_usd": 0
+}

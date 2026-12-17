@@ -14,6 +14,7 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Misc/FileHelper.h"
+#include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Widgets/SOverlay.h"
@@ -75,6 +76,7 @@ void URampLabSimulationSubsystem::Initialize(FSubsystemCollectionBase& Collectio
     double RequestedCaptureMultiplier = CaptureMultiplier;
     FParse::Value(FCommandLine::Get(), TEXT("RampLabScenarioFile="), ScenarioFileOverride);
     FParse::Value(FCommandLine::Get(), TEXT("RampLabLiveStateFile="), LiveStateFileOverride);
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabPresenterTrace="), PresenterTracePath);
     if (FParse::Param(FCommandLine::Get(), TEXT("RampLabDemoAirport"))) {
         SelectedScenarioKey = TEXT("ramplab_demo_airport");
         PlaybackSpeed = 10.0;
@@ -402,6 +404,41 @@ void URampLabSimulationSubsystem::Tick(float DeltaTime)
         StatusText = TEXT("Simulation finished");
         if (!bCompletionReported) {
             const auto Result = Simulation->result();
+            // Shipping builds may omit UE_LOG. Write an opt-in presenter
+            // receipt from the authoritative result after simulation completion.
+            if (!PresenterTracePath.IsEmpty()) {
+                auto Receipt = MakeShared<FJsonObject>();
+                Receipt->SetNumberField(TEXT("duration_seconds"), Result.simulated_duration.count());
+                Receipt->SetNumberField(TEXT("completed_turnarounds"), Result.metrics.completed_turnarounds);
+                Receipt->SetNumberField(TEXT("total_turnarounds"), Result.metrics.total_turnarounds);
+                Receipt->SetNumberField(TEXT("failed_turnarounds"), Result.metrics.failed_or_timed_out_turnarounds);
+                Receipt->SetNumberField(TEXT("task_reassignments"), Result.metrics.task_reassignments);
+                Receipt->SetNumberField(TEXT("collisions"), Result.metrics.fleet_collisions);
+                Receipt->SetNumberField(TEXT("unresolved_requests"), Result.metrics.unresolved_service_requests);
+                TArray<TSharedPtr<FJsonValue>> Events;
+                for (const auto& Event : Result.events) {
+                    if (Event.type != airside::SimulationEventType::TurnaroundVehicleUnavailable
+                        && Event.type != airside::SimulationEventType::TurnaroundTaskReassigned
+                        && Event.type != airside::SimulationEventType::TurnaroundTaskCompleted
+                        && Event.type != airside::SimulationEventType::TurnaroundReadyForDeparture
+                        && Event.type != airside::SimulationEventType::AircraftDeparted) continue;
+                    auto Item = MakeShared<FJsonObject>();
+                    const std::string Type(airside::to_string(Event.type));
+                    Item->SetStringField(TEXT("type"), UTF8_TO_TCHAR(Type.c_str()));
+                    Item->SetNumberField(TEXT("sequence"), Event.sequence);
+                    Item->SetNumberField(TEXT("time_seconds"), Event.timestamp.count());
+                    Item->SetStringField(TEXT("aircraft"), UTF8_TO_TCHAR(Event.aircraft_name.c_str()));
+                    Item->SetStringField(TEXT("vehicle"), UTF8_TO_TCHAR(Event.vehicle_name.c_str()));
+                    Item->SetNumberField(TEXT("task_id"), Event.task ? Event.task->value() : 0);
+                    Events.Add(MakeShared<FJsonValueObject>(Item));
+                }
+                Receipt->SetArrayField(TEXT("events"), Events);
+                FString Json;
+                const auto Writer = TJsonWriterFactory<>::Create(&Json);
+                if (FJsonSerializer::Serialize(Receipt, Writer))
+                    FFileHelper::SaveStringToFile(Json, *PresenterTracePath,
+                        FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+            }
             UE_LOG(LogRampLab, Display,
                 TEXT("RampLab completed: duration=%lld sec, average turnaround=%.1f min, delayed=%llu/%llu, fuel utilization=%.1f%%, baggage utilization=%.1f%%"),
                 Result.simulated_duration.count(),
