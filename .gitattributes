@@ -172,3 +172,6 @@ evidence/goal53/runtime/v631-ctest.log -text
 
 
 evidence/goal53/runtime/v632-close-baggage-runtime.log -text
+
+evidence/goal53/runtime/v643-parked-bridge-runtime.log -text
+evidence/goal53/runtime/v641-parked-bridge-build.log -text

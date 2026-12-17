@@ -1,0 +1,41 @@
+{
+  "base_commit": "29b1099a0c8fc1954ed3da99d284145410609466",
+  "working_tree_build": true,
+  "source": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "source_sha256": "2c8c49fc9460a8b614df73fd25473f42722e4e259548e84d89e767d6c9c2ff1e",
+  "build_log": "evidence/goal53/runtime/v641-parked-bridge-build.log",
+  "runtime_log": "evidence/goal53/runtime/v643-parked-bridge-runtime.log",
+  "frame": "evidence/goal53/after/v643-parked-bridge-establishing.png",
+  "evidence_sha256": {
+    "evidence/goal53/after/v643-parked-bridge-establishing.png": "f56075d7fb294decb760ad349aed4f381f5029b462679b57dc9333f4a4825496",
+    "evidence/goal53/runtime/v643-parked-bridge-runtime.log": "022b2e3e1ffd1f760594f435213a3bab629e770877c5a1f0609d84adde535dfa",
+    "evidence/goal53/runtime/v641-parked-bridge-build.log": "ff64b1835b1f5b9131bb5eaa0609f0bde9e33f987785bc0cb5cc9ef1324a389a"
+  },
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Development build",
+    "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+    "executable": "artifacts/goal53-bridge-v642/Windows/RampLabViewer.exe",
+    "runtime_executable": "artifacts/goal53-bridge-v642/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+    "runtime_executable_sha256": "829b6f0b018a7077086a3eaf8924f0574b68fdec93140022829b498127efd590",
+    "scenario": "scenarios/internship_showcase.yaml",
+    "camera": "CEO Establishing",
+    "baggage_detail_camera": false,
+    "presenter_hud": false,
+    "simulation_preroll_seconds": 0,
+    "rhi_override": "default",
+    "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
+    "camera_sequence": "one-shot camera override",
+    "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+    "playback_speed": 10.0,
+    "resolution": "1920x1200",
+    "target_fps": 24,
+    "startup_settle_seconds": 0.0,
+    "expected_frames": 96,
+    "preview_only": true,
+    "capture_wall_seconds": 5.02,
+    "video": "artifacts/goal53-bridge-establishing-v643.mp4"
+  },
+  "scope": "Three static parked bridges on unused synthetic lounge pads; no collision, routing or simulator identity.",
+  "assessment": "Improves recognizable terminal frontage in the packaged establishing view. Airport-wide visual acceptance remains unproven.",
+  "spend_usd": 0
+}

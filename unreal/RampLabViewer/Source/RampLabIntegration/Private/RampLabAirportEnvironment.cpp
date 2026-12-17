@@ -2742,6 +2742,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 // simulator footprint, route, gate, or operational authority.
                 if (TerminalConcourseMesh != nullptr) {
                     const double GroundOffsetCm = -TerminalConcourseMesh->GetBoundingBox().Min.Z;
+                    const double LoungeY[] = {378.0, 374.0, 380.0};
                     for (int32 Bay = 0; Bay < 3; ++Bay) {
                         const double X = -100.0 + Bay * 200.0;
                         const std::vector<airside::Point2d> Pad{
@@ -2754,10 +2755,82 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungeAccess_%d"), Bay),
                             Access, ServiceRoadSurface, 8.0);
                         const double WidthScale[] = {0.36, 0.42, 0.38};
-                        const double LoungeY[] = {378.0, 374.0, 380.0};
                         AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
                             TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
                             FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                    }
+                    // Parked passenger bridges give the synthetic frontage a recognizable
+                    // airside elevation. They occupy the unused lounge pads only and
+                    // have no gate, collision, routing or simulator identity.
+                    auto* BridgeFrame = CreateMaterial(FLinearColor(0.24f, 0.29f, 0.30f));
+                    auto* BridgeRoof = CreateMaterial(FLinearColor(0.48f, 0.51f, 0.49f));
+                    auto* BridgeGlass = CreateMaterial(FLinearColor(0.065f, 0.15f, 0.18f));
+                    auto* BridgeRubber = CreateMaterial(FLinearColor(0.045f, 0.052f, 0.052f));
+                    const auto CylinderBatch = [this](const FName Name, UMaterialInstanceDynamic* Material) {
+                        auto* Batch = NewObject<UInstancedStaticMeshComponent>(this, Name);
+                        Batch->SetupAttachment(SceneRoot);
+                        Batch->SetStaticMesh(CylinderMesh);
+                        Batch->SetMobility(EComponentMobility::Static);
+                        Batch->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Batch->SetMaterial(0, Material);
+                        Batch->RegisterComponent();
+                        StaticGeometry.Add(Batch);
+                        return Batch;
+                    };
+                    auto* BridgeCylinders = CylinderBatch(TEXT("DemoBridgeRotundaBatch"), BridgeFrame);
+                    auto* BridgeWheels = CylinderBatch(TEXT("DemoBridgeWheelBatch"), BridgeRubber);
+                    const auto AddBridgeCylinder = [BridgeCylinders, BridgeWheels, OperationalLayerOffsetCm](
+                        FVector Position, FVector Scale, FRotator Rotation, bool bWheel) {
+                        Position.Z += OperationalLayerOffsetCm;
+                        (bWheel ? BridgeWheels : BridgeCylinders)->AddInstance(FTransform(Rotation, Position, Scale));
+                    };
+                    for (int32 Bay = 0; Bay < 3; ++Bay) {
+                        const double X = -100.0 + Bay * 200.0 + 18.0;
+                        const double Y = LoungeY[Bay] - 10.0;
+                        const double DX = 6.0 + Bay, DY = -17.0;
+                        const double Length = FMath::Sqrt(DX * DX + DY * DY);
+                        const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(-DY, DX));
+                        const auto BridgePoint = [&](double Along, double Side, double Z) {
+                            const double PX = X + DX * Along / Length - DY * Side / Length;
+                            const double PY = Y + DY * Along / Length + DX * Side / Length;
+                            return ToLocal({PX, PY}, Z * 100.0);
+                        };
+                        const auto Part = [&](const TCHAR* Name, double Along, double Side, double Z,
+                            double L, double W, double H, UMaterialInstanceDynamic* Material) {
+                            AddBox(Name, BridgePoint(Along, Side, Z), FVector(L, W, H), Yaw, Material);
+                        };
+                        AddBridgeCylinder(BridgePoint(0, 0, 6.3), FVector(3.8, 3.8, 3.1), FRotator::ZeroRotator, false);
+                        AddBridgeCylinder(BridgePoint(0, 0, 2.6), FVector(0.75, 0.75, 5.2), FRotator::ZeroRotator, false);
+                        Part(TEXT("DemoBridgeFloor"), Length / 2, 0, 4.9, Length, 2.6, 0.32, BridgeFrame);
+                        Part(TEXT("DemoBridgeRoof"), Length / 2, 0, 7.75, Length, 2.8, 0.25, BridgeRoof);
+                        for (int32 Panel = 0; Panel < 7; ++Panel) {
+                            const double Step = Length / 7.0;
+                            const double Along = (Panel + 0.5) * Step;
+                            for (const double Side : {-1.26, 1.26}) {
+                                Part(TEXT("DemoBridgeGlazing"), Along, Side, 6.3,
+                                    Step - 0.12, 0.12, 2.45, BridgeGlass);
+                                Part(TEXT("DemoBridgeMullion"), Panel * Step, Side, 6.3,
+                                    0.12, 0.19, 2.7, BridgeFrame);
+                            }
+                        }
+                        Part(TEXT("DemoBridgeCabFloor"), Length, 0, 4.9, 2.4, 3.1, 0.35, BridgeFrame);
+                        Part(TEXT("DemoBridgeCabRoof"), Length, 0, 7.8, 2.5, 3.3, 0.25, BridgeRoof);
+                        for (const double Side : {-1.5, 1.5})
+                            Part(TEXT("DemoBridgeCabSide"), Length, Side, 6.3, 2.4, 0.16, 2.7, BridgeFrame);
+                        for (int32 Rib = 0; Rib < 4; ++Rib) {
+                            const double Along = Length + 0.75 + Rib * 0.22;
+                            for (const double Side : {-1.52, 1.52})
+                                Part(TEXT("DemoBridgeBellowsRib"), Along, Side, 6.3,
+                                    0.12, 0.22, 2.8, BridgeRubber);
+                        }
+                        Part(TEXT("DemoBridgeWheelBeam"), Length - 2.0, 0, 1.0, 1.0, 3.7, 0.35, BridgeFrame);
+                        for (const double Side : {-0.85, 0.85}) {
+                            Part(TEXT("DemoBridgeLiftColumn"), Length - 2.0, Side, 2.9,
+                                0.35, 0.35, 3.7, BridgeFrame);
+                            for (const double Offset : {-0.30, 0.30})
+                                AddBridgeCylinder(BridgePoint(Length - 2.0 + Offset, Side * 1.8, 0.53),
+                                    FVector(0.85, 0.85, 0.24), FRotator(0, Yaw, 90), true);
+                        }
                     }
                     // The glazed elevated link joins the lounges to the terminal.
                     // Its span over the service road has no supports in the road.
