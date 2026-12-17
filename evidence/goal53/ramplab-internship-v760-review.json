@@ -1,0 +1,15 @@
+{
+  "status": "Packaged-runtime review film",
+  "source_manifest": "evidence/goal53/runtime/v760-warm-film-sources.json",
+  "main_capture_manifest": "evidence/goal53/runtime/v759-service-lane-capture.json",
+  "events_sha256": "ea6e0231ba6f35dbf4e09c07128bde90f2b33f54997c7367294eb9d1a4a23f42",
+  "review_sha256": "b31c936428b14ade33ceb514dc33e001738268bdaefb81cd8eeb276bc825264e",
+  "contact_sha256": "74459fed53fcdf456e12e25ade41de539ed4c3aa44577ca6f757678bdb73846f",
+  "decoded_video_frames": 1802,
+  "duration_seconds": 75.083,
+  "resolution": "1920x1200",
+  "frame_rate": 24,
+  "review": "Updated main capture shows apron lane markings. Earlier packaged detail shots are retained. Recovery is visible in the inset. Wide views remain sparse and repeated departure framing remains.",
+  "rebuild": "python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v760-warm-film-sources.json --output-directory artifacts/NEW",
+  "spend_usd": 0
+}

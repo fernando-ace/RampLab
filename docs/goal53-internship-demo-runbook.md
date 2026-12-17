@@ -192,3 +192,7 @@ The [v743 Shipping cargo court](../evidence/goal53/after/v743-shipping-cargo-cou
 Expand **RampLab / Presenter controls** at the upper left. Choose a camera to hold that view through subsequent automatic cuts. Select **Auto Director** to resume the snapshot-aware sequence. Resetting the scenario also clears the hold. The camera state does not alter simulator motion.
 
 The [v748 packaged check](../evidence/goal53/runtime/v748-camera-hold-check.log) exercised hold and resume across a director cut. The [v751 Shipping receipt](../evidence/goal53/runtime/v751-camera-hold-live-trace.json) verifies the live scenario. The [provenance record](../evidence/goal53/runtime/v751-camera-hold-provenance.json) identifies the builds and limitations. Physical mouse interaction remains unverified. Use the review film as a fallback.
+
+## Latest review film
+
+The [v760 film](../evidence/goal53/ramplab-internship-v760-review.mp4) combines the updated Shipping main capture with earlier packaged detail shots. Its [source manifest](../evidence/goal53/runtime/v760-warm-film-sources.json) records hashes. The cut remains a review draft; use it as a fallback if the live run fails.
