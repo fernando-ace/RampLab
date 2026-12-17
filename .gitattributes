@@ -189,3 +189,5 @@ evidence/goal53/runtime/v671-stand-sign-build.log -text
 evidence/goal53/runtime/v673-stand-sign-runtime.log -text
 evidence/goal53/runtime/v674-stand-sign-*.log -text
 evidence/goal53/runtime/v675-stand-sign-shipping-build.log -text
+
+evidence/goal53/runtime/v681-showcase-film-events.jsonl -text

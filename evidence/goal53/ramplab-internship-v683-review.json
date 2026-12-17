@@ -1,0 +1,24 @@
+{
+  "status": "review draft",
+  "source": "evidence/goal53/ramplab-internship-v666-review.mp4",
+  "source_sha256": "4bb6460bbf931c776f239bcde05948cb6185714393f967f2a2dd900f4675f8c1",
+  "events": "evidence/goal53/runtime/v681-showcase-film-events.jsonl",
+  "events_sha256": "ea6e0231ba6f35dbf4e09c07128bde90f2b33f54997c7367294eb9d1a4a23f42",
+  "output": "evidence/goal53/ramplab-internship-v683-review.mp4",
+  "output_sha256": "9228b3b61249559509e4bfb4928e4d7d79a0fbc54093b26498189edd77c74560",
+  "event_sequences": [
+    112,
+    114,
+    120
+  ],
+  "overlay_seconds": [
+    23,
+    35
+  ],
+  "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+  "spend_usd": 0,
+  "duration_seconds": 75,
+  "decoded_video_frames": 1800,
+  "video_processing": "Re-encoded packaged footage with a recorded simulator-event inset. Audio copied from the v666 review film.",
+  "review": "Inspected inset at 24, 27 and 33 seconds. Wide views remain sparse; visual and live sign-off remain open."
+}
