@@ -1,0 +1,8 @@
+{
+  "source_commit": "2ed318c3516483688006c1a4e0c29858a6d2a032",
+  "method": "Code-only overlays on immutable cooked content",
+  "development_binary_sha256": "7A346A2E6E57BBFC400F034D6229BDAC6228561523E6C98C03EA732C0A050930",
+  "shipping_binary_sha256": "9871737dc6d77e7b45d11695cca5b51c1a94741deadb37bc89f25727487abc85",
+  "visual_review": "Reduced contrast makes replacement pours and joints less conspicuous in the packaged apron. Wide views remain sparse.",
+  "spend_usd": 0
+}
