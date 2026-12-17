@@ -131,6 +131,7 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cinematic-workload', action='store_true', help='Use the five-aircraft showcase caption')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--timeline', choices=('current', 'v247', 'v263', 'v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570', 'v581', 'v585', 'v589'), default='current')
@@ -276,7 +277,8 @@ def main():
             'Completed services permit the next operation',
             'Taxi movement follows the simulator route',
             'Runway use is coordinated by the simulator',
-            'Three synthetic flights complete their departures',
+            ('Five turnarounds completed in the full replay' if args.cinematic_workload
+             else 'Three synthetic flights complete their departures'),
             'Presentation viewer renders simulator state  /  synthetic demo',
         )
         if args.timeline in ('v570', 'v581', 'v585', 'v589'):

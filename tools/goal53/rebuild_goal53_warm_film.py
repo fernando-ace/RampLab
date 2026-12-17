@@ -61,6 +61,8 @@ def main():
     flags = []
     for name, flag in FLAGS.items():
         flags.extend((flag, paths[name]))
+    if event_record:
+        flags.append("--cinematic-workload")
     if "departure" in paths:
         flags.extend(("--departure-input", paths["departure"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
