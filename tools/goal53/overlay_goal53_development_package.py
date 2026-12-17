@@ -23,11 +23,15 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package', type=Path, required=True, help='Existing Windows package directory')
-    parser.add_argument('--binary', type=Path, required=True, help='New Win64 Development monolithic binary')
+    parser.add_argument('--binary', type=Path, required=True, help='New Win64 monolithic game binary')
     parser.add_argument('--output', type=Path, required=True, help='New Windows package directory')
+    parser.add_argument('--configuration', choices=('Development', 'Shipping'), default='Development',
+                        help='Match the configuration of the immutable source package and binary')
     args = parser.parse_args()
     source, binary, output = (p.resolve() for p in (args.package, args.binary, args.output))
-    relative = Path('RampLabViewer/Binaries/Win64/RampLabViewer.exe')
+    binary_name = ('RampLabViewer.exe' if args.configuration == 'Development'
+                   else 'RampLabViewer-Win64-Shipping.exe')
+    relative = Path('RampLabViewer/Binaries/Win64') / binary_name
     if not (source / relative).is_file() or not binary.is_file() or output.exists() or source in output.parents:
         parser.error('Expected an existing package and binary and a new, separate output directory')
     files = sorted(p for p in source.rglob('*') if p.is_file())
