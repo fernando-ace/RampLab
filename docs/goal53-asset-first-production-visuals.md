@@ -5387,3 +5387,11 @@ The original cargo hall now faces a dedicated visual freight court with shaped U
 The first trial showed the rear facade and too many identical containers. The [v743 Shipping capture](../evidence/goal53/after/v743-shipping-cargo-court.png) shows the corrected loading face and a mix of loaded and empty dollies. The [v740 full Development suite](../evidence/goal53/runtime/v740-cargo-reference-index.json) measured 59.7–78.4 FPS across fixed views and 63.0–65.7 FPS warmed Overview, with zero sampled frames above 500 ms. [C++ regression](../evidence/goal53/runtime/v741-cargo-ctest.log) passed 232/232.
 
 The [v744 Shipping receipt](../evidence/goal53/runtime/v744-shipping-cargo-live-trace.json) confirms two turnarounds, one reassignment and zero collisions or unresolved requests. [Provenance](../evidence/goal53/runtime/v744-cargo-provenance.json) binds the build and capture files. The v729 film predates the cargo court. The new freight context improves one area, while wide apron composition, repetitive aircraft, simplified terrain and manual control sign-off remain open. Goal 53 remains active.
+
+## v748 camera hold and v751 Shipping rehearsal
+
+Camera selections now hold until the presenter selects Auto Director or resets the scenario. The camera director resumes from the current snapshot. This changes presentation state only.
+
+The [packaged camera check](../evidence/goal53/runtime/v748-camera-hold-check.log) verified hold across an automatic cut and director resume. The [subsystem check](../evidence/goal53/runtime/v748-control-check.log) passed. These checks invoke the underlying handlers and do not establish physical mouse interaction. A desktop inspection encountered a foreground Windows Security window, so no input was sent.
+
+The [v752 full Development suite](../evidence/goal53/runtime/v752-camera-hold-reference-index.json) measured 59.7–79.8 FPS across fixed views and 62.6–65.7 FPS in warmed Overview, with zero sampled frames above 500 ms. The [v751 Shipping receipt](../evidence/goal53/runtime/v751-camera-hold-live-trace.json) confirms two turnarounds, one reassignment and zero collisions or unresolved requests. [Build and capture provenance](../evidence/goal53/runtime/v751-camera-hold-provenance.json) binds the evidence. Airport-wide visual sign-off and physical control rehearsal remain open.

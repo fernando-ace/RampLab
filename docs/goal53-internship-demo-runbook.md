@@ -11,7 +11,7 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v742 warm-light Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available as a fallback.
+The default uses the local v750 warm-light Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available as a fallback.
 
 ## Build the viewer
 
@@ -24,7 +24,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v742 package includes the warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v750 package includes the warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
@@ -186,3 +186,9 @@ Use `-Daylight` for the reference lighting profile. The default launcher uses wa
 ## Cargo court and latest rehearsal
 
 The [v743 Shipping cargo court](../evidence/goal53/after/v743-shipping-cargo-court.png) shows a visual-only freight apron and loading facade. Inspect it with `-FixedCamera 'Demo Cargo Court'`. The [v744 live receipt](../evidence/goal53/runtime/v744-shipping-cargo-live-trace.json) verifies two completed turnarounds and one reassignment without collisions or unresolved requests. [Build and capture provenance](../evidence/goal53/runtime/v744-cargo-provenance.json) records the local package and hashes. Manual control interaction remains unverified.
+
+## Camera control during a live demonstration
+
+Expand **RampLab / Presenter controls** at the upper left. Choose a camera to hold that view through subsequent automatic cuts. Select **Auto Director** to resume the snapshot-aware sequence. Resetting the scenario also clears the hold. The camera state does not alter simulator motion.
+
+The [v748 packaged check](../evidence/goal53/runtime/v748-camera-hold-check.log) exercised hold and resume across a director cut. The [v751 Shipping receipt](../evidence/goal53/runtime/v751-camera-hold-live-trace.json) verifies the live scenario. The [provenance record](../evidence/goal53/runtime/v751-camera-hold-provenance.json) identifies the builds and limitations. Physical mouse interaction remains unverified. Use the review film as a fallback.

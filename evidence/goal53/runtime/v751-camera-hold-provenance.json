@@ -1,0 +1,19 @@
+{
+  "source_commit": "66982cb15f9215aa56a6f84b8a1b84f1ad9ad7bc",
+  "development_binary_sha256": "26a83be7f2750626b58e833a59062d57fb7dae8330ca9319e9beca2ac361da3e",
+  "shipping_binary_sha256": "32caab3be0035c7872c006f2ab204fa9f19a3824353b0337b6ddc0d84e8fa733",
+  "method": "Code-only overlays on v739 Development and v742 Shipping cooked content.",
+  "files_sha256": {
+    "evidence/goal53/runtime/v747-camera-hold-development-build.log": "a90a5f62e463ec6270db12c808713f7bcbe12f89649bbee5984cb07e21e6a981",
+    "evidence/goal53/runtime/v749-camera-hold-shipping-build.log": "3c04024ffb82b811593a2e0502e2bb5052a044e441b851d8a24d7f16c2e45dbb",
+    "evidence/goal53/runtime/v748-camera-hold-check.log": "07ae980a4e1aa2d71cf1636f68c15334290a3aa3bd121c02f7c7aec0fe9a05c3",
+    "evidence/goal53/runtime/v748-control-check.log": "e7bc3e7d142e2e7e751f1cee1f6446b59332c7ba703076d3c2c8ed8d3c28b83a",
+    "evidence/goal53/runtime/v752-camera-hold-reference-index.json": "912f5c91e86bd441d52610db1be54252b69846ed00f9dff070f524fd44247f46",
+    "evidence/goal53/runtime/v751-camera-hold-live-trace.json": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+    "evidence/goal53/after/v751-camera-hold-live-first-frame.png": "0731245ba5f3bd7cd1e004ace3db7b39cc27fc46ce5d452399650a44c7d8c86f"
+  },
+  "camera_hold_check": "Passed with the real packaged demo director across a cut and after resume. The check invokes the same subsystem methods as the UI.",
+  "ui_clicks_tested": false,
+  "ui_limitation": "Windows Security owned foreground during the attempted desktop inspection. No permission was granted or security setting changed.",
+  "spend_usd": 0
+}
