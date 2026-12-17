@@ -2418,7 +2418,17 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
             MinimumCameraDistance, 260000.0f);
     }
-    const FRotator Rotation(CameraPitch, CameraYaw, 0.0f);
+    // A restrained presentation-only orbit adds parallax to the showcase.
+    // Keep the underlying follow angles and all reference presets unchanged.
+    float PresentationYaw = CameraYaw;
+    float PresentationPitch = CameraPitch;
+    if (Subsystem != nullptr && Subsystem->IsDemoMode()
+        && (AppliedCameraPreset == TEXT("CEO Hero") || AppliedCameraPreset == TEXT("CEO Establishing"))) {
+        const float CameraPhase = static_cast<float>(GetWorld()->GetTimeSeconds()) * 0.27f;
+        PresentationYaw += 6.0f * FMath::Sin(CameraPhase);
+        PresentationPitch += 1.2f * FMath::Sin(CameraPhase * 0.7f);
+    }
+    const FRotator Rotation(PresentationPitch, PresentationYaw, 0.0f);
     const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
     if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
         const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow")
