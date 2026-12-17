@@ -1,0 +1,179 @@
+{
+  "status": "Review draft from packaged runtime",
+  "source_video": "artifacts/goal53-terminal-links-film-v617/main.mp4",
+  "output_video": "artifacts/goal53-terminal-links-film-v617/review.mp4",
+  "source_sha256": "2a32274f7192c81f26118390c87e4a5fa6a4dc9e807ba469f42ea118077e8b03",
+  "output_sha256": "ad1ee8dd840da249e7d4a99985fc29359466d608b1dbd15a372f62bfe6417c04",
+  "cuts_source_seconds": [
+    [
+      "establishing",
+      0,
+      4
+    ],
+    [
+      "equipment",
+      0,
+      4
+    ],
+    [
+      "taxi",
+      0,
+      7
+    ],
+    [
+      "main",
+      15,
+      19
+    ],
+    [
+      "hero",
+      0,
+      4
+    ],
+    [
+      "hero",
+      4,
+      8
+    ],
+    [
+      "live_baggage",
+      0,
+      2
+    ],
+    [
+      "live_baggage",
+      2,
+      8
+    ],
+    [
+      "main",
+      35,
+      51
+    ],
+    [
+      "main",
+      51,
+      60
+    ],
+    [
+      "main",
+      63,
+      74
+    ],
+    [
+      "hero",
+      8,
+      12
+    ]
+  ],
+  "source_captures": {
+    "main": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\main.mp4",
+      "sha256": "2a32274f7192c81f26118390c87e4a5fa6a4dc9e807ba469f42ea118077e8b03"
+    },
+    "baggage": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\baggage.mp4",
+      "sha256": "887b1e634f3a2f801d6aa745f25ec3294555fe1c3dafca86a66b998230de642d"
+    },
+    "taxi": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\taxi.mp4",
+      "sha256": "d4724481bf557022ab813b3c4685ec2b9eb2bf26549b54164b2650aa08dd1a6a"
+    },
+    "baggage_detail": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\baggage.mp4",
+      "sha256": "887b1e634f3a2f801d6aa745f25ec3294555fe1c3dafca86a66b998230de642d"
+    },
+    "equipment": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\equipment.mp4",
+      "sha256": "c81ae3ab58674bcb29835fa8e2175a8ff664f8d1c868d722857bd6318e292ade"
+    },
+    "hero": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\hero.mp4",
+      "sha256": "dc21380e9685572e35d12c52b80452d8e68f19d6efcf1ab144d267d8365a9732"
+    },
+    "live_baggage": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\baggage.mp4",
+      "sha256": "887b1e634f3a2f801d6aa745f25ec3294555fe1c3dafca86a66b998230de642d"
+    },
+    "establishing": {
+      "path": "artifacts\\goal53-terminal-links-film-v617\\establishing.mp4",
+      "sha256": "81949434c1fb57bc395777098faaaf832bacbb3ee5a5dd0dc9e3274840476ff1"
+    }
+  },
+  "chapters_output_seconds": [
+    [
+      0,
+      4,
+      "RampLab | Airside simulation"
+    ],
+    [
+      4,
+      8,
+      "Equipment yard | staged belt loader"
+    ],
+    [
+      8,
+      15,
+      "01  Taxi | C++23 route state"
+    ],
+    [
+      15,
+      19,
+      "02  Aircraft movement | deterministic replay"
+    ],
+    [
+      19,
+      23,
+      "03  Turnaround | shared ground resources"
+    ],
+    [
+      23,
+      27,
+      "04  Baggage cart unavailable"
+    ],
+    [
+      27,
+      29,
+      "05  Backup assigned | simulator recovery"
+    ],
+    [
+      29,
+      35,
+      "06  Baggage service | backup en route"
+    ],
+    [
+      35,
+      43,
+      "07  Turnaround | service completion"
+    ],
+    [
+      43,
+      51,
+      "08  Aircraft surface movement"
+    ],
+    [
+      51,
+      57,
+      "09  Taxi-out | simulator-controlled"
+    ],
+    [
+      57,
+      64,
+      "10  Departures | shared runway"
+    ],
+    [
+      64,
+      71,
+      "11  Aircraft departures"
+    ],
+    [
+      71,
+      75,
+      "RampLab | C++23 simulation + Unreal viewer"
+    ]
+  ],
+  "duration_seconds": 75,
+  "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+  "visual_acceptance": "Requires direct review",
+  "spend_usd": 0
+}
