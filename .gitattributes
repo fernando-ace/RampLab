@@ -242,3 +242,9 @@ scenarios/internship_cinematic_showcase.provenance.json text eol=lf
 
 evidence/goal53/runtime/v764-pour-*.log -text
 evidence/goal53/runtime/v764-pour-reference-index.json -text
+
+evidence/goal53/runtime/v768-cinematic-*.log -text
+evidence/goal53/runtime/v769-cinematic-*.log -text
+evidence/goal53/runtime/v770-cinematic-*.json -text
+evidence/goal53/runtime/v771-cinematic-*.log -text
+evidence/goal53/runtime/v771-cinematic-reference-index.json -text

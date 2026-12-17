@@ -1,0 +1,27 @@
+{
+  "source_commit": "687b361d",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "development_binary_sha256": "5d17f5660cda238d9d981e4762f9fa8b98eafcd2cd76132afa0ab5df7db0909d",
+  "shipping_binary_sha256": "c066966c59aa8c449f19b6efb1182a50562e3728781c7d3a1effafe378a1d04e",
+  "build_method": "Code-only overlays on immutable cooked content.",
+  "captures": {
+    "v768": "Development, cinematic light, automatic director, 20x, wall delays 70s and 128s.",
+    "v769": "Development, cinematic light, fixed Portfolio Overview and CEO Establishing, pre-roll 2600s, 5x, wall delay 8s.",
+    "v770": "Shipping, cinematic light, live director and presenter HUD, 36x, complete trace."
+  },
+  "review": "The additional flights improve available activity. The fixed ensemble and establishing compositions remain sparse, and the visual sign-off remains open.",
+  "files_sha256": {
+    "evidence/goal53/runtime/v768-cinematic-arrival.log": "2f6f1b489a573b2aea3f1937bec2b10d64d85816d2daf8b2171fbe6383230a63",
+    "evidence/goal53/runtime/v768-cinematic-second-arrival.log": "ecfce7ece3a08b90639e2b7887cc35dcae2ef13b404cb025e2216f943ebbd901",
+    "evidence/goal53/runtime/v769-cinematic-ensemble.log": "6c0cb0cc3e0807f26bf833094c7eb80cf3088252084b78e39f8b8ac69112a52a",
+    "evidence/goal53/runtime/v769-cinematic-establishing.log": "fafcc3e839d4ce17a2be9bda4ba1183d67838f9d12e6bd98710e1dbaec8d2a5e",
+    "evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json": "89bd05c865929b008ca4ae738c265fdff6182a59efdde6ff56abfb376ef0d69e",
+    "evidence/goal53/after/v768-cinematic-arrival.png": "a80a7ec7ccce1f9e32a348fe56f684d8a366fc1d133f2a4dd2653a64d5491f39",
+    "evidence/goal53/after/v768-cinematic-second-arrival.png": "e54b8e7b64879dbb46110655d86710f3092cfb5f385643457d198c0613126325",
+    "evidence/goal53/after/v769-cinematic-ensemble.png": "1933647ed5652dc907a7cc5d98ffc8667eae05d8a9e60be253818d5653df922a",
+    "evidence/goal53/after/v769-cinematic-establishing.png": "733f406fae318e8dfea964a9176c00d65b0f0a30de0c3c46a3dc2ed476f92e84",
+    "evidence/goal53/after/v770-cinematic-shipping-first-frame.png": "4245ca98b223951742d623ee5d80a3a9b5a57cfdf6a64cc390e8fb2ff167dcf2"
+  },
+  "spend_usd": 0
+}

@@ -1,0 +1,347 @@
+{
+	"duration_seconds": 4687,
+	"completed_turnarounds": 5,
+	"total_turnarounds": 5,
+	"failed_turnarounds": 0,
+	"task_reassignments": 1,
+	"collisions": 0,
+	"unresolved_requests": 0,
+	"events": [
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 35,
+			"time_seconds": 397,
+			"aircraft": "AX101",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 1
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 38,
+			"time_seconds": 412,
+			"aircraft": "AX101",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 4
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 72,
+			"time_seconds": 742,
+			"aircraft": "AR401",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 7
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 76,
+			"time_seconds": 757,
+			"aircraft": "AR401",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 10
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 78,
+			"time_seconds": 835,
+			"aircraft": "AX101",
+			"vehicle": "FuelTruck-1",
+			"task_id": 2
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 104,
+			"time_seconds": 996,
+			"aircraft": "AR502",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 13
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 114,
+			"time_seconds": 1011,
+			"aircraft": "AR502",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 16
+		},
+		{
+			"type": "TurnaroundVehicleUnavailable",
+			"sequence": 118,
+			"time_seconds": 1220,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-1",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskReassigned",
+			"sequence": 120,
+			"time_seconds": 1220,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 121,
+			"time_seconds": 1241,
+			"aircraft": "AR401",
+			"vehicle": "FuelTruck-1",
+			"task_id": 8
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 149,
+			"time_seconds": 1372,
+			"aircraft": "DEMO202",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 19
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 153,
+			"time_seconds": 1373,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 156,
+			"time_seconds": 1387,
+			"aircraft": "DEMO202",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 22
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 160,
+			"time_seconds": 1515,
+			"aircraft": "AR502",
+			"vehicle": "FuelTruck-1",
+			"task_id": 14
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 165,
+			"time_seconds": 1713,
+			"aircraft": "AR401",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 9
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 172,
+			"time_seconds": 1831,
+			"aircraft": "DEMO202",
+			"vehicle": "FuelTruck-1",
+			"task_id": 20
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 184,
+			"time_seconds": 2401,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 5
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 201,
+			"time_seconds": 2521,
+			"aircraft": "AX101",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 6
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 202,
+			"time_seconds": 2521,
+			"aircraft": "AX101",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 232,
+			"time_seconds": 2622,
+			"aircraft": "DEMO303",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 25
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 235,
+			"time_seconds": 2629,
+			"aircraft": "AR401",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 11
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 245,
+			"time_seconds": 2637,
+			"aircraft": "DEMO303",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 28
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 248,
+			"time_seconds": 2749,
+			"aircraft": "AR401",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 12
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 249,
+			"time_seconds": 2749,
+			"aircraft": "AR401",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 257,
+			"time_seconds": 2777,
+			"aircraft": "AR502",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 15
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 267,
+			"time_seconds": 2804,
+			"aircraft": "AX101",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 278,
+			"time_seconds": 2965,
+			"aircraft": "DEMO202",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 21
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 293,
+			"time_seconds": 3101,
+			"aircraft": "DEMO303",
+			"vehicle": "FuelTruck-1",
+			"task_id": 26
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 300,
+			"time_seconds": 3168,
+			"aircraft": "AR401",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 302,
+			"time_seconds": 3229,
+			"aircraft": "AR502",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 17
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 307,
+			"time_seconds": 3349,
+			"aircraft": "AR502",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 18
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 308,
+			"time_seconds": 3349,
+			"aircraft": "AR502",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 327,
+			"time_seconds": 3477,
+			"aircraft": "DEMO202",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 23
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 337,
+			"time_seconds": 3597,
+			"aircraft": "DEMO202",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 24
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 338,
+			"time_seconds": 3597,
+			"aircraft": "DEMO202",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 364,
+			"time_seconds": 3705,
+			"aircraft": "DEMO303",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 27
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 375,
+			"time_seconds": 3820,
+			"aircraft": "AR502",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 381,
+			"time_seconds": 3990,
+			"aircraft": "DEMO202",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 384,
+			"time_seconds": 4197,
+			"aircraft": "DEMO303",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 29
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 388,
+			"time_seconds": 4317,
+			"aircraft": "DEMO303",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 30
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 389,
+			"time_seconds": 4317,
+			"aircraft": "DEMO303",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 418,
+			"time_seconds": 4687,
+			"aircraft": "DEMO303",
+			"vehicle": "",
+			"task_id": 0
+		}
+	]
+}
