@@ -1,0 +1,23 @@
+{
+  "source_commit": "741b1e27481c7d9091c88b20711d75df13437a6a",
+  "builds": [
+    {
+      "configuration": "Development",
+      "result": "Succeeded",
+      "game_binary_sha256": "ebc2fe9ddfbc7c8803e2547a0e331f93b1c1ec8e815627f009349cc2f2e752b8",
+      "build_log_sha256": "af603c79f897068ce34de17e22471a9b36f62e50f3f93b9e8d25fe41b7248f83"
+    },
+    {
+      "configuration": "Shipping",
+      "result": "Succeeded",
+      "game_binary_sha256": "066fc8a580041a4f6cb26693fd62b42ea7d7c34e314969760a53a652bb908880",
+      "build_log_sha256": "b7f8f08546a7d319940835f360b401e027a6a7f307042b338ac842b8a524905f"
+    }
+  ],
+  "shipping_probe": "evidence/goal53/runtime/v578-shipping-hud-index.json",
+  "limitations": [
+    "Code-only overlays reuse immutable cooked content.",
+    "Manual camera and control interaction remains unverified.",
+    "Visual acceptance remains open."
+  ]
+}

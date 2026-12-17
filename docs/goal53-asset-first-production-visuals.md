@@ -40,6 +40,16 @@ Prefer original or legally usable assets and the existing architecture. Missing 
 
 Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
 
+### Latest packaged assessment — v578 and v579
+
+| Gate | Result |
+| --- | --- |
+| Recovery presentation | PASS for the fixed-camera Shipping probe. [Outage](../evidence/goal53/after/v578-shipping-hud-disruption.png) and [departure readiness](../evidence/goal53/after/v578-shipping-hud-ready.png) show actual simulator events. The HUD matches the reassigned task to the outage and retains its timestamps. Separate deterministic runs supplied the two captures. |
+| Runtime performance | PASS on this host in the [v579 full suite](../evidence/goal53/runtime/v579-presenter-final-index.json). Twelve fixed views sampled 60.3–81.0 FPS, warmed Overview 65.1–67.3 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded below. |
+| Builds | PASS for Development and Shipping. [Build provenance](../evidence/goal53/runtime/v578-v579-presenter-build-provenance.json) identifies the game binaries. Packages use code-only overlays on immutable cooked content. |
+| Live workflow | PARTIAL. The v578 launcher produced a first frame with the HUD and collapsed presenter controls. The Shipping recovery probe confirms the HUD through readiness. Manual control interaction remains unverified. |
+| Visual and film sign-off | FAIL / REVIEW DRAFT. The fixed wide views remain sparse and pavement repetition persists. The [v573 film](../evidence/goal53/ramplab-internship-v573-review.mp4) predates the live HUD. Three portfolio-worthy views remain unproven. Goal 53 stays active. |
+
 ### Latest packaged probe — v575
 
 The synthetic campus now includes a covered baggage staging court between the A3 and A4 service corridors. It is static, collisionless scenery and adds no simulator entities or routes. The Development build succeeded. The [v575 probe index](../evidence/goal53/runtime/v575-baggage-court-showcase-index.json) records the showcase scenario, binary hash and actual [Overview](../evidence/goal53/after/v575-baggage-court-showcase-airport-overview.png) and [CEO Establishing](../evidence/goal53/after/v575-baggage-court-showcase-ceo-establishing.png) captures. The fixed views still read as sparse and do not establish portfolio sign-off. The full fixed-view and warmed performance suite has not been run on this build. An earlier v574 probe used the default scenario and is excluded from showcase acceptance evidence.

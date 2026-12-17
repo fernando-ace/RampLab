@@ -2,11 +2,11 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator passes regression. The latest performance repeat passed on the test host, with two fixed-view misses in the preceding run. Airport-wide visual sign-off and interactive rehearsal remain open. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The v579 fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off and manual interaction rehearsal remain open. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
-[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v573-review.mp4) · [Film provenance](evidence/goal53/runtime/v573-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
+[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v573-review.mp4) · [Film provenance](evidence/goal53/runtime/v573-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
@@ -65,7 +65,7 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v565 Shipping package and the shorter live scenario.
+For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v578 Shipping package and the shorter live scenario.
 
 ## Documentation
 

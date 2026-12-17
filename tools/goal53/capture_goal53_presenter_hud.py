@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument('--binary', type=Path, required=True)
     parser.add_argument('--scenario', type=Path, default=ROOT / 'scenarios/internship_live_demo.yaml')
     parser.add_argument('--label', required=True)
+    parser.add_argument('--shipping', action='store_true', help='Shipping builds may omit runtime log messages')
     args = parser.parse_args()
     binary, scenario = args.binary.resolve(), args.scenario.resolve()
     if not binary.is_file() or not scenario.is_file() or not args.label.replace('-', '').isalnum():
@@ -48,7 +49,8 @@ def main() -> None:
             while time.monotonic() < deadline:
                 if process.poll() is not None:
                     raise RuntimeError(f'Game exited early with {process.returncode}')
-                if image.is_file() and log.is_file() and 'Requested Goal 52 reference screenshot:' in log.read_text(errors='replace'):
+                logged = log.is_file() and 'Requested Goal 52 reference screenshot:' in log.read_text(errors='replace')
+                if image.is_file() and image.stat().st_size > 4096 and (args.shipping or logged):
                     break
                 time.sleep(0.5)
             else:
@@ -58,11 +60,13 @@ def main() -> None:
                 process.terminate()
                 process.wait(timeout=15)
         results.append({'phase': phase, 'image': str(image.relative_to(ROOT)), 'image_sha256': sha256(image),
-                        'log': str(log.relative_to(ROOT)), 'log_sha256': sha256(log)})
+                        'log': str(log.relative_to(ROOT)) if log.is_file() else None,
+                        'log_sha256': sha256(log) if log.is_file() else None})
     index = logs / f'{args.label}-index.json'
     if index.exists():
         raise FileExistsError(index)
-    index.write_text(json.dumps({'binary_sha256': sha256(binary), 'scenario_sha256': sha256(scenario),
+    index.write_text(json.dumps({'configuration': 'Shipping' if args.shipping else 'Development',
+                                 'binary_sha256': sha256(binary), 'scenario_sha256': sha256(scenario),
                                  'scenario': str(scenario.relative_to(ROOT)), 'captures': results}, indent=2) + '\n',
                      encoding='utf-8')
     print(index)
