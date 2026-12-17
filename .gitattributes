@@ -178,3 +178,6 @@ evidence/goal53/runtime/v641-parked-bridge-build.log -text
 
 evidence/goal53/runtime/v644-parked-bridges-*.log -text
 evidence/goal53/runtime/v645-parked-bridge-shipping-build.log -text
+
+evidence/goal53/runtime/v661-service-angle-build.log -text
+evidence/goal53/runtime/v663-service-angle-runtime.log -text

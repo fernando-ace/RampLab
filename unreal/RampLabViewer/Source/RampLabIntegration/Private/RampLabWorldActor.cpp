@@ -2322,7 +2322,28 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         const FVector VehicleFromAircraft = VehicleWorldPosition - AircraftWorldPosition;
                         const float PairDistance = VehicleFromAircraft.Size2D();
                         const bool bVehicleApproachingStand = PairDistance > 35000.0f;
-                        if (bVehicleApproachingStand) {
+                        const bool bCloseDemoService = AppliedCameraPreset == TEXT("Demo Service Follow")
+                            && PairDistance < 9000.0f && !VehicleFromAircraft.IsNearlyZero();
+                        if (bCloseDemoService) {
+                            // The demo-only close angle keeps the assigned service vehicle
+                            // and aircraft in frame from the equipment side of the stand.
+                            // Both positions come from the rendered simulator snapshot.
+                            const FVector Focus = FMath::Lerp(VehicleWorldPosition, AircraftWorldPosition, 0.80f)
+                                + FVector(0.0f, 0.0f, 120.0f);
+                            CameraFocus = FMath::VInterpTo(CameraFocus, Focus, DeltaSeconds, PlaybackScaledFollowSpeed);
+                            const float Heading = static_cast<float>(ServiceAircraft->surface_heading_rad);
+                            const FVector AircraftForward(FMath::Cos(Heading), -FMath::Sin(Heading), 0.0f);
+                            const FVector AircraftRight(-AircraftForward.Y, AircraftForward.X, 0.0f);
+                            const float Side = FVector::DotProduct(AircraftRight, VehicleFromAircraft) >= 0.0f ? 1.0f : -1.0f;
+                            const FVector ViewForward = (-AircraftRight * Side - AircraftForward * 0.50f).GetSafeNormal();
+                            const float DesiredYaw = FMath::RadiansToDegrees(
+                                FMath::Atan2(ViewForward.Y, ViewForward.X));
+                            CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
+                                static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
+                            CameraPitch = FMath::FInterpTo(CameraPitch, -12.0f, DeltaSeconds, 5.0f);
+                            CameraDistance = FMath::FInterpTo(CameraDistance,
+                                FMath::Clamp(6200.0f + PairDistance * 0.12f, 6500.0f, 7800.0f), DeltaSeconds, 7.0f);
+                        } else if (bVehicleApproachingStand) {
                             CameraFocus = FMath::VInterpTo(CameraFocus,
                                 VehicleWorldPosition + FVector(0.0f, 0.0f, 260.0f), DeltaSeconds,
                                 PlaybackScaledFollowSpeed);
@@ -2336,19 +2357,21 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraFocus = FMath::VInterpTo(CameraFocus, PairFocus, DeltaSeconds,
                                 PlaybackScaledFollowSpeed);
                         }
-                        const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
-                            : FollowVehicleDistanceOverrideCm > 0.0f
-                                ? FMath::Clamp(FollowVehicleDistanceOverrideCm, 6800.0f, 14000.0f)
-                                : FMath::Clamp(6600.0f + PairDistance * 0.05f, 6800.0f, 9000.0f);
-                        CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
-                        if (!VehicleFromAircraft.IsNearlyZero()) {
-                            const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
-                            const float DesiredYaw = FMath::RadiansToDegrees(
-                                FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
-                            CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
-                                static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
+                        if (!bCloseDemoService) {
+                            const float DesiredDistance = bVehicleApproachingStand ? 6500.0f
+                                : FollowVehicleDistanceOverrideCm > 0.0f
+                                    ? FMath::Clamp(FollowVehicleDistanceOverrideCm, 6800.0f, 14000.0f)
+                                    : FMath::Clamp(6600.0f + PairDistance * 0.05f, 6800.0f, 9000.0f);
+                            CameraDistance = FMath::FInterpTo(CameraDistance, DesiredDistance, DeltaSeconds, 7.0f);
+                            if (!VehicleFromAircraft.IsNearlyZero()) {
+                                const FVector ViewForward = -VehicleFromAircraft.GetSafeNormal2D();
+                                const float DesiredYaw = FMath::RadiansToDegrees(
+                                    FMath::Atan2(ViewForward.Y, ViewForward.X)) + 90.0f;
+                                CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
+                                    static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
+                            }
+                            CameraPitch = bVehicleApproachingStand ? -11.0f : -7.0f;
                         }
-                        CameraPitch = bVehicleApproachingStand ? -11.0f : -7.0f;
                     } else {
                         auto Aircraft = std::ranges::find(Snapshot->aircraft,
                             Subsystem->GetSelectedEntityId(),
