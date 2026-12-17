@@ -44,8 +44,8 @@ namespace {
 
 struct FCesiumTokenResolution { FString Token; FString Source; };
 
-// Periodic, warped value noise supplies broad moisture and growth variation
-// without the perfectly parallel mowing bands of the earlier field texture.
+// Periodic gradient noise with warped coordinates produces irregular field
+// variation while keeping the world-projected texture seamless.
 uint32 FieldHash(int32 X, int32 Y, uint32 Seed)
 {
     uint32 H = static_cast<uint32>(X) * 0x9e3779b9u
@@ -57,18 +57,20 @@ uint32 FieldHash(int32 X, int32 Y, uint32 Seed)
     return H ^ (H >> 16);
 }
 
-double FieldNoise(double X, double Y, int32 Period, uint32 Seed)
+float FieldGradient(float X, float Y, int32 Period, uint32 Seed)
 {
-    const int32 IX = FMath::FloorToInt(X);
-    const int32 IY = FMath::FloorToInt(Y);
-    const auto Wrap = [Period](int32 V) { return ((V % Period) + Period) % Period; };
-    const auto Sample = [Seed, &Wrap](int32 A, int32 B) {
-        return static_cast<double>(FieldHash(Wrap(A), Wrap(B), Seed)) / 2147483647.5 - 1.0;
+    const int32 IX = FMath::FloorToInt(X), IY = FMath::FloorToInt(Y);
+    const float U = X - IX, V = Y - IY;
+    const auto Fade = [](float T) { return T * T * T * (T * (T * 6.0f - 15.0f) + 10.0f); };
+    const auto Dot = [Period, Seed](int32 A, int32 B, float DX, float DY) {
+        const auto Wrap = [Period](int32 N) { return ((N % Period) + Period) % Period; };
+        const uint32 H = FieldHash(Wrap(A), Wrap(B), Seed) & 7u;
+        constexpr float GX[] = {1, -1, 0, 0, 0.70710678f, -0.70710678f, 0.70710678f, -0.70710678f};
+        constexpr float GY[] = {0, 0, 1, -1, 0.70710678f, 0.70710678f, -0.70710678f, -0.70710678f};
+        return GX[H] * DX + GY[H] * DY;
     };
-    const auto Smooth = [](double T) { return T * T * (3.0 - 2.0 * T); };
-    const double U = Smooth(X - IX), V = Smooth(Y - IY);
-    return FMath::Lerp(FMath::Lerp(Sample(IX, IY), Sample(IX + 1, IY), U),
-        FMath::Lerp(Sample(IX, IY + 1), Sample(IX + 1, IY + 1), U), V);
+    return FMath::Lerp(FMath::Lerp(Dot(IX, IY, U, V), Dot(IX + 1, IY, U - 1, V), Fade(U)),
+        FMath::Lerp(Dot(IX, IY + 1, U, V - 1), Dot(IX + 1, IY + 1, U - 1, V - 1), Fade(U)), Fade(V));
 }
 
 UTexture2D* CreateDemoFieldColor()
@@ -83,26 +85,21 @@ UTexture2D* CreateDemoFieldColor()
     Texture->Filter = TF_Bilinear;
     auto& Bulk = Texture->GetPlatformData()->Mips[0].BulkData;
     auto* Pixels = static_cast<FColor*>(Bulk.Lock(LOCK_READ_WRITE));
+    const auto Byte = [](float C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
     for (int32 Y = 0; Y < Size; ++Y) {
         for (int32 X = 0; X < Size; ++X) {
-            const double U = static_cast<double>(X) / Size;
-            const double V = static_cast<double>(Y) / Size;
-            const double WarpX = FieldNoise(U * 4.0, V * 4.0, 4, 53001u) * 0.10;
-            const double WarpY = FieldNoise(U * 4.0, V * 4.0, 4, 53002u) * 0.10;
-            const double A = U + WarpX, B = V + WarpY;
-            const double Moisture = FieldNoise(A * 5.0, B * 5.0, 5, 53003u) * 0.65
-                + FieldNoise(A * 13.0, B * 13.0, 13, 53004u) * 0.35;
-            const double Growth = FieldNoise(A * 31.0, B * 31.0, 31, 53005u) * 0.70
-                + FieldNoise(A * 67.0, B * 67.0, 67, 53006u) * 0.30;
-            const auto Byte = [](double C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
-            // Dry patches shift toward straw while wetter ground stays cool.
-            // Retain independent growth detail so the field reads at both
-            // aircraft and overview distances without parallel mowing bands.
-            const double Dryness = FMath::Clamp(-Moisture * 1.8, -1.0, 1.0);
+            const float U = static_cast<float>(X) / Size, V = static_cast<float>(Y) / Size;
+            const float A = U + 0.16f * FieldGradient(U * 4, V * 4, 4, 53001u);
+            const float B = V + 0.16f * FieldGradient(U * 4, V * 4, 4, 53002u);
+            const float Moisture = 0.65f * FieldGradient(A * 5, B * 5, 5, 53003u)
+                + 0.35f * FieldGradient(A * 13, B * 13, 13, 53004u);
+            const float Growth = 0.70f * FieldGradient(A * 31, B * 31, 31, 53005u)
+                + 0.30f * FieldGradient(A * 67, B * 67, 67, 53006u);
+            const float Dryness = FMath::Clamp(-Moisture * 2.5f, -1.0f, 1.0f);
             Pixels[Y * Size + X] = FColor(
-                Byte(88.0 - 20.0 * Dryness + 10.0 * Growth),
-                Byte(103.0 - 19.0 * Dryness + 8.0 * Growth),
-                Byte(58.0 - 13.0 * Dryness + 5.0 * Growth));
+                Byte(88.0f - 20.0f * Dryness + 10.0f * Growth),
+                Byte(103.0f - 19.0f * Dryness + 8.0f * Growth),
+                Byte(58.0f - 13.0f * Dryness + 5.0f * Growth));
         }
     }
     Bulk.Unlock();

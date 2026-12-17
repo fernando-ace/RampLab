@@ -1,0 +1,109 @@
+diff --git a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+index 53bd08b4..b90ce2fc 100644
+--- a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
++++ b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+@@ -44,33 +44,8 @@ namespace {
+ 
+ struct FCesiumTokenResolution { FString Token; FString Source; };
+ 
+-// Periodic, warped value noise supplies broad moisture and growth variation
+-// without the perfectly parallel mowing bands of the earlier field texture.
+-uint32 FieldHash(int32 X, int32 Y, uint32 Seed)
+-{
+-    uint32 H = static_cast<uint32>(X) * 0x9e3779b9u
+-        ^ static_cast<uint32>(Y) * 0x85ebca6bu ^ Seed;
+-    H ^= H >> 16;
+-    H *= 0x7feb352du;
+-    H ^= H >> 15;
+-    H *= 0x846ca68bu;
+-    return H ^ (H >> 16);
+-}
+-
+-double FieldNoise(double X, double Y, int32 Period, uint32 Seed)
+-{
+-    const int32 IX = FMath::FloorToInt(X);
+-    const int32 IY = FMath::FloorToInt(Y);
+-    const auto Wrap = [Period](int32 V) { return ((V % Period) + Period) % Period; };
+-    const auto Sample = [Seed, &Wrap](int32 A, int32 B) {
+-        return static_cast<double>(FieldHash(Wrap(A), Wrap(B), Seed)) / 2147483647.5 - 1.0;
+-    };
+-    const auto Smooth = [](double T) { return T * T * (3.0 - 2.0 * T); };
+-    const double U = Smooth(X - IX), V = Smooth(Y - IY);
+-    return FMath::Lerp(FMath::Lerp(Sample(IX, IY), Sample(IX + 1, IY), U),
+-        FMath::Lerp(Sample(IX, IY + 1), Sample(IX + 1, IY + 1), U), V);
+-}
+-
++// Periodic oriented waves avoid the square interpolation cells of value noise
++// when the terrain is viewed from the fixed airport overview.
+ UTexture2D* CreateDemoFieldColor()
+ {
+     constexpr int32 Size = 512;
+@@ -81,28 +56,51 @@ UTexture2D* CreateDemoFieldColor()
+     Texture->AddressX = TA_Wrap;
+     Texture->AddressY = TA_Wrap;
+     Texture->Filter = TF_Bilinear;
++    struct FFieldWave
++    {
++        float SinX[Size], CosX[Size], SinY[Size], CosY[Size];
++        float Weight;
++        bool bGrowth;
++    };
++    TArray<FFieldWave> Waves;
++    Waves.SetNum(32);
++    FRandomStream Random(530117);
++    constexpr int32 Frequencies[] = {5, 13, 31, 67};
++    constexpr float Weights[] = {0.65f, 0.35f, 0.70f, 0.30f};
++    int32 WaveIndex = 0;
++    for (int32 Octave = 0; Octave < 4; ++Octave) {
++        for (int32 Component = 0; Component < 8; ++Component) {
++            FFieldWave& Wave = Waves[WaveIndex++];
++            const float Angle = Random.FRandRange(0.0f, UE_TWO_PI);
++            const int32 FX = FMath::RoundToInt(Frequencies[Octave] * FMath::Cos(Angle));
++            const int32 FY = FMath::RoundToInt(Frequencies[Octave] * FMath::Sin(Angle));
++            const float Phase = Random.FRandRange(0.0f, UE_TWO_PI);
++            Wave.Weight = Weights[Octave] / 8.0f;
++            Wave.bGrowth = Octave >= 2;
++            for (int32 I = 0; I < Size; ++I) {
++                const float X = UE_TWO_PI * FX * I / Size + Phase;
++                const float Y = UE_TWO_PI * FY * I / Size;
++                FMath::SinCos(&Wave.SinX[I], &Wave.CosX[I], X);
++                FMath::SinCos(&Wave.SinY[I], &Wave.CosY[I], Y);
++            }
++        }
++    }
+     auto& Bulk = Texture->GetPlatformData()->Mips[0].BulkData;
+     auto* Pixels = static_cast<FColor*>(Bulk.Lock(LOCK_READ_WRITE));
++    const auto Byte = [](float C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
+     for (int32 Y = 0; Y < Size; ++Y) {
+         for (int32 X = 0; X < Size; ++X) {
+-            const double U = static_cast<double>(X) / Size;
+-            const double V = static_cast<double>(Y) / Size;
+-            const double WarpX = FieldNoise(U * 4.0, V * 4.0, 4, 53001u) * 0.10;
+-            const double WarpY = FieldNoise(U * 4.0, V * 4.0, 4, 53002u) * 0.10;
+-            const double A = U + WarpX, B = V + WarpY;
+-            const double Moisture = FieldNoise(A * 5.0, B * 5.0, 5, 53003u) * 0.65
+-                + FieldNoise(A * 13.0, B * 13.0, 13, 53004u) * 0.35;
+-            const double Growth = FieldNoise(A * 31.0, B * 31.0, 31, 53005u) * 0.70
+-                + FieldNoise(A * 67.0, B * 67.0, 67, 53006u) * 0.30;
+-            const auto Byte = [](double C) { return static_cast<uint8>(FMath::Clamp(FMath::RoundToInt(C), 0, 255)); };
+-            // Dry patches shift toward straw while wetter ground stays cool.
+-            // Retain independent growth detail so the field reads at both
+-            // aircraft and overview distances without parallel mowing bands.
+-            const double Dryness = FMath::Clamp(-Moisture * 1.8, -1.0, 1.0);
++            float Moisture = 0.0f, Growth = 0.0f;
++            for (const FFieldWave& Wave : Waves) {
++                const float Value = Wave.Weight * (Wave.SinX[X] * Wave.CosY[Y] + Wave.CosX[X] * Wave.SinY[Y]);
++                (Wave.bGrowth ? Growth : Moisture) += Value;
++            }
++            const float Dryness = FMath::Clamp(-Moisture * 3.0f, -1.0f, 1.0f);
++            Growth = FMath::Clamp(Growth * 2.5f, -1.0f, 1.0f);
+             Pixels[Y * Size + X] = FColor(
+-                Byte(88.0 - 20.0 * Dryness + 10.0 * Growth),
+-                Byte(103.0 - 19.0 * Dryness + 8.0 * Growth),
+-                Byte(58.0 - 13.0 * Dryness + 5.0 * Growth));
++                Byte(88.0f - 20.0f * Dryness + 10.0f * Growth),
++                Byte(103.0f - 19.0f * Dryness + 8.0f * Growth),
++                Byte(58.0f - 13.0f * Dryness + 5.0f * Growth));
+         }
+     }
+     Bulk.Unlock();

@@ -1,0 +1,77 @@
+{
+  "source_commit": "3ee706f65950a419df61d4a8c7de15e33a46b655",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-field-waves-v596/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 2,
+    "reference_fps_min": 61.0,
+    "reference_fps_max": 70.5,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3ee706f65950a419df61d4a8c7de15e33a46b655",
+      "image": "evidence/goal53/after/v597-field-waves-airport-overview.png",
+      "image_sha256": "FD50A48B53ABA7B2562E0FFFBACEF67BB04C1E30623470289948621DD80BD373",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v597-field-waves-airport-overview.log",
+      "runtime_log_sha256": "A725658FC597AE88F161DB21B98F6A81CA28266D7822DEF96C6AE75550EC4312",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.0,
+        63.9
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "3ee706f65950a419df61d4a8c7de15e33a46b655",
+      "image": "evidence/goal53/after/v597-field-waves-apron-operation.png",
+      "image_sha256": "94201BD173C77CD5DD3C5F5118D89CFDDABF739C321F564676A91F843E9B6114",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v597-field-waves-apron-operation.log",
+      "runtime_log_sha256": "ECA2D1FBC7700D485AFA27B78FDA123C6A2EB84EF655ABB72C2E7E405289E81D",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        70.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

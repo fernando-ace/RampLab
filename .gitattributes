@@ -138,3 +138,7 @@ evidence/goal53/runtime/v568-*.jsonl -text
 
 evidence/goal53/runtime/v594-cooked-macro-*.log -text
 evidence/goal53/runtime/v592-cooked-macro-development-build.log -text
+
+evidence/goal53/runtime/v597-field-waves-*.log -text
+evidence/goal53/runtime/v600-field-gradient-*.log -text
+evidence/goal53/runtime/v599-field-gradient-development-build.log -text
