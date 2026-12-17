@@ -1,0 +1,58 @@
+{
+  "scenario": "scenarios/internship_showcase.yaml",
+  "captures": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "ddee68d953eaac698655cf47f6b7cc767d2ccb7d",
+      "image": "evidence/goal53/after/v575-baggage-court-showcase-airport-overview.png",
+      "image_sha256": "9E7D60CC5AE1E216AFCF547735EEF6663A1A444BFEF1A6ECB77D76DCBA640547",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v575-baggage-court-showcase-airport-overview.log",
+      "runtime_log_sha256": "A8B8BB137D9EC88509950D3F6B275C268856589ADE07AEC91F1783C8568F8474",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "ceo-establishing",
+      "camera": "CEO Establishing",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "ddee68d953eaac698655cf47f6b7cc767d2ccb7d",
+      "image": "evidence/goal53/after/v575-baggage-court-showcase-ceo-establishing.png",
+      "image_sha256": "583950B06ABADE5D616D47BB2939C5C9EEA41C6E6F69DFD8EB512830E5FB6492",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v575-baggage-court-showcase-ceo-establishing.log",
+      "runtime_log_sha256": "9EFDA22E34A4468E57F18EC022D7C74891CCF10658AC87B337AC763BD62E9AE3",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        65.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "package": "artifacts/goal53-baggage-court-v574/Windows/RampLabViewer.exe",
+  "game_binary_sha256": "9083385b135fb8de98b04199ae519713e39ad15ee56bc4acf2671c14da297ddf",
+  "build": "Win64 Development succeeded; code-only overlay on v554 immutable cooked content",
+  "review": "The fixed views remain sparse. The static court is not a demonstrated operational baggage facility. Full fixed-view suite and warmed performance have not been rerun for this build."
+}
