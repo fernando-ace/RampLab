@@ -1,0 +1,59 @@
+{
+  "base_commit": "270d513a9e6b41c5865e8f05ff60f58e0bc44188",
+  "working_tree_build": true,
+  "sources": {
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp": "f94bed611cbb84c4de27a512f733b2e79a95bdf87334738a5d425dfaa3623445",
+    "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabWorldActor.cpp": "cd1e9ab35c94a43a415dda30398fab3fb2e2575b1e97f45ce664287ba88d93f7"
+  },
+  "game_binary_sha256": "49550f37d0d5fec93cb1c0ea344654dd8a3bc85e51a400ca5f63bbc41350af6a",
+  "build_log_sha256": "62605ff62d86f2ba05d430ca9606d95ceb4f8a5978d1653a796b1a46f478bead",
+  "captures": {
+    "establishing": {
+      "runtime": "Packaged Win64 Unreal Development build",
+      "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+      "executable": "artifacts/goal53-camera-frontage-v620/Windows/RampLabViewer.exe",
+      "runtime_executable": "artifacts/goal53-camera-frontage-v620/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "runtime_executable_sha256": "49550f37d0d5fec93cb1c0ea344654dd8a3bc85e51a400ca5f63bbc41350af6a",
+      "scenario": "scenarios/internship_showcase.yaml",
+      "camera": "CEO Establishing",
+      "presenter_hud": false,
+      "simulation_preroll_seconds": 1200,
+      "rhi_override": "default",
+      "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
+      "camera_sequence": "one-shot camera override",
+      "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+      "playback_speed": 10.0,
+      "resolution": "1920x1200",
+      "target_fps": 24,
+      "startup_settle_seconds": 0.0,
+      "expected_frames": 144,
+      "preview_only": true,
+      "capture_wall_seconds": 10.03,
+      "video": "artifacts/goal53-terminal-links-film-v617/establishing-v620.mp4"
+    },
+    "hero": {
+      "runtime": "Packaged Win64 Unreal Development build",
+      "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
+      "executable": "artifacts/goal53-camera-frontage-v620/Windows/RampLabViewer.exe",
+      "runtime_executable": "artifacts/goal53-camera-frontage-v620/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "runtime_executable_sha256": "49550f37d0d5fec93cb1c0ea344654dd8a3bc85e51a400ca5f63bbc41350af6a",
+      "scenario": "scenarios/internship_showcase.yaml",
+      "camera": "CEO Hero",
+      "presenter_hud": false,
+      "simulation_preroll_seconds": 1200,
+      "rhi_override": "default",
+      "frame_timing": "constant output rate; FFmpeg may repeat or drop captured frames",
+      "camera_sequence": "one-shot camera override",
+      "window_title": "RampLabViewer (64-bit Development PCD3D_SM5) ",
+      "playback_speed": 10.0,
+      "resolution": "1920x1200",
+      "target_fps": 24,
+      "startup_settle_seconds": 0.0,
+      "expected_frames": 144,
+      "preview_only": true,
+      "capture_wall_seconds": 8.03,
+      "video": "artifacts/goal53-terminal-links-film-v617/hero-v620.mp4"
+    }
+  },
+  "note": "Code-only overlay on v579 cooked content. The v619 comparison used the opposite building orientation."
+}

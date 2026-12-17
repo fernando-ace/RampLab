@@ -2460,9 +2460,9 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // A dedicated employer-demo composition frames the terminal frontage,
         // nearby hangars, and active apron at an oblique angle. Keep the
         // acceptance-suite Airport Overview camera untouched.
-        CameraFocus = ToWorld({-405.0, 280.0}, 350.0f); CameraDistance = 10000.0f;
-        CameraYaw = -29.0f; CameraPitch = -6.0f;
-        CameraComponent->SetFieldOfView(43.0f);
+        CameraFocus = ToWorld({-30.0, 410.0}, 500.0f); CameraDistance = 20000.0f;
+        CameraYaw = -55.0f; CameraPitch = -9.0f;
+        CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
         // Establish the fictional airfield with terminal and stand activity at
         // a readable scale. This demo-only preset does not alter fixed Goal 53
@@ -2609,7 +2609,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     } else if (bDemoAirport && Preset == TEXT("CEO Hero")) {
         // Wider snapshot-follow composition for the internship showcase. The
         // original Cinematic camera remains unchanged for the fixed suite.
-        CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 7400.0f;
+        CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 6500.0f;
         CameraYaw = -30.0f; CameraPitch = -10.0f;
     } else if (bDemoAirport && Preset == TEXT("Runway")) {
         CameraFocus = ToWorld({0.0, 15.0}, 0.0f); CameraDistance = 82000.0f; CameraYaw = -90.0f; CameraPitch = -40.0f;

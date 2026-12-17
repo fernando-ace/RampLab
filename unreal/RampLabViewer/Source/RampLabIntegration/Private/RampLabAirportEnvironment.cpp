@@ -2569,7 +2569,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // it is static visual dressing with no routing role.
                         AddStaticAsset(TEXT("DemoRampLabTerminalConcourse"), TerminalConcourseMesh,
                             FVector(Location.X, Location.Y, -TerminalConcourseMesh->GetBoundingBox().Min.Z),
-                            FVector::OneVector, 0.0f);
+                            FVector::OneVector, 180.0f);
                         const FVector TowerBase = Location + FVector(
                             Size.X * 0.72 * 100.0, Size.Y * 1.55 * 100.0, -500.0);
                         if (ControlTowerMesh != nullptr)
@@ -2757,7 +2757,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double LoungeY[] = {378.0, 374.0, 380.0};
                         AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
                             TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
-                            FVector(WidthScale[Bay], 0.78, 1.0), 0.0f);
+                            FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
                     }
                     // The glazed elevated link joins the lounges to the terminal.
                     // Its span over the service road has no supports in the road.
