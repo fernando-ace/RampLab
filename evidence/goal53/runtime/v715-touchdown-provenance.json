@@ -1,0 +1,24 @@
+{
+  "source_commit": "043b03dd4154044d087ce78d24af456f994d35dd",
+  "package": "artifacts/goal53-touchdown-camera-dev-v714/Windows",
+  "binary_sha256": "ff79794c644a5ecfd0a959f925609962996b16c5afea5d44b3ce90ec61ca1036",
+  "method": "Code-only overlay on immutable cooked Development content",
+  "build_logs": {
+    "evidence/goal53/runtime/v710-touchdown-build.log": "32b1a6b377007be8f5962908efc900e77b5dcbed3f2dac62057772778b0e052d",
+    "evidence/goal53/runtime/v713-touchdown-camera-build.log": "ef9c04f368c76a13777cdbfeb6512920cb86d3130e78caac01ffa4607fe0afa4"
+  },
+  "touchdown_capture": {
+    "image": "evidence/goal53/after/v715-touchdown-camera-touchdown.png",
+    "image_sha256": "d582fb9a0aa84dacaa278a381df4bb724b92082097eaa98f048f49e652786246",
+    "log": "evidence/goal53/runtime/v715-touchdown-camera-touchdown.log",
+    "log_sha256": "6c7a546b2c1c581017626070e8b78ad1767c69af454da10de36f9fb1c63aca9b",
+    "camera": "Demo Runway Touchdown",
+    "fps_samples": [
+      73.5,
+      77.5
+    ],
+    "frames_over_500ms": 0
+  },
+  "visual_review": "Tapered runway rubber traces are visible at the threshold. This does not resolve sparse apron or overall visual sign-off.",
+  "full_suite": "evidence/goal53/runtime/v716-touchdown-full-index.json"
+}
