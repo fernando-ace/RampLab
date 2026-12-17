@@ -1,0 +1,10 @@
+{
+  "base_commit": "dcfb99fbc817c58fb15155575c5f843cedd14510",
+  "working_tree_build": true,
+  "source_file": "unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp",
+  "source_sha256": "54e314edbc8ffae76ac3db703ed892ceba2c289e49b7b054b35fd76aee39c2d8",
+  "game_binary_sha256": "78810e183b8e2c3be1b57408a4327b2351ea72b8eb56815e725fb633127a8caf",
+  "build_log_sha256": "10b079b908acfdf60792b5911cff30ce2a43be2e5be769bdcb4bde9a0674767f",
+  "probe_index": "evidence/goal53/runtime/v613-localized-pours-index.json",
+  "note": "Code-only overlay on immutable v579 cooked content. Probe index source_commit identifies the base before committing this change."
+}

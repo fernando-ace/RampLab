@@ -1,0 +1,77 @@
+{
+  "source_commit": "dcfb99fbc817c58fb15155575c5f843cedd14510",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-pour-winding-v609/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 2,
+    "reference_fps_min": 60.7,
+    "reference_fps_max": 70.3,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dcfb99fbc817c58fb15155575c5f843cedd14510",
+      "image": "evidence/goal53/after/v610-pour-winding-airport-overview.png",
+      "image_sha256": "4BFA3E430CF42E7A1D1BB9C5819B832D7FDED59E03614B357F8412F3883ABC2E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v610-pour-winding-airport-overview.log",
+      "runtime_log_sha256": "83CF7ED757A718E8468B62A151B5BCC5DDFE0F1A0C8E99E1DA4ADC4A3B6FA7B2",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.7,
+        63.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dcfb99fbc817c58fb15155575c5f843cedd14510",
+      "image": "evidence/goal53/after/v610-pour-winding-apron-operation.png",
+      "image_sha256": "44449F7FFE9728A7465686AA0E2385373987F1B303DCF36B12D3A8F2E9F4B13E",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v610-pour-winding-apron-operation.log",
+      "runtime_log_sha256": "A0DB13EC0100C0A20D9A6CAAB6AD0343CA25871EBEFA9387F1F28587D0AA5D33",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        70.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

@@ -144,3 +144,7 @@ evidence/goal53/runtime/v600-field-gradient-*.log -text
 evidence/goal53/runtime/v599-field-gradient-development-build.log -text
 
 evidence/goal53/runtime/v601-field-gradient-*.log -text
+
+evidence/goal53/runtime/v610-pour-winding-*.log -text
+evidence/goal53/runtime/v613-localized-pours-*.log -text
+evidence/goal53/runtime/v612-localized-pours-development-build.log -text
