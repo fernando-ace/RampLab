@@ -2230,6 +2230,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         ++StandEquipmentBayIndex;
                     }
                 }
+                // Visual-only apron service lane behind the stand footprints.
+                // Broken edges and directional arrows make the broad concrete
+                // legible at overview distance. The paint has no routing or
+                // simulator identity and stays clear of the aircraft lead-ins.
+                for (double X = -490.0; X < 482.0; X += 12.0) {
+                    for (const double Y : {304.0, 315.0}) {
+                        AddLocalSegment(TEXT("DemoApronServiceLaneEdge"),
+                            {X, Y}, {X + 6.0, Y}, 0.28, Marking, 30.0, 0.01);
+                    }
+                }
+                for (double X = -460.0; X <= 460.0; X += 100.0) {
+                    AddLocalSegment(TEXT("DemoApronServiceArrowStem"),
+                        {X - 2.5, 309.5}, {X + 1.5, 309.5}, 0.34, Marking, 30.0, 0.01);
+                    AddLocalSegment(TEXT("DemoApronServiceArrowLeft"),
+                        {X + 1.5, 309.5}, {X + 0.1, 311.0}, 0.34, Marking, 30.0, 0.01);
+                    AddLocalSegment(TEXT("DemoApronServiceArrowRight"),
+                        {X + 1.5, 309.5}, {X + 0.1, 308.0}, 0.34, Marking, 30.0, 0.01);
+                }
                 // Place collisionless equipment storage between adjacent
                 // stands. The clearance check excludes every authored road
                 // centerline, including aircraft taxi paths. These parked
