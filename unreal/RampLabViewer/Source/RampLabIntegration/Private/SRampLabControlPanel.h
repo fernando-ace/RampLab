@@ -25,6 +25,7 @@ private:
     FReply SelectScenario(FString Scenario);
     FReply SelectEntity(FString Kind);
     FReply SetCamera(FString Preset);
+    FReply ResumeCameraDirector();
 
     TWeakObjectPtr<URampLabSimulationSubsystem> SimulationSubsystem;
 };

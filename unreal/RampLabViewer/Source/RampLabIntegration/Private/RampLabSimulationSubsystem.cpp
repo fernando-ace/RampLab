@@ -636,6 +636,19 @@ void URampLabSimulationSubsystem::TogglePlaying()
     if (Simulation != nullptr && !Simulation->finished()) bPlaying = !bPlaying;
 }
 
+void URampLabSimulationSubsystem::SetManualCameraPreset(const FString& Preset)
+{
+    bManualCameraOverride = true;
+    SetCameraPreset(Preset);
+    UE_LOG(LogRampLab, Display, TEXT("Presenter camera hold: %s"), *Preset);
+}
+
+void URampLabSimulationSubsystem::ResumeCameraDirector()
+{
+    bManualCameraOverride = false;
+    UE_LOG(LogRampLab, Display, TEXT("Presenter camera director resumed"));
+}
+
 void URampLabSimulationSubsystem::ResetSimulation()
 {
     LoadSelectedScenario();
@@ -795,6 +808,7 @@ const airside::autonomy::AutonomyScenario* URampLabSimulationSubsystem::GetAuton
 
 bool URampLabSimulationSubsystem::LoadSelectedScenario()
 {
+    bManualCameraOverride = false;
     PresenterMilestones.Reset();
     PresenterTurnaroundId.Reset();
     PresenterTaskId.Reset();
@@ -1046,7 +1060,10 @@ void URampLabSimulationSubsystem::RunControlCheck(float DeltaTime)
         bControlCheckPassed = bControlCheckPassed && !GetSelectedEntityText().Contains(TEXT("unavailable"), ESearchCase::IgnoreCase);
         SelectEntityKind(TEXT("vehicle"));
         bControlCheckPassed = bControlCheckPassed && !GetSelectedEntityText().Contains(TEXT("unavailable"), ESearchCase::IgnoreCase);
-        SetCameraPreset(TEXT("Gate A2"));
+        SetManualCameraPreset(TEXT("Gate A2"));
+        bControlCheckPassed = bControlCheckPassed && HasManualCameraOverride();
+        ResumeCameraDirector();
+        bControlCheckPassed = bControlCheckPassed && !HasManualCameraOverride();
         bControlCheckPassed = bControlCheckPassed && CameraPreset == TEXT("Gate A2") && !GeospatialStatus.IsEmpty();
         SelectScenario(TEXT("baseline"));
         bControlCheckPassed = bControlCheckPassed && ScenarioName == TEXT("baseline");

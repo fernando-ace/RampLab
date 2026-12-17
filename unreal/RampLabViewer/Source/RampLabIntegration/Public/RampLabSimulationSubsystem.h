@@ -33,6 +33,8 @@ public:
     void SelectScenario(const FString& ScenarioKey);
     void SelectEntityKind(const FString& Kind);
     void SetCameraPreset(const FString& Preset) { CameraPreset = Preset; }
+    void SetManualCameraPreset(const FString& Preset);
+    void ResumeCameraDirector();
     void SetGeospatialStatus(const FString& Status) { GeospatialStatus = Status; }
     void SetPlaybackSpeed(double NewSpeed);
     void AttachControlPanel();
@@ -64,6 +66,7 @@ public:
     [[nodiscard]] bool IsRoadOnSelectedRoute(uint32 RoadId) const;
     [[nodiscard]] bool IsDemoMode() const noexcept { return bDemoMode; }
     [[nodiscard]] FString GetCameraPreset() const { return CameraPreset; }
+    [[nodiscard]] bool HasManualCameraOverride() const noexcept { return bManualCameraOverride; }
     [[nodiscard]] uint32 GetSelectedEntityId() const noexcept { return SelectedEntityId; }
     [[nodiscard]] FString GetSelectedEntityKind() const { return SelectedEntityKind; }
     [[nodiscard]] FString GetGeospatialStatus() const { return GeospatialStatus; }
@@ -124,6 +127,7 @@ private:
     bool bTurnaroundValidation{false};
     bool bGoal18Validation{false};
     bool bDemoMode{false};
+    bool bManualCameraOverride{false};
     bool bDemoAdvancedToHighCapacity{false};
     bool bDemoAdvancedToAutonomy{false};
     double AutonomyAccumulator{0.0};

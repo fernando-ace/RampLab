@@ -236,6 +236,9 @@ ARampLabWorldActor::ARampLabWorldActor()
 
 void ARampLabWorldActor::BeginPlay()
 {
+#if !UE_BUILD_SHIPPING
+    bCameraHoldCheck = FParse::Param(FCommandLine::Get(), TEXT("RampLabCameraHoldCheck"));
+#endif
     Super::BeginPlay();
     Placement = FRampLabAirportPlacement::Load();
     FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleId="), FollowVehicleIdOverride);
@@ -408,7 +411,31 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
         AutonomyTrail.Reset();
         Reconcile(*Snapshot, DeltaSeconds);
     }
-    if (Subsystem->IsDemoMode() && !bCaptureRun && !bFixedCameraPresentation) {
+#if !UE_BUILD_SHIPPING
+    // Exercise the same camera state changes as the presenter controls while
+    // the real demo director and simulator continue ticking.
+    if (bCameraHoldCheck && Subsystem->IsDemoMode()) {
+        const int64 Time = Subsystem->GetPlaybackTime().count();
+        if (CameraHoldCheckStage == 0 && Time >= 10) {
+            Subsystem->SetManualCameraPreset(TEXT("Gate A2"));
+            CameraHoldCheckStage = 1;
+        } else if (CameraHoldCheckStage == 1 && Time >= 180) {
+            bCameraHoldCheckPassed = Subsystem->HasManualCameraOverride()
+                && AppliedCameraPreset == TEXT("Gate A2");
+            Subsystem->ResumeCameraDirector();
+            CameraHoldCheckStage = 2;
+        } else if (CameraHoldCheckStage == 2) {
+            bCameraHoldCheckPassed = bCameraHoldCheckPassed && !Subsystem->HasManualCameraOverride()
+                && AppliedCameraPreset != TEXT("Gate A2");
+            UE_LOG(LogRampLab, Display, TEXT("Presenter camera hold check: %s"),
+                bCameraHoldCheckPassed ? TEXT("PASSED") : TEXT("FAILED"));
+            bCameraHoldCheck = false;
+            FPlatformMisc::RequestExit(false);
+        }
+    }
+#endif
+    if (Subsystem->IsDemoMode() && !bCaptureRun && !bFixedCameraPresentation
+        && !Subsystem->HasManualCameraOverride()) {
         const int64 Time = Subsystem->GetPlaybackTime().count();
         int32 DesiredStage = 0;
         FString DesiredPreset(TEXT("Overview"));
@@ -521,7 +548,7 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredStage = 6;
             DesiredPreset = TEXT("Service Roads");
         }
-        if (DesiredStage != DemoCameraStage) {
+        if (DesiredStage != DemoCameraStage || AppliedCameraPreset != DesiredPreset) {
             DemoCameraStage = DesiredStage;
             if (CameraComponent != nullptr) {
                 DemoCameraTransitionStartLocation = CameraComponent->GetComponentLocation();

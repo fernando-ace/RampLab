@@ -173,6 +173,11 @@ private:
     TSharedPtr<FThreadSafeCounter, ESPMode::ThreadSafe> VideoCaptureWritesInFlight;
     TSharedPtr<FThreadSafeCounter, ESPMode::ThreadSafe> VideoCaptureWriteErrors;
     int32 DemoCameraStage{-1};
+#if !UE_BUILD_SHIPPING
+    bool bCameraHoldCheck{false};
+    int32 CameraHoldCheckStage{0};
+    bool bCameraHoldCheckPassed{true};
+#endif
     FVector DemoCameraTransitionStartLocation{FVector::ZeroVector};
     FRotator DemoCameraTransitionStartRotation{FRotator::ZeroRotator};
     float DemoCameraTransitionElapsed{0.0f};

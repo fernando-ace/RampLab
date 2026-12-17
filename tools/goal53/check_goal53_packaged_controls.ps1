@@ -16,6 +16,7 @@ try {
     $id = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
     $log = Join-Path $directory "$id.runtime.log"
     $arguments = @('-windowed', '-ResX=1280', '-ResY=800', '-NoSplash', '-RampLabControlCheck',
+        '-DisablePlugins=UdpMessaging,TcpMessaging',
         '-UDPMESSAGING_TRANSPORT_ENABLE=0', "-abslog=`"$log`"")
     $process = Start-Process -FilePath $binary -ArgumentList $arguments -WorkingDirectory (Split-Path $binary -Parent) -PassThru
     try {

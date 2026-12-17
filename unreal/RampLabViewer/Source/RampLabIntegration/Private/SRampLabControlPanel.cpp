@@ -120,7 +120,11 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 9)
                 [ SNew(STextBlock).Text(this, &SRampLabControlPanel::SelectedEntityText).AutoWrapText(true) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 5)
-                [ SNew(STextBlock).Text(FText::FromString(TEXT("CAMERA"))).ColorAndOpacity(FLinearColor(0.75f, 0.78f, 0.80f)) ]
+                [ SNew(STextBlock).Text_Lambda([this]() {
+                    const auto* Subsystem = SimulationSubsystem.Get();
+                    return FText::FromString(Subsystem != nullptr && Subsystem->HasManualCameraOverride()
+                        ? TEXT("CAMERA  /  MANUAL HOLD") : TEXT("CAMERA  /  DIRECTOR"));
+                  }).ColorAndOpacity(FLinearColor(0.75f, 0.78f, 0.80f)) ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
                 [
                     SNew(SHorizontalBox)
@@ -164,6 +168,8 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     SNew(SHorizontalBox)
                     + SHorizontalBox::Slot().AutoWidth()
                     [ SNew(SButton).Text(FText::FromString(TEXT("Portfolio Overview"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Portfolio Overview"))) ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(5, 0, 0, 0)
+                    [ SNew(SButton).Text(FText::FromString(TEXT("Auto Director"))).OnClicked(this, &SRampLabControlPanel::ResumeCameraDirector) ]
                 ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
                 [ SNew(STextBlock).Text(FText::FromString(TEXT("F3  ·  Presentation / Debug"))).ColorAndOpacity(FLinearColor(0.68f, 0.75f, 0.78f)) ]
@@ -460,6 +466,12 @@ FReply SRampLabControlPanel::SelectEntity(FString Kind)
 
 FReply SRampLabControlPanel::SetCamera(FString Preset)
 {
-    if (auto* Subsystem = SimulationSubsystem.Get()) Subsystem->SetCameraPreset(Preset);
+    if (auto* Subsystem = SimulationSubsystem.Get()) Subsystem->SetManualCameraPreset(Preset);
+    return FReply::Handled();
+}
+
+FReply SRampLabControlPanel::ResumeCameraDirector()
+{
+    if (auto* Subsystem = SimulationSubsystem.Get()) Subsystem->ResumeCameraDirector();
     return FReply::Handled();
 }
