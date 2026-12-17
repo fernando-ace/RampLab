@@ -4,6 +4,11 @@
 
 ### Internship demonstration readiness
 
+This is the active Goal 53 continuation objective. Earlier sections and capture reports retain their historical results. Evaluate completion using the criteria below and the unchanged original safety and runtime gates.
+
+The immediate audience is the CEO of Autonoma.ai in an internship conversation. Aim for the most impressive realistic demonstration achievable with the existing project, using a coherent synthetic airport comparable in presentation style to Autoverse. Show taxiing, ground service equipment, baggage handling and turnarounds, including an operational disruption and intelligent recovery driven by the deterministic C++23 engine. Use cinematic framing, realistic lighting, environmental detail and smooth movement. Make the technical boundary and simulated capabilities clear.
+
+
 Prepare RampLab for a compelling, reliable demonstration to the CEO of Autonoma.ai during an internship conversation. Use the existing synthetic Demo Airport and the deterministic C++23 simulator. Evaluate the result from the perspective of a simulation technology CEO assessing a prospective software engineering intern. Prioritize the improvements with the greatest visible and explanatory impact, using lessons from previous packaged reviews.
 
 ### Presentation priorities
@@ -22,6 +27,14 @@ The immediate deliverable is a credible internship demonstration for Autonoma.ai
 | Live demonstration | Rehearse the documented packaged launch and presenter workflow through the disruption and recovery. Record results and any limitations. |
 | GitHub presentation | Review the README for an accurate architecture diagram, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit synthetic capability boundaries. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record build, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
+
+### Deliverables and decision rule
+
+- Publish-ready repository documentation with architecture diagrams, technical accomplishments, actual runtime screenshots and clear local instructions. Preparing the README does not authorize pushing or publishing.
+- A compelling 60–90 second demonstration video from actual packaged runtime footage, with traceable provenance and a reliable live demonstration workflow.
+- Inspect actual packaged captures iteratively and record the remaining visual deficiencies. A successful build, passing tests, editor views or offline renders alone cannot establish readiness.
+- Prioritize high-impact improvements. Do not wait for production assets, KAUO data or unnecessary architectural expansion when the synthetic demonstration can progress.
+- Zero spending is authorized. Do not purchase assets, initiate subscriptions or paid services, or make financial commitments.
 
 ### Visual and presentation sign-off
 
