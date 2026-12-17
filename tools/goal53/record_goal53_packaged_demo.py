@@ -184,6 +184,7 @@ def main() -> None:
 
     command = [
         str(game), "-fullscreen", "-ForceRes", "-ResX=1920", "-ResY=1200", "-NoSplash",
+        "-DisablePlugins=UdpMessaging,TcpMessaging", "-UDPMESSAGING_TRANSPORT_ENABLE=0",
         "-RampLabDemoAirport", "-RampLabDemo", f'-RampLabScenarioFile="{scenario}"',
         f"-RampLabPlaybackSpeed={args.playback_speed:g}",
         f'-RampLabScreenshot="{camera_capture}"',
