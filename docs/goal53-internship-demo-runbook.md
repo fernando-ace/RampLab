@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v573-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v586-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -24,7 +24,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v565 package uses a code-only overlay on the v538 Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v578 package uses a code-only overlay on the Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
@@ -142,3 +142,7 @@ v12 uses a separate `Demo Taxi Follow` presentation preset, keeping the complete
 ### Latest package review â€” v20
 
 The 90-second v20 full and captioned packaged-runtime captures now use the lower/closer `Demo Taxi Follow` preset. The aircraft framing is improved, and runtime logs show both departures and the baggage backup reassignment with no sampled frame over 500 ms. See the linked v20 capture, frames, and assessment in the [Goal 53 report](goal53-asset-first-production-visuals.md). Direct screenshot review still finds sparse outdoor scenery, unfinished turf, broad empty apron pavement, and low overall airport density. The demo is an engineering draft, not yet presentation-ready for an employer.
+
+## Current film evidence
+
+The [v586 review film](../evidence/goal53/ramplab-internship-v586-review.mp4) combines separate packaged runs at accelerated simulation speeds. The [edit record](../evidence/goal53/runtime/v585-review.json) records the shot intervals and hashes. The event panel shows timestamped simulator history. The film remains a review draft pending visual and listening sign-off.
