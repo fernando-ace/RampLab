@@ -2662,6 +2662,10 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         // original Cinematic camera remains unchanged for the fixed suite.
         CameraFocus = ToWorld({-410.0, 275.0}, 520.0f); CameraDistance = 6500.0f;
         CameraYaw = -30.0f; CameraPitch = -10.0f;
+    } else if (bDemoAirport && Preset == TEXT("Demo Cargo Court")) {
+        // Inspect the visual-only freight apron and cargo hall together.
+        CameraFocus = ToWorld({165.0, 507.0}, 350.0f);
+        CameraDistance = 10500.0f; CameraYaw = -75.0f; CameraPitch = -22.0f;
     } else if (bDemoAirport && Preset == TEXT("Demo Runway Touchdown")) {
         // Inspect the synthetic touchdown zone at runway scale. This optional
         // composition leaves the fixed Runway acceptance camera unchanged.

@@ -37,6 +37,8 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 
+#include "Algo/Reverse.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -3024,9 +3026,155 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         TEXT("Synthetic campus visual-only ops annex: asset=SM_RampLabAirsideOpsAnnex local_x_m=380 local_y_m=492 collision=false simulator_entity=false"));
                 }
                 if (OriginalCargoHangarMesh != nullptr) {
+                    // A dedicated visual freight apron connects the cargo hall to
+                    // the landside service road. It has no collision, routes,
+                    // assignments or simulator entities.
+                    const std::vector<airside::Point2d> CargoApron{
+                        {125.0, 477.0}, {205.0, 477.0}, {205.0, 531.0}, {125.0, 531.0}};
+                    const std::vector<airside::Point2d> CargoAccess{
+                        {161.0, 426.5}, {169.0, 426.5}, {169.0, 477.0}, {161.0, 477.0}};
+                    AddFootprint(TEXT("DemoVisualCargoApron"), CargoApron, Apron, 8.0);
+                    AddFootprint(TEXT("DemoVisualCargoAccess"), CargoAccess, ServiceRoadSurface, 8.0);
+                    auto* Alloy = CreateMaterial(FLinearColor(0.48f, 0.52f, 0.51f));
+                    auto* Frame = CreateMaterial(FLinearColor(0.16f, 0.19f, 0.18f));
+                    auto* Door = CreateMaterial(FLinearColor(0.30f, 0.34f, 0.33f));
+                    auto* Rubber = CreateMaterial(FLinearColor(0.025f, 0.027f, 0.025f));
+                    auto* Wheels = NewObject<UInstancedStaticMeshComponent>(this, TEXT("DemoCargoDollyWheels"));
+                    Wheels->SetupAttachment(SceneRoot);
+                    Wheels->SetStaticMesh(CylinderMesh);
+                    Wheels->SetMobility(EComponentMobility::Static);
+                    Wheels->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Wheels->SetMaterial(0, Rubber);
+                    Wheels->RegisterComponent();
+                    StaticGeometry.Add(Wheels);
+
+                    // Extruded lower shoulders follow an aircraft ULD container
+                    // profile. One procedural mesh holds all container shells.
+                    TArray<FVector> UldVertices, UldNormals;
+                    TArray<FVector2D> UldUvs;
+                    TArray<int32> UldTriangles;
+                    const auto AddUldFace = [&UldVertices, &UldNormals, &UldUvs, &UldTriangles](
+                        TArray<FVector> Face, const FVector& Center) {
+                        FVector Normal = FVector::CrossProduct(Face[1] - Face[0], Face[2] - Face[0]).GetSafeNormal();
+                        FVector FaceCenter = FVector::ZeroVector;
+                        for (const FVector& Point : Face) FaceCenter += Point;
+                        FaceCenter /= static_cast<double>(Face.Num());
+                        if (FVector::DotProduct(Normal, FaceCenter - Center) < 0.0) {
+                            Algo::Reverse(Face);
+                            Normal *= -1.0;
+                        }
+                        const int32 First = UldVertices.Num();
+                        for (int32 Index = 0; Index < Face.Num(); ++Index) {
+                            UldVertices.Add(Face[Index]);
+                            UldNormals.Add(Normal);
+                            UldUvs.Add(FVector2D(Index == 1 || Index == 2 ? 1.0 : 0.0, Index >= 2 ? 1.0 : 0.0));
+                        }
+                        for (int32 Index = 1; Index + 1 < Face.Num(); ++Index) {
+                            UldTriangles.Add(First);
+                            UldTriangles.Add(First + Index);
+                            UldTriangles.Add(First + Index + 1);
+                        }
+                    };
+                    const FVector2D Profile[] = {
+                        {-76.0, 0.0}, {76.0, 0.0}, {110.0, 48.0},
+                        {110.0, 155.0}, {-110.0, 155.0}, {-110.0, 48.0}};
+                    int32 UldCount = 0;
+                    for (int32 Row = 0; Row < 2; ++Row) {
+                        for (int32 Bay = 0; Bay < 6; ++Bay) {
+                            const double X = 135.0 + Bay * 12.0;
+                            const double Y = 516.0 - Row * 13.0;
+                            // AddBox uses the local grade and applies the
+                            // operational height offset internally.
+                            const auto Part = [this, &ToLocal, X, Y](const TCHAR* Name,
+                                double DX, double DY, double Z, FVector Size,
+                                UMaterialInstanceDynamic* Material, float Pitch = 0.0f) {
+                                AddRotatedBox(Name, ToLocal({X + DX, Y + DY}, Z + 8.0),
+                                    Size, FRotator(Pitch, 0.0f, 0.0f), Material);
+                            };
+                            Part(TEXT("DemoCargoDollyFrame"), 0, 0, 40, FVector(2.5, 2.25, 0.16), Frame);
+                            Part(TEXT("DemoCargoDollyDeck"), 0, 0, 51, FVector(2.45, 2.15, 0.08), Alloy);
+                            for (double Side : {-1.0, 1.0}) {
+                                for (double Axle : {-0.72, 0.72}) {
+                                    Wheels->AddInstance(FTransform(FRotator(90, 0, 0),
+                                        ToLocal({X + Side * 1.08, Y + Axle},
+                                            OperationalLayerOffsetCm + 8.0 + 17.0),
+                                        FVector(0.34, 0.34, 0.16)));
+                                }
+                            }
+                            // Some dollies are empty after unloading, breaking
+                            // up the repeated container silhouettes.
+                            if (Row == 1 && (Bay == 1 || Bay == 3 || Bay == 5)) continue;
+                            const FVector Base = ToLocal({X, Y}, OperationalLayerOffsetCm + 8.0 + 55.0);
+                            const FVector Center = Base + FVector(0, 0, 77.5);
+                            TArray<FVector> Ends[2];
+                            for (int32 End = 0; End < 2; ++End) {
+                                const double DY = End == 0 ? -78.0 : 78.0;
+                                for (const FVector2D& P : Profile)
+                                    Ends[End].Add(Base + FVector(P.X, DY, P.Y));
+                                AddUldFace(Ends[End], Center);
+                            }
+                            for (int32 Edge = 0; Edge < UE_ARRAY_COUNT(Profile); ++Edge) {
+                                const int32 Next = (Edge + 1) % UE_ARRAY_COUNT(Profile);
+                                AddUldFace({Ends[0][Edge], Ends[0][Next], Ends[1][Next], Ends[1][Edge]}, Center);
+                            }
+                            // Recessed door, retaining rails and corner posts
+                            // give each container a readable mechanical face.
+                            Part(TEXT("DemoUldDoor"), 0, -0.79, 130, FVector(1.85, 0.025, 1.22), Door);
+                            for (double DX : {-0.98, 0.98})
+                                Part(TEXT("DemoUldDoorPost"), DX, -0.81, 130,
+                                    FVector(0.055, 0.045, 1.40), Alloy);
+                            for (double Z : {75.0, 109.0, 143.0, 177.0, 200.0})
+                                Part(TEXT("DemoUldDoorRail"), 0, -0.82, Z,
+                                    FVector(1.90, 0.04, 0.035), Alloy);
+                            ++UldCount;
+                        }
+                    }
+                    auto* Ulds = NewObject<UProceduralMeshComponent>(this, TEXT("DemoCargoUldShells"));
+                    Ulds->SetupAttachment(SceneRoot);
+                    Ulds->SetMobility(EComponentMobility::Static);
+                    Ulds->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Ulds->CreateMeshSection(0, UldVertices, UldTriangles, UldNormals, UldUvs, {}, {}, false);
+                    Ulds->SetMaterial(0, Alloy);
+                    Ulds->RegisterComponent();
+                    StaticGeometry.Add(Ulds);
+                    for (double X : {135.0, 147.0, 159.0, 171.0, 183.0, 195.0}) {
+                        for (double Side : {-1.8, 1.8})
+                            AddLocalSegment(TEXT("DemoCargoBaySide"), {X + Side, 500.0},
+                                {X + Side, 519.0}, 0.12, Marking, 28.0);
+                        AddLocalSegment(TEXT("DemoCargoBayEnd"), {X - 1.8, 519.0},
+                            {X + 1.8, 519.0}, 0.12, Marking, 28.0);
+                    }
+                    auto* CargoSign = NewObject<UTextRenderComponent>(this, TEXT("DemoCargoHallSign"));
+                    CargoSign->SetupAttachment(SceneRoot);
+                    CargoSign->SetText(FText::FromString(TEXT("CARGO OPERATIONS")));
+                    CargoSign->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
+                    CargoSign->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+                    CargoSign->SetWorldSize(110.0f);
+                    CargoSign->SetTextRenderColor(FColor(235, 231, 213));
+                    CargoSign->SetWorldLocation(ToLocal({165.0, 529.7}, OperationalLayerOffsetCm + 1233.0));
+                    CargoSign->SetWorldRotation(FRotator(0.0f, 90.0f, 0.0f));
+                    CargoSign->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    CargoSign->RegisterComponent();
+                    AirportMarkings.Add(CargoSign);
+                    if (RampLabBaggageTractorVariant1Mesh != nullptr) {
+                        UStaticMesh* Tractor = RampLabBaggageTractorVariant1Mesh;
+                        AddStaticAsset(TEXT("DemoCargoParkedTowTractor"), Tractor,
+                            ToLocal({152.0, 492.0}, 8.0 - Tractor->GetBoundingBox().Min.Z),
+                            FVector::OneVector, 90.0f);
+                    }
+                    if (RampLabBaggageTractorVariant2Mesh != nullptr) {
+                        UStaticMesh* Tractor = RampLabBaggageTractorVariant2Mesh;
+                        AddStaticAsset(TEXT("DemoCargoParkedTowTractor"), Tractor,
+                            ToLocal({184.0, 491.0}, 8.0 - Tractor->GetBoundingBox().Min.Z),
+                            FVector::OneVector, -90.0f);
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_VISUAL_CARGO_APRON uld_dollies=%d collision=false simulator_entities=false"), UldCount);
+                }
+                if (OriginalCargoHangarMesh != nullptr) {
                     const double GroundOffsetCm = -OriginalCargoHangarMesh->GetBoundingBox().Min.Z;
                     AddStaticAsset(TEXT("DemoVisualOnlyCargoHangar"), OriginalCargoHangarMesh,
-                        ToLocal({165.0, 552.0}, GroundOffsetCm), FVector::OneVector);
+                        ToLocal({165.0, 552.0}, GroundOffsetCm), FVector::OneVector, 180.0f);
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false"));
                 }
