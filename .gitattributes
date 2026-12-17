@@ -248,3 +248,5 @@ evidence/goal53/runtime/v769-cinematic-*.log -text
 evidence/goal53/runtime/v770-cinematic-*.json -text
 evidence/goal53/runtime/v771-cinematic-*.log -text
 evidence/goal53/runtime/v771-cinematic-reference-index.json -text
+
+evidence/goal53/runtime/v774-cinematic-events.jsonl -text

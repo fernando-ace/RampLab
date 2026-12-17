@@ -1,0 +1,30 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-cinematic-shipping-v767/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "c066966c59aa8c449f19b6efb1182a50562e3728781c7d3a1effafe378a1d04e",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "camera": "Demo Taxi Follow",
+  "baggage_detail_camera": false,
+  "cinematic_light": true,
+  "playback_speed": 24.0,
+  "target_fps": 30,
+  "simulation_start_second": 3600,
+  "capture_delay_seconds": 29,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 360,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 12.226888,
+    "observed_capture_fps": 29.443305,
+    "runtime_tick_fps": 77.422216
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-cinematic-v775-final-taxi.mp4",
+  "video_sha256": "658f3868ddcbd126db3080efbc3e89d199ce00d59636c3df26cd72de3923f3c9",
+  "spend_usd": 0
+}

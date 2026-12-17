@@ -1,0 +1,13 @@
+{
+  "status": "review draft; visual gate remains open",
+  "video": "evidence/goal53/ramplab-internship-v776-review.mp4",
+  "sha256": "d7f0ee037f1620d72ebe31a9a80272b138dff63a2533846452021c8a7f84d446",
+  "contact_sheet": "evidence/goal53/v776-review-contact.jpg",
+  "contact_sha256": "711b6818e65fc7fa06c4b1eaebafe3d02e372df0f6907151ed30a9ac7cf19b5a",
+  "decoded_frames": 1802,
+  "fps": 24,
+  "duration_seconds": 75.08,
+  "sources": "evidence/goal53/runtime/v776-cinematic-film-sources.json",
+  "notes": "Actual packaged viewport footage, edited at accelerated simulation speeds. Main, context and final taxi use five aircraft. Other detail shots use a separate three-aircraft run. Original locally synthesized score and simulator event inset. Visual sign-off remains open.",
+  "spend_usd": 0
+}
