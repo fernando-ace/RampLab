@@ -39,6 +39,7 @@ def main() -> int:
     parser.add_argument("--executable", required=True, type=Path)
     parser.add_argument("--scenario", required=True, type=Path)
     parser.add_argument("--label", required=True)
+    parser.add_argument("--cinematic-light", action="store_true", help="Measure the warm presentation profile")
     parser.add_argument("--rhi", choices=("default", "d3d11"), default="default")
     parser.add_argument("--view", action="append", help="capture one view ID; repeatable")
     parser.add_argument("--warmed-overview", action="store_true",
@@ -62,6 +63,7 @@ def main() -> int:
     os.environ["RAMPLAB_CAPTURE_SCENARIO_FILE"] = str(scenario)
     os.environ["RAMPLAB_CAPTURE_LABEL"] = args.label
     os.environ["RAMPLAB_CAPTURE_RHI"] = args.rhi
+    os.environ["RAMPLAB_CAPTURE_CINEMATIC_LIGHT"] = "1" if args.cinematic_light else "0"
     os.environ["RAMPLAB_CAPTURE_WRITE_SHARED_MANIFEST"] = "0"
     os.environ.setdefault("RAMPLAB_CAPTURE_NO_SOUND", "1")
     os.environ.setdefault("RAMPLAB_CAPTURE_CAMERA_DIAGNOSTICS", "0")
@@ -122,6 +124,7 @@ def main() -> int:
         "source_commit": source_commit,
         "runtime": "Packaged Win64 Development game",
         "graphics_rhi_override": args.rhi,
+        "cinematic_light": args.cinematic_light,
         "runtime_cvars": None,
         "requested_resolution": "1920x1200",
         "scenario": str(scenario.relative_to(ROOT)).replace("\\", "/"),
