@@ -239,3 +239,6 @@ evidence/goal53/runtime/v758-service-lane-*.json -text
 
 scenarios/internship_cinematic_showcase.yaml text eol=lf
 scenarios/internship_cinematic_showcase.provenance.json text eol=lf
+
+evidence/goal53/runtime/v764-pour-*.log -text
+evidence/goal53/runtime/v764-pour-reference-index.json -text
