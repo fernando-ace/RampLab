@@ -481,8 +481,24 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
                 DesiredStage = 1; DesiredPreset = TEXT("Demo Baggage Follow");
             } else if (Time < 75) { DesiredStage = 0; DesiredPreset = TEXT("CEO Hero"); }
             else { DesiredStage = 5; DesiredPreset = TEXT("CEO Hero"); }
-        } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)) {
-            if (Time >= 3600 && !bTaxiChapterActive) {
+        } else if (Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase)
+            || Subsystem->GetScenarioName().Equals(TEXT("internship_cinematic_showcase"), ESearchCase::IgnoreCase)) {
+            const bool bCinematicShowcase = Subsystem->GetScenarioName().Equals(
+                TEXT("internship_cinematic_showcase"), ESearchCase::IgnoreCase);
+            const bool bAdditionalArrival = bCinematicShowcase && std::ranges::any_of(
+                Snapshot->aircraft, [](const auto& Aircraft) {
+                    return (Aircraft.flight_number == "DEMO202" || Aircraft.flight_number == "DEMO303")
+                        && (Aircraft.surface_state == "TaxiingToGate" || Aircraft.surface_state == "RunwayOccupied");
+                });
+            if (bAdditionalArrival && !bPrimaryBaggageServiceActive) {
+                DesiredStage = 12; DesiredPreset = TEXT("Demo Taxi Follow");
+            } else if (bCinematicShowcase && Time >= 3600 && bTaxiChapterActive) {
+                DesiredStage = 13; DesiredPreset = TEXT("Demo Taxi Follow");
+            } else if (bCinematicShowcase && Time >= 3600 && bBaggageWorkAssigned) {
+                DesiredStage = 14; DesiredPreset = TEXT("Demo Baggage Follow");
+            } else if (bCinematicShowcase && Time >= 3600 && Time < 4700) {
+                DesiredStage = 15; DesiredPreset = TEXT("CEO Hero");
+            } else if (Time >= 3600 && !bTaxiChapterActive) {
                 DesiredStage = 11; DesiredPreset = TEXT("CEO Establishing");
             } else if (Time >= 3000 && !bTaxiChapterActive) {
                 // Keep an aircraft-centered composition through the gap after
@@ -2000,6 +2016,16 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     || Item.surface_state == "RunwayOccupied";
             };
             if (bDemoTaxi) {
+                // The cinematic fixture adds two arrivals. Prefer their live
+                // inbound snapshots when they are taxiing, so the additional
+                // activity remains visible without changing simulator authority.
+                if (Subsystem->GetScenarioName().Equals(TEXT("internship_cinematic_showcase"), ESearchCase::IgnoreCase)) {
+                    const auto Arrival = std::ranges::find_if(Snapshot->aircraft, [](const auto& Item) {
+                        return (Item.flight_number == "DEMO202" || Item.flight_number == "DEMO303")
+                            && (Item.surface_state == "TaxiingToGate" || Item.surface_state == "RunwayOccupied");
+                    });
+                    if (Arrival != Snapshot->aircraft.end()) Aircraft = Arrival;
+                }
                 if (Aircraft == Snapshot->aircraft.end() || !IsTaxiPresentationState(*Aircraft))
                     Aircraft = std::ranges::find_if(Snapshot->aircraft, IsTaxiPresentationState);
                 // Keep the taxi chapter tracking a live aircraft through state
