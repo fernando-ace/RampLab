@@ -2569,7 +2569,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // it is static visual dressing with no routing role.
                         AddStaticAsset(TEXT("DemoRampLabTerminalConcourse"), TerminalConcourseMesh,
                             FVector(Location.X, Location.Y, -TerminalConcourseMesh->GetBoundingBox().Min.Z),
-                            FVector::OneVector, 180.0f);
+                            FVector::OneVector, 0.0f);
                         const FVector TowerBase = Location + FVector(
                             Size.X * 0.72 * 100.0, Size.Y * 1.55 * 100.0, -500.0);
                         if (ControlTowerMesh != nullptr)
@@ -2757,10 +2757,54 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double LoungeY[] = {378.0, 374.0, 380.0};
                         AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
                             TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
-                            FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                            FVector(WidthScale[Bay], 0.78, 1.0), 0.0f);
                     }
+                    // The glazed elevated link joins the lounges to the terminal.
+                    // Its span over the service road has no supports in the road.
+                    // All parts are batched, collisionless synthetic scenery.
+                    auto* LinkSteel = CreateMaterial(FLinearColor(0.19f, 0.23f, 0.23f));
+                    auto* LinkRoof = CreateMaterial(FLinearColor(0.42f, 0.46f, 0.44f));
+                    auto* LinkGlass = CreateMaterial(FLinearColor(0.045f, 0.12f, 0.15f));
+                    auto* LinkGlassLight = CreateMaterial(FLinearColor(0.075f, 0.16f, 0.18f));
+                    const auto AddLink = [this, &ToLocal, LinkSteel, LinkRoof, LinkGlass, LinkGlassLight](
+                        double X, double Y, double Length, bool bAlongX) {
+                        const auto Part = [this, &ToLocal, X, Y, bAlongX](const TCHAR* Name,
+                            double Along, double Side, double Z, double L, double W, double H,
+                            UMaterialInstanceDynamic* Material) {
+                            const double PX = X + (bAlongX ? Along : Side);
+                            const double PY = Y + (bAlongX ? Side : Along);
+                            AddBox(Name, ToLocal({PX, PY}, Z * 100.0),
+                                bAlongX ? FVector(L, W, H) : FVector(W, L, H), 0.0f, Material);
+                        };
+                        Part(TEXT("DemoLinkFloor"), 0, 0, 6.25, Length, 4.5, 0.45, LinkSteel);
+                        Part(TEXT("DemoLinkRoof"), 0, 0, 10.15, Length + 0.2, 4.9, 0.25, LinkRoof);
+                        const int32 Bays = FMath::CeilToInt(Length / 4.0);
+                        const double BayLength = Length / Bays;
+                        for (int32 I = 0; I < Bays; ++I) {
+                            const double Along = -Length / 2 + (I + 0.5) * BayLength;
+                            for (const double Side : {-2.08, 2.08}) {
+                                Part(TEXT("DemoLinkGlazing"), Along, Side, 8.2, BayLength - 0.16, 0.12, 3.4,
+                                    I % 7 == 1 ? LinkGlassLight : LinkGlass);
+                                Part(TEXT("DemoLinkMullion"), Along - BayLength / 2, Side, 8.2,
+                                    0.15, 0.22, 3.7, LinkSteel);
+                            }
+                        }
+                        for (const double Side : {-2.08, 2.08})
+                            Part(TEXT("DemoLinkSill"), 0, Side, 6.55, Length, 0.24, 0.25, LinkSteel);
+                        const int32 Supports = FMath::Max(1, FMath::CeilToInt(Length / 16.0));
+                        for (int32 I = 0; I < Supports; ++I) {
+                            const double Along = -Length / 2 + (I + 0.5) * Length / Supports;
+                            const double PY = Y + (bAlongX ? 0.0 : Along);
+                            if (PY > 423.0 && PY < 437.0) continue;
+                            Part(TEXT("DemoLinkPier"), Along, 0, 3.05, 0.55, 0.75, 6.1, LinkSteel);
+                        }
+                    };
+                    AddLink(100.0, 412.0, 404.5, true);
+                    for (const double X : {-100.0, 100.0, 300.0})
+                        AddLink(X, 400.0, 20.0, false);
+                    AddLink(0.0, 448.5, 68.5, false);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("Synthetic passenger frontage: three static lounge modules, no collision or simulator entities"));
+                        TEXT("Synthetic passenger frontage: three lounges and elevated glazed links, no collision or simulator entities"));
                 }
 
                 // A covered baggage staging court occupies the unused space
