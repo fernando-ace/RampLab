@@ -1,0 +1,13 @@
+{
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "sources": {
+    "scenarios/internship_showcase.yaml": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+    "scenarios/ramplab_demo_airport.yaml": "dbf22a99d747549aa32b2f94cec3aeeaaeb8d8059cd68fd4340dfa61f568e1cc"
+  },
+  "generation": "python tools/goal53/generate_internship_cinematic_scenario.py",
+  "changes": "Add two canonical synthetic arrivals at 1000 and 2200 seconds; preserve fleet, airport design and safety rules.",
+  "seed": 42,
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}

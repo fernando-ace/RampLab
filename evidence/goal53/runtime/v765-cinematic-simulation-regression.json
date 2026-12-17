@@ -1,0 +1,29 @@
+{
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "runs": [
+    {
+      "seed": 42,
+      "event_sha256": "f3fdb8739e35af0f2762eca0b8ba2120115da2c45d106d644256203b368e5bc8",
+      "repeated_events_identical": true,
+      "completed_turnarounds": 5,
+      "failed_turnarounds": 0,
+      "task_reassignments": 1,
+      "fleet_collisions": 0,
+      "aircraft_collisions": 0,
+      "unresolved_requests": 0
+    },
+    {
+      "seed": 50,
+      "event_sha256": "9243f3d030a2814487918e4a366b2e1c1fcb8ddd1083444a81698482350d0d31",
+      "repeated_events_identical": true,
+      "completed_turnarounds": 5,
+      "failed_turnarounds": 0,
+      "task_reassignments": 1,
+      "fleet_collisions": 0,
+      "aircraft_collisions": 0,
+      "unresolved_requests": 0
+    }
+  ],
+  "spend_usd": 0
+}
