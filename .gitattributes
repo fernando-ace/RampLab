@@ -135,3 +135,6 @@ evidence/goal53/runtime/v563-camera-orbit-repeat-*.log -text
 evidence/goal53/runtime/v562-film-audio-analysis.log -text
 evidence/goal53/runtime/v567-ctest.log -text
 evidence/goal53/runtime/v568-*.jsonl -text
+
+evidence/goal53/runtime/v594-cooked-macro-*.log -text
+evidence/goal53/runtime/v592-cooked-macro-development-build.log -text
