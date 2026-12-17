@@ -5255,3 +5255,9 @@ The [v621 packaged suite](../evidence/goal53/runtime/v621-frontage-camera-full-i
 The live director now opens on the terminal when no taxi or baggage work is active. CEO Hero follows the rendered aircraft bounds with playback-aware smoothing. The [Shipping first frame](../evidence/goal53/after/v625-shipping-live-first-frame.png) shows the revised opening. The [build and launch record](../evidence/goal53/runtime/v625-live-camera-build-and-launch.json) identifies both successful builds and the local code-only overlays. The launcher defaults to this local Shipping package.
 
 Computer Use could not capture the native game window or accessibility tree, so manual control interaction remains unverified. The launched process was closed after the check. The v621 fixed suite predates this demo-only camera change. KAUO remains DATA_BLOCKED and spend remains zero.
+
+## v629 revised packaged film
+
+The [75-second v629 film](../evidence/goal53/ramplab-internship-v629-review.mp4) uses the corrected terminal and current demo cameras. The edit adds an overhead stand view to vary the service sequence. The [contact sheet](../evidence/goal53/v629-review-contact.jpg), [capture provenance](../evidence/goal53/runtime/v628-film-capture-provenance.json), [edit record](../evidence/goal53/runtime/v628-film-edit.json) and [score verification](../evidence/goal53/ramplab-internship-v629-review.json) document the result. All 1,800 decoded frames match the captioned source after audio muxing.
+
+The edited sequence uses separate accelerated packaged runs. The equipment-yard insert is static staging. Direct contact-sheet review shows clearer terminal context and an additional stand angle, while the wide departure shots and sparse apron still limit realism. Audio listening and manual controls remain unverified. The visual gate stays open.

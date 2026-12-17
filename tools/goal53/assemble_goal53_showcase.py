@@ -141,6 +141,7 @@ def main():
     parser.add_argument('--hero-input', type=Path)
     parser.add_argument('--live-baggage-input', type=Path)
     parser.add_argument('--establishing-input', type=Path)
+    parser.add_argument('--stand-input', type=Path, help='Optional packaged overhead stand shot for the v589 edit')
     args = parser.parse_args()
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
@@ -189,6 +190,11 @@ def main():
                 parser.error('v589 requires an existing --establishing-input capture')
             sources['establishing'] = args.establishing_input.resolve()
             shots = (('establishing', 0, 4),) + shots[1:]
+            if args.stand_input:
+                if not args.stand_input.is_file():
+                    parser.error('--stand-input must be an existing packaged capture')
+                sources['stand'] = args.stand_input.resolve()
+                shots = shots[:4] + (('stand', 0, 4),) + shots[5:]
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}
