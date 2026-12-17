@@ -1,0 +1,191 @@
+{
+  "status": "Packaged warm-light source captures",
+  "source_captures": {
+    "main": {
+      "path": "artifacts/goal53-warm-shipping-v724.mp4",
+      "sha256": "8466acf6c91606f2f82a5de42e25f91b3888df69bf376b42b65323d3d6c47d8b",
+      "capture": {
+        "camera": null,
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 0,
+        "playback_speed": 45.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 2250,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "establishing": {
+      "path": "artifacts/goal53-warm-film-v725/establishing.mp4",
+      "sha256": "b0d40f77142fc841bb1744501e9d583838267144cfc769280bddc8d5390c8794",
+      "capture": {
+        "camera": "CEO Establishing",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 0,
+        "playback_speed": 10.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 210,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "equipment": {
+      "path": "artifacts/goal53-warm-film-v725/equipment.mp4",
+      "sha256": "6123984dcf1465b13bac5c0ae985aa2248560e905578629e2364bf97d6da3722",
+      "capture": {
+        "camera": "Belt Loader Detail",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 0,
+        "playback_speed": 10.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 210,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "taxi": {
+      "path": "artifacts/goal53-warm-film-v725/taxi.mp4",
+      "sha256": "2128a48d1796b600f9af8bfc9c85acd36e61fd1d9b14c4588f9678a5e726301c",
+      "capture": {
+        "camera": "Demo Taxi Follow",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 510,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 300,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "stand": {
+      "path": "artifacts/goal53-warm-film-v725/stand.mp4",
+      "sha256": "ad6dffec572a21f7e60797505ea44cbaa06ceaf3a560afc394ef0a1483e77f83",
+      "capture": {
+        "camera": "Demo Stand Follow",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1400,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 210,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "close_baggage": {
+      "path": "artifacts/goal53-warm-film-v725/close_baggage.mp4",
+      "sha256": "95a0cb34bafc686cfa5dfddddcf35b5449c091dd519f99911b8620724c017792",
+      "capture": {
+        "camera": "Demo Baggage Follow",
+        "baggage_detail_camera": true,
+        "simulation_preroll_seconds": 1280,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 300,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "live_baggage": {
+      "path": "artifacts/goal53-warm-film-v725/live_baggage.mp4",
+      "sha256": "f958dc922238e420e0e1f47fdebb2fd622002f6a92f07786bc61a3ecb1a0572e",
+      "capture": {
+        "camera": "Demo Baggage Follow",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1280,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 300,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "service_detail": {
+      "path": "artifacts/goal53-warm-film-v725/service_detail-late.mp4",
+      "sha256": "151e48a77664f918e1a6c4f81d13086c624faaa232ddc5b549bc3ed4e68a1e56",
+      "capture": {
+        "camera": "Demo Service Follow",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1250,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 10.0,
+        "expected_frames": 360,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "context": {
+      "path": "artifacts/goal53-warm-film-v725/context-late.mp4",
+      "sha256": "d4556f82d29821f8a9099070aa28b184ec0b936f150f1d778b5d8c2282adb600",
+      "capture": {
+        "camera": "Demo Service Context",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1250,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 10.0,
+        "expected_frames": 360,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "hero": {
+      "path": "artifacts/goal53-warm-film-v725/hero.mp4",
+      "sha256": "39e582da47fdd3761ff91178faac02016269d9d7209a0ce18a4bc1f2ca640bc1",
+      "capture": {
+        "camera": "CEO Hero",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1200,
+        "playback_speed": 10.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 420,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "baggage": {
+      "path": "artifacts/goal53-warm-film-v725/live_baggage.mp4",
+      "sha256": "f958dc922238e420e0e1f47fdebb2fd622002f6a92f07786bc61a3ecb1a0572e",
+      "capture": {
+        "camera": "Demo Baggage Follow",
+        "baggage_detail_camera": false,
+        "simulation_preroll_seconds": 1280,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 300,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    },
+    "baggage_detail": {
+      "path": "artifacts/goal53-warm-film-v725/close_baggage.mp4",
+      "sha256": "95a0cb34bafc686cfa5dfddddcf35b5449c091dd519f99911b8620724c017792",
+      "capture": {
+        "camera": "Demo Baggage Follow",
+        "baggage_detail_camera": true,
+        "simulation_preroll_seconds": 1280,
+        "playback_speed": 5.0,
+        "startup_settle_seconds": 4.0,
+        "expected_frames": 300,
+        "target_fps": 30,
+        "cinematic_light": true,
+        "runtime_executable_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034"
+      }
+    }
+  },
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "spend_usd": 0,
+  "reviewed_shot_offsets_seconds": {
+    "service_detail": 8,
+    "context": 8
+  }
+}
