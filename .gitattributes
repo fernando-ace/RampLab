@@ -184,3 +184,8 @@ evidence/goal53/runtime/v663-service-angle-runtime.log -text
 
 evidence/goal53/runtime/v667-service-angle-*.log -text
 evidence/goal53/runtime/v668-service-angle-shipping-build.log -text
+
+evidence/goal53/runtime/v671-stand-sign-build.log -text
+evidence/goal53/runtime/v673-stand-sign-runtime.log -text
+evidence/goal53/runtime/v674-stand-sign-*.log -text
+evidence/goal53/runtime/v675-stand-sign-shipping-build.log -text

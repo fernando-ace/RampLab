@@ -1986,14 +1986,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         StaticGeometry.Add(Wear);
                     }
                     // Stand identifiers are fixed, collisionless gate signs
-                    // at the outer edge of each simulator-defined footprint.
-                    const FVector SignBase = ToLocal({Center.x_m, MaxY + 2.0}, 0.0);
+                    // at the lateral edge of each simulator-defined footprint.
+                    const FVector SignBase = ToLocal({Center.x_m + 28.5, MaxY - 3.0}, 0.0);
                     AddBox(FString(TEXT("DemoStandSignBoard_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
-                        SignBase + FVector(0, 0, 220), FVector(3.4, 0.22, 1.25), 0.0f, StandSignBoard);
+                        SignBase + FVector(0, 0, 105), FVector(1.65, 0.16, 0.75), 0.0f, StandSignBoard);
                     for (const double Side : {-1.0, 1.0})
                         AddBox(FString::Printf(TEXT("DemoStandSignPost_%s_%d"), UTF8_TO_TCHAR(Stand.id.c_str()),
                                 static_cast<int32>(Side)),
-                            SignBase + FVector(Side * 155.0, 0, 150), FVector(0.14, 0.14, 3.0),
+                            SignBase + FVector(Side * 68.0, 0, 60), FVector(0.10, 0.10, 1.2),
                             0.0f, StandSignFrame);
                     for (const double Side : {-1.0, 1.0}) {
                         auto* Label = NewObject<UTextRenderComponent>(this, *FString::Printf(
@@ -2002,9 +2002,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Label->SetText(FText::FromString(UTF8_TO_TCHAR(Stand.id.c_str())));
                         Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
                         Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
-                        Label->SetWorldSize(92.0f);
+                        Label->SetWorldSize(52.0f);
                         Label->SetTextRenderColor(FColor(240, 239, 222));
-                        Label->SetWorldLocation(SignBase + FVector(0, Side * 15.0, 220));
+                        Label->SetWorldLocation(SignBase + FVector(0, Side * 10.0, 105));
                         Label->SetWorldRotation(FRotator(0.0f, Side < 0.0 ? 180.0f : 0.0f, 0.0f));
                         Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                         Label->RegisterComponent();
