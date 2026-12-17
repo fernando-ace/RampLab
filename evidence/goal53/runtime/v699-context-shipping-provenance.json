@@ -1,0 +1,18 @@
+{
+  "development_suite": "evidence/goal53/runtime/v696-service-context-full-index.json",
+  "shipping_build_log": "evidence/goal53/runtime/v697-context-shipping-build.log",
+  "shipping_binary_sha256": "55d008964c23213329f75f0584c73e59c3b1c8268584b26c1a0c4ab3028d67f4",
+  "shipping_package": "artifacts/goal53-context-shipping-v698/Windows",
+  "first_frame": "evidence/goal53/after/v699-context-shipping-first-frame.png",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "launch_result": "Windowed Shipping produced a first frame; launched process closed after capture.",
+  "manual_controls": "Unverified. Launch did not include manual interaction.",
+  "sha256": {
+    "evidence/goal53/runtime/v696-service-context-full-index.json": "64238fb0d58b96b9f95778f24498dd330fc6bddd5be28fd2b41da08f31fae106",
+    "evidence/goal53/runtime/v697-context-shipping-build.log": "865d0547dc08dd06b95bb9ddab4fa471aa5544896efc4d93a4e22b3af3485eef",
+    "evidence/goal53/after/v699-context-shipping-first-frame.png": "4397734c799f39e5fa6725b92196d29e558ee62b341366a794bf851df14791af",
+    "scenarios/internship_live_demo.yaml": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08"
+  },
+  "spend_usd": 0
+}

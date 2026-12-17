@@ -5330,3 +5330,9 @@ The [75-second review film](../evidence/goal53/ramplab-internship-v683-review.mp
 The film contains 1,800 decoded frames at 24 FPS. Direct frame review shows the event inset is readable. The wide airport views remain sparse and repetitive. Subjective audio listening and live manual controls remain unverified. The visual gate remains open.
 
 A trial of apron perimeter stripes was reverted in commit 782d8c5d after the packaged overview showed little improvement and the marking convention could imply an unsupported movement boundary.
+
+## v696 terminal-context camera and packaged validation
+
+The optional Demo Service Context camera frames the live aircraft toward the terminal. The existing Demo Service Follow retains the clearer front-quarter equipment view. Both follow snapshot positions and leave simulator behavior unchanged. The [context frame](../evidence/goal53/after/v694-service-context.png) shows the frontage and aircraft, with some service equipment obscured. The [capture record](../evidence/goal53/runtime/v694-service-context-provenance.json) binds the build and runtime evidence.
+
+The [v696 suite](../evidence/goal53/runtime/v696-service-context-full-index.json) passed all 12 fixed views at 58.9–79.1 FPS and warmed Overview at 61.6–66.3 FPS, with zero sampled frames over 500 ms. The [Shipping launch record](../evidence/goal53/runtime/v699-context-shipping-provenance.json) verifies the [first frame](../evidence/goal53/after/v699-context-shipping-first-frame.png). Manual controls and the airport-wide visual gate remain open.
