@@ -215,3 +215,5 @@ evidence/goal53/runtime/v721-cinematic-light-shipping-build.log -text
 evidence/goal53/runtime/v720-light-*.log -text
 
 evidence/goal53/runtime/v723-warm-presenter-trace.json -text
+
+evidence/goal53/runtime/v731-warm-reference-*.log -text
