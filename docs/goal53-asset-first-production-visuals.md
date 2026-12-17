@@ -5352,3 +5352,9 @@ Shipping logging did not produce the requested log file during the first live re
 ## v716 runway touchdown treatment
 
 Added collisionless tapered rubber traces near both runway thresholds and an optional touchdown inspection camera. The [packaged close-up](../evidence/goal53/after/v715-touchdown-camera-touchdown.png) shows the traces. The [build and capture provenance](../evidence/goal53/runtime/v715-touchdown-provenance.json) records the code-only overlay. The [v716 full suite](../evidence/goal53/runtime/v716-touchdown-full-index.json) passed on this host at 60.4–79.3 fixed-view FPS and 64.0–66.0 warmed Overview FPS, with zero sampled frames above 500 ms. The broad apron remains sparse. Goal 53 remains active.
+
+## Warm presentation lighting and Shipping rehearsal
+
+The [v720 packaged comparison](../evidence/goal53/runtime/v720-light-comparison.json) holds the camera and scenario fixed. The warm afternoon profile gives longer shadows and warmer terminal elevations. The aircraft remains legible in both profiles. The presenter launcher now uses warm lighting and accepts `-Daylight` for the reference profile. Fixed acceptance cameras and their default lighting remain unchanged.
+
+The [v723 Shipping receipt](../evidence/goal53/runtime/v723-warm-live-provenance.json) verifies two completed turnarounds, one reassignment, zero collisions and zero unresolved requests at 10×. The [first frame](../evidence/goal53/after/v723-warm-first-frame.png) is captured from the packaged viewer. Manual camera interaction remains unverified.

@@ -207,3 +207,11 @@ evidence/goal53/runtime/v710-touchdown-build.log -text
 evidence/goal53/runtime/v713-touchdown-camera-build.log -text
 evidence/goal53/runtime/v715-touchdown-camera-touchdown.log -text
 evidence/goal53/runtime/v716-touchdown-full-*.log -text
+
+evidence/goal53/runtime/v718-cinematic-light-build.log -text
+
+evidence/goal53/runtime/v721-cinematic-light-shipping-build.log -text
+
+evidence/goal53/runtime/v720-light-*.log -text
+
+evidence/goal53/runtime/v723-warm-presenter-trace.json -text

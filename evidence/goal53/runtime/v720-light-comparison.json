@@ -1,0 +1,107 @@
+{
+  "source_commit": "6c80da998d60cfb23cfb01ec32fa23b244166302",
+  "package": "artifacts/goal53-cinematic-light-dev-v719/Windows",
+  "fixed_camera": true,
+  "views": [
+    {
+      "id": "hero",
+      "camera": "CEO Hero",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "6c80da998d60cfb23cfb01ec32fa23b244166302",
+      "image": "evidence/goal53/after/v720-light-daylight-hero.png",
+      "image_sha256": "FF3E1D237FAB1D5FFEDE88E3F0C34D1B227EFD32F7F3DF55B160620C2131B20F",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v720-light-daylight-hero.log",
+      "runtime_log_sha256": "1A33FBCC0F6E922C210C63BB26DB01629AB41485716AF11747F695D7DC978923",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "cinematic_light": false
+    },
+    {
+      "id": "hero",
+      "camera": "CEO Hero",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "6c80da998d60cfb23cfb01ec32fa23b244166302",
+      "image": "evidence/goal53/after/v720-light-warm-hero.png",
+      "image_sha256": "AA771CFD5F28514002C8A903BA0EB0A4C93C34C2093B8BA871DCA561B9919E66",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v720-light-warm-hero.log",
+      "runtime_log_sha256": "6E9BB39E63C05A9AC7B7642EF96D414214203C165EFB89F60972CD8276A0277A",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.1
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "cinematic_light": true
+    },
+    {
+      "id": "establishing",
+      "camera": "CEO Establishing",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "6c80da998d60cfb23cfb01ec32fa23b244166302",
+      "image": "evidence/goal53/after/v720-light-daylight-establishing.png",
+      "image_sha256": "110234E66C8927A5A8D48B8B3E62A347C3E63E15263F17010E003C109EFC3C32",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v720-light-daylight-establishing.log",
+      "runtime_log_sha256": "7CB05307A1929B6F14B7D6C9F23313774B3591105C9FDA509C1555FDDEB08E2E",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.5
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "cinematic_light": false
+    },
+    {
+      "id": "establishing",
+      "camera": "CEO Establishing",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "6c80da998d60cfb23cfb01ec32fa23b244166302",
+      "image": "evidence/goal53/after/v720-light-warm-establishing.png",
+      "image_sha256": "F4BC81C2EE8374D7A1BAA715AF133202436C594272013F26A7D83059E6E891E7",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v720-light-warm-establishing.log",
+      "runtime_log_sha256": "72DE4E9FCE0622AC70D0138B222E3CAEB1BDC18F181157B4E8708F7806CD0C24",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        66.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "cinematic_light": true
+    }
+  ]
+}

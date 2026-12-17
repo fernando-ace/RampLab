@@ -1,0 +1,16 @@
+{
+  "status": "Shipping warm live rehearsal completed",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 10,
+  "lighting": "warm afternoon",
+  "package": "artifacts/goal53-cinematic-light-shipping-v722/Windows",
+  "binary_sha256": "49e00b2bbd3db52d7301086c341fbf38580a9d9361799799db38a401431f9034",
+  "files_sha256": {
+    "evidence/goal53/runtime/v723-warm-presenter-trace.json": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+    "evidence/goal53/after/v723-warm-first-frame.png": "4673a31375cd55d584e7d5eb1fbc9e0c3bfa7e5e35a9e43b8d6261f0a9831574",
+    "evidence/goal53/runtime/v718-cinematic-light-build.log": "b2dfc75e9c70042288b17edb4698c7e04c6481c1f168f24cb14949dc380e511d",
+    "evidence/goal53/runtime/v721-cinematic-light-shipping-build.log": "2ffdca40e23b92baa7e74724d6fdab2d77ad9463521206ff8d68313c1b3b2304"
+  },
+  "manual_controls": "unverified",
+  "spend_usd": 0
+}
