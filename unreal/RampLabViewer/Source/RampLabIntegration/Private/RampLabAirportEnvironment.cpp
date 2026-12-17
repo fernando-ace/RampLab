@@ -1766,6 +1766,74 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         return {Runway.threshold_09.x_m + ForwardX * Along + RightX * Across,
                             Runway.threshold_09.y_m + ForwardY * Along + RightY * Across};
                     };
+                    // Rubber deposited by repeated touchdowns follows the runway
+                    // axis near each threshold. These tapered, irregular streaks
+                    // sit below the paint and have no collision or simulator role.
+                    struct FTouchdownWearBatch
+                    {
+                        TArray<FVector> Vertices, Normals;
+                        TArray<FVector2D> UVs;
+                        TArray<int32> Triangles;
+                    };
+                    FTouchdownWearBatch WearBatches[2];
+                    FRandomStream WearRandom(530917);
+                    const double WearZ = OperationalLayerOffsetCm + 10.0;
+                    for (const double End : {0.0, RunwayLength}) {
+                        const double Direction = End == 0.0 ? 1.0 : -1.0;
+                        for (const double Side : {-1.0, 1.0}) {
+                            for (int32 Trace = 0; Trace < 65; ++Trace) {
+                                const double Start = FMath::Min(RunwayLength * 0.16,
+                                    static_cast<double>(WearRandom.FRandRange(55.0f, 155.0f)));
+                                const double Length = FMath::Min(RunwayLength * 0.23,
+                                    static_cast<double>(WearRandom.FRandRange(22.0f, 115.0f)));
+                                const double Across = Side * WearRandom.FRandRange(1.7f,
+                                    FMath::Max(1.8f, static_cast<float>(HalfWidth * 0.48)));
+                                const double Width = WearRandom.FRandRange(0.045f, 0.24f);
+                                const double Drift = WearRandom.FRandRange(-0.22f, 0.22f);
+                                FTouchdownWearBatch& Batch = WearBatches[Trace % 4 == 0 ? 1 : 0];
+                                const int32 First = Batch.Vertices.Num();
+                                constexpr int32 Steps = 6;
+                                for (int32 Step = 0; Step <= Steps; ++Step) {
+                                    const double T = static_cast<double>(Step) / Steps;
+                                    const double Half = Width * 0.5 * FMath::Max(0.015,
+                                        FMath::Sin(T * UE_PI));
+                                    const double Offset = Across + Drift * T;
+                                    const double Along = End + Direction * (Start + Length * T);
+                                    for (const double Edge : {-1.0, 1.0}) {
+                                        Batch.Vertices.Add(ToLocal(RunwayPoint(Along, Offset + Edge * Half), WearZ));
+                                        Batch.Normals.Add(FVector::UpVector);
+                                        Batch.UVs.Add(FVector2D(T, Edge > 0.0 ? 1.0 : 0.0));
+                                    }
+                                    if (Step > 0) {
+                                        const int32 A = First + (Step - 1) * 2;
+                                        // Both runway directions require the same upward winding.
+                                        if (Direction > 0.0)
+                                            Batch.Triangles.Append({A, A + 1, A + 2, A + 1, A + 3, A + 2});
+                                        else
+                                            Batch.Triangles.Append({A, A + 2, A + 1, A + 1, A + 2, A + 3});
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    const FLinearColor WearColors[] = {
+                        FLinearColor(0.052f, 0.056f, 0.062f),
+                        FLinearColor(0.039f, 0.042f, 0.047f)
+                    };
+                    for (int32 Index = 0; Index < UE_ARRAY_COUNT(WearBatches); ++Index) {
+                        auto& Batch = WearBatches[Index];
+                        auto* Wear = NewObject<UProceduralMeshComponent>(this, *FString::Printf(
+                            TEXT("DemoRunwayTouchdownWear_%s_%d"), UTF8_TO_TCHAR(Runway.id.c_str()), Index));
+                        Wear->SetupAttachment(SceneRoot);
+                        Wear->SetMobility(EComponentMobility::Static);
+                        Wear->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Wear->SetCastShadow(false);
+                        Wear->CreateMeshSection(0, Batch.Vertices, Batch.Triangles,
+                            Batch.Normals, Batch.UVs, {}, {}, false);
+                        Wear->SetMaterial(0, CreateMaterial(WearColors[Index]));
+                        Wear->RegisterComponent();
+                        StaticGeometry.Add(Wear);
+                    }
                     for (const double Side : {-1.0, 1.0}) {
                         AddLocalSegment(TEXT("DemoRunwayEdge"), RunwayPoint(0.0, Side * (HalfWidth - 0.9)),
                             RunwayPoint(RunwayLength, Side * (HalfWidth - 0.9)), 0.9, Marking);
