@@ -1173,16 +1173,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Joints->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                         Joints->SetCastShadow(false);
                         Joints->CreateMeshSection(0, Vertices, Triangles, Normals, UVs, {}, {}, false);
-                        Joints->SetMaterial(0, CreateMaterial(FLinearColor(0.14f, 0.15f, 0.155f)));
+                        Joints->SetMaterial(0, CreateMaterial(FLinearColor(0.18f, 0.19f, 0.20f)));
                         Joints->RegisterComponent();
                         StaticGeometry.Add(Joints);
                         // Slight differences between replacement pours break up
                         // the large apron slab. These surfaces are visual only
                         // and stay inside the existing construction joints.
                         const FLinearColor RepairColors[] = {
-                            FLinearColor(0.190f, 0.200f, 0.212f),
-                            FLinearColor(0.247f, 0.254f, 0.259f),
-                            FLinearColor(0.209f, 0.218f, 0.225f)};
+                            FLinearColor(0.215f, 0.225f, 0.235f),
+                            FLinearColor(0.225f, 0.235f, 0.245f),
+                            FLinearColor(0.219f, 0.229f, 0.239f)};
                         int32 RepairCount = 0;
                         for (int32 Index = 0; Index < UE_ARRAY_COUNT(Repairs); ++Index) {
                             FRepairBatch& Batch = Repairs[Index];
