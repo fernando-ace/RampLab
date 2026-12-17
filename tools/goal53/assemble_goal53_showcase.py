@@ -147,6 +147,7 @@ def main():
     parser.add_argument('--context-input', type=Path, help='Optional packaged terminal-context service shot')
     parser.add_argument('--service-detail-start', type=float, default=3, help='Source start for the service shot')
     parser.add_argument('--context-start', type=float, default=5, help='Source start for the context shot')
+    parser.add_argument('--departure-input', type=Path, help='Optional packaged departure tracking shot')
     args = parser.parse_args()
     if args.service_detail_start < 0 or args.context_start < 0:
         parser.error('Shot start times must be nonnegative')
@@ -228,6 +229,11 @@ def main():
         shots = shots[:3] + (('context', args.context_start, args.context_start + 4),) + shots[4:]
         chapters = tuple((start, end, '02  Airport context | service activity' if start == 15 else title)
                          for start, end, title in chapters)
+    if args.departure_input:
+        if args.timeline != 'v589' or not args.departure_input.is_file():
+            parser.error('--departure-input requires v589 and an existing capture')
+        sources['departure'] = args.departure_input.resolve()
+        shots = tuple(('departure', 0, 11) if shot == ('main', 63, 74) else shot for shot in shots)
     font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
     if not font.is_file():
         parser.error('Segoe UI Bold is required')

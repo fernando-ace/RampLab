@@ -17,6 +17,7 @@ SHOTS = {
     "service_detail": ("Demo Service Follow", 1250, 5, 12, False),
     "context": ("Demo Service Context", 1250, 5, 12, False),
     "hero": ("CEO Hero", 1200, 10, 14, False),
+    "departure": ("Demo Taxi Follow", 2720, 5, 14, False),
 }
 
 

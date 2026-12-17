@@ -14,7 +14,7 @@ FLAGS = {
     "hero": "--hero-input", "live_baggage": "--live-baggage-input",
     "establishing": "--establishing-input", "stand": "--stand-input",
     "close_baggage": "--close-baggage-input", "service_detail": "--service-detail-input",
-    "context": "--context-input",
+    "context": "--context-input", "departure": "--departure-input",
 }
 
 
