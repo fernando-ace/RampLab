@@ -846,10 +846,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronVariation);
                         Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
                         Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.09f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.035f);
-                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.04f);
-                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.45f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
+                        Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
+                        Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.8f);
                     }
                 }
                 if (DemoTerrainMaterial != nullptr) {
@@ -1101,6 +1101,70 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         : Region.kind == "apron" ? Apron
                         : Region.kind == "service_road" ? CreateMaterial(FLinearColor(0.085f, 0.095f, 0.095f)) : Taxiway;
                     AddFootprint(FString(TEXT("DemoSurface_")) + UTF8_TO_TCHAR(Region.id.c_str()), Region.footprint, Surface, 8.0);
+                }
+
+                // Sparse sealed construction joints give the synthetic apron a
+                // readable physical scale. They are visual-only and sit below
+                // the painted markings and service wear. The rectangular bounds
+                // check keeps these strips within the authored apron footprint.
+                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4) {
+                    double MinX = ApronRegion->footprint.front().x_m, MaxX = MinX;
+                    double MinY = ApronRegion->footprint.front().y_m, MaxY = MinY;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                        MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    bool bRectangle = MaxX - MinX > 20.0 && MaxY - MinY > 20.0;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        bRectangle &= (FMath::IsNearlyEqual(Point.x_m, MinX) || FMath::IsNearlyEqual(Point.x_m, MaxX))
+                            && (FMath::IsNearlyEqual(Point.y_m, MinY) || FMath::IsNearlyEqual(Point.y_m, MaxY));
+                    }
+                    if (bRectangle) {
+                        TArray<FVector> Vertices, Normals;
+                        TArray<int32> Triangles;
+                        TArray<FVector2D> UVs;
+                        const double Z = OperationalLayerOffsetCm + 9.0;
+                        const auto AddJoint = [&](double X0, double Y0, double X1, double Y1, double Width) {
+                            const double Length = FMath::Sqrt(FMath::Square(X1 - X0) + FMath::Square(Y1 - Y0));
+                            if (Length < 0.01) return;
+                            const double DX = -(Y1 - Y0) * Width * 0.5 / Length;
+                            const double DY = (X1 - X0) * Width * 0.5 / Length;
+                            const int32 First = Vertices.Num();
+                            Vertices.Add(ToLocal({X0 + DX, Y0 + DY}, Z));
+                            Vertices.Add(ToLocal({X1 + DX, Y1 + DY}, Z));
+                            Vertices.Add(ToLocal({X1 - DX, Y1 - DY}, Z));
+                            Vertices.Add(ToLocal({X0 - DX, Y0 - DY}, Z));
+                            for (int32 Vertex = 0; Vertex < 4; ++Vertex) {
+                                Normals.Add(FVector::UpVector);
+                                UVs.Add(FVector2D::ZeroVector);
+                            }
+                            for (const int32 Index : {0, 2, 1, 0, 3, 2}) Triangles.Add(First + Index);
+                        };
+                        FRandomStream JointRandom(53057);
+                        // Construction pours are staggered across strips. Fine
+                        // saw-cut grids are intentionally omitted at this distance.
+                        double PreviousY = MinY + 0.1;
+                        while (PreviousY < MaxY - 0.2) {
+                            const double NextY = FMath::Min(MaxY - 0.1,
+                                PreviousY + static_cast<double>(JointRandom.FRandRange(19.0f, 25.0f)));
+                            for (double X = MinX + JointRandom.FRandRange(4.0f, 18.0f);
+                                 X < MaxX - 0.2; X += JointRandom.FRandRange(15.0f, 22.0f)) {
+                                AddJoint(X, PreviousY, X, NextY, JointRandom.FRandRange(0.035f, 0.055f));
+                            }
+                            if (NextY < MaxY - 0.2)
+                                AddJoint(MinX + 0.1, NextY, MaxX - 0.1, NextY, 0.05);
+                            PreviousY = NextY;
+                        }
+                        auto* Joints = NewObject<UProceduralMeshComponent>(this, TEXT("DemoApronSealedJoints"));
+                        Joints->SetupAttachment(SceneRoot);
+                        Joints->SetMobility(EComponentMobility::Static);
+                        Joints->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                        Joints->SetCastShadow(false);
+                        Joints->CreateMeshSection(0, Vertices, Triangles, Normals, UVs, {}, {}, false);
+                        Joints->SetMaterial(0, CreateMaterial(FLinearColor(0.14f, 0.15f, 0.155f)));
+                        Joints->RegisterComponent();
+                        StaticGeometry.Add(Joints);
+                    }
                 }
 
                 // The C++ surface snapshot can place a runway departure queue
