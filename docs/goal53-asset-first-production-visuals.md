@@ -5261,3 +5261,9 @@ Computer Use could not capture the native game window or accessibility tree, so 
 The [75-second v629 film](../evidence/goal53/ramplab-internship-v629-review.mp4) uses the corrected terminal and current demo cameras. The edit adds an overhead stand view to vary the service sequence. The [contact sheet](../evidence/goal53/v629-review-contact.jpg), [capture provenance](../evidence/goal53/runtime/v628-film-capture-provenance.json), [edit record](../evidence/goal53/runtime/v628-film-edit.json) and [score verification](../evidence/goal53/ramplab-internship-v629-review.json) document the result. All 1,800 decoded frames match the captioned source after audio muxing.
 
 The edited sequence uses separate accelerated packaged runs. The equipment-yard insert is static staging. Direct contact-sheet review shows clearer terminal context and an additional stand angle, while the wide departure shots and sparse apron still limit realism. Audio listening and manual controls remain unverified. The visual gate stays open.
+
+## v630 runtime and v631 regression
+
+The [latest full packaged suite](../evidence/goal53/runtime/v630-live-camera-full-index.json) captured all 12 unchanged fixed views with simulator state at 1920x1200. Fixed samples measured 50.5 to 76.6 FPS and warmed Overview 64.8 to 67.2 FPS. Zero sampled frames exceeded 500 ms. The [C++ regression run](../evidence/goal53/runtime/v631-ctest.log) passed 232 of 232 tests.
+
+The [v629 film](../evidence/goal53/ramplab-internship-v629-review.mp4) and [Shipping opening](../evidence/goal53/after/v625-shipping-live-first-frame.png) improve the presentation, while sparse wide views, repeated service framing and simplified distant terrain remain below the original visual bar. Manual interaction remains unverified after the game window accessibility and screenshot methods timed out. Goal 53 remains active.
