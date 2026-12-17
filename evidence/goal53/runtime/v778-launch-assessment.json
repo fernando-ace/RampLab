@@ -1,0 +1,12 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "launcher": "tools/goal53/launch_goal53_live_demo.ps1",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 36,
+  "windowed": true,
+  "lighting": "warm afternoon",
+  "first_frame": "evidence/goal53/after/v778-live-first-frame.png",
+  "first_frame_sha256": "4e0dae3cc119d9dd082a2999eb0cf547cf0982c71e08e6c9b565ed16e153d610",
+  "result": "Launcher produced a first frame and returned ready. The process was stopped after capture. Manual UI interaction remains unverified.",
+  "spend_usd": 0
+}
