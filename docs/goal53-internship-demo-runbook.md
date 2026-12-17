@@ -146,3 +146,15 @@ The 90-second v20 full and captioned packaged-runtime captures now use the lower
 ## Current film evidence
 
 The [v586 review film](../evidence/goal53/ramplab-internship-v633-review.mp4) combines separate packaged runs at accelerated simulation speeds. The [edit record](../evidence/goal53/runtime/v589-review.json) records the shot intervals and hashes. The event panel shows timestamped simulator history. The film remains a review draft pending visual and listening sign-off.
+
+## Current film rebuild and camera options
+
+The [v702 review film](../evidence/goal53/ramplab-internship-v702-review.mp4) combines the terminal-context shot, front-quarter baggage view and recorded event inset. Use the [edit record](../evidence/goal53/runtime/v700-context-film-edit.json) to identify each local source capture. The rebuild checks their hashes before rendering.
+
+```powershell
+python tools/goal53/rebuild_goal53_internship_film.py --check
+python tools/goal53/rebuild_goal53_internship_film.py --output-directory artifacts/goal53-film-rebuild
+.	ools\goal53\launch_goal53_live_demo.ps1 -Windowed -FixedCamera 'Demo Service Context'
+```
+
+Use a new, empty output directory. The context camera emphasizes the airport frontage. Use `Demo Service Follow` for the front-quarter equipment view. Omit `-FixedCamera` for the automatic live presentation sequence.
