@@ -12,7 +12,7 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 | --- | --- |
 | ![Packaged active aircraft service](evidence/goal53/after/v563-camera-orbit-repeat-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v563-camera-orbit-repeat-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v563-camera-orbit-repeat-airport-overview.png) · [Film contact sheet](evidence/goal53/v586-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v563-camera-orbit-repeat-index.json)
+[Airport overview](evidence/goal53/after/v563-camera-orbit-repeat-airport-overview.png) · [Film contact sheet](evidence/goal53/v586-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v579-presenter-final-index.json)
 
 The review film combines actual packaged viewport footage from separate runs at accelerated simulation speeds. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
@@ -51,7 +51,7 @@ sequenceDiagram
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains and original wheel hardware.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v569-build-and-live-provenance.json) and [13-view performance evidence](evidence/goal53/runtime/v563-camera-orbit-repeat-index.json). Fixed samples measured 47.7–61.8 FPS and warmed Overview 52.4–54.2 FPS on the test host, with zero sampled frames above 500 ms.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v567-ctest.log) and [13-view performance evidence](evidence/goal53/runtime/v579-presenter-final-index.json). The latest fixed samples measured 60.3 to 81.0 FPS and warmed Overview 65.1 to 67.3 FPS on the test host, with zero sampled frames above 500 ms.
 
 ## Run locally
 
