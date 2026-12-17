@@ -33,6 +33,8 @@ if FOLLOW_VEHICLE_DISTANCE_CM:
         raise ValueError("RAMPLAB_CAPTURE_FOLLOW_VEHICLE_DISTANCE_CM must be between 1500 and 260000")
 POST_CAPTURE_WAIT_SECONDS = max(0.0, float(os.environ.get("RAMPLAB_POST_CAPTURE_WAIT_SECONDS", "5")))
 CAPTURE_NO_SOUND = os.environ.get("RAMPLAB_CAPTURE_NO_SOUND", "").strip().lower() in {"1", "true", "yes"}
+CAPTURE_CINEMATIC_LIGHT = os.environ.get("RAMPLAB_CAPTURE_CINEMATIC_LIGHT", "").strip().lower() in {"1", "true", "yes"}
+CAPTURE_FIXED_CAMERA = os.environ.get("RAMPLAB_CAPTURE_FIXED_CAMERA", "").strip().lower() in {"1", "true", "yes"}
 CAPTURE_CAMERA_DIAGNOSTICS = os.environ.get(
     "RAMPLAB_CAPTURE_CAMERA_DIAGNOSTICS", "").strip().lower() in {"1", "true", "yes"}
 WRITE_SHARED_CAPTURE_MANIFEST = os.environ.get(
@@ -96,6 +98,8 @@ def capture(view: tuple, source_commit: str) -> dict[str,object]:
              f'-RampLabScreenshotSettleSeconds=1.5 -RampLabHideControlPanel'
              f'{" -nosound" if CAPTURE_NO_SOUND else ""}'
              f'{" -RampLabDebug" if debug else ""}'
+             f'{" -RampLabCinematicLight" if CAPTURE_CINEMATIC_LIGHT else ""}'
+             f'{" -RampLabFixedCamera" if CAPTURE_FIXED_CAMERA else ""}'
              f'{follow_arg}'
              f'{follow_distance_arg}'
              f'{" -RampLabCameraDiagnostics" if CAPTURE_CAMERA_DIAGNOSTICS else ""}'
