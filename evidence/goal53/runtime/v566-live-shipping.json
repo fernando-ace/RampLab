@@ -1,0 +1,29 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-presenter-shipping-v565/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "152382ab42eb97d62605dcca9a91ad581cddddf2a83e8bd95b7de6e1075ec917",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "camera": null,
+  "baggage_detail_camera": false,
+  "playback_speed": 10.0,
+  "target_fps": 24,
+  "simulation_start_second": 0,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 2160,
+    "target_fps": 24,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 90.203342,
+    "observed_capture_fps": 23.945898,
+    "runtime_tick_fps": 75.515303
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": false,
+  "video": "artifacts/goal53-demo-readiness-v558/v566-live-shipping.mp4",
+  "video_sha256": "ece2bacd69bac8fd2bcff27ddd5eb27f15b4d4aa70d6a1375c530674f59f94b7",
+  "spend_usd": 0
+}

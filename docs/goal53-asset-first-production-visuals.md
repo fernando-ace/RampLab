@@ -40,7 +40,22 @@ Prefer original or legally usable assets and the existing architecture. Missing 
 
 Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
 
-### Current assessment
+### Current assessment — v563 to v569
+
+| Gate | Current result |
+| --- | --- |
+| Airport visual quality | FAIL. The [Overview](../evidence/goal53/after/v563-camera-orbit-repeat-airport-overview.png) remains sparse and the [active service view](../evidence/goal53/after/v563-camera-orbit-repeat-active-aircraft-service.png) still shows simplified aircraft and residual pavement repetition. Three portfolio-worthy views remain unproven. |
+| Cinematic film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v562-review.mp4) and [contact sheet](../evidence/goal53/v562-review-contact.jpg) use actual packaged viewport captures. The camera orbit adds subtle parallax. Repeated service framing and sparse wide shots remain. Subjective listening is unverified. |
+| Live workflow | PARTIAL. The [90-second Shipping recording](../evidence/goal53/ramplab-live-v566.mp4) and [contact sheet](../evidence/goal53/v566-live-contact.jpg) show the updated viewer. The launcher produced a first frame with controls enabled. Manual interaction remains unverified. |
+| Deterministic recovery | PASS for recorded scenarios. [Live events](../evidence/goal53/runtime/v568-live-events.jsonl) repeat byte-for-byte, with two completed turnarounds, one reassignment, zero collisions and zero unresolved requests. Seed-50 showcase events also repeat byte-for-byte. |
+| Performance | MIXED across runs. [v556](../evidence/goal53/runtime/v556-camera-orbit-index.json) missed 45 FPS in Cinematic (44.3) and Debug (42.9). [v563](../evidence/goal53/runtime/v563-camera-orbit-repeat-index.json) passed at 47.7–61.8 FPS, with warmed Overview 52.4–54.2 FPS. Both runs recorded zero sampled frames over 500 ms. The repeat does not erase the earlier misses. |
+| Builds and regression | PASS. Editor, Development and Shipping builds succeeded; [v567](../evidence/goal53/runtime/v567-ctest.log) passed 232/232. [Build and live provenance](../evidence/goal53/runtime/v569-build-and-live-provenance.json) records hashes and package scope. |
+| README and boundaries | Updated with packaged footage, architecture, launch instructions and evidence. C++23 authority and safety remain unchanged. KAUO remains DATA_BLOCKED. Spend is $0. |
+| Goal 53 | VISUAL_GATE_BLOCKED. Employer-ready visual sign-off and manual rehearsal remain open. |
+
+The v556/v563 Development and v565 Shipping packages use code-only overlays on immutable cooked content and inherit the local project configuration. The fixed-view indices hash the launcher wrapper. The [build provenance](../evidence/goal53/runtime/v569-build-and-live-provenance.json) also records the actual game binary hashes. No simulator, safety or airport geometry sources changed.
+
+### Earlier assessment — v539
 
 | Gate | Result and evidence |
 | --- | --- |

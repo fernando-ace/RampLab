@@ -1,0 +1,9 @@
+{
+  "source_video_sha256": "ece2bacd69bac8fd2bcff27ddd5eb27f15b4d4aa70d6a1375c530674f59f94b7",
+  "review_video": "evidence/goal53/ramplab-live-v566.mp4",
+  "review_video_sha256": "33905e611ab4fe0d92173e4bcd0e2ee50c80ed0d7ee69823f9319acfeeb1e8f7",
+  "processing": "H.264 re-encode for repository playback; original packaged viewport frames, no scene edits",
+  "duration_seconds": 90,
+  "source_capture": "evidence/goal53/runtime/v566-live-shipping.json",
+  "spend_usd": 0
+}

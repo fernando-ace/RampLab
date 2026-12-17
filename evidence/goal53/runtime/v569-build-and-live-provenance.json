@@ -1,0 +1,47 @@
+{
+  "source_commit": "143ee17dfcb6c7b6f49e7334a0b6d517a8b747e7",
+  "development": {
+    "package": "artifacts/goal53-camera-orbit-v554/Windows",
+    "game_binary_sha256": "8cd0f6f93310c8874bf0cafc393d2c1ca70cf42d996e7cb744da311b514e3f08",
+    "cooked_content_source": "artifacts/goal53-wheel-faces-v525/Windows",
+    "wrapper_sha256": "5d84b6cba641187febf59120a05fc3da4315c051a67d790aa47a7581f3db6f10"
+  },
+  "shipping": {
+    "package": "artifacts/goal53-presenter-shipping-v565/Windows",
+    "game_binary_sha256": "152382ab42eb97d62605dcca9a91ad581cddddf2a83e8bd95b7de6e1075ec917",
+    "cooked_content_source": "artifacts/goal53-presenter-shipping-v538/Windows",
+    "wrapper_sha256": "1721ca87fce339cd749396db1a5fe9d5998aeea64a4c430ae1e467e9823d6bb5"
+  },
+  "builds": {
+    "Development": {
+      "result": "Succeeded",
+      "local_log_sha256": "2cd836f93475b2c7714ff37bca4d8e6a17591c710767aa54e91f3966582c1b89"
+    },
+    "Shipping": {
+      "result": "Succeeded",
+      "local_log_sha256": "ce7729b06c7df6adf8b40c7dcc62897ca9ca5251decc73478d5b2649249db655"
+    },
+    "Editor": {
+      "result": "Succeeded",
+      "local_log_sha256": "841f4d907233c08a34f239b3d293bafc32c95a8e88b86ea0b1bd7e5159216957"
+    }
+  },
+  "launcher": {
+    "result": "First frame produced with controls enabled; manual interaction unverified",
+    "first_frame": "evidence/goal53/after/v569-launcher-first-frame.png",
+    "sha256": "1a90e029a1f22ab26120f14363c1081565eb5a27f6ced81517a4e2149da3839c"
+  },
+  "regression": {
+    "ctest_passed": 232,
+    "ctest_total": 232,
+    "log": "evidence/goal53/runtime/v567-ctest.log",
+    "log_sha256": "37b6079f0c72557510265db3dfb5b08e86376c3647e933cce5269d8fb30c7598",
+    "live_repeat_identical": true,
+    "seed50_repeat_identical": true,
+    "live_event_sha256": "e6fc73b662b28000a02184d23ba1723ad764a5018e27d76becbb444ae48be484",
+    "seed50_event_sha256": "0b08b021b1029747d92bffe18e43e7bd719866f119684b2497c3841de58c7a1e"
+  },
+  "configuration_note": "Code-only overlays share immutable cooked content. Packages inherit the local project configuration. The fixed-view index hashes the launcher wrapper; the game executable hashes are recorded above.",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}

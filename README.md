@@ -2,19 +2,19 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator and measured performance gates pass on the test host. Airport-wide visual sign-off and interactive rehearsal remain open. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The latest performance repeat passed on the test host, with two fixed-view misses in the preceding run. Airport-wide visual sign-off and interactive rehearsal remain open. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
-[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v553-review.mp4) · [Film provenance](evidence/goal53/runtime/v553-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
+[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v562-review.mp4) · [Film provenance](evidence/goal53/runtime/v562-scored-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v548-joints-material-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v548-joints-material-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v563-camera-orbit-repeat-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v563-camera-orbit-repeat-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v548-joints-material-airport-overview.png) · [Film contact sheet](evidence/goal53/v553-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v548-joints-material-index.json)
+[Airport overview](evidence/goal53/after/v563-camera-orbit-repeat-airport-overview.png) · [Film contact sheet](evidence/goal53/v562-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v563-camera-orbit-repeat-index.json)
 
-The film uses actual packaged viewport footage at accelerated simulation speeds. Captions explain the recorded events. A separate [Shipping live-run provenance](evidence/goal53/runtime/v538-live-shipping-provenance.json) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v539-live-shipping-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
+The review film uses actual packaged viewport footage at accelerated simulation speeds. Captions explain the recorded events. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
 ## Architecture
 
@@ -51,7 +51,7 @@ sequenceDiagram
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains and original wheel hardware.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v548-joints-material-index.json). Fixed samples measured 45.4–58.5 FPS and warmed Overview 49.3–53.4 FPS on the test host, with zero sampled frames above 500 ms.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v569-build-and-live-provenance.json) and [13-view performance evidence](evidence/goal53/runtime/v563-camera-orbit-repeat-index.json). Fixed samples measured 47.7–61.8 FPS and warmed Overview 52.4–54.2 FPS on the test host, with zero sampled frames above 500 ms.
 
 ## Run locally
 
@@ -65,7 +65,7 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v538 Shipping package and the shorter live scenario.
+For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v565 Shipping package and the shorter live scenario.
 
 ## Documentation
 

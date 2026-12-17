@@ -2,16 +2,16 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v553-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v562-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
-3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../artifacts/goal53-demo-readiness-v539/v540-live-events.jsonl) records the sequence.
+3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v538 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [90-second Shipping capture](../artifacts/goal53-demo-readiness-v539/v539-live-shipping.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
+The default uses the local v565 Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. Windows Security displayed a firewall prompt in the interactive test. No permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available if the prompt interrupts the live presentation.
 
 ## Build the viewer
 
@@ -24,21 +24,23 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542, whose game executable matched v538. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The current v565 package uses a code-only overlay on the v538 Shipping cooked content. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
-The [edit record](../artifacts/goal53-demo-readiness-v528/v531-review.json) records source hashes and shot intervals. The score is locally synthesized and the video frames are stream-copied. Outputs must be new files. The video tooling must be installed locally as described in `tools/goal53/record_goal53_video_requirements.txt`.
+The [v561 edit record](../evidence/goal53/runtime/v561-review.json) records source hashes and shot intervals. The source recordings remain local under artifacts. The score is synthesized locally and the video frames are stream-copied. Install the free local video tooling described in tools/goal53/record_goal53_video_requirements.txt. Choose new output paths for each run.
+
+After building a Development package, capture the showcase and two detail views with tools/goal53/stream_goal53_packaged_viewport.py. The v558–v560 capture records in evidence/goal53/runtime record the exact speeds, start times and camera options. The following commands reproduce the edit from those local captures.
 
 ```powershell
-$media = 'artifacts/goal53-demo-readiness-v528'
-python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v528-showcase.mp4" --baggage-input "$media/v528-showcase.mp4" --taxi-input "$media/v530-taxi.mp4" --baggage-detail-input "$media/v529-baggage.mp4" --output "$media/rebuilt-review.mp4"
+$media = 'artifacts/goal53-demo-readiness-v558'
+python tools/goal53/assemble_goal53_showcase.py --timeline v462 --input "$media/v558-showcase.mp4" --baggage-input "$media/v559-baggage.mp4" --taxi-input "$media/v560-taxi.mp4" --baggage-detail-input "$media/v559-baggage.mp4" --output "$media/rebuilt-review.mp4"
 python tools/goal53/add_goal53_original_score.py --input "$media/rebuilt-review.mp4" --output "$media/rebuilt-scored.mp4" --duration 75
 ```
 
 ## Evidence and limitations
 
-The [v548 suite](../evidence/goal53/runtime/v548-joints-material-index.json) passed the fixed and warmed performance thresholds on the test host. The [v541 C++ regression](../artifacts/goal53-demo-readiness-v539/v541-ctest.log) passed 232/232. The [Shipping provenance](../evidence/goal53/runtime/v538-live-shipping-provenance.json) binds the package, frame, capture and event evidence. Visual sign-off and manual controls remain open.
+The [v563 repeat suite](../evidence/goal53/runtime/v563-camera-orbit-repeat-index.json) passed the fixed and warmed performance thresholds on the test host. The [v567 C++ regression](../evidence/goal53/runtime/v567-ctest.log) passed 232/232. The [Shipping provenance](../evidence/goal53/runtime/v569-build-and-live-provenance.json) binds the package, frame, capture and event evidence. Visual sign-off and manual controls remain open.
 
 The C++23 simulator owns scenario time, route plans, assignments, disruptions and recovery. Unreal renders snapshots and selects camera compositions. Static dressing has no operational authority. KAUO remains `DATA_BLOCKED`. The synthetic scene has no certified operational status.
 

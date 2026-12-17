@@ -129,3 +129,9 @@ artifacts/goal53-demo-readiness-v539/v540-live-metrics.json -text
 evidence/goal53/runtime/v548-joints-material-*.log -text
 
 evidence/goal53/runtime/v553-film-audio-analysis.log -text
+
+evidence/goal53/runtime/v556-camera-orbit-*.log -text
+evidence/goal53/runtime/v563-camera-orbit-repeat-*.log -text
+evidence/goal53/runtime/v562-film-audio-analysis.log -text
+evidence/goal53/runtime/v567-ctest.log -text
+evidence/goal53/runtime/v568-*.jsonl -text
