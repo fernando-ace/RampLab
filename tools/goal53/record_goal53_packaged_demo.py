@@ -149,7 +149,10 @@ def main() -> None:
     output = args.output.resolve()
     if not game.is_file():
         parser.error(f"Packaged executable not found: {game}")
-    runtime_game = game.parent / "RampLabViewer" / "Binaries" / "Win64" / "RampLabViewer.exe"
+    binary_directory = game.parent / "RampLabViewer" / "Binaries" / "Win64"
+    shipping_game = binary_directory / "RampLabViewer-Win64-Shipping.exe"
+    runtime_game = shipping_game if shipping_game.is_file() else binary_directory / "RampLabViewer.exe"
+    configuration = "Shipping" if runtime_game == shipping_game else "Development"
     if not runtime_game.is_file():
         parser.error(f"Packaged game binary not found alongside launcher: {runtime_game}")
     if not scenario.is_file():
@@ -298,7 +301,7 @@ def main() -> None:
                 encoder.wait()
         terminate_process_tree(process)
     metadata = {
-        "runtime": "Packaged Win64 Unreal Development build",
+        "runtime": f"Packaged Win64 Unreal {configuration} build",
         "capture_method": "FFmpeg Windows Graphics Capture, filtered to RampLabViewer window title",
         "executable": portable_path(game),
         "runtime_executable": portable_path(runtime_game),
