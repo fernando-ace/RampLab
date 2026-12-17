@@ -1952,7 +1952,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     if (Subsystem != nullptr && (AppliedCameraPreset == TEXT("Follow Aircraft")
         || AppliedCameraPreset == TEXT("Demo Taxi Follow")
         || AppliedCameraPreset == TEXT("Demo Stand Follow")
-        || AppliedCameraPreset == TEXT("Follow Vehicle") || AppliedCameraPreset == TEXT("Demo Service Follow")
+        || AppliedCameraPreset == TEXT("Follow Vehicle") || (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context"))
         || AppliedCameraPreset == TEXT("Demo Baggage Follow")
         || AppliedCameraPreset == TEXT("Cinematic")
         || AppliedCameraPreset == TEXT("CEO Hero")
@@ -2095,7 +2095,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                 }
             }
         } else if (Snapshot != nullptr && (AppliedCameraPreset == TEXT("Follow Vehicle")
-            || AppliedCameraPreset == TEXT("Demo Service Follow")
+            || (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context"))
             || AppliedCameraPreset == TEXT("Demo Baggage Follow"))) {
             auto Vehicle = Snapshot->vehicles.end();
             const airside::AircraftSnapshot* ServiceAircraft = nullptr;
@@ -2106,7 +2106,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
             // aircraft/vehicle pairing used by the demo director. This avoids
             // following an unrelated fuel task or leaving the active baggage
             // vehicle and its aircraft separated by most of the frame.
-            const bool bDemoServiceCamera = AppliedCameraPreset == TEXT("Demo Service Follow")
+            const bool bDemoServiceCamera = (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context"))
                 || (AppliedCameraPreset == TEXT("Follow Vehicle") && bDemoAirportServiceView);
             const bool bDemoBaggageCamera = AppliedCameraPreset == TEXT("Demo Baggage Follow");
             // An explicit viewer camera target must win over the default
@@ -2322,7 +2322,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         const FVector VehicleFromAircraft = VehicleWorldPosition - AircraftWorldPosition;
                         const float PairDistance = VehicleFromAircraft.Size2D();
                         const bool bVehicleApproachingStand = PairDistance > 35000.0f;
-                        const bool bCloseDemoService = AppliedCameraPreset == TEXT("Demo Service Follow")
+                        const bool bCloseDemoService = (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context"))
                             && PairDistance < 9000.0f && !VehicleFromAircraft.IsNearlyZero();
                         if (bCloseDemoService) {
                             // The demo-only close angle keeps the assigned service vehicle
@@ -2333,9 +2333,26 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraFocus = FMath::VInterpTo(CameraFocus, Focus, DeltaSeconds, PlaybackScaledFollowSpeed);
                             const float Heading = static_cast<float>(ServiceAircraft->surface_heading_rad);
                             const FVector AircraftForward(FMath::Cos(Heading), -FMath::Sin(Heading), 0.0f);
-                            const FVector AircraftRight(-AircraftForward.Y, AircraftForward.X, 0.0f);
-                            const float Side = FVector::DotProduct(AircraftRight, VehicleFromAircraft) >= 0.0f ? 1.0f : -1.0f;
-                            const FVector ViewForward = (-AircraftRight * Side - AircraftForward * 0.50f).GetSafeNormal();
+                            FVector ViewForward;
+                            if (AppliedCameraPreset == TEXT("Demo Service Context")) {
+                                // Frame the terminal from the live aircraft for an airport context shot.
+                                ViewForward = FVector(-AircraftForward.X * 0.55f, -1.0f, 0.0f).GetSafeNormal2D();
+                                if (Snapshot->airport_design.has_value()) {
+                                    const auto Terminal = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                                        [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+                                    if (Terminal != Snapshot->airport_design->support_areas.end()) {
+                                        double X = 0.0, Y = 0.0;
+                                        for (const auto& Point : Terminal->footprint) { X += Point.x_m; Y += Point.y_m; }
+                                        const double Count = static_cast<double>(Terminal->footprint.size());
+                                        const FVector Context = (ToWorld({X / Count, Y / Count}) - AircraftWorldPosition).GetSafeNormal2D();
+                                        if (!Context.IsNearlyZero()) ViewForward = (Context - AircraftForward * 0.20f).GetSafeNormal2D();
+                                    }
+                                }
+                            } else {
+                                const FVector AircraftRight(-AircraftForward.Y, AircraftForward.X, 0.0f);
+                                const float Side = FVector::DotProduct(AircraftRight, VehicleFromAircraft) >= 0.0f ? 1.0f : -1.0f;
+                                ViewForward = (-AircraftRight * Side - AircraftForward * 0.50f).GetSafeNormal();
+                            }
                             const float DesiredYaw = FMath::RadiansToDegrees(
                                 FMath::Atan2(ViewForward.Y, ViewForward.X));
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
@@ -2447,7 +2464,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         const float MinimumCameraDistance = AppliedCameraPreset == TEXT("Equipment Detail")
             ? 1000.0f : AppliedCameraPreset == TEXT("Belt Loader Detail")
                 ? 800.0f : AppliedCameraPreset == TEXT("Demo Baggage Follow")
-                    ? 1800.0f : AppliedCameraPreset == TEXT("Demo Service Follow")
+                    ? 1800.0f : (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context"))
                         ? 3500.0f : FollowVehicleDistanceOverrideCm > 0.0f ? 1500.0f : 3500.0f;
         CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
             MinimumCameraDistance, 260000.0f);
@@ -2466,7 +2483,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
     if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
         const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow")
-            || AppliedCameraPreset == TEXT("Demo Service Follow") ? 0.9f : 2.4f;
+            || (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context")) ? 0.9f : 2.4f;
         DemoCameraTransitionElapsed = FMath::Min(BlendDurationSeconds,
             DemoCameraTransitionElapsed + DeltaSeconds);
         const float LinearAlpha = DemoCameraTransitionElapsed / BlendDurationSeconds;
@@ -2671,7 +2688,7 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({200.0, 270.0}, 430.0f); CameraDistance = 11000.0f; CameraYaw = 20.0f; CameraPitch = -25.0f;
     } else if (bDemoAirport && Preset == TEXT("Follow Vehicle")) {
         CameraFocus = ToWorld({0.0, 430.0}, 160.0f); CameraDistance = 10500.0f; CameraYaw = 325.0f; CameraPitch = -12.0f;
-    } else if (bDemoAirport && Preset == TEXT("Demo Service Follow")) {
+    } else if (bDemoAirport && (Preset == TEXT("Demo Service Follow") || Preset == TEXT("Demo Service Context"))) {
         // Tighter presentation-only framing keeps an actively assigned service vehicle
         // and its aircraft in view together; position and service selection still come
         // exclusively from the authoritative simulator snapshot.
@@ -2711,13 +2728,13 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
     // retain the offset and track the actual simulator snapshot positions.
     if (Subsystem != nullptr && Preset != TEXT("Follow Aircraft")
         && Preset != TEXT("Demo Taxi Follow") && Preset != TEXT("Demo Stand Follow") && Preset != TEXT("Follow Vehicle")
-        && Preset != TEXT("Demo Service Follow") && Preset != TEXT("Demo Baggage Follow"))
+        && Preset != TEXT("Demo Service Follow") && Preset != TEXT("Demo Service Context") && Preset != TEXT("Demo Baggage Follow"))
         CameraFocus -= Subsystem->GetPresentationOffsetCm();
     if (Preset != TEXT("Equipment Detail") && Preset != TEXT("Belt Loader Detail")
         && Preset != TEXT("Portfolio Overview")
         && Preset != TEXT("Demo Taxi Follow")
         && Preset != TEXT("Demo Stand Follow")
-        && Preset != TEXT("Demo Service Follow")
+        && Preset != TEXT("Demo Service Follow") && Preset != TEXT("Demo Service Context")
         && Preset != TEXT("Demo Baggage Follow"))
         CameraComponent->SetFieldOfView(48.0f);
     if (Preset == TEXT("Follow Vehicle") && FollowVehicleDistanceOverrideCm > 0.0f)
