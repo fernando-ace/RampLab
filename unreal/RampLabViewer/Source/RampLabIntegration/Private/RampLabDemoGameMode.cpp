@@ -40,11 +40,19 @@ void ARampLabDemoGameMode::BeginPlay()
     auto* Viewer = GetWorld()->SpawnActor<ARampLabWorldActor>();
     GetWorld()->SpawnActor<ARampLabAirportEnvironment>();
     GetWorld()->SpawnActor<ASkyAtmosphere>();
-    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-52.0f, -35.0f, 0.0f))) {
+    // An opt-in presentation profile keeps the reference lighting unchanged.
+    // The profile is intended for the synthetic internship demonstration.
+    const bool bCinematicLight = FParse::Param(FCommandLine::Get(), TEXT("RampLabCinematicLight"));
+    const FRotator SunRotation = bCinematicLight
+        ? FRotator(-27.0f, -35.0f, 0.0f) : FRotator(-52.0f, -35.0f, 0.0f);
+    if (auto* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, SunRotation)) {
         auto* SunComponent = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
         SunComponent->SetMobility(EComponentMobility::Movable);
         SunComponent->SetIntensity(3.0f);
-        SunComponent->SetLightColor(FLinearColor(1.0f, 0.94f, 0.84f));
+        SunComponent->SetLightColor(bCinematicLight
+            ? FLinearColor(1.0f, 0.88f, 0.74f) : FLinearColor(1.0f, 0.94f, 0.84f));
+        if (bCinematicLight)
+            UE_LOG(LogRampLab, Display, TEXT("Synthetic demo presentation lighting: sun_elevation_deg=27"));
         SunComponent->SetCastShadows(true);
         SunComponent->SetAtmosphereSunLight(true);
     }
