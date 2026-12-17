@@ -10,9 +10,9 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 | Aircraft service | Ground equipment |
 | --- | --- |
-| ![Packaged active aircraft service](evidence/goal53/after/v527-wheel-faces-full-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v527-wheel-faces-full-gse-focused.png) |
+| ![Packaged active aircraft service](evidence/goal53/after/v548-joints-material-active-aircraft-service.png) | ![Packaged equipment yard](evidence/goal53/after/v548-joints-material-gse-focused.png) |
 
-[Airport overview](evidence/goal53/after/v527-wheel-faces-full-airport-overview.png) · [Film contact sheet](evidence/goal53/v532-wheel-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v527-wheel-faces-full-index.json)
+[Airport overview](evidence/goal53/after/v548-joints-material-airport-overview.png) · [Film contact sheet](evidence/goal53/v532-wheel-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v548-joints-material-index.json)
 
 The film uses actual packaged viewport footage at accelerated simulation speeds. Captions explain the recorded events. A separate [90-second Shipping live run](artifacts/goal53-demo-readiness-v539/v539-live-shipping.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v539-live-shipping-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and pavement detail repeats. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
@@ -51,7 +51,7 @@ sequenceDiagram
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains and original wheel hardware.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v527-wheel-faces-full-index.json). Fixed samples measured 51.1–64.7 FPS and warmed Overview 54.8–56.8 FPS on the test host, with zero sampled frames above 500 ms.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v459-simulator-regression.json) and [13-view performance evidence](evidence/goal53/runtime/v548-joints-material-index.json). Fixed samples measured 45.4–58.5 FPS and warmed Overview 49.3–53.4 FPS on the test host, with zero sampled frames above 500 ms.
 
 ## Run locally
 

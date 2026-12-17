@@ -5154,3 +5154,9 @@ The [v515 packaged probes](../evidence/goal53/runtime/v515-concrete-probe-index.
 ## Continuous field surface review
 
 The original relief mesh sat three meters below the static terrain across the flat airport, hiding its material. The revised relief follows the same height function as the tree roots and sits just below paved surfaces. The [source provenance](../evidence/goal53/runtime/v504-source-provenance.json) explains why the capture index records the previous commit. The full packaged suite passed performance thresholds. The visual gate remains open because the apron and airport-wide composition still lack sufficient detail.
+
+## v548 sealed joints and pavement review
+
+The [v548 packaged suite](../evidence/goal53/runtime/v548-joints-material-index.json) records the unchanged twelve fixed views and warmed Overview using source d33a5000. A packaged flat-material control isolated the repeating concrete texture. The revised synthetic apron reduces texture contribution, retains broad color variation, and adds sparse staggered sealed joints inside the authored rectangular footprint. The joints are collisionless visual dressing. The simulator and routing geometry are unchanged.
+
+The fixed samples measured 45.4–58.5 FPS, the warmed samples 49.3–53.4 FPS, and zero sampled frames exceeded 500 ms. These results apply to this host and the recorded Win64 Development package, which overlays the rebuilt executable on the v525 cooked content and inherits the local project configuration. The [active service](../evidence/goal53/after/v548-joints-material-active-aircraft-service.png) and [Overview](../evidence/goal53/after/v548-joints-material-airport-overview.png) show reduced fine repetition. Residual texture repetition, broad empty apron, simplified aircraft details and sparse distant scenery remain visible. The visual gate remains open. The previous film and live rehearsal predate this pavement change.
