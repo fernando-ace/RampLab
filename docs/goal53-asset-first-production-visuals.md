@@ -40,6 +40,10 @@ Prefer original or legally usable assets and the existing architecture. Missing 
 
 Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow have been reviewed against the criteria above and all original visual, runtime and safety gates pass. Automated tests, editor screenshots and offline renders alone cannot establish readiness. Record failed or unverified criteria explicitly.
 
+### Latest packaged probe — v575
+
+The synthetic campus now includes a covered baggage staging court between the A3 and A4 service corridors. It is static, collisionless scenery and adds no simulator entities or routes. The Development build succeeded. The [v575 probe index](../evidence/goal53/runtime/v575-baggage-court-showcase-index.json) records the showcase scenario, binary hash and actual [Overview](../evidence/goal53/after/v575-baggage-court-showcase-airport-overview.png) and [CEO Establishing](../evidence/goal53/after/v575-baggage-court-showcase-ceo-establishing.png) captures. The fixed views still read as sparse and do not establish portfolio sign-off. The full fixed-view and warmed performance suite has not been run on this build. An earlier v574 probe used the default scenario and is excluded from showcase acceptance evidence.
+
 ### Current assessment — v563 to v569
 
 | Gate | Current result |
