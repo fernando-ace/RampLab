@@ -169,3 +169,6 @@ evidence/goal53/runtime/v624-live-camera-*-build.log -text
 
 evidence/goal53/runtime/v630-live-camera-*.log -text
 evidence/goal53/runtime/v631-ctest.log -text
+
+
+evidence/goal53/runtime/v632-close-baggage-runtime.log -text

@@ -126,6 +126,7 @@ def main() -> None:
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--camera", help="Optional one-shot camera override; omit to use the runtime demo sequence")
+    parser.add_argument("--baggage-detail", action="store_true", help="Use the runtime's close baggage-train camera")
     parser.add_argument("--presenter-hud", action="store_true", help="Include the simulator event panel in the window capture")
     parser.add_argument("--start-second", type=int, default=0, help="Replay the authoritative scenario to this capture start time")
     parser.add_argument("--rhi", choices=("default", "d3d11"), default="default",
@@ -139,6 +140,8 @@ def main() -> None:
                         help="wait after the packaged window appears before recording its first frames")
     parser.add_argument("--preview", action="store_true", help="Allow a short capture for framing checks")
     args = parser.parse_args()
+    if args.baggage_detail and args.camera != "Demo Baggage Follow":
+        parser.error("--baggage-detail requires --camera 'Demo Baggage Follow'")
 
     game = args.executable.resolve()
     scenario = args.scenario.resolve()
@@ -188,6 +191,8 @@ def main() -> None:
         command.append("-d3d11")
     if args.presenter_hud:
         command.append("-RampLabPresenterHUD")
+    if args.baggage_detail:
+        command.append("-RampLabBaggageDetailCamera")
     if args.start_second:
         command.append(f"-RampLabCaptureStartSecond={args.start_second}")
     if args.camera:
@@ -297,6 +302,7 @@ def main() -> None:
         "runtime_executable_sha256": file_sha256(runtime_game),
         "scenario": portable_path(scenario),
         "camera": args.camera,
+        "baggage_detail_camera": args.baggage_detail,
         "presenter_hud": args.presenter_hud,
         "simulation_preroll_seconds": args.start_second,
         "rhi_override": args.rhi,

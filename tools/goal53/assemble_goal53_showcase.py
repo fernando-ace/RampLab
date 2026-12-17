@@ -142,6 +142,7 @@ def main():
     parser.add_argument('--live-baggage-input', type=Path)
     parser.add_argument('--establishing-input', type=Path)
     parser.add_argument('--stand-input', type=Path, help='Optional packaged overhead stand shot for the v589 edit')
+    parser.add_argument('--close-baggage-input', type=Path, help='Optional packaged close baggage-train shot for the v589 edit')
     args = parser.parse_args()
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
@@ -195,6 +196,15 @@ def main():
                     parser.error('--stand-input must be an existing packaged capture')
                 sources['stand'] = args.stand_input.resolve()
                 shots = shots[:4] + (('stand', 0, 4),) + shots[5:]
+            if args.close_baggage_input:
+                if not args.close_baggage_input.is_file():
+                    parser.error('--close-baggage-input must be an existing packaged capture')
+                sources['close_baggage'] = args.close_baggage_input.resolve()
+                shots = shots[:5] + (('close_baggage', 0, 4),) + shots[6:]
+                chapters = tuple((start, end,
+                    '04  Baggage cart outage | backup train' if start == 23 else
+                    '05  AX101 | baggage service' if start == 27 else title)
+                    for start, end, title in chapters)
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}

@@ -1,0 +1,21 @@
+{
+  "status": "scored review draft; original packaged-runtime visual gate remains independent",
+  "source_video": "artifacts/goal53-live-camera-film-v626/review-v633.mp4",
+  "source_sha256": "65a2374a0af1e859db2c617243a185d05dc4b26b4d4ef8ade1a212feacd17569",
+  "output_video": "evidence/goal53/ramplab-internship-v633-review.mp4",
+  "output_sha256": "1cd616e10cbcad358aa9f67d4a214f9bf31b4f6ae1f70784cb62e2575e1bdecd",
+  "duration_seconds": 75.0,
+  "decoded_video_frames": 1800,
+  "decoded_video_frame_hashes_identical_to_source": true,
+  "audio": {
+    "format": "AAC stereo 48 kHz 192 kbps",
+    "normalization": "EBU R128 loudness normalization to -22 LUFS integrated, -1.5 dBTP ceiling",
+    "provenance": "original locally synthesized ambient score; Python standard library only; no external samples or services",
+    "composition": "soft five-voice extended-chord pads, restrained pulse and sparse bell accents; 1.4-second fade-in and 2-second fade-out",
+    "story_alignment": "quieter chord during the baggage disruption, resolving harmonies through recovery and departures"
+  },
+  "video_processing": "video stream copied from source without frame creation, interpolation, cropping, or scene modification",
+  "visual_acceptance": "not implied; review the source packaged-runtime footage and all original Goal 53 gates",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
