@@ -2721,6 +2721,51 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         TEXT("Synthetic passenger frontage: three static lounge modules, no collision or simulator entities"));
                 }
 
+                // A covered baggage staging court occupies the unused space
+                // between the A3 and A4 service corridors. This is scenery
+                // only and has no simulator identity, route or collision.
+                if (RampLabBaggageTractorVariant1Mesh != nullptr && RampLabBaggageTrailerVariant1Mesh != nullptr) {
+                    const std::vector<airside::Point2d> Court{
+                        {65.0, 342.0}, {125.0, 342.0}, {125.0, 408.0}, {65.0, 408.0}};
+                    const std::vector<airside::Point2d> CourtAccess{
+                        {91.0, 408.0}, {99.0, 408.0}, {99.0, 426.5}, {91.0, 426.5}};
+                    AddFootprint(TEXT("DemoVisualBaggageCourt"), Court, Apron, 8.0);
+                    AddFootprint(TEXT("DemoVisualBaggageCourtAccess"), CourtAccess, ServiceRoadSurface, 8.0);
+                    auto* CourtSteel = CreateMaterial(FLinearColor(0.15f, 0.19f, 0.20f));
+                    auto* CourtRoof = CreateMaterial(FLinearColor(0.30f, 0.34f, 0.34f));
+                    for (int32 Bay = 0; Bay < 4; ++Bay) {
+                        const double X = 74.0 + Bay * 14.0;
+                        for (const double Y : {365.0, 389.0}) {
+                            AddBox(TEXT("DemoBaggageCourtColumn"), ToLocal({X, Y}, 215.0),
+                                FVector(0.25, 0.25, 4.1), 0.0f, CourtSteel);
+                            AddBox(TEXT("DemoBaggageCourtColumnFoot"), ToLocal({X, Y}, 28.0),
+                                FVector(0.65, 0.65, 0.30), 0.0f, CourtSteel);
+                        }
+                    }
+                    AddBox(TEXT("DemoBaggageCourtRoof"), ToLocal({95.0, 377.0}, 435.0),
+                        FVector(44.0, 25.0, 0.35), 0.0f, CourtRoof);
+                    for (int32 Rib = 0; Rib < 22; ++Rib) {
+                        AddBox(TEXT("DemoBaggageCourtRoofRib"), ToLocal({74.0 + Rib * 2.0, 377.0}, 455.0),
+                            FVector(0.08, 24.5, 0.08), 0.0f, CourtSteel);
+                    }
+                    for (int32 Lane = 0; Lane < 3; ++Lane) {
+                        const double X = 81.0 + Lane * 14.0;
+                        for (const double Side : {-2.8, 2.8})
+                            AddLocalSegment(TEXT("DemoBaggageCourtLane"), {X + Side, 361.0},
+                                {X + Side, 394.0}, 0.14, Marking, 28.0);
+                        UStaticMesh* Tractor = StandParkedTractorVariants[Lane];
+                        UStaticMesh* Trailer = StandParkedTrailerVariants[Lane];
+                        if (Tractor == nullptr || Trailer == nullptr) continue;
+                        AddStaticAsset(TEXT("DemoVisualBaggageCourtTractor"), Tractor,
+                            ToLocal({X, 369.0}, GroundedAssetZ(Tractor)), FVector::OneVector, -90.0f);
+                        for (int32 Cart = 0; Cart < 2; ++Cart)
+                            AddStaticAsset(TEXT("DemoVisualBaggageCourtTrailer"), Trailer,
+                                ToLocal({X, 372.7 + Cart * 4.0}, GroundedAssetZ(Trailer)),
+                                FVector::OneVector, -90.0f);
+                    }
+                    UE_LOG(LogRampLab, Display, TEXT("Synthetic covered baggage court: static=true collision=false simulator_entity=false"));
+                }
+
                 // Fill the landside gap between the terminal and the simulator's
                 // maintenance pad with a project-authored hangar. This is static
                 // synthetic-airport scenery only: it has no simulator identity,
