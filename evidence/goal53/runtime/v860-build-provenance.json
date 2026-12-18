@@ -1,0 +1,8 @@
+{
+  "source_commit": "4053cdfbcfcf3732dd8d99d5a5a0dad94a8ad4c8",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "3dbe006f4cb18124041e56eeaad3804b61039b225996c4e4b550a2f0e00c1351",
+  "method": "Fresh Shipping cook, stage and archive including original civic terminal",
+  "terminal_import": "tools/goal53/assets/original-civic-terminal/unreal-import.json",
+  "spend_usd": 0
+}
