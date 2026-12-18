@@ -18,7 +18,7 @@ SHOTS = {
     "close_baggage": ("Demo Baggage Follow", 1280, 5, 10, True),
     "live_baggage": ("Demo Baggage Follow", 1280, 5, 10, False),
     "service_detail": ("Demo Service Follow", 1250, 5, 12, False),
-    "context": ("Portfolio Overview", 2600, 5, 12, False),
+    "context": ("Follow Vehicle", 1450, 5, 10, False),
     "hero": ("CEO Hero", 1200, 10, 14, False),
     "departure": ("Demo Taxi Follow", 3600, 24, 14, False),
 }
@@ -57,6 +57,7 @@ def main():
             if (record["video_sha256"] != digest(video)
                     or record["scenario_sha256"] != digest(scenario)
                     or record["runtime_executable_sha256"] != binary_hash
+                    or (name == "context" and record.get("follow_vehicle_id") != 1)
                     or record["baggage_detail_camera"] != detail
                     or not record["cinematic_light"]
                     or record["camera"] != camera or record["simulation_start_second"] != start
@@ -72,6 +73,8 @@ def main():
                        "--duration", str(duration), "--fps", "30", "--cinematic-light"]
             if camera:
                 command += ["--camera", camera, "--preview"]
+            if name == "context":
+                command += ["--follow-vehicle-id", "1", "--follow-distance-cm", "9500"]
             if detail:
                 command += ["--baggage-detail"]
             print("Capturing", name, flush=True)
@@ -82,7 +85,7 @@ def main():
     sources["baggage"] = sources["live_baggage"]
     sources["baggage_detail"] = sources["close_baggage"]
     record = {"status": "Packaged cinematic showcase captures", "source_captures": sources,
-              "scenario_sha256": digest(scenario), "service_detail_start": 4,
+              "scenario_sha256": digest(scenario), "service_detail_start": 0,
               "context_start": 4, "spend_usd": 0}
     manifest = output / "sources.json"
     if manifest.exists():

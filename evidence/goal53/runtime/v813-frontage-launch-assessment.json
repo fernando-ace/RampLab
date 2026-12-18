@@ -1,0 +1,17 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "afbefe7875319972e5c856c004e21d02954330869a6d505accb4a405ff2df75f",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 36,
+  "windowed": true,
+  "first_frame": "evidence/goal53/after/v813-frontage-live-first-frame.png",
+  "first_frame_sha256": "288cd740d15a60d645acb78d1d65f6c2abea51ab70a0214351ad432ea086a144",
+  "trace": "evidence/goal53/runtime/v813-frontage-live-trace.json",
+  "trace_sha256": "ffd5cb16db2fddc5071f447e47e4f761b16ff438900eb04a9ddd93176bcf8981",
+  "completed_turnarounds": 2,
+  "task_reassignments": 1,
+  "collisions": 0,
+  "unresolved_requests": 0,
+  "manual_ui": "Unverified. Windows firewall prompt observed on an earlier Shipping build. No permissions granted or security settings changed.",
+  "spend_usd": 0
+}

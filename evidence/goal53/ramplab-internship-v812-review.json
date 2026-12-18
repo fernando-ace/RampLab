@@ -1,0 +1,19 @@
+{
+  "status": "review draft; visual gate remains open",
+  "video": "evidence/goal53/ramplab-internship-v812-review.mp4",
+  "sha256": "3eede9766f11ac9a42ff459c14953c8535d3070ddb5af53aa97b6c211094b47e",
+  "contact_sheet": "evidence/goal53/v812-review-contact.jpg",
+  "contact_sha256": "713c5f084e1881245a48c79a9f9b3b51f28708bf881d364eb8058157a3c1c18a",
+  "decoded_frames": 1802,
+  "fps": 24,
+  "duration_seconds": 75.08,
+  "resolution": "1920x1200",
+  "audio": "locally synthesized stereo AAC",
+  "audio_levels_db": {
+    "mean_volume": -23.6,
+    "max_volume": -9.3
+  },
+  "sources": "evidence/goal53/runtime/v812-frontage-film-sources.json",
+  "notes": "Actual v807 Shipping footage from separate runs of the same five-aircraft fixture. The event inset is a timestamped simulator recap. Reviewed frames show improved frontage and equipment detail; wide apron remains sparse and some service shots repeat. Subjective audio review remains open.",
+  "spend_usd": 0
+}
