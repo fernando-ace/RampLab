@@ -12,6 +12,7 @@
 #include "ProceduralMeshComponent.h"
 #include "RampLabA320Glazing.h"
 #include "RampLabA320Waterline.h"
+#include "RampLabA320Cockpit.h"
 #include "Components/InputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -43,6 +44,45 @@
 #include <cmath>
 
 namespace {
+
+// The cockpit overlay follows the attributed airframe triangles and moves
+// with the visual actor. It has no collision or simulator authority.
+void AddA320CockpitGlazing(AStaticMeshActor* Aircraft, UMaterialInterface* Frame,
+    UMaterialInterface* Glass)
+{
+    if (!Aircraft || !Frame || !Glass) return;
+    auto* Glazing = NewObject<UProceduralMeshComponent>(Aircraft, TEXT("A320CockpitGlazing"));
+    Glazing->SetupAttachment(Aircraft->GetRootComponent());
+    Glazing->SetMobility(EComponentMobility::Movable);
+    Glazing->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Glazing->SetCastShadow(false);
+    const auto AddSection = [Glazing](int32 Section, const auto& Source, UMaterialInterface* Material)
+    {
+        TArray<FVector> Vertices, Normals;
+        TArray<FVector2D> UVs;
+        TArray<int32> Triangles;
+        for (const auto& Triangle : Source)
+        {
+            const int32 First = Vertices.Num();
+            for (const auto& Vertex : Triangle.Vertices)
+            {
+                Vertices.Emplace(Vertex.Position[0], Vertex.Position[1], Vertex.Position[2]);
+                Normals.Emplace(Vertex.Normal[0], Vertex.Normal[1], Vertex.Normal[2]);
+                UVs.Add(FVector2D::ZeroVector);
+            }
+            int32 B = First + 1, C = First + 2;
+            if (FVector::DotProduct(FVector::CrossProduct(Vertices[B]-Vertices[First],
+                Vertices[C]-Vertices[First]), Normals[First]) > 0.0) Swap(B, C);
+            Triangles.Append({First, B, C});
+        }
+        Glazing->CreateMeshSection(Section, Vertices, Triangles, Normals, UVs, {}, {}, false);
+        Glazing->SetMaterial(Section, Material);
+    };
+    AddSection(0, RampLabA320CockpitFrame, Frame);
+    AddSection(1, RampLabA320CockpitGlass, Glass);
+    Aircraft->AddInstanceComponent(Glazing);
+    Glazing->RegisterComponent();
+}
 
 // The pearl livery's painted waterline follows the original UV surface.
 // Its geometry is presentation-only and moves with the aircraft actor.
@@ -401,6 +441,7 @@ void ARampLabWorldActor::BeginPlay()
     AircraftEngineMaterial = CreateMaterial(FLinearColor(0.20f, 0.24f, 0.27f));
     AircraftGearMaterial = CreateMaterial(FLinearColor(0.022f, 0.025f, 0.026f));
     AircraftGlassMaterial = CreateMaterial(FLinearColor(0.018f, 0.075f, 0.105f));
+    AircraftCockpitFrameMaterial = CreateMaterial(FLinearColor(0.018f, 0.025f, 0.029f));
     AircraftAccentMaterial = CreateMaterial(FLinearColor(0.035f, 0.22f, 0.34f));
     AircraftAccentVariants = {
         AircraftAccentMaterial,
@@ -1068,6 +1109,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
         if (bUseAmvlabVariant)
         {
             AddA320CabinGlazing(Actor, AircraftAccentMaterial, AircraftGlassMaterial);
+            AddA320CockpitGlazing(Actor, AircraftCockpitFrameMaterial, AircraftGlassMaterial);
             if (LiveryVariant == 0U && AircraftLiveryPearlMaterial != nullptr)
                 AddA320Waterline(Actor, AircraftGlassMaterial, AircraftAccentMaterial);
         }
