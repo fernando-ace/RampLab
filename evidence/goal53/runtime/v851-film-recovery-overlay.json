@@ -1,0 +1,20 @@
+{
+  "status": "review draft",
+  "source": "artifacts/goal53-film-v851/scored-yard.mp4",
+  "source_sha256": "7934173996d8a5eff2758119f8f2bb840906518384230916d2808b044fe8603f",
+  "events": "evidence/goal53/runtime/v774-cinematic-events.jsonl",
+  "events_sha256": "f3fdb8739e35af0f2762eca0b8ba2120115da2c45d106d644256203b368e5bc8",
+  "output": "artifacts/goal53-film-v851/review-yard.mp4",
+  "output_sha256": "ceeb4f51507d12d3d59ced86f8162a49703d4115f26246e869799906c9c3ad92",
+  "event_sequences": [
+    118,
+    120,
+    153
+  ],
+  "overlay_seconds": [
+    23,
+    35
+  ],
+  "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+  "spend_usd": 0
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v851-shipping-review-contact.jpg"
+  ],
+  "findings": [
+    "Regional concourse frontage and two static stored airframes add context in the packaged view.",
+    "The broad apron remains sparsely occupied and ground detail repeats.",
+    "Aircraft and GSE are still simplified at close range. Three portfolio-quality views remain unproven."
+  ],
+  "gate": "Original criteria unchanged. Static airframes are collisionless scenery.",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

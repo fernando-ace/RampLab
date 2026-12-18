@@ -1,0 +1,10 @@
+{
+  "source_commit": "7a2c56df07755a40b06064949b7710c205da5d40",
+  "runtime": "Win64 Shipping",
+  "method": "copied game binary and NTFS hard links to immutable cooked content",
+  "base_cook": "v850d staged package; see v850-build-provenance.json",
+  "binary_sha256": "f1278180537a4543035cb8e40e02b11501ff306fa8d8cb4c872db0c3e59b8baa",
+  "base_binary_sha256": "d3ded3967f3b590633a0244396bd65e2c47b214633ab1cc02ecd392cc36eaa9e",
+  "warning": "Code-only overlay on immutable cooked content",
+  "spend_usd": 0
+}

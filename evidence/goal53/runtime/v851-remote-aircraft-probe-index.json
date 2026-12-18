@@ -1,0 +1,95 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "7a2c56df07755a40b06064949b7710c205da5d40",
+  "executable_sha256": "f1278180537a4543035cb8e40e02b11501ff306fa8d8cb4c872db0c3e59b8baa",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 94,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v851-remote-aircraft-probe-airport-overview.png",
+      "image_sha256": "8e40ec5212c74c5bc5b35b70c46f987dffedc75195ba17973f750f2be66df3bd",
+      "receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-airport-overview.tsv",
+      "receipt_sha256": "744e992c050f7b422056d8b994afd7fc72702cc76c8f22d2d3c155be98f2fbd1",
+      "capture_receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "c174d65f7358298e99d3905b1e1bead77e972c80fa0f10b6954ef4fdeb09df41",
+      "samples": [
+        {
+          "wall_seconds": 5.007,
+          "fps": 66.309,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.291306,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 85,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v851-remote-aircraft-probe-apron-operation.png",
+      "image_sha256": "f5755aef854c431f85f0c83fe266f0b0259e5d318d0b0770a63208f60d2ec2e7",
+      "receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-apron-operation.tsv",
+      "receipt_sha256": "137757f961d8d9637189ea0e4d20a41bbced72536215db9c0f6982bec6239b24",
+      "capture_receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "b6528a6b9e7d9a656e58176d7ffec7b266149ee2c8073f99a3b891e935d5a339",
+      "samples": [
+        {
+          "wall_seconds": 5.006,
+          "fps": 78.299,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.168368,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v851-remote-aircraft-probe-cinematic-hero.png",
+      "image_sha256": "97959c9df87ebf08c8abf0bfc7fc677cd52194089a8102dd85fd4b4d56034ebb",
+      "receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-cinematic-hero.tsv",
+      "receipt_sha256": "1b607e18d7349bde6d0c990175b1c75a5b5d35d2fea563baecb2f7acb530b2b6",
+      "capture_receipt": "evidence\\goal53\\runtime\\v851-remote-aircraft-probe-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "531ac4d2999adcaf2cbec4a88bb396ab01217a06ac7101254c28d105d7dbc3af",
+      "samples": [
+        {
+          "wall_seconds": 5.002,
+          "fps": 68.379,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.154077,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}
