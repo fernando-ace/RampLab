@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "binary_sha256": "e37e222c7848bd80f7e31add363c66fd1a8d3fbac75c0ab905b5e68518fdda23",
+  "screenshot": "after/v841-daylight-fbo-overview.png",
+  "screenshot_sha256": "b5f8d15fc63547ba77513f7834be3d2f81f49d4643e3565348c6dd239b5ce633",
+  "scenario": "internship_live_demo",
+  "camera": "Airport Overview, fixed, daylight, 1x",
+  "change": "Middle visual-only lounge uses the existing original regional FBO mesh and omits the passenger bridge.",
+  "observation": "The middle building has a distinct low roofline. Two passenger lounges retain their bridges.",
+  "limitations": [
+    "The wide apron remains sparse and the visual gate fails.",
+    "This first-frame probe is not the fixed-view performance suite.",
+    "No operational geometry or simulator entities were added."
+  ]
+}
