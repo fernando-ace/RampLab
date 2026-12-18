@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "binary_sha256": "76b4b5645179c04be59c8e1db212a3944ff08debf978d207ab109e6005448a58",
+  "screenshot": "after/v840-live-cinematic-haze.png",
+  "screenshot_sha256": "71b4a2d4e944420e26a70dd2b527b442afb71012a970dee911046d6451a39a6e",
+  "baseline": "after/v839-live-hero-first-frame.png",
+  "scenario": "internship_live_demo",
+  "profile": "Cinematic only: fog density 0.004, start 300 m, maximum opacity 0.55",
+  "observation": "Distant trees and terrain recede more softly. Foreground aircraft remains legible.",
+  "limitations": [
+    "Far hillside retains a conspicuous horizontal tree line.",
+    "Wide airport realism and three portfolio views remain unproven.",
+    "No new fixed-view or warmed performance suite was run for this profile."
+  ],
+  "build": "Shipping code-only overlay on v807 cooked content. Source log text was corrected after the Shipping build."
+}
