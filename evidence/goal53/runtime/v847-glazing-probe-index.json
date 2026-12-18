@@ -1,0 +1,68 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "7053161d1b51d013caba6e8959783349aa29b9fa",
+  "executable_sha256": "904dfa66115c1e5dd8b8dce09b2021fefaedf45c00b5f65ca7b5d7f8a7a6b7de",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 90,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v847-glazing-probe-low-angle-aircraft.png",
+      "image_sha256": "8feb22d95176ba281773e91f067dfe70625e7b2004c5f3c6d69063ebcd3008ae",
+      "receipt": "evidence\\goal53\\runtime\\v847-glazing-probe-low-angle-aircraft.tsv",
+      "receipt_sha256": "a71f1169e4f1930f7687915f7cbc0bf2f338e4f3633427b1c73cd6f42128901e",
+      "capture_receipt": "evidence\\goal53\\runtime\\v847-glazing-probe-low-angle-aircraft.tsv.capture",
+      "capture_receipt_sha256": "762a853bdaa861297681d5d49a5a70d7161c4896d70fd4277f5e409daae2b502",
+      "samples": [
+        {
+          "wall_seconds": 5.002,
+          "fps": 46.579,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Ramp Level"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 79,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v847-glazing-probe-cinematic-hero.png",
+      "image_sha256": "b6e1b65ebeff997a181f0303f2ab8ec9e6b7f8db78eca44362bfd94ce9ed4537",
+      "receipt": "evidence\\goal53\\runtime\\v847-glazing-probe-cinematic-hero.tsv",
+      "receipt_sha256": "7e85d2200d699a7d8ddc8ad5ade9feb230501d7b78f8fd9ae27b344e76e9d56d",
+      "capture_receipt": "evidence\\goal53\\runtime\\v847-glazing-probe-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "86309ba33bfb3669ec1512773ea4305e8655c656da5570f3830b346e273a7581",
+      "samples": [
+        {
+          "wall_seconds": 5.008,
+          "fps": 60.901,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.168516,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}
