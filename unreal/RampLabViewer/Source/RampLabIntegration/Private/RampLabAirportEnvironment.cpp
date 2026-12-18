@@ -821,13 +821,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     // Retain the cooked, project-authored Fourier macro texture
                     // from the apron material. Replacing it with interpolated
                     // value noise reintroduces visible square cells at distance.
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.8f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 4.5f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO source=cooked_material tile_m=2048 amplitude=0.8 runtime_override=false"));
+                        TEXT("GOAL53_APRON_MACRO source=cooked_material tile_m=1024 amplitude=4.5 runtime_override=false"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
@@ -1140,7 +1140,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                     break;
                                 }
                             }
-                            if (RepairRandom.FRand() > (bNearStand ? 0.08f : 0.012f)) return;
+                            if (RepairRandom.FRand() > (bNearStand ? 0.28f : 0.08f)) return;
                             FRepairBatch& Batch = Repairs[RepairRandom.RandRange(0, 2)];
                             const double Inset = 0.12;
                             const double RepairZ = OperationalLayerOffsetCm + 8.45;
@@ -1188,9 +1188,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         // the large apron slab. These surfaces are visual only
                         // and stay inside the existing construction joints.
                         const FLinearColor RepairColors[] = {
-                            FLinearColor(0.215f, 0.225f, 0.235f),
-                            FLinearColor(0.225f, 0.235f, 0.245f),
-                            FLinearColor(0.219f, 0.229f, 0.239f)};
+                            FLinearColor(0.195f, 0.205f, 0.215f),
+                            FLinearColor(0.240f, 0.250f, 0.260f),
+                            FLinearColor(0.211f, 0.220f, 0.229f)};
                         int32 RepairCount = 0;
                         for (int32 Index = 0; Index < UE_ARRAY_COUNT(Repairs); ++Index) {
                             FRepairBatch& Batch = Repairs[Index];
@@ -1198,11 +1198,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             auto* RepairMaterial = CreatePavementMaterial(ConcreteTexture,
                                 FLinearColor(0.62f, 0.63f, 0.64f), RepairColors[Index], 0.94f, 0.84f);
                             if (RepairMaterial == nullptr) continue;
-                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 204800.0f);
+                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
                             RepairMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
                             RepairMaterial->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                             RepairMaterial->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.8f);
+                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 4.5f);
                             auto* Surface = NewObject<UProceduralMeshComponent>(this,
                                 *FString::Printf(TEXT("DemoApronReplacementPours_%d"), Index));
                             Surface->SetupAttachment(SceneRoot);
