@@ -1,0 +1,17 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "2c5dd59960771b8ddf5ffbea5851acf5e7a5b47543203b174b1a14640872c0f3",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "playback_speed": 36,
+  "windowed": true,
+  "first_frame": "evidence/goal53/after/v792-court-live-first-frame.png",
+  "first_frame_sha256": "99701c581a3d419898be6f4fd2ed8a11ea993aae436642e256e7c557fbd3277a",
+  "trace": "evidence/goal53/runtime/v792-court-shipping-live-trace.json",
+  "trace_sha256": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+  "completed_turnarounds": 2,
+  "task_reassignments": 1,
+  "collisions": 0,
+  "unresolved_requests": 0,
+  "manual_ui": "Unverified",
+  "spend_usd": 0
+}

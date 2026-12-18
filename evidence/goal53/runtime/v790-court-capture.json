@@ -1,0 +1,30 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-court-camera-shipping-v787/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "2c5dd59960771b8ddf5ffbea5851acf5e7a5b47543203b174b1a14640872c0f3",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "camera": "Equipment Court",
+  "baggage_detail_camera": false,
+  "cinematic_light": true,
+  "playback_speed": 5.0,
+  "target_fps": 30,
+  "simulation_start_second": 0,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 300,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 10.245199,
+    "observed_capture_fps": 29.282007,
+    "runtime_tick_fps": 100.963658
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/goal53-court-v790-staging.mp4",
+  "video_sha256": "79f059d70e0a105fc215a832b1b2c4aacb53862bab0d97f6096953649d102334",
+  "spend_usd": 0
+}

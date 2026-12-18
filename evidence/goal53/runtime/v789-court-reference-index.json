@@ -1,0 +1,480 @@
+{
+  "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+  "working_tree_build": true,
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario_override": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "audio_disabled_for_capture": true,
+  "package": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer.exe",
+  "package_payload": [
+    {
+      "path": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer/Binaries/Win64/RampLabViewer.exe",
+      "bytes": 366768640,
+      "sha256": "59452F921D426F831ADEC56A126A426804648663B6DDFCF6CBE6D1691449CAE3"
+    },
+    {
+      "path": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.pak",
+      "bytes": 10708104,
+      "sha256": "E906E5CA8C64D03C1952DE1C4B7C2D8E79F756078CE2D69C6469B0109CDE0AEB"
+    },
+    {
+      "path": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.ucas",
+      "bytes": 280864016,
+      "sha256": "5CCB6668698632D1A4A9931A84B6B0424C0CAC9091141E5BCD02EEBF430ABFBB"
+    },
+    {
+      "path": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer/Content/Paks/RampLabViewer-Windows.utoc",
+      "bytes": 252744,
+      "sha256": "152A0B732E530724A71F64CAD36E0F919D927F06D1B35BCB0DD8329A84E5E805"
+    }
+  ],
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "build_log": {
+    "path": "evidence/goal53/runtime/v786-court-camera-development-build.log",
+    "sha256": "88A057CA689972F03F5E051C35DF2ECD82AEB16AD06A89B8B7AA07FB737247D7"
+  },
+  "summary": {
+    "required_reference_views": 12,
+    "captured_reference_views": 12,
+    "all_reference_views_1920x1200": true,
+    "all_reference_views_have_simulation_state": true,
+    "reference_fps_min": 58.6,
+    "reference_fps_max": 80.9,
+    "reference_fps_gate_passed": true,
+    "warmed_overview_fps_samples": [
+      62.5,
+      64.3,
+      64.7,
+      64.8
+    ],
+    "warmed_overview_fps_gate_passed": true,
+    "all_sampled_frames_over_500ms_zero": true,
+    "visual_gate_review_required": true,
+    "kauo_status": "DATA_BLOCKED",
+    "zero_spend": true
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-airport-overview.png",
+      "image_sha256": "4E0F03D353F0AC477842819F320A441624BAAB3C3E958CAD8CB3A21097CFCFAA",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-airport-overview.log",
+      "runtime_log_sha256": "CC2D18886B7D6C2DD574753452A7E85C1777083C7B822DE35BC7316CB40D1622",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        62.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-apron-operation.png",
+      "image_sha256": "27112D920C9A15D14DBFC9E0773CDBBC7762DE8F5377CD246096A34957EB77EC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-apron-operation.log",
+      "runtime_log_sha256": "CAAD83C26B598737E6178D9ADC4B7C2198269DEB9B945D3CDF9F9BF03D8998E3",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.4
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-active-aircraft-service.png",
+      "image_sha256": "80E60932BA9472D847E4F15B4495DFAEFC4175E8FE57B1CE0F9AAEE0436A3657",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-active-aircraft-service.log",
+      "runtime_log_sha256": "5EC5C816275477C69D74D1C990811E311AECB503C1EA3502B406ABBB72CD1FD0",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.8,
+        76.4,
+        77.3,
+        76.8,
+        76.8,
+        77.0,
+        77.2,
+        77.3,
+        77.0,
+        77.0,
+        77.1,
+        77.1,
+        76.9,
+        76.6,
+        76.4,
+        76.3,
+        76.5,
+        76.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "taxi-operation",
+      "camera": "Follow Aircraft",
+      "mode": "presentation",
+      "playback_speed": 20.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-taxi-operation.png",
+      "image_sha256": "DA1AF8F08E188753F4263B041776E4524D584B9FCB3D4D751E174EFCA262D6FF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-taxi-operation.log",
+      "runtime_log_sha256": "F2DEAD031596203DC4FEA7CE6948586931B65BD541A9C6ED59AA70B78A7EB3F5",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        78.8,
+        80.9,
+        79.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "runway-environment",
+      "camera": "Runway",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-runway-environment.png",
+      "image_sha256": "F760B2DBE873D05D25E4ADF4C12316887946E2C2D1DF78BD24601B3180711388",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-runway-environment.log",
+      "runtime_log_sha256": "9F38D59B8CCFC35011B90C39C123D0899FF2543C716C4954B6C5760C351B35B5",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.6,
+        69.7
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-low-angle-aircraft.png",
+      "image_sha256": "26E4FDEC94B6600FCBFB7F44321E29415718D888749657241D7533F82807ED40",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-low-angle-aircraft.log",
+      "runtime_log_sha256": "3A339BDC5402E4C00629B8D0D7BC953044C84CB245FA4A66997731E8B767DD6E",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.3
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-focused",
+      "camera": "Equipment Yard",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-gse-focused.png",
+      "image_sha256": "3167655F283DA6BA81AC565E03C6FE11BD62F00D4A2A75449FAE34F998585BF1",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-gse-focused.log",
+      "runtime_log_sha256": "A07BFA641DCD1F70C68BA91670CF173996F6F77532122526F040C7763B3E4365",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        71.7
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-active",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-gse-fuel-truck-active.png",
+      "image_sha256": "484E644DA133AEBD0A03BA9CF21156251D3D1596B14FA9ECA0E8D2DE8C8104DC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-gse-fuel-truck-active.log",
+      "runtime_log_sha256": "2A1943C5A0E03340A91E24D2E7564370C5B6DEB4D34B9A2D1859BCAABA351EF1",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        74.5,
+        76.6,
+        77.3,
+        76.6,
+        76.9,
+        77.1,
+        77.0,
+        77.1,
+        77.0,
+        77.0,
+        77.1,
+        77.1,
+        76.8,
+        76.7,
+        76.6,
+        76.3
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": 1,
+      "camera_follow_vehicle_distance_cm": 9500.0,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-gse-fuel-truck-follow-side.png",
+      "image_sha256": "82993EB910392E6C001C28D1B1C742612E1B28FE261B8C3913DB8F84D0FC4A44",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-gse-fuel-truck-follow-side.log",
+      "runtime_log_sha256": "1C2013A11FDFB8D449C6B5330592D37390405C64E035AEFD9A5B51B9CE69EDCA",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        74.7,
+        77.0,
+        77.4,
+        77.1,
+        76.9,
+        76.7,
+        76.8,
+        76.8,
+        76.5,
+        76.6,
+        76.8,
+        76.8,
+        76.5,
+        76.4,
+        76.4,
+        76.0
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-cinematic-hero.png",
+      "image_sha256": "70A967E8DD200F54DC1BE0FED646E863FB431B46B3E2F47106671C5E060F9688",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-cinematic-hero.log",
+      "runtime_log_sha256": "DECABCB0FD5AC0C7311DB80CB8A08A4A458265A0DE071E487AB9C0B791068495",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "debug-mode-proof",
+      "camera": "Cinematic",
+      "mode": "debug",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-debug-mode-proof.png",
+      "image_sha256": "A731F505DD9EEF1AEC37B269C0C0A9C547A8B579FC770A87F058FF22CA1F3EDC",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-debug-mode-proof.log",
+      "runtime_log_sha256": "2867D38D0FBCE0D9735963CCE97C5C824389B4CCBA97A3937624B9AF1B6CBB95",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        58.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "presentation-mode-proof",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+      "image": "evidence/goal53/after/v789-court-reference-presentation-mode-proof.png",
+      "image_sha256": "3BEAD84AF32BF6627F8955DD4CE381801E77C35E139428F65C443AA0DA2C74C8",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v789-court-reference-presentation-mode-proof.log",
+      "runtime_log_sha256": "912FA0DD0E168BC84E3AE185118708CA6FE81E3732D4015F3F408718E5CE1760",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.2
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "warmed_overview": {
+    "id": "warmed30-airport-overview",
+    "camera": "Airport Overview",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "dc8ef40c9aa65816063be680d0657dcd70d2c728",
+    "image": "evidence/goal53/after/v789-court-reference-warmed30-airport-overview.png",
+    "image_sha256": "3B35F5B17EC43358A15F7297C61A2E8B40FC45F27727700677E383B0344C971B",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v789-court-reference-warmed30-airport-overview.log",
+    "runtime_log_sha256": "9A742ECFF6A22D6493BE09EAB2427723D1B67B1725B01EC5EC1E5FF31B96DAE6",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      62.5,
+      64.3,
+      64.7,
+      64.8
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

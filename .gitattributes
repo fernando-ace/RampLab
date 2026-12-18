@@ -265,3 +265,7 @@ evidence/goal53/runtime/v785-courts-index.json -text
 evidence/goal53/runtime/v786-court-camera-*-build.log -text
 evidence/goal53/runtime/v788-equipment-court-*.log -text
 evidence/goal53/runtime/v788-equipment-court-index.json -text
+
+evidence/goal53/runtime/v789-court-reference-*.log -text
+evidence/goal53/runtime/v789-court-reference-index.json -text
+evidence/goal53/runtime/v792-court-*.json -text
