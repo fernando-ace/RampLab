@@ -133,6 +133,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cinematic-workload', action='store_true', help='Use the five-aircraft showcase caption')
     parser.add_argument('--service-motion-captions', action='store_true', help='Align captions with the normal-speed service edit')
+    parser.add_argument('--presentation-titles', action='store_true', help='Use larger titles and explanatory captions for the v589 presentation edit')
     parser.add_argument('--baggage-side-edit', action='store_true', help='Favor the close side view during recovery')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -155,6 +156,8 @@ def main():
     parser.add_argument('--late-service-input', type=Path, help='Optional packaged late service shot')
     parser.add_argument('--late-hero-input', type=Path, help='Optional packaged late hero shot')
     args = parser.parse_args()
+    if args.presentation_titles and not (args.timeline == 'v589' and args.service_motion_captions):
+        parser.error('--presentation-titles requires v589 and --service-motion-captions')
     if args.service_detail_start < 0 or args.context_start < 0:
         parser.error('Shot start times must be nonnegative')
     chapters = {'current': CHAPTERS, 'v247': LEGACY_CHAPTERS, 'v263': PEARL_CHAPTERS,
@@ -326,12 +329,24 @@ def main():
             f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  DETERMINISTIC AIRSIDE SIMULATION':"
             'x=62:y=48:fontsize=17:fontcolor=0xeab34d',
         ]
+        if args.presentation_titles:
+            overlay = [
+                'drawbox=x=40:y=38:w=1100:h=148:color=0x111d27@0.90:t=fill',
+                'drawbox=x=40:y=38:w=5:h=148:color=0xeab34d:t=fill',
+                f"drawtext=fontfile='{font_arg}':text='RAMPLAB  /  DETERMINISTIC AIRSIDE SIMULATION':"
+                'x=64:y=48:fontsize=21:fontcolor=0xeab34d',
+            ]
+            for (start, end, _), note in zip(chapters, notes, strict=True):
+                overlay.append(f"drawtext=fontfile='{font_arg}':text='{note}':x=64:y=132:"
+                               f"fontsize=23:fontcolor=0xd2dce2:enable='gte(t,{start})*lt(t,{end})'")
     for start, end, title in chapters:
         position = 'x=62:y=h-95:fontsize=25' if args.timeline in ('v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570', 'v581', 'v585', 'v589') else 'x=64:y=82:fontsize=30'
         if args.timeline in ('v462', 'v570', 'v581', 'v585', 'v589'):
             position = 'x=62:y=h-116:fontsize=27'
         if args.timeline in ('v581', 'v585', 'v589'):
             position = 'x=62:y=74:fontsize=27'
+        if args.presentation_titles:
+            position = 'x=64:y=78:fontsize=37'
         overlay.append(f"drawtext=fontfile='{font_arg}':text='{title}':{position}:"
                        f"fontcolor=white:enable='gte(t,{start})*lt(t,{end})'")
     filters.append(f'{inputs}concat=n={len(shots)}:v=1:a=0[cut]')
