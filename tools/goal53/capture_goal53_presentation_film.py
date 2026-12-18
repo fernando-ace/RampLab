@@ -13,7 +13,7 @@ RECORDER = ROOT / "tools/goal53/stream_goal53_packaged_viewport.py"
 # Camera and start times follow the verified five-aircraft event fixture.
 SHOTS = (
     ("establishing", "CEO Establishing", 0, 8, False),
-    ("equipment", "Equipment Court", 0, 8, False),
+    ("equipment", "Equipment Yard", 0, 8, False),
     ("taxi", "Demo Taxi Follow", 510, 12, False),
     ("context", "Follow Vehicle", 1450, 12, False),
     ("stand", "Demo Stand Follow", 1400, 8, False),

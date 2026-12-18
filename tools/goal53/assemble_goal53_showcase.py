@@ -141,6 +141,7 @@ def main():
     parser.add_argument('--taxi-input', type=Path)
     parser.add_argument('--baggage-detail-input', type=Path)
     parser.add_argument('--equipment-input', type=Path)
+    parser.add_argument('--static-yard-caption', action='store_true', help='Label the equipment insert as static staging')
     parser.add_argument('--hero-input', type=Path)
     parser.add_argument('--live-baggage-input', type=Path)
     parser.add_argument('--establishing-input', type=Path)
@@ -166,6 +167,9 @@ def main():
             '09  Aircraft | simulator surface state' if start == 51 else
             '10  Taxi-out | simulator route' if start == 57 else title)
             for start, end, title in chapters)
+    if args.static_yard_caption:
+        chapters = tuple((start, end, 'Equipment yard | static staging' if start == 4 else title)
+                         for start, end, title in chapters)
     cuts = PEARL_CUTS if args.timeline == 'v263' else CUTS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():
