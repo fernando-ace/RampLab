@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "source_commit": "07d6827d13457b3ee3c886b2f19021189be5a41c",
+  "runtime": "Packaged Win64 Shipping",
+  "review": "evidence/goal53/v890-shipping-review-contact.jpg",
+  "findings": [
+    "The covered baggage court is separated from the civic terminal and has its own service-side access.",
+    "The equipment court and active service view are readable at closer distances.",
+    "Wide views still show extensive uniform apron and sparse context. Aircraft and building surfaces remain simplified.",
+    "Three portfolio-quality views and final presenter sign-off remain unproven."
+  ],
+  "spend_usd": 0
+}

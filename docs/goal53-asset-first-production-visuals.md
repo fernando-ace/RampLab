@@ -5613,3 +5613,22 @@ the service road. The [packaged overview](../evidence/goal53/after/v889-court-ai
 and [service view](../evidence/goal53/after/v889-court-active-aircraft-service-active-aircraft-service.png)
 show the revised synthetic layout. The Shipping build and both spot samples
 passed. The broad apron remains sparse and the original visual gate remains open.
+
+## Current packaged acceptance review — v890–v891
+
+The [Shipping reference suite](../evidence/goal53/runtime/v890-shipping-reference-index.json)
+binds the captures to source `07d6827d` and the executable hash recorded in its index.
+The 12 fixed views measured 65.426–90.809 FPS and warmed Overview measured
+68.879–70.508 FPS, with zero sampled frames above 500 ms. All image and receipt
+hashes were verified. The [live replay](../evidence/goal53/runtime/v891-live-presenter-trace.json)
+completed two turnarounds with one reassignment, zero collisions and zero unresolved
+requests. The [opening frame](../evidence/goal53/after/v891-live-first-frame.png)
+was produced by the windowed launcher.
+
+The [contact sheet](../evidence/goal53/v890-shipping-review-contact.jpg) was inspected.
+The [visual assessment](../evidence/goal53/runtime/v890-visual-assessment.json)
+remains FAIL. Separating the baggage court resolves its overlap with the civic
+terminal. Broad uniform apron, sparse wide views and simplified aircraft and
+building surfaces remain visible. Three portfolio-quality views and final
+presenter sign-off remain unproven. The v882 film remains an earlier packaged
+review draft. KAUO stays `DATA_BLOCKED` and Goal 53 remains incomplete.
