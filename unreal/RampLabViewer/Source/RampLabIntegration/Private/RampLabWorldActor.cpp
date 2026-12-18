@@ -332,8 +332,8 @@ void ARampLabWorldActor::BeginPlay()
     const bool bCinematicShowcase = bDemoAirport && Subsystem != nullptr
         && Subsystem->GetScenarioName().Equals(TEXT("internship_cinematic_showcase"), ESearchCase::IgnoreCase);
     const FString InitialCameraPreset = bHasRequestedCameraPreset
-        ? RequestedCameraPreset : ((bInternshipShowcase || bInternshipLiveDemo || bCinematicShowcase)
-            ? TEXT("CEO Establishing") : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview")));
+        ? RequestedCameraPreset : (bInternshipLiveDemo ? TEXT("CEO Hero") : ((bInternshipShowcase || bCinematicShowcase)
+            ? TEXT("CEO Establishing") : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview"))));
     if (bHasRequestedCameraPreset && Subsystem != nullptr)
         Subsystem->SetCameraPreset(InitialCameraPreset);
     ApplyCameraPreset(InitialCameraPreset);
@@ -473,7 +473,9 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             // already over. Camera selection only; simulation state owns all
             // operations and transforms.
             if (Time < 40 && !bBaggageWorkAssigned && !bTaxiChapterActive) {
-                DesiredStage = 0; DesiredPreset = TEXT("CEO Establishing");
+                // Open on a live aircraft and its service context. The wide
+                // establishing view points landside at this scenario's start.
+                DesiredStage = 0; DesiredPreset = TEXT("CEO Hero");
             }
             else if (Time >= 850) { DesiredStage = 4; DesiredPreset = TEXT("CEO Hero"); }
             else if (Time >= 650) { DesiredStage = 3; DesiredPreset = TEXT("Demo Taxi Follow"); }

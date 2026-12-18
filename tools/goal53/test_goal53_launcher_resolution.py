@@ -29,6 +29,8 @@ class LauncherResolutionTest(unittest.TestCase):
             self.assertNotEqual(resolve().returncode, 0)
             paths = []
             for name in ("goal53-frontage-shipping-v807", "goal53-presenter-shipping-local",
+                         "goal53-scroll-shipping-v838",
+                         "goal53-hero-shipping-v839",
                          "goal53-live-demo-package"):
                 path = root / "artifacts" / name / "Windows/RampLabViewer.exe"
                 path.parent.mkdir(parents=True)
