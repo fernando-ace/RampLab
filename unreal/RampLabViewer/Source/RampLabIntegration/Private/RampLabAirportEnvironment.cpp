@@ -2943,10 +2943,19 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungePad_%d"), Bay), Pad, Apron, 8.0);
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungeAccess_%d"), Bay),
                             Access, ServiceRoadSurface, 8.0);
-                        const double WidthScale[] = {0.36, 0.42, 0.38};
-                        AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
-                            TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
-                            FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                        // The middle building is a regional FBO with a ground
+                        // boarding entrance. Its distinct silhouette breaks up
+                        // the repeated passenger-concourse frontage.
+                        if (Bay == 1 && OriginalFboTerminalMesh != nullptr) {
+                            const double FboGround = -OriginalFboTerminalMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(TEXT("DemoVisualOnlyRegionalFbo"), OriginalFboTerminalMesh,
+                                ToLocal({X, LoungeY[Bay]}, FboGround + 8.0), FVector(0.90));
+                        } else {
+                            const double WidthScale[] = {0.36, 0.42, 0.38};
+                            AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
+                                TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
+                                FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                        }
                     }
                     // Parked passenger bridges give the synthetic frontage a recognizable
                     // airside elevation. They occupy the unused lounge pads only and
@@ -2974,6 +2983,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         (bWheel ? BridgeWheels : BridgeCylinders)->AddInstance(FTransform(Rotation, Position, Scale));
                     };
                     for (int32 Bay = 0; Bay < 3; ++Bay) {
+                        if (Bay == 1 && OriginalFboTerminalMesh != nullptr) continue;
                         const double X = -100.0 + Bay * 200.0 + 18.0;
                         const double Y = LoungeY[Bay] - 10.0;
                         const double DX = 6.0 + Bay, DY = -17.0;
