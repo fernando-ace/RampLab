@@ -2350,39 +2350,29 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                     }
                 }
                 if (AppliedCameraPreset == TEXT("CEO Hero")) {
-                    // Select a three-quarter view with the nearest passenger
-                    // frontage behind the aircraft. This is presentation-only.
+                    // Keep the showcase on a front three-quarter view. The fixed
+                    // acceptance cameras retain their authored compositions.
                     const airside::Vec2 Ahead{
                         Position.x_m + std::cos(Aircraft->surface_heading_rad),
                         Position.y_m + std::sin(Aircraft->surface_heading_rad)};
                     const FVector Forward = (ToWorld(Ahead) - ToWorld(Position)).GetSafeNormal2D();
                     const FVector Right(-Forward.Y, Forward.X, 0.0f);
-                    // These are the visual-only lounge centers in the Demo
-                    // Airport environment. They never affect aircraft state.
-                    const airside::Vec2 Lounges[] = {{-100.0, 378.0}, {100.0, 374.0}, {300.0, 380.0}};
-                    FVector Context = FVector::ZeroVector;
-                    double NearestSquared = TNumericLimits<double>::Max();
-                    for (const auto& Lounge : Lounges) {
-                        const FVector Offset = ToWorld(Lounge) - TargetFocus;
-                        const double DistanceSquared = Offset.SizeSquared2D();
-                        if (DistanceSquared < NearestSquared) {
-                            NearestSquared = DistanceSquared;
-                            Context = Offset.GetSafeNormal2D();
+                    const FVector LookDirection = FRotator(0.0f, CameraYaw, 0.0f).Vector();
+                    float Side = FVector::DotProduct(-LookDirection, Right) >= 0.0f ? 1.0f : -1.0f;
+                    if (Snapshot->airport_design.has_value()) {
+                        const auto Terminal = std::ranges::find_if(Snapshot->airport_design->support_areas,
+                            [](const auto& Area) { return Area.kind == "terminal_apron" && !Area.footprint.empty(); });
+                        if (Terminal != Snapshot->airport_design->support_areas.end()) {
+                            double X = 0.0, Y = 0.0;
+                            for (const auto& Point : Terminal->footprint) { X += Point.x_m; Y += Point.y_m; }
+                            const double Count = static_cast<double>(Terminal->footprint.size());
+                            const FVector Context = (ToWorld({X / Count, Y / Count}) - TargetFocus).GetSafeNormal2D();
+                            const double ContextSide = FVector::DotProduct(Context, Right);
+                            if (FMath::Abs(ContextSide) > 0.25)
+                                Side = ContextSide > 0.0 ? -1.0f : 1.0f;
                         }
                     }
-                    const FVector CurrentView = -FRotator(0.0f, CameraYaw, 0.0f).Vector();
-                    FVector View = Forward;
-                    double BestScore = -TNumericLimits<double>::Max();
-                    for (const double Longitudinal : {-0.65, 0.65}) {
-                        for (const double Lateral : {-0.76, 0.76}) {
-                            const FVector Candidate = (Forward * Longitudinal + Right * Lateral).GetSafeNormal2D();
-                            const double Score = FVector::DotProduct(-Candidate, Context)
-                                + 0.20 * FVector::DotProduct(Candidate, Forward)
-                                + 0.18 * FVector::DotProduct(Candidate, CurrentView);
-                            if (Score > BestScore) { BestScore = Score; View = Candidate; }
-                        }
-                    }
-                    const FVector Look = -View;
+                    const FVector Look = -(Forward + Right * Side).GetSafeNormal2D();
                     const float DesiredYaw = FMath::RadiansToDegrees(FMath::Atan2(Look.Y, Look.X));
                     CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw, 40.0f * DeltaSeconds);
                     CameraPitch = FMath::FInterpTo(CameraPitch, -12.0f, DeltaSeconds, 3.0f);
