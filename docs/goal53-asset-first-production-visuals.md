@@ -70,14 +70,14 @@ cannot establish readiness. Preserve failed and historical evidence.
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [v880 Shipping review](../evidence/goal53/v880-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
+| Airport realism and three portfolio views | FAIL. The [v885 Shipping review](../evidence/goal53/v885-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
 | Taxi, baggage and turnarounds | PASS for recorded simulation and packaged event evidence. The [v770 Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) records five completions, one reassignment and zero collisions or unresolved requests. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded evidence. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) and [five-aircraft events](../evidence/goal53/runtime/v774-cinematic-events.jsonl) show the outage and backup reassignment. |
 | Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v882-narrated.mp4), [contact sheet](../evidence/goal53/v881-film-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v882-narrated.json) document packaged footage at normal simulation speed. Separate deterministic runs supply the shots. The opening uses the apron panorama and the service cut includes projected cabin glazing. The service-context cut shows the assigned baggage train alongside the aircraft and terminal. Repeated framing remains and narration follows the edited shots. Subjective listening quality is unverified. |
-| Live workflow | PARTIAL. The [v880 Shipping replay](../evidence/goal53/runtime/v880-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v880-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
+| Live workflow | PARTIAL. The [v886 Shipping replay](../evidence/goal53/runtime/v886-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v886-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v880 Shipping suite](../evidence/goal53/runtime/v880-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 66.669 to 91.266 FPS, warmed Overview from 69.448 to 71.248 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
-| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v880 CTest run](../evidence/goal53/runtime/v880-ctest.log) passed 233/233. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
+| Runtime performance | PASS on the test host. The [v885 Shipping suite](../evidence/goal53/runtime/v885-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 65.676 to 89.990 FPS, warmed Overview from 69.238 to 71.007 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
+| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v887 CTest run](../evidence/goal53/runtime/v887-ctest.log) passed 233/233. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
 
 The [v817 apron trial](../evidence/goal53/runtime/v817-pours-assessment.json) was rejected after packaged inspection showed conspicuous square patches. The source was restored to the v809 baseline. The trial passed builds and a four-view spot check only.
 
@@ -5580,3 +5580,27 @@ from the attributed airframe UVs. Other liveries remain unchanged. The
 and [hero probe](../evidence/goal53/runtime/v884-waterline-cinematic-hero-index.json)
 passed their sampled performance checks. The full fixed-view decision remains
 open pending the complete suite and visual review.
+
+## Current packaged review and decision — v885–v887
+
+The [full Shipping suite](../evidence/goal53/runtime/v885-shipping-reference-index.json)
+uses source commit `2869ec8b` and executable SHA-256
+`56f35c25416af463bdc2f9ce4690c5eb3a67bce1c5f1bb13f5d52f62dd200be3`.
+The twelve original fixed views measured 65.676–89.990 FPS and warmed Overview
+measured 69.238–71.007 FPS. The sampled frame count above 500 ms was zero.
+The [contact sheet](../evidence/goal53/v885-shipping-review-contact.jpg)
+was inspected at all fixed views. The [visual decision](../evidence/goal53/runtime/v887-visual-assessment.json)
+remains FAIL. The central pearl stripe and glazing are clearer, but the apron
+overview remains sparse and the equipment and buildings retain simplified
+surfaces. Three portfolio-worthy views remain unproven.
+
+The [v886 live trace](../evidence/goal53/runtime/v886-live-presenter-trace.json)
+and [first frame](../evidence/goal53/after/v886-live-first-frame.png)
+record a successful windowed launch and the complete short replay. The
+[v887 C++ regression](../evidence/goal53/runtime/v887-ctest.log) passed 233/233
+with the Release configuration. The first test invocation omitted the
+configuration and did not run the suite; the recorded Release run is the
+valid result. The [v882 film](../evidence/goal53/ramplab-internship-v882-narrated.mp4)
+uses the earlier packaged footage and shot-aligned narration. On-site
+presentation and subjective audio sign-off remain open. KAUO remains
+`DATA_BLOCKED`. Goal 53 is incomplete.

@@ -1,5 +1,18 @@
 # Goal 53 internship demonstration runbook
 
+## Latest packaged rehearsal
+
+The [v886 opening](../evidence/goal53/after/v886-live-first-frame.png) and
+[live trace](../evidence/goal53/runtime/v886-live-presenter-trace.json)
+show the windowed launcher starting successfully and completing two
+turnarounds with one reassignment, zero collisions and zero unresolved
+requests. The launcher selected the local v884 Shipping overlay. The
+[original fixed suite](../evidence/goal53/runtime/v885-shipping-reference-index.json)
+passed the performance gates. Interactive camera rehearsal and any host
+security prompts should be checked on the presentation machine. The visual
+acceptance gate remains open.
+
+
 ## Present the demo
 
 1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v882-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.

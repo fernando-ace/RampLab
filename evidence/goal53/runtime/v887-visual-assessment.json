@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "source_commit": "2869ec8b35fcbcc45d71647f1b6aed1f27961602",
+  "shipping_binary_sha256": "56f35c25416af463bdc2f9ce4690c5eb3a67bce1c5f1bb13f5d52f62dd200be3",
+  "review": "evidence/goal53/v885-shipping-review-contact.jpg",
+  "runtime_performance": "PASS",
+  "fixed_fps_range": [
+    65.676,
+    89.99
+  ],
+  "warmed_fps_range": [
+    69.238,
+    71.007
+  ],
+  "sampled_frames_over_500ms": 0,
+  "simulation_tests": "233/233 PASS",
+  "live_replay": "2 completed, 1 reassignment, 0 collisions, 0 unresolved",
+  "findings": [
+    "Central pearl waterline and projected glazing improve aircraft close-ups; source nose and tail texture still show pixelation.",
+    "The fixed overview remains sparse with a broad uniform apron and repeated terrain.",
+    "Ground equipment and terminal detail remain simplified at close range. Three portfolio-worthy views are unproven.",
+    "The shot-aligned film remains a review draft. Subjective audio and on-site presenter sign-off are unverified."
+  ],
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
