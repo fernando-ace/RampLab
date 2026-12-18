@@ -1,0 +1,39 @@
+{
+  "source": "Intermediate\\goal53-a320-dual-nose\\amvlab-a320-dual-nose.fbx",
+  "source_bytes": 2504444,
+  "source_sha256": "87a05f3b945e2016804e4560c41f1b7272d21bfeb5bb1d62d7890b3fef71e576",
+  "asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+  "mesh_bounds_cm": "<Struct 'Vector' (0x0000019E47315918) {x: 1773.935547, y: 1884.069458, z: 656.105463}>",
+  "lod_count": 3,
+  "lod_triangle_counts": [
+    28165,
+    11278,
+    4229
+  ],
+  "materials_preserved_by_index": [
+    {
+      "index": 0,
+      "slot": "01_-_Default",
+      "asset": "/Game/Goal53/Aircraft/M_AmvlabA320Livery.M_AmvlabA320Livery"
+    },
+    {
+      "index": 1,
+      "slot": "steel",
+      "asset": "/Game/Goal53/Aircraft/steel.steel"
+    },
+    {
+      "index": 2,
+      "slot": "alloy",
+      "asset": "/Game/Goal53/Aircraft/alloy.alloy"
+    },
+    {
+      "index": 3,
+      "slot": "dark",
+      "asset": "/Game/Goal53/Aircraft/dark.dark"
+    }
+  ],
+  "added_cc0_gear_bay_material": null,
+  "import_materials": false,
+  "import_textures": false,
+  "static_mesh": true
+}

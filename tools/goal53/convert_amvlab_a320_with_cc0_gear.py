@@ -240,6 +240,25 @@ for side in ('right','left'):
     extensions.append(make_cylinder_between(f'A320_MainGear_{side}_axle',
         Vector((attach_x-0.32,attach_y,axle_z)),
         Vector((attach_x+0.32,attach_y,axle_z)),0.105,20))
+# The donor nose wheel is a single tire. The A320 uses paired nose
+# wheels. Keep the donor's detailed tire and alloy surfaces on each side
+# of the centered strut and add a visual axle between them.
+nose_wheels=[obj for obj in gear if obj.name in ('gear-nose/alloy','gear-nose/dark')]
+if len(nose_wheels)!=2: raise RuntimeError('Expected one donor nose tire and alloy mesh')
+for obj in nose_wheels:
+    twin=obj.copy()
+    twin.data=obj.data.copy()
+    bpy.context.scene.collection.objects.link(twin)
+    twin.name=obj.name+'_right'
+    twin.matrix_world=Matrix.Translation(Vector((0.22,0,0)))@obj.matrix_world
+    obj.matrix_world=Matrix.Translation(Vector((-0.22,0,0)))@obj.matrix_world
+    gear.append(twin)
+extensions.append(make_cylinder_between(
+    'A320_NoseGear_paired_wheel_axle',
+    Vector((nose_axle.x-0.42,nose_axle.y,nose_axle.z)),
+    Vector((nose_axle.x+0.42,nose_axle.y,nose_axle.z)),0.075,20))
+if 2*0.22<=0.291: raise RuntimeError('Nose wheel assemblies overlap')
+
 nose_strut=next(obj for obj in gear if obj.name=='gear-nose/steel')
 nose_points=[nose_strut.matrix_world@vertex.co for vertex in nose_strut.data.vertices]
 nose_top=max(point.z for point in nose_points)
@@ -312,4 +331,4 @@ if not OUT.is_file() or OUT.stat().st_size==0: raise RuntimeError('FBX export fa
 bpy.context.view_layer.update()
 points=[mesh.matrix_world@Vector(c) for c in mesh.bound_box]
 dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
-print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase; omitted mismatched horizontal donor bay shells','replaced inboard donor main struts with axle-aligned telescoping oleo cylinders, collars, drag braces and torque links','added two authored real-time LOD meshes']}))
+print('GOAL53_AMV_A320_COMPOSITE_EXPORTED',json.dumps({'fbx':str(OUT),'bytes':OUT.stat().st_size,'mesh_objects_joined':len(gear)+len(extensions)+1,'materials':len(mesh.data.materials),'lods':lod_stats,'dimensions_blender_m':[round(v,4) for v in dims],'modifications':['removed stray 2m helper cube','rotated and grounded A320 static mesh','fitted CC0 landing gear to the published A320 7.590 m main track and 12.640 m wheelbase; omitted mismatched horizontal donor bay shells','replaced inboard donor main struts with axle-aligned telescoping oleo cylinders, collars, drag braces and torque links','paired donor nose tires and alloy hubs with a centered axle','added two authored real-time LOD meshes']}))

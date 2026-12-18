@@ -6,6 +6,7 @@ the broad public-asset importer, which also regenerates the user's livery files.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 from pathlib import Path
 
@@ -85,6 +86,7 @@ bounds = mesh.get_bounds()
 result = {
     "source": str(SOURCE),
     "source_bytes": SOURCE.stat().st_size,
+    "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
     "asset": ASSET_PATH,
     "mesh_bounds_cm": str(bounds.box_extent),
     "lod_count": mesh.get_num_lods(),
@@ -100,3 +102,10 @@ result = {
     "static_mesh": True,
 }
 unreal.log("GOAL53_AMV_A320_GEAR_SAFE_REIMPORT " + json.dumps(result))
+
+receipt = os.environ.get("GOAL53_A320_IMPORT_RECEIPT")
+if receipt:
+    receipt_path = Path(receipt).resolve()
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    result["source"] = str(SOURCE.relative_to(ROOT)) if SOURCE.is_relative_to(ROOT) else SOURCE.name
+    receipt_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
