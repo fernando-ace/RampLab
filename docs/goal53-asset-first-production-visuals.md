@@ -5567,3 +5567,16 @@ The [packaged haze trial](../evidence/goal53/runtime/v883-haze-assessment.json)
 softened the horizon but washed out the overview and distant buildings.
 The source change was reverted. The trial captures and patch are retained for
 review. The v880 lighting remains the accepted baseline.
+
+## Projected pearl-livery waterline v884
+
+The [service view](../evidence/goal53/after/v884-waterline-active-aircraft-service-active-aircraft-service.png)
+and [hero view](../evidence/goal53/after/v884-waterline-cinematic-hero-cinematic-hero.png)
+show the projected center-section paint on the pearl A320. The source atlas
+still supplies the nose and tail transitions, which retain visible pixelation.
+The overlay is collisionless, attached to the visual aircraft, and generated
+from the attributed airframe UVs. Other liveries remain unchanged. The
+[service probe](../evidence/goal53/runtime/v884-waterline-active-aircraft-service-index.json)
+and [hero probe](../evidence/goal53/runtime/v884-waterline-cinematic-hero-index.json)
+passed their sampled performance checks. The full fixed-view decision remains
+open pending the complete suite and visual review.

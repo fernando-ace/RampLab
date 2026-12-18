@@ -11,6 +11,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "ProceduralMeshComponent.h"
 #include "RampLabA320Glazing.h"
+#include "RampLabA320Waterline.h"
 #include "Components/InputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -42,6 +43,69 @@
 #include <cmath>
 
 namespace {
+
+// The pearl livery's painted waterline follows the original UV surface.
+// Its geometry is presentation-only and moves with the aircraft actor.
+void AddA320Waterline(AStaticMeshActor* Aircraft, UMaterialInterface* Paint,
+    UMaterialInterface* Trim)
+{
+    if (!Aircraft || !Paint || !Trim) return;
+    struct FStripeSection
+    {
+        TArray<FVector> Vertices, Normals;
+        TArray<FVector2D> UVs;
+        TArray<int32> Triangles;
+        void Add(const FRampLabStripePoint& Point)
+        {
+            Vertices.Emplace(Point.Position[0], Point.Position[1], Point.Position[2]);
+            Normals.Emplace(Point.Normal[0], Point.Normal[1], Point.Normal[2]);
+            UVs.Add(FVector2D::ZeroVector);
+        }
+        void Face(int32 A, int32 B, int32 C)
+        {
+            if (FVector::DotProduct(FVector::CrossProduct(Vertices[B]-Vertices[A],
+                Vertices[C]-Vertices[A]), Normals[A]) > 0.0) Swap(B, C);
+            Triangles.Append({A, B, C});
+        }
+    };
+    FStripeSection Sections[2];
+    bool bPrevious = false;
+    for (const auto& Sample : RampLabA320Waterline)
+    {
+        if (Sample.Edge[0].Position[0] == 0.0f && Sample.Edge[0].Position[1] == 0.0f)
+        {
+            bPrevious = false;
+            continue;
+        }
+        for (int32 Band = 0; Band < 2; ++Band)
+        {
+            auto& Section = Sections[Band];
+            const int32 Start = Section.Vertices.Num();
+            Section.Add(Sample.Edge[Band*2]);
+            Section.Add(Sample.Edge[Band*2+1]);
+            if (bPrevious)
+            {
+                Section.Face(Start-2, Start-1, Start);
+                Section.Face(Start, Start-1, Start+1);
+            }
+        }
+        bPrevious = true;
+    }
+    auto* Stripe = NewObject<UProceduralMeshComponent>(Aircraft, TEXT("A320Waterline"));
+    Stripe->SetupAttachment(Aircraft->GetRootComponent());
+    Stripe->SetMobility(EComponentMobility::Movable);
+    Stripe->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Stripe->SetCastShadow(false);
+    for (int32 Band = 0; Band < 2; ++Band)
+    {
+        const auto& Section = Sections[Band];
+        Stripe->CreateMeshSection(Band, Section.Vertices, Section.Triangles,
+            Section.Normals, Section.UVs, {}, {}, false);
+        Stripe->SetMaterial(Band, Band == 0 ? Paint : Trim);
+    }
+    Aircraft->AddInstanceComponent(Stripe);
+    Stripe->RegisterComponent();
+}
 
 // Projected cabin glazing follows the attributed A320 mesh. It is attached
 // to the presentation actor and never participates in collision or simulation.
@@ -1001,7 +1065,12 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()),
                 *SelectedAircraftMesh->GetName(), PresentationVariant);
         }
-        if (bUseAmvlabVariant) AddA320CabinGlazing(Actor, AircraftAccentMaterial, AircraftGlassMaterial);
+        if (bUseAmvlabVariant)
+        {
+            AddA320CabinGlazing(Actor, AircraftAccentMaterial, AircraftGlassMaterial);
+            if (LiveryVariant == 0U && AircraftLiveryPearlMaterial != nullptr)
+                AddA320Waterline(Actor, AircraftGlassMaterial, AircraftAccentMaterial);
+        }
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
