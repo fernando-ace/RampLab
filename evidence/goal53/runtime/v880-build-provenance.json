@@ -1,0 +1,16 @@
+{
+  "source_commit": "92b6357249bd84d779ebd55744c158df9cea386b",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "62cc83b4ed3615e397ab7a14e3c4b2e57900ee07f2f963ba0e7de8e2ac4e5014",
+  "method": "Code-only Shipping overlay on v861 cooked package",
+  "changes": [
+    "Projected rounded cabin glazing on the attributed A320 mesh",
+    "Presentation-only mesh attached to the aircraft actor, without collision"
+  ],
+  "generator": "tools/goal53/generate_a320_cabin_glazing.py",
+  "generated_header_sha256": "74ccfeb695a1d32a7f194db05307a53b7308733a360cf503350ab96c9d65d471",
+  "source_asset": "AMVLab A320_nologo, CC BY 4.0; see tools/goal53/assets/README.md",
+  "editor_build": "Succeeded",
+  "shipping_build": "Succeeded",
+  "spend_usd": 0
+}

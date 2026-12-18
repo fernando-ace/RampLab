@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v880-shipping-review-contact.jpg",
+    "after/v880-shipping-reference-low-angle-aircraft.png",
+    "after/v880-shipping-reference-active-aircraft-service.png",
+    "after/v880-shipping-reference-cinematic-hero.png"
+  ],
+  "findings": [
+    "Rounded surface glazing improves the A320 close-up; the original painted stripe remains visibly pixelated near the tail.",
+    "The broad apron remains sparse and visually uniform in the overview. Ground equipment and terminal details remain simplified at close range.",
+    "Three portfolio-worthy views and final presentation sign-off remain unproven.",
+    "The narrated film remains a review draft until listening quality and physical presenter sign-off are verified."
+  ],
+  "gate": "Original visual and runtime criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

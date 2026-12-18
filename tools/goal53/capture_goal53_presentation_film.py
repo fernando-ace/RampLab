@@ -36,6 +36,8 @@ def main():
     parser.add_argument("--panorama-opening", action="store_true", help="Open on the busy apron and terminal in the five-aircraft replay")
     parser.add_argument("--contextual-service", action="store_true",
                         help="Use terminal-context and alternate service-side compositions")
+    parser.add_argument("--compact-final-shots", action="store_true",
+                        help="Capture only the 12 seconds used by the edit for departure and hero")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
                                     (args.executable, args.scenario, args.output_directory))
@@ -53,6 +55,9 @@ def main():
             "late_service": ("late_service", "Demo Service Follow", 2395, 15, False),
         }
         shots = tuple(replacements.get(shot[0], shot) for shot in shots)
+    if args.compact_final_shots:
+        shots = tuple((name, camera, start, min(duration, 12) if name in ("departure", "hero") else duration, detail)
+                      for name, camera, start, duration, detail in shots)
     for name, camera, start, duration, detail in shots:
         video = output / f"{name}.mp4"
         metadata = video.with_suffix(".json")
