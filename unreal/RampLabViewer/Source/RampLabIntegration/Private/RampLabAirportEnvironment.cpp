@@ -2942,9 +2942,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     const double LoungeY[] = {378.0, 374.0, 380.0};
                     for (int32 Bay = 0; Bay < 3; ++Bay) {
                         const double X = -100.0 + Bay * 200.0;
+                        // Flare the terminal pavement into the main apron. This
+                        // is static scenery outside the simulator's movement
+                        // surface, with no route, collision or task authority.
                         const std::vector<airside::Point2d> Pad{
-                            {X - 45.0, 320.0}, {X + 45.0, 320.0},
-                            {X + 45.0, 403.0}, {X - 45.0, 403.0}};
+                            {X - 70.0, 320.0}, {X + 70.0, 320.0},
+                            {X + 45.0, 350.0}, {X + 45.0, 403.0},
+                            {X - 45.0, 403.0}, {X - 45.0, 350.0}};
                         const std::vector<airside::Point2d> Access{
                             {X + 36.0, 403.0}, {X + 42.0, 403.0},
                             {X + 42.0, 426.5}, {X + 36.0, 426.5}};
@@ -2971,6 +2975,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
                                 TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
                                 FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                        }
+                        // Parked display airframes occupy only the visual-only
+                        // terminal pads. They do not participate in operations.
+                        UStaticMesh* ParkedTerminalAircraft = Bay == 1 ? StaticDisplayRegionalJetMesh
+                            : Bay == 0 ? StaticDisplayTurbopropMesh : StaticDisplayBusinessJetMesh;
+                        if (ParkedTerminalAircraft != nullptr) {
+                            AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyTerminalParkedAircraft_%d"), Bay),
+                                ParkedTerminalAircraft, ToLocal({X + 22.0, 340.0},
+                                    -ParkedTerminalAircraft->GetBoundingBox().Min.Z + 8.0),
+                                FVector::OneVector, 180.0f);
                         }
                     }
                     // Parked passenger bridges give the synthetic frontage a recognizable
