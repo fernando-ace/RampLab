@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = '.\artifacts\goal53-frontage-shipping-v807\Windows\RampLabViewer.exe',
+    [string]$Executable = '',
     [string]$Scenario = '.\scenarios\internship_live_demo.yaml',
     [ValidateRange(1, 36)]
     [int]$PlaybackSpeed = 10,
@@ -8,14 +8,29 @@ param(
     [int]$StartupTimeoutSeconds = 180,
     [switch]$Windowed,
     [switch]$BaggageDetail,
-    [switch]$Daylight
+    [switch]$Daylight,
+    [switch]$ResolveOnly
 )
 
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Push-Location $repositoryRoot
 try {
-    $resolvedExecutable = (Resolve-Path $Executable).Path
+    if (-not $Executable) {
+        $candidates = @(
+            '.\artifacts\goal53-live-demo-package\Windows\RampLabViewer.exe',
+            '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe',
+            '.\artifacts\goal53-frontage-shipping-v807\Windows\RampLabViewer.exe'
+        )
+        $Executable = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        if (-not $Executable) {
+            throw 'No packaged viewer found. Follow docs/goal53-internship-demo-runbook.md or pass -Executable.'
+        }
+    }
+    if (-not (Test-Path -LiteralPath $Executable -PathType Leaf)) {
+        throw "Packaged viewer not found: $Executable"
+    }
+    $resolvedExecutable = (Resolve-Path -LiteralPath $Executable).Path
     $binaryDirectory = Join-Path (Split-Path $resolvedExecutable -Parent) 'RampLabViewer\Binaries\Win64'
     foreach ($binaryName in @('RampLabViewer-Win64-Shipping.exe', 'RampLabViewer.exe')) {
         $gameBinary = Join-Path $binaryDirectory $binaryName
@@ -23,6 +38,10 @@ try {
             $resolvedExecutable = $gameBinary
             break
         }
+    }
+    if ($ResolveOnly) {
+        Write-Output $resolvedExecutable
+        return
     }
     $resolvedScenario = (Resolve-Path $Scenario).Path
     $runtimeDirectory = Split-Path $resolvedExecutable -Parent

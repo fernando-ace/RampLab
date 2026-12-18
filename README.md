@@ -65,7 +65,7 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42 --record-events .\artifacts\internship-showcase-events.jsonl
 ```
 
-For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher defaults to the local v807 Shipping package and the shorter live scenario. For the five-aircraft workload, use the command below.
+For the packaged viewer, restore the pinned public Cesium dependency and follow the [build and launch instructions](docs/goal53-internship-demo-runbook.md). The launcher selects the standard local Shipping package when available, then the local v807 package. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20 -Windowed

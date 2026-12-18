@@ -11,6 +11,7 @@ try {
     $project = (Resolve-Path 'unreal/RampLabViewer/RampLabViewer.uproject').Path
     $archive = [IO.Path]::GetFullPath((Join-Path $repo $ArchiveDirectory))
     $cook = [IO.Path]::GetFullPath((Join-Path $repo $CookDirectory))
+    New-Item -ItemType Directory -Force -Path (Join-Path $repo 'artifacts') | Out-Null
     $artifacts = (Resolve-Path 'artifacts').Path + [IO.Path]::DirectorySeparatorChar
     foreach ($path in @($archive, $cook)) {
         if (-not $path.StartsWith($artifacts, [StringComparison]::OrdinalIgnoreCase)) {

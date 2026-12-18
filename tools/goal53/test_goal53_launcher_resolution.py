@@ -1,0 +1,48 @@
+"""Exercise launcher package selection without starting Unreal."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+LAUNCHER = ROOT / "tools/goal53/launch_goal53_live_demo.ps1"
+
+
+@unittest.skipUnless(os.name == "nt", "PowerShell launcher requires Windows")
+class LauncherResolutionTest(unittest.TestCase):
+    def test_package_selection(self):
+        with tempfile.TemporaryDirectory(prefix="ramplab-launcher-test-") as directory:
+            root = Path(directory)
+            script = root / "tools/goal53" / LAUNCHER.name
+            script.parent.mkdir(parents=True)
+            shutil.copy2(LAUNCHER, script)
+
+            def resolve(*args):
+                return subprocess.run(
+                    ["powershell", "-NoProfile", "-File", str(script), "-ResolveOnly", *args],
+                    capture_output=True, text=True, check=False,
+                )
+
+            self.assertNotEqual(resolve().returncode, 0)
+            paths = []
+            for name in ("goal53-frontage-shipping-v807", "goal53-presenter-shipping-local",
+                         "goal53-live-demo-package"):
+                path = root / "artifacts" / name / "Windows/RampLabViewer.exe"
+                path.parent.mkdir(parents=True)
+                path.touch()
+                paths.append(path)
+                result = resolve()
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(str(path), result.stdout)
+
+            result = resolve("-Executable", str(paths[0]))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(str(paths[0]), result.stdout)
+            self.assertNotEqual(resolve("-Executable", str(root / "missing.exe")).returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
