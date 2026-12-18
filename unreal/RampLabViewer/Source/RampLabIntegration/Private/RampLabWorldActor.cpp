@@ -9,6 +9,8 @@
 
 #include "Components/SceneComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "ProceduralMeshComponent.h"
+#include "RampLabA320Glazing.h"
 #include "Components/InputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -40,6 +42,76 @@
 #include <cmath>
 
 namespace {
+
+// Projected cabin glazing follows the attributed A320 mesh. It is attached
+// to the presentation actor and never participates in collision or simulation.
+void AddA320CabinGlazing(AStaticMeshActor* Aircraft, UMaterialInterface* RimMaterial,
+    UMaterialInterface* GlassMaterial)
+{
+    if (!Aircraft || !RimMaterial || !GlassMaterial) return;
+    constexpr int32 Sides = 24;
+    struct FSection
+    {
+        TArray<FVector> Vertices, Normals;
+        TArray<FVector2D> UVs;
+        TArray<int32> Triangles;
+        void Vertex(FVector Position, FVector Normal)
+        {
+            Vertices.Add(Position);
+            Normals.Add(Normal);
+            UVs.Add(FVector2D::ZeroVector);
+        }
+        void Triangle(int32 A, int32 B, int32 C, FVector Normal)
+        {
+            if (FVector::DotProduct(FVector::CrossProduct(Vertices[B]-Vertices[A],
+                Vertices[C]-Vertices[A]), Normal) > 0.0) Swap(B, C);
+            Triangles.Append({A, B, C});
+        }
+    };
+    FSection Rim, Glass;
+    const auto ReadVector = [](const float* V) { return FVector(V[0], V[1], V[2]); };
+    for (const auto& Window : RampLabA320CabinWindows)
+    {
+        const FVector Center = ReadVector(Window.Center);
+        const FVector Horizontal = ReadVector(Window.Horizontal);
+        const FVector Vertical = ReadVector(Window.Vertical);
+        const FVector Normal = ReadVector(Window.Normal).GetSafeNormal();
+        const int32 RimStart = Rim.Vertices.Num();
+        const int32 GlassStart = Glass.Vertices.Num();
+        Glass.Vertex(Center + Normal * 0.35, Normal);
+        for (int32 Side = 0; Side < Sides; ++Side)
+        {
+            const double Angle = 2.0 * UE_PI * Side / Sides;
+            const double C = FMath::Cos(Angle), S = FMath::Sin(Angle);
+            // A rounded rectangle gives the windows their aircraft glazing profile.
+            const double X = FMath::Sign(C) * FMath::Pow(FMath::Abs(C), 0.55);
+            const double Y = FMath::Sign(S) * FMath::Pow(FMath::Abs(S), 0.55);
+            const FVector Offset = Horizontal * X + Vertical * Y;
+            Rim.Vertex(Center + Offset, Normal);
+            Rim.Vertex(Center + Offset * 0.82 + Normal * 0.15, Normal);
+            Glass.Vertex(Center + Offset * 0.82 + Normal * 0.15, Normal);
+        }
+        for (int32 Side = 0; Side < Sides; ++Side)
+        {
+            const int32 Next = (Side + 1) % Sides;
+            const int32 A = RimStart + Side*2, B = RimStart + Next*2;
+            Rim.Triangle(A, B, A+1, Normal);
+            Rim.Triangle(A+1, B, B+1, Normal);
+            Glass.Triangle(GlassStart, GlassStart+1+Side, GlassStart+1+Next, Normal);
+        }
+    }
+    auto* Glazing = NewObject<UProceduralMeshComponent>(Aircraft, TEXT("A320CabinGlazing"));
+    Glazing->SetupAttachment(Aircraft->GetRootComponent());
+    Glazing->SetMobility(EComponentMobility::Movable);
+    Glazing->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Glazing->SetCastShadow(false);
+    Glazing->CreateMeshSection(0, Rim.Vertices, Rim.Triangles, Rim.Normals, Rim.UVs, {}, {}, false);
+    Glazing->CreateMeshSection(1, Glass.Vertices, Glass.Triangles, Glass.Normals, Glass.UVs, {}, {}, false);
+    Glazing->SetMaterial(0, RimMaterial);
+    Glazing->SetMaterial(1, GlassMaterial);
+    Aircraft->AddInstanceComponent(Glazing);
+    Glazing->RegisterComponent();
+}
 
 const airside::ServiceTaskSnapshot* FindActiveAssignedService(
     const airside::SimulationSnapshot& Snapshot, airside::AircraftId AircraftId,
@@ -929,6 +1001,7 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
                 Aircraft.id.value(), UTF8_TO_TCHAR(Aircraft.flight_number.c_str()),
                 *SelectedAircraftMesh->GetName(), PresentationVariant);
         }
+        if (bUseAmvlabVariant) AddA320CabinGlazing(Actor, AircraftAccentMaterial, AircraftGlassMaterial);
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
