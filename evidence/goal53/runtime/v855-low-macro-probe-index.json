@@ -1,0 +1,102 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "db9da2b4a3019c1dd70f9efe5469ec1f9c176cab",
+  "executable_sha256": "ef79a5a12aeff0255d2eaf8ec1dcea6aa611f04b1d89c51284a445454031210a",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 95,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v855-low-macro-probe-airport-overview.png",
+      "image_sha256": "435e11a90cbd0d9cdb4a81c7b4fc4021f9c96ba5d69f8d868b01e341e5e61ebd",
+      "receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-airport-overview.tsv",
+      "receipt_sha256": "bfadc8df90e6784f9d908f78e25ddc54bfab840147fa4d666c9bfa784807a23f",
+      "capture_receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "97eda1510d7941075af71752476fecdd9b9feea5a5f523b157d7ed682151df44",
+      "samples": [
+        {
+          "wall_seconds": 5.01,
+          "fps": 65.473,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.197918,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.002,
+          "fps": 68.659,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.355851,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 84,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v855-low-macro-probe-apron-operation.png",
+      "image_sha256": "3b23182b186452d6dda7f64d7891873fb1897174e1eb9648c16dcba903483149",
+      "receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-apron-operation.tsv",
+      "receipt_sha256": "3305cf9b6321d91b949638e483c000e3461f1d142ee9f073ca1bf16f3423bf89",
+      "capture_receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "7fb836b870f9db81daed33e7aa523488b7841b3689f8b8106c913780072b9ae3",
+      "samples": [
+        {
+          "wall_seconds": 5.003,
+          "fps": 78.554,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.142306,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 79,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v855-low-macro-probe-cinematic-hero.png",
+      "image_sha256": "b53adc7b6cc0e2ed1cee94ad2f3966e35a6ba7122a9f5792565fe151586d7d26",
+      "receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-cinematic-hero.tsv",
+      "receipt_sha256": "89a70b419af2c56c502a32a87639da1a772e2b6c14a153fd68d569d5018c2be5",
+      "capture_receipt": "evidence\\goal53\\runtime\\v855-low-macro-probe-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "86309ba33bfb3669ec1512773ea4305e8655c656da5570f3830b346e273a7581",
+      "samples": [
+        {
+          "wall_seconds": 5.014,
+          "fps": 69.013,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.127024,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

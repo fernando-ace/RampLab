@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v856-shipping-review-contact.jpg",
+    "v856-film-review-contact.jpg"
+  ],
+  "findings": [
+    "Broad low-frequency apron variation reduces the prominent repeated lattice in the v851 view. Local service wear remains visible.",
+    "The regional terminal and remote stored airframes provide context. Wide views still show substantial empty apron and repetitive terrain.",
+    "Aircraft and GSE close-ups remain simplified. Three portfolio-quality views are unproven.",
+    "The film shows the recovery and real equipment motion, with repeated service framing. Subjective listening remains unverified."
+  ],
+  "diagnostics": [
+    "v852 flat apron removed the lattice but lost broad variation.",
+    "v853 macro-only and v854 higher-resolution macro retained visible repetition.",
+    "v855 low-frequency restrained macro informed the v856 matching repair treatment."
+  ],
+  "gate": "Original criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

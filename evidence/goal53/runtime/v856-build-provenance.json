@@ -1,0 +1,8 @@
+{
+  "source_commit": "0a577603",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "1a3988b625f87b6cc159b5d96db5789884428d837a2347ce86590a1cfca9cd1b",
+  "base_cook": "v850d staged package; see v850-build-provenance.json",
+  "method": "Code-only overlay on immutable cooked content",
+  "spend_usd": 0
+}

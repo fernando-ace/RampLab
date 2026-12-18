@@ -1,0 +1,20 @@
+{
+  "status": "review draft",
+  "source": "artifacts/goal53-film-v856/scored.mp4",
+  "source_sha256": "bc2ecb0087a838bfa95c59e7b58886e89eeab4c2a3824352b7f19f63de104fc3",
+  "events": "evidence/goal53/runtime/v774-cinematic-events.jsonl",
+  "events_sha256": "f3fdb8739e35af0f2762eca0b8ba2120115da2c45d106d644256203b368e5bc8",
+  "output": "artifacts/goal53-film-v856/review.mp4",
+  "output_sha256": "f22394507b9c91eb949c4d2fdef0155e0eacf681021fd95cb2ba6d220974c996",
+  "event_sequences": [
+    118,
+    120,
+    153
+  ],
+  "overlay_seconds": [
+    23,
+    35
+  ],
+  "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+  "spend_usd": 0
+}
