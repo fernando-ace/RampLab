@@ -1,0 +1,12 @@
+{
+  "source_commit": "606bfa57eecfdd52df0224135453fae170d34afa",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "8bed4ef7641a662ab59ba876266edf981a59d0b70c6ccb6af2ff65a89d1ad861",
+  "method": "Code-only overlay on v861 cooked package",
+  "changes": [
+    "Irregular landside woodlots",
+    "Curved taxiway fillets and exact road clipping",
+    "CEO Apron Panorama camera and presenter button"
+  ],
+  "spend_usd": 0
+}

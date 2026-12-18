@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v870-shipping-review-contact.jpg",
+    "v870-film-review-contact.jpg"
+  ],
+  "findings": [
+    "The new CEO Apron Panorama frames terminal frontage, parked display aircraft and snapshot-driven equipment in a single presentation view. The opening uses the five-aircraft replay at 2700 seconds.",
+    "Curved taxiway joins and irregular woodlots improve airport context. Wide views still contain large empty apron areas, and close aircraft and equipment remain simplified.",
+    "The 75-second film uses actual Shipping footage from separate deterministic runs. Recovery is explained by an event inset. Repeated framing and subjective narration review remain.",
+    "Three portfolio-worthy views remain unproven. No simulator geometry or safety rules changed."
+  ],
+  "gate": "Original visual and runtime criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
