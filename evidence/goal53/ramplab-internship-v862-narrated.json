@@ -1,0 +1,14 @@
+{
+  "status": "review draft; visual gate remains open",
+  "output": "evidence\\goal53\\ramplab-internship-v862-narrated.mp4",
+  "sha256": "6217cadce9b22c4662f01f115f6c9918c1b8035d712e9d4d5367a67458497ae3",
+  "duration_seconds": 75,
+  "runtime_capture_plan": "evidence/goal53/runtime/v861-film-capture-plan.json",
+  "video_source": "artifacts\\goal53-film-v862-edit\\review.mp4",
+  "video_source_sha256": "0f4c93d0f1b6172f4b28eda618cf1e58b958e9577e4371205db7b92bac2fa3ed",
+  "audio_source": "evidence\\goal53\\ramplab-internship-v833-narrated.mp4",
+  "audio_source_sha256": "454b1409d81fb0d9993212368f98d8b407ad3cb405bce6bd5c381e3a79cbc4f2",
+  "audio": "Locally synthesized narration and original score from v833, copied without re-encoding.",
+  "edit": "Earlier service-detail interval avoids wing obstruction.",
+  "spend_usd": 0
+}
