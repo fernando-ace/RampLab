@@ -2,25 +2,25 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator passes regression. The v870 Shipping fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The v873 Shipping fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
-[75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v870-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v870-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
+[75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v874-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v874-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
 
-[Latest Shipping live opening](evidence/goal53/after/v870-live-first-frame.png) · [Presenter rehearsal](evidence/goal53/runtime/v839-presenter-assessment.json)
+[Latest Shipping live opening](evidence/goal53/after/v873-live-first-frame.png) · [Presenter rehearsal](evidence/goal53/runtime/v839-presenter-assessment.json)
 
-[Current Shipping views](evidence/goal53/v870-shipping-review-contact.jpg) · [Shipping performance evidence](evidence/goal53/runtime/v870-shipping-reference-index.json)
+[Current Shipping views](evidence/goal53/v873-shipping-review-contact.jpg) · [Shipping performance evidence](evidence/goal53/runtime/v873-shipping-reference-index.json)
 
 ![Packaged synthetic terminal and parked display aircraft](evidence/goal53/after/v861-terminal-probe-ceo-establishing.png)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
-| ![Packaged aircraft arrival](evidence/goal53/after/v870-shipping-reference-active-aircraft-service.png) | ![Packaged GSE and equipment court](evidence/goal53/after/v870-shipping-reference-gse-focused.png) |
+| ![Packaged aircraft arrival](evidence/goal53/after/v873-shipping-reference-active-aircraft-service.png) | ![Packaged GSE and equipment court](evidence/goal53/after/v873-shipping-reference-gse-focused.png) |
 
-[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v870-shipping-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v870-shipping-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v870-film-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v870-shipping-reference-index.json)
+[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v873-shipping-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v873-shipping-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v874-film-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v873-shipping-reference-index.json)
 
-The v870 75-second review draft combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at normal simulation speed. The context shot follows the assigned fuel truck. The equipment yard is static scenery. Larger chapter titles and explanatory captions accompany a recovery inset showing recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. The original civic terminal, static parked airframes, curved taxiway joins and landside woodlots add context. The opening uses the new apron panorama. These display aircraft have no operational authority. The apron treatment removes a conspicuous rectangular repair patch. Wide views remain sparse and some pavement detail repeats. The narrated film favors the side view of the baggage train during recovery and uses a clearer service-detail interval. Its voice is synthesized locally and listening quality remains unverified. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
+The v874 75-second review draft combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at normal simulation speed. The service context shot frames the assigned baggage train alongside the aircraft and terminal. The equipment yard is static scenery. Larger chapter titles and explanatory captions accompany a recovery inset showing recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. The original civic terminal, static parked airframes, curved taxiway joins and landside woodlots add context. The synthetic baggage approach is visually mapped to the cargo side of the assigned aircraft. The opening uses the new apron panorama. These display aircraft have no operational authority. The apron treatment removes a conspicuous rectangular repair patch. Wide views remain sparse and some pavement detail repeats. The narrated film favors the side view of the baggage train during recovery and uses a clearer service-detail interval. Its voice is synthesized locally and listening quality remains unverified. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
 ## Architecture
 
@@ -57,7 +57,7 @@ sequenceDiagram
 - Snapshot-driven aircraft and GSE presentation with articulated baggage trains and original wheel hardware.
 - Reproducible scenarios, packaged viewport capture and hash-bound evidence.
 - Original GSE and airport dressing alongside documented permissively licensed supporting assets.
-- [232/232 C++ regression tests](evidence/goal53/runtime/v870-ctest.log) and [13-view performance evidence](evidence/goal53/runtime/v870-shipping-reference-index.json). The v870 fixed samples measured 46.722 to 72.314 FPS and warmed Overview 67.206 to 69.568 FPS on the test host, with zero sampled frames above 500 ms. The [five-aircraft fixture](evidence/goal53/runtime/v765-cinematic-simulation-regression.json) completed five turnarounds with one reassignment and zero collisions or unresolved requests in repeated seed-42 and seed-50 runs.
+- [232/232 C++ regression tests](evidence/goal53/runtime/v873-ctest.log) and [13-view performance evidence](evidence/goal53/runtime/v873-shipping-reference-index.json). The v873 fixed samples measured 48.702 to 70.952 FPS and warmed Overview 52.717 to 56.025 FPS on the test host, with zero sampled frames above 500 ms. The [five-aircraft fixture](evidence/goal53/runtime/v765-cinematic-simulation-regression.json) completed five turnarounds with one reassignment and zero collisions or unresolved requests in repeated seed-42 and seed-50 runs.
 
 ## Run locally
 
@@ -77,7 +77,7 @@ For the packaged viewer, restore the pinned public Cesium dependency and follow 
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The launcher selects the standard local Shipping package when available, then the local v870, v861, v860, v857 and earlier packages. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
+The launcher selects the standard local Shipping package when available, then the local v873, v861, v860, v857 and earlier packages. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20 -Windowed

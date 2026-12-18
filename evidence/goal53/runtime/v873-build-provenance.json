@@ -1,0 +1,11 @@
+{
+  "source_commit": "dc3b8e757bf6d7286dfbcc1f397bd087c0b0bcaa",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "1502431e73dff196ce132d1659aea228b89552b950e31c1b9ba162ae17559406",
+  "method": "Code-only overlay on v861 cooked package",
+  "changes": [
+    "Snapshot-gated synthetic baggage approach and cargo-side service presentation",
+    "Autonomy fleet status used for approach state"
+  ],
+  "spend_usd": 0
+}

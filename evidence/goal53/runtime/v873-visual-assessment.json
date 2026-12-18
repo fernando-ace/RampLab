@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v873-shipping-review-contact.jpg",
+    "v874-film-review-contact.jpg",
+    "goal53-v873-service-context.mp4",
+    "goal53-v873-service-side.mp4"
+  ],
+  "findings": [
+    "Assigned baggage trains now approach the synthetic aircraft from a cargo-side presentation position. This is a visual mapping of the logical stand node.",
+    "Context shots show the aircraft and terminal together. The edited film uses separate deterministic runs.",
+    "Wide airport views remain sparse and aircraft closeups retain simplified surfaces. Three portfolio-worthy views remain unproven.",
+    "Narration listening quality and final physical presenter sign-off remain unverified."
+  ],
+  "gate": "Original visual and runtime criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
