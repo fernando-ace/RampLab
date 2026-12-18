@@ -25,6 +25,28 @@ production-ready or certified capabilities.
 | GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
+### Presentation sign-off procedure
+
+Review the packaged build and film as a prospective employer would. Record the
+build hash, scenario, capture settings and observed result for each check.
+Use the original fixed cameras for the visual and performance decision, and
+use the cinematic cameras for the presentation review. A successful cinematic
+crop cannot replace a failed fixed view.
+
+- Review the wide airport, active service and aircraft taxi shots at normal
+  playback speed. Check for believable scale, coherent frontage and terrain,
+  grounded equipment, smooth turns and readable aircraft movement.
+- Trace the outage, reassignment and readiness to the simulator event log.
+  Identify edited shots from separate runs in the film provenance.
+- Review the complete 60–90 second film for pacing, legible captions, clean cuts
+  and intelligible narration. Record any unreviewed audio or visual checks.
+- Rehearse launch, camera selection and recovery with the packaged viewer.
+  Record any interaction or environment-dependent prompts and retain the film
+  as a fallback.
+- Verify README links, architecture and launch instructions against the
+  checked build. Record the final pass, fail or unverified result for every
+  criterion. An unverified or failed required criterion prevents completion.
+
 ### Scope and completion decision
 
 Unreal renders simulator snapshots and events and selects presentation cameras.
