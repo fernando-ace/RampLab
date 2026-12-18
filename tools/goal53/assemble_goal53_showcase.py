@@ -132,6 +132,7 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cinematic-workload', action='store_true', help='Use the five-aircraft showcase caption')
+    parser.add_argument('--service-motion-captions', action='store_true', help='Align captions with the normal-speed service edit')
     parser.add_argument('--baggage-side-edit', action='store_true', help='Favor the close side view during recovery')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -159,6 +160,12 @@ def main():
                 'v271': GROUNDED_CHAPTERS, 'v315': VIEWPORT_CHAPTERS, 'v344': VIEWPORT_CHAPTERS,
                 'v348': VIEWPORT_CHAPTERS, 'v356': VIEWPORT_CHAPTERS, 'v400': RECOVERY_CHAPTERS,
                 'v462': PRESENTATION_CHAPTERS, 'v570': EQUIPMENT_CHAPTERS, 'v581': EQUIPMENT_CHAPTERS, 'v585': EQUIPMENT_CHAPTERS, 'v589': EQUIPMENT_CHAPTERS}[args.timeline]
+    if args.service_motion_captions:
+        chapters = tuple((start, end,
+            '08  Baggage transfer | assigned equipment' if start == 43 else
+            '09  Aircraft | simulator surface state' if start == 51 else
+            '10  Taxi-out | simulator route' if start == 57 else title)
+            for start, end, title in chapters)
     cuts = PEARL_CUTS if args.timeline == 'v263' else CUTS
     source, output = args.input.resolve(), args.output.resolve()
     if not source.is_file() or output.exists() or output.with_suffix('.json').exists():

@@ -63,6 +63,8 @@ def main():
         flags.extend((flag, paths[name]))
     if event_record:
         flags.append("--cinematic-workload")
+    if record.get("service_motion_captions"):
+        flags.append("--service-motion-captions")
     if record.get("baggage_side_edit"):
         flags.append("--baggage-side-edit")
     if "departure" in paths:
