@@ -16,7 +16,7 @@ production-ready or certified capabilities.
 
 | Criterion | Evidence required to pass |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [v861 Shipping review](../evidence/goal53/v861-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
+| Airport realism | Inspect actual packaged-runtime overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. Aircraft, equipment, pavement, infrastructure, lighting and terrain must form a coherent, credible airport comparable in presentation style to Autoverse. At least three views must be portfolio-worthy. |
 | Operational demonstration | Show aircraft taxiing, GSE movement, baggage handling and turnarounds. Verify visible actions against authoritative C++23 snapshots and events. |
 | Disruption and recovery | Show an operational disruption and intelligent recovery. Verify the baggage-cart outage, backup reassignment and subsequent readiness against simulator events. |
 | Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Keep presentation views free of distracting debug clutter. |
@@ -48,14 +48,14 @@ cannot establish readiness. Preserve failed and historical evidence.
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [v861 Shipping review](../evidence/goal53/v861-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
+| Airport realism and three portfolio views | FAIL. The [v870 Shipping review](../evidence/goal53/v870-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
 | Taxi, baggage and turnarounds | PASS for recorded simulation and packaged event evidence. The [v770 Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) records five completions, one reassignment and zero collisions or unresolved requests. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded evidence. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) and [five-aircraft events](../evidence/goal53/runtime/v774-cinematic-events.jsonl) show the outage and backup reassignment. |
-| Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v862-narrated.mp4), [contact sheet](../evidence/goal53/v862-film-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v862-narrated.json) document packaged footage at normal simulation speed. Separate deterministic runs supply the shots. The service-detail cut avoids the obstructed wing view. Repeated framing remains and subjective listening quality is unverified. |
-| Live workflow | PARTIAL. The [v861 Shipping replay](../evidence/goal53/runtime/v861-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v861-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
+| Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v870-narrated.mp4), [contact sheet](../evidence/goal53/v870-film-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v870-narrated.json) document packaged footage at normal simulation speed. Separate deterministic runs supply the shots. The opening uses the new apron panorama. The service-detail cut avoids the obstructed wing view. Repeated framing remains and subjective listening quality is unverified. |
+| Live workflow | PARTIAL. The [v870 Shipping replay](../evidence/goal53/runtime/v870-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v870-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v861 Shipping suite](../evidence/goal53/runtime/v861-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 45.271 to 72.048 FPS, warmed Overview from 51.671 to 54.245 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
-| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v861 CTest run](../evidence/goal53/runtime/v861-ctest.log) passed 232/232. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
+| Runtime performance | PASS on the test host. The [v870 Shipping suite](../evidence/goal53/runtime/v870-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 46.722 to 72.314 FPS, warmed Overview from 67.206 to 69.568 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
+| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v870 CTest run](../evidence/goal53/runtime/v870-ctest.log) passed 232/232. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
 
 The [v817 apron trial](../evidence/goal53/runtime/v817-pours-assessment.json) was rejected after packaged inspection showed conspicuous square patches. The source was restored to the v809 baseline. The trial passed builds and a four-view spot check only.
 
@@ -67,6 +67,9 @@ Goal 53 remains active. Airport-wide visual sign-off and a final live presentati
 
 
 The [v860 civic terminal](../evidence/goal53/runtime/v860-visual-assessment.json) added original glazed frontage. The v861 code-only package overlay flares terminal pads and stages three static display aircraft outside the operating surfaces. These objects do not change routes, collision checks or assignments. The [build provenance](../evidence/goal53/runtime/v861-build-provenance.json) records the binary and source.
+
+
+The [v870 assessment](../evidence/goal53/runtime/v870-visual-assessment.json) records the remaining visual gap. The new panorama is available in the presenter controls. The [build provenance](../evidence/goal53/runtime/v870-build-provenance.json) binds the code-only overlay to the v861 cooked package.
 
 ### Historical packaged assessment — v578 and v579
 
