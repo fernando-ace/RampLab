@@ -1,0 +1,104 @@
+{
+  "source_commit": "d249e3ff26747a31bd43fc2386e29c1d886a535d",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "cinematic_light": true,
+  "runtime_cvars": null,
+  "requested_resolution": "1920x1200",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package": "artifacts/goal53-courts-dev-v784/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "project_config_sha256": "49633F0964D92AAAC057EC818203D5304E9AF84A973DB345164469660CA3C9C6",
+  "project_scalability_config_sha256": "EB28256ED22A965694261927AA4D2D73EF40D228EB163A7179656EBDC578B7BF",
+  "complete_fixed_suite": false,
+  "summary": {
+    "view_count": 3,
+    "reference_fps_min": 48.9,
+    "reference_fps_max": 68.8,
+    "views_below_45_fps": {},
+    "frames_over_500ms_samples": 0
+  },
+  "reference_views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "d249e3ff26747a31bd43fc2386e29c1d886a535d",
+      "image": "evidence/goal53/after/v785-courts-airport-overview.png",
+      "image_sha256": "9A98328C185AABEFA0D9A363314C4022F1487B2609A16C56615FA062C03E6F2C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v785-courts-airport-overview.log",
+      "runtime_log_sha256": "C065C0E07F5692E6215B62B960810CD88FE379C02ADD71FCAB303DCF41328897",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        48.9,
+        52.4
+      ],
+      "frames_over_500ms_samples": [
+        0,
+        0
+      ],
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "d249e3ff26747a31bd43fc2386e29c1d886a535d",
+      "image": "evidence/goal53/after/v785-courts-apron-operation.png",
+      "image_sha256": "C1C24FCB49514FB2FD74652124F983B41E3C97A22F084D99F637FF6BE2B4571C",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v785-courts-apron-operation.log",
+      "runtime_log_sha256": "9C51D84D6A257E4122937303CAC3EF368038070D517A108EEC6D517017BBD198",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        68.8
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id_override": null
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "d249e3ff26747a31bd43fc2386e29c1d886a535d",
+      "image": "evidence/goal53/after/v785-courts-cinematic-hero.png",
+      "image_sha256": "90E84B554E306C088C7AC182F5AFA2AEF97302A701B2BA2F1ACBF77320A90DFF",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v785-courts-cinematic-hero.log",
+      "runtime_log_sha256": "52A463ED46F4778ACC7ADA74734C7DC56ADDAB2751E987ACCC74874EFFA7A527",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        61.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ],
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id_override": null
+    }
+  ]
+}

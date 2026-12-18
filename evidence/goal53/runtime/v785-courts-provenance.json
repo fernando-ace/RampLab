@@ -1,0 +1,14 @@
+{
+  "source_commit": "d249e3ff",
+  "development_binary_sha256": "e501b32558ee6761aef8cb836aae0f1e6774accf1cb4b8c83647794a5c0faab9",
+  "shipping_binary_sha256": "0e36e22b0a5d1bf5183107e977a9c5bd7e61d6b4ace6a5089d00502ba5a3302c",
+  "package_method": "Code-only overlay on immutable cooked content",
+  "builds": [
+    "Editor Development",
+    "Game Development",
+    "Game Shipping"
+  ],
+  "capture_index": "evidence/goal53/runtime/v785-courts-index.json",
+  "review": "Four remote courts add equipment clusters to the overview. The clusters remain small at the original wide camera and broad concrete is still visible. Visual gate remains open.",
+  "spend_usd": 0
+}
