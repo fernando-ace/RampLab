@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v851-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v856-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -11,9 +11,9 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The launcher selects `artifacts/goal53-live-demo-package` first, then the local v851, v850, v847 and earlier Shipping packages. The default scenario is `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [v851 Shipping reference suite](../evidence/goal53/runtime/v851-shipping-reference-index.json) records fixed-view and warmed performance. The [v851 first frame](../evidence/goal53/after/v851-live-first-frame.png) opens on a simulator aircraft. The [v838 interactive assessment](../evidence/goal53/runtime/v839-presenter-assessment.json) records the scroll and camera-control rehearsal. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. The [v822 Shipping launch](../evidence/goal53/runtime/v822-notraceserver-launch-assessment.json) produced a first frame and completed the replay. The launcher passes `-NoTraceServer` to avoid launching the external Unreal trace server. This flag did not establish a fix for the prompt. The prompt's origin remains unconfirmed. Keep the film available as a fallback.
+The launcher selects `artifacts/goal53-live-demo-package` first, then the local v856, v850, v847 and earlier Shipping packages. The default scenario is `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [v856 Shipping reference suite](../evidence/goal53/runtime/v856-shipping-reference-index.json) records fixed-view and warmed performance. The [v856 first frame](../evidence/goal53/after/v856-live-first-frame.png) opens on a simulator aircraft. The [v838 interactive assessment](../evidence/goal53/runtime/v839-presenter-assessment.json) records the scroll and camera-control rehearsal. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. The [v822 Shipping launch](../evidence/goal53/runtime/v822-notraceserver-launch-assessment.json) produced a first frame and completed the replay. The launcher passes `-NoTraceServer` to avoid launching the external Unreal trace server. This flag did not establish a fix for the prompt. The prompt's origin remains unconfirmed. Keep the film available as a fallback.
 
-For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v851-film-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert follows the assigned fuel truck.
+For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v856-film-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert follows the assigned fuel truck.
 
 ## Presenter cues for the short recovery run
 
@@ -289,8 +289,8 @@ assignment in the event panel. Presenter scrolling and camera hold were
 previously rehearsed on v838. A firewall prompt occurred during that earlier
 rehearsal and no permission was granted.
 
-The [75-second v847 review](../evidence/goal53/ramplab-internship-v851-narrated.mp4)
-uses separate normal-speed packaged runs. The [contact sheet](../evidence/goal53/v851-film-review-contact.jpg)
+The [75-second v856 review](../evidence/goal53/ramplab-internship-v856-narrated.mp4)
+uses separate normal-speed packaged runs. The [contact sheet](../evidence/goal53/v856-film-review-contact.jpg)
 shows its framing. The narration is locally synthesized and reused from v833;
 subjective listening remains unverified. The event inset is a recorded recap
 with simulation timestamps. Wide views remain sparse and the film is a review
@@ -300,4 +300,4 @@ The script verifies capture hashes before rendering.
 
 ## Current packaged rehearsal
 
-The [v851 live trace](../evidence/goal53/runtime/v851-live-presenter-trace.json) records two completed turnarounds, one reassignment and zero collisions or unresolved requests at 36x. The [visual review](../evidence/goal53/v851-shipping-review-contact.jpg) still shows sparse wide views. The film is a review draft. Check the presentation machine for the earlier observed Windows firewall prompt before presenting. No firewall permissions were granted.
+The [v856 live trace](../evidence/goal53/runtime/v856-live-presenter-trace.json) records two completed turnarounds, one reassignment and zero collisions or unresolved requests at 36x. The [visual review](../evidence/goal53/v856-shipping-review-contact.jpg) still shows sparse wide views. The film is a review draft. Check the presentation machine for the earlier observed Windows firewall prompt before presenting. No firewall permissions were granted.

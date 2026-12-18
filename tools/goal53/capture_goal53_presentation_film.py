@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--executable", required=True, type=Path)
     parser.add_argument("--scenario", required=True, type=Path)
     parser.add_argument("--output-directory", required=True, type=Path)
+    parser.add_argument("--resume", action="store_true", help="Reuse completed, hash-verified shots")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
                                     (args.executable, args.scenario, args.output_directory))
@@ -39,9 +40,24 @@ def main():
         parser.error("Packaged executable and scenario must exist")
     output.mkdir(parents=True, exist_ok=True)
     records = []
+    binary = executable.parent / "RampLabViewer/Binaries/Win64/RampLabViewer-Win64-Shipping.exe"
+    binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest() if binary.is_file() else None
+    scenario_hash = hashlib.sha256(scenario.read_bytes()).hexdigest()
     for name, camera, start, duration, detail in SHOTS:
         video = output / f"{name}.mp4"
         metadata = video.with_suffix(".json")
+        if args.resume and video.is_file() and metadata.is_file():
+            record = json.loads(metadata.read_text(encoding="utf-8"))
+            if (record.get("video_sha256") != hashlib.sha256(video.read_bytes()).hexdigest()
+                    or record.get("runtime_executable_sha256") != binary_hash
+                    or record.get("scenario_sha256") != scenario_hash
+                    or record.get("camera") != camera
+                    or record.get("simulation_start_second") != start
+                    or record.get("baggage_detail_camera") != detail
+                    or record.get("viewport_manifest", {}).get("frame_count") != duration * 30):
+                raise ValueError(f"Capture does not match requested shot: {video}")
+            records.append({"shot": name, "metadata": record, "video_sha256": record["video_sha256"]})
+            continue
         if video.exists() or metadata.exists():
             raise FileExistsError(f"Choose a new capture directory: {video}")
         command = [sys.executable, str(RECORDER), "--executable", str(executable),
