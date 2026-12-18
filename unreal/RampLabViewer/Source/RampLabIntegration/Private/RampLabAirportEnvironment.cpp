@@ -59,14 +59,14 @@ uint32 FieldHash(int32 X, int32 Y, uint32 Seed)
     return H ^ (H >> 16);
 }
 
-float FieldGradient(float X, float Y, int32 Period, uint32 Seed, int32 PeriodY = 0)
+float FieldGradient(float X, float Y, int32 Period, uint32 Seed)
 {
     const int32 IX = FMath::FloorToInt(X), IY = FMath::FloorToInt(Y);
     const float U = X - IX, V = Y - IY;
     const auto Fade = [](float T) { return T * T * T * (T * (T * 6.0f - 15.0f) + 10.0f); };
-    const auto Dot = [Period, PeriodY, Seed](int32 A, int32 B, float DX, float DY) {
-        const auto Wrap = [](int32 N, int32 P) { return ((N % P) + P) % P; };
-        const uint32 H = FieldHash(Wrap(A, Period), Wrap(B, PeriodY > 0 ? PeriodY : Period), Seed) & 7u;
+    const auto Dot = [Period, Seed](int32 A, int32 B, float DX, float DY) {
+        const auto Wrap = [Period](int32 N) { return ((N % Period) + Period) % Period; };
+        const uint32 H = FieldHash(Wrap(A), Wrap(B), Seed) & 7u;
         constexpr float GX[] = {1, -1, 0, 0, 0.70710678f, -0.70710678f, 0.70710678f, -0.70710678f};
         constexpr float GY[] = {0, 0, 1, -1, 0.70710678f, 0.70710678f, -0.70710678f, -0.70710678f};
         return GX[H] * DX + GY[H] * DY;
@@ -113,8 +113,6 @@ UTexture2D* CreateDemoFieldColor()
 // grayscale texture when broad apron variation is amplified.
 UTexture2D* CreateDemoApronMacroColor()
 {
-    // A continuous, world-projected weathering field. Large moisture variation
-    // and elongated traffic wear are independent of the construction joints.
     constexpr int32 Size = 1024;
     auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
     if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
@@ -131,18 +129,11 @@ UTexture2D* CreateDemoApronMacroColor()
             const float V = static_cast<float>(Y) / Size;
             const float A = U + 0.035f * FieldGradient(U * 4, V * 4, 4, 53041u);
             const float B = V + 0.035f * FieldGradient(U * 4, V * 4, 4, 53042u);
-            const float Moisture = 0.55f * FieldGradient(A * 3, B * 3, 3, 53043u)
-                + 0.30f * FieldGradient(A * 7, B * 7, 7, 53044u)
-                + 0.15f * FieldGradient(A * 17, B * 17, 17, 53045u);
-            // Narrow, elongated wear follows the dominant apron direction.
-            // A second field breaks the streaks into irregular worn areas.
-            const float Traffic = FieldGradient(A * 9, B * 67, 9, 53046u, 67);
-            const float Coverage = FMath::Clamp(0.5f
-                + 1.8f * FieldGradient(A * 11, B * 11, 11, 53047u), 0.0f, 1.0f);
-            const float Fine = FieldGradient(A * 71, B * 71, 71, 53048u);
-            const float Tone = 0.78f * Moisture + 0.24f * Traffic * Coverage + 0.08f * Fine;
+            const float Tone = 0.72f * FieldGradient(A * 3, B * 3, 3, 53043u)
+                + 0.22f * FieldGradient(A * 7, B * 7, 7, 53044u)
+                + 0.06f * FieldGradient(A * 13, B * 13, 13, 53045u);
             const uint8 Value = static_cast<uint8>(FMath::Clamp(
-                FMath::RoundToInt(127.5f + 110.0f * Tone), 0, 255));
+                FMath::RoundToInt(127.5f + 52.0f * Tone), 0, 255));
             Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
         }
     }
@@ -874,9 +865,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=1.15 linear_uncompressed=true"));
+                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 linear_uncompressed=true"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
