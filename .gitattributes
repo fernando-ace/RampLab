@@ -288,3 +288,5 @@ evidence/goal53/runtime/v817-pours-spot-*.log -text
 evidence/goal53/runtime/v822-notraceserver-live-trace.json -text
 
 evidence/goal53/runtime/v834-circulation-study.patch -text
+evidence/goal53/runtime/*.tsv -text
+evidence/goal53/runtime/*.tsv.capture -text
