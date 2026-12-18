@@ -314,3 +314,19 @@ The script verifies capture hashes before rendering.
 ## Current packaged rehearsal
 
 The [v857 live trace](../evidence/goal53/runtime/v857-live-presenter-trace.json) records two completed turnarounds, one reassignment and zero collisions or unresolved requests at 36x. The [visual review](../evidence/goal53/v857-shipping-review-contact.jpg) still shows sparse wide views. The film is a review draft. Check the presentation machine for the earlier observed Windows firewall prompt before presenting. No firewall permissions were granted.
+
+## Current narrated film — v905
+
+The [75-second review draft](../evidence/goal53/ramplab-internship-v905-narrated.mp4)
+uses twelve normal-speed Shipping recordings. The [capture plan](../evidence/goal53/runtime/v905-film-capture-plan.json)
+and [film record](../evidence/goal53/ramplab-internship-v905-narrated.json)
+identify the binary, scenario, source hashes and narration. The event panel
+summarizes recorded simulator events with their simulation timestamps. The
+equipment yard is static scenery. The cut combines separate runs and does not
+represent one continuous replay. Audio listening sign-off remains open.
+
+Rebuild with the local v900 Shipping package and free local video tooling.
+
+```powershell
+python tools/goal53/build_goal53_cockpit_film.py --launcher artifacts/goal53-cockpit-v900/Windows/RampLabViewer.exe --output-directory artifacts/NEW-cockpit-film
+```

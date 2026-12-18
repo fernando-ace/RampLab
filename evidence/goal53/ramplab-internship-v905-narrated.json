@@ -1,0 +1,102 @@
+{
+  "status": "narrated review draft",
+  "video": "ramplab-internship-v905-narrated.mp4",
+  "sha256": "00b95778ecfd94544f823292eaccf0b84f9c4e47ec2808c890f30a93ff73b4f3",
+  "duration_seconds": 75.08,
+  "resolution": "1920x1200",
+  "fps": 24,
+  "frames": 1802,
+  "runtime_binary_sha256": "7b79ef584e78251a4085d0e24ea4c0b855a2783000aa93e67db6e1942f2f1294",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "capture_plan": "runtime/v905-film-capture-plan.json",
+  "narration": {
+    "voice": "Microsoft Zira Desktop",
+    "speech_rate": -1,
+    "lines": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "text": "RampLab simulates airport ground operations.",
+        "duration": 3.884
+      },
+      {
+        "start": 4.1,
+        "end": 7.9,
+        "text": "This equipment yard is static scenery.",
+        "duration": 3.084
+      },
+      {
+        "start": 8.2,
+        "end": 14.8,
+        "text": "Aircraft movement follows routes from the deterministic C plus plus engine.",
+        "duration": 5.359
+      },
+      {
+        "start": 15.2,
+        "end": 22.3,
+        "text": "The Unreal viewer renders simulator snapshots of aircraft and ground services.",
+        "duration": 5.728
+      },
+      {
+        "start": 23.0,
+        "end": 29.0,
+        "text": "A cart becomes unavailable. The engine assigns a backup.",
+        "duration": 5.274
+      },
+      {
+        "start": 29.5,
+        "end": 35.2,
+        "text": "The assigned baggage train approaches the aircraft.",
+        "duration": 3.804
+      },
+      {
+        "start": 35.5,
+        "end": 42.5,
+        "text": "Service completion advances the turnaround. The event log records the recovery.",
+        "duration": 6.548
+      },
+      {
+        "start": 43.2,
+        "end": 50.8,
+        "text": "Aircraft continue along simulator controlled surface routes.",
+        "duration": 4.559
+      },
+      {
+        "start": 51.2,
+        "end": 56.8,
+        "text": "The engine coordinates taxi movement and runway use.",
+        "duration": 4.414
+      },
+      {
+        "start": 57.6,
+        "end": 64.5,
+        "text": "The same operational state can be viewed from multiple cameras.",
+        "duration": 4.564
+      },
+      {
+        "start": 65.0,
+        "end": 70.7,
+        "text": "Five turnarounds complete in the full replay.",
+        "duration": 3.569
+      },
+      {
+        "start": 70.9,
+        "end": 75,
+        "text": "RampLab. Airside operations.",
+        "duration": 3.969
+      }
+    ]
+  },
+  "review": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+  "score": {
+    "format": "AAC stereo 48 kHz 192 kbps",
+    "normalization": "EBU R128 loudness normalization to -22 LUFS integrated, -1.5 dBTP ceiling",
+    "provenance": "original locally synthesized ambient score; Python standard library only; no external samples or services",
+    "composition": "soft five-voice extended-chord pads, restrained pulse and sparse bell accents; 1.4-second fade-in and 2-second fade-out",
+    "story_alignment": "quieter chord during the baggage disruption, resolving harmonies through recovery and departures"
+  },
+  "audio_signoff": "pending subjective listening review",
+  "visual_gate": "FAIL",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

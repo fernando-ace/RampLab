@@ -5653,3 +5653,16 @@ still show sparse wide views and simplified airport surfaces.
 | Live workflow and GitHub README | PARTIAL. The [windowed opening](../evidence/goal53/after/v904-live-first-frame.png) and replay passed. The README documents the architecture and boundaries. Final interactive presenter sign-off remains open. |
 | Synthetic and KAUO separation | PASS. KAUO remains `DATA_BLOCKED`. No viewer-side operational decisions were introduced. |
 | Employer readiness and Goal 53 completion | INCOMPLETE. The original visual gate remains unmet. Spend remains zero. |
+
+## Narrated packaged film — v905
+
+The [75-second cut](../evidence/goal53/ramplab-internship-v905-narrated.mp4)
+uses twelve normal-speed Shipping captures of the same synthetic scenario.
+The [capture plan](../evidence/goal53/runtime/v905-film-capture-plan.json)
+and [film record](../evidence/goal53/ramplab-internship-v905-narrated.json)
+bind source and output hashes. The [contact sheet](../evidence/goal53/v905-film-review-contact.jpg)
+shows the edited coverage. A timestamped event recap explains the reassignment.
+The video is a review draft with locally synthesized narration and music.
+Subjective listening sign-off remains open. The wide apron and simplified
+building surfaces still fail the original visual gate. KAUO remains
+`DATA_BLOCKED`. Goal 53 remains incomplete.
