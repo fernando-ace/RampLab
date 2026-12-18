@@ -2379,8 +2379,21 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (int32 Index = 1; bRectangular && Index < StandCenters.Num(); ++Index) {
                         const FVector2D A = StandCenters[Index - 1], B = StandCenters[Index];
                         if (B.X - A.X < 100.0) continue;
-                        const FVector2D Center((A.X + B.X) * 0.5, MinY + 25.0);
-                        constexpr double HalfX = 18.0, HalfY = 12.0, Radius = 22.0;
+                        // Alternate equipment storage with remote aircraft storage.
+                        // Stored airframes are static scenery outside every route and stand.
+                        UStaticMesh* StoredAircraft = Index == 1 ? StaticDisplayRegionalJetMesh.Get()
+                            : Index == 3 ? StaticDisplayTurbopropMesh.Get() : nullptr;
+                        bool bAircraftStorage = StoredAircraft != nullptr;
+                        if (bAircraftStorage) {
+                            const FBox Bounds = StoredAircraft->GetBoundingBox();
+                            const double XExtent = FMath::Max(FMath::Abs(Bounds.Min.X), FMath::Abs(Bounds.Max.X));
+                            const double YExtent = FMath::Max(FMath::Abs(Bounds.Min.Y), FMath::Abs(Bounds.Max.Y));
+                            bAircraftStorage = FMath::Sqrt(XExtent * XExtent + YExtent * YExtent) < 3400.0;
+                        }
+                        const FVector2D Center((A.X + B.X) * 0.5, MinY + (bAircraftStorage ? 35.0 : 25.0));
+                        const double HalfX = bAircraftStorage ? 30.0 : 18.0;
+                        const double HalfY = bAircraftStorage ? 34.0 : 12.0;
+                        const double Radius = bAircraftStorage ? 34.0 : 22.0;
                         if (Center.X - HalfX < MinX || Center.X + HalfX > MaxX
                             || Center.Y - HalfY < MinY || Center.Y + HalfY > MaxY) continue;
                         bool bClear = true;
@@ -2419,6 +2432,23 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             }
                         }
                         if (!bClear) continue;
+                        if (bAircraftStorage) {
+                            // The marked storage bay has no simulator identity or collision.
+                            // Its entire airframe clearance circle was checked above.
+                            for (const double Side : {-1.0, 1.0}) {
+                                AddLocalSegment(TEXT("DemoRemoteAircraftStorageSide"),
+                                    {Center.X + Side * 26.0, Center.Y - 30.0},
+                                    {Center.X + Side * 26.0, Center.Y + 26.0}, 0.16, Marking);
+                            }
+                            AddLocalSegment(TEXT("DemoRemoteAircraftStorageStop"),
+                                {Center.X - 26.0, Center.Y + 26.0},
+                                {Center.X + 26.0, Center.Y + 26.0}, 0.22, TaxiMarking);
+                            AddStaticAsset(FString::Printf(TEXT("DemoRemoteStoredAircraft_%d"), Index),
+                                StoredAircraft, ToLocal({Center.X, Center.Y},
+                                    -StoredAircraft->GetBoundingBox().Min.Z + 8.0),
+                                FVector::OneVector, 0.0f);
+                            continue;
+                        }
                         for (const double Side : {-1.0, 1.0}) {
                             AddLocalSegment(TEXT("DemoRemoteCourtBoundary"),
                                 {Center.X + Side * HalfX, Center.Y - HalfY},
