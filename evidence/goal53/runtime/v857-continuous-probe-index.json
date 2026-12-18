@@ -1,0 +1,68 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "c9761210e22179611feedc792fad34789eb87b64",
+  "executable_sha256": "f0f031d6010045412aec1930a264a4b36b7e6926642a753dfb4c35a62737149b",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 85,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v857-continuous-probe-apron-operation.png",
+      "image_sha256": "379f363d01ff23ea40a096f342b69141511ea22b62af4d884a729de1aca9ea84",
+      "receipt": "evidence\\goal53\\runtime\\v857-continuous-probe-apron-operation.tsv",
+      "receipt_sha256": "6d188b47c69c5147f03be904a40a945ea81a71f086abf3a81e41e99f9877b20f",
+      "capture_receipt": "evidence\\goal53\\runtime\\v857-continuous-probe-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "b6528a6b9e7d9a656e58176d7ffec7b266149ee2c8073f99a3b891e935d5a339",
+      "samples": [
+        {
+          "wall_seconds": 5.011,
+          "fps": 62.662,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.239002,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 79,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v857-continuous-probe-cinematic-hero.png",
+      "image_sha256": "d9c3d13718eb690286798c66a28f5da8e9d84875a937f979826f99ece193fca9",
+      "receipt": "evidence\\goal53\\runtime\\v857-continuous-probe-cinematic-hero.tsv",
+      "receipt_sha256": "dc0f74c7ee4f107c514c5c9e369f8ade034e38e39f3b2a07c05ea20f210ede9c",
+      "capture_receipt": "evidence\\goal53\\runtime\\v857-continuous-probe-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "86309ba33bfb3669ec1512773ea4305e8655c656da5570f3830b346e273a7581",
+      "samples": [
+        {
+          "wall_seconds": 5.012,
+          "fps": 67.842,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.173645,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

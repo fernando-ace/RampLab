@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v857-shipping-review-contact.jpg",
+    "after/v857-shipping-reference-apron-operation.png",
+    "after/v857-live-first-frame.png"
+  ],
+  "findings": [
+    "Continuous apron replaces the conspicuous rectangular repair patch visible in v856.",
+    "Wide views still show extensive empty apron and repeated vegetation.",
+    "Aircraft and ground equipment remain simplified at close range. Three portfolio-worthy views remain unproven."
+  ],
+  "fixed_fps_min": 56.267,
+  "fixed_fps_max": 89.138,
+  "warmed_fps_min": 68.869,
+  "warmed_fps_max": 70.856,
+  "frames_over_500ms": 0,
+  "gate": "Original criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
