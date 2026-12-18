@@ -1,0 +1,16 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "5173766e",
+  "build": "Shipping built separately with Unreal Build.bat",
+  "cook": "BuildCookRun -skipbuild -nocompileeditor -cook -stage -pak -SkipZenStore",
+  "packaging_notes": "A temporary subst drive shortened cook paths. Stage completed. Archive copy was interrupted after disk exhaustion; the complete staged package was used for all captures.",
+  "files": {
+    "RampLabViewer\\Binaries\\Win64\\RampLabViewer-Win64-Shipping.exe": "d3ded3967f3b590633a0244396bd65e2c47b214633ab1cc02ecd392cc36eaa9e",
+    "RampLabViewer\\Content\\Paks\\global.ucas": "a5e558f01c7ce41e2886c88eea3436305368282ac5fb0eecdb6a9edb9c3eeb62",
+    "RampLabViewer\\Content\\Paks\\global.utoc": "db6ba1cf052ffe116c1047f42fe1091a02a87b97505afa15bcc13afc93ee6643",
+    "RampLabViewer\\Content\\Paks\\RampLabViewer-Windows.pak": "d49752f7a2f8ea484c752a349bbd75d0e8676a097e2ec08c35a1ee68f5ccaf33",
+    "RampLabViewer\\Content\\Paks\\RampLabViewer-Windows.ucas": "626028c58c83a730ea96f8a5326767b3aa7d93f19f85ad99d38acb7e27a26edb",
+    "RampLabViewer\\Content\\Paks\\RampLabViewer-Windows.utoc": "8ed2a593fea373bf126e27699727fc37affa2be0f95d45e142c17478f677b02e"
+  },
+  "spend_usd": 0
+}

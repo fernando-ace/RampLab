@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v850-shipping-review-contact.jpg",
+    "v850-film-review-contact.jpg"
+  ],
+  "findings": [
+    "Compact regional concourses have distinct curved rooflines and full-scale glazing.",
+    "Wide views still show a broad sparsely occupied apron and repetitive terrain.",
+    "Aircraft and GSE close-ups remain simplified; three portfolio-quality views are unproven.",
+    "The v848 cooked macro amplification produced visible block artifacts and conspicuous rectangular repairs. v849 replaced it with a linear uncompressed field and restored restrained repair density."
+  ],
+  "gate": "Original visual criteria unchanged. Film remains a review draft.",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}
