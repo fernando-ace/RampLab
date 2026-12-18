@@ -1,0 +1,48 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "58d99f646f591411ab6ea26b12f1b5f78ac69adc",
+  "executable_sha256": "1f2680741474a9421cdd6f75d46ecf4b20c03287235bd282501be4bf3d7610f5",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 94,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v883-haze-probe-airport-overview.png",
+      "image_sha256": "cb635c63ece4c4c84228339e05bf8b31d1dfd851ae7db581987a4f4ce2fd9c84",
+      "receipt": "evidence\\goal53\\runtime\\v883-haze-probe-airport-overview.tsv",
+      "receipt_sha256": "3bbebf8dd41503f823fbcb5795f9603eac7f51bf52e99976c2247ea217d1dd3c",
+      "capture_receipt": "evidence\\goal53\\runtime\\v883-haze-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "c174d65f7358298e99d3905b1e1bead77e972c80fa0f10b6954ef4fdeb09df41",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 64.73,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.238483,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.009,
+          "fps": 67.428,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.358149,
+          "camera": "Airport Overview"
+        }
+      ]
+    }
+  ]
+}

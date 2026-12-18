@@ -1,0 +1,13 @@
+{
+  "status": "REJECTED",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "1f2680741474a9421cdd6f75d46ecf4b20c03287235bd282501be4bf3d7610f5",
+  "change": "Reference-view fog density 0.003, maximum opacity 0.45, start distance 250 metres",
+  "review": [
+    "evidence/goal53/after/v883-haze-probe-airport-overview.png",
+    "evidence/goal53/after/v883-haze-active-aircraft-service-active-aircraft-service.png",
+    "evidence/goal53/after/v883-haze-cinematic-hero-cinematic-hero.png"
+  ],
+  "finding": "The stronger haze softened the horizon but washed out distant buildings and the overview. It did not resolve the sparse apron or simplified aircraft. Retained the v880 lighting baseline.",
+  "spend_usd": 0
+}

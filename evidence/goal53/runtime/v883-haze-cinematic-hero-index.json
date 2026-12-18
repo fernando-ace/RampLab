@@ -1,0 +1,41 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "58d99f646f591411ab6ea26b12f1b5f78ac69adc",
+  "executable_sha256": "1f2680741474a9421cdd6f75d46ecf4b20c03287235bd282501be4bf3d7610f5",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v883-haze-cinematic-hero-cinematic-hero.png",
+      "image_sha256": "d3a1e85fe5de682654692e48fda43f86508d8b1f430a9eda33356542b2f16ecb",
+      "receipt": "evidence\\goal53\\runtime\\v883-haze-cinematic-hero-cinematic-hero.tsv",
+      "receipt_sha256": "2880de97bcac89b88528ee3517e3750a8c726fcd0e3a97949bd17c91713449f7",
+      "capture_receipt": "evidence\\goal53\\runtime\\v883-haze-cinematic-hero-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "531ac4d2999adcaf2cbec4a88bb396ab01217a06ac7101254c28d105d7dbc3af",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 69.534,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.126648,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

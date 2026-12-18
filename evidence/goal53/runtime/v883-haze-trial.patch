@@ -1,0 +1,24 @@
+diff --git a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabDemoGameMode.cpp b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabDemoGameMode.cpp
+index d692bc28..2b6cfded 100644
+--- a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabDemoGameMode.cpp
++++ b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabDemoGameMode.cpp
+@@ -92,14 +92,13 @@ void ARampLabDemoGameMode::BeginPlay()
+             }
+             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
+                 auto* Fog = Haze->GetComponent();
+-                // The cinematic profile softens the distant rural terrain while
+-                // leaving the nearby aircraft and apron clear. Reference views
+-                // retain the original lighting profile.
+-                Fog->SetFogDensity(bCinematicLight ? 0.004f : 0.001f);
++                // Distance haze separates the distant rural terrain from the airport.
++                // Keep nearby aircraft and apron clear in both profiles.
++                Fog->SetFogDensity(bCinematicLight ? 0.004f : 0.003f);
+                 Fog->SetFogHeightFalloff(0.2f);
+                 Fog->SetFogInscatteringColor(FLinearColor(0.74f, 0.81f, 0.9f));
+-                Fog->SetFogMaxOpacity(bCinematicLight ? 0.55f : 0.18f);
+-                Fog->SetStartDistance(bCinematicLight ? 30000.0f : 60000.0f);
++                Fog->SetFogMaxOpacity(bCinematicLight ? 0.55f : 0.45f);
++                Fog->SetStartDistance(bCinematicLight ? 30000.0f : 25000.0f);
+                 UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport distance haze enabled: cinematic=%s"),
+                     bCinematicLight ? TEXT("true") : TEXT("false"));
+             }

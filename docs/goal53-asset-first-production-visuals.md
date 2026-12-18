@@ -5560,3 +5560,10 @@ The [75-second film](../evidence/goal53/ramplab-internship-v881-narrated.mp4) co
 ## Shot-aligned narration v882
 
 The [v882 film](../evidence/goal53/ramplab-internship-v882-narrated.mp4) retains the packaged v881 edit and replaces its reused voice track with a shot-aligned local narration. The [schedule](../evidence/goal53/runtime/v882-narration-schedule.json) and [audio provenance](../evidence/goal53/ramplab-internship-v882-narrated.json) record the timing. FFmpeg reports 75.08 seconds, 1920x1200 at 24 fps, stereo AAC, -23.8 LUFS integrated and -7.1 dBFS true peak. Subjective listening remains unverified.
+
+## Rejected distance-haze trial v883
+
+The [packaged haze trial](../evidence/goal53/runtime/v883-haze-assessment.json)
+softened the horizon but washed out the overview and distant buildings.
+The source change was reverted. The trial captures and patch are retained for
+review. The v880 lighting remains the accepted baseline.
