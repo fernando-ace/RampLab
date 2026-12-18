@@ -32,6 +32,8 @@ def main() -> None:
     parser.add_argument("--playback-speed", type=float, default=45)
     parser.add_argument("--cinematic-light", action="store_true", help="Use warm synthetic presentation lighting")
     parser.add_argument("--camera")
+    parser.add_argument("--follow-vehicle-id", type=int, help="Snapshot vehicle ID for Follow Vehicle")
+    parser.add_argument("--follow-distance-cm", type=float, help="Camera distance for Follow Vehicle")
     parser.add_argument("--start-second", type=int, default=0)
     parser.add_argument("--capture-delay", type=int, default=4)
     parser.add_argument("--baggage-detail", action="store_true",
@@ -54,6 +56,11 @@ def main() -> None:
         parser.error("Invalid simulation start second")
     if not 0.1 <= args.playback_speed <= 60:
         parser.error("Invalid playback speed")
+    if args.follow_vehicle_id is not None or args.follow_distance_cm is not None:
+        if (args.camera != "Follow Vehicle" or args.follow_vehicle_id is None
+                or args.follow_vehicle_id <= 0 or args.follow_distance_cm is None
+                or not 1500 <= args.follow_distance_cm <= 260000):
+            parser.error("Vehicle follow requires a positive ID and valid distance with Follow Vehicle")
     if args.baggage_detail and args.camera != "Demo Baggage Follow":
         parser.error("--baggage-detail requires --camera 'Demo Baggage Follow'")
     log_path = output.with_suffix(".runtime.log")
@@ -94,6 +101,9 @@ def main() -> None:
                 parser.error("Invalid camera name")
             command += ["-RampLabCameraPreset=" + args.camera.strip().replace(" ", "_"),
                         "-RampLabFixedCamera"]
+        if args.follow_vehicle_id is not None:
+            command += [f"-RampLabFollowVehicleId={args.follow_vehicle_id}",
+                        f"-RampLabFollowVehicleDistanceCm={args.follow_distance_cm:g}"]
         try:
             game_process = subprocess.Popen(command, cwd=game.parent)
             deadline = time.monotonic() + args.duration + 180
@@ -236,6 +246,8 @@ def main() -> None:
                 "scenario": recorder.portable_path(scenario),
                 "scenario_sha256": recorder.file_sha256(scenario),
                 "camera": args.camera, "baggage_detail_camera": args.baggage_detail,
+                "follow_vehicle_id": args.follow_vehicle_id,
+                "follow_distance_cm": args.follow_distance_cm,
                 "cinematic_light": args.cinematic_light,
                 "playback_speed": args.playback_speed, "target_fps": fps,
                 "simulation_start_second": args.start_second, "capture_delay_seconds": args.capture_delay,
