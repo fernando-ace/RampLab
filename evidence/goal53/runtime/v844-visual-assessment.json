@@ -1,0 +1,19 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "reference_index": "v844-shipping-reference-index.json",
+  "supplemental_indices": [
+    "v844-fuel-wheel-index.json",
+    "v844-fuel-follow-index.json"
+  ],
+  "inspection": "Direct visual inspection of actual packaged screenshots and contact sheet",
+  "findings": [
+    "The fixed overview still shows a broad, sparsely occupied apron and repetitive terrain.",
+    "The fuel truck follow shot keeps the vehicle in frame without the fixed-camera option.",
+    "The fuel truck wheel faces remain dark and its front bumper appears detached in the close-up. The alloy shading change does not establish production-quality geometry.",
+    "The fixed supplemental camera allowed the vehicle to drift partly out of frame."
+  ],
+  "visual_gate": "FAIL",
+  "portfolio_views_verified": false,
+  "performance_gate": "PASS on test host; see reference index",
+  "goal_complete": false
+}
