@@ -34,6 +34,8 @@ def main():
     parser.add_argument("--output-directory", required=True, type=Path)
     parser.add_argument("--resume", action="store_true", help="Reuse completed, hash-verified shots")
     parser.add_argument("--panorama-opening", action="store_true", help="Open on the busy apron and terminal in the five-aircraft replay")
+    parser.add_argument("--contextual-service", action="store_true",
+                        help="Use terminal-context and alternate service-side compositions")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
                                     (args.executable, args.scenario, args.output_directory))
@@ -45,6 +47,12 @@ def main():
     binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest() if binary.is_file() else None
     scenario_hash = hashlib.sha256(scenario.read_bytes()).hexdigest()
     shots = (("establishing", "CEO Apron Panorama", 2700, 8, False),) + SHOTS[1:] if args.panorama_opening else SHOTS
+    if args.contextual_service:
+        replacements = {
+            "service_detail": ("service_detail", "Demo Service Context", 1345, 12, False),
+            "late_service": ("late_service", "Demo Service Follow", 2395, 15, False),
+        }
+        shots = tuple(replacements.get(shot[0], shot) for shot in shots)
     for name, camera, start, duration, detail in shots:
         video = output / f"{name}.mp4"
         metadata = video.with_suffix(".json")
