@@ -1154,45 +1154,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             }
                             for (const int32 Index : {0, 2, 1, 0, 3, 2}) Triangles.Add(First + Index);
                         };
-                        struct FRepairBatch
-                        {
-                            TArray<FVector> Vertices, Normals;
-                            TArray<int32> Triangles;
-                            TArray<FVector2D> UVs;
-                        };
-                        FRepairBatch Repairs[3];
-                        FRandomStream RepairRandom(53061);
-                        const auto AddRepair = [&](double X0, double Y0, double X1, double Y1) {
-                            if (X1 - X0 < 5.0 || Y1 - Y0 < 5.0) return;
-                            const double CenterX = (X0 + X1) * 0.5, CenterY = (Y0 + Y1) * 0.5;
-                            bool bNearStand = false;
-                            for (const auto& Stand : Design.stands) {
-                                if (Stand.footprint.empty()) continue;
-                                double SX = 0.0, SY = 0.0;
-                                for (const auto& Point : Stand.footprint) { SX += Point.x_m; SY += Point.y_m; }
-                                SX /= static_cast<double>(Stand.footprint.size());
-                                SY /= static_cast<double>(Stand.footprint.size());
-                                if (FMath::Square(CenterX - SX) + FMath::Square(CenterY - SY) < 45.0 * 45.0) {
-                                    bNearStand = true;
-                                    break;
-                                }
-                            }
-                            if (RepairRandom.FRand() > (bNearStand ? 0.08f : 0.012f)) return;
-                            FRepairBatch& Batch = Repairs[RepairRandom.RandRange(0, 2)];
-                            const double Inset = 0.12;
-                            const double RepairZ = OperationalLayerOffsetCm + 8.45;
-                            const int32 First = Batch.Vertices.Num();
-                            Batch.Vertices.Append({
-                                ToLocal({X0 + Inset, Y0 + Inset}, RepairZ),
-                                ToLocal({X1 - Inset, Y0 + Inset}, RepairZ),
-                                ToLocal({X1 - Inset, Y1 - Inset}, RepairZ),
-                                ToLocal({X0 + Inset, Y1 - Inset}, RepairZ)});
-                            for (int32 Vertex = 0; Vertex < 4; ++Vertex) {
-                                Batch.Normals.Add(FVector::UpVector);
-                                Batch.UVs.Add(FVector2D::ZeroVector);
-                            }
-                            for (const int32 Index : {0, 1, 2, 0, 2, 3}) Batch.Triangles.Add(First + Index);
-                        };
+                        // Keep the continuous macro surface visible. Opaque replacement
+                        // rectangles made isolated pours look like oversized patches
+                        // in the packaged apron and live aircraft views. Service
+                        // wear is rendered separately at the authored stands.
                         FRandomStream JointRandom(53057);
                         // Construction pours are staggered across strips. Fine
                         // saw-cut grids are intentionally omitted at this distance.
@@ -1200,14 +1165,10 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         while (PreviousY < MaxY - 0.2) {
                             const double NextY = FMath::Min(MaxY - 0.1,
                                 PreviousY + static_cast<double>(JointRandom.FRandRange(19.0f, 25.0f)));
-                            double PreviousX = MinX + 0.1;
                             for (double X = MinX + JointRandom.FRandRange(4.0f, 18.0f);
                                  X < MaxX - 0.2; X += JointRandom.FRandRange(15.0f, 22.0f)) {
                                 AddJoint(X, PreviousY, X, NextY, JointRandom.FRandRange(0.035f, 0.055f));
-                                AddRepair(PreviousX, PreviousY, X, NextY);
-                                PreviousX = X;
                             }
-                            AddRepair(PreviousX, PreviousY, MaxX - 0.1, NextY);
                             if (NextY < MaxY - 0.2)
                                 AddJoint(MinX + 0.1, NextY, MaxX - 0.1, NextY, 0.05);
                             PreviousY = NextY;
@@ -1221,41 +1182,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Joints->SetMaterial(0, CreateMaterial(FLinearColor(0.18f, 0.19f, 0.20f)));
                         Joints->RegisterComponent();
                         StaticGeometry.Add(Joints);
-                        // Slight differences between replacement pours break up
-                        // the large apron slab. These surfaces are visual only
-                        // and stay inside the existing construction joints.
-                        const FLinearColor RepairColors[] = {
-                            FLinearColor(0.215f, 0.225f, 0.235f),
-                            FLinearColor(0.225f, 0.235f, 0.245f),
-                            FLinearColor(0.219f, 0.229f, 0.239f)};
-                        int32 RepairCount = 0;
-                        for (int32 Index = 0; Index < UE_ARRAY_COUNT(Repairs); ++Index) {
-                            FRepairBatch& Batch = Repairs[Index];
-                            if (Batch.Vertices.IsEmpty()) continue;
-                            auto* RepairMaterial = CreatePavementMaterial(ConcreteTexture,
-                                FLinearColor(0.62f, 0.63f, 0.64f), RepairColors[Index], 0.94f, 0.84f);
-                            if (RepairMaterial == nullptr) continue;
-                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
-                            RepairMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
-                            RepairMaterial->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
-                            RepairMaterial->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                            if (DemoApronMacroColor != nullptr) {
-                                RepairMaterial->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronMacroColor);
-                            }
-                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
-                            auto* Surface = NewObject<UProceduralMeshComponent>(this,
-                                *FString::Printf(TEXT("DemoApronReplacementPours_%d"), Index));
-                            Surface->SetupAttachment(SceneRoot);
-                            Surface->SetMobility(EComponentMobility::Static);
-                            Surface->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                            Surface->SetCastShadow(false);
-                            Surface->CreateMeshSection(0, Batch.Vertices, Batch.Triangles, Batch.Normals, Batch.UVs, {}, {}, false);
-                            Surface->SetMaterial(0, RepairMaterial);
-                            Surface->RegisterComponent();
-                            StaticGeometry.Add(Surface);
-                            RepairCount += Batch.Vertices.Num() / 4;
-                        }
-                        UE_LOG(LogRampLab, Display, TEXT("GOAL53_APRON_REPLACEMENT_POURS count=%d collision=false"), RepairCount);
+
                     }
                 }
 
