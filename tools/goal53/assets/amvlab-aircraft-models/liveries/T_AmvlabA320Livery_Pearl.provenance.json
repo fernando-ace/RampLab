@@ -4,8 +4,12 @@
   "upstream": "A320_nologo by amvlab, CC BY 4.0",
   "source_url": "https://github.com/amvlab/aircraft-models",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "changes": "Pearl enamel, narrow blue and gold cheatline, tail sweep, subtle panel joints and access panels; 2048px resampling.",
+  "changes": "Pearl enamel, narrow blue and gold cheatline, tail sweep, subtle panel joints, access panels and antialiased cabin glazing; 2048px resampling.",
+  "refined_window_counts": [
+    52,
+    52
+  ],
   "generator": "tools/goal53/generate_aircraft_pearl_livery.py",
   "output": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Pearl.png",
-  "output_sha256": "2e0fec9179b36fff3dfcef6635686d19a42f4d9381ee19d10fcfeca41449eb2e"
+  "output_sha256": "723e45e10215806aea477615485260afd90a822c31f1a3b8d5948daa9f52b373"
 }

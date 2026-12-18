@@ -25,6 +25,53 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def refine_cabin_windows(atlas, source):
+    """Replace the low-resolution source window edges with antialiased glazing."""
+    scale = 2
+    supersample = 4
+    counts = []
+    for sample_y, top, bottom in ((297, 292, 301), (671, 666, 675)):
+        dark = [x for x in range(180, 771) if max(source.getpixel((x, sample_y))) < 120]
+        groups = []
+        for x in dark:
+            if not groups or x > groups[-1][-1] + 2:
+                groups.append([x])
+            else:
+                groups[-1].append(x)
+        windows = [group for group in groups if 3 <= group[-1] - group[0] + 1 <= 7]
+        if not 48 <= len(windows) <= 56:
+            raise ValueError(f"Unexpected cabin window count at row {sample_y}: {len(windows)}")
+        counts.append(len(windows))
+        for group in windows:
+            center = (group[0] + group[-1]) * 0.5
+            left, right = math.floor(center - 4.4), math.ceil(center + 4.4)
+            box = (left * scale, top * scale, right * scale, bottom * scale)
+            width, height = (box[2] - box[0]) * supersample, (box[3] - box[1]) * supersample
+            patch = Image.new("RGB", (width, height))
+            draw = ImageDraw.Draw(patch)
+            # Interpolate the neighboring paint and stripe through the old
+            # window. This preserves the waterline beneath the new glazing.
+            for py in range(height):
+                ay = min(atlas.height - 1, box[1] + py // supersample)
+                a = atlas.getpixel((box[0] - 1, ay))
+                b = atlas.getpixel((box[2], ay))
+                for px in range(width):
+                    t = px / max(1, width - 1)
+                    patch.putpixel((px, py), tuple(round(a[i] * (1 - t) + b[i] * t) for i in range(3)))
+            unit = scale * supersample
+            cx = (center - left + 0.5) * unit
+            cy = (sample_y - top + 0.35) * unit
+            def bounds(rx, ry, offset=0.0):
+                return (round(cx-rx*unit), round(cy-ry*unit+offset*unit),
+                        round(cx+rx*unit), round(cy+ry*unit+offset*unit))
+            draw.rounded_rectangle(bounds(2.45, 3.65), radius=round(1.65*unit), fill=(76, 91, 99))
+            draw.rounded_rectangle(bounds(1.85, 2.95), radius=round(1.35*unit), fill=(24, 42, 54))
+            draw.rounded_rectangle(bounds(1.35, 1.15, -1.25), radius=round(0.65*unit), fill=(53, 78, 92))
+            patch = patch.resize((box[2]-box[0], box[3]-box[1]), Image.Resampling.LANCZOS)
+            atlas.paste(patch, box[:2])
+    return counts
+
+
 def main():
     source = Image.open(SOURCE).convert("RGB")
     if source.size != (1024, 1024):
@@ -109,6 +156,7 @@ def main():
     mask = mask.resize(result.size, Image.Resampling.NEAREST)
     detail.putalpha(Image.composite(detail.getchannel("A"), Image.new("L", result.size), mask))
     result = Image.alpha_composite(result.convert("RGBA"), detail).convert("RGB")
+    window_counts = refine_cabin_windows(result, source)
     result.save(OUTPUT, optimize=True)
     manifest = {
         "source": SOURCE.relative_to(ROOT).as_posix(),
@@ -116,7 +164,8 @@ def main():
         "upstream": "A320_nologo by amvlab, CC BY 4.0",
         "source_url": "https://github.com/amvlab/aircraft-models",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "changes": "Pearl enamel, narrow blue and gold cheatline, tail sweep, subtle panel joints and access panels; 2048px resampling.",
+        "changes": "Pearl enamel, narrow blue and gold cheatline, tail sweep, subtle panel joints, access panels and antialiased cabin glazing; 2048px resampling.",
+        "refined_window_counts": window_counts,
         "generator": Path(__file__).resolve().relative_to(ROOT).as_posix(),
         "output": OUTPUT.relative_to(ROOT).as_posix(),
         "output_sha256": digest(OUTPUT),
