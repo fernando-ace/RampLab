@@ -1,0 +1,9 @@
+{
+  "status": "REJECTED",
+  "source_commit": "f18b7cfe",
+  "reverted_in": "0734c410",
+  "runtime": "Packaged Win64 Shipping",
+  "review": "evidence/goal53/v895-surface-comparison.jpg",
+  "finding": "The physical-scale response made the apron pattern more apparent in the service view without a meaningful improvement to the wide composition. The prior surface was restored.",
+  "spend_usd": 0
+}
