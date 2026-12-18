@@ -40,6 +40,7 @@ class LauncherResolutionTest(unittest.TestCase):
                          "goal53-remote-aircraft-shipping-v851",
                          "goal53-apron-ready-v856",
                          "goal53-continuous-apron-v857",
+                         "goal53-civic-terminal-v860",
                          "goal53-live-demo-package"):
                 path = root / "artifacts" / name / "Windows/RampLabViewer.exe"
                 path.parent.mkdir(parents=True)

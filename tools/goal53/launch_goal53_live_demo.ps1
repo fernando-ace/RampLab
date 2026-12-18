@@ -19,6 +19,7 @@ try {
     if (-not $Executable) {
         $candidates = @(
             '.\artifacts\goal53-live-demo-package\Windows\RampLabViewer.exe',
+            '.\artifacts\goal53-civic-terminal-v860\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-continuous-apron-v857\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-apron-ready-v856\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-remote-aircraft-shipping-v851\Windows\RampLabViewer.exe',
