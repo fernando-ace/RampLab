@@ -1,0 +1,23 @@
+{
+  "asset": "SM_RampLabCivicTerminal",
+  "generator": "tools/goal53/generate_original_civic_terminal.py",
+  "license": "Original project-owned geometry and materials; no third-party inputs.",
+  "units": "metres; +Y faces apron before viewer rotation",
+  "blender_version": "5.2.3 LTS",
+  "lods": [
+    {
+      "lod": 0,
+      "polygons": 30125
+    },
+    {
+      "lod": 1,
+      "polygons": 18757
+    },
+    {
+      "lod": 2,
+      "polygons": 6587
+    }
+  ],
+  "source": "tools/goal53/assets/original-civic-terminal/SM_RampLabCivicTerminal.fbx",
+  "sha256": "889090127ae8249454e7e0d0d2d623c229ca9c3e70de0ed8a5eac0913a8e2709"
+}
