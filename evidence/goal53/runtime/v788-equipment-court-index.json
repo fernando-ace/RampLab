@@ -1,0 +1,41 @@
+{
+  "source_commit": "1a6a5f8f2ebfa99485e392c5b16663a684ebe277",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "Equipment Court",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-court-camera-dev-v787/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 100.0,
+  "playback_speed": 10.0,
+  "screenshot_delay_seconds": 10.0,
+  "capture": {
+    "id": "v788-equipment-court",
+    "camera": "Equipment Court",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "1a6a5f8f2ebfa99485e392c5b16663a684ebe277",
+    "image": "evidence/goal53/after/v788-equipment-court-v788-equipment-court.png",
+    "image_sha256": "66D7225ECE579D406F367BBE4E2BC7EC7323422841E401815FA1DD775BF5E79B",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v788-equipment-court-v788-equipment-court.log",
+    "runtime_log_sha256": "321CA55958D18D2CBEBF72E4DCBC01BC4DDB1866DE9EBFDAAF7F3B77BF519853",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      67.5,
+      71.0
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  }
+}

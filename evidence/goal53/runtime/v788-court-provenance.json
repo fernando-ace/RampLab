@@ -1,0 +1,10 @@
+{
+  "source_commit": "f65d4a65",
+  "build_working_tree": true,
+  "development_binary_sha256": "59452f921d426f831adec56a126a426804648663b6ddfcf6cbe6d1691449cae3",
+  "shipping_binary_sha256": "2c5dd59960771b8ddf5ffbea5851acf5e7a5b47543203b174b1a14640872c0f3",
+  "capture": "evidence/goal53/runtime/v788-equipment-court-index.json",
+  "review": "The packaged court shows recognizable parked baggage trains, belt loader and fuel truck. These are static scenery. Wide views still have substantial empty apron.",
+  "build_method": "Code-only overlays on immutable cooked content",
+  "spend_usd": 0
+}
