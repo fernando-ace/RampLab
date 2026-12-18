@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--scenario", required=True, type=Path)
     parser.add_argument("--output-directory", required=True, type=Path)
     parser.add_argument("--resume", action="store_true", help="Reuse completed, hash-verified shots")
+    parser.add_argument("--panorama-opening", action="store_true", help="Open on the busy apron and terminal in the five-aircraft replay")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
                                     (args.executable, args.scenario, args.output_directory))
@@ -43,7 +44,8 @@ def main():
     binary = executable.parent / "RampLabViewer/Binaries/Win64/RampLabViewer-Win64-Shipping.exe"
     binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest() if binary.is_file() else None
     scenario_hash = hashlib.sha256(scenario.read_bytes()).hexdigest()
-    for name, camera, start, duration, detail in SHOTS:
+    shots = (("establishing", "CEO Apron Panorama", 2700, 8, False),) + SHOTS[1:] if args.panorama_opening else SHOTS
+    for name, camera, start, duration, detail in shots:
         video = output / f"{name}.mp4"
         metadata = video.with_suffix(".json")
         if args.resume and video.is_file() and metadata.is_file():

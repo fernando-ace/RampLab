@@ -2575,7 +2575,8 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
     float PresentationYaw = CameraYaw;
     float PresentationPitch = CameraPitch;
     if (Subsystem != nullptr && Subsystem->IsDemoMode()
-        && (AppliedCameraPreset == TEXT("CEO Hero") || AppliedCameraPreset == TEXT("CEO Establishing"))) {
+        && (AppliedCameraPreset == TEXT("CEO Hero") || AppliedCameraPreset == TEXT("CEO Establishing")
+            || AppliedCameraPreset == TEXT("CEO Apron Panorama"))) {
         const float CameraPhase = static_cast<float>(GetWorld()->GetTimeSeconds()) * 0.27f;
         PresentationYaw += 6.0f * FMath::Sin(CameraPhase);
         PresentationPitch += 1.2f * FMath::Sin(CameraPhase * 0.7f);
@@ -2615,6 +2616,12 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({-30.0, 410.0}, 500.0f); CameraDistance = 20000.0f;
         CameraYaw = -55.0f; CameraPitch = -9.0f;
         CameraComponent->SetFieldOfView(48.0f);
+    } else if (bDemoAirport && Preset == TEXT("CEO Apron Panorama")) {
+        // Frame two adjacent stands with the terminal behind them. This
+        // supplemental presentation view leaves the fixed suite unchanged.
+        CameraFocus = ToWorld({-100.0, 310.0}, 320.0f); CameraDistance = 23000.0f;
+        CameraYaw = -60.0f; CameraPitch = -16.0f;
+        CameraComponent->SetFieldOfView(54.0f);
     } else if (bDemoAirport && Preset == TEXT("Portfolio Overview")) {
         // Establish the fictional airfield with terminal and stand activity at
         // a readable scale. This demo-only preset does not alter fixed Goal 53
