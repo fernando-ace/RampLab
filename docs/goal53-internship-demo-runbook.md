@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v791-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second review film](../evidence/goal53/ramplab-internship-v812-review.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -11,9 +11,9 @@
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The default uses the local v787 warm-light Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. Keep the film available as a fallback.
+The default uses the local v807 warm-light Shipping package and `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. The [v813 Shipping launch](../evidence/goal53/runtime/v813-frontage-launch-assessment.json) produced a first frame and completed the replay. A Windows firewall prompt was observed during interactive inspection. No permission was granted or security setting changed. Keep the film available as a fallback.
 
-For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v791-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs and remains a review draft.
+For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v812-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert follows the assigned fuel truck.
 
 ## Build the viewer
 
@@ -26,7 +26,7 @@ python tools\goal53\generate_internship_live_demo_scenario.py --check
 .\tools\goal53\launch_goal53_live_demo.ps1 -Executable '.\artifacts\goal53-presenter-shipping-local\Windows\RampLabViewer.exe' -Windowed
 ```
 
-The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v787 package includes the cinematic director and warm-light presentation profile. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
+The packaging script uses a short filesystem cook path and stages a Shipping package. The clean cook and stage were verified with v542. The local v807 package includes the cinematic director, warm-light presentation profile and maintenance court. The launcher default expects that local package; use the explicit path above for a fresh build. The cook directory must be new. Unreal may use its local derived-data cache. For performance evidence, build a Development package and run the original fixed-view and warmed-Overview suite. Video readback and encoding affect runtime performance.
 
 ## Rebuild the review film
 
@@ -200,3 +200,29 @@ The [v748 packaged check](../evidence/goal53/runtime/v748-camera-hold-check.log)
 The [v760 film](../evidence/goal53/ramplab-internship-v760-review.mp4) combines the updated Shipping main capture with earlier packaged detail shots. Its [source manifest](../evidence/goal53/runtime/v760-warm-film-sources.json) records hashes. The cut remains a review draft; use it as a fallback if the live run fails.
 
 The presenter panel’s **Staging Court** camera shows parked, non-operational equipment. The [v792 Shipping launch](../evidence/goal53/runtime/v792-court-launch-assessment.json) verified the first frame and completed the short replay with one reassignment and zero collisions. Manual button interaction remains unverified.
+
+## Reproduce the current frontage review cut
+
+Capture the Shipping build into a new local directory. The capture requires
+Python 3.11, FFmpeg and the packaged viewer. It launches the actual viewer
+separately for each shot. Capture timing can vary between runs.
+
+```powershell
+python tools/goal53/capture_goal53_frontage_film.py --executable artifacts/goal53-frontage-shipping-v807/Windows/RampLabViewer.exe --scenario scenarios/internship_cinematic_showcase.yaml --output-directory artifacts/NEW-frontage-film
+```
+
+The recorded [v812 manifest](../evidence/goal53/runtime/v812-frontage-film-sources.json)
+binds the source clips and simulator event trace by SHA-256. Source clips and
+the packaged executable are local build artifacts. To rebuild from the recorded
+sources on the machine that holds them, run
+
+```powershell
+python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v812-frontage-film-sources.json --check
+python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v812-frontage-film-sources.json --output-directory artifacts/NEW-frontage-rebuild
+```
+
+For a newly captured set, add an `events` object with the path and SHA-256 of
+the matching simulator event trace to its generated `sources.json` before
+rebuilding. The recorded trace is
+[evidence/goal53/runtime/v774-cinematic-events.jsonl](../evidence/goal53/runtime/v774-cinematic-events.jsonl).
+Review the footage and recovery captions before presenting.
