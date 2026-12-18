@@ -1,0 +1,12 @@
+{
+  "command": "ctest --test-dir build -C Release --output-on-failure",
+  "exit_code": 0,
+  "passed": 232,
+  "failed": 0,
+  "total_seconds": 86.58,
+  "log": "evidence\\goal53\\runtime\\v850-ctest.log",
+  "log_sha256": "677df4b6a4512410c2180858e87f3e093b1076b7f3e18944654c05327e0de1bd",
+  "log_encoding": "UTF-8 LF, normalized from shell redirection",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
