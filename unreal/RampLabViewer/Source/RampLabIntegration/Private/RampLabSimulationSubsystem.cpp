@@ -20,6 +20,7 @@
 #include "Widgets/SOverlay.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SExpandableArea.h"
+#include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Text/STextBlock.h"
@@ -702,7 +703,13 @@ void URampLabSimulationSubsystem::AttachControlPanel()
         TSharedRef<SWidget> PanelBody = SNew(SBox)
             .WidthOverride(455.0f)
             .HeightOverride(850.0f)
-            [ SNew(SRampLabControlPanel).Subsystem(this) ];
+            [
+                SNew(SScrollBox)
+                + SScrollBox::Slot()
+                [
+                    SNew(SRampLabControlPanel).Subsystem(this)
+                ]
+            ];
         TSharedRef<SWidget> PanelContent = PanelBody;
         if (bCompactControls) {
             PanelContent = SNew(SBox).WidthOverride(455.0f)
