@@ -66,7 +66,7 @@ def main():
     if "departure" in paths:
         flags.extend(("--departure-input", paths["departure"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
-        "--output", edit, "--service-detail-start", 8, "--context-start", record.get("context_start", 8), *flags)
+        "--output", edit, "--service-detail-start", record.get("service_detail_start", 8), "--context-start", record.get("context_start", 8), *flags)
     run("add_goal53_original_score.py", "--input", edit, "--output", score, "--duration", 75)
     run("add_goal53_recovery_trace.py", "--input", score, "--events", events, "--output", final)
     (output / "film-provenance.json").write_text(json.dumps({
