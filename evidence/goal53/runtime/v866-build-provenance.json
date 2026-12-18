@@ -1,0 +1,12 @@
+{
+  "source_commit": "7b871aedb5c308f8faa5ce0aff07deb1fc2b3ceb",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "140d84747eff351e4ef400fe312a28288ba4548fd75719b1b95dab6a052619c1",
+  "method": "Code-only overlay on v861 cooked package",
+  "changes": [
+    "Irregular landside woodlots replace circular groves",
+    "Collisionless taxiway and apron corner fillets",
+    "Exact clipping at authored surface boundaries"
+  ],
+  "spend_usd": 0
+}

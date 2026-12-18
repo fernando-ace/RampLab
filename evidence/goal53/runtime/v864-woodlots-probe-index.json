@@ -1,0 +1,68 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "eba206b30ee201dad1ce86cc9eb68b3d96eabf45",
+  "executable_sha256": "31b7e2bd33a0bae4b0e19daf301bc5e742429e8fc2f3b3249360a72313b1e8dc",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 96,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v864-woodlots-probe-airport-overview.png",
+      "image_sha256": "9204657f221413e231e0520f4f4795c6547da445af2668f1b176f4fa88cbf753",
+      "receipt": "evidence\\goal53\\runtime\\v864-woodlots-probe-airport-overview.tsv",
+      "receipt_sha256": "fa49ee7d0b005a57a5ed04816e0420633caa341d0b123dcf71d8024df10685eb",
+      "capture_receipt": "evidence\\goal53\\runtime\\v864-woodlots-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "df1b1623ce673df3643e0afb2e17dc20a3dfa9c667c2f0bceae90a400e9fe9cb",
+      "samples": [
+        {
+          "wall_seconds": 5.017,
+          "fps": 49.834,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v864-woodlots-probe-low-angle-aircraft.png",
+      "image_sha256": "06ae74f3aebaeb0244ec7fe6236667298c62540372a44a60984ef39d1f00c933",
+      "receipt": "evidence\\goal53\\runtime\\v864-woodlots-probe-low-angle-aircraft.tsv",
+      "receipt_sha256": "ec56a11e25fa9ecbfde9f98e6033e01433908bff34ec36c4acb8cb15d25cb311",
+      "capture_receipt": "evidence\\goal53\\runtime\\v864-woodlots-probe-low-angle-aircraft.tsv.capture",
+      "capture_receipt_sha256": "d0884167826cc858722dfb45220ae8841ca22aff80ba46821456ec94c1b5dd0d",
+      "samples": [
+        {
+          "wall_seconds": 5.001,
+          "fps": 52.585,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Ramp Level"
+        }
+      ]
+    }
+  ]
+}

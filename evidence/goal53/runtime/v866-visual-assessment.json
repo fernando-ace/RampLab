@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v866-shipping-review-contact.jpg",
+    "v865-fillet-compare (local review)"
+  ],
+  "findings": [
+    "Curved taxiway corners improve the visual transition between the apron and taxiway. Exact boundary clipping prevents gaps in the visual road strips.",
+    "Landside woodlots replace circular tree clusters. The broad apron is still sparse and aircraft and GSE close-ups remain simplified.",
+    "Three portfolio-worthy views remain unproven. No simulator geometry, routing or safety rules changed."
+  ],
+  "spend_usd": 0
+}

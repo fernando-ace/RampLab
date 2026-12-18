@@ -1,0 +1,102 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "5b374b76d5139e3ce53165400f8d2d81fbd14308",
+  "executable_sha256": "e481a263c1de7d51f0bca2c09fb8f0338aa7ef7e1f9082162ece90f1fc97eadf",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 96,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v865-fillet-probe-airport-overview.png",
+      "image_sha256": "ed3607967022a34542e84f7f9e291707ab62f6280e6484176de98decaa9f71cd",
+      "receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-airport-overview.tsv",
+      "receipt_sha256": "e51203dfe5c05cea6b0dd64b523918bd19f2c3812a3fb6d31dfefabf551b4d27",
+      "capture_receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "df1b1623ce673df3643e0afb2e17dc20a3dfa9c667c2f0bceae90a400e9fe9cb",
+      "samples": [
+        {
+          "wall_seconds": 5.014,
+          "fps": 49.666,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.01,
+          "fps": 52.631,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 85,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v865-fillet-probe-apron-operation.png",
+      "image_sha256": "32a3673a71901ee1b6ef8c21230d3e3fb023029994fff31540f8542e72fcda93",
+      "receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-apron-operation.tsv",
+      "receipt_sha256": "791f4a021a84067858408b83556791a2bfa69e7e85acc8176580105eab9db9ed",
+      "capture_receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "b6528a6b9e7d9a656e58176d7ffec7b266149ee2c8073f99a3b891e935d5a339",
+      "samples": [
+        {
+          "wall_seconds": 5.006,
+          "fps": 60.526,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.191353,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 79,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v865-fillet-probe-low-angle-aircraft.png",
+      "image_sha256": "81dfedafa4ca97edb32b3e1d7dc803eb112a15b382f8736d990110513902d9b9",
+      "receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-low-angle-aircraft.tsv",
+      "receipt_sha256": "8b827ddc12490e04ae41e25062f9510ec9f43a72f18080726c40bf1b3b44332a",
+      "capture_receipt": "evidence\\goal53\\runtime\\v865-fillet-probe-low-angle-aircraft.tsv.capture",
+      "capture_receipt_sha256": "5e1cb4236bdcf562b72354dc2fcc696d824d560ddfe8aef318b97c5c3362c012",
+      "samples": [
+        {
+          "wall_seconds": 5.013,
+          "fps": 56.054,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.208098,
+          "camera": "Ramp Level"
+        }
+      ]
+    }
+  ]
+}
