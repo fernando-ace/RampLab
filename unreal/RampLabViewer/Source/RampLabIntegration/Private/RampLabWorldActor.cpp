@@ -329,9 +329,11 @@ void ARampLabWorldActor::BeginPlay()
         && Subsystem->GetScenarioName().Equals(TEXT("internship_showcase"), ESearchCase::IgnoreCase);
     const bool bInternshipLiveDemo = bDemoAirport && Subsystem != nullptr
         && Subsystem->GetScenarioName().Equals(TEXT("internship_live_demo"), ESearchCase::IgnoreCase);
+    const bool bCinematicShowcase = bDemoAirport && Subsystem != nullptr
+        && Subsystem->GetScenarioName().Equals(TEXT("internship_cinematic_showcase"), ESearchCase::IgnoreCase);
     const FString InitialCameraPreset = bHasRequestedCameraPreset
-        ? RequestedCameraPreset : ((bInternshipShowcase || bInternshipLiveDemo) ? TEXT("CEO Hero")
-            : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview")));
+        ? RequestedCameraPreset : ((bInternshipShowcase || bInternshipLiveDemo || bCinematicShowcase)
+            ? TEXT("CEO Establishing") : (bDemoAirport ? TEXT("Airport Overview") : TEXT("KAUO Overview")));
     if (bHasRequestedCameraPreset && Subsystem != nullptr)
         Subsystem->SetCameraPreset(InitialCameraPreset);
     ApplyCameraPreset(InitialCameraPreset);
@@ -565,8 +567,11 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             DesiredPreset = TEXT("Service Roads");
         }
         if (DesiredStage != DemoCameraStage || AppliedCameraPreset != DesiredPreset) {
+            // The first shot should be composed immediately. Blending from the
+            // uninitialized camera transform exposes empty terrain at startup.
+            const bool bFirstDemoShot = DemoCameraStage < 0;
             DemoCameraStage = DesiredStage;
-            if (CameraComponent != nullptr) {
+            if (CameraComponent != nullptr && !bFirstDemoShot) {
                 DemoCameraTransitionStartLocation = CameraComponent->GetComponentLocation();
                 DemoCameraTransitionStartRotation = CameraComponent->GetComponentRotation();
                 DemoCameraTransitionElapsed = 0.0f;
