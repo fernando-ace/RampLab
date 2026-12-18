@@ -92,12 +92,16 @@ void ARampLabDemoGameMode::BeginPlay()
             }
             if (auto* Haze = GetWorld()->SpawnActor<AExponentialHeightFog>()) {
                 auto* Fog = Haze->GetComponent();
-                Fog->SetFogDensity(0.001f);
+                // The cinematic profile softens the distant rural terrain while
+                // leaving the nearby aircraft and apron clear. Reference views
+                // retain the original lighting profile.
+                Fog->SetFogDensity(bCinematicLight ? 0.004f : 0.001f);
                 Fog->SetFogHeightFalloff(0.2f);
                 Fog->SetFogInscatteringColor(FLinearColor(0.74f, 0.81f, 0.9f));
-                Fog->SetFogMaxOpacity(0.18f);
-                Fog->SetStartDistance(60000.0f);
-                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport distance haze enabled: density=0.001 start=600m max_opacity=0.18"));
+                Fog->SetFogMaxOpacity(bCinematicLight ? 0.55f : 0.18f);
+                Fog->SetStartDistance(bCinematicLight ? 30000.0f : 60000.0f);
+                UE_LOG(LogRampLab, Display, TEXT("Synthetic Demo Airport distance haze enabled: cinematic=%s"),
+                    bCinematicLight ? TEXT("true") : TEXT("false"));
             }
         }
         if (FParse::Param(FCommandLine::Get(), TEXT("RampLabHideControlPanel")))
