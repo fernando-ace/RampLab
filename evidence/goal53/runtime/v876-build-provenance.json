@@ -1,0 +1,11 @@
+{
+  "source_commit": "bb7e78547ccfd02a0e812f2232a82efcf8761b16",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "55c2e38708ab3384f6b0e7788ae3f7a48e6f8ca22f49bfb79720ea6e47dc044a",
+  "method": "Code-only Shipping overlay on v861 cooked package",
+  "changes": [
+    "Fractional visual journey sampling",
+    "Aircraft interpolation between authoritative snapshots with bounded lag"
+  ],
+  "spend_usd": 0
+}

@@ -70,14 +70,14 @@ cannot establish readiness. Preserve failed and historical evidence.
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [v873 Shipping review](../evidence/goal53/v873-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
+| Airport realism and three portfolio views | FAIL. The [v876 Shipping review](../evidence/goal53/v876-shipping-review-contact.jpg) shows the original civic terminal, flared pads and static display aircraft. Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups remain simplified. Three portfolio-worthy views remain unproven. |
 | Taxi, baggage and turnarounds | PASS for recorded simulation and packaged event evidence. The [v770 Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) records five completions, one reassignment and zero collisions or unresolved requests. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded evidence. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) and [five-aircraft events](../evidence/goal53/runtime/v774-cinematic-events.jsonl) show the outage and backup reassignment. |
-| Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v874-narrated.mp4), [contact sheet](../evidence/goal53/v874-film-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v874-narrated.json) document packaged footage at normal simulation speed. Separate deterministic runs supply the shots. The opening uses the new apron panorama. The service-context cut shows the assigned baggage train alongside the aircraft and terminal. Repeated framing remains and subjective listening quality is unverified. |
-| Live workflow | PARTIAL. The [v873 Shipping replay](../evidence/goal53/runtime/v873-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v873-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
+| Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v877-narrated.mp4), [contact sheet](../evidence/goal53/v877-film-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v877-narrated.json) document packaged footage at normal simulation speed. Separate deterministic runs supply the shots. The opening uses the new apron panorama. The service-context cut shows the assigned baggage train alongside the aircraft and terminal. Repeated framing remains and subjective listening quality is unverified. |
+| Live workflow | PARTIAL. The [v876 Shipping replay](../evidence/goal53/runtime/v876-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests. The [opening](../evidence/goal53/after/v876-live-first-frame.png) rendered successfully. Earlier interactive rehearsal recorded scrolling and camera hold. A Windows firewall prompt was observed previously; no permission was granted. |
 | GitHub documentation | UPDATED. The [README](../README.md) includes architecture, runtime evidence, limitations and launch instructions. The [runbook](goal53-internship-demo-runbook.md) records the presenter workflow. |
-| Runtime performance | PASS on the test host. The [v873 Shipping suite](../evidence/goal53/runtime/v873-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 48.702 to 70.952 FPS, warmed Overview from 52.717 to 56.025 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
-| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v873 CTest run](../evidence/goal53/runtime/v873-ctest.log) passed 232/232. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
+| Runtime performance | PASS on the test host. The [v876 Shipping suite](../evidence/goal53/runtime/v876-shipping-reference-index.json) covers 12 fixed views and warmed Overview. Fixed samples range from 66.686 to 91.529 FPS, warmed Overview from 69.940 to 71.360 FPS, with zero sampled frames over 500 ms. Earlier misses remain recorded. |
+| Determinism and safety | PASS for [repeated seed-42 and seed-50 cinematic runs](../evidence/goal53/runtime/v765-cinematic-simulation-regression.json). The [v876 CTest run](../evidence/goal53/runtime/v876-ctest.log) passed 233/233. Existing simulator authority and safety checks remain intact. KAUO remains DATA_BLOCKED and spend is zero. |
 
 The [v817 apron trial](../evidence/goal53/runtime/v817-pours-assessment.json) was rejected after packaged inspection showed conspicuous square patches. The source was restored to the v809 baseline. The trial passed builds and a four-view spot check only.
 
@@ -5506,3 +5506,25 @@ and [edit decisions](../evidence/goal53/runtime/v874-film-edit.json) bind
 the source shots. The [visual review](../evidence/goal53/runtime/v873-visual-assessment.json)
 still finds sparse wide views and simplified aircraft surfaces. The film
 remains a review draft. Goal 53 remains active.
+
+
+## Snapshot motion and packaged presentation — v876 and v877
+
+The [v876 Shipping build](../evidence/goal53/runtime/v876-build-provenance.json)
+interpolates aircraft between authoritative snapshots and samples fractional
+vehicle journeys for presentation. It never predicts across long gaps or seeks.
+The [fixed suite](../evidence/goal53/runtime/v876-shipping-reference-index.json)
+passed at 66.686–91.529 FPS, with warmed Overview at 69.940–71.360 FPS and zero
+sampled frames over 500 ms. [CTest](../evidence/goal53/runtime/v876-ctest.log)
+passed 233/233. The [live trace](../evidence/goal53/runtime/v876-live-presenter-trace.json)
+records two completed turnarounds, one reassignment and zero collisions or
+unresolved requests.
+
+The [v877 film](../evidence/goal53/ramplab-internship-v877-narrated.mp4)
+combines separate normal-speed Shipping runs. Its
+[provenance](../evidence/goal53/ramplab-internship-v877-narrated.json) and
+[contact sheet](../evidence/goal53/v877-film-review-contact.jpg) document the
+edit. The [visual assessment](../evidence/goal53/runtime/v876-visual-assessment.json)
+remains FAIL. Wide apron views are sparse and uniform, close-ups retain
+simplified surfaces, and three portfolio-worthy views remain unproven. Audio
+listening and final physical presenter sign-off remain unverified.
