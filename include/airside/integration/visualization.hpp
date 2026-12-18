@@ -34,6 +34,13 @@ struct JourneySample {
     double segment_progress{0.0};
 };
 
+// Fractional playback time is for rendering only; the simulator retains its
+// discrete clock and authoritative route segments.
+[[nodiscard]] std::optional<JourneySample> sample_journey_at_seconds(
+    const VehicleJourneySnapshot& journey,
+    std::span<const RoadNodeSnapshot> nodes,
+    double playback_seconds) noexcept;
+
 [[nodiscard]] std::optional<JourneySample> sample_journey(
     const VehicleJourneySnapshot& journey,
     std::span<const RoadNodeSnapshot> nodes,

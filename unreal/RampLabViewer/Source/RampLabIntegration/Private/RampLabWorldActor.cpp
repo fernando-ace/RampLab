@@ -1184,6 +1184,7 @@ void ARampLabWorldActor::ClearTopology()
     AircraftWingActors.Empty();
     AircraftCabinWindows.Empty();
     AircraftDetailActors.Empty();
+    AircraftPresentationPoses.Empty();
     VehicleActors.Empty();
     VehicleDetailActors.Empty();
     VehicleAccessoryActors.Empty();
@@ -1401,11 +1402,46 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
             StandPosition.y_m + std::sin(Aircraft.surface_heading_rad)};
         const FVector WorldForward = ToWorld(HeadingPoint) - ToWorld(StandPosition);
-        const float WorldYaw = FMath::RadiansToDegrees(FMath::Atan2(WorldForward.Y, WorldForward.X));
+        const float TargetYaw = FMath::RadiansToDegrees(FMath::Atan2(WorldForward.Y, WorldForward.X));
+        const bool bTaxiing = Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate";
+        const int64 SnapshotSecond = Snapshot.simulation_time.count();
+        const double PlaybackSeconds = PlaybackSubsystem == nullptr
+            ? static_cast<double>(SnapshotSecond) : PlaybackSubsystem->GetPresentationPlaybackSeconds();
+        FAircraftPresentationPose* ExistingPose = AircraftPresentationPoses.Find(Aircraft.id.value());
+        if (ExistingPose == nullptr) {
+            FAircraftPresentationPose Initial;
+            Initial.PreviousPosition = Initial.CurrentPosition = TargetPosition;
+            Initial.PreviousYaw = Initial.CurrentYaw = TargetYaw;
+            Initial.PreviousSecond = Initial.CurrentSecond = SnapshotSecond;
+            ExistingPose = &AircraftPresentationPoses.Add(Aircraft.id.value(), Initial);
+        }
+        auto& Pose = *ExistingPose;
+        if (SnapshotSecond != Pose.CurrentSecond) {
+            const int64 Elapsed = SnapshotSecond - Pose.CurrentSecond;
+            // Interpolate between two confirmed snapshots with one sample of
+            // presentation latency. Never predict across a seek or a long gap.
+            if (bTaxiing && Elapsed > 0 && Elapsed <= 2
+                && FVector::Dist2D(Pose.CurrentPosition, TargetPosition) <= 5000.0 * Elapsed) {
+                Pose.PreviousPosition = Pose.CurrentPosition;
+                Pose.PreviousYaw = Pose.CurrentYaw;
+                Pose.PreviousSecond = Pose.CurrentSecond;
+            } else {
+                Pose.PreviousPosition = TargetPosition;
+                Pose.PreviousYaw = TargetYaw;
+                Pose.PreviousSecond = SnapshotSecond;
+            }
+            Pose.CurrentSecond = SnapshotSecond;
+        }
+        Pose.CurrentPosition = TargetPosition;
+        Pose.CurrentYaw = TargetYaw;
+        const double Interval = static_cast<double>(Pose.CurrentSecond - Pose.PreviousSecond);
+        const float Alpha = Interval > 0.0 ? static_cast<float>(FMath::Clamp(
+            (PlaybackSeconds - static_cast<double>(Pose.CurrentSecond)) / Interval, 0.0, 1.0)) : 1.0f;
+        const FVector Position = FMath::Lerp(Pose.PreviousPosition, Pose.CurrentPosition, Alpha);
+        const float WorldYaw = Pose.PreviousYaw
+            + FMath::FindDeltaAngleDegrees(Pose.PreviousYaw, Pose.CurrentYaw) * Alpha;
         const FRotator PlanRotation(0.0f, WorldYaw, 0.0f);
         const FRotator FuselageTarget = PlanRotation;
-        const FVector Position = (Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate")
-            ? FMath::VInterpTo(Actor->GetActorLocation(), TargetPosition, PresentationDeltaSeconds, 4.0f) : TargetPosition;
         // StaticMeshActor's mesh is its root. Apply the FBX axis correction
         // to each rendered pose, and interpolate in simulator heading space.
         const FQuat MeshAlignment = bUsesImportedAircraft
@@ -1485,7 +1521,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         }
     }
 
-    const auto PlaybackTime = PlaybackSubsystem == nullptr ? Snapshot.simulation_time : PlaybackSubsystem->GetPlaybackTime();
+    const double PresentationPlaybackSeconds = PlaybackSubsystem == nullptr
+        ? static_cast<double>(Snapshot.simulation_time.count()) : PlaybackSubsystem->GetPresentationPlaybackSeconds();
     for (const auto& Vehicle : Snapshot.vehicles) {
         AStaticMeshActor* Actor = VehicleActors.FindRef(Vehicle.id.value()).Get();
         AStaticMeshActor* Detail = VehicleDetailActors.FindRef(Vehicle.id.value()).Get();
@@ -1499,7 +1536,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             PositionMeters = *Vehicle.observed_position_m;
             bFound = true;
         } else if (Vehicle.journey) {
-            if (const auto Sample = airside::visualization::sample_journey(*Vehicle.journey, Snapshot.road_nodes, PlaybackTime)) {
+            if (const auto Sample = airside::visualization::sample_journey_at_seconds(*Vehicle.journey, Snapshot.road_nodes, PresentationPlaybackSeconds)) {
                 PositionMeters = {Sample->position_m.x, Sample->position_m.y};
                 const FVector Here = ToWorld(PositionMeters);
                 const FVector Ahead = ToWorld({PositionMeters.x_m + Sample->direction.x, PositionMeters.y_m + Sample->direction.y});
@@ -1680,8 +1717,8 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             bool bTrailAdvanced = false;
             bool bSimulatorTrailUsed = false;
             if (!bBaggageServicePose && Vehicle.journey && !Vehicle.journey->segments.empty()) {
-                const auto RouteSample = airside::visualization::sample_journey(
-                    *Vehicle.journey, Snapshot.road_nodes, PlaybackTime);
+                const auto RouteSample = airside::visualization::sample_journey_at_seconds(
+                    *Vehicle.journey, Snapshot.road_nodes, PresentationPlaybackSeconds);
                 if (RouteSample) {
                     TArray<FVector> RouteTrail;
                     const auto AppendRoutePoint = [&RouteTrail](const FVector& Point) {

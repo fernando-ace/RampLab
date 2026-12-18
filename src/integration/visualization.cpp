@@ -19,14 +19,21 @@ std::optional<JourneySample> sample_journey(
     const VehicleJourneySnapshot& journey,
     std::span<const RoadNodeSnapshot> nodes,
     SimTime playback_time) noexcept {
-    if (journey.segments.empty()) return std::nullopt;
+    return sample_journey_at_seconds(journey, nodes, static_cast<double>(playback_time.count()));
+}
+
+std::optional<JourneySample> sample_journey_at_seconds(
+    const VehicleJourneySnapshot& journey,
+    std::span<const RoadNodeSnapshot> nodes,
+    double playback_seconds) noexcept {
+    if (journey.segments.empty() || !std::isfinite(playback_seconds)) return std::nullopt;
 
     std::size_t index = 0;
-    if (playback_time >= journey.expected_arrival_time) {
+    if (playback_seconds >= static_cast<double>(journey.expected_arrival_time.count())) {
         index = journey.segments.size() - 1;
     } else {
-        const auto match = std::ranges::find_if(journey.segments, [playback_time](const auto& segment) {
-            return playback_time < segment.expected_arrival_time;
+        const auto match = std::ranges::find_if(journey.segments, [playback_seconds](const auto& segment) {
+            return playback_seconds < static_cast<double>(segment.expected_arrival_time.count());
         });
         index = match == journey.segments.end()
             ? journey.segments.size() - 1
@@ -42,7 +49,7 @@ std::optional<JourneySample> sample_journey(
     const double progress = duration <= SimTime::zero()
         ? 1.0
         : std::clamp(
-              static_cast<double>((playback_time - segment.departure_time).count()) /
+              (playback_seconds - static_cast<double>(segment.departure_time.count())) /
                   static_cast<double>(duration.count()),
               0.0,
               1.0);

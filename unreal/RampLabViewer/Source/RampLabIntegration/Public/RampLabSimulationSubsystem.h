@@ -47,6 +47,7 @@ public:
     [[nodiscard]] double GetPlaybackSpeed() const noexcept { return PlaybackSpeed; }
     [[nodiscard]] bool IsCaptureAccelerationActive() const noexcept { return CaptureMultiplier > 1.0; }
     [[nodiscard]] airside::SimTime GetPlaybackTime() const noexcept;
+    [[nodiscard]] double GetPresentationPlaybackSeconds() const noexcept { return PlaybackSeconds; }
     [[nodiscard]] const airside::SimulationSnapshot* GetSnapshot() const noexcept;
     [[nodiscard]] FVector GetPresentationOffsetCm() const noexcept;
     [[nodiscard]] const airside::autonomy::AutonomySnapshot* GetAutonomySnapshot() const noexcept;

@@ -122,6 +122,15 @@ private:
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> AircraftWingActors;
     UPROPERTY() TMap<uint32, TObjectPtr<UInstancedStaticMeshComponent>> AircraftCabinWindows;
     TMap<uint32, TArray<AStaticMeshActor*>> AircraftDetailActors;
+    struct FAircraftPresentationPose {
+        FVector PreviousPosition{FVector::ZeroVector};
+        FVector CurrentPosition{FVector::ZeroVector};
+        float PreviousYaw{0.0f};
+        float CurrentYaw{0.0f};
+        int64 PreviousSecond{0};
+        int64 CurrentSecond{0};
+    };
+    TMap<uint32, FAircraftPresentationPose> AircraftPresentationPoses;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> VehicleDetailActors;
     TMap<uint32, TArray<AStaticMeshActor*>> VehicleAccessoryActors;
