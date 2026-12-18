@@ -39,6 +39,7 @@ try {
         '-RampLabDemoAirport', '-RampLabDemo', '-RampLabCompactControls', '-RampLabPresenterHUD',
         "-RampLabScenarioFile=`"$resolvedScenario`"",
         "-RampLabPlaybackSpeed=$PlaybackSpeed",
+        '-NoTraceServer',
         '-DisablePlugins=UdpMessaging,TcpMessaging',
         '-UDPMESSAGING_TRANSPORT_ENABLE=0',
         "-RampLabScreenshot=`"$firstFramePath`"",

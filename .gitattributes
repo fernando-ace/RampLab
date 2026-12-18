@@ -284,3 +284,5 @@ evidence/goal53/runtime/v809-frontage-reference-index.json -text
 
 evidence/goal53/runtime/v815-pours-*-build.log -text
 evidence/goal53/runtime/v817-pours-spot-*.log -text
+
+evidence/goal53/runtime/v822-notraceserver-live-trace.json -text
