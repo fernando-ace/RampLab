@@ -113,7 +113,7 @@ UTexture2D* CreateDemoFieldColor()
 // grayscale texture when broad apron variation is amplified.
 UTexture2D* CreateDemoApronMacroColor()
 {
-    constexpr int32 Size = 512;
+    constexpr int32 Size = 1024;
     auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
     if (Texture == nullptr || Texture->GetPlatformData() == nullptr) return nullptr;
     Texture->SRGB = false;
@@ -129,10 +129,9 @@ UTexture2D* CreateDemoApronMacroColor()
             const float V = static_cast<float>(Y) / Size;
             const float A = U + 0.035f * FieldGradient(U * 4, V * 4, 4, 53041u);
             const float B = V + 0.035f * FieldGradient(U * 4, V * 4, 4, 53042u);
-            const float Tone = 0.55f * FieldGradient(A * 5, B * 5, 5, 53043u)
-                + 0.27f * FieldGradient(A * 13, B * 13, 13, 53044u)
-                + 0.13f * FieldGradient(A * 31, B * 31, 31, 53045u)
-                + 0.05f * FieldGradient(A * 63, B * 63, 63, 53046u);
+            const float Tone = 0.72f * FieldGradient(A * 3, B * 3, 3, 53043u)
+                + 0.22f * FieldGradient(A * 7, B * 7, 7, 53044u)
+                + 0.06f * FieldGradient(A * 13, B * 13, 13, 53045u);
             const uint8 Value = static_cast<uint8>(FMath::Clamp(
                 FMath::RoundToInt(127.5f + 52.0f * Tone), 0, 255));
             Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
@@ -860,12 +859,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronMacroColor);
                     }
                     Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
-                    Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.8f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=1.8 linear_uncompressed=true"));
+                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 linear_uncompressed=true"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
@@ -1237,13 +1236,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FLinearColor(0.62f, 0.63f, 0.64f), RepairColors[Index], 0.94f, 0.84f);
                             if (RepairMaterial == nullptr) continue;
                             RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
-                            RepairMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.008f);
+                            RepairMaterial->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
                             RepairMaterial->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                             RepairMaterial->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
                             if (DemoApronMacroColor != nullptr) {
                                 RepairMaterial->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronMacroColor);
                             }
-                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.8f);
+                            RepairMaterial->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                             auto* Surface = NewObject<UProceduralMeshComponent>(this,
                                 *FString::Printf(TEXT("DemoApronReplacementPours_%d"), Index));
                             Surface->SetupAttachment(SceneRoot);
