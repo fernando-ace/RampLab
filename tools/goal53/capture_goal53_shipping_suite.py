@@ -27,7 +27,9 @@ def read_samples(path: Path) -> list[dict]:
     return samples
 
 
-def capture(executable: Path, scenario: Path, label: str, view: tuple) -> dict:
+def capture(executable: Path, scenario: Path, label: str, view: tuple, *,
+            vehicle_focus_only: bool = False, fixed_camera: bool = False,
+            vehicle_distance_cm: float | None = None) -> dict:
     name, camera, delay, debug, speed, *override = view
     delay, vehicle = VIEW_OVERRIDES.get(name, (delay, ""))
     image = ROOT / "evidence/goal53/after" / f"{label}-{name}.png"
@@ -47,8 +49,13 @@ def capture(executable: Path, scenario: Path, label: str, view: tuple) -> dict:
         command += " -RampLabDebug"
     if vehicle:
         command += f" -RampLabFollowVehicleId={vehicle}"
-    if len(override) > 1:
-        command += f" -RampLabFollowVehicleDistanceCm={override[1]}"
+    distance = vehicle_distance_cm if vehicle_distance_cm is not None else (override[1] if len(override) > 1 else None)
+    if distance is not None:
+        command += f" -RampLabFollowVehicleDistanceCm={distance}"
+    if vehicle_focus_only:
+        command += " -RampLabFollowVehicleFocusOnly"
+    if fixed_camera:
+        command += " -RampLabFixedCamera"
     process = subprocess.Popen(command, executable=str(executable), cwd=executable.parent)
     try:
         deadline = time.monotonic() + max(120, delay + 90)
@@ -77,6 +84,8 @@ def capture(executable: Path, scenario: Path, label: str, view: tuple) -> dict:
     return {"id": name, "camera": camera, "mode": "debug" if debug else "presentation",
             "simulation_seconds_at_capture": int(simulation_seconds), "playback_speed": speed,
             "screenshot_delay_seconds": delay, "follow_vehicle_id": vehicle or None,
+            "vehicle_focus_only": vehicle_focus_only, "fixed_camera": fixed_camera,
+            "vehicle_distance_cm": distance,
             "image": str(image.relative_to(ROOT)), "image_sha256": digest(image),
             "receipt": str(receipt.relative_to(ROOT)), "receipt_sha256": digest(receipt),
             "capture_receipt": str(marker.relative_to(ROOT)), "capture_receipt_sha256": digest(marker),
@@ -90,6 +99,9 @@ def main() -> None:
     parser.add_argument("--label", required=True)
     parser.add_argument("--view", action="append", help="Limit to a view ID")
     parser.add_argument("--warmed-overview", action="store_true")
+    parser.add_argument("--vehicle-focus-only", action="store_true", help="Supplemental vehicle side view")
+    parser.add_argument("--fixed-camera", action="store_true", help="Hold the requested camera preset")
+    parser.add_argument("--vehicle-distance-cm", type=float, help="Supplemental vehicle camera distance")
     args = parser.parse_args()
     executable, scenario = args.executable.resolve(), args.scenario.resolve()
     if not executable.is_file() or not scenario.is_file() or not args.label.replace("-", "").isalnum():
@@ -97,6 +109,10 @@ def main() -> None:
     ids = {view[0] for view in VIEWS}
     if args.view and set(args.view) - ids:
         parser.error("Unknown view ID")
+    if args.vehicle_distance_cm is not None and not 1500 <= args.vehicle_distance_cm <= 260000:
+        parser.error("Vehicle distance must be between 1500 and 260000 cm")
+    if (args.vehicle_focus_only or args.fixed_camera or args.vehicle_distance_cm is not None) and not args.view:
+        parser.error("Supplemental camera options require an explicit --view")
     index = ROOT / "evidence/goal53/runtime" / f"{args.label}-index.json"
     if index.exists():
         raise FileExistsError(index)
@@ -105,7 +121,8 @@ def main() -> None:
         views.append(("warmed30-airport-overview", "Airport Overview", 35.0, False, 10.0))
     results = []
     for view in views:
-        result = capture(executable, scenario, args.label, view)
+        result = capture(executable, scenario, args.label, view, vehicle_focus_only=args.vehicle_focus_only,
+                         fixed_camera=args.fixed_camera, vehicle_distance_cm=args.vehicle_distance_cm)
         results.append(result)
         print(f"Captured {result['id']}", flush=True)
     failures = {r["id"]: min(s["fps"] for s in r["samples"]) for r in results

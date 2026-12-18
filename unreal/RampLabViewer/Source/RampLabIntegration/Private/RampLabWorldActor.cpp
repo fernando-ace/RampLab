@@ -1024,6 +1024,21 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             Actor->GetStaticMeshComponent()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
         Actor->GetStaticMeshComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         if (bHasDedicatedMesh) {
+            if (bFuel && DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/Goal53/GSE/"))) {
+                // The high-metallic alloy can read as black without a local
+                // reflection capture. Retain its PBR texture and tint while
+                // making the wheel dishes legible in daylight.
+                const auto& Slots = DedicatedMesh->GetStaticMaterials();
+                for (int32 Index = 0; Index < Slots.Num(); ++Index) {
+                    if (!Slots[Index].MaterialSlotName.ToString().Contains(TEXT("wheel_alloy"), ESearchCase::IgnoreCase)) continue;
+                    if (auto* Alloy = UMaterialInstanceDynamic::Create(
+                            Actor->GetStaticMeshComponent()->GetMaterial(Index), this)) {
+                        Alloy->SetScalarParameterValue(TEXT("GSEMetallic"), 0.22f);
+                        Alloy->SetScalarParameterValue(TEXT("GSEBaseRoughness"), 0.46f);
+                        Actor->GetStaticMeshComponent()->SetMaterial(Index, Alloy);
+                    }
+                }
+            }
             if (DedicatedMesh->GetPathName().StartsWith(TEXT("/Game/RampLab/"))) {
                 const auto& Slots = DedicatedMesh->GetStaticMaterials();
                 for (int32 MaterialIndex = 0; MaterialIndex < Slots.Num(); ++MaterialIndex) {
@@ -2376,6 +2391,22 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                         CameraDistance = FMath::FInterpTo(CameraDistance, 2200.0f, DeltaSeconds, 8.0f);
                         CameraYaw = 0.0f;
                         CameraPitch = -7.0f;
+                    }
+                } else if (bVehicleOnlyFocus) {
+                    // A supplemental equipment shot follows the selected
+                    // simulator vehicle even when no service has started.
+                    const AStaticMeshActor* VehicleActor = VehicleActors.FindRef(Vehicle->id.value()).Get();
+                    if (VehicleActor != nullptr) {
+                        const FVector Forward = VehicleActor->GetActorForwardVector().GetSafeNormal2D();
+                        const FVector Side(-Forward.Y, Forward.X, 0.0f);
+                        const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Side.Y, Side.X));
+                        CameraFocus = FMath::VInterpTo(CameraFocus, VehicleWorldPosition + FVector(0, 0, 110),
+                            DeltaSeconds, PlaybackScaledFollowSpeed);
+                        CameraYaw = FMath::FixedTurn(CameraYaw, Yaw, 180.0f * DeltaSeconds);
+                        CameraPitch = FMath::FInterpTo(CameraPitch, -10.0f, DeltaSeconds, 5.0f);
+                        const float Distance = FollowVehicleDistanceOverrideCm > 0.0f
+                            ? FollowVehicleDistanceOverrideCm : 2200.0f;
+                        CameraDistance = FMath::FInterpTo(CameraDistance, Distance, DeltaSeconds, 7.0f);
                     }
                 } else if (bDemoServiceCamera) {
                     if (ServiceAircraft != nullptr) {
