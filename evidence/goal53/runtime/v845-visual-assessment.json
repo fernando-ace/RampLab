@@ -1,0 +1,23 @@
+{
+  "runtime": "Freshly cooked Win64 Shipping",
+  "source_commit": "3c116b0c72ea0935465206eb263523a1ab2c0b78",
+  "executable_sha256": "904dfa66115c1e5dd8b8dce09b2021fefaedf45c00b5f65ca7b5d7f8a7a6b7de",
+  "asset_import": "fuel-truck-hubs-import.json",
+  "reference_suite": "v845-shipping-reference-index.json",
+  "live_trace": "v845-live-presenter-trace.json",
+  "observations": [
+    "The corrected fuel truck has visible wheel dishes, hubs and lug patterns in the packaged follow view.",
+    "Cab and bonnet surfaces are more legible after correcting profile normals. The front bumper still appears unsupported from the side.",
+    "The fixed overview remains sparse, with broad apron areas and repeated distant vegetation.",
+    "The active-service view shows recognizable aircraft and baggage equipment, but the scene does not establish three portfolio-worthy views."
+  ],
+  "visual_gate": "FAIL",
+  "film": "v833 narrated review draft remains subject to editorial listening review",
+  "live_turnarounds": 2,
+  "live_reassignments": 1,
+  "live_collisions": 0,
+  "live_unresolved": 0,
+  "goal_complete": false,
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

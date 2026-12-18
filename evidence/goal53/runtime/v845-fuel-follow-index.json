@@ -1,0 +1,118 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "3c116b0c72ea0935465206eb263523a1ab2c0b78",
+  "executable_sha256": "904dfa66115c1e5dd8b8dce09b2021fefaedf45c00b5f65ca7b5d7f8a7a6b7de",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "gse-fuel-truck-follow-side",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 1134,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 112.0,
+      "follow_vehicle_id": "1",
+      "vehicle_focus_only": true,
+      "fixed_camera": false,
+      "vehicle_distance_cm": 2200.0,
+      "image": "evidence\\goal53\\after\\v845-fuel-follow-gse-fuel-truck-follow-side.png",
+      "image_sha256": "3d3435e6020be4a93287462d00fd14b3139af6e6bbd05a43b7ef2fec02530042",
+      "receipt": "evidence\\goal53\\runtime\\v845-fuel-follow-gse-fuel-truck-follow-side.tsv",
+      "receipt_sha256": "9dc2e3ebd43f1bac1eab6124344fb65f17382064bdd31b6767ffa97e618a74b1",
+      "capture_receipt": "evidence\\goal53\\runtime\\v845-fuel-follow-gse-fuel-truck-follow-side.tsv.capture",
+      "capture_receipt_sha256": "8ed7f2c2f69227180099c0dac701cd141239532a41c9216400fa3540e9396443",
+      "samples": [
+        {
+          "wall_seconds": 5.013,
+          "fps": 61.835,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 15.013,
+          "fps": 66.542,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 25.001,
+          "fps": 67.158,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 35.003,
+          "fps": 66.994,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 45.001,
+          "fps": 66.865,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 55.001,
+          "fps": 66.962,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 65.012,
+          "fps": 67.234,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 75.007,
+          "fps": 67.314,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 85.006,
+          "fps": 66.725,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 95.005,
+          "fps": 66.67,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 105.005,
+          "fps": 66.787,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.274995,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 115.002,
+          "fps": 66.495,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.310868,
+          "camera": "Follow Vehicle"
+        }
+      ]
+    }
+  ]
+}
