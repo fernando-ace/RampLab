@@ -150,7 +150,7 @@ def main():
     parser.add_argument('--service-detail-start', type=float, default=3, help='Source start for the service shot')
     parser.add_argument('--context-start', type=float, default=5, help='Source start for the context shot')
     parser.add_argument('--departure-input', type=Path, help='Optional packaged departure tracking shot')
-    parser.add_argument('--late-stand-input', type=Path, help='Optional packaged late stand shot')
+    parser.add_argument('--late-service-input', type=Path, help='Optional packaged late service shot')
     parser.add_argument('--late-hero-input', type=Path, help='Optional packaged late hero shot')
     args = parser.parse_args()
     if args.service_detail_start < 0 or args.context_start < 0:
@@ -245,7 +245,7 @@ def main():
         sources['departure'] = args.departure_input.resolve()
         shots = tuple(('departure', 0, 11) if shot == ('main', 63, 74) else shot for shot in shots)
     for name, path, original, replacement in (
-        ('late_stand', args.late_stand_input, ('main', 39, 51), ('late_stand', 0, 12)),
+        ('late_service', args.late_service_input, ('main', 39, 51), ('late_service', 0, 12)),
         ('late_hero', args.late_hero_input, ('main', 51, 60), ('late_hero', 0, 9)),
     ):
         if path:

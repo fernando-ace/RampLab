@@ -41,7 +41,7 @@ def main():
         parser.error("Missing or changed simulator event trace")
     sources = record["source_captures"]
     paths = {}
-    names = ["main", *FLAGS] + [name for name in ("departure", "late_stand", "late_hero") if name in sources]
+    names = ["main", *FLAGS] + [name for name in ("departure", "late_service", "late_stand", "late_hero") if name in sources]
     for name in names:
         entry = sources[name]
         path = ROOT / entry["path"]
@@ -67,9 +67,11 @@ def main():
         flags.append("--baggage-side-edit")
     if "departure" in paths:
         flags.extend(("--departure-input", paths["departure"]))
-    for name, flag in (("late_stand", "--late-stand-input"), ("late_hero", "--late-hero-input")):
+    for name, flag in (("late_service", "--late-service-input"), ("late_hero", "--late-hero-input")):
         if name in paths:
             flags.extend((flag, paths[name]))
+    if "late_stand" in paths and "late_service" not in paths:
+        flags.extend(("--late-service-input", paths["late_stand"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
         "--output", edit, "--service-detail-start", record.get("service_detail_start", 8), "--context-start", record.get("context_start", 8), *flags)
     run("add_goal53_original_score.py", "--input", edit, "--output", score, "--duration", 75)
