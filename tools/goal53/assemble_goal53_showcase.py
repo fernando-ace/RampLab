@@ -132,6 +132,7 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cinematic-workload', action='store_true', help='Use the five-aircraft showcase caption')
+    parser.add_argument('--baggage-side-edit', action='store_true', help='Favor the close side view during recovery')
     parser.add_argument('--input', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--timeline', choices=('current', 'v247', 'v263', 'v271', 'v315', 'v344', 'v348', 'v356', 'v400', 'v462', 'v570', 'v581', 'v585', 'v589'), default='current')
@@ -223,6 +224,12 @@ def main():
     else:
         shots = tuple(('main', start, end) for start, end in cuts)
         sources = {'main': source}
+    if args.baggage_side_edit:
+        if args.timeline != 'v589' or 'close_baggage' not in sources:
+            parser.error('--baggage-side-edit requires the v589 close baggage capture')
+        # Keep the same 12-second recovery interval. The side view makes the
+        # articulated train legible before the wider aircraft approach.
+        shots = shots[:6] + (('close_baggage', 4, 8), ('live_baggage', 6, 10)) + shots[8:]
     if args.context_input:
         if args.timeline != 'v589' or not args.context_input.is_file():
             parser.error('--context-input requires v589 and an existing packaged capture')

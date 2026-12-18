@@ -63,6 +63,8 @@ def main():
         flags.extend((flag, paths[name]))
     if event_record:
         flags.append("--cinematic-workload")
+    if record.get("baggage_side_edit"):
+        flags.append("--baggage-side-edit")
     if "departure" in paths:
         flags.extend(("--departure-input", paths["departure"]))
     run("assemble_goal53_showcase.py", "--timeline", "v589", "--input", paths["main"],
