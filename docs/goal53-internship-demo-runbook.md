@@ -2,7 +2,7 @@
 
 ## Present the demo
 
-1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v826-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v833-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -13,7 +13,7 @@
 
 The launcher selects `artifacts/goal53-live-demo-package` first, then `artifacts/goal53-presenter-shipping-local`, then the local v807 Shipping package. The default scenario is `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) was verified with a fixed camera. The [90-second Shipping capture](../evidence/goal53/ramplab-live-v566.mp4) shows the automatic camera sequence. The current launcher disables unused messaging transports. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. Manual controls remain unverified. The [v822 Shipping launch](../evidence/goal53/runtime/v822-notraceserver-launch-assessment.json) produced a first frame and completed the replay. A Windows firewall prompt was observed during interactive inspection. No permission was granted or security setting changed. The launcher passes `-NoTraceServer` to avoid launching the external Unreal trace server. This flag did not establish a fix for the prompt. A separate Development run still listened on port 1985, while a sampled Shipping startup showed no endpoints. The prompt's origin remains unconfirmed. Keep the film available as a fallback.
 
-For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v826-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert follows the assigned fuel truck.
+For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v833-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert follows the assigned fuel truck.
 
 ## Presenter cues for the short recovery run
 
@@ -267,7 +267,14 @@ python tools/goal53/stream_goal53_packaged_viewport.py --executable $viewer --sc
 python tools/goal53/stream_goal53_packaged_viewport.py --executable $viewer --scenario $scenario --output artifacts/goal53-natural-v824/hero.mp4 --duration 12 --fps 30 --playback-speed 1 --start-second 1200 --cinematic-light --camera 'CEO Hero' --preview
 ```
 
-The v826 film uses these normal-speed captures for the close baggage and
-closing hero shots. Other shots use accelerated simulation playback. The
-preview capture resolution is 1536×960 before the film edit scales it to
-1920×1200.
+These two v824 captures are also used by the v833 film. The final v833 cut uses normal-speed footage for every shot, including the additional v827 service and taxi captures. Preview resolution is 1536×960 before scaling to 1920×1200.
+
+## Current film rebuild
+
+The [v832 source manifest](../evidence/goal53/runtime/v832-captioned-service-motion-film-sources.json) binds the local Shipping captures and event trace. With those local files available, rebuild the current edit and optional narration using
+
+```powershell
+python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v832-captioned-service-motion-film-sources.json --check
+python tools/goal53/rebuild_goal53_warm_film.py --sources evidence/goal53/runtime/v832-captioned-service-motion-film-sources.json --output-directory artifacts/NEW-service-motion-edit
+python tools/goal53/narrate_goal53_review.py --input artifacts/NEW-service-motion-edit/review.mp4 --output artifacts/NEW-service-motion-edit/narrated.mp4 --service-motion
+```
