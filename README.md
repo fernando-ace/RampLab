@@ -2,13 +2,15 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator passes regression. The v809 fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The v842 Shipping fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
 [75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v833-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v833-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
 
 [Latest Shipping live opening](evidence/goal53/after/v839-live-hero-first-frame.png) · [Presenter rehearsal](evidence/goal53/runtime/v839-presenter-assessment.json)
+
+[Current Shipping views](evidence/goal53/v842-shipping-review-contact.jpg) · [Shipping performance evidence](evidence/goal53/runtime/v842-shipping-reference-index.json)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
@@ -73,7 +75,7 @@ For the packaged viewer, restore the pinned public Cesium dependency and follow 
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The launcher selects the standard local Shipping package when available, then the local v839, v838, presenter or v807 package. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
+The launcher selects the standard local Shipping package when available, then the local v842, v840, v839, v838, presenter or v807 package. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20 -Windowed
