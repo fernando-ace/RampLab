@@ -1,0 +1,11 @@
+{
+  "status": "REJECTED",
+  "comparison": "v858-ao-comparison.jpg",
+  "probe": "v858-ao-probe-index.json",
+  "patch": "v858-ao-trial.json",
+  "findings": [
+    "The 85 cm screen-space contact-occlusion experiment produced no clear visual improvement in the three matched packaged views.",
+    "The default camera settings remain unchanged. The probe is not a full performance suite."
+  ],
+  "spend_usd": 0
+}
