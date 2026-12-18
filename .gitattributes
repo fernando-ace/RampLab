@@ -276,3 +276,5 @@ evidence/goal53/runtime/v801-final-maintenance-index.json -text
 
 evidence/goal53/runtime/v802-maintenance-reference-*.log -text
 evidence/goal53/runtime/v802-maintenance-reference-index.json -text
+
+evidence/goal53/runtime/v808-frontage-spot-*.log -text

@@ -1,0 +1,57 @@
+{
+  "runtime": "Packaged Win64 Development",
+  "package": "artifacts/goal53-frontage-dev-v807/Windows/RampLabViewer.exe",
+  "working_tree_build": true,
+  "scenario": "scenarios/internship_showcase.yaml",
+  "captures": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "0cc106b38a115c67978c5c9e46396a37e459bc9c",
+      "image": "evidence/goal53/after/v808-frontage-spot-airport-overview.png",
+      "image_sha256": "B5C28FDC3B7FFE06A3EFB845580FE7A5CCADF384DFA3A4C747DDC0CABE99417B",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v808-frontage-spot-airport-overview.log",
+      "runtime_log_sha256": "BD4F00C1731A405D811B5BB350E4AB7FDF06BA6D8B476569BE6546FD9CAAE49D",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        57.6
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "playback_speed": 10.0,
+      "camera_follow_vehicle_id": null,
+      "camera_follow_vehicle_distance_cm": null,
+      "graphics_rhi_override": "default",
+      "source_commit": "0cc106b38a115c67978c5c9e46396a37e459bc9c",
+      "image": "evidence/goal53/after/v808-frontage-spot-cinematic-hero.png",
+      "image_sha256": "B47B9868540A0AD38177E6C323A0FC2363C417F5DE5CDB7E2491DCE30B534877",
+      "resolution": "1920x1200",
+      "runtime_log": "evidence/goal53/runtime/v808-frontage-spot-cinematic-hero.log",
+      "runtime_log_sha256": "D8B45161139E8FE8C93040C19E6E5F9E65FC474FF8D9B940EB178B50CC9202F0",
+      "audio_disabled_for_capture": true,
+      "camera_diagnostics_enabled": false,
+      "simulation_state_captured": true,
+      "fps_samples_observed": [
+        60.9
+      ],
+      "frames_over_500ms_samples": [
+        0
+      ]
+    }
+  ],
+  "assessment": "The continuous elevated link is removed and separate lounge entrances are visible. Wide apron and distant vegetation remain sparse."
+}
