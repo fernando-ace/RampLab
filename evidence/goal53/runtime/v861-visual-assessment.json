@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "reviewed": [
+    "v861-shipping-review-contact.jpg",
+    "after/v861-terminal-probe-ceo-establishing.png",
+    "v861-film-review-contact.jpg"
+  ],
+  "findings": [
+    "Flared terminal pads and three static display aircraft improve the terminal composition. Static scenery has no simulator authority.",
+    "Wide views remain sparse, terrain repeats, and aircraft and GSE close-ups still look simplified. Three portfolio-worthy views remain unproven.",
+    "The 75-second film uses real packaged footage from separate runs and explains recovery. Repeated framing remains and narration listening quality is unverified."
+  ],
+  "gate": "Original criteria unchanged",
+  "kauo": "DATA_BLOCKED",
+  "spend_usd": 0
+}

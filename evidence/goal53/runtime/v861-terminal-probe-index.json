@@ -1,0 +1,222 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source": "v860 cooked content plus code-only trial",
+  "executable_sha256": "39d33d0e87e97b5dabdfe5a8e8ba1c8107bd5ecd092c7a8f5be0152a5e90c575",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "complete_fixed_suite": false,
+  "views": [
+    {
+      "id": "ceo-establishing",
+      "camera": "CEO Establishing",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 97,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v861-terminal-probe-ceo-establishing.png",
+      "image_sha256": "486cf5c1ffadd45f8725024b2a2f5dc677b4ebb4233847dc0dfe8689148838f8",
+      "receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-ceo-establishing.tsv",
+      "receipt_sha256": "710fd5ebae644556aa7be96f2642b07b50ab0ffc4bc9681e5b8f5449035e5b5b",
+      "capture_receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-ceo-establishing.tsv.capture",
+      "capture_receipt_sha256": "37532f22cdd8a4fd386442b7e91bdbe7345237f029d0ba80cb5b22690ce6a9af",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 50.945,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "CEO Establishing"
+        },
+        {
+          "wall_seconds": 15.007,
+          "fps": 58.038,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "CEO Establishing"
+        }
+      ]
+    },
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 94,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v861-terminal-probe-airport-overview.png",
+      "image_sha256": "5d4cf763b32dbf48e0444469a91e26685ef4ea3174fa03decc69f26d4c6d7f24",
+      "receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-airport-overview.tsv",
+      "receipt_sha256": "ac565711460de7e1373c601ff34917a2dd64472b8ae44a6cdb156731fea343c8",
+      "capture_receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "c174d65f7358298e99d3905b1e1bead77e972c80fa0f10b6954ef4fdeb09df41",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 65.929,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.195601,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.002,
+          "fps": 67.059,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 1354,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id": "3",
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v861-terminal-probe-active-aircraft-service.png",
+      "image_sha256": "eec7ae25a28744e4698890c7f22f7721e98839da2f472bdb8054c015b892fb78",
+      "receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-active-aircraft-service.tsv",
+      "receipt_sha256": "bebeb1def7628b1b706575493969f2869c6f981759d9b637c70571a83fb3d5ee",
+      "capture_receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-active-aircraft-service.tsv.capture",
+      "capture_receipt_sha256": "5c0bb5f0976041cc179f0b5db576b00704d28bd343b46502fb6913385d886e5e",
+      "samples": [
+        {
+          "wall_seconds": 5.009,
+          "fps": 74.866,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 15.001,
+          "fps": 77.26,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 25.004,
+          "fps": 77.708,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 35.011,
+          "fps": 78.119,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 45.006,
+          "fps": 78.656,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 55.008,
+          "fps": 79.062,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 65.01,
+          "fps": 79.126,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 75.005,
+          "fps": 79.395,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 85.001,
+          "fps": 79.516,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 95.011,
+          "fps": 79.591,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 105.001,
+          "fps": 79.685,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 115.01,
+          "fps": 79.776,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 125.008,
+          "fps": 79.747,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 135.002,
+          "fps": 79.821,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.190962,
+          "camera": "Follow Vehicle"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 81,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v861-terminal-probe-cinematic-hero.png",
+      "image_sha256": "43412c131a2ef7550d4dc4234860f2401c8576fa2aae64ad97eeb69543461e39",
+      "receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-cinematic-hero.tsv",
+      "receipt_sha256": "10a7c52090928531ef454f39c92dcf2f9f6240441b509fdeeff271249cf703fc",
+      "capture_receipt": "evidence\\goal53\\runtime\\v861-terminal-probe-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "b5109be2234d19ac0ed867555f05fbc24c667f2baabb41831ff14d25f0899cd9",
+      "samples": [
+        {
+          "wall_seconds": 5.01,
+          "fps": 50.498,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.4,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

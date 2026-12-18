@@ -1,0 +1,13 @@
+{
+  "status": "review draft; visual gate remains open",
+  "output": "evidence\\goal53\\ramplab-internship-v861-narrated.mp4",
+  "sha256": "17d4d8f39033a2190291f3ee3e1426c44032762425611e36d02d6ea8ab3c7b99",
+  "duration_seconds": 75,
+  "video_source": "artifacts\\goal53-film-v861\\review.mp4",
+  "video_source_sha256": "69d6126adc15e48b634f51b3f9157cd1e2987da3799f086f74b21e84e21958a6",
+  "audio_source": "evidence\\goal53\\ramplab-internship-v833-narrated.mp4",
+  "audio_source_sha256": "454b1409d81fb0d9993212368f98d8b407ad3cb405bce6bd5c381e3a79cbc4f2",
+  "audio": "Locally synthesized narration and original score from v833, copied without re-encoding.",
+  "capture_plan": "evidence/goal53/runtime/v861-film-capture-plan.json",
+  "spend_usd": 0
+}

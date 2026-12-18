@@ -1,0 +1,9 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "449999a3625d8da3d5b8f7708cd244b0bfa5402f",
+  "suite_record_commit": "a4fb0a0f41d25456b41d152940d04b6a36fd1078",
+  "binary_sha256": "39d33d0e87e97b5dabdfe5a8e8ba1c8107bd5ecd092c7a8f5be0152a5e90c575",
+  "method": "Code-only overlay of compiled Shipping executable on v860 fresh cooked package. Launcher-only commit followed the runtime source commit.",
+  "base_package_provenance": "v860-build-provenance.json",
+  "spend_usd": 0
+}
