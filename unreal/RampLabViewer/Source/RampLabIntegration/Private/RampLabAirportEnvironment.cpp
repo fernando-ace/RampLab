@@ -2310,6 +2310,107 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     ++InterstandBayCount;
                 }
+                // Remote equipment holding courts occupy the unused apron strip
+                // between the taxi connectors and the stands. The conservative
+                // clearance radius includes the entire court and its markings.
+                // These parked meshes have no simulator identity or collision.
+                int32 RemoteCourtCount = 0;
+                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4) {
+                    double MinX = ApronRegion->footprint.front().x_m, MaxX = MinX;
+                    double MinY = ApronRegion->footprint.front().y_m, MaxY = MinY;
+                    for (const auto& P : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, P.x_m); MaxX = FMath::Max(MaxX, P.x_m);
+                        MinY = FMath::Min(MinY, P.y_m); MaxY = FMath::Max(MaxY, P.y_m);
+                    }
+                    bool bRectangular = true;
+                    for (const auto& P : ApronRegion->footprint) {
+                        bRectangular &= (FMath::IsNearlyEqual(P.x_m, MinX) || FMath::IsNearlyEqual(P.x_m, MaxX))
+                            && (FMath::IsNearlyEqual(P.y_m, MinY) || FMath::IsNearlyEqual(P.y_m, MaxY));
+                    }
+                    for (int32 Index = 1; bRectangular && Index < StandCenters.Num(); ++Index) {
+                        const FVector2D A = StandCenters[Index - 1], B = StandCenters[Index];
+                        if (B.X - A.X < 100.0) continue;
+                        const FVector2D Center((A.X + B.X) * 0.5, MinY + 25.0);
+                        constexpr double HalfX = 18.0, HalfY = 12.0, Radius = 22.0;
+                        if (Center.X - HalfX < MinX || Center.X + HalfX > MaxX
+                            || Center.Y - HalfY < MinY || Center.Y + HalfY > MaxY) continue;
+                        bool bClear = true;
+                        for (const auto& Stand : Design.stands) {
+                            if (Stand.footprint.empty()) continue;
+                            double SX = Stand.footprint.front().x_m, EX = SX;
+                            double SY = Stand.footprint.front().y_m, EY = SY;
+                            for (const auto& P : Stand.footprint) {
+                                SX = FMath::Min(SX, P.x_m); EX = FMath::Max(EX, P.x_m);
+                                SY = FMath::Min(SY, P.y_m); EY = FMath::Max(EY, P.y_m);
+                            }
+                            const double DX = Center.X - FMath::Clamp(Center.X, SX, EX);
+                            const double DY = Center.Y - FMath::Clamp(Center.Y, SY, EY);
+                            if (DX * DX + DY * DY < FMath::Square(Radius + 8.0)) bClear = false;
+                        }
+                        for (const auto& Road : Snapshot->roads) {
+                            std::vector<airside::Point2d> Points = Road.centerline;
+                            if (Points.size() < 2) {
+                                const auto From = std::ranges::find(Snapshot->road_nodes, Road.source, &airside::RoadNodeSnapshot::id);
+                                const auto To = std::ranges::find(Snapshot->road_nodes, Road.destination, &airside::RoadNodeSnapshot::id);
+                                if (From == Snapshot->road_nodes.end() || To == Snapshot->road_nodes.end()) {
+                                    bClear = false;
+                                    continue;
+                                }
+                                Points = {From->position_m, To->position_m};
+                            }
+                            for (std::size_t Segment = 1; Segment < Points.size(); ++Segment) {
+                                const auto P = Points[Segment - 1], Q = Points[Segment];
+                                const double DX = Q.x_m - P.x_m, DY = Q.y_m - P.y_m;
+                                const double LengthSquared = DX * DX + DY * DY;
+                                const double T = LengthSquared > 1e-6 ? FMath::Clamp(
+                                    ((Center.X - P.x_m) * DX + (Center.Y - P.y_m) * DY) / LengthSquared, 0.0, 1.0) : 0.0;
+                                const double DistanceSquared = FMath::Square(Center.X - P.x_m - T * DX)
+                                    + FMath::Square(Center.Y - P.y_m - T * DY);
+                                if (DistanceSquared < FMath::Square(Radius + Road.width_m * 0.5 + 18.0)) bClear = false;
+                            }
+                        }
+                        if (!bClear) continue;
+                        for (const double Side : {-1.0, 1.0}) {
+                            AddLocalSegment(TEXT("DemoRemoteCourtBoundary"),
+                                {Center.X + Side * HalfX, Center.Y - HalfY},
+                                {Center.X + Side * HalfX, Center.Y + HalfY}, 0.16, Marking);
+                            AddLocalSegment(TEXT("DemoRemoteCourtBoundary"),
+                                {Center.X - HalfX, Center.Y + Side * HalfY},
+                                {Center.X + HalfX, Center.Y + Side * HalfY}, 0.16, Marking);
+                        }
+                        for (int32 Divider = 0; Divider < 3; ++Divider) {
+                            const double X = Center.X - 8.0 + Divider * 8.0;
+                            AddLocalSegment(TEXT("DemoRemoteCourtBayDivider"),
+                                {X, Center.Y - HalfY}, {X, Center.Y + HalfY}, 0.13, Marking);
+                        }
+                        for (int32 Lane = 0; Lane < 2; ++Lane) {
+                            const int32 Variant = (Index + Lane) % UE_ARRAY_COUNT(StandParkedTractorVariants);
+                            UStaticMesh* Tractor = StandParkedTractorVariants[Variant];
+                            UStaticMesh* Trailer = StandParkedTrailerVariants[Variant];
+                            UStaticMesh* TrailerB = StandParkedTrailerVariants[(Variant + 1) % UE_ARRAY_COUNT(StandParkedTrailerVariants)];
+                            const double X = Center.X - 13.0 + Lane * 8.0;
+                            for (int32 Part = 0; Part < 3; ++Part) {
+                                UStaticMesh* Mesh = Part == 0 ? Tractor : (Part == 1 ? Trailer : TrailerB);
+                                if (Mesh == nullptr) continue;
+                                AddStaticAsset(FString::Printf(TEXT("DemoRemoteCourtTrain_%d_%d_%d"), Index, Lane, Part),
+                                    Mesh, ToLocal({X, Center.Y - 8.0 + Part * 4.0}, GroundedAssetZ(Mesh)),
+                                    FVector::OneVector, -90.0f);
+                            }
+                        }
+                        UStaticMesh* OtherEquipment[] = {RampLabBeltLoaderMesh.Get(),
+                            Index % 2 ? RampLabFuelServiceTruckMesh.Get() : RampLabPushbackTractorMesh.Get()};
+                        for (int32 Slot = 0; Slot < UE_ARRAY_COUNT(OtherEquipment); ++Slot) {
+                            UStaticMesh* Mesh = OtherEquipment[Slot];
+                            if (Mesh == nullptr) continue;
+                            AddStaticAsset(FString::Printf(TEXT("DemoRemoteCourtService_%d_%d"), Index, Slot),
+                                Mesh, ToLocal({Center.X + 3.0 + Slot * 10.0, Center.Y}, GroundedAssetZ(Mesh)),
+                                FVector::OneVector, -90.0f);
+                        }
+                        ++RemoteCourtCount;
+                    }
+                }
+                UE_LOG(LogRampLab, Display,
+                    TEXT("GOAL53_REMOTE_EQUIPMENT_COURTS count=%d static=true collision=false simulator_entity=false"), RemoteCourtCount);
                 UE_LOG(LogRampLab, Display,
                     TEXT("GOAL53_INTERSTAND_STORAGE bays=%d static=true collision=false simulator_entity=false"), InterstandBayCount);
                 UE_LOG(LogRampLab, Display,
