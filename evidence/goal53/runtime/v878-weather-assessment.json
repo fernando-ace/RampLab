@@ -1,0 +1,12 @@
+{
+  "status": "REJECTED",
+  "source_commit": "85db5256",
+  "runtime": "Packaged Win64 Shipping",
+  "reviewed": [
+    "evidence/goal53/after/v878-weather-probe-airport-overview.png",
+    "evidence/goal53/after/v878-weather-probe-apron-operation.png",
+    "evidence/goal53/after/v878-weather-probe-active-aircraft-service.png"
+  ],
+  "finding": "The stronger weathering field made regular surface repetition more visible in the overview and apron. Retained v876 for presentation; reverted the trial.",
+  "spend_usd": 0
+}
