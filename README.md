@@ -2,23 +2,23 @@
 
 RampLab is a deterministic C++23 airport ground-operations simulator with an Unreal Engine viewer. The synthetic scenario demonstrates taxiing, baggage service, turnaround coordination and recovery after a baggage-cart outage.
 
-> **Goal 53 remains active.** The simulator passes regression. The v845 Shipping fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
+> **Goal 53 remains active.** The simulator passes regression. The v847 Shipping fixed-view and warmed performance suite passed on the test host. Earlier runs had fixed-view misses. Airport-wide visual sign-off remains open. Presenter scrolling and camera hold were rehearsed on Shipping. KAUO remains `DATA_BLOCKED`.
 
 ## Demonstration
 
-[75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v833-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v833-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
+[75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v847-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v847-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
 
-[Latest Shipping live opening](evidence/goal53/after/v845-live-first-frame.png) · [Presenter rehearsal](evidence/goal53/runtime/v839-presenter-assessment.json)
+[Latest Shipping live opening](evidence/goal53/after/v847-live-first-frame.png) · [Presenter rehearsal](evidence/goal53/runtime/v839-presenter-assessment.json)
 
-[Current Shipping views](evidence/goal53/v845-shipping-review-contact.jpg) · [Shipping performance evidence](evidence/goal53/runtime/v845-shipping-reference-index.json)
+[Current Shipping views](evidence/goal53/v847-shipping-review-contact.jpg) · [Shipping performance evidence](evidence/goal53/runtime/v847-shipping-reference-index.json)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
 | ![Packaged aircraft arrival](evidence/goal53/after/v768-cinematic-arrival.png) | ![Packaged GSE and equipment court](evidence/goal53/after/v809-frontage-reference-gse-focused.png) |
 
-[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v809-frontage-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v809-frontage-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v833-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v809-frontage-reference-index.json)
+[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v809-frontage-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v809-frontage-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v847-film-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v809-frontage-reference-index.json)
 
-The warm-light review film combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at normal simulation speed. The context shot follows the assigned fuel truck. The equipment court is static scenery. A recovery inset shows recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The narrated film favors the side view of the baggage train during recovery. Its voice is synthesized locally and listening quality remains unverified. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
+The 75-second review draft combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at normal simulation speed. The context shot follows the assigned fuel truck. The equipment court is static scenery. A recovery inset shows recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The narrated film favors the side view of the baggage train during recovery. Its voice is synthesized locally and listening quality remains unverified. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
 ## Architecture
 
@@ -75,7 +75,7 @@ For the packaged viewer, restore the pinned public Cesium dependency and follow 
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The launcher selects the standard local Shipping package when available, then the local v845, v842, v840, v839, v838, presenter or v807 package. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
+The launcher selects the standard local Shipping package when available, then the local v847, v846, v845, v842, v840, v839, v838, presenter or v807 package. It uses the shorter live scenario by default. For the five-aircraft workload, use the command below.
 
 ```powershell
 .\tools\goal53\launch_goal53_live_demo.ps1 -Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20 -Windowed

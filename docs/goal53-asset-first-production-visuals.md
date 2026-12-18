@@ -48,7 +48,7 @@ cannot establish readiness. Preserve failed and historical evidence.
 
 | Criterion | Status and evidence |
 | --- | --- |
-| Airport realism and three portfolio views | FAIL. The [v845 Shipping review](../evidence/goal53/v845-shipping-review-contact.jpg) shows the current fixed views. Aircraft and service detail improved, and the [regional FBO](../evidence/goal53/runtime/v841-regional-fbo-assessment.json) varies the frontage. Wide views still show broad empty pavement and repetitive distant terrain. The [v845 fuel follow](../evidence/goal53/after/v845-fuel-follow-gse-fuel-truck-follow-side.png) shows corrected wheel hubs and cab surfaces, while the front bumper still appears unsupported. Three portfolio-quality views remain unproven. |
+| Airport realism and three portfolio views | FAIL. The [v847 Shipping review](../evidence/goal53/v847-shipping-review-contact.jpg) shows the fixed views. Cabin glazing and paired nose wheels improve the aircraft; the [v845 fuel follow](../evidence/goal53/after/v845-shipping-reference-gse-fuel-truck-follow-side.png) documents the corrected truck. Wide views remain sparse, pavement reads uniformly, distant terrain repeats and the fuel bumper still looks unsupported. Three portfolio-worthy views remain unproven. |
 | Taxi, baggage and turnarounds | PASS for recorded simulation and packaged event evidence. The [v770 Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) records five completions, one reassignment and zero collisions or unresolved requests. Visual clarity across all views remains open. |
 | Disruption and recovery | PASS for recorded evidence. The [Shipping recovery HUD](../evidence/goal53/after/v578-shipping-hud-ready.png) and [five-aircraft events](../evidence/goal53/runtime/v774-cinematic-events.jsonl) show the outage and backup reassignment. |
 | Cinematic presentation and film | REVIEW DRAFT. The [75-second narrated film](../evidence/goal53/ramplab-internship-v833-narrated.mp4), [contact sheet](../evidence/goal53/v833-review-contact.jpg) and [provenance](../evidence/goal53/ramplab-internship-v833-narrated.json) document actual packaged footage. All shots use the five-aircraft fixture. The context insert follows the assigned fuel truck and the equipment court is static scenery. Repeated framing and sparse wide views remain visible. All shots used in the revised edit were captured at 1× simulation speed. The revised cut favors the baggage train side view during recovery. Its Windows voice is synthesized locally and subjective listening review remains open. |
@@ -5418,3 +5418,25 @@ Four collisionless holding courts were added in unused apron space after checkin
 ## v845 fuel truck and fresh Shipping cook
 
 The original fuel FBX predated the outward-facing hub correction. A focused Blender export and three-LOD static-mesh reimport corrected the visible wheel faces. Closed cab profiles now recalculate outward normals before beveling. The [import receipt](../evidence/goal53/runtime/fuel-truck-hubs-import.json) binds the LOD FBX and material slots. The [packaged follow view](../evidence/goal53/after/v845-fuel-follow-gse-fuel-truck-follow-side.png) shows the hubs, while the bumper support remains visually weak. The [visual assessment](../evidence/goal53/runtime/v845-visual-assessment.json) retains the airport-wide failure. The [live replay](../evidence/goal53/runtime/v845-live-presenter-trace.json) completed two turnarounds with one reassignment and zero collisions or unresolved requests.
+
+## Latest packaged review - v847
+
+The [Shipping suite](../evidence/goal53/runtime/v847-shipping-reference-index.json)
+measured 61.16-89.44 FPS across fixed samples and 71.06-72.56 FPS across warmed
+Overview samples, with zero sampled frames over 500 ms. These results apply to
+the test host. Earlier failures remain part of the record.
+
+The [live trace](../evidence/goal53/runtime/v847-live-presenter-trace.json)
+records two completed turnarounds, one reassignment, zero collisions and zero
+unresolved requests. The [first frame](../evidence/goal53/after/v847-live-first-frame.png)
+confirms launch. The [75-second film](../evidence/goal53/ramplab-internship-v847-narrated.mp4)
+and [film contact sheet](../evidence/goal53/v847-film-review-contact.jpg)
+use packaged viewport footage from separate runs. [Capture provenance](../evidence/goal53/runtime/v847-film-capture-plan.json)
+and [edit decisions](../evidence/goal53/runtime/v847-film-edit.json) record
+hashes and timing. Narration was reused from the locally synthesized v833
+track. Listening quality remains unverified.
+
+The footage communicates the outage and backup assignment, but broad apron
+shots, simplified frontage and repetitive terrain still limit the presentation.
+The film is a review draft. Goal 53 remains active until the visual gate and
+demonstration sign-off pass. KAUO remains DATA_BLOCKED and spend remains zero.
