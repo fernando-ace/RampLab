@@ -2,9 +2,15 @@
 
 ## Active objective and acceptance criteria
 
-Prepare the most compelling realistic RampLab demonstration achievable with the existing project for a prospective internship conversation with the CEO of Autonoma.ai. Evaluate the actual presentation from the perspective of a simulation technology CEO assessing a software engineering intern.
+Prepare RampLab for a compelling demonstration to the CEO of Autonoma.ai.
+Prioritize the strongest realistic, coherent synthetic airport presentation
+achievable with the existing project. Evaluate the result as a simulation
+technology CEO assessing a prospective software engineering intern would.
 
-Use the fictional Demo Airport and authoritative deterministic C++23 simulator. Prioritize visible realism, clear operational decisions and a reliable presentation workflow. Review previous Goal 53 captures and favor changes with the greatest visual and explanatory impact. Synthetic capabilities must remain clearly distinguished from production-ready or certified capabilities.
+Review previous Goal 53 attempts and their packaged captures before choosing
+changes. Focus on improvements with the greatest visual and explanatory impact.
+The fictional Demo Airport must remain clearly separate from KAUO and from
+production-ready or certified capabilities.
 
 ### Acceptance criteria
 
@@ -12,20 +18,31 @@ Use the fictional Demo Airport and authoritative deterministic C++23 simulator. 
 | --- | --- |
 | Airport realism | Inspect actual packaged-runtime overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. Aircraft, equipment, pavement, infrastructure, lighting and terrain must form a coherent, credible airport comparable in presentation style to Autoverse. At least three views must be portfolio-worthy. |
 | Operational demonstration | Show aircraft taxiing, GSE movement, baggage handling and turnarounds. Verify visible actions against authoritative C++23 snapshots and events. |
-| Disruption and recovery | Show an operational disruption and intelligent recovery, including the baggage-cart outage and backup reassignment in the current scenario. Verify the sequence against simulator events. |
+| Disruption and recovery | Show an operational disruption and intelligent recovery. Verify the baggage-cart outage, backup reassignment and subsequent readiness against simulator events. |
 | Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Keep presentation views free of distracting debug clutter. |
-| Demonstration video | Deliver and critically review a compelling 60–90 second video sourced from actual packaged runtime footage. Record provenance, continuity, framing and recovery readability. |
-| Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Document the workflow, observed results and a fallback if the live run fails. |
+| Demonstration video | Deliver and critically review a compelling 60-90 second video sourced from actual packaged runtime footage. Record source provenance, continuity, framing and recovery readability. |
+| Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Document the observed results, reliable presenter workflow and video fallback. |
 | GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
 ### Scope and completion decision
 
-Unreal renders simulator snapshots and events and selects presentation cameras. Operational movement, assignments and recovery remain under C++23 authority. Preserve safety validation and the separation between synthetic scenery and evidence-constrained KAUO geometry.
+Unreal renders simulator snapshots and events and selects presentation cameras.
+Operational movement, assignments and recovery remain under C++23 authority.
+Preserve existing safety checks and the separation between synthetic scenery
+and evidence-constrained KAUO geometry.
 
-Do not let unavailable production assets, KAUO data or unnecessary architectural expansion prevent a compelling synthetic demonstration. Prioritize high-impact improvements using original or legally usable zero-cost resources. No spending, purchases, subscriptions, paid services, payment trials, acceptance of account terms or financial commitments are authorized.
+Unavailable production assets, KAUO data and unnecessary architectural
+expansion must not prevent a compelling synthetic demonstration. Use original
+or legally usable zero-cost resources. No spending, purchases, paid services,
+subscriptions, payment trials, acceptance of account terms or financial
+commitments are authorized.
 
-Inspect actual packaged captures iteratively and record pass, fail or unverified results. Goal 53 is complete only when the visual and technical demonstration, film, README and live workflow genuinely pass the criteria above. Passing automated tests, builds, editor screenshots or offline renders alone cannot establish readiness. Preserve failed and historical evidence.
+Iteratively inspect actual packaged captures and record pass, fail or
+unverified results. Goal 53 is complete only when the visual and technical
+demonstration, film, README and live workflow genuinely meet the criteria.
+Passing automated tests, builds, editor screenshots or offline renders alone
+cannot establish readiness. Preserve failed and historical evidence.
 
 ### Current acceptance matrix
 
