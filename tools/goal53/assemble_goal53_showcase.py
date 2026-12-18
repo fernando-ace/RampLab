@@ -150,6 +150,8 @@ def main():
     parser.add_argument('--service-detail-start', type=float, default=3, help='Source start for the service shot')
     parser.add_argument('--context-start', type=float, default=5, help='Source start for the context shot')
     parser.add_argument('--departure-input', type=Path, help='Optional packaged departure tracking shot')
+    parser.add_argument('--late-stand-input', type=Path, help='Optional packaged late stand shot')
+    parser.add_argument('--late-hero-input', type=Path, help='Optional packaged late hero shot')
     args = parser.parse_args()
     if args.service_detail_start < 0 or args.context_start < 0:
         parser.error('Shot start times must be nonnegative')
@@ -242,6 +244,15 @@ def main():
             parser.error('--departure-input requires v589 and an existing capture')
         sources['departure'] = args.departure_input.resolve()
         shots = tuple(('departure', 0, 11) if shot == ('main', 63, 74) else shot for shot in shots)
+    for name, path, original, replacement in (
+        ('late_stand', args.late_stand_input, ('main', 39, 51), ('late_stand', 0, 12)),
+        ('late_hero', args.late_hero_input, ('main', 51, 60), ('late_hero', 0, 9)),
+    ):
+        if path:
+            if args.timeline != 'v589' or not path.is_file() or original not in shots:
+                parser.error('Late shots require the v589 service edit and an existing capture')
+            sources[name] = path.resolve()
+            shots = tuple(replacement if shot == original else shot for shot in shots)
     font = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts/segoeuib.ttf'
     if not font.is_file():
         parser.error('Segoe UI Bold is required')
