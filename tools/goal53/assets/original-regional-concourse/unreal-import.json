@@ -1,0 +1,13 @@
+{
+  "asset": "/Game/Goal53/Environment/SM_RampLabRegionalConcourse",
+  "source_sha256": "E1AD9E9DB1642E4FDFB7A4FF699BCBBE6019C99F3B69E65279D7D8D8089DAC1F",
+  "lods": 3,
+  "material_slots": 9,
+  "bounds_extent_cm": [
+    4082.0,
+    1797.5000610351562,
+    624.3363323015365
+  ],
+  "collision": "disabled",
+  "license": "Original project-owned"
+}

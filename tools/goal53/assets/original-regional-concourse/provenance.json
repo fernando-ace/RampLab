@@ -1,0 +1,28 @@
+{
+  "asset": "SM_RampLabRegionalConcourse",
+  "generator": "tools/goal53/generate_original_regional_concourse.py",
+  "license": "Original project-owned geometry and materials; no third-party inputs.",
+  "dimensions_m": [
+    80.8,
+    38.5,
+    13.1
+  ],
+  "units": "metres; +Y faces apron",
+  "blender_version": "5.2.3 LTS",
+  "lods": [
+    {
+      "lod": 0,
+      "polygons": 11778
+    },
+    {
+      "lod": 1,
+      "polygons": 7438
+    },
+    {
+      "lod": 2,
+      "polygons": 2771
+    }
+  ],
+  "source": "tools/goal53/assets/original-regional-concourse/SM_RampLabRegionalConcourse.fbx",
+  "sha256": "E1AD9E9DB1642E4FDFB7A4FF699BCBBE6019C99F3B69E65279D7D8D8089DAC1F"
+}

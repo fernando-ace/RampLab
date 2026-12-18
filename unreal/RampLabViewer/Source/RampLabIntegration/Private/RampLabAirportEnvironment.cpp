@@ -401,6 +401,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> TerminalConcourse(
         TEXT("/Game/Goal53/Environment/SM_RampLabTerminalConcourse.SM_RampLabTerminalConcourse"));
     TerminalConcourseMesh = TerminalConcourse.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalConcourse(
+        TEXT("/Game/Goal53/Environment/SM_RampLabRegionalConcourse.SM_RampLabRegionalConcourse"));
+    RegionalConcourseMesh = RegionalConcourse.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarSilver(
         TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarSilver.SM_RampLabParkedCarSilver"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBlue(
@@ -2996,6 +2999,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             const double FboGround = -OriginalFboTerminalMesh->GetBoundingBox().Min.Z;
                             AddStaticAsset(TEXT("DemoVisualOnlyRegionalFbo"), OriginalFboTerminalMesh,
                                 ToLocal({X, LoungeY[Bay]}, FboGround + 8.0), FVector(0.90));
+                        } else if (RegionalConcourseMesh != nullptr) {
+                            const double RegionalGround = -RegionalConcourseMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyRegionalConcourse_%d"), Bay),
+                                RegionalConcourseMesh, ToLocal({X, LoungeY[Bay]}, RegionalGround + 8.0),
+                                FVector::OneVector, 180.0f);
                         } else {
                             const double WidthScale[] = {0.36, 0.42, 0.38};
                             AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
