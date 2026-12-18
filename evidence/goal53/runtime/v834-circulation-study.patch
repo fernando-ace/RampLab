@@ -1,0 +1,35 @@
+diff --git a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+index 6a259732..59090e6e 100644
+--- a/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
++++ b/unreal/RampLabViewer/Source/RampLabIntegration/Private/RampLabAirportEnvironment.cpp
+@@ -1072,6 +1072,30 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
+                     AddFootprint(FString(TEXT("DemoSurface_")) + UTF8_TO_TCHAR(Region.id.c_str()), Region.footprint, Surface, 8.0);
+                 }
+ 
++                // A resurfaced asphalt circulation strip breaks up the broad
++                // concrete stand apron. This is presentation-only dressing on the
++                // existing synthetic pavement and carries no routing authority.
++                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4
++                    && Taxiway != nullptr) {
++                    double MinX = ApronRegion->footprint.front().x_m;
++                    double MaxX = MinX;
++                    double MinY = ApronRegion->footprint.front().y_m;
++                    double MaxY = MinY;
++                    for (const auto& Point : ApronRegion->footprint) {
++                        MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
++                        MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
++                    }
++                    const double StripEndY = FMath::Min(MinY + 45.0, MaxY);
++                    if (MaxX - MinX > 20.0 && StripEndY - MinY > 5.0) {
++                        const std::vector<airside::Point2d> Strip = {
++                            {MinX, MinY}, {MaxX, MinY}, {MaxX, StripEndY}, {MinX, StripEndY}
++                        };
++                        AddFootprint(TEXT("DemoApronResurfacedCirculation"), Strip, Taxiway, 10.5);
++                        UE_LOG(LogRampLab, Display,
++                            TEXT("GOAL53_APRON_CIRCULATION_SURFACE visual_only=true simulator_design_unchanged=true"));
++                    }
++                }
++
+                 // Sparse sealed construction joints give the synthetic apron a
+                 // readable physical scale. They are visual-only and sit below
+                 // the painted markings and service wear. The rectangular bounds

@@ -1,0 +1,11 @@
+{
+  "status": "rejected visual study",
+  "base_commit": "e7432f64c5c58133dcde72b612cf6ec9d4624517",
+  "patch": "evidence/goal53/runtime/v834-circulation-study.patch",
+  "patch_sha256": "3cde35c95ae99cffa68c248f4a9c17cbf6ca334af0a8fb8731d9e3f0ade62a86",
+  "shipping_binary_sha256": "323bf2262e85657cf96a05eae2a3f2b482d19455cb70fef2cf8b302d7247f8fd",
+  "screenshot": "evidence/goal53/after/v835-circulation-spot-airport-overview.png",
+  "screenshot_sha256": "f70a19888edff48e6d8d9dfca5fee01a40c2659a2ee6042f26011e5a2dcc21aa",
+  "assessment": "The continuous olive strip reads as a separate soil band and exaggerates the rectangular apron. Reject this variant. The Shipping build rendered the screenshot, but the capture harness waited for a missing runtime log and was stopped. No performance result was established.",
+  "spend_usd": 0
+}

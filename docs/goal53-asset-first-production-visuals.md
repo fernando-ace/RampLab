@@ -59,6 +59,8 @@ cannot establish readiness. Preserve failed and historical evidence.
 
 The [v817 apron trial](../evidence/goal53/runtime/v817-pours-assessment.json) was rejected after packaged inspection showed conspicuous square patches. The source was restored to the v809 baseline. The trial passed builds and a four-view spot check only.
 
+The [v835 circulation-strip study](../evidence/goal53/runtime/v835-circulation-assessment.json) was rejected after the packaged Overview showed a conspicuous olive band. The source was restored to the v809 baseline. The capture harness waited for a missing Shipping log, so this study establishes visual evidence only and no performance result.
+
 Goal 53 remains active. Visual sign-off and manual live interaction rehearsal prevent completion.
 
 ### Historical packaged assessment — v578 and v579
