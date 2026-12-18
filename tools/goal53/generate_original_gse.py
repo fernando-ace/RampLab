@@ -96,6 +96,14 @@ def profile_prism(name, outline, center_y, depth, mat, bevel=.02):
     mesh = bpy.data.meshes.new(name + "_Shell")
     mesh.from_pydata(vertices, [], faces)
     mesh.validate(clean_customdata=True)
+    # Profiles may be authored clockwise or counterclockwise. Orient the
+    # closed shell outward before beveling so backface culling cannot expose
+    # the chassis through the cab and bonnet.
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(mesh)
+    bm.free()
     mesh.update()
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
