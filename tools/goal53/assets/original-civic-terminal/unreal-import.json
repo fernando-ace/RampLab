@@ -1,0 +1,13 @@
+{
+  "asset": "/Game/Goal53/Environment/SM_RampLabCivicTerminal",
+  "source_sha256": "889090127AE8249454E7E0D0D2D623C229CA9C3E70DE0ED8A5EAC0913A8E2709",
+  "lods": 3,
+  "material_slots": 9,
+  "bounds_extent_cm": [
+    4202.0,
+    1896.4999389648438,
+    782.324780247538
+  ],
+  "collision": "disabled",
+  "license": "Original project-owned"
+}

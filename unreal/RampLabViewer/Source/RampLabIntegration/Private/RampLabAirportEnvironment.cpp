@@ -403,6 +403,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> RegionalConcourse(
         TEXT("/Game/Goal53/Environment/SM_RampLabRegionalConcourse.SM_RampLabRegionalConcourse"));
     RegionalConcourseMesh = RegionalConcourse.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CivicTerminal(
+        TEXT("/Game/Goal53/Environment/SM_RampLabCivicTerminal.SM_RampLabCivicTerminal"));
+    CivicTerminalMesh = CivicTerminal.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarSilver(
         TEXT("/Game/Goal53/Environment/ParkedCars/SM_RampLabParkedCarSilver.SM_RampLabParkedCarSilver"));
     static ConstructorHelpers::FObjectFinder<UStaticMesh> ParkedCarBlue(
@@ -2948,10 +2951,13 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungePad_%d"), Bay), Pad, Apron, 8.0);
                         AddFootprint(FString::Printf(TEXT("DemoVisualOnlyLoungeAccess_%d"), Bay),
                             Access, ServiceRoadSurface, 8.0);
-                        // The middle building is a regional FBO with a ground
-                        // boarding entrance. Its distinct silhouette breaks up
-                        // the repeated passenger-concourse frontage.
-                        if (Bay == 1 && OriginalFboTerminalMesh != nullptr) {
+                        // The middle civic terminal has a swept roof and glazed
+                        // passenger hall. Fall back to the FBO if unavailable.
+                        if (Bay == 1 && CivicTerminalMesh != nullptr) {
+                            const double CivicGround = -CivicTerminalMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(TEXT("DemoVisualOnlyCivicTerminal"), CivicTerminalMesh,
+                                ToLocal({X, LoungeY[Bay]}, CivicGround + 8.0), FVector::OneVector, 180.0f);
+                        } else if (Bay == 1 && OriginalFboTerminalMesh != nullptr) {
                             const double FboGround = -OriginalFboTerminalMesh->GetBoundingBox().Min.Z;
                             AddStaticAsset(TEXT("DemoVisualOnlyRegionalFbo"), OriginalFboTerminalMesh,
                                 ToLocal({X, LoungeY[Bay]}, FboGround + 8.0), FVector(0.90));
@@ -2993,7 +2999,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         (bWheel ? BridgeWheels : BridgeCylinders)->AddInstance(FTransform(Rotation, Position, Scale));
                     };
                     for (int32 Bay = 0; Bay < 3; ++Bay) {
-                        if (Bay == 1 && OriginalFboTerminalMesh != nullptr) continue;
+                        if (Bay == 1 && CivicTerminalMesh == nullptr && OriginalFboTerminalMesh != nullptr) continue;
                         const double X = -100.0 + Bay * 200.0 + 18.0;
                         const double Y = LoungeY[Bay] - 10.0;
                         const double DX = 6.0 + Bay, DY = -17.0;
