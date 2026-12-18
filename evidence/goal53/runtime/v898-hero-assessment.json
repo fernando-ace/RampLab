@@ -1,0 +1,9 @@
+{
+  "status": "REJECTED",
+  "source_commit": "0b5d4c5c",
+  "reverted_in": "e85b7e18",
+  "runtime": "Packaged Win64 Shipping",
+  "comparison": "evidence/goal53/runtime/v898-hero-comparison.json",
+  "finding": "The frontage-weighted camera selected a rear angle that hid the aircraft nose and reduced service readability. The original three-quarter composition was restored.",
+  "spend_usd": 0
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "package": "goal53-court-v888",
+    "binary_sha256": "22ce0c7fbea72068f24f2b651826b81d71d483a1adf70d04ca73805063ee8c46",
+    "capture": {
+      "id": "ceo-hero",
+      "camera": "CEO Hero",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 64,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 5.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v897-hero-baseline-ceo-hero.png",
+      "image_sha256": "ecab64888579091605b860aeff6f0da10599bd1b49c0db0ac953661e61c05ad9",
+      "receipt": "evidence\\goal53\\runtime\\v897-hero-baseline-ceo-hero.tsv",
+      "receipt_sha256": "db04e006b46fd54c296b11057b094e634b6ba9303d1829319794d16aebef4518",
+      "capture_receipt": "evidence\\goal53\\runtime\\v897-hero-baseline-ceo-hero.tsv.capture",
+      "capture_receipt_sha256": "edd0e5bc3e102d171675863352312cd26934cb2e38d8dacb98ec61e51f93b92b",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 70.936,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.230641,
+          "camera": "CEO Hero"
+        }
+      ]
+    }
+  },
+  {
+    "package": "goal53-hero-context-v896",
+    "binary_sha256": "88689f9d4bf30c6edebd35426161c4eb1ace46e54c694e59b518096b53d46249",
+    "capture": {
+      "id": "ceo-hero",
+      "camera": "CEO Hero",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 64,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 5.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v898-hero-context-ceo-hero.png",
+      "image_sha256": "62ea03d9c0878060f842e7347d139c810f5038af28665316b52e9b552c2876c5",
+      "receipt": "evidence\\goal53\\runtime\\v898-hero-context-ceo-hero.tsv",
+      "receipt_sha256": "e261971b6b60e4ddea199f9dc56fb8c704919df42c31e61c35f86b2698ab0de6",
+      "capture_receipt": "evidence\\goal53\\runtime\\v898-hero-context-ceo-hero.tsv.capture",
+      "capture_receipt_sha256": "edd0e5bc3e102d171675863352312cd26934cb2e38d8dacb98ec61e51f93b92b",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 73.732,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.163771,
+          "camera": "CEO Hero"
+        }
+      ]
+    }
+  }
+]
