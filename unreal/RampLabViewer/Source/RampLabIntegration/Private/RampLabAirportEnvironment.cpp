@@ -3297,6 +3297,41 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     UE_LOG(LogRampLab, Display,
                         TEXT("Synthetic campus visual-only cargo hall: asset=SM_RampLabCargoHangar local_x_m=165 local_y_m=552 collision=false simulator_entity=false"));
                 }
+                // A small maintenance overflow court sits west of the active
+                // apron. Its aircraft are explicitly static display scenery;
+                // the simulator retains its original surface and route graph.
+                if (OriginalMaintenanceHangarMesh != nullptr && StaticDisplayRegionalJetMesh != nullptr
+                    && StaticDisplayBusinessJetMesh != nullptr) {
+                    const std::vector<airside::Point2d> MaintenanceCourt{
+                        {-532.0, 330.0}, {-448.0, 330.0}, {-440.0, 338.0},
+                        {-440.0, 412.0}, {-448.0, 420.0}, {-532.0, 420.0},
+                        {-540.0, 412.0}, {-540.0, 338.0}};
+                    const std::vector<airside::Point2d> CourtAccess{
+                        {-494.0, 320.0}, {-478.0, 320.0}, {-478.0, 331.0}, {-494.0, 331.0}};
+                    AddFootprint(TEXT("DemoVisualMaintenanceCourt"), MaintenanceCourt, Apron, 8.0);
+                    AddFootprint(TEXT("DemoVisualMaintenanceCourtAccess"), CourtAccess, ServiceRoadSurface, 8.0);
+                    const double HangarZ = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z * 0.62 + 8.0;
+                    AddStaticAsset(TEXT("DemoVisualMaintenanceCourtHangar"), OriginalMaintenanceHangarMesh,
+                        ToLocal({-500.0, 401.0}, HangarZ), FVector(0.62), 180.0f);
+                    UStaticMesh* StoredAircraft[] = {StaticDisplayRegionalJetMesh, StaticDisplayBusinessJetMesh};
+                    const double AircraftX[] = {-515.0, -476.0};
+                    for (int32 Bay = 0; Bay < 2; ++Bay) {
+                        UStaticMesh* Mesh = StoredAircraft[Bay];
+                        const double X = AircraftX[Bay];
+                        AddStaticAsset(FString::Printf(TEXT("DemoVisualMaintenanceStoredAircraft_%d"), Bay),
+                            Mesh, ToLocal({X, 360.0}, -Mesh->GetBoundingBox().Min.Z + 8.0),
+                            FVector::OneVector, 0.0f);
+                        for (const double Side : {-1.0, 1.0}) {
+                            AddLocalSegment(TEXT("DemoMaintenanceParkingGuide"),
+                                {X + Side * 15.0, 344.0}, {X + Side * 15.0, 381.0},
+                                0.14, Marking, 28.0);
+                        }
+                        AddLocalSegment(TEXT("DemoMaintenanceParkingStop"),
+                            {X - 15.0, 381.0}, {X + 15.0, 381.0}, 0.18, TaxiMarking, 28.0);
+                    }
+                    UE_LOG(LogRampLab, Display,
+                        TEXT("GOAL53_VISUAL_MAINTENANCE_COURT aircraft=2 hangar=true collision=false simulator_entities=false design_unchanged=true"));
+                }
                 if (StaticDisplayTurbopropMesh != nullptr) {
                     const auto DisplayAircraftGroundOffset = [](UStaticMesh* Mesh) {
                         return Mesh != nullptr ? -Mesh->GetBoundingBox().Min.Z + 3.0 : 3.0;

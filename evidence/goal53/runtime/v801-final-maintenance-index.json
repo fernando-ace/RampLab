@@ -1,0 +1,41 @@
+{
+  "source_commit": "e06f456420cfdc4d2c4e5e75961f82e383ef1d52",
+  "runtime": "Packaged Win64 Development game",
+  "graphics_rhi_override": "default",
+  "runtime_cvars": null,
+  "camera": "Maintenance Court",
+  "mode": "presentation",
+  "scenario": "scenarios/internship_showcase.yaml",
+  "scenario_sha256": "F89A2729EF560A13ACFEF49024CB67505DD525A7846C821D4036A27752A1243C",
+  "package_executable": "artifacts/goal53-maintenance-final-dev-v800/Windows/RampLabViewer.exe",
+  "package_executable_sha256": "5D84B6CBA641187FEBF59120A05FC3DA4315C051A67D790AA47A7581F3DB6F10",
+  "target_simulation_seconds": 100.0,
+  "playback_speed": 10.0,
+  "screenshot_delay_seconds": 10.0,
+  "capture": {
+    "id": "v801-final-maintenance",
+    "camera": "Maintenance Court",
+    "mode": "presentation",
+    "playback_speed": 10.0,
+    "camera_follow_vehicle_id": null,
+    "camera_follow_vehicle_distance_cm": null,
+    "graphics_rhi_override": "default",
+    "source_commit": "e06f456420cfdc4d2c4e5e75961f82e383ef1d52",
+    "image": "evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png",
+    "image_sha256": "02013C8809C8217C54D422A1A97B826E9B80B7F4C7FF5DB2F9EC41DA05124B19",
+    "resolution": "1920x1200",
+    "runtime_log": "evidence/goal53/runtime/v801-final-maintenance-v801-final-maintenance.log",
+    "runtime_log_sha256": "400F5BBD1EC6DF6F4A3CEEA79256E23BA893B31A9C58BB2DFD1AB3BD24810040",
+    "audio_disabled_for_capture": true,
+    "camera_diagnostics_enabled": false,
+    "simulation_state_captured": true,
+    "fps_samples_observed": [
+      64.9,
+      68.8
+    ],
+    "frames_over_500ms_samples": [
+      0,
+      0
+    ]
+  }
+}

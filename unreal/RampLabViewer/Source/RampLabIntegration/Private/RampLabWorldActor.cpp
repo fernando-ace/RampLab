@@ -2579,6 +2579,11 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({-220.0, 260.0}, 180.0f); CameraDistance = 34000.0f;
         CameraYaw = -36.0f; CameraPitch = -24.0f;
         CameraComponent->SetFieldOfView(46.0f);
+    } else if (bDemoAirport && Preset == TEXT("Maintenance Court")) {
+        // Supplemental view of the static, non-operational maintenance court.
+        CameraFocus = ToWorld({-490.0, 370.0}, 350.0f);
+        CameraDistance = 11500.0f; CameraYaw = -70.0f; CameraPitch = -18.0f;
+        CameraComponent->SetFieldOfView(48.0f);
     } else if (bDemoAirport && Preset == TEXT("Equipment Court")) {
         // Frame the first remote holding court from the same authored stand
         // and apron bounds used by the environment. This is a static scenery

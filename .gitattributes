@@ -269,3 +269,7 @@ evidence/goal53/runtime/v788-equipment-court-index.json -text
 evidence/goal53/runtime/v789-court-reference-*.log -text
 evidence/goal53/runtime/v789-court-reference-index.json -text
 evidence/goal53/runtime/v792-court-*.json -text
+
+evidence/goal53/runtime/v799-maintenance-*-build.log -text
+evidence/goal53/runtime/v801-final-maintenance-*.log -text
+evidence/goal53/runtime/v801-final-maintenance-index.json -text
