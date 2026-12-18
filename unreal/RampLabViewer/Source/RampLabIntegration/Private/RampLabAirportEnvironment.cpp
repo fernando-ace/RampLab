@@ -862,12 +862,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Apron->SetTextureParameterValue(TEXT("ApronMacroVariation"), DemoApronMacroColor);
                     }
                     Apron->SetScalarParameterValue(TEXT("ApronMacroWorldUvPerCentimeter"), 1.0f / 102400.0f);
-                    Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
-                    Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
-                    Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
+                    // Retain a restrained physical-scale surface response for
+                    // close service shots. Broad variation remains independent.
+                    Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.12f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.035f);
+                    Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.05f);
                     Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 linear_uncompressed=true"));
+                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 albedo=0.12 normal=0.035 roughness=0.05"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
