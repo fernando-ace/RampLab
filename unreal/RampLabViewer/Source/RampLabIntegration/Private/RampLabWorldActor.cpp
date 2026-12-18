@@ -1535,6 +1535,49 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         }
         const bool bBaggageVehicle = Vehicle.type == airside::ServiceType::Baggage
             || Vehicle.type == airside::ServiceType::BaggageLoad;
+        bool bBaggageServicePose = false;
+        const airside::AircraftSnapshot* BaggageTarget = ServiceAircraft;
+        // The autonomy fleet reports its live dispatch state separately from
+        // the legacy service vehicle state.
+        const bool bBaggageTraveling = Vehicle.fleet_status == "TravelingToAircraft"
+            || (Vehicle.fleet_status.empty() && Vehicle.state == airside::VehicleState::TravelingToAircraft);
+        const bool bBaggageServicing = Vehicle.fleet_status == "Servicing"
+            || (Vehicle.fleet_status.empty() && Vehicle.state == airside::VehicleState::Servicing);
+        if (bBaggageVehicle && BaggageTarget == nullptr && Vehicle.assigned_aircraft
+            && bBaggageTraveling) {
+            const auto Assigned = std::ranges::find(Snapshot.aircraft, *Vehicle.assigned_aircraft,
+                &airside::AircraftSnapshot::id);
+            if (Assigned != Snapshot.aircraft.end()) BaggageTarget = &*Assigned;
+        }
+        if (bBaggageVehicle && BaggageTarget != nullptr && IsDemoAirport(PlaybackSubsystem)
+            && (bBaggageTraveling
+                || (bBaggageServicing
+                    && FindActiveAssignedService(Snapshot, BaggageTarget->id, Vehicle.type, Vehicle.id)))) {
+            const auto Gate = std::ranges::find(Snapshot.gates, BaggageTarget->assigned_gate, &airside::GateSnapshot::id);
+            const airside::Vec2 Center = BaggageTarget->surface_position_m.value_or(
+                Gate == Snapshot.gates.end() ? airside::Vec2{} : Gate->position_m);
+            const double Distance = std::hypot(PositionMeters.x_m - Center.x_m, PositionMeters.y_m - Center.y_m);
+            // Map the logical stand node to a starboard cargo-side presentation
+            // position. Blend only near the assigned stand; the C++ journey
+            // remains the source of travel and the simulator owns all tasks.
+            const double T = FMath::Clamp((55.0 - Distance) / 45.0, 0.0, 1.0);
+            const double Weight = T * T * (3.0 - 2.0 * T);
+            if (Weight > 0.0) {
+                const double Heading = BaggageTarget->surface_heading_rad;
+                const double ForwardX = std::cos(Heading), ForwardY = std::sin(Heading);
+                constexpr double AlongMeters = 11.0, AcrossMeters = -10.0;
+                PositionMeters.x_m += Weight * (Center.x_m + ForwardX * AlongMeters
+                    - ForwardY * AcrossMeters - PositionMeters.x_m);
+                PositionMeters.y_m += Weight * (Center.y_m + ForwardY * AlongMeters
+                    + ForwardX * AcrossMeters - PositionMeters.y_m);
+                const FVector Forward = ToWorld({Center.x_m + ForwardX, Center.y_m + ForwardY}) - ToWorld(Center);
+                const float ServiceYaw = FMath::RadiansToDegrees(FMath::Atan2(Forward.Y, Forward.X));
+                TargetYaw = TargetYaw.IsSet()
+                    ? *TargetYaw + FMath::FindDeltaAngleDegrees(*TargetYaw, ServiceYaw) * static_cast<float>(Weight) : ServiceYaw;
+                bPresentationServicePosition = true;
+                bBaggageServicePose = true;
+            }
+        }
         if (ServiceAircraft != nullptr && !bBaggageVehicle) {
                 const auto Gate = std::ranges::find(Snapshot.gates, ServiceAircraft->assigned_gate, &airside::GateSnapshot::id);
                 const airside::Vec2 Center = ServiceAircraft->surface_position_m.value_or(
@@ -1636,7 +1679,7 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             TArray<FVector>& Trail = BaggageVehicleTrails.FindOrAdd(Vehicle.id.value());
             bool bTrailAdvanced = false;
             bool bSimulatorTrailUsed = false;
-            if (Vehicle.journey && !Vehicle.journey->segments.empty()) {
+            if (!bBaggageServicePose && Vehicle.journey && !Vehicle.journey->segments.empty()) {
                 const auto RouteSample = airside::visualization::sample_journey(
                     *Vehicle.journey, Snapshot.road_nodes, PlaybackTime);
                 if (RouteSample) {
