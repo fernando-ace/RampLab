@@ -3061,12 +3061,22 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             Part(TEXT("DemoLinkPier"), Along, 0, 3.05, 0.55, 0.75, 6.1, LinkSteel);
                         }
                     };
-                    AddLink(100.0, 412.0, 404.5, true);
-                    for (const double X : {-100.0, 100.0, 300.0})
+                    // Short links lead from each lounge to a ground-level
+                    // entrance core. A continuous elevated corridor across the
+                    // frontage obscured the individual terminal silhouettes.
+                    for (const double X : {-100.0, 100.0, 300.0}) {
                         AddLink(X, 400.0, 20.0, false);
-                    AddLink(0.0, 448.5, 68.5, false);
+                        AddBox(TEXT("DemoLoungeEntranceCore"), ToLocal({X, 410.0}, 480.0),
+                            FVector(5.8, 5.8, 9.6), 0.0f, LinkSteel);
+                        AddBox(TEXT("DemoLoungeEntranceGlazing"), ToLocal({X, 413.0}, 480.0),
+                            FVector(4.9, 0.18, 8.5), 0.0f, LinkGlass);
+                        AddBox(TEXT("DemoLoungeEntranceDoor"), ToLocal({X, 413.15}, 145.0),
+                            FVector(2.2, 0.20, 2.9), 0.0f, LinkGlassLight);
+                        AddBox(TEXT("DemoLoungeEntranceRoof"), ToLocal({X, 410.0}, 975.0),
+                            FVector(6.3, 6.3, 0.3), 0.0f, LinkRoof);
+                    }
                     UE_LOG(LogRampLab, Display,
-                        TEXT("Synthetic passenger frontage: three lounges and elevated glazed links, no collision or simulator entities"));
+                        TEXT("Synthetic passenger frontage: three lounges and short entrance links, no collision or simulator entities"));
                 }
 
                 // A covered baggage staging court occupies the unused space
