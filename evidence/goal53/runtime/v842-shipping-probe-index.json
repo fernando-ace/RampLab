@@ -1,0 +1,36 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "6fcf392c4f7656e1b3d327d700da753d4c37b2d5",
+  "executable_sha256": "1b48590ced5b1ded61ac4797f76c5a001ef638093475d7063b97d5548cecf60d",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 95,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "image": "evidence\\goal53\\after\\v842-shipping-probe-airport-overview.png",
+      "image_sha256": "a03d6481bdecf988120ae992c81fd87485ad7a7b7903e080ecba0c6ae9a0d37e",
+      "receipt": "evidence\\goal53\\runtime\\v842-shipping-probe-airport-overview.tsv",
+      "receipt_sha256": "622c2e36f7a45c6c54f4ce7265a9b155c9e0989a6605b0a1b25c98da394d88df",
+      "samples": [
+        {
+          "wall_seconds": 5.003,
+          "fps": 65.955,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.225159,
+          "camera": "Airport Overview"
+        }
+      ]
+    }
+  ]
+}
