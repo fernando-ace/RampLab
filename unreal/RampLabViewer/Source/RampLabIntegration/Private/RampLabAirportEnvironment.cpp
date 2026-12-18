@@ -1627,15 +1627,35 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double DX = End.x_m - Start.x_m, DY = End.y_m - Start.y_m;
                         const double Length = FMath::Sqrt(DX * DX + DY * DY);
                         if (Length < 0.1 || Road.width_m <= 0.0) continue;
+                        // Split at exact surface boundaries. A midpoint-only test
+                        // left gaps up to half a segment long at pavement joins.
+                        TArray<double> Breaks;
                         const int32 Pieces = FMath::Max(1, FMath::CeilToInt(Length / 12.0));
-                        for (int32 Piece = 0; Piece < Pieces; ++Piece) {
-                            const double From = static_cast<double>(Piece) / Pieces;
-                            const double To = static_cast<double>(Piece + 1) / Pieces;
+                        for (int32 Piece = 0; Piece <= Pieces; ++Piece)
+                            Breaks.Add(static_cast<double>(Piece) / Pieces);
+                        for (const auto& Region : Design.regions) {
+                            for (std::size_t Edge = 0; Edge < Region.footprint.size(); ++Edge) {
+                                const auto P = Region.footprint[Edge];
+                                const auto Q = Region.footprint[(Edge + 1) % Region.footprint.size()];
+                                const double EX = Q.x_m - P.x_m, EY = Q.y_m - P.y_m;
+                                const double Denominator = DX * EY - DY * EX;
+                                if (std::abs(Denominator) < 1e-8) continue;
+                                const double PX = P.x_m - Start.x_m, PY = P.y_m - Start.y_m;
+                                const double T = (PX * EY - PY * EX) / Denominator;
+                                const double U = (PX * DY - PY * DX) / Denominator;
+                                if (T > 0.0 && T < 1.0 && U >= 0.0 && U <= 1.0) Breaks.Add(T);
+                            }
+                        }
+                        Breaks.Sort();
+                        for (int32 Piece = 1; Piece < Breaks.Num(); ++Piece) {
+                            const double From = Breaks[Piece - 1], To = Breaks[Piece];
+                            if ((To - From) * Length < 0.05) continue;
+                            const double MidT = (From + To) * 0.5;
+                            const airside::Point2d Mid{Start.x_m + DX * MidT, Start.y_m + DY * MidT};
+                            if (IsOnDesignSurface(Mid)) continue;
                             const airside::Point2d A{Start.x_m + DX * From, Start.y_m + DY * From};
                             const airside::Point2d B{Start.x_m + DX * To, Start.y_m + DY * To};
-                            const airside::Point2d Mid{(A.x_m + B.x_m) * 0.5, (A.y_m + B.y_m) * 0.5};
-                            if (!IsOnDesignSurface(Mid))
-                                AddLocalSegment(TEXT("DemoGraphDerivedPavement"), A, B, Road.width_m, RoadSurface, 12.0);
+                            AddLocalSegment(TEXT("DemoGraphDerivedPavement"), A, B, Road.width_m, RoadSurface, 12.0);
                         }
                     }
                     UMaterialInstanceDynamic* Centerline = Road.aircraft_allowed ? TaxiMarking : Marking;
@@ -1687,6 +1707,65 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                     }
                 }
+
+                // Sweep the pavement corners where authored aircraft connectors
+                // meet the taxiway and apron. These collisionless visual fillets
+                // soften the grass corners without changing any route or width.
+                TSet<FString> PavementFilletKeys;
+                int32 PavementFilletCount = 0;
+                for (const auto& Region : Design.regions) {
+                    const bool bApron = Region.kind == "apron";
+                    const bool bTaxiway = Region.id == "TAXIWAY_A" && Region.kind == "taxiway";
+                    if ((!bApron && !bTaxiway) || Region.footprint.size() != 4) continue;
+                    double MinX = Region.footprint.front().x_m, MaxX = MinX;
+                    double MinY = Region.footprint.front().y_m, MaxY = MinY;
+                    for (const auto& P : Region.footprint) {
+                        MinX = FMath::Min(MinX, P.x_m); MaxX = FMath::Max(MaxX, P.x_m);
+                        MinY = FMath::Min(MinY, P.y_m); MaxY = FMath::Max(MaxY, P.y_m);
+                    }
+                    const double Boundaries[] = {MinY, MaxY};
+                    for (const auto& Road : Snapshot->roads) {
+                        if (!Road.aircraft_allowed || Road.width_m < 8.0 || Road.centerline.size() < 2) continue;
+                        for (std::size_t Segment = 1; Segment < Road.centerline.size(); ++Segment) {
+                            const auto A = Road.centerline[Segment - 1], B = Road.centerline[Segment];
+                            const double DX = B.x_m - A.x_m, DY = B.y_m - A.y_m;
+                            if (std::abs(DY) < 1.0 || std::abs(DX) > std::abs(DY) * 0.05) continue;
+                            for (int32 Boundary = 0; Boundary < 2; ++Boundary) {
+                                if (bApron && Boundary != 0) continue;
+                                const double Y = Boundaries[Boundary];
+                                const double Direction = Boundary == 0 ? -1.0 : 1.0;
+                                if ((A.y_m - Y) * (B.y_m - Y) >= 0.0) continue;
+                                const double X = A.x_m + DX * ((Y - A.y_m) / DY);
+                                const double Radius = bApron ? 20.0 : 15.0;
+                                if (X < MinX + Road.width_m * 0.5 + Radius
+                                    || X > MaxX - Road.width_m * 0.5 - Radius) continue;
+                                const double OutsideLength = Direction < 0.0
+                                    ? Y - FMath::Min(A.y_m, B.y_m) : FMath::Max(A.y_m, B.y_m) - Y;
+                                if (OutsideLength < Radius + 0.5) continue;
+                                const FString Key = FString::Printf(TEXT("%s_%d_%d"),
+                                    UTF8_TO_TCHAR(Region.id.c_str()), Boundary, FMath::RoundToInt(X));
+                                if (PavementFilletKeys.Contains(Key)) continue;
+                                PavementFilletKeys.Add(Key);
+                                for (const double Side : {-1.0, 1.0}) {
+                                    const double EdgeX = X + Side * Road.width_m * 0.5;
+                                    std::vector<airside::Point2d> Fillet{{EdgeX, Y}};
+                                    constexpr int32 Steps = 12;
+                                    for (int32 Step = 0; Step <= Steps; ++Step) {
+                                        const double Angle = (UE_PI * 0.5) * Step / Steps;
+                                        Fillet.push_back({EdgeX + Side * Radius * (1.0 - std::cos(Angle)),
+                                            Y + Direction * Radius * (1.0 - std::sin(Angle))});
+                                    }
+                                    AddFootprint(TEXT("DemoVisualOnlyTaxiFillet_") + Key
+                                        + (Side < 0.0 ? TEXT("_L") : TEXT("_R")), Fillet, Taxiway, 12.0);
+                                    ++PavementFilletCount;
+                                }
+                            }
+                        }
+                    }
+                }
+                UE_LOG(LogRampLab, Display,
+                    TEXT("GOAL53_TAXI_FILLET count=%d collision=false simulator_design_unchanged=true"),
+                    PavementFilletCount);
 
                 for (const auto& Runway : Design.runways) {
                     const double HalfWidth = Runway.width_m * 0.5;
