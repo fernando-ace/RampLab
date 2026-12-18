@@ -2579,6 +2579,31 @@ void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
         CameraFocus = ToWorld({-220.0, 260.0}, 180.0f); CameraDistance = 34000.0f;
         CameraYaw = -36.0f; CameraPitch = -24.0f;
         CameraComponent->SetFieldOfView(46.0f);
+    } else if (bDemoAirport && Preset == TEXT("Equipment Court")) {
+        // Frame the first remote holding court from the same authored stand
+        // and apron bounds used by the environment. This is a static scenery
+        // view and has no effect on simulator assignments or movement.
+        const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
+        if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {
+            const auto& Design = *Snapshot->airport_design;
+            const auto Apron = std::ranges::find_if(Design.regions,
+                [](const auto& Region) { return Region.kind == "apron" && !Region.footprint.empty(); });
+            TArray<double> StandX;
+            for (const auto& Stand : Design.stands) {
+                if (Stand.footprint.empty()) continue;
+                double X = 0.0;
+                for (const auto& Point : Stand.footprint) X += Point.x_m;
+                StandX.Add(X / static_cast<double>(Stand.footprint.size()));
+            }
+            StandX.Sort();
+            if (Apron != Design.regions.end() && StandX.Num() >= 2) {
+                double MinY = Apron->footprint.front().y_m;
+                for (const auto& Point : Apron->footprint) MinY = FMath::Min(MinY, Point.y_m);
+                CameraFocus = ToWorld({(StandX[0] + StandX[1]) * 0.5, MinY + 25.0}, 120.0f);
+            }
+        }
+        CameraDistance = 6000.0f; CameraYaw = -65.0f; CameraPitch = -20.0f;
+        CameraComponent->SetFieldOfView(46.0f);
     } else if (bDemoAirport && Preset == TEXT("Equipment Yard")) {
         const auto* Snapshot = Subsystem == nullptr ? nullptr : Subsystem->GetSnapshot();
         if (Snapshot != nullptr && Snapshot->airport_design.has_value()) {

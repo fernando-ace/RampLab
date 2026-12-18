@@ -169,6 +169,8 @@ void SRampLabControlPanel::Construct(const FArguments& Arguments)
                     + SHorizontalBox::Slot().AutoWidth()
                     [ SNew(SButton).Text(FText::FromString(TEXT("Portfolio Overview"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Portfolio Overview"))) ]
                     + SHorizontalBox::Slot().AutoWidth().Padding(5, 0, 0, 0)
+                    [ SNew(SButton).Text(FText::FromString(TEXT("Staging Court"))).OnClicked(this, &SRampLabControlPanel::SetCamera, FString(TEXT("Equipment Court"))) ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(5, 0, 0, 0)
                     [ SNew(SButton).Text(FText::FromString(TEXT("Auto Director"))).OnClicked(this, &SRampLabControlPanel::ResumeCameraDirector) ]
                 ]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)
