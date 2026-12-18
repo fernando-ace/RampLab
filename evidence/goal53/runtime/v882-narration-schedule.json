@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0.0,
+    "end": 4.0,
+    "text": "RampLab simulates airport ground operations."
+  },
+  {
+    "start": 4.1,
+    "end": 7.9,
+    "text": "This equipment yard is static scenery."
+  },
+  {
+    "start": 8.2,
+    "end": 14.8,
+    "text": "Aircraft movement follows routes from the deterministic C plus plus engine."
+  },
+  {
+    "start": 15.2,
+    "end": 22.3,
+    "text": "The Unreal viewer renders simulator snapshots of aircraft and ground services."
+  },
+  {
+    "start": 23.0,
+    "end": 29.0,
+    "text": "A cart becomes unavailable. The engine assigns a backup."
+  },
+  {
+    "start": 29.5,
+    "end": 35.2,
+    "text": "The assigned baggage train approaches the aircraft."
+  },
+  {
+    "start": 35.5,
+    "end": 42.5,
+    "text": "Service completion advances the turnaround. The event log records the recovery."
+  },
+  {
+    "start": 43.2,
+    "end": 50.8,
+    "text": "Aircraft continue along simulator controlled surface routes."
+  },
+  {
+    "start": 51.2,
+    "end": 56.8,
+    "text": "The engine coordinates taxi movement and runway use."
+  },
+  {
+    "start": 57.6,
+    "end": 64.5,
+    "text": "The same operational state can be viewed from multiple cameras."
+  },
+  {
+    "start": 65.0,
+    "end": 70.7,
+    "text": "Five turnarounds complete in the full replay."
+  },
+  {
+    "start": 70.9,
+    "end": 75,
+    "text": "RampLab. Airside operations."
+  }
+]

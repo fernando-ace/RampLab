@@ -37,10 +37,20 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--voice', default='Microsoft Zira Desktop')
     parser.add_argument('--service-motion', action='store_true', help='Use the service-focused narration for the normal-speed cut')
+    parser.add_argument('--schedule', type=Path, help='JSON array of start, end and text entries for this edit')
     args = parser.parse_args()
     lines = list(LINES)
     if args.service_motion:
         lines[6] = (47.5, 55.0, 'The backup train serves another aircraft during the turnaround.')
+    if args.schedule:
+        if args.service_motion:
+            parser.error('--schedule and --service-motion cannot be combined')
+        entries = json.loads(args.schedule.read_text(encoding='utf-8'))
+        lines = [(entry['start'], entry['end'], entry['text']) for entry in entries]
+        if not lines or any(a < 0 or b <= a or not t.strip() for a, b, t in lines):
+            parser.error('Narration entries must have valid time windows and text')
+        if any(lines[i][1] > lines[i + 1][0] for i in range(len(lines) - 1)):
+            parser.error('Narration windows must be ordered and non-overlapping')
     if not args.input.is_file() or args.output.exists() or args.output.with_suffix('.json').exists():
         parser.error('Input must exist and output files must be new')
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,84 @@
+{
+  "status": "narrated review draft",
+  "source": "artifacts\\goal53-film-v881\\review.mp4",
+  "source_sha256": "a644fc06f58c7aba1f5134af82968d65b80bf8eda5699c2109ef6c033db32aca",
+  "output_sha256": "b5a091dfa061ff6179316e8e11d7dbc746d1f1a307ccc7c43607281fe7938408",
+  "voice": "Microsoft Zira Desktop",
+  "speech_rate": -1,
+  "original_audio_gain": 0.3,
+  "lines": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "RampLab simulates airport ground operations.",
+      "duration": 3.884
+    },
+    {
+      "start": 4.1,
+      "end": 7.9,
+      "text": "This equipment yard is static scenery.",
+      "duration": 3.084
+    },
+    {
+      "start": 8.2,
+      "end": 14.8,
+      "text": "Aircraft movement follows routes from the deterministic C plus plus engine.",
+      "duration": 5.359
+    },
+    {
+      "start": 15.2,
+      "end": 22.3,
+      "text": "The Unreal viewer renders simulator snapshots of aircraft and ground services.",
+      "duration": 5.728
+    },
+    {
+      "start": 23.0,
+      "end": 29.0,
+      "text": "A cart becomes unavailable. The engine assigns a backup.",
+      "duration": 5.274
+    },
+    {
+      "start": 29.5,
+      "end": 35.2,
+      "text": "The assigned baggage train approaches the aircraft.",
+      "duration": 3.804
+    },
+    {
+      "start": 35.5,
+      "end": 42.5,
+      "text": "Service completion advances the turnaround. The event log records the recovery.",
+      "duration": 6.548
+    },
+    {
+      "start": 43.2,
+      "end": 50.8,
+      "text": "Aircraft continue along simulator controlled surface routes.",
+      "duration": 4.559
+    },
+    {
+      "start": 51.2,
+      "end": 56.8,
+      "text": "The engine coordinates taxi movement and runway use.",
+      "duration": 4.414
+    },
+    {
+      "start": 57.6,
+      "end": 64.5,
+      "text": "The same operational state can be viewed from multiple cameras.",
+      "duration": 4.564
+    },
+    {
+      "start": 65.0,
+      "end": 70.7,
+      "text": "Five turnarounds complete in the full replay.",
+      "duration": 3.569
+    },
+    {
+      "start": 70.9,
+      "end": 75,
+      "text": "RampLab. Airside operations.",
+      "duration": 3.969
+    }
+  ],
+  "spend_usd": 0
+}

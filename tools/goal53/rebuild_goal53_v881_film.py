@@ -30,6 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-directory", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--review-only", action="store_true")
     args = parser.parse_args()
     record = json.loads((ROOT / "evidence/goal53/runtime/v881-film-edit.json").read_text())
     paths = {}
@@ -65,6 +66,8 @@ def main():
     run([sys.executable, ROOT / "tools/goal53/add_goal53_recovery_trace.py",
          "--input", score, "--events", ROOT / "evidence/goal53/runtime/v774-cinematic-events.jsonl",
          "--output", review])
+    if args.review_only:
+        return
     run([imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error",
          "-i", review, "-i", audio, "-map", "0:v:0", "-map", "1:a:0",
          "-c", "copy", "-shortest", "-movflags", "+faststart", final])
