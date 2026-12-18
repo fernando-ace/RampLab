@@ -1366,44 +1366,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                     ++TreeCount;
                 };
-                // Give the fixed Overview camera a legible, irregular treeline
-                // around the fictional campus. Placement is
-                // still filtered against every simulator surface and support
-                // area, so these remain non-operational static dressing.
-                constexpr airside::Vec2 GroveCenters[] = {
-                    {-540.0, -360.0}, {540.0, -360.0},
-                    {-540.0, 360.0}, {540.0, 360.0}
-                };
-                constexpr airside::Vec2 DistantGroveCenters[] = {
-                    {-900.0, -500.0}, {900.0, -500.0},
-                    {-900.0, 950.0}, {900.0, 950.0}
-                };
-                // Retain the original near-field groves and place the extra
-                // instances beyond the campus to keep the cinematic apron clear.
-                for (uint32 TreeIndex = 0; TreeIndex < 900; ++TreeIndex) {
-                    const uint32 Seed = TreeIndex + 1;
-                    uint32 Pattern = Seed * 0x9e3779b9u + 0x7f4a7c15u;
-                    Pattern ^= Pattern >> 16;
-                    Pattern *= 0x45d9f3bu;
-                    Pattern ^= Pattern >> 16;
-                    const double Angle = static_cast<double>(Pattern & 0xffffu) / 65535.0 * UE_TWO_PI;
-                    const double RadialVariation = 1.0 + 0.13 * std::sin(3.0 * Angle)
-                        + 0.07 * std::cos(5.0 * Angle);
-                    const double Radius = std::sqrt(static_cast<double>(Pattern >> 16) / 65535.0)
-                        * 260.0 * RadialVariation;
-                    const auto& Grove = TreeIndex < 450
-                        ? GroveCenters[TreeIndex % UE_ARRAY_COUNT(GroveCenters)]
-                        : DistantGroveCenters[TreeIndex % UE_ARRAY_COUNT(DistantGroveCenters)];
-                    const double X = Grove.x_m + std::cos(Angle) * Radius * 1.15;
-                    const double Y = Grove.y_m + std::sin(Angle) * Radius * 0.82;
-                    AddTree(X, Y, Seed);
-                }
-
-                // Break up the bare rural edge with irregular groves outside
-                // the complete simulator-authored airport/campus bounds. These
-                // use the documented CC0 tree mesh and remain collisionless,
-                // visual-only instances. Filtering still excludes every
-                // operational surface and support footprint.
+                // Landside woodlots follow the outer campus boundary. Their
+                // varying widths and open sections suggest field boundaries.
+                // No trees are placed on operating surfaces.
                 double CampusMinX = TNumericLimits<double>::Max();
                 double CampusMaxX = TNumericLimits<double>::Lowest();
                 double CampusMinY = TNumericLimits<double>::Max();
@@ -1420,38 +1385,43 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 for (const auto& Region : Design.regions) IncludeCampusFootprint(Region.footprint);
                 for (const auto& Area : Design.support_areas) IncludeCampusFootprint(Area.footprint);
                 if (CampusMinX < CampusMaxX && CampusMinY < CampusMaxY) {
-                    const double CampusCenterX = (CampusMinX + CampusMaxX) * 0.5;
-                    const double CampusCenterY = (CampusMinY + CampusMaxY) * 0.5;
-                    const airside::Point2d CampusGroves[] = {
-                        {CampusMinX - 180.0, CampusMinY - 135.0},
-                        {CampusCenterX, CampusMinY - 205.0},
-                        {CampusMaxX + 180.0, CampusMinY - 135.0},
-                        {CampusMaxX + 220.0, CampusCenterY},
-                        {CampusMaxX + 180.0, CampusMaxY + 135.0},
-                        {CampusCenterX, CampusMaxY + 205.0},
-                        {CampusMinX - 180.0, CampusMaxY + 135.0},
-                        {CampusMinX - 220.0, CampusCenterY},
-                    };
-                    constexpr uint32 TreesPerCampusGrove = 144;
-                    constexpr double GoldenAngleRadians = 2.39996322972865332;
-                    for (uint32 Grove = 0; Grove < UE_ARRAY_COUNT(CampusGroves); ++Grove) {
-                        const auto& Center = CampusGroves[Grove];
-                        for (uint32 Tree = 0; Tree < TreesPerCampusGrove; ++Tree) {
-                            // Keep distant trees visually grouped at the fixed
-                            // Overview scale instead of reading as isolated dots.
-                            const double Radius = 10.0 + 38.0
-                                * FMath::Sqrt((static_cast<double>(Tree) + 0.5) / TreesPerCampusGrove);
-                            const double Angle = GoldenAngleRadians * Tree + Grove * 0.71;
-                            AddTree(Center.x_m + FMath::Cos(Angle) * Radius,
-                                Center.y_m + FMath::Sin(Angle) * Radius,
-                                0x53a70000u + Grove * TreesPerCampusGrove + Tree);
+                    int32 ShelterbeltTrees = 0;
+                    // Irregular woodlots follow the landside field boundary.
+                    // Width and offset vary along each stand, with open gaps
+                    // between stands for access and agricultural fields.
+                    constexpr double Centers[] = {0.08, 0.29, 0.54, 0.77, 0.94};
+                    constexpr double Lengths[] = {0.12, 0.15, 0.19, 0.13, 0.08};
+                    constexpr double Widths[] = {22.0, 36.0, 27.0, 42.0, 19.0};
+                    const double Span = CampusMaxX - CampusMinX + 360.0;
+                    for (int32 Stand = 0; Stand < UE_ARRAY_COUNT(Centers); ++Stand) {
+                        for (int32 Column = 0; Column < 75; ++Column) {
+                            const double T = (Column + 0.5) / 75.0;
+                            const double X = CampusMinX - 180.0
+                                + Span * (Centers[Stand] + (T - 0.5) * Lengths[Stand]);
+                            const double Taper = std::pow(std::sin(T * UE_PI), 0.55);
+                            const double CenterY = CampusMaxY + 105.0
+                                + 23.0 * std::sin(T * 4.3 + Stand * 1.7);
+                            const double HalfWidth = Widths[Stand] * Taper
+                                * (0.85 + 0.15 * std::sin(T * 13.0 + Stand));
+                            for (int32 Row = 0; Row < 13; ++Row) {
+                                const uint32 Hash = FieldHash(Column, Row, 0x53b8u + Stand);
+                                const double Across = (Row - 6.0) / 6.5;
+                                const double Edge = 1.0 - std::abs(Across);
+                                if (static_cast<double>(Hash & 65535u) / 65535.0
+                                    > 0.36 + 0.56 * Edge) continue;
+                                const double Y = CenterY + Across * HalfWidth
+                                    + (static_cast<double>((Hash >> 16) & 255u) / 255.0 - 0.5) * 5.0;
+                                const int32 Before = TreeCount;
+                                AddTree(X, Y, 0x53a70000u + Stand * 975u + Column * 13u + Row);
+                                ShelterbeltTrees += TreeCount - Before;
+                            }
                         }
                     }
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_CC0_CAMPUS_TREE_GROVES grove_count=%d target_instances=%d bounds_m=(%.1f,%.1f)-(%.1f,%.1f) collision=false simulator_entity=false"),
-                        UE_ARRAY_COUNT(CampusGroves), UE_ARRAY_COUNT(CampusGroves) * TreesPerCampusGrove,
-                        CampusMinX, CampusMinY, CampusMaxX, CampusMaxY);
+                        TEXT("GOAL53_LANDSIDE_SHELTERBELTS trees=%d collision=false simulator_entity=false"),
+                        ShelterbeltTrees);
                 }
+
                 // Distant woodland follows the rolling terrain. Irregular,
                 // overlapping stands break up the bare horizon without placing
                 // trees on the operational airport or adding simulator entities.
