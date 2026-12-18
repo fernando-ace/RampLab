@@ -1,0 +1,59 @@
+{
+  "static_mesh_only": true,
+  "imported": [
+    {
+      "mesh": "/Game/Goal53/GSE/SM_RampLabFuelServiceTruck",
+      "source_fbx": "tools/goal53/assets/original-gse/lods/SM_RampLabFuelServiceTruck.fbx",
+      "source_fbx_sha256": "F76183AA626433AB643DE229694ED64831D53479522E643F98E957B2779CEDC7",
+      "lod_count": 3,
+      "lod0_triangles": 132984,
+      "material_slots_preserved_by_name": [
+        {
+          "slot": "GSE___aviation_white_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_aviation_white_enamel.MI_gse_aviation_white_enamel"
+        },
+        {
+          "slot": "GSE___chassis_graphite",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_chassis_graphite.MI_gse_chassis_graphite"
+        },
+        {
+          "slot": "GSE___molded_tire_rubber",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_molded_tire_rubber.MI_gse_molded_tire_rubber"
+        },
+        {
+          "slot": "GSE___wheel_alloy",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_wheel_alloy.MI_gse_wheel_alloy"
+        },
+        {
+          "slot": "GSE___brushed_galvanized_steel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_brushed_galvanized_steel.MI_gse_brushed_galvanized_steel"
+        },
+        {
+          "slot": "GSE___airline_services_blue_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_airline_services_blue_enamel.MI_gse_airline_services_blue_enamel"
+        },
+        {
+          "slot": "GSE___smoked_laminated_glass",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_clear_laminated_glass.MI_gse_clear_laminated_glass"
+        },
+        {
+          "slot": "GSE___LED_lens",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_led_lens.MI_gse_led_lens"
+        },
+        {
+          "slot": "GSE___reflective_safety_tape",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_reflective_safety_tape.MI_gse_reflective_safety_tape"
+        },
+        {
+          "slot": "GSE___tail_lamp",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_tail_lamp.MI_gse_tail_lamp"
+        },
+        {
+          "slot": "GSE___safety_red_enamel",
+          "asset": "/Game/Goal53/GSE/PBR/MI_gse_safety_red_enamel.MI_gse_safety_red_enamel"
+        }
+      ],
+      "bounds_cm": "<Struct 'Vector' (0x0000020B52DFE2D8) {x: 421.250046, y: 108.500004, z: 159.383785}>"
+    }
+  ]
+}
