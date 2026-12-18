@@ -5604,3 +5604,12 @@ valid result. The [v882 film](../evidence/goal53/ramplab-internship-v882-narrate
 uses the earlier packaged footage and shot-aligned narration. On-site
 presentation and subjective audio sign-off remain open. KAUO remains
 `DATA_BLOCKED`. Goal 53 is incomplete.
+
+## Separate baggage court and civic frontage — v888–v889
+
+The previous covered baggage court occupied the civic terminal footprint.
+The court now sits east of the A5 service corridor with separate access to
+the service road. The [packaged overview](../evidence/goal53/after/v889-court-airport-overview-airport-overview.png)
+and [service view](../evidence/goal53/after/v889-court-active-aircraft-service-active-aircraft-service.png)
+show the revised synthetic layout. The Shipping build and both spot samples
+passed. The broad apron remains sparse and the original visual gate remains open.

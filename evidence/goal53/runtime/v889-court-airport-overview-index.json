@@ -1,0 +1,48 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "5868922a7711548cdf74d7fe595360699480e990",
+  "executable_sha256": "22ce0c7fbea72068f24f2b651826b81d71d483a1adf70d04ca73805063ee8c46",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 94,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v889-court-airport-overview-airport-overview.png",
+      "image_sha256": "87ec0419745377e0cc412a1f4968729f244acd17fafb9c3ae69fdef2e71b08fc",
+      "receipt": "evidence\\goal53\\runtime\\v889-court-airport-overview-airport-overview.tsv",
+      "receipt_sha256": "c4dec9864fdbf44aee23750077f26d4be3ec5efde73b3a1681d7e38e027e197a",
+      "capture_receipt": "evidence\\goal53\\runtime\\v889-court-airport-overview-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "c174d65f7358298e99d3905b1e1bead77e972c80fa0f10b6954ef4fdeb09df41",
+      "samples": [
+        {
+          "wall_seconds": 5.011,
+          "fps": 65.652,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.205969,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.011,
+          "fps": 67.748,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.37491,
+          "camera": "Airport Overview"
+        }
+      ]
+    }
+  ]
+}

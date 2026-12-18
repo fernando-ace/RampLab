@@ -3169,19 +3169,23 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                 }
 
                 // A covered baggage staging court occupies the unused space
-                // between the A3 and A4 service corridors. This is scenery
+                // east of the A5 service corridor. This is scenery
                 // only and has no simulator identity, route or collision.
                 if (RampLabBaggageTractorVariant1Mesh != nullptr && RampLabBaggageTrailerVariant1Mesh != nullptr) {
+                    // Keep the court clear of the civic terminal and its entrance.
+                    constexpr double CourtCenterX = 495.0;
                     const std::vector<airside::Point2d> Court{
-                        {65.0, 342.0}, {125.0, 342.0}, {125.0, 408.0}, {65.0, 408.0}};
+                        {CourtCenterX - 30.0, 342.0}, {CourtCenterX + 30.0, 342.0},
+                        {CourtCenterX + 30.0, 408.0}, {CourtCenterX - 30.0, 408.0}};
                     const std::vector<airside::Point2d> CourtAccess{
-                        {91.0, 408.0}, {99.0, 408.0}, {99.0, 426.5}, {91.0, 426.5}};
+                        {CourtCenterX - 4.0, 408.0}, {CourtCenterX + 4.0, 408.0},
+                        {CourtCenterX + 4.0, 426.5}, {CourtCenterX - 4.0, 426.5}};
                     AddFootprint(TEXT("DemoVisualBaggageCourt"), Court, Apron, 8.0);
                     AddFootprint(TEXT("DemoVisualBaggageCourtAccess"), CourtAccess, ServiceRoadSurface, 8.0);
                     auto* CourtSteel = CreateMaterial(FLinearColor(0.15f, 0.19f, 0.20f));
                     auto* CourtRoof = CreateMaterial(FLinearColor(0.30f, 0.34f, 0.34f));
                     for (int32 Bay = 0; Bay < 4; ++Bay) {
-                        const double X = 74.0 + Bay * 14.0;
+                        const double X = CourtCenterX - 21.0 + Bay * 14.0;
                         for (const double Y : {365.0, 389.0}) {
                             AddBox(TEXT("DemoBaggageCourtColumn"), ToLocal({X, Y}, 215.0),
                                 FVector(0.25, 0.25, 4.1), 0.0f, CourtSteel);
@@ -3189,14 +3193,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FVector(0.65, 0.65, 0.30), 0.0f, CourtSteel);
                         }
                     }
-                    AddBox(TEXT("DemoBaggageCourtRoof"), ToLocal({95.0, 377.0}, 435.0),
+                    AddBox(TEXT("DemoBaggageCourtRoof"), ToLocal({CourtCenterX, 377.0}, 435.0),
                         FVector(44.0, 25.0, 0.35), 0.0f, CourtRoof);
                     for (int32 Rib = 0; Rib < 22; ++Rib) {
-                        AddBox(TEXT("DemoBaggageCourtRoofRib"), ToLocal({74.0 + Rib * 2.0, 377.0}, 455.0),
+                        AddBox(TEXT("DemoBaggageCourtRoofRib"), ToLocal({CourtCenterX - 21.0 + Rib * 2.0, 377.0}, 455.0),
                             FVector(0.08, 24.5, 0.08), 0.0f, CourtSteel);
                     }
                     for (int32 Lane = 0; Lane < 3; ++Lane) {
-                        const double X = 81.0 + Lane * 14.0;
+                        const double X = CourtCenterX - 14.0 + Lane * 14.0;
                         for (const double Side : {-2.8, 2.8})
                             AddLocalSegment(TEXT("DemoBaggageCourtLane"), {X + Side, 361.0},
                                 {X + Side, 394.0}, 0.14, Marking, 28.0);

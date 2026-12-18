@@ -1,0 +1,13 @@
+{
+  "status": "PLACEMENT_CORRECTED",
+  "runtime": "Packaged Win64 Shipping",
+  "binary_sha256": "22ce0c7fbea72068f24f2b651826b81d71d483a1adf70d04ca73805063ee8c46",
+  "finding": "The baggage court previously occupied the civic terminal footprint and entrance. It now sits east of the A5 service corridor, with its own access to the service road.",
+  "review": [
+    "evidence/goal53/after/v889-court-airport-overview-airport-overview.png",
+    "evidence/goal53/after/v889-court-active-aircraft-service-active-aircraft-service.png"
+  ],
+  "scope": "Static synthetic dressing only; no simulator routes, collision, tasks or authority changed.",
+  "visual_gate": "FAIL; broad apron and simplified close-up detail remain",
+  "spend_usd": 0
+}
