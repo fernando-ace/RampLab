@@ -1,0 +1,73 @@
+{
+  "status": "narrated review draft",
+  "source": "artifacts\\goal53-side-edit-v819\\review.mp4",
+  "source_sha256": "6f6d9827d4adc04415d9fc4532f2084b216aaacc1929306e274bfff2e470c985",
+  "output_sha256": "f304fea51e1e3afb9be65f4320a0b06723a0443f61bcf0a874faab6ec01baa88",
+  "voice": "Microsoft Zira Desktop",
+  "speech_rate": -1,
+  "original_audio_gain": 0.3,
+  "lines": [
+    {
+      "start": 0.7,
+      "end": 5.5,
+      "text": "RampLab simulates airport ground operations.",
+      "duration": 3.884
+    },
+    {
+      "start": 6.5,
+      "end": 13.5,
+      "text": "A deterministic C plus plus engine controls aircraft and service vehicles.",
+      "duration": 5.719
+    },
+    {
+      "start": 14.5,
+      "end": 21.5,
+      "text": "The Unreal viewer renders the engine snapshots in a synthetic airport.",
+      "duration": 5.044
+    },
+    {
+      "start": 23.0,
+      "end": 29.0,
+      "text": "A baggage cart becomes unavailable. The simulator assigns a backup.",
+      "duration": 5.969
+    },
+    {
+      "start": 30.0,
+      "end": 37.0,
+      "text": "The event log records the reassignment and completion of the service.",
+      "duration": 4.754
+    },
+    {
+      "start": 38.5,
+      "end": 46.0,
+      "text": "Ground crews share resources across aircraft turnarounds.",
+      "duration": 4.544
+    },
+    {
+      "start": 47.5,
+      "end": 55.0,
+      "text": "Aircraft continue along simulator controlled taxi routes.",
+      "duration": 4.569
+    },
+    {
+      "start": 57.0,
+      "end": 65.0,
+      "text": "The viewer presents the same operational state from multiple cameras.",
+      "duration": 4.879
+    },
+    {
+      "start": 66.0,
+      "end": 74.5,
+      "text": "RampLab. Deterministic airside simulation, presented in Unreal Engine.",
+      "duration": 6.768
+    }
+  ],
+  "spend_usd": 0,
+  "video_frames_verified_identical_to_source": 1802,
+  "audio_levels_db": {
+    "mean_volume": -26.9,
+    "max_volume": -7.4
+  },
+  "subjective_audio_review": "Synthetic Windows voice; listening quality remains unverified.",
+  "source_manifest": "evidence/goal53/runtime/v819-side-view-film-sources.json"
+}

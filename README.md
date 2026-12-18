@@ -6,15 +6,15 @@ RampLab is a deterministic C++23 airport ground-operations simulator with an Unr
 
 ## Demonstration
 
-[75-second packaged-runtime review film](evidence/goal53/ramplab-internship-v812-review.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v812-review.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
+[75-second narrated packaged-runtime review](evidence/goal53/ramplab-internship-v820-narrated.mp4) · [Film provenance](evidence/goal53/ramplab-internship-v820-narrated.json) · [Presenter runbook](docs/goal53-internship-demo-runbook.md) · [Shipping recovery HUD](evidence/goal53/after/v578-shipping-hud-ready.png)
 
 | Aircraft service | Ground equipment |
 | --- | --- |
 | ![Packaged aircraft arrival](evidence/goal53/after/v768-cinematic-arrival.png) | ![Packaged static equipment court](evidence/goal53/after/v788-equipment-court-v788-equipment-court.png) |
 
-[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v809-frontage-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v809-frontage-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v812-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v809-frontage-reference-index.json)
+[Maintenance court](evidence/goal53/after/v801-final-maintenance-v801-final-maintenance.png) · [Airport overview](evidence/goal53/after/v809-frontage-reference-airport-overview.png) · [Cinematic taxi](evidence/goal53/after/v809-frontage-reference-cinematic-hero.png) · [Film contact sheet](evidence/goal53/v820-review-contact.jpg) · [Full runtime suite](evidence/goal53/runtime/v809-frontage-reference-index.json)
 
-The warm-light review film combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at accelerated simulation speeds. The context shot follows the assigned fuel truck. The equipment court is static scenery. A recovery inset shows recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
+The warm-light review film combines actual Shipping viewport footage from separate runs of the same five-aircraft cinematic fixture at accelerated simulation speeds. The context shot follows the assigned fuel truck. The equipment court is static scenery. A recovery inset shows recorded C++23 event timestamps. Captions explain the recorded events, and the live event panel displays timestamped simulator history. A separate [90-second Shipping live run](evidence/goal53/ramplab-live-v566.mp4) demonstrates the shorter presenter scenario. Its [contact sheet](evidence/goal53/v566-live-contact.jpg) shows the automatic camera sequence. Wide views remain sparse and some pavement detail repeats. The narrated film favors the side view of the baggage train during recovery. Its voice is synthesized locally and listening quality remains unverified. The film remains a review draft. Windows displayed a firewall permission prompt during interactive rehearsal. No permission was granted.
 
 ## Architecture
 

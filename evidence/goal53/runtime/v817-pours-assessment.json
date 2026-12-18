@@ -1,0 +1,55 @@
+{
+  "status": "Rejected visual experiment; source reverted",
+  "baseline": "evidence/goal53/after/v809-frontage-reference-airport-overview.png",
+  "trial_index": "evidence/goal53/runtime/v817-pours-spot-index.json",
+  "changes": {
+    "replacement_probability_near_stand": 0.18,
+    "replacement_probability_elsewhere": 0.045,
+    "replacement_colors": [
+      [
+        0.192,
+        0.202,
+        0.21
+      ],
+      [
+        0.242,
+        0.251,
+        0.258
+      ],
+      [
+        0.21,
+        0.22,
+        0.228
+      ]
+    ]
+  },
+  "baseline_parameters": {
+    "replacement_probability_near_stand": 0.08,
+    "replacement_probability_elsewhere": 0.012,
+    "replacement_colors": [
+      [
+        0.215,
+        0.225,
+        0.235
+      ],
+      [
+        0.225,
+        0.235,
+        0.245
+      ],
+      [
+        0.219,
+        0.229,
+        0.239
+      ]
+    ]
+  },
+  "builds": {
+    "editor": "passed",
+    "development": "passed",
+    "shipping": "passed"
+  },
+  "trial_binary_sha256": "f3cdf104b2b52a94cdd6bb9b84f410a356f0289130578cbefb263260d158c23e",
+  "review": "The extra contrasting replacement pours read as conspicuous square tiles in the overview. Retain the baseline. The trial received only a four-view spot check, not the full performance gate.",
+  "spend_usd": 0
+}
