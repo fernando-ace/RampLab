@@ -11,12 +11,12 @@ from pathlib import Path
 import re
 import queue
 import threading
-import shutil
 import subprocess
 import tempfile
 import time
 
 import record_goal53_packaged_demo as recorder
+from capture_storage import check_storage
 
 ROOT = recorder.ROOT
 CHUNK_FRAMES = 30
@@ -73,8 +73,7 @@ def main() -> None:
     total_frames = args.duration * fps
     if total_frames % CHUNK_FRAMES:
         parser.error("Duration and FPS must produce whole capture chunks")
-    if shutil.disk_usage(output.parent).free < 400 * 1024**2:
-        parser.error("At least 400 MiB free is required for capture")
+    check_storage(output.parent)
     game_process = encoder = writer = None
     writer_errors = []
     pending = queue.Queue(maxsize=16)
@@ -180,8 +179,7 @@ def main() -> None:
                     chunk = directory / f"chunk_{index:04d}.bgra"
                     expected = frame_bytes * CHUNK_FRAMES
                     while time.monotonic() < deadline:
-                        if shutil.disk_usage(directory).free < 128 * 1024**2:
-                            raise RuntimeError("Capture stopped to preserve free disk space")
+                        check_storage(directory)
                         if encoder.poll() is not None or writer_errors:
                             raise RuntimeError("Encoder exited early; inspect its log")
                         if game_process.poll() is not None:

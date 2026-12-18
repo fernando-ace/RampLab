@@ -16,6 +16,7 @@ import sys
 import time
 
 import record_goal53_packaged_demo as recorder
+from capture_storage import MAX_RAW_BYTES, check_storage, remove_encoded_raw
 
 ROOT = recorder.ROOT
 
@@ -69,6 +70,8 @@ def main() -> None:
         parser.error("--startup-settle-seconds must be between 0 and 30")
 
     expected_frames = round(args.duration * args.fps)
+    if expected_frames * 1920 * 1200 * 4 > MAX_RAW_BYTES:
+        parser.error("Capture exceeds the 2 GiB raw limit; use stream_goal53_packaged_viewport.py")
     command = [
         str(game), "-fullscreen", "-ForceRes", "-ResX=1920", "-ResY=1200", "-NoSplash",
         "-RampLabDemoAirport", "-RampLabDemo", f'-RampLabScenarioFile="{scenario}"',
@@ -80,6 +83,7 @@ def main() -> None:
         "-RampLabHideControlPanel", f'-abslog="{runtime_log}"',
     ]
     frames_dir.mkdir(parents=True)
+    check_storage(frames_dir)
     process = subprocess.Popen(command, cwd=game.parent)
     encoder: subprocess.Popen[bytes] | None = None
     window_title = ""
@@ -88,6 +92,7 @@ def main() -> None:
         started = time.monotonic()
         game_pids: set[int] = set()
         while time.monotonic() - started < 180:
+            check_storage(frames_dir)
             if process.poll() is not None:
                 raise RuntimeError(f"Packaged runtime exited before opening (code {process.returncode})")
             game_pids = recorder.descendant_pids(process.pid)
@@ -103,6 +108,7 @@ def main() -> None:
         chunk_files = sorted(frames_dir.glob("chunk_*.bgra"))
         ready_deadline = time.monotonic() + 180
         while time.monotonic() < ready_deadline:
+            check_storage(frames_dir)
             if process.poll() is not None:
                 raise RuntimeError(f"Packaged runtime exited before its first viewport frame (code {process.returncode})")
             if raw_frames.is_file() and raw_frames.stat().st_size >= 1024 * 1024:
@@ -118,6 +124,7 @@ def main() -> None:
         manifest_path = frames_dir / "capture-complete.json"
         deadline = capture_started + args.duration + 60
         while time.monotonic() < deadline:
+            check_storage(frames_dir)
             if process.poll() is not None:
                 raise RuntimeError(f"Packaged runtime exited before completing viewport capture (code {process.returncode})")
             if manifest_path.is_file():
@@ -197,6 +204,7 @@ def main() -> None:
             "video_size_bytes": output.stat().st_size,
         }
         metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+        remove_encoded_raw(frames_dir, output)
         print(json.dumps(metadata, indent=2))
     finally:
         if encoder is not None and encoder.poll() is None:
