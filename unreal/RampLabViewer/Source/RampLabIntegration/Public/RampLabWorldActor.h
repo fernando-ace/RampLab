@@ -189,6 +189,7 @@ private:
     float CameraPitch{-52.0f};
     FString AppliedCameraPreset;
     FString BuiltScenario;
+    FString PerformanceReceiptPath;
     double RuntimeWallSeconds{0.0};
     uint64 RuntimeFrames{0};
     double NextPerformanceReportSeconds{5.0};

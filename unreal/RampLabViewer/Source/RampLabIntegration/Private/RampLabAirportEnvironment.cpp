@@ -552,6 +552,14 @@ void ARampLabAirportEnvironment::BeginPlay()
                         if (auto* GameInstance = CaptureWorld->GetGameInstance()) {
                             if (auto* Subsystem = GameInstance->GetSubsystem<URampLabSimulationSubsystem>()) {
                                 if (const auto* Snapshot = Subsystem->GetSnapshot()) {
+                                    FString ReceiptPath;
+                                    if (FParse::Value(FCommandLine::Get(), TEXT("RampLabPerformanceReceipt="), ReceiptPath)
+                                        && !ReceiptPath.IsEmpty()) {
+                                        const FString CaptureReceipt = FString::Printf(TEXT("%s\t%lld\n"),
+                                            *Subsystem->GetCameraPreset(), Subsystem->GetPlaybackTime().count());
+                                        FFileHelper::SaveStringToFile(CaptureReceipt, *(ReceiptPath + TEXT(".capture")),
+                                            FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+                                    }
                                     FString AircraftStates;
                                     for (const auto& Aircraft : Snapshot->aircraft) {
                                         if (!AircraftStates.IsEmpty()) AircraftStates += TEXT(",");

@@ -241,6 +241,7 @@ void ARampLabWorldActor::BeginPlay()
 #endif
     Super::BeginPlay();
     Placement = FRampLabAirportPlacement::Load();
+    FParse::Value(FCommandLine::Get(), TEXT("RampLabPerformanceReceipt="), PerformanceReceiptPath);
     FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleId="), FollowVehicleIdOverride);
     FParse::Value(FCommandLine::Get(), TEXT("RampLabFollowVehicleDistanceCm="), FollowVehicleDistanceOverrideCm);
     if (!FMath::IsFinite(FollowVehicleDistanceOverrideCm)
@@ -391,6 +392,15 @@ void ARampLabWorldActor::Tick(float DeltaSeconds)
             ApproximateFps, static_cast<int32>(Snapshot->aircraft.size()), static_cast<int32>(Snapshot->vehicles.size()),
             static_cast<int32>(Snapshot->aircraft.size() + Snapshot->vehicles.size()), *CesiumState,
             StreamingStallFrames, MaximumFrameDeltaSeconds);
+        // Shipping builds can omit UE_LOG. An explicit capture path provides
+        // the same cumulative measurements without enabling runtime logging.
+        if (!PerformanceReceiptPath.IsEmpty()) {
+            const FString Sample = FString::Printf(TEXT("%.3f\t%.3f\t%u\t%.6f\t%s\n"),
+                RuntimeWallSeconds, ApproximateFps, StreamingStallFrames,
+                MaximumFrameDeltaSeconds, *AppliedCameraPreset);
+            FFileHelper::SaveStringToFile(Sample, *PerformanceReceiptPath,
+                FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &IFileManager::Get(), FILEWRITE_Append);
+        }
         NextPerformanceReportSeconds += 10.0;
     }
     if (BuiltScenario != Subsystem->GetScenarioName()) {
