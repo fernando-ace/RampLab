@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "source_commit": "fba8d8b6",
+  "runtime": "Packaged Win64 Shipping",
+  "review": "evidence/goal53/v903-cockpit-review-contact.jpg",
+  "findings": [
+    "Projected cockpit panes replace the blurry source cockpit texture in the hero view.",
+    "The service view shows the assigned baggage train and aircraft together.",
+    "The wide apron remains sparse and aircraft and building surfaces retain simplified detail.",
+    "Three portfolio-quality views and final presenter sign-off remain unproven."
+  ],
+  "spend_usd": 0
+}

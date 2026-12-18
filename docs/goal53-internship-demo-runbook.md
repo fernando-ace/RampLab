@@ -2,12 +2,12 @@
 
 ## Latest packaged rehearsal
 
-The [v891 opening](../evidence/goal53/after/v891-live-first-frame.png) and
-[live trace](../evidence/goal53/runtime/v891-live-presenter-trace.json)
+The [v904 opening](../evidence/goal53/after/v904-live-first-frame.png) and
+[live trace](../evidence/goal53/runtime/v904-live-presenter-trace.json)
 show the windowed launcher starting successfully and completing two
 turnarounds with one reassignment, zero collisions and zero unresolved
-requests. The launcher selected the local v888 Shipping overlay. The
-[original fixed suite](../evidence/goal53/runtime/v890-shipping-reference-index.json)
+requests. The launcher selected the local v900 Shipping overlay. The
+[original fixed suite](../evidence/goal53/runtime/v903-cockpit-shipping-reference-index.json)
 passed the performance gates. Interactive camera rehearsal and any host
 security prompts should be checked on the presentation machine. The visual
 acceptance gate remains open.

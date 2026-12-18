@@ -5632,3 +5632,24 @@ terminal. Broad uniform apron, sparse wide views and simplified aircraft and
 building surfaces remain visible. Three portfolio-quality views and final
 presenter sign-off remain unproven. The v882 film remains an earlier packaged
 review draft. KAUO stays `DATA_BLOCKED` and Goal 53 remains incomplete.
+
+## Internship readiness review — v903–v904
+
+The [projected cockpit glazing](../tools/goal53/generate_a320_cockpit_glazing.py)
+uses the attributed AMVLab airframe and moves with its visual actor. The
+[hero capture](../evidence/goal53/after/v901-cockpit-ceo-hero.png) shows clearer
+panes. The original source atlas remains credited in the asset manifest.
+The [packaged review](../evidence/goal53/v903-cockpit-review-contact.jpg) and
+[assessment](../evidence/goal53/runtime/v903-cockpit-visual-assessment.json)
+still show sparse wide views and simplified airport surfaces.
+
+| Acceptance criterion | Current result |
+| --- | --- |
+| Deterministic C++23 authority and safety | PASS for recorded scenarios. Release regression passed 233/233 in [v887](../evidence/goal53/runtime/v887-ctest.log). |
+| Taxi, GSE, baggage and turnaround recovery | PASS for the [live replay](../evidence/goal53/runtime/v904-live-presenter-trace.json). Two turnarounds, one reassignment, zero collisions or unresolved requests. |
+| Original packaged views and performance | PASS on this host. [v903](../evidence/goal53/runtime/v903-cockpit-shipping-reference-index.json) measured 65.310–91.177 FPS fixed and 69.555–71.193 FPS warmed, with zero sampled frames above 500 ms. |
+| Realistic coherent airport and three portfolio views | FAIL. Close aircraft detail improved. Broad apron composition, building surfaces and scene density remain below the original visual bar. |
+| 60–90 second film | REVIEW DRAFT. The [75-second film](../evidence/goal53/ramplab-internship-v882-narrated.mp4) uses earlier packaged runs. Subjective audio sign-off remains open. |
+| Live workflow and GitHub README | PARTIAL. The [windowed opening](../evidence/goal53/after/v904-live-first-frame.png) and replay passed. The README documents the architecture and boundaries. Final interactive presenter sign-off remains open. |
+| Synthetic and KAUO separation | PASS. KAUO remains `DATA_BLOCKED`. No viewer-side operational decisions were introduced. |
+| Employer readiness and Goal 53 completion | INCOMPLETE. The original visual gate remains unmet. Spend remains zero. |

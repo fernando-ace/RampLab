@@ -1,0 +1,186 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "fba8d8b627966ac97a66c0148a6499e46d3223a8",
+  "executable_sha256": "7b79ef584e78251a4085d0e24ea4c0b855a2783000aa93e67db6e1942f2f1294",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "active-aircraft-service",
+      "camera": "Follow Vehicle",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 1354,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 134.0,
+      "follow_vehicle_id": "3",
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v902-cockpit-service-active-aircraft-service.png",
+      "image_sha256": "09d3414d779c3e5ade75c4e4423e43a354b2b718531f00bbadcce2f028ce5b51",
+      "receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-active-aircraft-service.tsv",
+      "receipt_sha256": "2e8fab8b70f5fa40d9c54434ef5c319f330239da9e49aa464620ba4eead8c3f9",
+      "capture_receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-active-aircraft-service.tsv.capture",
+      "capture_receipt_sha256": "5c0bb5f0976041cc179f0b5db576b00704d28bd343b46502fb6913385d886e5e",
+      "samples": [
+        {
+          "wall_seconds": 5.009,
+          "fps": 78.665,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 15.011,
+          "fps": 80.741,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 25.009,
+          "fps": 81.21,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 35.004,
+          "fps": 81.249,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 45.004,
+          "fps": 81.571,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 55.008,
+          "fps": 81.825,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 65.006,
+          "fps": 81.977,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 75.011,
+          "fps": 82.121,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 85.009,
+          "fps": 82.203,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 95.006,
+          "fps": 82.248,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 105.001,
+          "fps": 82.314,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 115.006,
+          "fps": 82.387,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 125.01,
+          "fps": 82.386,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        },
+        {
+          "wall_seconds": 135.004,
+          "fps": 82.435,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.13556,
+          "camera": "Follow Vehicle"
+        }
+      ]
+    },
+    {
+      "id": "low-angle-aircraft",
+      "camera": "Ramp Level",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 79,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v902-cockpit-service-low-angle-aircraft.png",
+      "image_sha256": "fa84986789c99fd31afba738ba7814ac5f53bb2d9f52c5d87bd6cac1a1a4ea16",
+      "receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-low-angle-aircraft.tsv",
+      "receipt_sha256": "98002f17dde055543d1cc7b007f8a4a8da4a83e538e6577fc077a9e88f31649e",
+      "capture_receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-low-angle-aircraft.tsv.capture",
+      "capture_receipt_sha256": "5e1cb4236bdcf562b72354dc2fcc696d824d560ddfe8aef318b97c5c3362c012",
+      "samples": [
+        {
+          "wall_seconds": 5.008,
+          "fps": 70.491,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.140856,
+          "camera": "Ramp Level"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": false,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v902-cockpit-service-cinematic-hero.png",
+      "image_sha256": "f05c45c9e497ecee5c0a9369ec10d70ad36ea0bf5f97a09a381418c5049903d7",
+      "receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-cinematic-hero.tsv",
+      "receipt_sha256": "aaec0d11c5aca8d7c399aaf8153557e2f96f1995b7cdd37f6d4722bd4e64e34c",
+      "capture_receipt": "evidence\\goal53\\runtime\\v902-cockpit-service-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "531ac4d2999adcaf2cbec4a88bb396ab01217a06ac7101254c28d105d7dbc3af",
+      "samples": [
+        {
+          "wall_seconds": 5.008,
+          "fps": 68.492,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.134042,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

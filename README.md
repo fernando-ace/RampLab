@@ -6,7 +6,7 @@ RampLab models aircraft surface movement, ground-service assignments and turnaro
 
 [Watch the 75-second demonstration](evidence/goal53/ramplab-internship-v882-narrated.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Goal 53 evidence and acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
-![Packaged aircraft service and assigned baggage train](evidence/goal53/after/v890-shipping-reference-active-aircraft-service.png)
+![Packaged aircraft service and assigned baggage train](evidence/goal53/after/v903-cockpit-shipping-reference-active-aircraft-service.png)
 
 ## Architecture
 
@@ -44,7 +44,7 @@ sequenceDiagram
 
 | Airport context | Aircraft and equipment |
 | --- | --- |
-| ![Packaged airport overview](evidence/goal53/after/v890-shipping-reference-airport-overview.png) | ![Packaged low-angle aircraft](evidence/goal53/after/v890-shipping-reference-low-angle-aircraft.png) |
+| ![Packaged airport overview](evidence/goal53/after/v903-cockpit-shipping-reference-airport-overview.png) | ![Packaged low-angle aircraft](evidence/goal53/after/v903-cockpit-shipping-reference-low-angle-aircraft.png) |
 
 ## Run locally
 
@@ -69,8 +69,8 @@ For the five-aircraft workload, pass `-Scenario .\scenarios\internship_cinematic
 ## Verification and limits
 
 - [233/233 C++ tests](evidence/goal53/runtime/v887-ctest.log) passed.
-- [Shipping reference suite](evidence/goal53/runtime/v890-shipping-reference-index.json) measured 65.426–90.809 FPS across the 12 fixed views and 68.879–70.508 FPS in warmed Overview. No sampled frames exceeded 500 ms on the test host.
-- The [live replay](evidence/goal53/runtime/v891-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests.
+- [Shipping reference suite](evidence/goal53/runtime/v903-cockpit-shipping-reference-index.json) measured 65.310–91.177 FPS across the 12 fixed views and 69.555–71.193 FPS in warmed Overview. No sampled frames exceeded 500 ms on the test host.
+- The [live replay](evidence/goal53/runtime/v904-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests.
 - [Asset provenance and licenses](tools/goal53/assets/README.md) document the source models and modifications.
 
 **Goal 53 remains active.** The wide apron is still sparse and some surfaces and aircraft details remain simplified. Three portfolio-quality views and final presentation sign-off remain unverified. The film combines separately recorded packaged runs and is a review draft. KAUO remains `DATA_BLOCKED`. The fictional demonstration has no certified operational status.
