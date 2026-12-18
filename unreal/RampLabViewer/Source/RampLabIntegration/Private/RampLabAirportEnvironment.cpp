@@ -2357,10 +2357,14 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     for (int32 Index = 1; bRectangular && Index < StandCenters.Num(); ++Index) {
                         const FVector2D A = StandCenters[Index - 1], B = StandCenters[Index];
                         if (B.X - A.X < 100.0) continue;
-                        // Alternate equipment storage with remote aircraft storage.
-                        // Stored airframes are static scenery outside every route and stand.
+                        // The interstand courts also provide remote storage for
+                        // different airframe classes. The full clearance check
+                        // below keeps these static displays away from routes
+                        // and stands. Equipment remains in the separate courts.
                         UStaticMesh* StoredAircraft = Index == 1 ? StaticDisplayRegionalJetMesh.Get()
-                            : Index == 3 ? StaticDisplayTurbopropMesh.Get() : nullptr;
+                            : Index == 2 ? StaticDisplayBusinessJetMesh.Get()
+                            : Index == 3 ? StaticDisplayTurbopropMesh.Get()
+                            : Index == 4 ? StaticDisplayRegionalJetMesh.Get() : nullptr;
                         bool bAircraftStorage = StoredAircraft != nullptr;
                         if (bAircraftStorage) {
                             const FBox Bounds = StoredAircraft->GetBoundingBox();
