@@ -1,0 +1,48 @@
+{
+  "v907-verge": {
+    "description": "Short service-road grass blades",
+    "decision": "rejected",
+    "binary_sha256": "23820302ad8250483e8e3838af5b100ab7c1d933bfe0c7f069dc78230047f572",
+    "base_commit": "3989ae3b3dc4de2ef199d03c030007c1949039fb",
+    "experimental_source_uncommitted": true,
+    "fps_range": [
+      55.931,
+      80.024
+    ],
+    "frames_over_500ms": 0,
+    "shots": {
+      "airport-overview": {
+        "file": "after/v907-verge-airport-overview.png",
+        "sha256": "e32e36139b71fcb29d2af2451bf60818a0be6d15da4e18db6f1398adf13740e2"
+      },
+      "apron-operation": {
+        "file": "after/v907-verge-apron-operation.png",
+        "sha256": "d7d35d493e2bf09845015bab8d71fcf2d02f1059aa9007c6d77fe04464f66a7c"
+      }
+    },
+    "reason": "Grass blades were imperceptible in the reviewed wide views and reduced sampled performance."
+  },
+  "v909-satellites": {
+    "description": "Five stand-aligned passenger satellites with long fixed piers",
+    "decision": "rejected",
+    "binary_sha256": "0dadfa121d4328a864fdf8890971b3b5c6688e78d13cccf9be2b2fb27966a681",
+    "base_commit": "3989ae3b3dc4de2ef199d03c030007c1949039fb",
+    "experimental_source_uncommitted": true,
+    "fps_range": [
+      54.375,
+      76.894
+    ],
+    "frames_over_500ms": 0,
+    "shots": {
+      "airport-overview": {
+        "file": "after/v909-satellites-airport-overview.png",
+        "sha256": "6d8c7779359a5e54477ec113fc23f0cc03e7a62b8bd9d2307b6461858f329cc6"
+      },
+      "active-aircraft-service": {
+        "file": "after/v909-satellites-active-aircraft-service.png",
+        "sha256": "4c331e0a1fddfabea6120311776612085b5ed88c51db52276541f5c638e45671"
+      }
+    },
+    "reason": "Long repeated piers ended visibly disconnected from aircraft, creating an implausible frontage."
+  }
+}
