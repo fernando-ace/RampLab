@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "assessment": "Packaged Shipping live presenter rehearsal and opening composition",
+  "scenario": "internship_live_demo",
+  "v838": {
+    "binary_sha256": "e5f436c76e9a3318594ad40e619290c9ee5e6e52fde71091857cc3f5cf4556ed",
+    "screenshot": "after/v838-live-establishing-first-frame.png",
+    "screenshot_sha256": "98cb78edc1f1935cd0e35d21005c8399a6756cd84a8b45dd4dc6b53ae357532c",
+    "observed": [
+      "Expanded presenter controls",
+      "Scrolled to camera controls",
+      "CEO Hero entered manual hold",
+      "Auto Director resumed director",
+      "Collapsed controls"
+    ],
+    "limitation": "Ancillary horizontal controls can clip at narrow panel widths. Interactive observations were made on the running Shipping viewer."
+  },
+  "v839": {
+    "binary_sha256": "78e7d4ff9f452dc89b2015944ae903ad7dcdcfb045c7864923d08490e377831d",
+    "screenshot": "after/v839-live-hero-first-frame.png",
+    "screenshot_sha256": "7d2924e8ebc98e3948c6c60b882b0d40e52d040b4a3e93ab6359f110b6d1ca8f",
+    "build": "Shipping monolithic build succeeded; code-only overlay of v807 cooked content",
+    "observation": "Default live opening frames the aircraft and service context. The v838 opening faced the landside terminal.",
+    "limitation": "The landscape remains visually repetitive. This first-frame comparison does not establish the full visual or performance gate."
+  },
+  "safety": "Viewer camera and UI changes only. Simulator authority and KAUO status unchanged."
+}
