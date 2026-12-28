@@ -1582,9 +1582,39 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         const float AircraftGroundOffsetCm = bUsesImportedAircraft
             ? -CurrentAircraftMesh->GetBoundingBox().Min.Z + 8.0f : 430.0f;
         const FVector TargetPosition = ToWorld(StandPosition, AircraftGroundOffsetCm);
+        // Parked snapshots do not carry a heading. Use the terminal tangent
+        // of the authored stand access edge for the visual pose only. Moving
+        // aircraft continue to use the simulator's reported heading.
+        double VisualHeading = Aircraft.surface_heading_rad;
+        if ((Aircraft.surface_state == "ParkedAtGate" || Aircraft.surface_state == "ReadyForPushback")
+            && Snapshot.airport_design.has_value()
+            && std::hypot(StandPosition.x_m - Gate->position_m.x_m,
+                StandPosition.y_m - Gate->position_m.y_m) < 1.0) {
+            const auto& Stands = Snapshot.airport_design->stands;
+            const auto Stand = std::ranges::find(Stands, Aircraft.assigned_gate, &airside::AirportStandDesign::gate);
+            if (Stand != Stands.end()) {
+                const auto Road = std::ranges::find(Snapshot.roads, Stand->aircraft_access_edge, &airside::RoadEdgeSnapshot::id);
+                if (Road != Snapshot.roads.end() && Road->centerline.size() >= 2) {
+                    const auto& Points = Road->centerline;
+                    const bool bDestination = Road->destination == Stand->node;
+                    const bool bSource = Road->source == Stand->node;
+                    if (bDestination || bSource) {
+                        const auto& End = bDestination ? Points.back() : Points.front();
+                        for (std::size_t Offset = 1; Offset < Points.size(); ++Offset) {
+                            const auto& Previous = bDestination ? Points[Points.size() - 1 - Offset] : Points[Offset];
+                            const double DX = End.x_m - Previous.x_m, DY = End.y_m - Previous.y_m;
+                            if (DX * DX + DY * DY > 1e-6) {
+                                VisualHeading = std::atan2(DY, DX);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
         const airside::Vec2 HeadingPoint{
-            StandPosition.x_m + std::cos(Aircraft.surface_heading_rad),
-            StandPosition.y_m + std::sin(Aircraft.surface_heading_rad)};
+            StandPosition.x_m + std::cos(VisualHeading),
+            StandPosition.y_m + std::sin(VisualHeading)};
         const FVector WorldForward = ToWorld(HeadingPoint) - ToWorld(StandPosition);
         const float TargetYaw = FMath::RadiansToDegrees(FMath::Atan2(WorldForward.Y, WorldForward.X));
         const bool bTaxiing = Aircraft.surface_state == "Taxiing" || Aircraft.surface_state == "TaxiingToGate";
