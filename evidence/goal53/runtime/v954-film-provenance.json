@@ -1,0 +1,632 @@
+{
+  "status": "review draft",
+  "source_commit": "61a9c837",
+  "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+  "shots": {
+    "close_baggage": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Baggage Follow",
+      "baggage_detail_camera": true,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1296,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.262588,
+        "observed_capture_fps": 29.357588,
+        "runtime_tick_fps": 92.263187
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/close_baggage.mp4",
+      "video_sha256": "e3026f213afbdf9a5ae3df14ea3e8eb800ffdf4880cacb9ac3d550037e67caf0",
+      "spend_usd": 0
+    },
+    "context": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Follow Vehicle",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": 1,
+      "follow_distance_cm": 9500.0,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1450,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.255671,
+        "observed_capture_fps": 29.374157,
+        "runtime_tick_fps": 84.905598
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/context.mp4",
+      "video_sha256": "1eb90cf20f82afd67e538ab86c802048f99aa2519a969ae0cb45bd3e4a2b8d92",
+      "spend_usd": 0
+    },
+    "departure": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Taxi Follow",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 3600,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.244026,
+        "observed_capture_fps": 29.402094,
+        "runtime_tick_fps": 75.337328
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/departure.mp4",
+      "video_sha256": "b4c0fee73912de9ce1f52da7fe6576ed58fb67870aac098bc2f4a8d2bdbbaad3",
+      "spend_usd": 0
+    },
+    "equipment": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Equipment Yard",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 0,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 240,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 8.351438,
+        "observed_capture_fps": 28.737566,
+        "runtime_tick_fps": 66.535511
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/equipment.mp4",
+      "video_sha256": "03f56c8cf41364e192f11f2767f0a44dde060290ae789cb619ebff2dd9c4e3e1",
+      "spend_usd": 0
+    },
+    "establishing": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "CEO Apron Panorama",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 2700,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 240,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 8.239852,
+        "observed_capture_fps": 29.126737,
+        "runtime_tick_fps": 72.103859
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/establishing.mp4",
+      "video_sha256": "53966ecd8ade04b980f3a9cec83eb90407ab85c64251a9041089d0b1dd96bf52",
+      "spend_usd": 0
+    },
+    "hero": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "CEO Hero",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1200,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.260308,
+        "observed_capture_fps": 29.363047,
+        "runtime_tick_fps": 84.340551
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/hero.mp4",
+      "video_sha256": "6e97ac4767158f99ca2db8807f5ad560cd18664a42c611e1fe02653a5c73f1db",
+      "spend_usd": 0
+    },
+    "late_hero": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "CEO Hero",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 2700,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.224891,
+        "observed_capture_fps": 29.448115,
+        "runtime_tick_fps": 100.886823
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/late_hero.mp4",
+      "video_sha256": "0c9c0d4da856d323a5ac8e191e5966064b16793547428138702a6deb8ce3355a",
+      "spend_usd": 0
+    },
+    "late_service": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Service Follow",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 2395,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 450,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 15.235687,
+        "observed_capture_fps": 29.535917,
+        "runtime_tick_fps": 78.978499
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/late_service.mp4",
+      "video_sha256": "7e5af1c8ad6d30f51a1a6f17bfc04a188408fb4b10e9f1a93e6bcb90c36232de",
+      "spend_usd": 0
+    },
+    "live_baggage": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Baggage Follow",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1280,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.269578,
+        "observed_capture_fps": 29.340863,
+        "runtime_tick_fps": 84.594071
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/live_baggage.mp4",
+      "video_sha256": "9350ef9a30d590f667eb5f296873717aad3352aee29cb5cddc9f1c0a7c46c61c",
+      "spend_usd": 0
+    },
+    "service_detail": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Service Context",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1345,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.260361,
+        "observed_capture_fps": 29.36292,
+        "runtime_tick_fps": 79.854511
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/service_detail.mp4",
+      "video_sha256": "bad00723db80e091d622d1bd1eb3d3e6da7d4118debbab3828f86d6260f22274",
+      "spend_usd": 0
+    },
+    "stand": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Stand Follow",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 1400,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 240,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 8.238626,
+        "observed_capture_fps": 29.131073,
+        "runtime_tick_fps": 95.232633
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/stand.mp4",
+      "video_sha256": "4043b334aa0777a0aaa60aa1a390ccdb68b181e6650e0febf428e732c10d7442",
+      "spend_usd": 0
+    },
+    "taxi": {
+      "runtime": "Packaged Win64 Unreal Shipping",
+      "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+      "executable": "artifacts/goal53-frontage-v951/Windows/RampLabViewer.exe",
+      "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+      "camera": "Demo Taxi Follow",
+      "baggage_detail_camera": false,
+      "follow_vehicle_id": null,
+      "follow_distance_cm": null,
+      "cinematic_light": true,
+      "playback_speed": 1.0,
+      "target_fps": 30,
+      "simulation_start_second": 510,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "status": "complete",
+        "frame_count": 360,
+        "target_fps": 30,
+        "viewport_width": 1536,
+        "viewport_height": 960,
+        "elapsed_wall_seconds": 12.26295,
+        "observed_capture_fps": 29.356721,
+        "runtime_tick_fps": 62.372941
+      },
+      "adjacent_identical_raw_frames": 0,
+      "preview_only": true,
+      "video": "artifacts/goal53-film-v953/shots/taxi.mp4",
+      "video_sha256": "a38654ec6923426e5a2e12e82260888bf11680b9f5d01a824142575228e0354f",
+      "spend_usd": 0
+    }
+  },
+  "edit": {
+    "status": "Review draft from packaged runtime",
+    "source_video": "artifacts/goal53-film-v953/shots/hero.mp4",
+    "output_video": "artifacts/goal53-film-v953/edit.mp4",
+    "source_sha256": "6e97ac4767158f99ca2db8807f5ad560cd18664a42c611e1fe02653a5c73f1db",
+    "output_sha256": "03efd5c5894b30bc8f882aa92e369a996b050250df3a9a1137fdadc7e26228ba",
+    "cuts_source_seconds": [
+      [
+        "establishing",
+        0,
+        4
+      ],
+      [
+        "equipment",
+        0,
+        4
+      ],
+      [
+        "taxi",
+        0,
+        7
+      ],
+      [
+        "context",
+        5.0,
+        9.0
+      ],
+      [
+        "stand",
+        0,
+        4
+      ],
+      [
+        "close_baggage",
+        0,
+        4
+      ],
+      [
+        "close_baggage",
+        4,
+        8
+      ],
+      [
+        "live_baggage",
+        6,
+        10
+      ],
+      [
+        "service_detail",
+        0.0,
+        4.0
+      ],
+      [
+        "late_service",
+        0,
+        12
+      ],
+      [
+        "late_hero",
+        0,
+        9
+      ],
+      [
+        "departure",
+        0,
+        11
+      ],
+      [
+        "hero",
+        8,
+        12
+      ]
+    ],
+    "source_captures": {
+      "main": {
+        "path": "artifacts\\goal53-film-v953\\shots\\hero.mp4",
+        "sha256": "6e97ac4767158f99ca2db8807f5ad560cd18664a42c611e1fe02653a5c73f1db"
+      },
+      "baggage": {
+        "path": "artifacts\\goal53-film-v953\\shots\\live_baggage.mp4",
+        "sha256": "9350ef9a30d590f667eb5f296873717aad3352aee29cb5cddc9f1c0a7c46c61c"
+      },
+      "taxi": {
+        "path": "artifacts\\goal53-film-v953\\shots\\taxi.mp4",
+        "sha256": "a38654ec6923426e5a2e12e82260888bf11680b9f5d01a824142575228e0354f"
+      },
+      "baggage_detail": {
+        "path": "artifacts\\goal53-film-v953\\shots\\close_baggage.mp4",
+        "sha256": "e3026f213afbdf9a5ae3df14ea3e8eb800ffdf4880cacb9ac3d550037e67caf0"
+      },
+      "equipment": {
+        "path": "artifacts\\goal53-film-v953\\shots\\equipment.mp4",
+        "sha256": "03f56c8cf41364e192f11f2767f0a44dde060290ae789cb619ebff2dd9c4e3e1"
+      },
+      "hero": {
+        "path": "artifacts\\goal53-film-v953\\shots\\hero.mp4",
+        "sha256": "6e97ac4767158f99ca2db8807f5ad560cd18664a42c611e1fe02653a5c73f1db"
+      },
+      "live_baggage": {
+        "path": "artifacts\\goal53-film-v953\\shots\\live_baggage.mp4",
+        "sha256": "9350ef9a30d590f667eb5f296873717aad3352aee29cb5cddc9f1c0a7c46c61c"
+      },
+      "establishing": {
+        "path": "artifacts\\goal53-film-v953\\shots\\establishing.mp4",
+        "sha256": "53966ecd8ade04b980f3a9cec83eb90407ab85c64251a9041089d0b1dd96bf52"
+      },
+      "stand": {
+        "path": "artifacts\\goal53-film-v953\\shots\\stand.mp4",
+        "sha256": "4043b334aa0777a0aaa60aa1a390ccdb68b181e6650e0febf428e732c10d7442"
+      },
+      "close_baggage": {
+        "path": "artifacts\\goal53-film-v953\\shots\\close_baggage.mp4",
+        "sha256": "e3026f213afbdf9a5ae3df14ea3e8eb800ffdf4880cacb9ac3d550037e67caf0"
+      },
+      "service_detail": {
+        "path": "artifacts\\goal53-film-v953\\shots\\service_detail.mp4",
+        "sha256": "bad00723db80e091d622d1bd1eb3d3e6da7d4118debbab3828f86d6260f22274"
+      },
+      "context": {
+        "path": "artifacts\\goal53-film-v953\\shots\\context.mp4",
+        "sha256": "1eb90cf20f82afd67e538ab86c802048f99aa2519a969ae0cb45bd3e4a2b8d92"
+      },
+      "departure": {
+        "path": "artifacts\\goal53-film-v953\\shots\\departure.mp4",
+        "sha256": "b4c0fee73912de9ce1f52da7fe6576ed58fb67870aac098bc2f4a8d2bdbbaad3"
+      },
+      "late_service": {
+        "path": "artifacts\\goal53-film-v953\\shots\\late_service.mp4",
+        "sha256": "7e5af1c8ad6d30f51a1a6f17bfc04a188408fb4b10e9f1a93e6bcb90c36232de"
+      },
+      "late_hero": {
+        "path": "artifacts\\goal53-film-v953\\shots\\late_hero.mp4",
+        "sha256": "0c9c0d4da856d323a5ac8e191e5966064b16793547428138702a6deb8ce3355a"
+      }
+    },
+    "chapters_output_seconds": [
+      [
+        0,
+        4,
+        "RampLab | Airside simulation"
+      ],
+      [
+        4,
+        8,
+        "Equipment yard | static staging"
+      ],
+      [
+        8,
+        15,
+        "01  Taxi | C++23 route state"
+      ],
+      [
+        15,
+        19,
+        "02  Airport context | service activity"
+      ],
+      [
+        19,
+        23,
+        "03  Turnaround | shared ground resources"
+      ],
+      [
+        23,
+        27,
+        "04  Baggage cart outage | backup train"
+      ],
+      [
+        27,
+        29,
+        "05  AX101 | baggage service"
+      ],
+      [
+        29,
+        35,
+        "06  Baggage service | backup en route"
+      ],
+      [
+        35,
+        43,
+        "07  Turnaround | service completion"
+      ],
+      [
+        43,
+        51,
+        "08  Baggage transfer | assigned equipment"
+      ],
+      [
+        51,
+        57,
+        "09  Aircraft | simulator surface state"
+      ],
+      [
+        57,
+        64,
+        "10  Taxi-out | simulator route"
+      ],
+      [
+        64,
+        71,
+        "11  Aircraft departures"
+      ],
+      [
+        71,
+        75,
+        "RampLab | C++23 simulation + Unreal viewer"
+      ]
+    ],
+    "duration_seconds": 75.0,
+    "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+    "visual_acceptance": "Requires direct review",
+    "spend_usd": 0
+  },
+  "recovery": {
+    "status": "review draft",
+    "source": "artifacts/goal53-film-v953/edit.mp4",
+    "source_sha256": "03efd5c5894b30bc8f882aa92e369a996b050250df3a9a1137fdadc7e26228ba",
+    "events": "evidence/goal53/runtime/v774-cinematic-events.jsonl",
+    "events_sha256": "f3fdb8739e35af0f2762eca0b8ba2120115da2c45d106d644256203b368e5bc8",
+    "output": "artifacts/goal53-film-v953/recovery.mp4",
+    "output_sha256": "aeb02c4c9fb15b2380ea778bac2773c3e7e296fb1bd8f0da152f74008371da81",
+    "event_sequences": [
+      118,
+      120,
+      153
+    ],
+    "overlay_seconds": [
+      23,
+      35
+    ],
+    "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+    "spend_usd": 0
+  },
+  "audio_source": "evidence/goal53/ramplab-internship-v944-master.mp4",
+  "audio_source_sha256": "dd6d80167d5a398766b54a8eb7b345ce1001737d5440911cfb8fd7cc46fbe50f",
+  "output_sha256": "8a0ae088bed0ce84e0a2baf0b5b87d1ff6560ca9de39c34d3a3a760ed2b476cc",
+  "review": {
+    "frames": "Overview sampled at approximately 7.7 second intervals and contact sheet inspected.",
+    "findings": "Swept tail, assigned baggage train and event inset are visible. Wide apron remains sparse; repeated service framing persists.",
+    "audio": "Unverified. Video review tool did not expose audible playback."
+  },
+  "spend_usd": 0
+}
