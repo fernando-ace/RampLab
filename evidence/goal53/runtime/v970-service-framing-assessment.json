@@ -1,0 +1,42 @@
+{
+  "status": "rejected",
+  "source_commit": "afcf12a0",
+  "revert_commit": "b22a440c",
+  "capture": {
+    "runtime": "Packaged Win64 Unreal Shipping",
+    "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+    "executable": "artifacts/goal53-service-framing-v968/Windows/RampLabViewer.exe",
+    "runtime_executable_sha256": "230e887dbdc1ed9f7e9359a980e4066433b7ecbdf6458f388256c48a7cf6dc15",
+    "scenario": "scenarios/internship_cinematic_showcase.yaml",
+    "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+    "camera": "Demo Service Follow",
+    "baggage_detail_camera": false,
+    "follow_vehicle_id": null,
+    "follow_distance_cm": null,
+    "cinematic_light": true,
+    "playback_speed": 1.0,
+    "target_fps": 30,
+    "simulation_start_second": 2395,
+    "capture_delay_seconds": 4,
+    "viewport_manifest": {
+      "status": "complete",
+      "frame_count": 240,
+      "target_fps": 30,
+      "viewport_width": 1536,
+      "viewport_height": 960,
+      "elapsed_wall_seconds": 8.244067,
+      "observed_capture_fps": 29.111846,
+      "runtime_tick_fps": 76.971656
+    },
+    "adjacent_identical_raw_frames": 0,
+    "preview_only": true,
+    "video": "artifacts/goal53-v970-service.mp4",
+    "video_sha256": "6a4422784ec373ce8cced8e11ab7e7b910f7412f8fa507cca96c10b187abf3c2",
+    "spend_usd": 0
+  },
+  "decision": "The wider view fits the aircraft, but reduces equipment visibility beneath the wing and weakens the service interaction. Retain the original camera.",
+  "frames": {
+    "v970-wider-service.png": "0955e38b9fc42647f8b4d87ec2c7f227491627d438bf8bd649076a606ab97cb7",
+    "v970-baseline-service.png": "27ca7159eee9987adf957af77c03095dfd581dec7308bf3f25f7683c15c025d6"
+  }
+}

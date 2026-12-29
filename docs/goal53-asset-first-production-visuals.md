@@ -123,6 +123,9 @@ The donor already had paired main wheels, and the duplicate overlapped.
 The canopy produced no meaningful improvement in the packaged horizon.
 Both source changes were reverted. The three portfolio-view gate remains open.
 
+The [v970 service framing trial](../evidence/goal53/runtime/v970-service-framing-assessment.json)
+was also reverted. Wider framing reduced equipment visibility under the wing.
+
 ### v955–v961 current presentation review
 
 The [v955 full Shipping suite](../evidence/goal53/runtime/v955-connected-frontage-reference-index.json)
