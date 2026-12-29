@@ -5685,3 +5685,12 @@ composition cannot substitute for the fixed-view gate.
 The Editor build succeeded. The [v924 CTest log](../evidence/goal53/runtime/v924-ctest.log)
 passed 233/233 tests. Simulator authority and safety checks remain unchanged,
 and KAUO remains DATA_BLOCKED. Goal 53 remains incomplete.
+
+The [v923 film](../evidence/goal53/ramplab-internship-v923-narrated.mp4)
+runs 75.08 seconds at 1920×1200 and 24 FPS. The
+[provenance](../evidence/goal53/ramplab-internship-v923-narrated.json) links the
+[recording plan](../evidence/goal53/runtime/v923-film-recording-plan.json) and
+[edit plan](../evidence/goal53/runtime/v923-film-capture-plan.json). The
+[contact sheet](../evidence/goal53/v923-film-review-contact.jpg) was reviewed
+for framing. Separate deterministic runs supply the shots. Subjective audio
+review remains unverified and the film is a review draft.

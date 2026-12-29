@@ -56,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--plan", type=Path, default=PLAN, help="Capture plan for the selected edit")
     parser.add_argument("--capture-only", action="store_true")
     args = parser.parse_args()
     launcher, output = args.launcher.resolve(), args.output_directory.resolve()
@@ -67,7 +68,7 @@ def main():
     shots.mkdir(exist_ok=True)
     binary_hash = digest(binary)
     sources = {}
-    for entry in json.loads(PLAN.read_text(encoding="utf-8")):
+    for entry in json.loads(args.plan.read_text(encoding="utf-8-sig")):
         name, meta = entry["shot"], entry["metadata"]
         if meta["scenario"].replace("\\", "/") != SCENARIO.relative_to(ROOT).as_posix():
             raise ValueError("Unexpected source scenario")
