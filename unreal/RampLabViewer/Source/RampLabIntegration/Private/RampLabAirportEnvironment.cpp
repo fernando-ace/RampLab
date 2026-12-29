@@ -14,7 +14,6 @@
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "ProceduralMeshComponent.h"
-#include "KismetProceduralMeshLibrary.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -1450,63 +1449,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddTree(Patch.X + C * U - S * V, Patch.Y + S * U + C * V,
                             0x53b80000u + Stand * TreesPerWoodland + Tree);
                     }
-                }
-
-                // At landscape distance individual leaf cards leave a dotted
-                // skyline. Add a continuous, uneven canopy inside the existing
-                // distant stands while retaining the trees around their edges.
-                if (BroadleafTreeMesh != nullptr) {
-                    TArray<FVector> Vertices, Normals;
-                    TArray<FVector2D> UVs;
-                    TArray<int32> Triangles;
-                    const double CanopyHeight = BroadleafTreeMesh->GetBoundingBox().Max.Z * 2.0 / 100.0;
-                    constexpr int32 Rings = 18, Sectors = 80;
-                    for (uint32 Stand = 0; Stand < UE_ARRAY_COUNT(Woodland); ++Stand) {
-                        const auto& Patch = Woodland[Stand];
-                        const double C = std::cos(Patch.Angle), S = std::sin(Patch.Angle);
-                        const int32 Base = Vertices.Num();
-                        for (int32 Ring = 0; Ring <= Rings; ++Ring) {
-                            const double R = FMath::Max(0.001, static_cast<double>(Ring) / Rings);
-                            for (int32 Sector = 0; Sector < Sectors; ++Sector) {
-                                const double A = 2.0 * UE_PI * Sector / Sectors;
-                                const double Edge = 0.79 * (1.0 + 0.13 * std::sin(3.0 * A + Stand)
-                                    + 0.08 * std::cos(5.0 * A));
-                                const double U = Patch.RadiusX * R * Edge * std::cos(A);
-                                const double V = Patch.RadiusY * R * Edge * std::sin(A);
-                                const double X = Patch.X + C * U - S * V;
-                                const double Y = Patch.Y + S * U + C * V;
-                                const double Crown = 0.81 + 0.11 * std::sin(X * 0.16 + Y * 0.08)
-                                    * std::cos(Y * 0.13) + 0.07 * std::sin(X * 0.31 - Y * 0.19);
-                                const double T = FMath::Clamp((1.0 - R) / 0.16, 0.0, 1.0);
-                                const double Fade = T * T * (3.0 - 2.0 * T);
-                                const double Z = DemoAirportTerrainHeightMeters(X, Y)
-                                    + CanopyHeight * Crown * (0.12 + 0.88 * Fade);
-                                Vertices.Add(ToLocal({X, Y}, Z * 100.0 + TerrainGradeOffsetCm));
-                                Normals.Add(FVector::UpVector);
-                                UVs.Add(FVector2D(X / 100.0, Y / 100.0));
-                            }
-                        }
-                        for (int32 Ring = 0; Ring < Rings; ++Ring) {
-                            for (int32 Sector = 0; Sector < Sectors; ++Sector) {
-                                const int32 Next = (Sector + 1) % Sectors;
-                                const int32 A = Base + Ring * Sectors + Sector;
-                                const int32 B = Base + Ring * Sectors + Next;
-                                const int32 CIndex = A + Sectors, D = B + Sectors;
-                                Triangles.Append({A, B, CIndex, B, D, CIndex});
-                            }
-                        }
-                    }
-                    TArray<FProcMeshTangent> CanopyTangents;
-                    UKismetProceduralMeshLibrary::CalculateTangentsForMesh(Vertices, Triangles, UVs, Normals, CanopyTangents);
-                    auto* Canopy = NewObject<UProceduralMeshComponent>(this, TEXT("DemoDistantWoodlandCanopy"));
-                    Canopy->SetupAttachment(SceneRoot);
-                    Canopy->SetMobility(EComponentMobility::Static);
-                    Canopy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                    Canopy->SetCastShadow(false);
-                    Canopy->CreateMeshSection(0, Vertices, Triangles, Normals, UVs, {}, CanopyTangents, false);
-                    Canopy->SetMaterial(0, CreateMaterial(FLinearColor(0.055f, 0.105f, 0.043f)));
-                    Canopy->RegisterComponent();
-                    StaticGeometry.Add(Canopy);
                 }
 
                 // Populate all static instances before registering each HISM so
