@@ -7,7 +7,7 @@ completed two turnarounds with one reassignment, zero collisions and zero
 unresolved requests. Use the default 10x speed for the live presentation.
 Manual camera controls and subjective audio remain unverified.
 
-The [v1045 film](../evidence/goal53/ramplab-internship-v1045-review.mp4)
+The [v1048 film](../evidence/goal53/ramplab-internship-v1048-review.mp4) adds a larger [recorded recovery recap](../evidence/goal53/runtime/v1048-recovery-recap.json). Its [technical audit](../evidence/goal53/runtime/v1048-film-technical-audit.json) records the output hash and audio measurements. The underlying cut is the [v1045 film](../evidence/goal53/ramplab-internship-v1045-review.mp4)
 uses the a40 Shipping build. The [contact sheet](../evidence/goal53/v1045-presentation-contact.jpg),
 [edit receipt](../evidence/goal53/ramplab-internship-v1045-review.json) and
 [technical audit](../evidence/goal53/runtime/v1045-film-audit.json) document the cut.

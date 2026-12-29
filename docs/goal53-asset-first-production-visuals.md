@@ -119,6 +119,19 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1048 recovery readability review
+
+The [75-second v1048 review film](../evidence/goal53/ramplab-internship-v1048-review.mp4)
+adds a larger event recap over the packaged v1045 recovery footage. The
+[recap receipt](../evidence/goal53/runtime/v1048-recovery-recap.json) links
+outage, reassignment and subsequent task completion to the recorded live
+scenario trace. The completion at 243 seconds is a later recorded outcome.
+The [technical audit](../evidence/goal53/runtime/v1048-film-technical-audit.json)
+measures -17.93 LUFS and -2.63 dBTP with no black intervals of 0.3 seconds
+or longer. The revised overlay was inspected at presentation resolution.
+Subjective listening and full-speed sign-off remain unverified. Wide apron
+composition and three portfolio-worthy views remain open.
+
 ### v1015 concentrated arrival bank
 
 The optional [activity workload](../scenarios/internship_airside_activity.yaml)

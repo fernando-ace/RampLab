@@ -39,9 +39,10 @@ def main():
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True)
         binary = Path(result.stdout.strip())
         scenario = ROOT / "scenarios/internship_live_demo.yaml"
-        film = ROOT / "evidence/goal53/ramplab-internship-v1045-review.mp4"
+        film = ROOT / "evidence/goal53/ramplab-internship-v1048-review.mp4"
         receipt = json.loads(film.with_suffix(".json").read_text(encoding="utf-8-sig"))
-        if not 60 <= receipt["duration_seconds"] <= 90:
+        audit = json.loads((ROOT / "evidence/goal53/runtime/v1048-film-technical-audit.json").read_text(encoding="utf-8-sig"))
+        if not 60 <= audit["duration_seconds"] <= 90 or audit["sha256"] != receipt["output_sha256"]:
             raise ValueError("Film receipt duration outside 60–90 seconds")
         recovery = json.loads((ROOT / "evidence/goal53/runtime/v1044-recovery-source.json").read_text(encoding="utf-8-sig"))
         binary_hash = check_file(binary)
@@ -50,7 +51,7 @@ def main():
             "matches_recorded_presentation_build": binary_hash == recovery["runtime_executable_sha256"],
             "scenario": str(scenario), "scenario_sha256": check_file(scenario),
             "film": str(film), "film_sha256": check_file(film, receipt["output_sha256"]),
-            "film_receipt_seconds": receipt["duration_seconds"],
+            "film_receipt_seconds": audit["duration_seconds"],
             "scope": "File preflight only. Launch, controls, playback and visual review require rehearsal."
         }
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
