@@ -5706,3 +5706,21 @@ confirms H.264 at 1920×1200 and 24 FPS, AAC stereo at 48 kHz, 75.08 seconds,
 no black intervals of at least 0.3 seconds, and -23.77 LUFS integrated with
 -7.14 dBTP. This automated measurement does not establish subjective
 narration intelligibility or presentation quality.
+
+## v939 resident pearl packaged review
+
+The [full Shipping suite](../evidence/goal53/runtime/v939-resident-pearl-reference-index.json)
+uses the newly cooked resident pearl livery. All 12 fixed views and the warmed
+Overview passed the 45 FPS threshold, with zero sampled frames above 500 ms.
+Samples across the suite range from 50.675 to 71.764 FPS. This is a host-specific
+measurement. The overview remains sparse and the visual gate remains FAIL.
+
+The [streaming first-cut trial](../evidence/goal53/after/v935-smooth-pearl-low-angle-aircraft.png)
+showed a blurred, blue-looking fuselage. The
+[baseline](../evidence/goal53/after/v936-pearl-baseline-low-angle-aircraft.png)
+and [resident texture](../evidence/goal53/after/v938-resident-pearl-low-angle-aircraft.png)
+show the corrected first-cut appearance. The resident waterline is smoother
+at the tail transition. The [lower-relief trial](../evidence/goal53/after/v932-low-relief-low-angle-aircraft.png)
+flattened the horizon and was reverted. The
+[lighting trial](../evidence/goal53/after/v930-light-balance-airport-overview.png)
+was rejected because it did not resolve the broad empty apron.
