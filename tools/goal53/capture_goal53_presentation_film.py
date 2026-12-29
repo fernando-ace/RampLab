@@ -38,6 +38,7 @@ def main():
                         help="Use terminal-context and alternate service-side compositions")
     parser.add_argument("--compact-final-shots", action="store_true",
                         help="Capture only the 12 seconds used by the edit for departure and hero")
+    parser.add_argument("--ready-hero", action="store_true", help="Capture the hero after the recorded readiness event at 2749 seconds")
     parser.add_argument("--film-body-only", action="store_true", help="Skip the separately recorded panorama and recovery chapters")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
@@ -50,6 +51,8 @@ def main():
     binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest() if binary.is_file() else None
     scenario_hash = hashlib.sha256(scenario.read_bytes()).hexdigest()
     shots = (("establishing", "CEO Apron Panorama", 2700, 8, False),) + SHOTS[1:] if args.panorama_opening else SHOTS
+    if args.ready_hero:
+        shots = tuple(("late_hero", "CEO Hero", 2750, 8, False) if shot[0] == "late_hero" else shot for shot in shots)
     if args.contextual_service:
         replacements = {
             "service_detail": ("service_detail", "Demo Service Context", 1345, 12, False),
