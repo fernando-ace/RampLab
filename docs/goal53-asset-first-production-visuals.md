@@ -95,6 +95,24 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v950 swept-tail packaged review
+
+The [full Shipping suite](../evidence/goal53/runtime/v950-swept-tail-reference-index.json)
+uses the original swept blue and gold tail treatment on the attributed A320.
+The [cinematic view](../evidence/goal53/after/v950-swept-tail-reference-cinematic-hero.png)
+shows a more distinctive tail and retains the pearl fuselage. The
+[service view](../evidence/goal53/after/v950-swept-tail-reference-active-aircraft-service.png)
+shows the assigned baggage equipment. The wide apron remains sparse and
+three portfolio-worthy views are still unproven.
+
+All 12 fixed views and warmed Overview passed on this host. Sampled FPS ranged
+from 52.328 to 72.796, warmed Overview from 56.288 to 57.866, with zero
+sampled frames above 500 ms. The first v946 package lacked the new cooked
+asset and is excluded. The v948 package contained the asset and produced
+the v950 captures. The packaging script now builds the editor before cooking
+to ensure new asset references are discovered. The film remains a draft
+from the earlier resident-pearl package.
+
 ### Latest film and pavement review
 
 The [v944 presentation master](../evidence/goal53/ramplab-internship-v944-master.mp4)

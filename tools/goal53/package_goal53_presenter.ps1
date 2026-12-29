@@ -21,6 +21,11 @@ try {
     }
     $uat = Join-Path $EngineRoot 'Engine/Build/BatchFiles/RunUAT.bat'
     if (-not (Test-Path -LiteralPath $uat)) { throw 'Unreal AutomationTool was not found.' }
+    # Cooking loads the editor module. Build it first so newly referenced
+    # assets are discovered by the cooker after source changes.
+    $build = Join-Path $EngineRoot 'Engine/Build/BatchFiles/Build.bat'
+    & $build RampLabViewerEditor Win64 Development "-Project=$project" -WaitMutex -NoHotReload
+    if ($LASTEXITCODE -ne 0) { throw "Editor build failed with exit code $LASTEXITCODE" }
     $platformCook = Join-Path $cook 'Windows'
     # Filesystem cooking avoids dependence on local Zen storage capacity.
     & $uat BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Shipping `

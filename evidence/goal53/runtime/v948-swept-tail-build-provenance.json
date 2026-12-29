@@ -1,0 +1,13 @@
+{
+  "source_commit": "0f6ac0e57c855286e25eaf11f4e910a5e7254c04",
+  "executable_sha256": "59c2a2755525543510dddb0bdb12e2895ec01d5f1ce3183bf5384ec32f60107e",
+  "configuration": "Win64 Shipping",
+  "editor_target": "RampLabViewerEditor Win64 Development",
+  "package": "v948",
+  "capture_index": "v950-swept-tail-reference-index.json",
+  "cook_verified_assets": [
+    "M_AmvlabA320Livery_SweptTail",
+    "T_AmvlabA320Livery_SweptTail"
+  ],
+  "excluded_package": "v946 omitted new cooked assets"
+}
