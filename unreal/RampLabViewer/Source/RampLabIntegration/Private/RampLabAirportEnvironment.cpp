@@ -1186,62 +1186,6 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Joints->RegisterComponent();
                         StaticGeometry.Add(Joints);
 
-                        // Flush, load-rated trench grates along the landside
-                        // apron edge. Leave openings at stand lead-ins. These
-                        // are visual surface details with no routing meaning.
-                        auto* Drain = NewObject<UProceduralMeshComponent>(this, TEXT("DemoApronTrenchDrain"));
-                        Drain->SetupAttachment(SceneRoot);
-                        Drain->SetMobility(EComponentMobility::Static);
-                        Drain->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                        Drain->SetCastShadow(false);
-                        for (int32 Section = 0; Section < 2; ++Section) {
-                            TArray<FVector> DrainVertices, DrainNormals;
-                            TArray<FVector2D> DrainUVs;
-                            TArray<int32> DrainTriangles;
-                            const auto Quad = [&](double X0, double Y0, double X1, double Y1, double Height) {
-                                const int32 First = DrainVertices.Num();
-                                DrainVertices.Add(ToLocal({X0, Y0}, Height));
-                                DrainVertices.Add(ToLocal({X1, Y0}, Height));
-                                DrainVertices.Add(ToLocal({X1, Y1}, Height));
-                                DrainVertices.Add(ToLocal({X0, Y1}, Height));
-                                for (int32 V = 0; V < 4; ++V) {
-                                    DrainNormals.Add(FVector::UpVector);
-                                    DrainUVs.Add(FVector2D::ZeroVector);
-                                }
-                                for (const int32 Index : {0, 2, 1, 0, 3, 2}) DrainTriangles.Add(First + Index);
-                            };
-                            for (double X = MinX + 3.0; X + 2.0 < MaxX - 3.0; X += 2.4) {
-                                bool bLeadIn = false;
-                                for (const auto& Stand : Design.stands) {
-                                    if (Stand.footprint.empty()) continue;
-                                    double CenterX = 0.0;
-                                    for (const auto& P : Stand.footprint) CenterX += P.x_m;
-                                    CenterX /= static_cast<double>(Stand.footprint.size());
-                                    if (FMath::Abs(X + 1.0 - CenterX) < 9.0) { bLeadIn = true; break; }
-                                }
-                                if (bLeadIn) continue;
-                                const double Y = MaxY - 1.5;
-                                if (Section == 0) {
-                                    Quad(X, Y - 0.32, X + 2.0, Y + 0.32, Z + 0.25);
-                                } else {
-                                    // Longitudinal frame and transverse steel bars.
-                                    Quad(X, Y - 0.32, X + 2.0, Y - 0.27, Z + 0.50);
-                                    Quad(X, Y + 0.27, X + 2.0, Y + 0.32, Z + 0.50);
-                                    for (int32 Bar = 0; Bar <= 10; ++Bar) {
-                                        const double BX = X + Bar * 0.194;
-                                        Quad(BX, Y - 0.27, BX + 0.035, Y + 0.27, Z + 0.50);
-                                    }
-                                }
-                            }
-                            Drain->CreateMeshSection(Section, DrainVertices, DrainTriangles, DrainNormals,
-                                DrainUVs, {}, {}, false);
-                            Drain->SetMaterial(Section, CreateMaterial(Section == 0
-                                ? FLinearColor(0.025f, 0.028f, 0.030f)
-                                : FLinearColor(0.24f, 0.26f, 0.26f)));
-                        }
-                        Drain->RegisterComponent();
-                        StaticGeometry.Add(Drain);
-
                     }
                 }
 
