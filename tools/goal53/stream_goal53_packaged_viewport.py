@@ -38,6 +38,7 @@ def main() -> None:
     parser.add_argument("--capture-delay", type=int, default=4)
     parser.add_argument("--baggage-detail", action="store_true",
                         help="Use the optional snapshot-assigned baggage train close camera")
+    parser.add_argument("--presenter-hud", action="store_true", help="Include the live simulator recovery monitor")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     game, scenario, output = (p.resolve() for p in (args.executable, args.scenario, args.output))
@@ -89,6 +90,8 @@ def main() -> None:
             f"-RampLabVideoCaptureFrames={total_frames}", f"-RampLabVideoCaptureDelaySeconds={args.capture_delay}",
             "-RampLabHideControlPanel", f'-abslog="{log_path}"',
         ]
+        if args.presenter_hud:
+            command += ["-RampLabPresenterHUD"]
         if args.cinematic_light:
             command += ["-RampLabCinematicLight"]
         if args.start_second:
@@ -246,7 +249,7 @@ def main() -> None:
                 "camera": args.camera, "baggage_detail_camera": args.baggage_detail,
                 "follow_vehicle_id": args.follow_vehicle_id,
                 "follow_distance_cm": args.follow_distance_cm,
-                "cinematic_light": args.cinematic_light,
+                "presenter_hud": args.presenter_hud, "cinematic_light": args.cinematic_light,
                 "playback_speed": args.playback_speed, "target_fps": fps,
                 "simulation_start_second": args.start_second, "capture_delay_seconds": args.capture_delay,
                 "viewport_manifest": manifest, "adjacent_identical_raw_frames": duplicate_frames,

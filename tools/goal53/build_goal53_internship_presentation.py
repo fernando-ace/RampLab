@@ -55,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path, default=ROOT / "evidence/goal53/runtime/v954-film-provenance.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--recovery-source", type=Path, help="Verified packaged recovery capture receipt")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() or output.with_suffix(".json").exists():
@@ -67,6 +68,18 @@ def main():
         if not path.is_file() or digest(path) != entry["video_sha256"]:
             parser.error("Missing or changed packaged source: " + name)
         paths[name] = path
+    shots = list(SHOTS)
+    recovery_receipt = None
+    if args.recovery_source:
+        recovery_receipt = json.loads(args.recovery_source.read_text(encoding="utf-8"))
+        recovery_path = ROOT / recovery_receipt["video"]
+        if (not recovery_receipt.get("presenter_hud") or not recovery_path.is_file()
+                or digest(recovery_path) != recovery_receipt["video_sha256"]
+                or recovery_receipt["viewport_manifest"]["frame_count"] < 13 * recovery_receipt["target_fps"]):
+            parser.error("Invalid packaged recovery capture")
+        paths["close_baggage"] = paths["live_baggage"] = recovery_path
+        shots[5] = ("close_baggage", 2, 6, "Baggage disruption", "A cart becomes unavailable")
+        shots[6] = ("live_baggage", 8, 5, "Recovery", "The simulator assigns a backup")
     if sum(shot[2] for shot in SHOTS) != 75:
         raise ValueError("Unexpected film duration")
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -76,7 +89,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="goal53-presentation-") as temporary:
         tmp = Path(temporary)
         clips = []
-        for i, (name, start, duration, title, detail) in enumerate(SHOTS):
+        for i, (name, start, duration, title, detail) in enumerate(shots):
             clip = tmp / f"clip{i:02}.mp4"
             overlay = ",".join((
                 "drawbox=x=32:y=30:w=670:h=112:color=0x111d27@0.88:t=fill",
@@ -94,8 +107,13 @@ def main():
         video = tmp / "video.mp4"
         run([ffmpeg, "-v", "error", "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", video])
         recovery = tmp / "recovery.mp4"
-        run([sys.executable, ROOT / "tools/goal53/add_goal53_recovery_trace.py", "--input", video,
-             "--events", ROOT / "evidence/goal53/runtime/v774-cinematic-events.jsonl", "--output", recovery])
+        if recovery_receipt:
+            # The replacement footage already shows its own live event monitor.
+            # The cinematic scenario's timestamps belong to a different run.
+            recovery = video
+        else:
+            run([sys.executable, ROOT / "tools/goal53/add_goal53_recovery_trace.py", "--input", video,
+                 "--events", ROOT / "evidence/goal53/runtime/v774-cinematic-events.jsonl", "--output", recovery])
         score = tmp / "score.wav"
         synthesize_wav(score, 75)
         # Windows local speech synthesis. Each line gets its own timestamp.
@@ -135,10 +153,13 @@ $s.Dispose()
         "source_manifest_sha256": digest(args.sources),
         "sources": {name: {"path": str(path.relative_to(ROOT)), "sha256": digest(path)}
                     for name, path in paths.items()},
-        "shots": SHOTS,
+        "shots": shots,
+        "recovery_source_receipt_sha256": digest(args.recovery_source) if args.recovery_source else None,
+        "recovery_source_scenario_sha256": recovery_receipt["scenario_sha256"] if recovery_receipt else None,
         "narration": NARRATION,
         "audio": "Local Microsoft Zira speech and original locally synthesized score",
-        "events_sha256": digest(ROOT / "evidence/goal53/runtime/v774-cinematic-events.jsonl"),
+        "events_sha256": digest(ROOT / ("evidence/goal53/runtime/v979-live-presenter-trace.json"
+            if recovery_receipt else "evidence/goal53/runtime/v774-cinematic-events.jsonl")),
         "output_sha256": digest(output),
         "spend_usd": 0,
     }

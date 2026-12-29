@@ -16,6 +16,24 @@ the launcher with `-Executable`. A successful preflight verifies files only.
 Rehearse camera controls and recovery on the presentation machine and play
 the film with sound before sign-off.
 
+## v991 presentation review
+
+The [75-second review film](../evidence/goal53/ramplab-internship-v991-review.mp4)
+uses the live recovery monitor and moving baggage train for the disruption
+chapter. The [edit receipt](../evidence/goal53/ramplab-internship-v991-review.json)
+and [source receipt](../evidence/goal53/runtime/v989-recovery-source.json)
+identify the separate packaged runs. The
+[contact sheet](../evidence/goal53/v991-presentation-contact.jpg) shows the
+framing. The [technical audit](../evidence/goal53/runtime/v991-film-technical-audit.json)
+records no black intervals of 0.3 seconds or longer. Subjective listening
+remains unverified. The baggage court is heavily shaded in the close shot.
+
+Rebuild using the local v954 source recordings and the archived recovery clip.
+
+```powershell
+python tools/goal53/build_goal53_internship_presentation.py --recovery-source evidence/goal53/runtime/v989-recovery-source.json --output artifacts/NEW-presentation.mp4
+```
+
 ## Latest presentation review
 
 The [v967 film](../evidence/goal53/ramplab-internship-v967-review.mp4)
