@@ -46,6 +46,16 @@ and [contact sheet](../evidence/goal53/v954-film-review-contact.jpg) identify
 records the audio and video measurements. Audible listening remains unverified.
 Keep the film available as a fallback.
 
+## v979 live rehearsal
+
+The [first frame](../evidence/goal53/after/v979-live-first-frame.png) and
+[simulator trace](../evidence/goal53/runtime/v979-live-presenter-trace.json)
+record the v976 Shipping overlay launched through the windowed presenter.
+The trace verifier passed with two completed turnarounds, one reassignment,
+zero collisions and zero unresolved requests. The viewer was closed after
+the rehearsal. Interactive camera control and subjective audio sign-off
+remain unverified.
+
 ## Latest live rehearsal
 
 The [v961 first frame](../evidence/goal53/after/v961-live-first-frame.png)
