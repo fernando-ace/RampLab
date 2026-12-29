@@ -119,6 +119,19 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1052–v1053 live recovery readability
+
+The a41 Shipping build enlarges the opt-in live recovery panel. The
+[packaged frame](../evidence/goal53/after/v1049-live-recovery-hud.png)
+shows the outage and backup assignment at presentation resolution. The
+[review receipt](../evidence/goal53/runtime/v1053-live-hud-review.json)
+identifies the capture and build. The
+[fixed Shipping suite](../evidence/goal53/runtime/v1052-hud-shipping-index.json)
+recorded 63.959–90.208 FPS including warmed Overview and zero sampled frames
+over 500 ms. The original cameras and simulator authority remain unchanged.
+The film uses the earlier a40 build. The wide composition and portfolio gate
+remain open.
+
 ### v1048 recovery readability review
 
 The [75-second v1048 review film](../evidence/goal53/ramplab-internship-v1048-review.mp4)

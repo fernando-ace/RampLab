@@ -1,14 +1,15 @@
 # Goal 53 internship demonstration runbook
 
-## Current a40 presentation
+## Current a41 live presentation
+
+The launcher prefers a41. The [Shipping suite](../evidence/goal53/runtime/v1052-hud-shipping-index.json) covers the fixed views and warmed Overview. The [live recovery frame](../evidence/goal53/after/v1049-live-recovery-hud.png) and [review receipt](../evidence/goal53/runtime/v1053-live-hud-review.json) show the larger event panel.
 
 The [v1046 rehearsal](../evidence/goal53/runtime/v1046-live-rehearsal.json)
 completed two turnarounds with one reassignment, zero collisions and zero
 unresolved requests. Use the default 10x speed for the live presentation.
 Manual camera controls and subjective audio remain unverified.
 
-The [v1048 film](../evidence/goal53/ramplab-internship-v1048-review.mp4) adds a larger [recorded recovery recap](../evidence/goal53/runtime/v1048-recovery-recap.json). Its [technical audit](../evidence/goal53/runtime/v1048-film-technical-audit.json) records the output hash and audio measurements. The underlying cut is the [v1045 film](../evidence/goal53/ramplab-internship-v1045-review.mp4)
-uses the a40 Shipping build. The [contact sheet](../evidence/goal53/v1045-presentation-contact.jpg),
+The [v1048 film](../evidence/goal53/ramplab-internship-v1048-review.mp4) adds a larger [recorded recovery recap](../evidence/goal53/runtime/v1048-recovery-recap.json). Its [technical audit](../evidence/goal53/runtime/v1048-film-technical-audit.json) records the output hash and audio measurements. The underlying cut is the [v1045 film](../evidence/goal53/ramplab-internship-v1045-review.mp4) and uses the a40 Shipping build. The [contact sheet](../evidence/goal53/v1045-presentation-contact.jpg),
 [edit receipt](../evidence/goal53/ramplab-internship-v1045-review.json) and
 [technical audit](../evidence/goal53/runtime/v1045-film-audit.json) document the cut.
 

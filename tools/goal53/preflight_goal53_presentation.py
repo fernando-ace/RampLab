@@ -44,7 +44,7 @@ def main():
         audit = json.loads((ROOT / "evidence/goal53/runtime/v1048-film-technical-audit.json").read_text(encoding="utf-8-sig"))
         if not 60 <= audit["duration_seconds"] <= 90 or audit["sha256"] != receipt["output_sha256"]:
             raise ValueError("Film receipt duration outside 60–90 seconds")
-        recovery = json.loads((ROOT / "evidence/goal53/runtime/v1044-recovery-source.json").read_text(encoding="utf-8-sig"))
+        recovery = json.loads((ROOT / "evidence/goal53/runtime/v1053-live-hud-review.json").read_text(encoding="utf-8-sig"))
         binary_hash = check_file(binary)
         report = {
             "executable": str(binary), "executable_sha256": binary_hash,
