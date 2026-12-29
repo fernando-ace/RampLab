@@ -1,0 +1,183 @@
+{
+  "status": "presentation review draft",
+  "duration_seconds": 75,
+  "source_manifest_sha256": "fafeb1092f842ffe954f2d3a4c3b0ca59ab819ea006668ae71045344fd7b438a",
+  "sources": {
+    "equipment": {
+      "path": "artifacts\\film-v1094\\equipment.mp4",
+      "sha256": "7ac71e4977a49e273de8d8f3509f7cce097447acafcffccf3b94885f025949f2"
+    },
+    "taxi": {
+      "path": "artifacts\\film-v1094\\taxi.mp4",
+      "sha256": "062ec4dfb310c1bebaef17fbeacb05765f555d3596334a4aee191de7a2ae713c"
+    },
+    "context": {
+      "path": "artifacts\\film-v1094\\context.mp4",
+      "sha256": "aa1a5187b12170220900889abbb15cc70c64cf431ea4a8f30e94d841dbddee08"
+    },
+    "stand": {
+      "path": "artifacts\\film-v1094\\stand.mp4",
+      "sha256": "f3c1737349c07e08ac6d207496b08f3f32f1752aaf305d0413162eb9bf70cd08"
+    },
+    "service_detail": {
+      "path": "artifacts\\film-v1094\\service_detail.mp4",
+      "sha256": "3beee9d2b668fd8e6d9dcabf7e3aec61091f17e823421fd2febfd317d5725c48"
+    },
+    "late_service": {
+      "path": "artifacts\\film-v1094\\late_service.mp4",
+      "sha256": "796dfc09254ad739a23bb7186d2d390723b9f5b6f71fcfae29e265fddaa978b8"
+    },
+    "late_hero": {
+      "path": "artifacts\\film-v1094\\late_hero.mp4",
+      "sha256": "1f51a2a7319832e8be0eb52fc099ebf696b93200ccd44324f465c5f78bb26e85"
+    },
+    "departure": {
+      "path": "artifacts\\film-v1094\\departure.mp4",
+      "sha256": "1fce815d68dfd4048b8089bf4e093a2e2a87295148904584ab72dbfacdce1e53"
+    },
+    "hero": {
+      "path": "artifacts\\film-v1094\\hero.mp4",
+      "sha256": "aa273cca1a689bce6f78f6a7c12926b608414195e6e355b20fbac22f9f648f1f"
+    },
+    "establishing": {
+      "path": "artifacts\\v1095-panorama.mp4",
+      "sha256": "1354ddd0cda2a76cfef6dd87c854ad535a10514563cef4852782462c0c2b67f8"
+    },
+    "close_baggage": {
+      "path": "artifacts\\v1096-recovery.mp4",
+      "sha256": "fb38de33d80029121fcc53ef6ae0e7d86f0ff46e3e6ac683948e2d649ba1fbf2"
+    },
+    "live_baggage": {
+      "path": "artifacts\\v1096-recovery.mp4",
+      "sha256": "fb38de33d80029121fcc53ef6ae0e7d86f0ff46e3e6ac683948e2d649ba1fbf2"
+    }
+  },
+  "shots": [
+    [
+      "establishing",
+      0,
+      5,
+      "RampLab",
+      "Deterministic airside simulation"
+    ],
+    [
+      "equipment",
+      0,
+      4,
+      "Ground equipment",
+      "Static equipment staging"
+    ],
+    [
+      "taxi",
+      0,
+      7,
+      "Aircraft taxi",
+      "Route state from the C++23 simulator"
+    ],
+    [
+      "context",
+      5,
+      4,
+      "Airport operations",
+      "Aircraft and shared ground resources"
+    ],
+    [
+      "stand",
+      0,
+      3,
+      "Turnaround",
+      "Service tasks at the stand"
+    ],
+    [
+      "close_baggage",
+      2,
+      6,
+      "Baggage disruption",
+      "A cart becomes unavailable"
+    ],
+    [
+      "live_baggage",
+      8,
+      5,
+      "Recovery",
+      "The simulator assigns a backup"
+    ],
+    [
+      "service_detail",
+      0,
+      7,
+      "Baggage service",
+      "Assigned equipment approaches the aircraft"
+    ],
+    [
+      "late_service",
+      0,
+      8,
+      "Service completion",
+      "Turnaround state advances"
+    ],
+    [
+      "late_hero",
+      0,
+      7,
+      "Aircraft ready",
+      "Simulator state controls the next operation"
+    ],
+    [
+      "departure",
+      0,
+      10,
+      "Taxi-out",
+      "Aircraft follow the simulated surface network"
+    ],
+    [
+      "hero",
+      2,
+      9,
+      "RampLab",
+      "C++23 simulation / Unreal presentation"
+    ]
+  ],
+  "body_source_receipt_sha256": "fdc4a03758191399a9339caf6642b58e7300dd31f8ece966c896bf0ad7e97cd5",
+  "establishing_source_receipt_sha256": "7ea9e39f586e8c59a7b6e7ac825caf3ccfc6740cf1e90c5f78b3e0535459f5a9",
+  "recovery_source_receipt_sha256": "25ccb3526884a0cea85792c18d8aa1ac7d938fe3a440b263ec1fe4038b9b798b",
+  "recovery_source_scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "narration": [
+    [
+      0.5,
+      "This is RampLab, a deterministic airside simulation rendered in Unreal."
+    ],
+    [
+      6,
+      "The C plus plus engine owns aircraft routes and ground service assignments."
+    ],
+    [
+      16,
+      "Each turnaround coordinates shared equipment at the aircraft stand."
+    ],
+    [
+      23,
+      "A baggage cart becomes unavailable. The simulator records the outage and assigns a backup."
+    ],
+    [
+      34,
+      "The replacement approaches the aircraft. Service completion advances the turnaround."
+    ],
+    [
+      49,
+      "The aircraft can proceed when its simulated requirements are satisfied."
+    ],
+    [
+      58,
+      "Taxi movement follows the authoritative surface route."
+    ],
+    [
+      67,
+      "The airport is synthetic. The viewer presents the engine's state in real time."
+    ]
+  ],
+  "audio": "Local Microsoft Zira speech and original locally synthesized score",
+  "events_sha256": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+  "output_sha256": "ec2bfe965fe0eb250b4c3f2bf4316fa5b8f3c77af40e536a8b8d1e822e0e699a",
+  "spend_usd": 0
+}

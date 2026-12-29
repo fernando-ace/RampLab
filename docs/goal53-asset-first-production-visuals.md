@@ -123,6 +123,24 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1093–v1099 eased cinematic camera candidate
+
+The a49 viewer replaces the oscillating hero and panorama orbit with an
+18-second eased, single-direction camera move. The change is presentation-only.
+The [motion strip](../evidence/goal53/v1092-motion-strip.jpg) and
+[full packaged suite](../evidence/goal53/runtime/v1093-dolly-full-index.json)
+record the updated build. Fixed and warmed performance pass with zero sampled
+frames over 500 ms. The [75-second film](../evidence/goal53/ramplab-internship-v1099-review.mp4)
+uses a49 footage. Its [edit receipt](../evidence/goal53/ramplab-internship-v1099-review.json)
+and [technical audit](../evidence/goal53/runtime/v1099-film-audit.json) record
+the output. The [live rehearsal](../evidence/goal53/runtime/v1097-live-rehearsal.json)
+completed two turnarounds, one reassignment, zero collisions and zero unresolved
+requests at 10x playback.
+
+Airport-wide visual quality still fails. Three portfolio-worthy views,
+full-speed subjective film review and manual camera controls remain unverified.
+Goal 53 remains incomplete.
+
 ### v1085–v1091 spaced floodlight candidate
 
 The a48 viewer adds intermediate apron floodlight towers in gaps between
