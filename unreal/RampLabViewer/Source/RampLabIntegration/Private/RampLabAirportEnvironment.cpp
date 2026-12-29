@@ -3188,6 +3188,30 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             Part(TEXT("DemoLinkPier"), Along, 0, 3.05, 0.55, 0.75, 6.1, LinkSteel);
                         }
                     };
+                    // Separate glazed airside piers extend each lounge toward
+                    // its visual-only apron pad. Keep the gaps between lounges
+                    // open and the complete structure outside movement surfaces.
+                    auto* PierDrums = CylinderBatch(TEXT("DemoAirsidePierDrums"), LinkGlass);
+                    auto* PierCaps = CylinderBatch(TEXT("DemoAirsidePierCaps"), LinkRoof);
+                    for (const double LoungeX : {-100.0, 100.0, 300.0}) {
+                        const double PierX = LoungeX - 24.0;
+                        AddLink(PierX, 342.0, 44.0, false);
+                        FVector DrumPosition = ToLocal({PierX, 320.0}, 820.0);
+                        DrumPosition.Z += OperationalLayerOffsetCm;
+                        PierDrums->AddInstance(FTransform(FRotator::ZeroRotator, DrumPosition,
+                            FVector(5.4, 5.4, 3.7)));
+                        FVector CapPosition = ToLocal({PierX, 320.0}, 1020.0);
+                        CapPosition.Z += OperationalLayerOffsetCm;
+                        PierCaps->AddInstance(FTransform(FRotator::ZeroRotator, CapPosition,
+                            FVector(5.8, 5.8, 0.28)));
+                        for (int32 Rib = 0; Rib < 12; ++Rib) {
+                            const double Angle = Rib * UE_TWO_PI / 12.0;
+                            AddBox(TEXT("DemoAirsidePierMullion"),
+                                ToLocal({PierX + 2.7 * FMath::Cos(Angle),
+                                    320.0 + 2.7 * FMath::Sin(Angle)}, 820.0),
+                                FVector(0.16, 0.16, 3.8), 0.0f, LinkSteel);
+                        }
+                    }
                     // Short links lead from each lounge to a ground-level
                     // entrance core. A continuous elevated corridor across the
                     // frontage obscured the individual terminal silhouettes.
