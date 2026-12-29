@@ -5969,3 +5969,27 @@ unresolved requests. Physical camera interaction remains unverified.
 Goal 53 remains incomplete. The three portfolio-worthy fixed views and full
 presentation sign-off remain open. No simulator authority or KAUO status
 changed. Spend remains zero.
+
+## v1028 split apron Shipping review
+
+The [fixed suite](../evidence/goal53/runtime/v1028-split-apron-full-index.json)
+records a new visual-only asphalt maneuvering area adjoining the concrete
+stand pads, plus batched wheel-rubber traces. The finish is derived from the
+rectangular apron and stand footprints. It changes no routes, collision,
+assignments or safety validation.
+
+The [overview](../evidence/goal53/after/v1028-split-apron-full-airport-overview.png)
+makes the maneuvering area more legible. Its straight boundary remains
+conspicuous and the terminal campus still looks sparse. The
+[apron](../evidence/goal53/after/v1028-split-apron-full-apron-operation.png)
+and [hero](../evidence/goal53/after/v1028-split-apron-full-cinematic-hero.png)
+show the limitations at closer range. The three-view visual gate remains FAIL.
+
+The full Shipping run passed all 12 fixed views and warmed Overview, with
+49.838–81.752 FPS across samples, 52.572–54.177 FPS warmed and zero sampled
+frames above 500 ms. An earlier short spot capture measured 44.66 FPS;
+the full suite is the acceptance measurement. [CTest](../evidence/goal53/runtime/v1029-ctest.log)
+passed 233/233. These results apply to the recorded host and build.
+
+The existing v1018 film and live launcher remain tied to v1002 until the
+new candidate is rehearsed and reviewed. Goal 53 remains incomplete.
