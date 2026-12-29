@@ -2,8 +2,8 @@
 
 ## Current film
 
-The [v940 narrated review draft](../evidence/goal53/ramplab-internship-v940-narrated.mp4)
-runs 75.08 seconds. Its [provenance](../evidence/goal53/ramplab-internship-v940-narrated.json)
+The [v944 presentation audio master](../evidence/goal53/ramplab-internship-v944-master.mp4)
+runs 75.08 seconds. Its [audio master provenance](../evidence/goal53/ramplab-internship-v944-master.json) records the gain adjustment. The [source provenance](../evidence/goal53/ramplab-internship-v940-narrated.json)
 and [contact sheet](../evidence/goal53/v940-film-review-contact.jpg) identify
 the separately recorded packaged shots. Subjective narration listening and
 final presentation sign-off remain outstanding. Keep the film available as a
@@ -42,7 +42,7 @@ acceptance gate remains open.
 
 ## Present the demo
 
-1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v940-narrated.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v944-master.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.

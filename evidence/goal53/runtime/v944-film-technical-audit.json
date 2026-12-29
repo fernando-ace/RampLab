@@ -1,0 +1,20 @@
+{
+  "sha256": "dd6d80167d5a398766b54a8eb7b345ce1001737d5440911cfb8fd7cc46fbe50f",
+  "duration_seconds": 75.08,
+  "video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1200,
+    "fps": 24.0
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate_hz": 48000,
+    "channels": "stereo",
+    "integrated_lufs": -18.78,
+    "true_peak_dbtp": -2.15,
+    "loudness_range_lu": 7.7
+  },
+  "black_intervals_at_least_0_3s": [],
+  "subjective_listening": "unverified"
+}

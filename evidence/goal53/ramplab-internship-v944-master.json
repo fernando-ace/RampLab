@@ -1,0 +1,8 @@
+{
+  "source": "evidence\\goal53\\ramplab-internship-v940-narrated.mp4",
+  "source_sha256": "71b5c550f08fa5e7e4667c126795d4cc22c70eebf7bf738dece6fd64a95bf1d7",
+  "output_sha256": "dd6d80167d5a398766b54a8eb7b345ce1001737d5440911cfb8fd7cc46fbe50f",
+  "gain_db": 5.0,
+  "limiter_linear_ceiling": 0.84,
+  "video": "stream copied"
+}

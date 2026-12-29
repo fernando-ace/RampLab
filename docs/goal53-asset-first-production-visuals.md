@@ -95,6 +95,20 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### Latest film and pavement review
+
+The [v944 presentation master](../evidence/goal53/ramplab-internship-v944-master.mp4)
+retains the v940 packaged video stream and raises audio by 5 dB with a limiter.
+The [technical audit](../evidence/goal53/runtime/v944-film-technical-audit.json)
+measures −18.78 LUFS and −2.15 dBTP with no black intervals of 0.3 seconds or
+longer. Subjective listening remains unverified. The film is a review draft.
+
+The [v943 apron trial](../evidence/goal53/after/v943-pour-balance-apron-operation.png)
+introduced a visible repeating pattern compared with the
+[v939 baseline](../evidence/goal53/after/v939-resident-pearl-reference-apron-operation.png).
+The source change was reverted. Its four-view spot check does not establish
+full-suite performance or visual acceptance.
+
 ### Current acceptance matrix
 
 | Criterion | Status and evidence |
