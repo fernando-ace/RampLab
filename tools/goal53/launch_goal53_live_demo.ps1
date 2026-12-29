@@ -18,6 +18,8 @@ Push-Location $repositoryRoot
 try {
     if (-not $Executable) {
         $candidates = @(
+            '.\artifacts\goal53-frontage-v951\Windows\RampLabViewer.exe',
+            '.\artifacts\goal53-swept-tail-v948\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-live-demo-package\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-cockpit-v900\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-court-v888\Windows\RampLabViewer.exe',

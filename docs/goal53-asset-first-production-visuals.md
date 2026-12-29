@@ -95,6 +95,32 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v955–v961 current presentation review
+
+The [v955 full Shipping suite](../evidence/goal53/runtime/v955-connected-frontage-reference-index.json)
+covers the original 12 fixed views and warmed Overview. Samples ranged from
+63.674 to 91.259 FPS, with warmed Overview at 67.496–70.329 FPS and zero
+sampled frames over 500 ms on this host. The [v952 overview](../evidence/goal53/after/v952-connected-frontage-airport-overview.png)
+shows the modest connection between synthetic lounge pads. The source adds
+collisionless paving outside the authored apron and leaves routes unchanged.
+The [v957 rebuilt CTest run](../evidence/goal53/runtime/v957-ctest.log) passed
+233/233. Both the Editor Development and Win64 Shipping targets built.
+
+The [v954 film](../evidence/goal53/ramplab-internship-v954-current.mp4)
+uses 12 shots captured from the v951 package. Its
+[provenance](../evidence/goal53/runtime/v954-film-provenance.json) records
+the cut, source hashes, event recap and reused audio. Review of sampled frames
+shows the assigned baggage train and recovery event inset. Wide views remain
+sparse and some service framing repeats. Audio listening is unverified.
+The [v961 live rehearsal](../evidence/goal53/runtime/v961-live-presenter-trace.json)
+completed two turnarounds with one reassignment, zero collisions and zero
+unresolved requests at the default 10× speed. An experimental panorama
+opening at 36× was rejected because the captured frame lacked a clearly
+framed active aircraft. The default adaptive director remains in use.
+
+Airport-wide visual sign-off and three portfolio-worthy views remain
+unproven. KAUO remains DATA_BLOCKED. No spend was incurred.
+
 ### v950 swept-tail packaged review
 
 The [full Shipping suite](../evidence/goal53/runtime/v950-swept-tail-reference-index.json)

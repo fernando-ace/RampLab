@@ -1,6 +1,6 @@
 {
   "status": "review draft",
-  "source_commit": "61a9c837",
+  "source_commit": "61a9c837152af6e10b5c1fcec3e86ca8e54eb393",
   "runtime_executable_sha256": "79093ade9fca506904d24e72c43bb9a09067b787608b0d86af20e01803e5734e",
   "shots": {
     "close_baggage": {

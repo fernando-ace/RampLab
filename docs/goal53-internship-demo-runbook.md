@@ -2,21 +2,29 @@
 
 ## Current film
 
-The [v944 presentation audio master](../evidence/goal53/ramplab-internship-v944-master.mp4)
-runs 75.08 seconds. Its [audio master provenance](../evidence/goal53/ramplab-internship-v944-master.json) records the gain adjustment. The [source provenance](../evidence/goal53/ramplab-internship-v940-narrated.json)
-and [contact sheet](../evidence/goal53/v940-film-review-contact.jpg) identify
-the separately recorded packaged shots. Subjective narration listening and
-final presentation sign-off remain outstanding. Keep the film available as a
-fallback during a live demonstration.
+The [v954 current demonstration draft](../evidence/goal53/ramplab-internship-v954-current.mp4)
+runs 75.08 seconds. The [shot and edit provenance](../evidence/goal53/runtime/v954-film-provenance.json)
+and [contact sheet](../evidence/goal53/v954-film-review-contact.jpg) identify
+12 separately recorded Shipping shots at normal simulation speed. The
+[technical audit](../evidence/goal53/runtime/v954-film-technical-audit.json)
+records the audio and video measurements. Audible listening remains unverified.
+Keep the film available as a fallback.
 
-## Latest v941 rehearsal
+## Latest live rehearsal
+
+The [v961 first frame](../evidence/goal53/after/v961-live-first-frame.png)
+and [presenter trace](../evidence/goal53/runtime/v961-live-presenter-trace.json)
+record the v951 Shipping build at the default 10× speed. Two turnarounds
+completed with one reassignment, zero collisions and zero unresolved requests.
+The launcher prefers the v951 local package when available. Build it with
+the packaging command below if it is absent. Manual presentation sign-off
+remains open.
+
+## Earlier v941 rehearsal
 
 The [packaged opening](../evidence/goal53/after/v941-live-first-frame.png)
 and [presenter trace](../evidence/goal53/runtime/v941-live-presenter-trace.json)
-verify the resident-livery Shipping build at 10×. Both turnarounds completed
-with one backup reassignment, zero collisions and zero unresolved requests.
-Use the launch command below after building the package. Manual camera
-quality and presentation sign-off remain open.
+verify the resident-livery Shipping build at 10×.
 
 ## Earlier v925 rehearsal
 
@@ -40,9 +48,19 @@ security prompts should be checked on the presentation machine. The visual
 acceptance gate remains open.
 
 
+## Build the current package
+
+From the repository root with Unreal Engine 5.8 installed, choose new output
+directories. The launcher accepts an explicit `-Executable` path if you use
+another directory.
+
+```powershell
+.\tools\goal53\package_goal53_presenter.ps1 -ArchiveDirectory artifacts/goal53-frontage-v951 -CookDirectory artifacts/c951
+```
+
 ## Present the demo
 
-1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v944-master.mp4) as a fallback. Its captions describe the recorded showcase scenario.
+1. Open the [75-second narrated review film](../evidence/goal53/ramplab-internship-v954-current.mp4) as a fallback. Its captions describe the recorded showcase scenario.
 2. Launch the local Shipping viewer from the repository root using the command below. The launcher waits for a rendered first frame.
 3. Explain the synthetic airport and the C++23 snapshot boundary. The live scenario records a primary baggage-cart outage at 90 simulated seconds and a backup reassignment. At 10× speed this occurs about nine seconds after simulation start. The [event trace](../evidence/goal53/runtime/v568-live-events.jsonl) records the sequence.
 4. The lower-left event panel retains the reported outage, backup assignment and departure readiness. Follow the service and taxi cameras. The live scenario completes two turnarounds in 1,770 simulated seconds. Close the viewer after the demonstration.
@@ -51,7 +69,7 @@ acceptance gate remains open.
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-The launcher selects `artifacts/goal53-live-demo-package` first, then the local v879, v876, v873, v870, v861, v860, v857 and earlier Shipping packages. The default scenario is `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'CEO Apron Panorama'` for the terminal and adjacent stands. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [v873 Shipping reference suite](../evidence/goal53/runtime/v873-shipping-reference-index.json) records fixed-view and warmed performance. The [v873 first frame](../evidence/goal53/after/v873-live-first-frame.png) opens on a simulator aircraft. The [v838 interactive assessment](../evidence/goal53/runtime/v839-presenter-assessment.json) records the scroll and camera-control rehearsal. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. The [v822 Shipping launch](../evidence/goal53/runtime/v822-notraceserver-launch-assessment.json) produced a first frame and completed the replay. The launcher passes `-NoTraceServer` to avoid launching the external Unreal trace server. This flag did not establish a fix for the prompt. The prompt's origin remains unconfirmed. Keep the film available as a fallback.
+The launcher selects `artifacts/goal53-frontage-v951` first, then the resident swept-tail package and `artifacts/goal53-live-demo-package`, then the local v879, v876, v873, v870, v861, v860, v857 and earlier Shipping packages. The default scenario is `internship_live_demo.yaml` at 10×. Use `-PlaybackSpeed 36` for a shorter run. Use `-FixedCamera 'CEO Apron Panorama'` for the terminal and adjacent stands. Use `-FixedCamera 'Demo Baggage Follow'` only for a fixed service-camera inspection. The [v873 Shipping reference suite](../evidence/goal53/runtime/v873-shipping-reference-index.json) records fixed-view and warmed performance. The [v873 first frame](../evidence/goal53/after/v873-live-first-frame.png) opens on a simulator aircraft. The [v838 interactive assessment](../evidence/goal53/runtime/v839-presenter-assessment.json) records the scroll and camera-control rehearsal. An earlier interactive test displayed a firewall prompt; no permission was granted or firewall setting changed. The [v822 Shipping launch](../evidence/goal53/runtime/v822-notraceserver-launch-assessment.json) produced a first frame and completed the replay. The launcher passes `-NoTraceServer` to avoid launching the external Unreal trace server. This flag did not establish a fix for the prompt. The prompt's origin remains unconfirmed. Keep the film available as a fallback.
 
 For the five-aircraft cinematic workload, launch with `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [Shipping trace](../evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) verifies five completed turnarounds and one reassignment. At 20×, the 4,687-second fixture takes about 3 minutes 54 seconds after startup. Use the shorter default for a live explanation. The [film contact sheet](../evidence/goal53/v881-film-review-contact.jpg) shows the edited coverage. The film mixes separate packaged runs of the same five-aircraft fixture and remains a review draft. The context insert frames the assigned baggage train and aircraft from the terminal side.
 
