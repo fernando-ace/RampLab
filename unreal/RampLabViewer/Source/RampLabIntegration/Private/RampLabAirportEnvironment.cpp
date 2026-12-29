@@ -1250,15 +1250,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             FMath::Min(Runway.threshold_09.x_m, Runway.threshold_27.x_m));
                     }
                     if (RunwayMinX < TaxiMinX && TaxiMaxY > TaxiMinY) {
+                        // Runway queue snapshots offset aircraft west of the
+                        // hold node. Extend only the visual queue pavement to
+                        // cover the synthetic fleet's possible queue slots.
+                        // The simulator's nodes and reservations stay intact.
+                        const double QueueMinX = RunwayMinX
+                            - 100.0 * static_cast<double>(Snapshot->aircraft.size());
                         const std::vector<airside::Point2d> QueueLaneFootprint = {
-                            {RunwayMinX, TaxiMinY}, {TaxiMinX, TaxiMinY},
-                            {TaxiMinX, TaxiMaxY}, {RunwayMinX, TaxiMaxY}
+                            {QueueMinX, TaxiMinY}, {TaxiMinX, TaxiMinY},
+                            {TaxiMinX, TaxiMaxY}, {QueueMinX, TaxiMaxY}
                         };
                         AddFootprint(TEXT("DemoVisualOnlyDepartureQueuePavement"),
                             QueueLaneFootprint, Taxiway, 8.0);
+                        AddLocalSegment(TEXT("DemoVisualOnlyQueueCenterline"),
+                            {QueueMinX + 5.0, (TaxiMinY + TaxiMaxY) * 0.5},
+                            {TaxiMinX, (TaxiMinY + TaxiMaxY) * 0.5}, 0.28, TaxiMarking, 27.0);
                         UE_LOG(LogRampLab, Display,
                             TEXT("GOAL53_VISUAL_ONLY_DEPARTURE_QUEUE_PAVEMENT x_m=(%.1f,%.1f) y_m=(%.1f,%.1f) collision=false simulator_design_unchanged=true"),
-                            RunwayMinX, TaxiMinX, TaxiMinY, TaxiMaxY);
+                            QueueMinX, TaxiMinX, TaxiMinY, TaxiMaxY);
                     }
                 }
 
@@ -3142,6 +3151,37 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             AddStaticAsset(FString::Printf(TEXT("DemoVisualOnlyPassengerLounge_%d"), Bay),
                                 TerminalConcourseMesh, ToLocal({X, LoungeY[Bay]}, GroundOffsetCm + 8.0),
                                 FVector(WidthScale[Bay], 0.78, 1.0), 180.0f);
+                        }
+                        // A small equipment holding bay gives each visual-only
+                        // lounge a serviced airside frontage. Keep it west of
+                        // the boarding pier and clear of the movement apron.
+                        // These parked props have no simulator identity.
+                        const double BayX = X - 48.0;
+                        const double BayStartY = 327.0, BayEndY = 346.0;
+                        for (const double Side : {-4.5, 4.5}) {
+                            AddLocalSegment(TEXT("DemoLoungeEquipmentBayEdge"),
+                                {BayX + Side, BayStartY}, {BayX + Side, BayEndY},
+                                0.16, Marking, 28.0);
+                        }
+                        AddLocalSegment(TEXT("DemoLoungeEquipmentBayStop"),
+                            {BayX - 4.5, BayEndY}, {BayX + 4.5, BayEndY}, 0.18, TaxiMarking, 28.0);
+                        UStaticMesh* LoungeTractor = StandParkedTractorVariants[Bay % UE_ARRAY_COUNT(StandParkedTractorVariants)];
+                        UStaticMesh* LoungeTrailer = StandParkedTrailerVariants[Bay % UE_ARRAY_COUNT(StandParkedTrailerVariants)];
+                        if (LoungeTractor != nullptr) {
+                            AddStaticAsset(FString::Printf(TEXT("DemoLoungeParkedTractor_%d"), Bay), LoungeTractor,
+                                ToLocal({BayX, BayStartY + 2.0}, GroundedAssetZ(LoungeTractor) + 8.0),
+                                FVector::OneVector, -90.0f);
+                        }
+                        if (LoungeTrailer != nullptr) {
+                            for (int32 Cart = 0; Cart < 2; ++Cart)
+                                AddStaticAsset(FString::Printf(TEXT("DemoLoungeParkedCart_%d_%d"), Bay, Cart), LoungeTrailer,
+                                    ToLocal({BayX, BayStartY + 5.8 + Cart * 4.0}, GroundedAssetZ(LoungeTrailer) + 8.0),
+                                    FVector::OneVector, -90.0f);
+                        }
+                        if (Cc0GroundPowerUnitMesh != nullptr) {
+                            AddStaticAsset(FString::Printf(TEXT("DemoLoungeParkedGpu_%d"), Bay), Cc0GroundPowerUnitMesh,
+                                ToLocal({BayX + 7.0, BayEndY - 3.0}, GroundedAssetZ(Cc0GroundPowerUnitMesh) + 8.0),
+                                FVector::OneVector);
                         }
                         // Parked display airframes occupy only the visual-only
                         // terminal pads. They do not participate in operations.
