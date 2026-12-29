@@ -132,27 +132,8 @@ UTexture2D* CreateDemoApronMacroColor()
             const float Tone = 0.72f * FieldGradient(A * 3, B * 3, 3, 53043u)
                 + 0.22f * FieldGradient(A * 7, B * 7, 7, 53044u)
                 + 0.06f * FieldGradient(A * 13, B * 13, 13, 53045u);
-            // Concrete batches vary slightly between staggered pours. Wrap the
-            // hash at the texture boundary so the projected map stays seamless.
-            constexpr int32 Rows = 48;
-            constexpr int32 Columns = 32;
-            const float RowPosition = V * Rows;
-            const int32 Row = FMath::FloorToInt(RowPosition);
-            const float Offset = (FieldHash(0, Row, 53051u) & 1023u) / 1024.0f;
-            const float ColumnPosition = U * Columns + Offset;
-            const int32 Column = FMath::FloorToInt(ColumnPosition) % Columns;
-            const auto Batch = [](int32 C, int32 R) {
-                return static_cast<float>(FieldHash(C % Columns, R % Rows, 53052u) & 65535u)
-                    / 32767.5f - 1.0f;
-            };
-            // Feather the batch boundary over two metres. Sealed joints are
-            // rendered separately at their physical width.
-            const float Across = FMath::Frac(ColumnPosition);
-            const float Blend = FMath::Clamp((Across - 0.94f) / 0.06f, 0.0f, 1.0f);
-            const float BatchTone = FMath::Lerp(Batch(Column, Row),
-                Batch((Column + 1) % Columns, Row), Blend * Blend * (3.0f - 2.0f * Blend));
             const uint8 Value = static_cast<uint8>(FMath::Clamp(
-                FMath::RoundToInt(127.5f + 38.0f * Tone + 9.0f * BatchTone), 0, 255));
+                FMath::RoundToInt(127.5f + 52.0f * Tone), 0, 255));
             Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
         }
     }
@@ -884,9 +865,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.15f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=1.15 staggered_batches=true linear_uncompressed=true"));
+                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 linear_uncompressed=true"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
