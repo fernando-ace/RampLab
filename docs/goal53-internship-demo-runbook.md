@@ -16,6 +16,25 @@ the launcher with `-Executable`. A successful preflight verifies files only.
 Rehearse camera controls and recovery on the presentation machine and play
 the film with sound before sign-off.
 
+## v994 daylight recovery presentation
+
+The [75-second review film](../evidence/goal53/ramplab-internship-v994-review.mp4)
+replaces the dark recovery close-up with a continuous, sunlit aircraft-context
+view. Its live monitor reads the simulator events from the packaged
+[instrumented capture](../evidence/goal53/runtime/v993-recovery-context-source.json).
+The [edit receipt](../evidence/goal53/ramplab-internship-v994-review.json),
+[contact sheet](../evidence/goal53/v994-presentation-contact.jpg) and
+[technical audit](../evidence/goal53/runtime/v994-film-technical-audit.json)
+record the source and format. The wider view improves aircraft context and
+monitor legibility, but makes the cart smaller. Separate deterministic runs
+supply the other shots. Subjective audio and full-speed presentation sign-off
+remain unverified.
+
+Rebuild with the recorded local sources using
+```powershell
+python tools/goal53/build_goal53_internship_presentation.py --recovery-source evidence/goal53/runtime/v993-recovery-context-source.json --output artifacts/NEW-presentation.mp4
+```
+
 ## v991 presentation review
 
 The [75-second review film](../evidence/goal53/ramplab-internship-v991-review.mp4)
