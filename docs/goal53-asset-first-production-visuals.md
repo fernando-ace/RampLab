@@ -123,6 +123,33 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1085–v1091 spaced floodlight candidate
+
+The a48 viewer adds intermediate apron floodlight towers in gaps between
+stands, excluding graph roads and existing towers within 70 m. These
+fixtures have no collision or simulator identity. The [packaged overview](../evidence/goal53/after/v1085-spaced-full-airport-overview.png)
+and [service view](../evidence/goal53/after/v1085-spaced-full-active-aircraft-service.png)
+show the corrected spacing. The [full suite](../evidence/goal53/runtime/v1085-spaced-full-index.json)
+passes fixed and warmed performance with zero sampled frames over 500 ms.
+
+The [75-second cut](../evidence/goal53/ramplab-internship-v1091-review.mp4)
+uses a48 packaged footage. The [edit receipt](../evidence/goal53/ramplab-internship-v1091-review.json),
+[contact sheet](../evidence/goal53/v1091-presentation-contact.jpg) and
+[technical audit](../evidence/goal53/runtime/v1091-film-audit.json) document
+the cut. The [live rehearsal](../evidence/goal53/runtime/v1089-live-rehearsal.json)
+completed two turnarounds, one reassignment, zero collisions and zero
+unresolved requests at 10x playback.
+
+| Gate | Current disposition |
+| --- | --- |
+| Fixed and warmed performance | Pass on the recorded host |
+| Live launch and recovery | Pass for the accelerated rehearsal |
+| Airport-wide visual quality | Fail. The apron remains sparse and distant terrain is repetitive |
+| Three portfolio-worthy views | Unverified |
+| Film | Duration and technical checks pass. Full-speed visual and subjective audio sign-off remain unverified |
+| Manual camera controls | Unverified |
+| Goal 53 | Incomplete |
+
 ### v1076–v1082 packaged presentation candidate
 
 The a46 build replaces the rounded maintenance-overflow shell with the

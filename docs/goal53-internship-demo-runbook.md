@@ -1,6 +1,10 @@
 # Goal 53 internship demonstration runbook
 
-## Current a46 presentation candidate
+## Current a48 presentation candidate
+
+The launcher prefers a48. The [full packaged suite](../evidence/goal53/runtime/v1085-spaced-full-index.json) records fixed and warmed performance. The [75-second film](../evidence/goal53/ramplab-internship-v1091-review.mp4) uses a48 footage. Its [technical audit](../evidence/goal53/runtime/v1091-film-audit.json) and [live rehearsal](../evidence/goal53/runtime/v1089-live-rehearsal.json) record the measured results. Full-speed subjective listening and live camera interaction remain unverified.
+
+## Previous a46 presentation candidate
 
 The launcher prefers the a46 Shipping build. The [fixed-view suite](../evidence/goal53/runtime/v1076-gable-full-index.json) records packaged performance samples. The [75-second film](../evidence/goal53/ramplab-internship-v1081-review.mp4) uses a46 packaged footage and an event-derived recovery recap. The [technical audit](../evidence/goal53/runtime/v1081-film-audit.json) records video and audio measurements. The [live rehearsal](../evidence/goal53/runtime/v1082-live-rehearsal.json) completed the scenario. Full-speed subjective listening and live camera interaction remain unverified.
 

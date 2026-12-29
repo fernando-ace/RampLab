@@ -1,0 +1,33 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/a48/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "d25ef6331085aa8d20db834e5e7e3a8262c6d613e49371745652ec63f93ad36b",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "camera": "CEO Apron Panorama",
+  "baggage_detail_camera": false,
+  "follow_vehicle_id": null,
+  "follow_distance_cm": null,
+  "presenter_hud": false,
+  "cinematic_light": true,
+  "playback_speed": 1.0,
+  "target_fps": 30,
+  "simulation_start_second": 2700,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 240,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 8.2793,
+    "observed_capture_fps": 28.987957,
+    "runtime_tick_fps": 79.343422
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/v1087-panorama.mp4",
+  "video_sha256": "eb5e446580ff38460c15c20c7702522668f58d9f1b42c8d9fc2c35032e9ba1fc",
+  "spend_usd": 0
+}
