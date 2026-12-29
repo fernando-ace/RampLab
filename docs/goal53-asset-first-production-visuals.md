@@ -3,8 +3,9 @@
 ## Active objective and acceptance criteria
 
 Prepare RampLab for a compelling internship demonstration to the CEO of
-Autonoma.ai. The immediate deliverable is a realistic, coherent synthetic airport
-experience with the presentation quality of Autoverse as a visual reference.
+Autonoma.ai. This presentation is the immediate project priority. The deliverable
+is a realistic, coherent synthetic airport experience with the presentation
+quality of Autoverse as a visual reference.
 Prioritize changes that make the strongest impression on a simulation technology
 CEO evaluating a prospective software engineering intern. Demonstrate the
 engineering behind the scene through the authoritative deterministic C++23
@@ -27,10 +28,10 @@ simulation architecture and links to actual runtime evidence.
 | Airport realism | Inspect actual packaged-runtime overview, apron, active service, taxi, runway, low-angle aircraft, GSE, cinematic hero, debug and presentation views. Aircraft, equipment, pavement, infrastructure, lighting and terrain must form a coherent, credible airport comparable in presentation style to Autoverse. At least three views must be portfolio-worthy. |
 | Operational demonstration | Show aircraft taxiing, GSE movement, baggage handling and turnarounds. Verify visible actions against authoritative C++23 snapshots and events. |
 | Disruption and recovery | Show an operational disruption and intelligent recovery. Verify the baggage-cart outage, backup reassignment and subsequent readiness against simulator events. |
-| Cinematic presentation | Review packaged footage for professional framing, realistic lighting, environmental detail and smooth movement. Keep presentation views free of distracting debug clutter. |
+| Cinematic presentation | Review packaged footage at normal speed for professional camera angles, realistic lighting, environmental detail, smooth movement and continuity. Keep presentation views free of distracting debug clutter. |
 | Demonstration video | Deliver and critically review a compelling 60-90 second video sourced from actual packaged runtime footage. Record source provenance, continuity, framing and recovery readability. |
-| Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Document the observed results, reliable presenter workflow and video fallback. |
-| GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
+| Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Verify a repeatable presenter workflow and video fallback. Record the build, scenario and any unverified interactions. |
+| GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated and production-ready capabilities. Verify linked evidence and documentation. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
 ### Internship readiness decision
@@ -40,7 +41,10 @@ and the full film at normal playback speed. The presentation must make the
 simulator's taxi, baggage, turnaround and recovery decisions understandable
 to a simulation technology CEO. Record the build, scenario, visual findings,
 live rehearsal and remaining limitations alongside the pass/fail matrix.
-Passing automated tests alone cannot establish readiness.
+Passing automated tests alone cannot establish readiness. Review the actual
+packaged visual experience, live workflow and complete film from the perspective
+of a simulation technology CEO evaluating a prospective intern. Mark failed or
+unverified required checks explicitly and keep the goal active until they pass.
 
 Use the synthetic Demo Airport within the existing safety boundaries.
 Unavailable production assets or KAUO data do not by themselves prevent a
