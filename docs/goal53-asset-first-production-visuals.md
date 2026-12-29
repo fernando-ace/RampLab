@@ -5942,3 +5942,30 @@ records two completed turnarounds, one reassignment, zero collisions and zero
 unresolved requests. The [first frame](../evidence/goal53/after/v941-live-first-frame.png)
 was captured by the presenter launcher. This verifies the launch and replay
 on the test host. The airport-wide visual gate and final sign-off remain open.
+
+## v1018 internship presentation review
+
+The [75-second edit](../evidence/goal53/ramplab-internship-v1018-review.mp4)
+uses the v1002 Shipping executable for every shot. Separate deterministic
+cinematic and live recovery runs provide the footage. The
+[edit receipt](../evidence/goal53/ramplab-internship-v1018-review.json),
+[body capture plan](../evidence/goal53/runtime/v1017-film-body-captures.json)
+and [contact sheet](../evidence/goal53/v1018-presentation-contact.jpg)
+record the sources and framing.
+
+The contact sheet shows a coherent aircraft and terminal junction and a
+readable recovery monitor. Wide views still expose large, sparsely dressed
+apron surfaces. The [technical audit](../evidence/goal53/runtime/v1018-film-audit.json)
+measured 1536×960 at 30 FPS, stereo AAC, -17.93 LUFS and no black intervals
+of at least 0.3 seconds. Subjective listening and normal-speed sign-off remain
+unverified.
+
+The [v1004 fixed suite](../evidence/goal53/runtime/v1004-boarding-reference-index.json)
+passed the original performance limits on the test host. The
+[v1016 live rehearsal](../evidence/goal53/runtime/v1016-live-rehearsal.json)
+completed two turnarounds with one reassignment and zero collisions or
+unresolved requests. Physical camera interaction remains unverified.
+
+Goal 53 remains incomplete. The three portfolio-worthy fixed views and full
+presentation sign-off remain open. No simulator authority or KAUO status
+changed. Spend remains zero.
