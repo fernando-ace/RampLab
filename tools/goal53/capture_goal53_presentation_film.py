@@ -38,6 +38,7 @@ def main():
                         help="Use terminal-context and alternate service-side compositions")
     parser.add_argument("--compact-final-shots", action="store_true",
                         help="Capture only the 12 seconds used by the edit for departure and hero")
+    parser.add_argument("--film-body-only", action="store_true", help="Skip the separately recorded panorama and recovery chapters")
     args = parser.parse_args()
     executable, scenario, output = (p.resolve() for p in
                                     (args.executable, args.scenario, args.output_directory))
@@ -58,6 +59,8 @@ def main():
     if args.compact_final_shots:
         shots = tuple((name, camera, start, min(duration, 12) if name in ("departure", "hero") else duration, detail)
                       for name, camera, start, duration, detail in shots)
+    if args.film_body_only:
+        shots = tuple(shot for shot in shots if shot[0] not in ("establishing", "close_baggage", "live_baggage"))
     for name, camera, start, duration, detail in shots:
         video = output / f"{name}.mp4"
         metadata = video.with_suffix(".json")
