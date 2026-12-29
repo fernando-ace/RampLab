@@ -13,7 +13,8 @@
     },
     {
       "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320Livery_SmoothPearl.uasset",
-      "sha256": "e0dfbd958539cb054def1822b30fa6a70b150df12eb306886037cd9949f7f0fd"
+      "sha256": "d0eb1e31708233418f891a35ece6f734b8a277121842dc1b1df2625add4be594"
     }
-  ]
+  ],
+  "texture_residency": "NeverStream for the 2048px close-up livery."
 }

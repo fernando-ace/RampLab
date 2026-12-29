@@ -19,6 +19,10 @@ unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
 texture = unreal.EditorAssetLibrary.load_asset(f"{DESTINATION}/{TEXTURE}")
 if not texture:
     raise RuntimeError("Pearl texture import failed")
+# Keep the close-up livery at full resolution during the first camera cut.
+texture.set_editor_property("never_stream", True)
+if not unreal.EditorAssetLibrary.save_loaded_asset(texture, only_if_is_dirty=False):
+    raise RuntimeError("Could not save resident pearl texture")
 
 material_path = f"{DESTINATION}/{MATERIAL}"
 material = (unreal.EditorAssetLibrary.load_asset(material_path)
