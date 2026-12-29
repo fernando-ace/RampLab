@@ -5694,3 +5694,9 @@ runs 75.08 seconds at 1920×1200 and 24 FPS. The
 [contact sheet](../evidence/goal53/v923-film-review-contact.jpg) was reviewed
 for framing. Separate deterministic runs supply the shots. Subjective audio
 review remains unverified and the film is a review draft.
+
+The [v925 live rehearsal](../evidence/goal53/runtime/v925-live-presenter-trace.json)
+completed both turnarounds with one reassignment, zero collisions and zero
+unresolved requests. The [opening](../evidence/goal53/after/v925-live-first-frame.png)
+was captured by the packaged presenter launcher. Interactive camera quality
+and final sign-off remain unverified.

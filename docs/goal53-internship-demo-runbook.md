@@ -9,7 +9,16 @@ the separately recorded packaged shots. Subjective narration listening and
 final presentation sign-off remain outstanding. Keep the film available as a
 fallback during a live demonstration.
 
-## Latest packaged rehearsal
+## Latest v925 rehearsal
+
+The [packaged opening](../evidence/goal53/after/v925-live-first-frame.png)
+and [presenter trace](../evidence/goal53/runtime/v925-live-presenter-trace.json)
+record a windowed launch of the v915 Shipping build at 10×. Both turnarounds
+completed, with one backup reassignment, zero collisions and zero unresolved
+requests. The viewer was closed after the rehearsal. This verifies launch
+and replay on the test host. Final presentation sign-off remains open.
+
+## Earlier packaged rehearsal
 
 The [v904 opening](../evidence/goal53/after/v904-live-first-frame.png) and
 [live trace](../evidence/goal53/runtime/v904-live-presenter-trace.json)
