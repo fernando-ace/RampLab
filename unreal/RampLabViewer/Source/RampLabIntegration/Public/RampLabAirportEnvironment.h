@@ -68,6 +68,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMesh> NearFieldBroadleafTreeMesh;
     UPROPERTY() TArray<TObjectPtr<UMaterialInterface>> BroadleafTreeMaterials;
     UPROPERTY() TObjectPtr<UStaticMesh> DemoAirportTerrainMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> MroHangarMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalMaintenanceHangarMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalAirsideOpsAnnexMesh;
     UPROPERTY() TObjectPtr<UStaticMesh> OriginalCargoHangarMesh;

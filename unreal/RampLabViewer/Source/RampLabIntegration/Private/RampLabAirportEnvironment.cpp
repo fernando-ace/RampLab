@@ -376,6 +376,9 @@ ARampLabAirportEnvironment::ARampLabAirportEnvironment()
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalHangar(
         TEXT("/Game/Goal53/Environment/SM_RampLabMaintenanceHangar.SM_RampLabMaintenanceHangar"));
     OriginalMaintenanceHangarMesh = OriginalHangar.Object;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> MroHangar(
+        TEXT("/Game/Goal53/Environment/SM_RampLabMROHangar.SM_RampLabMROHangar"));
+    MroHangarMesh = MroHangar.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> OriginalOpsAnnex(
         TEXT("/Game/Goal53/Environment/SM_RampLabAirsideOpsAnnex.SM_RampLabAirsideOpsAnnex"));
     OriginalAirsideOpsAnnexMesh = OriginalOpsAnnex.Object;
@@ -3438,7 +3441,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddStaticAsset(TEXT("DemoVisualOnlySecondaryHangar"), OriginalMaintenanceHangarMesh,
                         ToLocal({300.0, 492.0}, GroundOffsetCm), FVector::OneVector);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("Synthetic campus visual-only hangar: asset=SM_RampLabMaintenanceHangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false"));
+                        TEXT("Synthetic campus visual-only hangar: asset=maintenance_hangar local_x_m=300 local_y_m=492 collision=false simulator_entity=false"));
                 }
                 if (OriginalAirsideOpsAnnexMesh != nullptr) {
                     const double GroundOffsetCm = -OriginalAirsideOpsAnnexMesh->GetBoundingBox().Min.Z;
@@ -3625,8 +3628,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         {-494.0, 320.0}, {-478.0, 320.0}, {-478.0, 331.0}, {-494.0, 331.0}};
                     AddFootprint(TEXT("DemoVisualMaintenanceCourt"), MaintenanceCourt, Apron, 8.0);
                     AddFootprint(TEXT("DemoVisualMaintenanceCourtAccess"), CourtAccess, ServiceRoadSurface, 8.0);
-                    const double HangarZ = -OriginalMaintenanceHangarMesh->GetBoundingBox().Min.Z * 0.62 + 8.0;
-                    AddStaticAsset(TEXT("DemoVisualMaintenanceCourtHangar"), OriginalMaintenanceHangarMesh,
+                    UStaticMesh* CourtHangar = MroHangarMesh != nullptr ? MroHangarMesh.Get() : OriginalMaintenanceHangarMesh.Get();
+                    const double HangarZ = -CourtHangar->GetBoundingBox().Min.Z * 0.62 + 8.0;
+                    AddStaticAsset(TEXT("DemoVisualMaintenanceCourtHangar"), CourtHangar,
                         ToLocal({-500.0, 401.0}, HangarZ), FVector(0.62), 180.0f);
                     UStaticMesh* StoredAircraft[] = {StaticDisplayRegionalJetMesh, StaticDisplayBusinessJetMesh};
                     const double AircraftX[] = {-515.0, -476.0};

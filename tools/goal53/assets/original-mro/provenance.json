@@ -1,0 +1,33 @@
+{
+  "asset": "SM_RampLabMROHangar.fbx",
+  "generator": "tools/goal53/generate_original_mro.py",
+  "sha256": "dcf95a949f7bc109bed9b74548097cc62431ded175f9858f3a2155f374a7c867",
+  "lods": [
+    {
+      "lod": 0,
+      "polygons": 3632
+    },
+    {
+      "lod": 1,
+      "polygons": 2317
+    },
+    {
+      "lod": 2,
+      "polygons": 816
+    }
+  ],
+  "license": "Original RampLab project-authored geometry and materials. No third-party assets.",
+  "units": "metres, +Y front, ground origin",
+  "blender": "5.2.3 LTS",
+  "unreal_import": {
+    "asset": "/Game/Goal53/Environment/SM_RampLabMROHangar",
+    "source": "tools\\goal53\\assets\\original-mro\\SM_RampLabMROHangar.fbx",
+    "lod_count": 3,
+    "material_slots": 8,
+    "bounds_extent_cm": [
+      4125.0,
+      2300.0,
+      980.6659580285486
+    ]
+  }
+}
