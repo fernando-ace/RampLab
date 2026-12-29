@@ -342,9 +342,6 @@ ARampLabWorldActor::ARampLabWorldActor()
     RegionalAircraftMesh = RegionalJet.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> AmvlabA320(TEXT("/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear.SM_AmvlabA320WithCC0Gear"));
     AmvlabA320WithCc0GearMesh = AmvlabA320.Object;
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ContactMaterial(
-        TEXT("/Game/Goal53/Aircraft/Contact/M_A320TireContact.M_A320TireContact"));
-    AircraftContactMaterial = ContactMaterial.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> TwinTurboprop(
         TEXT("/Game/Goal53/Aircraft/SM_CC0TwinTurbopropCommuter.SM_CC0TwinTurbopropCommuter"));
     Cc0TwinTurbopropCommuterMesh = TwinTurboprop.Object;
@@ -1116,36 +1113,6 @@ void ARampLabWorldActor::BuildTopology(const airside::SimulationSnapshot& Snapsh
             if (LiveryVariant == 0U && AircraftLiveryPearlMaterial != nullptr)
                 AddA320Waterline(Actor, AircraftGlassMaterial, AircraftAccentMaterial);
         }
-        if (bUseAmvlabVariant && AircraftContactMaterial != nullptr) {
-            // Wheel contact positions follow the fitted A320 gear in the source
-            // asset. These soft, ground-only patches have no collision or
-            // simulator role. One component batches all three patches.
-            auto* Contact = NewObject<UProceduralMeshComponent>(this, *FString::Printf(
-                TEXT("AircraftTireContact_%u_G%u"), Aircraft.id.value(), TopologyGeneration));
-            Contact->SetupAttachment(SceneRoot);
-            Contact->SetMobility(EComponentMobility::Movable);
-            Contact->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-            Contact->SetCastShadow(false);
-            TArray<FVector> Vertices, Normals;
-            TArray<int32> Triangles;
-            TArray<FVector2D> UVs;
-            const auto AddContact = [&Vertices, &Normals, &Triangles, &UVs](
-                float X, float Y, float HalfLength, float HalfWidth) {
-                const int32 First = Vertices.Num();
-                Vertices.Append({FVector(X-HalfLength,Y-HalfWidth,0), FVector(X+HalfLength,Y-HalfWidth,0),
-                    FVector(X+HalfLength,Y+HalfWidth,0), FVector(X-HalfLength,Y+HalfWidth,0)});
-                Normals.Append({FVector::UpVector,FVector::UpVector,FVector::UpVector,FVector::UpVector});
-                UVs.Append({FVector2D(0,0),FVector2D(1,0),FVector2D(1,1),FVector2D(0,1)});
-                Triangles.Append({First,First+2,First+1,First,First+3,First+2});
-            };
-            AddContact(65.3f, -379.5f, 95.0f, 85.0f);
-            AddContact(65.3f, 379.5f, 95.0f, 85.0f);
-            AddContact(1329.3f, 0.0f, 70.0f, 65.0f);
-            Contact->CreateMeshSection(0, Vertices, Triangles, Normals, UVs, {}, {}, false);
-            Contact->SetMaterial(0, AircraftContactMaterial);
-            Contact->RegisterComponent();
-            AircraftContactShadows.Add(Aircraft.id.value(), Contact);
-        }
         AircraftActors.Add(Aircraft.id.value(), Actor);
 
         auto* Label = CreateLabel(TEXT("AircraftLabel"), Aircraft.id.value());
@@ -1380,7 +1347,6 @@ void ARampLabWorldActor::ClearTopology()
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->DestroyComponent();
-    for (auto& Pair : AircraftContactShadows) if (Pair.Value) Pair.Value->DestroyComponent();
     for (auto& Pair : AircraftDetailActors) for (auto& Part : Pair.Value) if (Part) Part->Destroy();
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->Destroy();
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->Destroy();
@@ -1401,7 +1367,6 @@ void ARampLabWorldActor::ClearTopology()
     AircraftActors.Empty();
     AircraftWingActors.Empty();
     AircraftCabinWindows.Empty();
-    AircraftContactShadows.Empty();
     AircraftDetailActors.Empty();
     AircraftPresentationPoses.Empty();
     VehicleActors.Empty();
@@ -1435,7 +1400,6 @@ void ARampLabWorldActor::BuildAutonomyTopology(const airside::autonomy::Autonomy
     for (auto& Pair : AircraftActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : AircraftWingActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : AircraftCabinWindows) if (Pair.Value) Pair.Value->SetHiddenInGame(true);
-    for (auto& Pair : AircraftContactShadows) if (Pair.Value) Pair.Value->SetHiddenInGame(true);
     for (auto& Pair : VehicleActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : VehicleDetailActors) if (Pair.Value) Pair.Value->SetActorHiddenInGame(true);
     for (auto& Pair : VehicleWheelComponents) for (auto& Wheel : Pair.Value)
@@ -1599,8 +1563,6 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
         Actor->SetActorHiddenInGame(!bVisible);
         if (Wings != nullptr) Wings->SetActorHiddenInGame(!bVisible);
         if (CabinWindows != nullptr) CabinWindows->SetHiddenInGame(!bVisible);
-        UProceduralMeshComponent* Contact = AircraftContactShadows.FindRef(Aircraft.id.value()).Get();
-        if (Contact) Contact->SetHiddenInGame(!bVisible);
         TArray<AStaticMeshActor*>& Details = AircraftDetailActors.FindOrAdd(Aircraft.id.value());
         for (auto& DetailPart : Details) if (DetailPart) DetailPart->SetActorHiddenInGame(!bVisible);
         Label->SetVisibility(bVisible && bDebugVisualization);
@@ -1704,12 +1666,6 @@ void ARampLabWorldActor::Reconcile(const airside::SimulationSnapshot& Snapshot, 
             CurrentFuselageRotation, FuselageTarget, PresentationDeltaSeconds, 4.0f);
         Actor->SetActorLocation(Position);
         Actor->SetActorRotation(FuselageRotation.Quaternion() * MeshAlignment);
-        if (Contact) {
-            FVector GroundPosition = ToWorld(StandPosition, 9.5f);
-            GroundPosition.X = Position.X;
-            GroundPosition.Y = Position.Y;
-            Contact->SetWorldTransform(FTransform(FuselageRotation, GroundPosition, FVector::OneVector));
-        }
         if (Wings != nullptr) {
             Wings->SetActorLocation(Position - FVector(0.0f, 0.0f, 105.0f));
             Wings->SetActorRotation(FMath::RInterpTo(Wings->GetActorRotation(), PlanRotation, PresentationDeltaSeconds, 4.0f));

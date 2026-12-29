@@ -15,7 +15,6 @@ class UCameraComponent;
 class USceneComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
-class UProceduralMeshComponent;
 class UInstancedStaticMeshComponent;
 class UTextRenderComponent;
 class AStaticMeshActor;
@@ -123,9 +122,6 @@ private:
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> AircraftActors;
     UPROPERTY() TMap<uint32, TObjectPtr<AStaticMeshActor>> AircraftWingActors;
     UPROPERTY() TMap<uint32, TObjectPtr<UInstancedStaticMeshComponent>> AircraftCabinWindows;
-    // Presentation-only tire contact shading on the fitted synthetic A320.
-    UPROPERTY() TObjectPtr<UMaterialInterface> AircraftContactMaterial;
-    UPROPERTY() TMap<uint32, TObjectPtr<UProceduralMeshComponent>> AircraftContactShadows;
     TMap<uint32, TArray<AStaticMeshActor*>> AircraftDetailActors;
     struct FAircraftPresentationPose {
         FVector PreviousPosition{FVector::ZeroVector};
