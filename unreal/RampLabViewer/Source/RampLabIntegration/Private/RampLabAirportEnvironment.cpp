@@ -1659,8 +1659,28 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         }
                     }
                     UMaterialInstanceDynamic* Centerline = Road.aircraft_allowed ? TaxiMarking : Marking;
+                    // Stand access edges continue to the gate in the simulator.
+                    // The painted lead-in stops at the stand stop bar instead.
+                    // Render the graph centerline only up to the apron edge;
+                    // the stand-specific paint below supplies the remaining line.
+                    const bool bStandAccess = Road.aircraft_allowed && std::ranges::any_of(Design.stands,
+                        [&](const auto& Stand) { return Stand.node == Road.source || Stand.node == Road.destination; });
+                    double ApronEntryY = TNumericLimits<double>::Max();
+                    if (bStandAccess && ApronRegion != Design.regions.end()) {
+                        for (const auto& Point : ApronRegion->footprint)
+                            ApronEntryY = FMath::Min(ApronEntryY, Point.y_m);
+                    }
                     for (std::size_t Index = 1; Index < Points.size(); ++Index) {
-                        const auto Start = Points[Index - 1], End = Points[Index];
+                        auto Start = Points[Index - 1], End = Points[Index];
+                        if (bStandAccess && ApronEntryY < TNumericLimits<double>::Max()) {
+                            if (Start.y_m >= ApronEntryY && End.y_m >= ApronEntryY) continue;
+                            if ((Start.y_m < ApronEntryY) != (End.y_m < ApronEntryY)) {
+                                const double T = (ApronEntryY - Start.y_m) / (End.y_m - Start.y_m);
+                                const airside::Point2d Cut{Start.x_m + T * (End.x_m - Start.x_m), ApronEntryY};
+                                if (Start.y_m >= ApronEntryY) Start = Cut;
+                                else End = Cut;
+                            }
+                        }
                         const double Length = FMath::Sqrt(FMath::Square(End.x_m - Start.x_m) + FMath::Square(End.y_m - Start.y_m));
                         if (Length < 0.1) continue;
                         const double UnitX = (End.x_m - Start.x_m) / Length;
