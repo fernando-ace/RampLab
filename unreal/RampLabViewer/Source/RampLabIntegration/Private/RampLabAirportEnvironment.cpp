@@ -155,7 +155,7 @@ double DemoAirportTerrainBaseHeightMeters(double X, double Y)
         * std::cos((Y - X * 0.34) * 0.00058);
     const double Fine = std::sin((X - Y * 0.31) * 0.00135 + 0.8)
         * std::cos((Y + X * 0.27) * 0.0011);
-    const double Elevation = std::max(3.0, 35.0 + Broad * 24.0 + Secondary * 12.0 + Fine * 5.0);
+    const double Elevation = std::max(5.0, 82.0 + Broad * 50.0 + Secondary * 20.0 + Fine * 8.0);
     const double EdgeX = 1.0 - FMath::Clamp((std::abs(X) / 30000.0 - 0.82) / 0.18, 0.0, 1.0);
     const double EdgeY = 1.0 - FMath::Clamp((std::abs(Y) / 25000.0 - 0.82) / 0.18, 0.0, 1.0);
     const auto SmoothEdge = [](double Value) { return Value * Value * (3.0 - 2.0 * Value); };
@@ -183,8 +183,7 @@ double DemoAirportLandscapeRiseMeters(double X, double Y)
         + 0.23 * std::sin(X * 0.0018 + 0.8 * std::cos(Y * 0.0011))
         + 0.17 * std::cos(Y * 0.0021 - X * 0.0007)
         + 0.10 * std::sin((X - Y * 0.6) * 0.0041);
-    // Low rolling terrain leaves the airport skyline visible at ramp level.
-    return 32.0 * Basin * GradeMask * Ridges * Edge;
+    return 88.0 * Basin * GradeMask * Ridges * Edge;
 }
 
 double DemoAirportTerrainHeightMeters(double X, double Y)
