@@ -5724,3 +5724,22 @@ at the tail transition. The [lower-relief trial](../evidence/goal53/after/v932-l
 flattened the horizon and was reverted. The
 [lighting trial](../evidence/goal53/after/v930-light-balance-airport-overview.png)
 was rejected because it did not resolve the broad empty apron.
+
+## v940–v941 film and live workflow
+
+The [75.08-second narrated film](../evidence/goal53/ramplab-internship-v940-narrated.mp4)
+uses 12 separately recorded shots from the resident-pearl Shipping package.
+The [recording plan](../evidence/goal53/runtime/v940-film-recording-plan.json),
+[shot receipts](../evidence/goal53/runtime/v940-film-shot-receipts.json),
+[edit provenance](../evidence/goal53/ramplab-internship-v940-narrated.json)
+and [contact sheet](../evidence/goal53/v940-film-review-contact.jpg) document
+the source and framing. The [technical audit](../evidence/goal53/runtime/v940-film-technical-audit.json)
+reports 1920×1200 H.264 at 24 FPS, stereo AAC, no black intervals of at least
+0.3 seconds and -23.77 LUFS. The contact sheet was inspected. Subjective
+listening remains unverified.
+
+The [v941 live trace](../evidence/goal53/runtime/v941-live-presenter-trace.json)
+records two completed turnarounds, one reassignment, zero collisions and zero
+unresolved requests. The [first frame](../evidence/goal53/after/v941-live-first-frame.png)
+was captured by the presenter launcher. This verifies the launch and replay
+on the test host. The airport-wide visual gate and final sign-off remain open.

@@ -1,0 +1,182 @@
+[
+  {
+    "shot": "establishing",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "CEO Apron Panorama",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 2700,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 240
+      }
+    }
+  },
+  {
+    "shot": "equipment",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Equipment Yard",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 0,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 240
+      }
+    }
+  },
+  {
+    "shot": "taxi",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Taxi Follow",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 510,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "context",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "CEO Hero",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1450,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "stand",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Stand Follow",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1400,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 240
+      }
+    }
+  },
+  {
+    "shot": "close_baggage",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Baggage Follow",
+      "baggage_detail_camera": true,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1296,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "live_baggage",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Baggage Follow",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1280,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "service_detail",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Service Context",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1345,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "late_service",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Service Follow",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 2395,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 450
+      }
+    }
+  },
+  {
+    "shot": "late_hero",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "CEO Hero",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 2700,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "departure",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "Demo Taxi Follow",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 3600,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  },
+  {
+    "shot": "hero",
+    "metadata": {
+      "scenario": "scenarios/internship_cinematic_showcase.yaml",
+      "camera": "CEO Hero",
+      "baggage_detail_camera": false,
+      "target_fps": 30,
+      "playback_speed": 1.0,
+      "simulation_start_second": 1200,
+      "capture_delay_seconds": 4,
+      "viewport_manifest": {
+        "frame_count": 360
+      }
+    }
+  }
+]

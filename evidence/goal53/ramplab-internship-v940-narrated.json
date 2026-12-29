@@ -1,0 +1,344 @@
+{
+  "status": "narrated review draft",
+  "source": "artifacts/goal53-film-v940/review.mp4",
+  "source_sha256": "0486f1e2adb7a72c31b8393f2bde63ac5d9b4eab75ce935b83dca3de5748ca78",
+  "output_sha256": "71b5c550f08fa5e7e4667c126795d4cc22c70eebf7bf738dece6fd64a95bf1d7",
+  "voice": "Microsoft Zira Desktop",
+  "speech_rate": -1,
+  "original_audio_gain": 0.3,
+  "lines": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "RampLab simulates airport ground operations.",
+      "duration": 3.884
+    },
+    {
+      "start": 4.1,
+      "end": 7.9,
+      "text": "This equipment yard is static scenery.",
+      "duration": 3.084
+    },
+    {
+      "start": 8.2,
+      "end": 14.8,
+      "text": "Aircraft movement follows routes from the deterministic C plus plus engine.",
+      "duration": 5.359
+    },
+    {
+      "start": 15.2,
+      "end": 22.3,
+      "text": "The Unreal viewer renders simulator snapshots of aircraft and ground services.",
+      "duration": 5.728
+    },
+    {
+      "start": 23.0,
+      "end": 29.0,
+      "text": "A cart becomes unavailable. The engine assigns a backup.",
+      "duration": 5.274
+    },
+    {
+      "start": 29.5,
+      "end": 35.2,
+      "text": "The assigned baggage train approaches the aircraft.",
+      "duration": 3.804
+    },
+    {
+      "start": 35.5,
+      "end": 42.5,
+      "text": "Service completion advances the turnaround. The event log records the recovery.",
+      "duration": 6.548
+    },
+    {
+      "start": 43.2,
+      "end": 50.8,
+      "text": "Aircraft continue along simulator controlled surface routes.",
+      "duration": 4.559
+    },
+    {
+      "start": 51.2,
+      "end": 56.8,
+      "text": "The engine coordinates taxi movement and runway use.",
+      "duration": 4.414
+    },
+    {
+      "start": 57.6,
+      "end": 64.5,
+      "text": "The same operational state can be viewed from multiple cameras.",
+      "duration": 4.564
+    },
+    {
+      "start": 65.0,
+      "end": 70.7,
+      "text": "Five turnarounds complete in the full replay.",
+      "duration": 3.569
+    },
+    {
+      "start": 70.9,
+      "end": 75,
+      "text": "RampLab. Airside operations.",
+      "duration": 3.969
+    }
+  ],
+  "spend_usd": 0,
+  "video": "ramplab-internship-v940-narrated.mp4",
+  "sha256": "71b5c550f08fa5e7e4667c126795d4cc22c70eebf7bf738dece6fd64a95bf1d7",
+  "runtime_binary_sha256": "1dae6456fb8d11479496bbe6405e29d9c74a1d09c136a13850f0ff7fb15d36bf",
+  "recording_plan": "runtime/v940-film-recording-plan.json",
+  "shot_receipts": "runtime/v940-film-shot-receipts.json",
+  "edit": {
+    "status": "Review draft from packaged runtime",
+    "source_video": "artifacts/goal53-film-v940/shots/hero.mp4",
+    "output_video": "artifacts/goal53-film-v940/edit.mp4",
+    "source_sha256": "c50239151e5c0ad743cedc83f6ee6523943adc9b92a81fd7dd17a62d29338d53",
+    "output_sha256": "016a3aba8256ad473a962fe9c6fae369dac07bc53ea3e12acf9f96901a85916d",
+    "cuts_source_seconds": [
+      [
+        "establishing",
+        0,
+        4
+      ],
+      [
+        "equipment",
+        0,
+        4
+      ],
+      [
+        "taxi",
+        0,
+        7
+      ],
+      [
+        "context",
+        5,
+        9
+      ],
+      [
+        "stand",
+        0,
+        4
+      ],
+      [
+        "close_baggage",
+        0,
+        4
+      ],
+      [
+        "close_baggage",
+        4,
+        8
+      ],
+      [
+        "live_baggage",
+        6,
+        10
+      ],
+      [
+        "service_detail",
+        0.0,
+        4.0
+      ],
+      [
+        "late_service",
+        0,
+        12
+      ],
+      [
+        "late_hero",
+        0,
+        9
+      ],
+      [
+        "departure",
+        0,
+        11
+      ],
+      [
+        "hero",
+        8,
+        12
+      ]
+    ],
+    "source_captures": {
+      "main": {
+        "path": "artifacts\\goal53-film-v940\\shots\\hero.mp4",
+        "sha256": "c50239151e5c0ad743cedc83f6ee6523943adc9b92a81fd7dd17a62d29338d53"
+      },
+      "baggage": {
+        "path": "artifacts\\goal53-film-v940\\shots\\live_baggage.mp4",
+        "sha256": "3da8cee588c5f2b4bfd87ca1ebfd9208f326caa34aaf4a0b4bfcdb5f75101675"
+      },
+      "taxi": {
+        "path": "artifacts\\goal53-film-v940\\shots\\taxi.mp4",
+        "sha256": "b7812dd94d538950c1a8c49cbabd48426fc4a7afd5bf573a4a5552fed4132a04"
+      },
+      "baggage_detail": {
+        "path": "artifacts\\goal53-film-v940\\shots\\close_baggage.mp4",
+        "sha256": "f37e3f8a7737cc0d47167a81049b924ca6c8bf6e02c3e5fd3fdd9fbe11f363ca"
+      },
+      "equipment": {
+        "path": "artifacts\\goal53-film-v940\\shots\\equipment.mp4",
+        "sha256": "bfe785cacdbb85b3f14ca6b9210716b4b411b1cfb8c41193ed98b4252ae65e5a"
+      },
+      "hero": {
+        "path": "artifacts\\goal53-film-v940\\shots\\hero.mp4",
+        "sha256": "c50239151e5c0ad743cedc83f6ee6523943adc9b92a81fd7dd17a62d29338d53"
+      },
+      "live_baggage": {
+        "path": "artifacts\\goal53-film-v940\\shots\\live_baggage.mp4",
+        "sha256": "3da8cee588c5f2b4bfd87ca1ebfd9208f326caa34aaf4a0b4bfcdb5f75101675"
+      },
+      "establishing": {
+        "path": "artifacts\\goal53-film-v940\\shots\\establishing.mp4",
+        "sha256": "8ced979366d61b787a004eaed3c3ef20fdd11ff8bf3048fac1a971c11096c613"
+      },
+      "stand": {
+        "path": "artifacts\\goal53-film-v940\\shots\\stand.mp4",
+        "sha256": "de051870e2f9a5543a797c904ebf62ca94d6288c8ab3ad2341f00cefabc27219"
+      },
+      "close_baggage": {
+        "path": "artifacts\\goal53-film-v940\\shots\\close_baggage.mp4",
+        "sha256": "f37e3f8a7737cc0d47167a81049b924ca6c8bf6e02c3e5fd3fdd9fbe11f363ca"
+      },
+      "service_detail": {
+        "path": "artifacts\\goal53-film-v940\\shots\\service_detail.mp4",
+        "sha256": "60b6d0fddbb531249588df6469d5155c5a3ebabd9c67d53e13e1f206d9a9ba08"
+      },
+      "context": {
+        "path": "artifacts\\goal53-film-v940\\shots\\context.mp4",
+        "sha256": "3abd2fbf68aeceadc0500f6616bb89b83b5161d492036cd3e0b31604c4208768"
+      },
+      "departure": {
+        "path": "artifacts\\goal53-film-v940\\shots\\departure.mp4",
+        "sha256": "4c6438853e65586104785f577974529576f73d87ff385616b5ef4b7d076a6ed4"
+      },
+      "late_service": {
+        "path": "artifacts\\goal53-film-v940\\shots\\late_service.mp4",
+        "sha256": "4d88f974713299173da3c75c3cd58260988b92d340442d965440b4965f54e62f"
+      },
+      "late_hero": {
+        "path": "artifacts\\goal53-film-v940\\shots\\late_hero.mp4",
+        "sha256": "8d3dcbdf676a5979c560b712d2c479eae246fc68219fb6f59e61242757801a85"
+      }
+    },
+    "chapters_output_seconds": [
+      [
+        0,
+        4,
+        "RampLab | Airside simulation"
+      ],
+      [
+        4,
+        8,
+        "Equipment yard | static staging"
+      ],
+      [
+        8,
+        15,
+        "01  Taxi | C++23 route state"
+      ],
+      [
+        15,
+        19,
+        "02  Airport context | service activity"
+      ],
+      [
+        19,
+        23,
+        "03  Turnaround | shared ground resources"
+      ],
+      [
+        23,
+        27,
+        "04  Baggage cart outage | backup train"
+      ],
+      [
+        27,
+        29,
+        "05  AX101 | baggage service"
+      ],
+      [
+        29,
+        35,
+        "06  Baggage service | backup en route"
+      ],
+      [
+        35,
+        43,
+        "07  Turnaround | service completion"
+      ],
+      [
+        43,
+        51,
+        "08  Baggage transfer | assigned equipment"
+      ],
+      [
+        51,
+        57,
+        "09  Aircraft | simulator surface state"
+      ],
+      [
+        57,
+        64,
+        "10  Taxi-out | simulator route"
+      ],
+      [
+        64,
+        71,
+        "11  Aircraft departures"
+      ],
+      [
+        71,
+        75,
+        "RampLab | C++23 simulation + Unreal viewer"
+      ]
+    ],
+    "duration_seconds": 75.0,
+    "processing": "Source cuts and text overlays; constant-rate output may repeat captured frames. No generated scene frames.",
+    "visual_acceptance": "Requires direct review",
+    "spend_usd": 0
+  },
+  "recovery_edit": {
+    "status": "review draft",
+    "source": "artifacts/goal53-film-v940/score.mp4",
+    "source_sha256": "62db649b688bf336bcc40ba02998207216beda1ba6b636495fe7e154e0598c1d",
+    "events": "evidence/goal53/runtime/v774-cinematic-events.jsonl",
+    "events_sha256": "f3fdb8739e35af0f2762eca0b8ba2120115da2c45d106d644256203b368e5bc8",
+    "output": "artifacts/goal53-film-v940/review.mp4",
+    "output_sha256": "0486f1e2adb7a72c31b8393f2bde63ac5d9b4eab75ce935b83dca3de5748ca78",
+    "event_sequences": [
+      118,
+      120,
+      153
+    ],
+    "overlay_seconds": [
+      23,
+      35
+    ],
+    "note": "Event recap over edited packaged footage. Simulation timestamps are explicit.",
+    "spend_usd": 0
+  },
+  "score": {
+    "status": "scored review draft; original packaged-runtime visual gate remains independent",
+    "source_video": "artifacts/goal53-film-v940/edit.mp4",
+    "source_sha256": "016a3aba8256ad473a962fe9c6fae369dac07bc53ea3e12acf9f96901a85916d",
+    "output_video": "artifacts/goal53-film-v940/score.mp4",
+    "output_sha256": "62db649b688bf336bcc40ba02998207216beda1ba6b636495fe7e154e0598c1d",
+    "duration_seconds": 75.0,
+    "decoded_video_frames": 1802,
+    "decoded_video_frame_hashes_identical_to_source": true,
+    "audio": {
+      "format": "AAC stereo 48 kHz 192 kbps",
+      "normalization": "EBU R128 loudness normalization to -22 LUFS integrated, -1.5 dBTP ceiling",
+      "provenance": "original locally synthesized ambient score; Python standard library only; no external samples or services",
+      "composition": "soft five-voice extended-chord pads, restrained pulse and sparse bell accents; 1.4-second fade-in and 2-second fade-out",
+      "story_alignment": "quieter chord during the baggage disruption, resolving harmonies through recovery and departures"
+    },
+    "video_processing": "video stream copied from source without frame creation, interpolation, cropping, or scene modification",
+    "visual_acceptance": "not implied; review the source packaged-runtime footage and all original Goal 53 gates",
+    "kauo_status": "DATA_BLOCKED",
+    "spend_usd": 0
+  },
+  "visual_gate": "FAIL",
+  "audio_signoff": "pending subjective listening review"
+}

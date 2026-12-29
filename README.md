@@ -4,9 +4,9 @@
 
 RampLab models aircraft surface movement, ground-service assignments and turnaround recovery at a fictional airport. The Unreal viewer presents the simulator's state through cinematic cameras and a live event panel.
 
-[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v923-narrated.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Goal 53 evidence and acceptance matrix](docs/goal53-asset-first-production-visuals.md)
+[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v940-narrated.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Goal 53 evidence and acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
-![Packaged aircraft service and assigned baggage train](evidence/goal53/after/v920-gate-heading-reference-active-aircraft-service.png)
+![Packaged aircraft service and assigned baggage train](evidence/goal53/after/v939-resident-pearl-reference-active-aircraft-service.png)
 
 ## Architecture
 
@@ -44,7 +44,7 @@ sequenceDiagram
 
 | Airport context | Aircraft and equipment |
 | --- | --- |
-| ![Packaged airport overview](evidence/goal53/after/v920-gate-heading-reference-airport-overview.png) | ![Packaged low-angle aircraft](evidence/goal53/after/v920-gate-heading-reference-low-angle-aircraft.png) |
+| ![Packaged airport overview](evidence/goal53/after/v939-resident-pearl-reference-airport-overview.png) | ![Packaged low-angle aircraft](evidence/goal53/after/v939-resident-pearl-reference-low-angle-aircraft.png) |
 
 ## Run locally
 
@@ -69,7 +69,7 @@ For the five-aircraft workload, pass `-Scenario .\scenarios\internship_cinematic
 ## Verification and limits
 
 - [233/233 C++ tests](evidence/goal53/runtime/v887-ctest.log) passed.
-- [Shipping reference suite](evidence/goal53/runtime/v920-gate-heading-reference-index.json) measured 65.310–91.177 FPS across the 12 fixed views and 69.555–71.193 FPS in warmed Overview. No sampled frames exceeded 500 ms on the test host.
+- [Shipping reference suite](evidence/goal53/runtime/v939-resident-pearl-reference-index.json) measured 65.310–91.177 FPS across the 12 fixed views and 69.555–71.193 FPS in warmed Overview. No sampled frames exceeded 500 ms on the test host.
 - The [live replay](evidence/goal53/runtime/v904-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests.
 - [Asset provenance and licenses](tools/goal53/assets/README.md) document the source models and modifications.
 
