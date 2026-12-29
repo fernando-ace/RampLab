@@ -3040,6 +3040,20 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                                 FVector::OneVector, 180.0f);
                         }
                     }
+                    // Join the flared lounge pads across their unused frontage.
+                    // The polygons meet the existing pads at their edges without
+                    // overlapping them. Graph-derived road surfaces render above
+                    // this visual-only paving at their existing heights.
+                    for (int32 Gap = 0; Gap < 2; ++Gap) {
+                        const double LeftLounge = -100.0 + Gap * 200.0;
+                        const double RightLounge = LeftLounge + 200.0;
+                        const std::vector<airside::Point2d> Frontage{
+                            {LeftLounge + 70.0, 320.0}, {RightLounge - 70.0, 320.0},
+                            {RightLounge - 45.0, 350.0}, {RightLounge - 45.0, 365.0},
+                            {LeftLounge + 45.0, 365.0}, {LeftLounge + 45.0, 350.0}};
+                        AddFootprint(FString::Printf(TEXT("DemoVisualLoungeFrontage_%d"), Gap),
+                            Frontage, Apron, 8.0);
+                    }
                     // Parked passenger bridges give the synthetic frontage a recognizable
                     // airside elevation. They occupy the unused lounge pads only and
                     // have no gate, collision, routing or simulator identity.
