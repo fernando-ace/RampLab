@@ -24,6 +24,7 @@
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Text/STextBlock.h"
+#include "Widgets/Input/SButton.h"
 #include "Styling/CoreStyle.h"
 
 #include <algorithm>
@@ -712,12 +713,70 @@ void URampLabSimulationSubsystem::AttachControlPanel()
             ];
         TSharedRef<SWidget> PanelContent = PanelBody;
         if (bCompactControls) {
+            // Keep the interview's frequently used controls visible. The
+            // full scenario inspector remains available in the expander.
+            const TWeakObjectPtr<URampLabSimulationSubsystem> WeakSubsystem(this);
+            const auto CameraButton = [WeakSubsystem](const TCHAR* Label, const TCHAR* Preset) -> TSharedRef<SWidget> {
+                const FString Camera(Preset);
+                return SNew(SButton).Text(FText::FromString(Label))
+                    .OnClicked_Lambda([WeakSubsystem, Camera]() {
+                        if (auto* Subsystem = WeakSubsystem.Get()) Subsystem->SetManualCameraPreset(Camera);
+                        return FReply::Handled();
+                    });
+            };
+            TSharedRef<SHorizontalBox> Cameras = SNew(SHorizontalBox);
+            Cameras->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)[CameraButton(TEXT("Hero"), TEXT("CEO Hero"))];
+            Cameras->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)[CameraButton(TEXT("Baggage"), TEXT("Demo Baggage Follow"))];
+            Cameras->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)[CameraButton(TEXT("Taxi"), TEXT("Demo Taxi Follow"))];
+            Cameras->AddSlot().FillWidth(1)[CameraButton(TEXT("Overview"), TEXT("Airport Overview"))];
+            TSharedRef<SHorizontalBox> Playback = SNew(SHorizontalBox);
+            Playback->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)
+            [ SNew(SButton).Text_Lambda([WeakSubsystem]() {
+                const auto* Subsystem = WeakSubsystem.Get();
+                return FText::FromString(Subsystem && Subsystem->IsPlaying() ? TEXT("Pause") : TEXT("Play"));
+            }).OnClicked_Lambda([WeakSubsystem]() {
+                if (auto* Subsystem = WeakSubsystem.Get()) Subsystem->TogglePlaying();
+                return FReply::Handled();
+            }) ];
+            Playback->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)
+            [ SNew(SButton).Text(FText::FromString(TEXT("Auto"))).OnClicked_Lambda([WeakSubsystem]() {
+                if (auto* Subsystem = WeakSubsystem.Get()) Subsystem->ResumeCameraDirector();
+                return FReply::Handled();
+            }) ];
+            Playback->AddSlot().FillWidth(1).Padding(0, 0, 3, 0)
+            [ SNew(SButton).Text(FText::FromString(TEXT("10x"))).OnClicked_Lambda([WeakSubsystem]() {
+                if (auto* Subsystem = WeakSubsystem.Get()) Subsystem->SetPlaybackSpeed(10.0);
+                return FReply::Handled();
+            }) ];
+            Playback->AddSlot().FillWidth(1)
+            [ SNew(SButton).Text(FText::FromString(TEXT("1x"))).OnClicked_Lambda([WeakSubsystem]() {
+                if (auto* Subsystem = WeakSubsystem.Get()) Subsystem->SetPlaybackSpeed(1.0);
+                return FReply::Handled();
+            }) ];
             PanelContent = SNew(SBox).WidthOverride(455.0f)
-                [
-                    SNew(SExpandableArea)
-                    .AreaTitle(FText::FromString(TEXT("RampLab  /  Presenter controls")))
+                [ SNew(SVerticalBox)
+                  + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 5)
+                  [ SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+                    .BorderBackgroundColor(FLinearColor(0.012f, 0.025f, 0.034f, 0.93f))
+                    .Padding(10)
+                    [ SNew(SVerticalBox)
+                      + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 5)
+                      [ SNew(STextBlock).Text_Lambda([WeakSubsystem]() {
+                          const auto* Subsystem = WeakSubsystem.Get();
+                          return FText::FromString(Subsystem ? FString::Printf(TEXT("PRESENTER  /  %s  /  %.0fx  /  %s"),
+                              *Subsystem->GetCameraPreset(), Subsystem->GetPlaybackSpeed(),
+                              Subsystem->HasManualCameraOverride() ? TEXT("hold") : TEXT("auto")) : TEXT("PRESENTER"));
+                        }).ColorAndOpacity(FLinearColor(0.45f, 0.76f, 0.87f)) ]
+                      + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 4)[Cameras]
+                      + SVerticalBox::Slot().AutoHeight()[Playback]
+                    ]
+                  ]
+                  + SVerticalBox::Slot().AutoHeight()
+                  [ SNew(SExpandableArea)
+                    .AreaTitle(FText::FromString(TEXT("Advanced controls")))
                     .InitiallyCollapsed(true)
                     .BodyContent()[ PanelBody ]
+                  ]
                 ];
         }
         ControlPanel =
