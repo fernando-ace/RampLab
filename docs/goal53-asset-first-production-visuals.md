@@ -5700,3 +5700,9 @@ completed both turnarounds with one reassignment, zero collisions and zero
 unresolved requests. The [opening](../evidence/goal53/after/v925-live-first-frame.png)
 was captured by the packaged presenter launcher. Interactive camera quality
 and final sign-off remain unverified.
+
+The [v926 technical film audit](../evidence/goal53/runtime/v926-film-technical-audit.json)
+confirms H.264 at 1920×1200 and 24 FPS, AAC stereo at 48 kHz, 75.08 seconds,
+no black intervals of at least 0.3 seconds, and -23.77 LUFS integrated with
+-7.14 dBTP. This automated measurement does not establish subjective
+narration intelligibility or presentation quality.
