@@ -39,9 +39,9 @@ def main():
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True)
         binary = Path(result.stdout.strip())
         scenario = ROOT / "scenarios/internship_live_demo.yaml"
-        film = ROOT / "evidence/goal53/ramplab-internship-v1099-review.mp4"
+        film = ROOT / "evidence/goal53/ramplab-internship-v1103-review.mp4"
         receipt = json.loads(film.with_suffix(".json").read_text(encoding="utf-8-sig"))
-        audit = json.loads((ROOT / "evidence/goal53/runtime/v1099-film-audit.json").read_text(encoding="utf-8-sig"))
+        audit = json.loads((ROOT / "evidence/goal53/runtime/v1103-film-audit.json").read_text(encoding="utf-8-sig"))
         if not 60 <= audit["duration_seconds"] <= 90 or audit["sha256"] != receipt["output_sha256"]:
             raise ValueError("Film receipt duration outside 60–90 seconds")
         recovery = json.loads((ROOT / "evidence/goal53/runtime/v1096-recovery-source.json").read_text(encoding="utf-8-sig"))

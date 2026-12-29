@@ -1,0 +1,33 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/a49/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "1b589c995b1bcd450487005f88eaec180ef6f9ce497d1dd2dc6bc35deee18510",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "camera": "Demo Baggage Follow",
+  "baggage_detail_camera": true,
+  "follow_vehicle_id": null,
+  "follow_distance_cm": null,
+  "presenter_hud": false,
+  "cinematic_light": true,
+  "playback_speed": 1.0,
+  "target_fps": 30,
+  "simulation_start_second": 1296,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 240,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 8.252116,
+    "observed_capture_fps": 29.083448,
+    "runtime_tick_fps": 91.209985
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/v1101-baggage-detail.mp4",
+  "video_sha256": "fadf2763bbbf80ea250bda87256fd94dc99bc6ed1930392d6774841416d0a081",
+  "spend_usd": 0
+}

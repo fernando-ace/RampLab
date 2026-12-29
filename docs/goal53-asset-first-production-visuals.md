@@ -143,6 +143,18 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1101–v1103 baggage-detail film revision
+
+The [packaged baggage shot](../evidence/goal53/v1101-baggage-strip.jpg)
+shows the simulator-tracked tractor and carts at a readable scale. The
+[revised 75-second film](../evidence/goal53/ramplab-internship-v1103-review.mp4)
+replaces a distant context shot with this close view. The
+[source receipt](../evidence/goal53/runtime/v1101-baggage-detail-source.json),
+[edit receipt](../evidence/goal53/ramplab-internship-v1103-review.json) and
+[technical audit](../evidence/goal53/runtime/v1103-film-audit.json) identify
+the footage and output. The runtime build and acceptance suite remain a49.
+The full-speed subjective review and airport-wide visual gate remain open.
+
 ### v1093–v1099 eased cinematic camera candidate
 
 The a49 viewer replaces the oscillating hero and panorama orbit with an
