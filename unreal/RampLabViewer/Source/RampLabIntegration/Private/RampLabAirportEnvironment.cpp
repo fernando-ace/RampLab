@@ -1196,6 +1196,34 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     }
                 }
 
+                // Flush stormwater inlets along the terminal-side apron edge.
+                // These collisionless, batched visual details do not define
+                // routes or change the simulator's airport geometry.
+                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4) {
+                    double MinX = ApronRegion->footprint.front().x_m, MaxX = MinX;
+                    double MaxY = ApronRegion->footprint.front().y_m;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m);
+                        MaxX = FMath::Max(MaxX, Point.x_m);
+                        MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    auto* Inlet = CreateMaterial(FLinearColor(0.035f, 0.041f, 0.042f));
+                    auto* Iron = CreateMaterial(FLinearColor(0.19f, 0.21f, 0.20f));
+                    for (double X = MinX + 12.0; X < MaxX - 12.0; X += 24.0) {
+                        const double Y = MaxY - 1.2;
+                        AddBox(TEXT("DemoApronDrainRecess"), ToLocal({X, Y}, 9.2),
+                            FVector(1.8, 0.55, 0.018), 0.0f, Inlet, false);
+                        for (const double Side : {-0.25, 0.25}) {
+                            AddBox(TEXT("DemoApronDrainFrame"), ToLocal({X, Y + Side}, 10.4),
+                                FVector(1.8, 0.045, 0.018), 0.0f, Iron, false);
+                        }
+                        for (int32 Bar = 0; Bar < 9; ++Bar) {
+                            AddBox(TEXT("DemoApronDrainGrate"), ToLocal({X - 0.8 + Bar * 0.2, Y}, 10.4),
+                                FVector(0.045, 0.48, 0.018), 0.0f, Iron, false);
+                        }
+                    }
+                }
+
                 // Sparse sealed construction joints give the synthetic apron a
                 // readable physical scale. They are visual-only and sit below
                 // the painted markings and service wear. The rectangular bounds
