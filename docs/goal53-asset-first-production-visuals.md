@@ -119,6 +119,20 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v978 stand paint and packaged suite
+
+The [v978 Shipping suite](../evidence/goal53/runtime/v978-stand-paint-index.json)
+covers the original fixed views and warmed Overview. All sampled views exceeded
+45 FPS and no sampled frame exceeded 500 ms on the test host. The stand-access
+paint now ends at the apron edge and joins the separately rendered stand
+lead-in. This changes presentation paint only.
+
+The [overview](../evidence/goal53/after/v978-stand-paint-airport-overview.png)
+still shows a broad, sparsely occupied apron. The
+[hero view](../evidence/goal53/after/v978-stand-paint-cinematic-hero.png)
+has readable aircraft detail, but the fixed overview remains below the
+portfolio visual bar. The suite does not establish visual sign-off.
+
 ### v971–v975 apron trials
 
 The [packaged apron comparison](../evidence/goal53/runtime/v971-v975-apron-assessment.json)
