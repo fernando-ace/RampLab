@@ -735,42 +735,60 @@ void URampLabSimulationSubsystem::AttachControlPanel()
 void URampLabSimulationSubsystem::AttachPresenterHud()
 {
     if (PresenterHud.IsValid() || GEngine == nullptr || GEngine->GameViewport == nullptr) return;
+    // The monitor displays only events received from the simulator. Pending
+    // stages describe the expected event sequence and never imply completion.
+    static const TCHAR* StageNames[] = {
+        TEXT("01  EQUIPMENT OUTAGE"), TEXT("02  BACKUP ASSIGNMENT"), TEXT("03  DEPARTURE READINESS")
+    };
     TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox)
-        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 5)
-        [ SNew(STextBlock).Text(FText::FromString(TEXT("RAMPLAB  /  SIMULATOR EVENTS")))
-          .Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 3)
+        [ SNew(STextBlock).Text(FText::FromString(TEXT("RAMPLAB  /  RECOVERY MONITOR")))
+          .Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
           .ColorAndOpacity(FLinearColor(0.34f, 0.77f, 0.88f)) ];
-    for (int32 Index = 0; Index < 3; ++Index) {
-        Rows->AddSlot().AutoHeight().Padding(0, 2)
-        [
-            SNew(STextBlock)
-            .Visibility_Lambda([this, Index]() {
-                return PresenterMilestones.IsValidIndex(Index) ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
-            })
-            .Text_Lambda([this, Index]() {
-                return FText::FromString(PresenterMilestones.IsValidIndex(Index) ? PresenterMilestones[Index] : FString());
-            })
-            .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14))
-            .ColorAndOpacity(FLinearColor::White)
-        ];
-    }
+    Rows->AddSlot().AutoHeight().Padding(0, 0, 0, 7)
+    [ SNew(STextBlock).Text(FText::FromString(TEXT("C++23 simulator  /  live event stream")))
+      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+      .ColorAndOpacity(FLinearColor(0.68f, 0.74f, 0.78f)) ];
     Rows->AddSlot().AutoHeight()
-    [
-        SNew(STextBlock)
-        .Visibility_Lambda([this]() { return PresenterMilestones.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-        .Text(FText::FromString(TEXT("Waiting for a reported disruption")))
-        .Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
-        .ColorAndOpacity(FLinearColor(0.72f, 0.77f, 0.80f))
-    ];
+    [ SNew(STextBlock)
+      .Visibility_Lambda([this]() { return PresenterMilestones.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+      .Text(FText::FromString(TEXT("Awaiting a reported disruption")))
+      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+      .ColorAndOpacity(FLinearColor(0.72f, 0.77f, 0.80f)) ];
+    for (int32 Index = 0; Index < UE_ARRAY_COUNT(StageNames); ++Index) {
+        TSharedRef<SVerticalBox> Stage = SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()
+            [ SNew(STextBlock).Text(FText::FromString(StageNames[Index]))
+              .Font(FCoreStyle::GetDefaultFontStyle("Bold", 11))
+              .ColorAndOpacity_Lambda([this, Index]() {
+                  return FSlateColor(PresenterMilestones.IsValidIndex(Index)
+                      ? FLinearColor(0.34f, 0.77f, 0.88f) : FLinearColor(0.38f, 0.43f, 0.46f));
+              }) ];
+        Stage->AddSlot().AutoHeight().Padding(0, 2, 0, 0)
+        [ SNew(STextBlock)
+          .Text_Lambda([this, Index]() {
+              return FText::FromString(PresenterMilestones.IsValidIndex(Index)
+                  ? PresenterMilestones[Index] : FString(TEXT("Awaiting simulator event")));
+          })
+          .Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+          .ColorAndOpacity_Lambda([this, Index]() {
+              return FSlateColor(PresenterMilestones.IsValidIndex(Index)
+                  ? FLinearColor::White : FLinearColor(0.50f, 0.55f, 0.58f));
+          }) ];
+        Rows->AddSlot().AutoHeight().Padding(0, 5, 0, 1)
+        [ SNew(SBox)
+          .Visibility_Lambda([this]() {
+              return PresenterMilestones.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible;
+          })
+          [ Stage ] ];
+    }
     PresenterHud = SNew(SOverlay)
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(24)
-        [
-            SNew(SBorder)
-            .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
-            .BorderBackgroundColor(FLinearColor(0.012f, 0.025f, 0.034f, 0.93f))
-            .Padding(FMargin(16, 10))
-            [ Rows ]
-        ];
+        [ SNew(SBorder)
+          .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
+          .BorderBackgroundColor(FLinearColor(0.012f, 0.025f, 0.034f, 0.93f))
+          .Padding(FMargin(18, 12))
+          [ Rows ] ];
     GEngine->GameViewport->AddViewportWidgetContent(PresenterHud.ToSharedRef(), 110);
 }
 
