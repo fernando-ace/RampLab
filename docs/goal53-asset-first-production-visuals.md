@@ -15,6 +15,11 @@ changes. Focus on improvements with the greatest visual and explanatory impact.
 The fictional Demo Airport must remain clearly separate from KAUO and from
 production-ready or certified capabilities.
 
+The immediate audience is the CEO of Autonoma.ai during a potential internship
+interview. The intended outputs are a compelling 60–90 second packaged-runtime
+film, a reliable live demonstration, and a GitHub README that explains the
+simulation architecture and links to actual runtime evidence.
+
 ### Acceptance criteria
 
 | Criterion | Evidence required to pass |
@@ -47,6 +52,11 @@ production-ready or certified capabilities.
 5. Retain the original fixed 12-view and warmed Overview performance gates,
    regression and safety checks, and KAUO DATA_BLOCKED status. No automated
    result alone establishes presentation readiness.
+6. Evaluate the demonstration from a simulation technology CEO's perspective.
+   Confirm the live workflow and film communicate the engine's capabilities,
+   recovery decisions and synthetic scope clearly. Keep the film's duration
+   within 60–90 seconds and document any unverified listening or interaction
+   checks before sign-off.
 
 The revised objective permits original synthetic assets and scenery when
 production assets or KAUO data are unavailable. These limitations alone do not
