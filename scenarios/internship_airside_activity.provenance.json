@@ -1,0 +1,11 @@
+{
+  "scenario": "scenarios/internship_airside_activity.yaml",
+  "base": "scenarios/internship_cinematic_showcase.yaml",
+  "base_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "scenario_sha256": "5905982df0e29f8d29bf63f5c02654ff4e8b016c21d4b877aec49f11bf4e42df",
+  "changes": "Schedule five existing arrivals 300 seconds apart.",
+  "airport_design_changed": false,
+  "generation": "python tools/goal53/generate_internship_airside_activity.py",
+  "kauo_status": "DATA_BLOCKED",
+  "spend_usd": 0
+}
