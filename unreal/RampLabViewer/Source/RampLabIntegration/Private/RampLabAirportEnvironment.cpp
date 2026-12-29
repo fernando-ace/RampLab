@@ -1120,6 +1120,39 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     AddFootprint(FString(TEXT("DemoSurface_")) + UTF8_TO_TCHAR(Region.id.c_str()), Region.footprint, Surface, 8.0);
                 }
 
+                // The apron has an asphalt maneuvering area and concrete
+                // stand pads. Keep the finish inside the rectangular authored
+                // apron and derive the transition from the stand footprints.
+                // This is a visual surface treatment only.
+                if (ApronRegion != Design.regions.end() && ApronRegion->footprint.size() == 4
+                    && !Design.stands.empty()) {
+                    double MinX = ApronRegion->footprint.front().x_m, MaxX = MinX;
+                    double MinY = ApronRegion->footprint.front().y_m, MaxY = MinY;
+                    for (const auto& Point : ApronRegion->footprint) {
+                        MinX = FMath::Min(MinX, Point.x_m); MaxX = FMath::Max(MaxX, Point.x_m);
+                        MinY = FMath::Min(MinY, Point.y_m); MaxY = FMath::Max(MaxY, Point.y_m);
+                    }
+                    bool bRectangular = true;
+                    for (const auto& Point : ApronRegion->footprint)
+                        bRectangular &= (FMath::IsNearlyEqual(Point.x_m, MinX) || FMath::IsNearlyEqual(Point.x_m, MaxX))
+                            && (FMath::IsNearlyEqual(Point.y_m, MinY) || FMath::IsNearlyEqual(Point.y_m, MaxY));
+                    double StandFront = MaxY;
+                    for (const auto& Stand : Design.stands)
+                        for (const auto& Point : Stand.footprint) StandFront = FMath::Min(StandFront, Point.y_m);
+                    const double Transition = StandFront - 12.0;
+                    if (bRectangular && MaxX > MinX && Transition > MinY && Transition < MaxY) {
+                        auto* ManeuverAsphalt = CreatePavementMaterial(AsphaltTexture,
+                            FLinearColor(1.45f, 1.48f, 1.46f), FLinearColor(0.09f, 0.10f, 0.10f), 0.92f, 1.0f);
+                        const std::vector<airside::Point2d> ManeuverFootprint = {
+                            {MinX, MinY}, {MaxX, MinY}, {MaxX, Transition}, {MinX, Transition}
+                        };
+                        AddFootprint(TEXT("DemoApronManeuverAsphalt"), ManeuverFootprint, ManeuverAsphalt, 8.7);
+                        UE_LOG(LogRampLab, Display,
+                            TEXT("GOAL53_APRON_FINISH asphalt_transition_y=%.1f collision=false simulator_design_unchanged=true"),
+                            Transition);
+                    }
+                }
+
                 // Sparse sealed construction joints give the synthetic apron a
                 // readable physical scale. They are visual-only and sit below
                 // the painted markings and service wear. The rectangular bounds
@@ -2061,6 +2094,18 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     return Mesh == nullptr ? 0.0 : -Mesh->GetBoundingBox().Min.Z;
                 };
                 int32 ServiceWearVariant = 0;
+                // Rubber left by repeated aircraft turns and straight stand
+                // approaches. Two subtle, broken wheel tracks follow the
+                // visual lead-in; they carry no route or collision meaning.
+                struct FStandRubberBatch
+                {
+                    TArray<FVector> Vertices, Normals;
+                    TArray<FVector2D> UVs;
+                    TArray<int32> Triangles;
+                };
+                FStandRubberBatch StandRubber[2];
+                FRandomStream StandRubberRandom(531027);
+
                 // Simulator stand footprints define clearances and aircraft
                 // placement, not painted perimeter markings. Render the
                 // operational lead-in below without tracing the entire safety
@@ -2126,6 +2171,37 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                         Label->RegisterComponent();
                         AirportMarkings.Add(Label);
+                    }
+                    // The approach bends into the stand centerline. Paired
+                    // main-gear traces are short, tapered and intermittent
+                    // so the concrete remains visible between deposits.
+                    const double EntryBend = (ServiceWearVariant % 2 ? -1.0 : 1.0)
+                        * StandRubberRandom.FRandRange(5.0f, 9.0f);
+                    for (int32 Trace = 0; Trace < 72; ++Trace) {
+                        const double Side = Trace % 2 ? -1.0 : 1.0;
+                        const double Begin = StandRubberRandom.FRandRange(0.03f, 0.89f);
+                        const double End = FMath::Min(0.99, Begin + StandRubberRandom.FRandRange(0.025f, 0.13f));
+                        const double Offset = Side * StandRubberRandom.FRandRange(2.5f, 4.2f);
+                        const double Width = StandRubberRandom.FRandRange(0.035f, 0.13f);
+                        auto& Batch = StandRubber[Trace % 4 == 0 ? 1 : 0];
+                        const int32 First = Batch.Vertices.Num();
+                        constexpr int32 Steps = 5;
+                        for (int32 Step = 0; Step <= Steps; ++Step) {
+                            const double T = static_cast<double>(Step) / Steps;
+                            const double Along = FMath::Lerp(Begin, End, T);
+                            const double X = Center.x_m + EntryBend * FMath::Square(1.0 - Along) + Offset;
+                            const double Y = 180.0 + 65.0 * Along;
+                            const double HalfWidth = Width * 0.5 * FMath::Max(0.02, FMath::Sin(T * UE_PI));
+                            for (const double Edge : {-1.0, 1.0}) {
+                                Batch.Vertices.Add(ToLocal({X + Edge * HalfWidth, Y}, OperationalLayerOffsetCm + 10.2));
+                                Batch.Normals.Add(FVector::UpVector);
+                                Batch.UVs.Add(FVector2D(T, Edge > 0.0 ? 1.0 : 0.0));
+                            }
+                            if (Step > 0) {
+                                const int32 I = First + (Step - 1) * 2;
+                                Batch.Triangles.Append({I, I + 1, I + 2, I + 1, I + 3, I + 2});
+                            }
+                        }
                     }
                     AddLocalSegment(FString(TEXT("DemoStandLeadIn_")) + UTF8_TO_TCHAR(Stand.id.c_str()),
                         {Center.x_m, 180.0}, {Center.x_m, 245.0}, 0.35, TaxiMarking, 30.0);
@@ -2276,6 +2352,24 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             FVector::OneVector, -90.0f);
                         ++StandEquipmentBayIndex;
                     }
+                }
+                const FLinearColor StandRubberColors[] = {
+                    FLinearColor(0.135f, 0.143f, 0.150f),
+                    FLinearColor(0.110f, 0.118f, 0.125f)
+                };
+                for (int32 Index = 0; Index < UE_ARRAY_COUNT(StandRubber); ++Index) {
+                    auto& Batch = StandRubber[Index];
+                    if (Batch.Vertices.IsEmpty()) continue;
+                    auto* Rubber = NewObject<UProceduralMeshComponent>(this,
+                        *FString::Printf(TEXT("DemoStandRubber_%d"), Index));
+                    Rubber->SetupAttachment(SceneRoot);
+                    Rubber->SetMobility(EComponentMobility::Static);
+                    Rubber->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                    Rubber->SetCastShadow(false);
+                    Rubber->CreateMeshSection(0, Batch.Vertices, Batch.Triangles, Batch.Normals, Batch.UVs, {}, {}, false);
+                    Rubber->SetMaterial(0, CreateMaterial(StandRubberColors[Index]));
+                    Rubber->RegisterComponent();
+                    StaticGeometry.Add(Rubber);
                 }
                 // Visual-only apron service lane behind the stand footprints.
                 // Broken edges and directional arrows make the broad concrete
