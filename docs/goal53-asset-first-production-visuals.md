@@ -5666,3 +5666,22 @@ The video is a review draft with locally synthesized narration and music.
 Subjective listening sign-off remains open. The wide apron and simplified
 building surfaces still fail the original visual gate. KAUO remains
 `DATA_BLOCKED`. Goal 53 remains incomplete.
+
+
+## v920–v924 packaged review
+
+The [v920 fixed suite](../evidence/goal53/runtime/v920-gate-heading-reference-index.json)
+records the Shipping executable and scenario hashes, 12 original views, a warmed
+Overview, capture receipts and image hashes. Fixed samples measured 64.516–90.125
+FPS and warmed Overview measured 68.008–70.210 FPS. No sampled frames exceeded
+500 ms. These measurements apply to this host and build.
+
+The [overview](../evidence/goal53/after/v920-gate-heading-reference-airport-overview.png)
+still shows broad, sparsely dressed apron areas and simplified surfaces. The
+parked-aircraft heading follows the authored stand access direction in the
+viewer. The original three-portfolio-view realism gate remains FAIL. Camera
+composition cannot substitute for the fixed-view gate.
+
+The Editor build succeeded. The [v924 CTest log](../evidence/goal53/runtime/v924-ctest.log)
+passed 233/233 tests. Simulator authority and safety checks remain unchanged,
+and KAUO remains DATA_BLOCKED. Goal 53 remains incomplete.
