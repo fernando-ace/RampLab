@@ -43,8 +43,11 @@ def main():
         receipt = json.loads(film.with_suffix(".json").read_text(encoding="utf-8-sig"))
         if not 60 <= receipt["duration_seconds"] <= 90:
             raise ValueError("Film receipt duration outside 60–90 seconds")
+        recovery = json.loads((ROOT / "evidence/goal53/runtime/v1005-recovery-source.json").read_text(encoding="utf-8-sig"))
+        binary_hash = check_file(binary)
         report = {
-            "executable": str(binary), "executable_sha256": check_file(binary),
+            "executable": str(binary), "executable_sha256": binary_hash,
+            "matches_recorded_presentation_build": binary_hash == recovery["runtime_executable_sha256"],
             "scenario": str(scenario), "scenario_sha256": check_file(scenario),
             "film": str(film), "film_sha256": check_file(film, receipt["output_sha256"]),
             "film_receipt_seconds": receipt["duration_seconds"],

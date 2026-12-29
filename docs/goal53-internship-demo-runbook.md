@@ -1,5 +1,17 @@
 # Goal 53 internship demonstration runbook
 
+## Current build rehearsal
+
+The launcher now prefers the v1002 Shipping build used by the v1006 recovery
+capture. Preflight reports whether the selected executable matches that capture.
+The [v1016 rehearsal](../evidence/goal53/runtime/v1016-live-rehearsal.json)
+launched the windowed viewer and completed both turnarounds at 36x playback
+with one reassignment, zero collisions and zero unresolved requests. The
+[first frame](../evidence/goal53/after/v1016-live-first-frame.png) and
+[completion trace](../evidence/goal53/runtime/v1016-live-presenter-trace.json)
+are recorded. Physical camera controls and subjective audio remain unverified.
+Use the default 10x playback for the live presentation.
+
 ## Presentation preflight
 
 From the repository root, run the following before presenting.
