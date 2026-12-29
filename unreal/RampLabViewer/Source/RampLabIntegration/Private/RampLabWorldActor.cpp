@@ -361,7 +361,7 @@ ARampLabWorldActor::ARampLabWorldActor()
         TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_Slate.M_AmvlabA320Livery_Slate"));
     AircraftLiverySlateMaterial = AircraftLiverySlate.Object;
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> AircraftLiveryPearl(
-        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_SmoothPearl.M_AmvlabA320Livery_SmoothPearl"));
+        TEXT("/Game/Goal53/Aircraft/M_AmvlabA320Livery_SweptTail.M_AmvlabA320Livery_SweptTail"));
     AircraftLiveryPearlMaterial = AircraftLiveryPearl.Object;
     static ConstructorHelpers::FObjectFinder<UStaticMesh> FuelTruck(TEXT("/Game/Goal53/GSE/SM_RampLabFuelServiceTruck.SM_RampLabFuelServiceTruck"));
     FuelServiceVehicleMesh = FuelTruck.Object;

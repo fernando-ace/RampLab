@@ -1,0 +1,9 @@
+{
+  "source": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_SmoothPearl.png",
+  "source_sha256": "ce5f1ce0a30e7c1476dbb4f26565655847c00229aa76f42b0e1ef5ad938e653c",
+  "upstream": "A320_nologo by amvlab, CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Original restrained blue and gold swept tail bands on the two fin UV islands.",
+  "output_sha256": "4a5b0ca19af24186102ca045d81cf58401b1874dd670addef3de13d300e37a3a",
+  "generator": "tools/goal53/generate_aircraft_swept_tail.py"
+}
