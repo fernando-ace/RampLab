@@ -6,7 +6,7 @@ RampLab simulates aircraft surface movement, ground-service assignments and
 turnaround recovery at a fictional airport. A packaged Unreal viewer renders
 the authoritative C++23 state and exposes the simulator's recovery events.
 
-[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1006-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
+[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1018-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
 ![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1004-boarding-reference-active-aircraft-service.png)
 
@@ -16,7 +16,8 @@ The film combines separately recorded, normal-speed packaged runs. It opens
 with the synthetic terminal and equipment, follows taxi and turnaround work,
 then shows the baggage outage, backup assignment and service completion.
 The recovery monitor displays simulator events. The film is a review draft
-and includes locally generated narration and an original score.
+and uses one Shipping executable across all chapters. It includes locally generated
+narration and an original score.
 
 | Airport context | Aircraft and taxi |
 | --- | --- |
@@ -93,7 +94,7 @@ provides five simultaneous occupied gates in a separate workload.
 - The [current live rehearsal](evidence/goal53/runtime/v1016-live-rehearsal.json)
   completed two turnarounds with one reassignment, zero collisions and zero
   unresolved requests.
-- The [film edit receipt](evidence/goal53/ramplab-internship-v1006-review.json)
+- The [film edit receipt](evidence/goal53/ramplab-internship-v1018-review.json)
   identifies the packaged sources and edited sequences.
 
 ## Scope and limitations

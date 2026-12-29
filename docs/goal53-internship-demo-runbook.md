@@ -48,6 +48,25 @@ The presenter launcher accepts `-Scenario .\scenarios\internship_airside_activit
 for an optional live run. Its camera and recovery timing differ from the rehearsed
 default, so use the default for the scripted presentation.
 
+## v1018 current-build presentation
+
+The [75-second film](../evidence/goal53/ramplab-internship-v1018-review.mp4)
+uses the same v1002 Shipping executable for all chapters. Cinematic and live
+recovery runs use different scenarios. The [body capture plan](../evidence/goal53/runtime/v1017-film-body-captures.json)
+and [edit receipt](../evidence/goal53/ramplab-internship-v1018-review.json)
+record source hashes. The [technical audit](../evidence/goal53/runtime/v1018-film-audit.json)
+reports no black intervals of 0.3 seconds or longer. The contact sheet still
+shows sparse wide apron areas. Subjective listening remains unverified.
+
+Rebuild from the recorded local captures using
+
+```powershell
+python tools/goal53/build_goal53_internship_presentation.py --body-source evidence/goal53/runtime/v1017-film-body-captures.json --establishing-source evidence/goal53/runtime/v1005-establishing-source.json --recovery-source evidence/goal53/runtime/v1005-recovery-source.json --output artifacts/NEW-presentation.mp4
+```
+
+The source videos and Shipping package are local artifacts. Recreate missing
+captures with the capture script and the recorded scenarios before rebuilding.
+
 ## v1006 boarding and recovery review
 
 The [75-second film](../evidence/goal53/ramplab-internship-v1006-review.mp4)

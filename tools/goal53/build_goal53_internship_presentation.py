@@ -57,14 +57,37 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--recovery-source", type=Path, help="Verified packaged recovery capture receipt")
     parser.add_argument("--establishing-source", type=Path, help="Verified packaged panorama capture receipt")
+    parser.add_argument("--body-source", type=Path, help="Packaged chapter capture plan")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() or output.with_suffix(".json").exists():
         parser.error("Output and receipt must be new")
     source_record = json.loads(args.sources.read_text(encoding="utf-8"))["shots"]
+    body = {}
+    if args.body_source:
+        records = json.loads(args.body_source.read_text(encoding="utf-8"))
+        for record in records:
+            name = record["shot"]
+            if name in body:
+                parser.error("Duplicate chapter: " + name)
+            body[name] = record
+        expected = {shot[0] for shot in SHOTS} - {"establishing", "close_baggage", "live_baggage"}
+        if set(body) != expected:
+            parser.error("Chapter capture plan does not match the film")
     paths = {}
-    for name, *_ in SHOTS:
-        entry = source_record[name]
+    for name, start, duration, *_ in SHOTS:
+        if (name == "establishing" and args.establishing_source or
+                name in {"close_baggage", "live_baggage"} and args.recovery_source):
+            continue
+        if name in body:
+            record = body[name]
+            metadata = record["metadata"]
+            if (metadata.get("playback_speed") != 1 or
+                    metadata["viewport_manifest"]["frame_count"] < (start + duration) * metadata["target_fps"]):
+                parser.error("Insufficient or accelerated chapter: " + name)
+            entry = {"video": metadata["video"], "video_sha256": record["video_sha256"]}
+        else:
+            entry = source_record[name]
         path = ROOT / entry["video"]
         if not path.is_file() or digest(path) != entry["video_sha256"]:
             parser.error("Missing or changed packaged source: " + name)
@@ -90,6 +113,13 @@ def main():
         paths["close_baggage"] = paths["live_baggage"] = recovery_path
         shots[5] = ("close_baggage", 2, 6, "Baggage disruption", "A cart becomes unavailable")
         shots[6] = ("live_baggage", 8, 5, "Recovery", "The simulator assigns a backup")
+    if body:
+        build_hashes = {record["metadata"]["runtime_executable_sha256"] for record in body.values()}
+        for receipt in (establishing if args.establishing_source else None, recovery_receipt):
+            if receipt:
+                build_hashes.add(receipt["runtime_executable_sha256"])
+        if len(build_hashes) != 1:
+            parser.error("Film captures must use the same packaged executable")
     if sum(shot[2] for shot in SHOTS) != 75:
         raise ValueError("Unexpected film duration")
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -164,6 +194,7 @@ $s.Dispose()
         "sources": {name: {"path": str(path.relative_to(ROOT)), "sha256": digest(path)}
                     for name, path in paths.items()},
         "shots": shots,
+        "body_source_receipt_sha256": digest(args.body_source) if args.body_source else None,
         "establishing_source_receipt_sha256": digest(args.establishing_source) if args.establishing_source else None,
         "recovery_source_receipt_sha256": digest(args.recovery_source) if args.recovery_source else None,
         "recovery_source_scenario_sha256": recovery_receipt["scenario_sha256"] if recovery_receipt else None,
