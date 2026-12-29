@@ -119,6 +119,18 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1015 concentrated arrival bank
+
+The optional [activity workload](../scenarios/internship_airside_activity.yaml)
+concentrates five arrivals into a 300-second cadence. Two seed-42 simulator
+runs produced identical event logs, five completed turnarounds, one
+reassignment, zero collisions and zero unresolved service requests.
+The [packaged comparison](../evidence/goal53/runtime/v1015-activity-assessment.json)
+records the baseline and activity frames. The overview remains sparse, so
+this workload does not pass the visual gate. The original acceptance scenarios
+and live presentation remain unchanged. Earlier fleet expansion and other
+arrival cadences produced collisions and were rejected.
+
 ### v1004 boarding junction review
 
 The corrected piers end at the boarding junction. Sloping glazed tunnels

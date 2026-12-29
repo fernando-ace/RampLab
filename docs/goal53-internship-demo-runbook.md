@@ -16,6 +16,26 @@ the launcher with `-Executable`. A successful preflight verifies files only.
 Rehearse camera controls and recovery on the presentation machine and play
 the film with sound before sign-off.
 
+## Optional concentrated arrival bank
+
+The separate `internship_airside_activity.yaml` workload schedules five arrivals
+300 seconds apart using the unchanged synthetic airport and fleet. At 2550
+seconds all five gates are occupied. Two seed-42 runs completed five
+turnarounds with one reassignment, zero collisions and identical event logs.
+The [packaged comparison](../evidence/goal53/runtime/v1015-activity-assessment.json)
+shows only a modest overview improvement. Keep the rehearsed live scenario for
+the main presentation and use this workload for an optional traffic discussion.
+
+Check the scenario with
+```powershell
+python tools/goal53/generate_internship_airside_activity.py --check
+build/Release/airside_cli.exe --scenario scenarios/internship_airside_activity.yaml --seed 42 --quiet
+```
+
+The presenter launcher accepts `-Scenario .\scenarios\internship_airside_activity.yaml`
+for an optional live run. Its camera and recovery timing differ from the rehearsed
+default, so use the default for the scripted presentation.
+
 ## v1006 boarding and recovery review
 
 The [75-second film](../evidence/goal53/ramplab-internship-v1006-review.mp4)
