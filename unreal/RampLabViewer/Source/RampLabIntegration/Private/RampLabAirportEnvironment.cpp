@@ -1129,6 +1129,11 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         if (Position.x_m <= MinX + InsetX + 10.0
                             || Position.x_m >= MaxX - InsetX - 10.0) continue;
                         bool bClear = true;
+                        for (const auto& Existing : MastPositions) {
+                            const double DX = Position.x_m - Existing.x_m;
+                            const double DY = Position.y_m - Existing.y_m;
+                            if (DX * DX + DY * DY < 70.0 * 70.0) bClear = false;
+                        }
                         for (const auto& Road : Snapshot->roads) {
                             for (std::size_t S = 1; S < Road.centerline.size(); ++S) {
                                 const auto A = Road.centerline[S - 1], B = Road.centerline[S];
