@@ -2753,8 +2753,10 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
                             CameraYaw = FMath::FixedTurn(CameraYaw, DesiredYaw,
                                 static_cast<float>(100.0 * Subsystem->GetPlaybackSpeed() / 10.0 * DeltaSeconds));
                             CameraPitch = FMath::FInterpTo(CameraPitch, -12.0f, DeltaSeconds, 5.0f);
+                            // Leave room for the aircraft's tail and wingtip beside
+                            // the assigned equipment in the presentation shot.
                             CameraDistance = FMath::FInterpTo(CameraDistance,
-                                FMath::Clamp(6200.0f + PairDistance * 0.12f, 6500.0f, 7800.0f), DeltaSeconds, 7.0f);
+                                FMath::Clamp(8100.0f + PairDistance * 0.12f, 8500.0f, 9700.0f), DeltaSeconds, 7.0f);
                         } else if (bVehicleApproachingStand) {
                             CameraFocus = FMath::VInterpTo(CameraFocus,
                                 VehicleWorldPosition + FVector(0.0f, 0.0f, 260.0f), DeltaSeconds,
