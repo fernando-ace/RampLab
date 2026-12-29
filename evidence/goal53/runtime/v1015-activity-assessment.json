@@ -1,0 +1,159 @@
+{
+  "status": "optional workload; visual gate remains open",
+  "seed": 42,
+  "scenario": "scenarios/internship_airside_activity.yaml",
+  "metrics_sha256": "b04a7fb342718d8a7464d0d87c2286994f5a167d08749f27413bbaf5d376c977",
+  "repeat_event_logs_identical": true,
+  "event_sha256": "4db68648f38a29a97f69c7870967374556f27222f84797e4930d76aa8a608de1",
+  "completed_turnarounds": 5,
+  "collisions": 0,
+  "reassignments": 1,
+  "unresolved_service_requests": 0,
+  "minimum_separation_m": 22.246136,
+  "recovery_events": [
+    {
+      "sequence": 134,
+      "time_seconds": 1220,
+      "type": "TurnaroundVehicleUnavailable",
+      "entity_type": "aircraft",
+      "entity_id": "aircraft-1",
+      "aircraft_id": 1,
+      "aircraft": "AX101",
+      "vehicle_id": 2,
+      "vehicle": "BaggageCart-1",
+      "related_entity_type": "ground_vehicle",
+      "related_entity_id": "vehicle-2",
+      "related_position_m": {
+        "x": -630.824,
+        "y": 454.897
+      },
+      "related_heading_rad": -0.68037,
+      "related_state": "Idle",
+      "state": "WaitingForServices",
+      "turnaround_id": "TO-AX101",
+      "task_id": 3
+    },
+    {
+      "sequence": 136,
+      "time_seconds": 1220,
+      "type": "TurnaroundTaskReassigned",
+      "entity_type": "aircraft",
+      "entity_id": "aircraft-1",
+      "aircraft_id": 1,
+      "aircraft": "AX101",
+      "vehicle_id": 3,
+      "vehicle": "BaggageCart-Backup",
+      "related_entity_type": "ground_vehicle",
+      "related_entity_id": "vehicle-3",
+      "related_position_m": {
+        "x": 600,
+        "y": 520
+      },
+      "related_heading_rad": -0.016,
+      "related_state": "Idle",
+      "state": "WaitingForServices",
+      "turnaround_id": "TO-AX101",
+      "task_id": 3,
+      "service": "BaggageUnload"
+    }
+  ],
+  "captures": {
+    "activity": {
+      "capture": {
+        "runtime": "Packaged Win64 Unreal Shipping",
+        "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+        "executable": "artifacts/goal53-boarding-v1002/Windows/RampLabViewer.exe",
+        "runtime_executable_sha256": "ca6ec048d06f238e42bdec0fc095447c020b098eb85db3016a43c2f2a650adca",
+        "scenario": "scenarios/internship_airside_activity.yaml",
+        "scenario_sha256": "5905982df0e29f8d29bf63f5c02654ff4e8b016c21d4b877aec49f11bf4e42df",
+        "camera": "Airport Overview",
+        "baggage_detail_camera": false,
+        "follow_vehicle_id": null,
+        "follow_distance_cm": null,
+        "presenter_hud": false,
+        "cinematic_light": true,
+        "playback_speed": 1.0,
+        "target_fps": 30,
+        "simulation_start_second": 2550,
+        "capture_delay_seconds": 4,
+        "viewport_manifest": {
+          "status": "complete",
+          "frame_count": 180,
+          "target_fps": 30,
+          "viewport_width": 1536,
+          "viewport_height": 960,
+          "elapsed_wall_seconds": 6.278887,
+          "observed_capture_fps": 28.667502,
+          "runtime_tick_fps": 77.79875
+        },
+        "adjacent_identical_raw_frames": 0,
+        "preview_only": true,
+        "video": "artifacts/goal53-density-v1013/overview.mp4",
+        "video_sha256": "8fcc154b0e99bd94955ea835ffad6964e64f34cb09f0ff06239144560698d9ab",
+        "spend_usd": 0
+      },
+      "frame": "evidence/goal53/v1015-activity-overview-frame.png",
+      "frame_sha256": "6903197073f59a1c9d2d161d628232a476a0621ff6015e3dd3eec52ad56335a6",
+      "frame_time_seconds": 3
+    },
+    "baseline": {
+      "capture": {
+        "runtime": "Packaged Win64 Unreal Shipping",
+        "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+        "executable": "artifacts/goal53-boarding-v1002/Windows/RampLabViewer.exe",
+        "runtime_executable_sha256": "ca6ec048d06f238e42bdec0fc095447c020b098eb85db3016a43c2f2a650adca",
+        "scenario": "scenarios/internship_cinematic_showcase.yaml",
+        "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+        "camera": "Airport Overview",
+        "baggage_detail_camera": false,
+        "follow_vehicle_id": null,
+        "follow_distance_cm": null,
+        "presenter_hud": false,
+        "cinematic_light": true,
+        "playback_speed": 1.0,
+        "target_fps": 30,
+        "simulation_start_second": 2550,
+        "capture_delay_seconds": 4,
+        "viewport_manifest": {
+          "status": "complete",
+          "frame_count": 180,
+          "target_fps": 30,
+          "viewport_width": 1536,
+          "viewport_height": 960,
+          "elapsed_wall_seconds": 6.262307,
+          "observed_capture_fps": 28.743403,
+          "runtime_tick_fps": 77.903454
+        },
+        "adjacent_identical_raw_frames": 0,
+        "preview_only": true,
+        "video": "artifacts/goal53-baseline-v1015/overview.mp4",
+        "video_sha256": "c90aeb2e8372f8d104e45d394eb514ad599978cc1ecc50f8467825653faf55cb",
+        "spend_usd": 0
+      },
+      "frame": "evidence/goal53/v1015-baseline-overview-frame.png",
+      "frame_sha256": "78e45427a9e66f8bfc1debd050ee881d19d9f9d5c194e14b5ed7a4547e78cd97",
+      "frame_time_seconds": 3
+    }
+  },
+  "review": "At 2550 seconds all five gates are occupied in the activity workload. The wide packaged view remains sparse and the visual gain is modest. Keep as an optional workload; retain the rehearsed live scenario and film.",
+  "rejected_trials": [
+    {
+      "change": "add fuel and baggage vehicles at existing staging nodes",
+      "collisions": 2,
+      "reassignments": 0
+    },
+    {
+      "change": "add fuel vehicle at fuel staging node",
+      "collisions": 12
+    },
+    {
+      "change": "180, 240 or 360 second arrival spacing",
+      "collisions": [
+        12,
+        12,
+        13
+      ]
+    }
+  ],
+  "spend_usd": 0
+}
