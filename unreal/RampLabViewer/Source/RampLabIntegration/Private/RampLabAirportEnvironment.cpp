@@ -1111,6 +1111,41 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
                             ApronLightMastMesh, ToLocal(Position, MastGroundZ), FVector::OneVector);
                     }
+                    // Intermediate floodlight towers on the terminal-side apron
+                    // edge. Use the gaps between authored stands and keep clear
+                    // of every graph road, including service spurs. These are
+                    // visual fixtures and carry no simulator identity.
+                    TArray<double> StandCenters;
+                    for (const auto& Stand : Design.stands) {
+                        if (Stand.footprint.empty()) continue;
+                        double X = 0.0;
+                        for (const auto& Point : Stand.footprint) X += Point.x_m;
+                        StandCenters.Add(X / static_cast<double>(Stand.footprint.size()));
+                    }
+                    StandCenters.Sort();
+                    for (int32 I = 1; I < StandCenters.Num(); ++I) {
+                        const airside::Point2d Position{
+                            (StandCenters[I - 1] + StandCenters[I]) * 0.5, MaxY - 2.0};
+                        if (Position.x_m <= MinX + InsetX + 10.0
+                            || Position.x_m >= MaxX - InsetX - 10.0) continue;
+                        bool bClear = true;
+                        for (const auto& Road : Snapshot->roads) {
+                            for (std::size_t S = 1; S < Road.centerline.size(); ++S) {
+                                const auto A = Road.centerline[S - 1], B = Road.centerline[S];
+                                const double DX = B.x_m - A.x_m, DY = B.y_m - A.y_m;
+                                const double LengthSquared = DX * DX + DY * DY;
+                                const double T = LengthSquared > 0.01 ? FMath::Clamp(
+                                    ((Position.x_m - A.x_m) * DX + (Position.y_m - A.y_m) * DY)
+                                        / LengthSquared, 0.0, 1.0) : 0.0;
+                                const double DistanceSquared = FMath::Square(Position.x_m - A.x_m - T * DX)
+                                    + FMath::Square(Position.y_m - A.y_m - T * DY);
+                                if (DistanceSquared < FMath::Square(Road.width_m * 0.5 + 8.0)) bClear = false;
+                            }
+                        }
+                        if (!bClear) continue;
+                        AddStaticAsset(FString::Printf(TEXT("DemoRampLabApronLightMast_%02d"), MastIndex++),
+                            ApronLightMastMesh, ToLocal(Position, MastGroundZ), FVector::OneVector);
+                    }
                     UE_LOG(LogRampLab, Display,
                         TEXT("GOAL53_APRON_LIGHT_MASTS count=%d apron_bounds_m=(%.1f,%.1f)-(%.1f,%.1f) west_edge_shifts_m=100,140 collision=false"),
                         MastIndex, MinX, MinY, MaxX, MaxY);
