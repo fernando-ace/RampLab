@@ -1,0 +1,14 @@
+{
+  "decision": "Rejected and reverted",
+  "trial_commit": "adb54144",
+  "reason": "The packaged low-angle wheel comparison showed no meaningful grounding improvement at presentation size. Additional translucent geometry and a material are not justified.",
+  "performance": {
+    "full_suite": true,
+    "warmed": true,
+    "below_45_fps": {},
+    "frames_over_500ms": 0
+  },
+  "baseline": "evidence/goal53/after/v978-stand-paint-low-angle-aircraft.png",
+  "trial": "evidence/goal53/after/v981-contact-low-angle-aircraft.png",
+  "trial_sha256": "4dea59fbb0f47bb24caa7e09bc64232a7dc2f2464783bd714af65f3af6d02dfc"
+}
