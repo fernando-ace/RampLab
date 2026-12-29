@@ -129,14 +129,11 @@ UTexture2D* CreateDemoApronMacroColor()
             const float V = static_cast<float>(Y) / Size;
             const float A = U + 0.035f * FieldGradient(U * 4, V * 4, 4, 53041u);
             const float B = V + 0.035f * FieldGradient(U * 4, V * 4, 4, 53042u);
-            // Blend broad weathering with smaller irregular concrete patches.
-            // All frequencies are periodic at the texture boundary.
-            const float Tone = 0.28f * FieldGradient(A * 7, B * 7, 7, 53043u)
-                + 0.36f * FieldGradient(A * 23, B * 23, 23, 53044u)
-                + 0.25f * FieldGradient(A * 51, B * 51, 51, 53045u)
-                + 0.11f * FieldGradient(A * 97, B * 97, 97, 53046u);
+            const float Tone = 0.72f * FieldGradient(A * 3, B * 3, 3, 53043u)
+                + 0.22f * FieldGradient(A * 7, B * 7, 7, 53044u)
+                + 0.06f * FieldGradient(A * 13, B * 13, 13, 53045u);
             const uint8 Value = static_cast<uint8>(FMath::Clamp(
-                FMath::RoundToInt(127.5f + 82.0f * Tone), 0, 255));
+                FMath::RoundToInt(127.5f + 52.0f * Tone), 0, 255));
             Pixels[Y * Size + X] = FColor(Value, Value, Value, 255);
         }
     }
@@ -868,9 +865,9 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     Apron->SetScalarParameterValue(TEXT("SurfaceTextureStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceNormalStrength"), 0.0f);
                     Apron->SetScalarParameterValue(TEXT("SurfaceRoughnessTextureStrength"), 0.01f);
-                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 1.0f);
+                    Apron->SetScalarParameterValue(TEXT("ApronMacroColorAmplitude"), 0.45f);
                     UE_LOG(LogRampLab, Display,
-                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=1.0 linear_uncompressed=true"));
+                        TEXT("GOAL53_APRON_MACRO tile_m=1024 amplitude=0.45 linear_uncompressed=true"));
                 }
                 if (DemoTerrainMaterial != nullptr) {
                     DemoFieldColor = CreateDemoFieldColor();
