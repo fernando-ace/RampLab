@@ -1,0 +1,76 @@
+{
+  "executable_sha256": "cdd42f5b50dd6f12b449faeeada88acf6ca05d388afbe4016dab7de29794d70f",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "client_pixels": [
+    1600,
+    1000
+  ],
+  "steps": [
+    {
+      "step": "initial",
+      "click_client_px": null,
+      "image": "initial.png",
+      "sha256": "5a0e54e986740e1595fdc0b0ae0e137cc1c3a8d5fac0013e07ed33cdb47d7ffa"
+    },
+    {
+      "step": "baggage",
+      "click_client_px": [
+        170,
+        50
+      ],
+      "image": "baggage.png",
+      "sha256": "9def1581efaf1501f009229029f443b53c2bf77add435d8981dd250ae58b034a"
+    },
+    {
+      "step": "pause",
+      "click_client_px": [
+        65,
+        75
+      ],
+      "image": "pause.png",
+      "sha256": "1a04ead53ea50f8e33ddc0a2bda2aff8bbd5e644370680b2ccc91a3a9c230eb2"
+    },
+    {
+      "step": "taxi",
+      "click_client_px": [
+        260,
+        50
+      ],
+      "image": "taxi.png",
+      "sha256": "9cb1dea64d13f79ce8f34f4224db82cd709dbbf00c614958a857c0b12e13c17f"
+    },
+    {
+      "step": "overview",
+      "click_client_px": [
+        375,
+        50
+      ],
+      "image": "overview.png",
+      "sha256": "dc0726a433f6a4457f5a177a26edbd30adb3005e04688acecd73aec00c1ca202"
+    },
+    {
+      "step": "auto",
+      "click_client_px": [
+        165,
+        75
+      ],
+      "image": "auto.png",
+      "sha256": "10bc83db765a597ccce63ba394a04c83fc42efac01715a03dcf5c1be89763b4a"
+    },
+    {
+      "step": "play",
+      "click_client_px": [
+        65,
+        75
+      ],
+      "image": "play.png",
+      "sha256": "f64463c7ec4362ffb1e2ee1a3a281e3103f74d4d7a9fdefe5d6bae981b6a9ed2"
+    }
+  ],
+  "scope": "Physical clicks and screenshots. Review the displayed camera and playback state in each image.",
+  "review": {
+    "result": "PASS for camera hold, auto director and play/pause clicks",
+    "method": "Visual review of the captured dock labels and changed viewport; physical foreground clicks on the packaged a52 viewer.",
+    "limitations": "Calibrated Windows client size only. Full film listening and airport visual sign-off remain open."
+  }
+}

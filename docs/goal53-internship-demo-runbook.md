@@ -1,5 +1,18 @@
 # Goal 53 internship demonstration runbook
 
+## Current a52 live presenter
+
+The launcher prefers a52. The compact dock offers Hero, Baggage, Taxi,
+Overview, Auto, Play/Pause, 10x and 1x. The [foreground interaction rehearsal](../evidence/goal53/presenter-a52/rehearsal.json)
+and [dock contact sheet](../evidence/goal53/presenter-a52/dock-contact.jpg)
+show the camera hold, director resume and play/pause clicks on the packaged
+viewer. The recorder requires the calibrated Windows client size.
+
+The 75-second v1103 film uses a49 footage. The a52 viewer adds the dock and
+apron drainage. Verify the preflight's separate film and presenter build
+matches before a live demonstration. Full-speed listening and the airport-wide
+visual gate remain open.
+
 ## Current a49 presentation candidate
 
 The launcher prefers a49. The [full packaged suite](../evidence/goal53/runtime/v1093-dolly-full-index.json) records fixed and warmed performance. The [75-second film](../evidence/goal53/ramplab-internship-v1103-review.mp4) uses a49 footage and eased cinematic camera moves. Its [technical audit](../evidence/goal53/runtime/v1103-film-audit.json) and [live rehearsal](../evidence/goal53/runtime/v1097-live-rehearsal.json) record the measured results. Full-speed subjective listening and live camera interaction remain unverified.
