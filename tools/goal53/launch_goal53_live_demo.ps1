@@ -18,7 +18,7 @@ Push-Location $repositoryRoot
 try {
     if (-not $Executable) {
         $candidates = @(
-            '.\artifacts\a26\Windows\RampLabViewer.exe',
+            '.\artifacts\a40\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-boarding-v1002\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-recovery-hud-v984\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-frontage-v951\Windows\RampLabViewer.exe',
@@ -48,7 +48,7 @@ try {
             '.\artifacts\goal53-frontage-shipping-v807\Windows\RampLabViewer.exe'
         )
         $Executable = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-        if ($Executable -and $Executable -notlike '*\a26\*') {
+        if ($Executable -and $Executable -notlike '*\a40\*') {
             Write-Warning 'The current presentation build was not found. The selected fallback may differ from the recorded film.'
         }
         if (-not $Executable) {

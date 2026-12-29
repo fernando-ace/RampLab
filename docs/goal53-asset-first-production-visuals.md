@@ -6007,3 +6007,24 @@ unresolved requests at 36x playback.
 
 The updated launcher selects this build when available. The visual gate
 remains FAIL and manual camera and subjective audio sign-off remain unverified.
+
+## v1042–v1047 queue pavement and presentation review
+
+The [fixed Shipping suite](../evidence/goal53/runtime/v1042-queue-full-index.json)
+records the a40 build. Visual-only queue pavement now extends west of the hold
+node to cover the simulator's offset queue positions. The viewer adds a
+centerline and stages parked equipment in the visual-only lounge bays.
+Simulator routes, collision checks and operational authority are unchanged.
+
+All 12 fixed views and warmed Overview passed on the test host. Samples ranged
+from 49.763 to 65.785 FPS, with warmed Overview at 52.931–54.272 FPS and zero
+sampled frames above 500 ms. The [75-second film](../evidence/goal53/ramplab-internship-v1045-review.mp4)
+uses this build throughout. The [contact sheet](../evidence/goal53/v1045-presentation-contact.jpg)
+shows the corrected queue context and the [audit](../evidence/goal53/runtime/v1045-film-audit.json)
+reports no black intervals of 0.3 seconds or longer. The readiness shot begins
+after the recorded 2749-second turnaround-ready event in the cinematic fixture.
+
+The [windowed rehearsal](../evidence/goal53/runtime/v1046-live-rehearsal.json)
+completed two turnarounds with one reassignment, zero collisions and zero
+unresolved requests. Manual camera controls and subjective audio remain
+unverified. The airport-wide visual gate remains FAIL. Goal 53 is incomplete.

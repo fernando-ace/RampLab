@@ -1,5 +1,23 @@
 # Goal 53 internship demonstration runbook
 
+## Current a40 presentation
+
+The [v1046 rehearsal](../evidence/goal53/runtime/v1046-live-rehearsal.json)
+completed two turnarounds with one reassignment, zero collisions and zero
+unresolved requests. Use the default 10x speed for the live presentation.
+Manual camera controls and subjective audio remain unverified.
+
+The [v1045 film](../evidence/goal53/ramplab-internship-v1045-review.mp4)
+uses the a40 Shipping build. The [contact sheet](../evidence/goal53/v1045-presentation-contact.jpg),
+[edit receipt](../evidence/goal53/ramplab-internship-v1045-review.json) and
+[technical audit](../evidence/goal53/runtime/v1045-film-audit.json) document the cut.
+
+Rebuild from the recorded local captures with
+
+~~~powershell
+python tools/goal53/build_goal53_internship_presentation.py --body-source evidence/goal53/runtime/v1043-film-body-captures.json --establishing-source evidence/goal53/runtime/v1043-establishing-source.json --recovery-source evidence/goal53/runtime/v1044-recovery-source.json --output artifacts/NEW-presentation.mp4
+~~~
+
 ## Current candidate rehearsal
 
 The launcher prefers the a26 Shipping package. The

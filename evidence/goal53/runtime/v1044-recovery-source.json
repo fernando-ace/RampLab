@@ -1,0 +1,33 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/a40/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "93b4ee090b6af2df70c35433e5ad4f87d291364e3716f953b427f7b4380c2c1e",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "camera": "CEO Hero",
+  "baggage_detail_camera": false,
+  "follow_vehicle_id": null,
+  "follow_distance_cm": null,
+  "presenter_hud": true,
+  "cinematic_light": true,
+  "playback_speed": 1.0,
+  "target_fps": 30,
+  "simulation_start_second": 82,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 420,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 14.220046,
+    "observed_capture_fps": 29.535769,
+    "runtime_tick_fps": 79.853835
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/film-v1043/recovery.mp4",
+  "video_sha256": "9209fa8eed4d574eaed4e3b637ffd4cca833f914b90df4868844c98e1fb0d2bb",
+  "spend_usd": 0
+}
