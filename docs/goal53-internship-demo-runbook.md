@@ -1,5 +1,21 @@
 # Goal 53 internship demonstration runbook
 
+## Presentation preflight
+
+From the repository root, run the following before presenting.
+
+```powershell
+python tools/goal53/preflight_goal53_presentation.py
+.\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
+```
+
+The preflight resolves the same package as the launcher, hashes the selected
+binary and scenario, and verifies the fallback film against its edit receipt.
+Use `--executable PATH` to check a specific package and pass the same path to
+the launcher with `-Executable`. A successful preflight verifies files only.
+Rehearse camera controls and recovery on the presentation machine and play
+the film with sound before sign-off.
+
 ## Latest presentation review
 
 The [v967 film](../evidence/goal53/ramplab-internship-v967-review.mp4)
