@@ -59,6 +59,7 @@ def main():
     parser.add_argument("--recovery-source", type=Path, help="Verified packaged recovery capture receipt")
     parser.add_argument("--establishing-source", type=Path, help="Verified packaged panorama capture receipt")
     parser.add_argument("--body-source", type=Path, help="Packaged chapter capture plan")
+    parser.add_argument("--baggage-source", type=Path, help="Verified moving baggage-train detail capture")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() or output.with_suffix(".json").exists():
@@ -121,6 +122,22 @@ def main():
                 build_hashes.add(receipt["runtime_executable_sha256"])
         if len(build_hashes) != 1:
             parser.error("Film captures must use the same packaged executable")
+    if args.baggage_source:
+        if not body:
+            parser.error("Baggage detail requires a verified body source")
+        baggage = json.loads(args.baggage_source.read_text(encoding="utf-8"))
+        baggage_path = ROOT / baggage["video"]
+        if (baggage.get("camera") != "Demo Baggage Follow"
+                or not baggage.get("baggage_detail_camera")
+                or baggage.get("playback_speed") != 1
+                or baggage.get("runtime_executable_sha256") not in build_hashes
+                or baggage.get("scenario_sha256") != body["context"]["metadata"]["scenario_sha256"]
+                or not baggage_path.is_file()
+                or digest(baggage_path) != baggage["video_sha256"]
+                or baggage["viewport_manifest"]["frame_count"] < 5 * baggage["target_fps"]):
+            parser.error("Invalid packaged baggage detail capture")
+        paths["context"] = baggage_path
+        shots[3] = ("context", 1, 4, "Baggage train", "Assigned tractor and carts follow the simulator")
     if sum(shot[2] for shot in SHOTS) != 75:
         raise ValueError("Unexpected film duration")
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
