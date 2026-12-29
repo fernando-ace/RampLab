@@ -8,7 +8,7 @@ the authoritative C++23 state and exposes the simulator's recovery events.
 
 [Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1081-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
-![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1042-queue-full-active-aircraft-service.png)
+![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1076-gable-full-active-aircraft-service.png)
 
 ## Demonstration
 
@@ -21,7 +21,7 @@ narration and an original score.
 
 | Airport context | Aircraft and taxi |
 | --- | --- |
-| ![Packaged airport overview](evidence/goal53/after/v1042-queue-full-airport-overview.png) | ![Packaged cinematic aircraft](evidence/goal53/after/v1042-queue-full-cinematic-hero.png) |
+| ![Packaged airport overview](evidence/goal53/after/v1076-gable-full-airport-overview.png) | ![Packaged cinematic aircraft](evidence/goal53/after/v1076-gable-full-cinematic-hero.png) |
 
 ## Architecture
 
