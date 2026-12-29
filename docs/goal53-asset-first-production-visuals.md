@@ -82,6 +82,26 @@ block a compelling demonstration. Keep simulator authority and existing safety
 checks intact, and disclose the limits of production readiness. No expenditure
 or financial commitment is authorized.
 
+### Demonstration priorities and evidence
+
+The primary live narrative is a turnaround with a baggage-cart disruption,
+backup reassignment and eventual readiness, followed by aircraft taxiing.
+Show the authoritative event timeline alongside the scene so the audience can
+connect the recovery to the C++23 engine. Use recorded events for any recap
+and identify edited shots from separate runs.
+
+Prefer improvements that are visible in the packaged build and explain the
+engine clearly. Original synthetic assets are acceptable. Do not require
+marketplace assets, KAUO geometry or additional architecture to pass when the
+synthetic demonstration meets the visual and safety criteria. Preserve the
+original fixed-view and performance thresholds.
+
+Record each required criterion as PASS, FAIL or UNVERIFIED with evidence
+paths and the tested build and scenario. Review the full film at normal speed
+and rehearse the live controls and fallback. Include sound intelligibility and
+interaction checks in the sign-off record. Any failed or unverified required
+criterion keeps Goal 53 incomplete.
+
 ### Presentation sign-off procedure
 
 Review the packaged build and film as a prospective employer would. Record the
