@@ -1,0 +1,17 @@
+{
+  "build_sha256": "4553fd6801dd57a07718372f3b86dd4cc46bcc938aa80930615f6ea4a83a799a",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "playback_speed": 10,
+  "windowed": true,
+  "trace": "evidence/goal53/runtime/v1082-live-presenter-trace.json",
+  "trace_sha256": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+  "first_frame": "evidence/goal53/after/v1082-live-first-frame.png",
+  "first_frame_sha256": "823672b2e5d8badb59085066d4ce1d05bad4d6972f0176e7486aca11fde55f8d",
+  "completed_turnarounds": 2,
+  "reassignments": 1,
+  "collisions": 0,
+  "unresolved_requests": 0,
+  "manual_camera_controls": "unverified",
+  "subjective_audio": "unverified"
+}

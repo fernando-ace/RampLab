@@ -1,0 +1,18 @@
+{
+  "source_sha256": "408def4f065e886c4536ff86eafa04f6867084a258c725aa2d94121800614636",
+  "trace_sha256": "985a8f6b5ba71212f1345f945ed75220405ec5714fcb34af83d6bcdc53802451",
+  "output_sha256": "c29e938d7fde7bd70876b174d95b9ecb96dd12f9f126319884073d48d0e3eeaf",
+  "event_sequences": [
+    18,
+    20,
+    28
+  ],
+  "overlay_seconds": [
+    23,
+    29,
+    32,
+    35
+  ],
+  "note": "Recorded event recap. Later outcome is a subsequent simulator event, not simultaneous footage.",
+  "spend_usd": 0
+}

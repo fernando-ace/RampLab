@@ -1,8 +1,12 @@
 # Goal 53 internship demonstration runbook
 
-## Current a45 presentation candidate
+## Current a46 presentation candidate
 
-The launcher prefers the a45 Shipping build. The [fixed-view suite](../evidence/goal53/runtime/v1067-mro-full-index.json) records the packaged performance samples. The [75-second film](../evidence/goal53/ramplab-internship-v1072-review.mp4) uses packaged footage and an event-derived recovery recap. Its [technical audit](../evidence/goal53/runtime/v1072-film-audit.json) records video and audio measurements. Full-speed subjective listening and live camera interaction remain unverified.
+The launcher prefers the a46 Shipping build. The [fixed-view suite](../evidence/goal53/runtime/v1076-gable-full-index.json) records packaged performance samples. The [75-second film](../evidence/goal53/ramplab-internship-v1081-review.mp4) uses a46 packaged footage and an event-derived recovery recap. The [technical audit](../evidence/goal53/runtime/v1081-film-audit.json) records video and audio measurements. The [live rehearsal](../evidence/goal53/runtime/v1082-live-rehearsal.json) completed the scenario. Full-speed subjective listening and live camera interaction remain unverified.
+
+## Previous a45 presentation candidate
+
+The a45 Shipping build was the previous candidate. The [fixed-view suite](../evidence/goal53/runtime/v1067-mro-full-index.json) records the packaged performance samples. The [75-second film](../evidence/goal53/ramplab-internship-v1072-review.mp4) uses packaged footage and an event-derived recovery recap. Its [technical audit](../evidence/goal53/runtime/v1072-film-audit.json) records video and audio measurements. Full-speed subjective listening and live camera interaction remain unverified.
 
 ## Previous a41 live presentation
 

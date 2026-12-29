@@ -123,6 +123,34 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1076–v1082 packaged presentation candidate
+
+The a46 build replaces the rounded maintenance-overflow shell with the
+project-authored gable hangar on the existing support footprint. The
+[packaged overview](../evidence/goal53/after/v1076-gable-full-airport-overview.png)
+and [hero](../evidence/goal53/after/v1076-gable-full-cinematic-hero.png)
+show the result. The [full suite](../evidence/goal53/runtime/v1076-gable-full-index.json)
+passes the fixed and warmed performance gates with zero sampled frames over
+500 ms. Simulator geometry and authority remain unchanged.
+
+The [75-second cut](../evidence/goal53/ramplab-internship-v1081-review.mp4)
+uses a46 packaged footage. The [edit](../evidence/goal53/ramplab-internship-v1081-review.json),
+[contact sheet](../evidence/goal53/v1081-presentation-contact.jpg) and
+[technical audit](../evidence/goal53/runtime/v1081-film-audit.json) document
+the output. The [live rehearsal](../evidence/goal53/runtime/v1082-live-rehearsal.json)
+completed two turnarounds, one reassignment, zero collisions and zero
+unresolved requests at 10x playback.
+
+| Gate | Current disposition |
+| --- | --- |
+| Fixed views and warmed performance | Pass on the recorded host |
+| Live launch and authoritative recovery | Pass for the accelerated rehearsal |
+| Airport-wide visual quality | Fail. The wide apron remains sparse and aircraft repetition remains visible |
+| Three portfolio-worthy views | Unverified. The contact sheet does not establish full-speed sign-off |
+| Film | Duration and technical checks pass. Full-speed visual and subjective audio sign-off remain unverified |
+| Manual camera controls | Unverified |
+| Goal 53 | Incomplete |
+
 ### v1066–v1074 presentation candidate
 
 The original shallow-gable maintenance hangar replaces the barrel-shaped
