@@ -6188,3 +6188,20 @@ The [windowed rehearsal](../evidence/goal53/runtime/v1046-live-rehearsal.json)
 completed two turnarounds with one reassignment, zero collisions and zero
 unresolved requests. Manual camera controls and subjective audio remain
 unverified. The airport-wide visual gate remains FAIL. Goal 53 is incomplete.
+
+## v1104 packaged drainage review
+
+The [a50 Shipping suite](../evidence/goal53/runtime/v1104-drainage-full-index.json)
+records flush, collisionless stormwater inlets at the terminal-side apron edge.
+The [apron](../evidence/goal53/after/v1104-drainage-full-apron-operation.png)
+shows the small edge details. The [hero](../evidence/goal53/after/v1104-drainage-full-cinematic-hero.png)
+and [active service](../evidence/goal53/after/v1104-drainage-full-active-aircraft-service.png)
+still show broad, visually flat pavement and simplified distant tree lines.
+The inlets improve close context and do not close the airport-wide visual gate.
+
+All 12 fixed views and warmed Overview were captured at 1920x1200.
+The minimum sampled FPS was 52.579 with zero sampled frames above 500 ms.
+Image and receipt hashes were verified. The build and scenario are identified
+in the index. Simulator authority, safety checks and KAUO DATA_BLOCKED are unchanged.
+The v1103 film remains the presentation draft pending full-speed sign-off.
+Goal 53 remains incomplete.
