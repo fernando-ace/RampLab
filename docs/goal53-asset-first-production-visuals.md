@@ -33,6 +33,20 @@ simulation architecture and links to actual runtime evidence.
 | GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
 
+### Internship readiness decision
+
+Mark Goal 53 complete only after reviewing the actual packaged demonstration
+and the full film at normal playback speed. The presentation must make the
+simulator's taxi, baggage, turnaround and recovery decisions understandable
+to a simulation technology CEO. Record the build, scenario, visual findings,
+live rehearsal and remaining limitations alongside the pass/fail matrix.
+Passing automated tests alone cannot establish readiness.
+
+Use the synthetic Demo Airport within the existing safety boundaries.
+Unavailable production assets or KAUO data do not by themselves prevent a
+compelling synthetic demonstration. Avoid unnecessary architectural expansion.
+No spending, purchases, paid services or financial commitments are authorized.
+
 ### Priority and decision rules
 
 1. Prioritize airport-wide composition, recognizable aircraft and ground
