@@ -2,53 +2,64 @@
 
 **Deterministic airside operations simulation** · C++23 · Unreal Engine 5
 
-RampLab models aircraft surface movement, ground-service assignments and turnaround recovery at a fictional airport. The Unreal viewer presents the simulator's state through cinematic cameras and a live event panel.
+RampLab simulates aircraft surface movement, ground-service assignments and
+turnaround recovery at a fictional airport. A packaged Unreal viewer renders
+the authoritative C++23 state and exposes the simulator's recovery events.
 
-[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1006-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Goal 53 evidence and acceptance matrix](docs/goal53-asset-first-production-visuals.md)
+[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1006-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
-![Packaged aircraft service and assigned baggage train](evidence/goal53/after/v955-connected-frontage-reference-active-aircraft-service.png)
+![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1004-boarding-reference-active-aircraft-service.png)
+
+## Demonstration
+
+The film combines separately recorded, normal-speed packaged runs. It opens
+with the synthetic terminal and equipment, follows taxi and turnaround work,
+then shows the baggage outage, backup assignment and service completion.
+The recovery monitor displays simulator events. The film is a review draft
+and includes locally generated narration and an original score.
+
+| Airport context | Aircraft and taxi |
+| --- | --- |
+| ![Packaged airport overview](evidence/goal53/after/v1004-boarding-reference-airport-overview.png) | ![Packaged cinematic aircraft](evidence/goal53/after/v1004-boarding-reference-cinematic-hero.png) |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Scenario[Validated synthetic scenario] --> Simulator[C++23 simulation]
-  Safety[Routing and safety validation] --> Simulator
-  Simulator --> State[Snapshots and events]
-  State --> CLI[CLI and regression tests]
-  State --> Adapter[Unreal presentation adapter]
-  Adapter --> Viewer[Packaged viewer]
-  Dressing[Visual-only airport scenery] --> Viewer
-  KAUO[KAUO evidence] -. DATA_BLOCKED .-> Boundary[No inferred operational geometry]
+  Scenario[Validated synthetic scenario] --> Loader[Scenario loader]
+  Loader --> Simulator[C++23 discrete-event engine]
+  Simulator --> Routing[Surface routing and reservations]
+  Simulator --> Tasks[Turnaround and resource allocation]
+  Simulator --> Events[Ordered events]
+  Simulator --> Snapshots[Read-only snapshots]
+  Events --> CLI[CLI and regression evidence]
+  Events --> Adapter[Unreal presentation adapter]
+  Snapshots --> Adapter
+  Adapter --> Viewer[Packaged viewer and recovery monitor]
+  Scenery[Visual-only scenery] --> Viewer
 ```
 
-The simulator owns routes, assignments, disruption handling and readiness. Unreal renders confirmed snapshots, interpolates between them for presentation and selects camera compositions. Static scenery has no operational authority.
-
-## What the demo shows
-
-- Aircraft taxiing and coordinated ground-service movement, including articulated baggage trains.
-- A baggage-cart outage, reassignment to a backup and subsequent turnaround readiness.
-- Deterministic replay and inspectable event sequences.
-- A synthetic airport with original dressing and attributed supporting assets.
+The engine owns simulation time, route selection, resource assignments,
+recovery and readiness. Unreal interpolates snapshots for display and selects
+camera views. Static scenery has no operational authority. The
+[architecture notes](docs/architecture.md) explain the library boundaries and
+[asset provenance](tools/goal53/assets/README.md) records source licenses.
 
 ```mermaid
 sequenceDiagram
   participant S as C++23 simulator
   participant V as Unreal viewer
-  S->>S: Primary baggage cart becomes unavailable
-  S->>S: Assign backup to the task
+  S->>S: Record baggage vehicle outage
+  S->>S: Reassign task to backup
   S-->>V: Publish snapshot and events
-  V->>V: Present assigned vehicle and aircraft
-  S->>S: Complete remaining turnaround tasks
+  V->>V: Display recovery monitor
+  S->>S: Complete service tasks
+  S-->>V: Publish departure readiness
 ```
 
-| Airport context | Aircraft and equipment |
-| --- | --- |
-| ![Packaged airport overview](evidence/goal53/after/v955-connected-frontage-reference-airport-overview.png) | ![Packaged low-angle aircraft](evidence/goal53/after/v955-connected-frontage-reference-low-angle-aircraft.png) |
+## Run the simulator
 
-## Run locally
-
-From the repository root, build and test the simulator.
+From the repository root with CMake and a C++23 toolchain
 
 ```powershell
 python tools/goal53/generate_internship_showcase_scenario.py --check
@@ -58,19 +69,37 @@ ctest --test-dir build -C Release --output-on-failure
 .\build\Release\airside_cli.exe --scenario scenarios\internship_showcase.yaml --seed 42
 ```
 
-For the packaged viewer, follow the [build and presenter instructions](docs/goal53-internship-demo-runbook.md). The launcher selects an available local package. The default scenario is the shorter recovery demonstration.
+## Run the presentation
+
+The [runbook](docs/goal53-internship-demo-runbook.md) covers Unreal Engine 5.8
+packaging, package selection and the live workflow. With a local Shipping package
 
 ```powershell
+python tools/goal53/preflight_goal53_presentation.py
 .\tools\goal53\launch_goal53_live_demo.ps1 -Windowed
 ```
 
-For the five-aircraft workload, pass `-Scenario .\scenarios\internship_cinematic_showcase.yaml -PlaybackSpeed 20`. The [recorded five-aircraft trace](evidence/goal53/runtime/v770-cinematic-shipping-live-trace.json) records five completions and one reassignment.
+The default live scenario demonstrates the recovery sequence. Close the viewer
+window to end the session. Use the film as a fallback. The optional
+[concentrated arrival bank](scenarios/internship_airside_activity.yaml)
+provides five simultaneous occupied gates in a separate workload.
 
-## Verification and limits
+## Verification
 
-- [233/233 C++ tests](evidence/goal53/runtime/v957-ctest.log) passed.
-- [Shipping reference suite](evidence/goal53/runtime/v955-connected-frontage-reference-index.json) measured 63.674–91.259 FPS across the 12 fixed views and 67.496–70.329 FPS in warmed Overview. No sampled frames exceeded 500 ms on the test host.
-- The [live replay](evidence/goal53/runtime/v961-live-presenter-trace.json) completed two turnarounds with one reassignment, zero collisions and zero unresolved requests.
-- [Asset provenance and licenses](tools/goal53/assets/README.md) document the source models and modifications.
+- [233 C++ tests](evidence/goal53/runtime/v957-ctest.log) passed in the recorded regression.
+- The [current Shipping suite](evidence/goal53/runtime/v1004-boarding-reference-index.json)
+  covers 12 original views and warmed Overview at 61.684–91.103 FPS.
+  No sampled frame exceeded 500 ms on the test host.
+- The [current live rehearsal](evidence/goal53/runtime/v1016-live-rehearsal.json)
+  completed two turnarounds with one reassignment, zero collisions and zero
+  unresolved requests.
+- The [film edit receipt](evidence/goal53/ramplab-internship-v1006-review.json)
+  identifies the packaged sources and edited sequences.
 
-**Goal 53 remains active.** The wide apron is still sparse and some surfaces and aircraft details remain simplified. Three portfolio-quality views and final presentation sign-off remain unverified. The film combines separately recorded packaged runs and is a review draft. KAUO remains `DATA_BLOCKED`. The fictional demonstration has no certified operational status.
+## Scope and limitations
+
+RampLab is a synthetic simulation prototype. It has no certified operational
+status. KAUO remains `DATA_BLOCKED` pending authoritative evidence. The wide
+apron remains sparse, and the three-view portfolio visual gate and final
+presentation sign-off remain open. Physical camera interaction and subjective
+audio review remain unverified.
