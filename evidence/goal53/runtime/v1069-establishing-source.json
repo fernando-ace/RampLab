@@ -1,0 +1,33 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/a45/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "4e569d6ada55203f7b8d80c3d5a767ee7c220b5f39717ce4b48186557ff5c331",
+  "scenario": "scenarios/internship_cinematic_showcase.yaml",
+  "scenario_sha256": "33ca376bb8a41a29a34e13af67eb54e02f561c20e6f55909cada657cc21dfec6",
+  "camera": "CEO Apron Panorama",
+  "baggage_detail_camera": false,
+  "follow_vehicle_id": null,
+  "follow_distance_cm": null,
+  "presenter_hud": false,
+  "cinematic_light": true,
+  "playback_speed": 1.0,
+  "target_fps": 30,
+  "simulation_start_second": 2700,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 240,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 8.240141,
+    "observed_capture_fps": 29.125717,
+    "runtime_tick_fps": 83.410543
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "artifacts/v1069-establishing.mp4",
+  "video_sha256": "c75789e2f68d985583e55d6cd96708c6654e93f07ebd7b8330f7fd77f3d5e37b",
+  "spend_usd": 0
+}

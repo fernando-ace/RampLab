@@ -1,6 +1,10 @@
 # Goal 53 internship demonstration runbook
 
-## Current a41 live presentation
+## Current a45 presentation candidate
+
+The launcher prefers the a45 Shipping build. The [fixed-view suite](../evidence/goal53/runtime/v1067-mro-full-index.json) records the packaged performance samples. The [75-second film](../evidence/goal53/ramplab-internship-v1072-review.mp4) uses packaged footage and an event-derived recovery recap. Its [technical audit](../evidence/goal53/runtime/v1072-film-audit.json) records video and audio measurements. Full-speed subjective listening and live camera interaction remain unverified.
+
+## Previous a41 live presentation
 
 The launcher prefers a41. The [Shipping suite](../evidence/goal53/runtime/v1052-hud-shipping-index.json) covers the fixed views and warmed Overview. The [live recovery frame](../evidence/goal53/after/v1049-live-recovery-hud.png) and [review receipt](../evidence/goal53/runtime/v1053-live-hud-review.json) show the larger event panel.
 

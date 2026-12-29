@@ -123,6 +123,31 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1066–v1074 presentation candidate
+
+The original shallow-gable maintenance hangar replaces the barrel-shaped
+backdrop in the active hero view. The [packaged frame](../evidence/goal53/after/v1066-mro-recovery.png)
+shows the result. The [a45 fixed-view suite](../evidence/goal53/runtime/v1067-mro-full-index.json)
+passed the 45 FPS floor and recorded zero frames over 500 ms.
+
+The [75-second film](../evidence/goal53/ramplab-internship-v1072-review.mp4)
+uses a45 packaged captures. The [edit receipt](../evidence/goal53/ramplab-internship-v1072-review.json)
+and [technical audit](../evidence/goal53/runtime/v1072-film-audit.json)
+record sources and measurements. The recovery recap draws on simulator events.
+The [live rehearsal](../evidence/goal53/runtime/v1074-live-rehearsal.json)
+finished with two turnarounds, one reassignment, zero collisions and zero
+unresolved requests at accelerated playback.
+
+| Gate | Current disposition |
+| --- | --- |
+| Fixed views and warmed performance | Pass on the recorded host |
+| Live launch and authoritative recovery | Pass for the recorded accelerated rehearsal |
+| Airport-wide visual quality | Fail. The wide apron remains sparse and aircraft repetition remains visible |
+| Three portfolio-worthy views | Unverified. The contact sheet does not establish full-speed sign-off |
+| Film | Duration and technical checks pass. Full-speed visual and subjective audio sign-off remain unverified |
+| Manual camera controls | Unverified |
+| Goal 53 | Incomplete |
+
 ### v1052–v1053 live recovery readability
 
 The a41 Shipping build enlarges the opt-in live recovery panel. The

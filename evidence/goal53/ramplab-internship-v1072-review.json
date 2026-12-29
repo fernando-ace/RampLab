@@ -1,0 +1,8 @@
+{
+  "status": "presentation review draft",
+  "duration_seconds": 75,
+  "source_edit": "ramplab-internship-v1071-edit.json",
+  "recovery_recap": "runtime/v1072-recovery-recap.json",
+  "output_sha256": "746ce68a2285ee731ddd0a05b30faf593768d306caa0d28735057d3158eeb170",
+  "spend_usd": 0
+}

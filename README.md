@@ -6,7 +6,7 @@ RampLab simulates aircraft surface movement, ground-service assignments and
 turnaround recovery at a fictional airport. A packaged Unreal viewer renders
 the authoritative C++23 state and exposes the simulator's recovery events.
 
-[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1048-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
+[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1072-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
 ![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1042-queue-full-active-aircraft-service.png)
 
@@ -88,14 +88,15 @@ provides five simultaneous occupied gates in a separate workload.
 ## Verification
 
 - [233 C++ tests](evidence/goal53/runtime/v1047-ctest.log) passed in the recorded regression.
-- The [current Shipping suite](evidence/goal53/runtime/v1042-queue-full-index.json)
-  covers 12 original views and warmed Overview at 49.763–65.785 FPS.
-  No sampled frame exceeded 500 ms on the test host.
-- The [current live rehearsal](evidence/goal53/runtime/v1046-live-rehearsal.json)
+- The [a45 Shipping suite](evidence/goal53/runtime/v1067-mro-full-index.json)
+  covers the 12 original views and warmed Overview. No sampled frame exceeded
+  500 ms on the test host.
+- The [a45 live rehearsal](evidence/goal53/runtime/v1074-live-rehearsal.json)
   completed two turnarounds with one reassignment, zero collisions and zero
   unresolved requests.
-- The [film edit receipt](evidence/goal53/ramplab-internship-v1045-review.json)
-  identifies the packaged sources and edited sequences. The [readable recovery recap](evidence/goal53/runtime/v1048-recovery-recap.json) links the later outcome to the simulator trace.
+- The [film edit receipt](evidence/goal53/ramplab-internship-v1072-review.json)
+  identifies the packaged sources and edited sequences. The [recovery recap](evidence/goal53/runtime/v1072-recovery-recap.json)
+  links the later outcome to the simulator trace.
 
 ## Scope and limitations
 

@@ -55,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path, default=ROOT / "evidence/goal53/runtime/v954-film-provenance.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--recovery-events", type=Path, help="Recorded event trace for the recovery scenario")
     parser.add_argument("--recovery-source", type=Path, help="Verified packaged recovery capture receipt")
     parser.add_argument("--establishing-source", type=Path, help="Verified packaged panorama capture receipt")
     parser.add_argument("--body-source", type=Path, help="Packaged chapter capture plan")
