@@ -2992,6 +2992,16 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         continue;
                     }
                     if (Area.kind == "maintenance_overflow") {
+                        if (MroHangarMesh != nullptr) {
+                            // The authored gable structure replaces the rounded
+                            // visual shell on the existing support footprint.
+                            // Grounding and scale affect presentation only.
+                            const double GroundOffsetCm = -MroHangarMesh->GetBoundingBox().Min.Z;
+                            AddStaticAsset(TEXT("DemoRampLabMroHangar"), MroHangarMesh,
+                                FVector(Location.X, Location.Y, GroundOffsetCm),
+                                FVector(1.0, 1.25, 1.0));
+                            continue;
+                        }
                         if (Cc0AircraftHangarMesh != nullptr) {
                             // The imported Innerscene CC0 hangar is 75 x 62 m and
                             // centered at Z=12.5 m. The support-area proxy center is
