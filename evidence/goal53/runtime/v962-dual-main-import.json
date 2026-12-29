@@ -1,0 +1,39 @@
+{
+  "source": "Intermediate\\goal53-static-fbx\\amvlab-a320-with-cc0-gear.fbx",
+  "source_bytes": 3493004,
+  "source_sha256": "f90f405cfb395a2a962be7eb0dc11ebf725f8d210ef2ade0d7c1721082a9cf7e",
+  "asset": "/Game/Goal53/Aircraft/SM_AmvlabA320WithCC0Gear",
+  "mesh_bounds_cm": "<Struct 'Vector' (0x0000021A3794B518) {x: 1773.935547, y: 1884.069458, z: 656.105463}>",
+  "lod_count": 3,
+  "lod_triangle_counts": [
+    39973,
+    16002,
+    6000
+  ],
+  "materials_preserved_by_index": [
+    {
+      "index": 0,
+      "slot": "01_-_Default",
+      "asset": "/Game/Goal53/Aircraft/M_AmvlabA320Livery.M_AmvlabA320Livery"
+    },
+    {
+      "index": 1,
+      "slot": "steel",
+      "asset": "/Game/Goal53/Aircraft/steel.steel"
+    },
+    {
+      "index": 2,
+      "slot": "alloy",
+      "asset": "/Game/Goal53/Aircraft/alloy.alloy"
+    },
+    {
+      "index": 3,
+      "slot": "dark",
+      "asset": "/Game/Goal53/Aircraft/dark.dark"
+    }
+  ],
+  "added_cc0_gear_bay_material": null,
+  "import_materials": false,
+  "import_textures": false,
+  "static_mesh": true
+}
