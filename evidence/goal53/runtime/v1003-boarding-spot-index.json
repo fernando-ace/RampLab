@@ -1,0 +1,102 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "a3f78c6a02d33641e503c77605a397e0ca6d7f52",
+  "executable_sha256": "ca6ec048d06f238e42bdec0fc095447c020b098eb85db3016a43c2f2a650adca",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 95,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v1003-boarding-spot-airport-overview.png",
+      "image_sha256": "51f1e8cfd20522f02645fffacbd808da6daa960cf4894bd126c938fbfe71478a",
+      "receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-airport-overview.tsv",
+      "receipt_sha256": "08a7a9b5ea5642abc4dd040a48f1a5c1f6f5e3a2f0eaad7c5230d04720992322",
+      "capture_receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "97eda1510d7941075af71752476fecdd9b9feea5a5f523b157d7ed682151df44",
+      "samples": [
+        {
+          "wall_seconds": 5.007,
+          "fps": 62.309,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.290844,
+          "camera": "Airport Overview"
+        },
+        {
+          "wall_seconds": 15.003,
+          "fps": 66.988,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.361384,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 85,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v1003-boarding-spot-apron-operation.png",
+      "image_sha256": "b165ff274c46965f5bf8a779af80d4b65e55ae3d5ae85b054cd6500159a0c35a",
+      "receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-apron-operation.tsv",
+      "receipt_sha256": "6d5d0b3be58c86713e9efd7fadfa216a704239d7c555bf7fb1499c2c53abebd8",
+      "capture_receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "b6528a6b9e7d9a656e58176d7ffec7b266149ee2c8073f99a3b891e935d5a339",
+      "samples": [
+        {
+          "wall_seconds": 5.007,
+          "fps": 64.306,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.169685,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v1003-boarding-spot-cinematic-hero.png",
+      "image_sha256": "bf11a36f725a9b61048d7f224d79dab4670179ba021de85ad5b63eabbaff6316",
+      "receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-cinematic-hero.tsv",
+      "receipt_sha256": "c98d2bbbe6186c466503c77f34a99805b7a2dee672c7b9612ac8c51499384b04",
+      "capture_receipt": "evidence\\goal53\\runtime\\v1003-boarding-spot-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "531ac4d2999adcaf2cbec4a88bb396ab01217a06ac7101254c28d105d7dbc3af",
+      "samples": [
+        {
+          "wall_seconds": 5.01,
+          "fps": 66.666,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.197529,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

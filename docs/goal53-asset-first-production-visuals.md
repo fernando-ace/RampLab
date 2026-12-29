@@ -119,6 +119,20 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v1004 boarding junction review
+
+The corrected piers end at the boarding junction. Sloping glazed tunnels
+connect the visual-only parked aircraft to the lounges. The first version
+extended unused pier sections beyond the junction, and was shortened before the corrected packaged capture. The [corrected overview](../evidence/goal53/after/v1004-boarding-reference-airport-overview.png)
+shows the improved connection. No simulator gates, routes or tasks were added.
+
+The [v1004 Shipping suite](../evidence/goal53/runtime/v1004-boarding-reference-index.json)
+passed all 12 original views and warmed Overview at 61.684–91.103 FPS with
+zero sampled frames over 500 ms. The [v1006 film](../evidence/goal53/ramplab-internship-v1006-review.mp4)
+includes the corrected opening and live recovery capture. Wide apron density,
+three portfolio-worthy views and full-speed sign-off remain open. KAUO stays
+DATA_BLOCKED.
+
 ### v997 separate terminal piers
 
 Three glazed airside piers extend the passenger lounges onto their existing
