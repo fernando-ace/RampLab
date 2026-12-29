@@ -16,6 +16,26 @@ the launcher with `-Executable`. A successful preflight verifies files only.
 Rehearse camera controls and recovery on the presentation machine and play
 the film with sound before sign-off.
 
+## v1006 boarding and recovery review
+
+The [75-second film](../evidence/goal53/ramplab-internship-v1006-review.mp4)
+opens with the corrected terminal boarding junctions from the current Shipping
+build. The recovery chapter uses that build's live simulator monitor.
+The [edit receipt](../evidence/goal53/ramplab-internship-v1006-review.json),
+[panorama receipt](../evidence/goal53/runtime/v1005-establishing-source.json),
+[recovery receipt](../evidence/goal53/runtime/v1005-recovery-source.json),
+[contact sheet](../evidence/goal53/v1006-presentation-contact.jpg) and
+[technical audit](../evidence/goal53/runtime/v1006-film-technical-audit.json)
+identify the evidence. Other shots use earlier separately recorded builds.
+The contact sheet shows clearer terminal connections and recovery context.
+Broad apron areas remain sparse. Subjective audio and full-speed presentation
+sign-off remain unverified.
+
+Rebuild with the recorded local source captures using
+```powershell
+python tools/goal53/build_goal53_internship_presentation.py --establishing-source evidence/goal53/runtime/v1005-establishing-source.json --recovery-source evidence/goal53/runtime/v1005-recovery-source.json --output artifacts/NEW-presentation.mp4
+```
+
 ## v994 daylight recovery presentation
 
 The [75-second review film](../evidence/goal53/ramplab-internship-v994-review.mp4)

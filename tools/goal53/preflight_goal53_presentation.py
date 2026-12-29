@@ -39,7 +39,7 @@ def main():
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True)
         binary = Path(result.stdout.strip())
         scenario = ROOT / "scenarios/internship_live_demo.yaml"
-        film = ROOT / "evidence/goal53/ramplab-internship-v994-review.mp4"
+        film = ROOT / "evidence/goal53/ramplab-internship-v1006-review.mp4"
         receipt = json.loads(film.with_suffix(".json").read_text(encoding="utf-8-sig"))
         if not 60 <= receipt["duration_seconds"] <= 90:
             raise ValueError("Film receipt duration outside 60–90 seconds")

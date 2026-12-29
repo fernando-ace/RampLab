@@ -56,6 +56,7 @@ def main():
     parser.add_argument("--sources", type=Path, default=ROOT / "evidence/goal53/runtime/v954-film-provenance.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--recovery-source", type=Path, help="Verified packaged recovery capture receipt")
+    parser.add_argument("--establishing-source", type=Path, help="Verified packaged panorama capture receipt")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() or output.with_suffix(".json").exists():
@@ -70,6 +71,15 @@ def main():
         paths[name] = path
     shots = list(SHOTS)
     recovery_receipt = None
+    if args.establishing_source:
+        establishing = json.loads(args.establishing_source.read_text(encoding="utf-8"))
+        panorama = ROOT / establishing["video"]
+        if (establishing.get("camera") != "CEO Apron Panorama"
+                or establishing.get("playback_speed") != 1
+                or not panorama.is_file() or digest(panorama) != establishing["video_sha256"]
+                or establishing["viewport_manifest"]["frame_count"] < 5 * establishing["target_fps"]):
+            parser.error("Invalid packaged panorama capture")
+        paths["establishing"] = panorama
     if args.recovery_source:
         recovery_receipt = json.loads(args.recovery_source.read_text(encoding="utf-8"))
         recovery_path = ROOT / recovery_receipt["video"]
@@ -154,6 +164,7 @@ $s.Dispose()
         "sources": {name: {"path": str(path.relative_to(ROOT)), "sha256": digest(path)}
                     for name, path in paths.items()},
         "shots": shots,
+        "establishing_source_receipt_sha256": digest(args.establishing_source) if args.establishing_source else None,
         "recovery_source_receipt_sha256": digest(args.recovery_source) if args.recovery_source else None,
         "recovery_source_scenario_sha256": recovery_receipt["scenario_sha256"] if recovery_receipt else None,
         "narration": NARRATION,

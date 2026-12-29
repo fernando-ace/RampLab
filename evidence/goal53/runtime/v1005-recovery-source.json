@@ -1,0 +1,33 @@
+{
+  "runtime": "Packaged Win64 Unreal Shipping",
+  "capture_method": "FFrameGrabber viewport readback streamed to FFmpeg",
+  "executable": "artifacts/goal53-boarding-v1002/Windows/RampLabViewer.exe",
+  "runtime_executable_sha256": "ca6ec048d06f238e42bdec0fc095447c020b098eb85db3016a43c2f2a650adca",
+  "scenario": "scenarios/internship_live_demo.yaml",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "camera": "CEO Hero",
+  "baggage_detail_camera": false,
+  "follow_vehicle_id": null,
+  "follow_distance_cm": null,
+  "presenter_hud": true,
+  "cinematic_light": true,
+  "playback_speed": 1.0,
+  "target_fps": 30,
+  "simulation_start_second": 82,
+  "capture_delay_seconds": 4,
+  "viewport_manifest": {
+    "status": "complete",
+    "frame_count": 420,
+    "target_fps": 30,
+    "viewport_width": 1536,
+    "viewport_height": 960,
+    "elapsed_wall_seconds": 14.288251,
+    "observed_capture_fps": 29.39478,
+    "runtime_tick_fps": 78.100259
+  },
+  "adjacent_identical_raw_frames": 0,
+  "preview_only": true,
+  "video": "evidence/goal53/ramplab-v1005-recovery-source.mp4",
+  "video_sha256": "14155d867a23e8521324da2ff30e2fb393c249cf35df673d68b1ca4d2b573096",
+  "spend_usd": 0
+}
