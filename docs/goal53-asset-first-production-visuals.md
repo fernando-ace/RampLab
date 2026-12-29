@@ -2,10 +2,13 @@
 
 ## Active objective and acceptance criteria
 
-Prepare RampLab for a compelling demonstration to the CEO of Autonoma.ai.
-Prioritize the strongest realistic, coherent synthetic airport presentation
-achievable with the existing project. Evaluate the result as a simulation
-technology CEO assessing a prospective software engineering intern would.
+Prepare RampLab for a compelling internship demonstration to the CEO of
+Autonoma.ai. The immediate deliverable is a realistic, coherent synthetic airport
+experience with the presentation quality of Autoverse as a visual reference.
+Prioritize changes that make the strongest impression on a simulation technology
+CEO evaluating a prospective software engineering intern. Demonstrate the
+engineering behind the scene through the authoritative deterministic C++23
+simulator, with a polished film and a reliable live presentation.
 
 Review previous Goal 53 attempts and their packaged captures before choosing
 changes. Focus on improvements with the greatest visual and explanatory impact.
@@ -24,6 +27,32 @@ production-ready or certified capabilities.
 | Live demonstration | Rehearse the packaged launch, camera controls and disruption recovery. Document the observed results, reliable presenter workflow and video fallback. |
 | GitHub README | Review architecture diagrams, technical accomplishments, actual runtime screenshots, clear launch instructions and explicit limits on simulated capabilities. |
 | Runtime and safety | Preserve the original fixed 12-view suite, reference and warmed Overview performance of at least 45 FPS, and zero sampled frames over 500 ms. Record builds, deterministic regression and safety results. Keep C++23 authoritative and KAUO `DATA_BLOCKED`. |
+
+### Priority and decision rules
+
+1. Prioritize airport-wide composition, recognizable aircraft and ground
+   equipment, believable pavement and lighting, and smooth, readable motion.
+   Review earlier rejected trials before repeating an approach.
+2. Make taxiing, baggage handling and turnaround progress legible in the
+   presentation. Show the disruption, backup assignment and readiness using
+   recorded simulator events. Clearly label edited sequences and synthetic
+   scenery.
+3. Review actual packaged footage and screenshots at presentation size and
+   normal playback speed. Record shortcomings in framing, continuity, sound
+   and operational readability. At least three views must withstand public
+   portfolio review.
+4. Verify a 60–90 second film, README links and architecture diagrams, and a
+   rehearsed live launch with camera controls and a video fallback. Record
+   the exact build and scenario used.
+5. Retain the original fixed 12-view and warmed Overview performance gates,
+   regression and safety checks, and KAUO DATA_BLOCKED status. No automated
+   result alone establishes presentation readiness.
+
+The revised objective permits original synthetic assets and scenery when
+production assets or KAUO data are unavailable. These limitations alone do not
+block a compelling demonstration. Keep simulator authority and existing safety
+checks intact, and disclose the limits of production readiness. No expenditure
+or financial commitment is authorized.
 
 ### Presentation sign-off procedure
 
