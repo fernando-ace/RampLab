@@ -1,0 +1,95 @@
+{
+  "runtime": "Packaged Win64 Shipping",
+  "source_commit": "3fd6c6e2b5aba1c40331bd403182f9e4c8e1b609",
+  "executable_sha256": "e263238c65e4f50bc51bdac51bef3031331ac2145b483a5ddfcc34727aebdfb5",
+  "scenario_sha256": "f89a2729ef560a13acfef49024cb67505dd525a7846c821d4036a27752a1243c",
+  "scenario": "scenarios\\internship_showcase.yaml",
+  "resolution": "1920x1200",
+  "complete_fixed_suite": false,
+  "warmed_overview_requested": false,
+  "views_below_45_fps": {},
+  "frames_over_500ms": 0,
+  "views": [
+    {
+      "id": "airport-overview",
+      "camera": "Airport Overview",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 94,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 8.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v996-piers-spot-airport-overview.png",
+      "image_sha256": "dfb247996d3041f9339fb9c13bda7d6e0fe037d49ae5a4db69b7163d4ceab004",
+      "receipt": "evidence\\goal53\\runtime\\v996-piers-spot-airport-overview.tsv",
+      "receipt_sha256": "2983bc9e6448b9302d922ca34be32b0689861122078640e5700ee291cb46f980",
+      "capture_receipt": "evidence\\goal53\\runtime\\v996-piers-spot-airport-overview.tsv.capture",
+      "capture_receipt_sha256": "c174d65f7358298e99d3905b1e1bead77e972c80fa0f10b6954ef4fdeb09df41",
+      "samples": [
+        {
+          "wall_seconds": 5.013,
+          "fps": 64.432,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.253367,
+          "camera": "Airport Overview"
+        }
+      ]
+    },
+    {
+      "id": "apron-operation",
+      "camera": "Apron",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 85,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 7.0,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v996-piers-spot-apron-operation.png",
+      "image_sha256": "537f75b7eabb5e9f527d353731b47a56c8b0a5b83583d901745f4ea6216baca9",
+      "receipt": "evidence\\goal53\\runtime\\v996-piers-spot-apron-operation.tsv",
+      "receipt_sha256": "3c15a7c904145586b17cccd4204aac90375b8411aacfe30e98f0a0decc5b6eae",
+      "capture_receipt": "evidence\\goal53\\runtime\\v996-piers-spot-apron-operation.tsv.capture",
+      "capture_receipt_sha256": "b6528a6b9e7d9a656e58176d7ffec7b266149ee2c8073f99a3b891e935d5a339",
+      "samples": [
+        {
+          "wall_seconds": 5.001,
+          "fps": 76.983,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.1574,
+          "camera": "Apron"
+        }
+      ]
+    },
+    {
+      "id": "cinematic-hero",
+      "camera": "Cinematic",
+      "mode": "presentation",
+      "simulation_seconds_at_capture": 80,
+      "playback_speed": 10.0,
+      "screenshot_delay_seconds": 6.5,
+      "follow_vehicle_id": null,
+      "vehicle_focus_only": false,
+      "fixed_camera": true,
+      "vehicle_distance_cm": null,
+      "image": "evidence\\goal53\\after\\v996-piers-spot-cinematic-hero.png",
+      "image_sha256": "cd51e12087f752a5371c440d1a1971694690659c5ecc6dc0ea234d16e555968b",
+      "receipt": "evidence\\goal53\\runtime\\v996-piers-spot-cinematic-hero.tsv",
+      "receipt_sha256": "9f3d823f439b5f35896c486ccc910c809b13601e438f20589791c926cfe2a606",
+      "capture_receipt": "evidence\\goal53\\runtime\\v996-piers-spot-cinematic-hero.tsv.capture",
+      "capture_receipt_sha256": "531ac4d2999adcaf2cbec4a88bb396ab01217a06ac7101254c28d105d7dbc3af",
+      "samples": [
+        {
+          "wall_seconds": 5.005,
+          "fps": 67.334,
+          "frames_over_500ms": 0,
+          "maximum_frame_delta_seconds": 0.142331,
+          "camera": "Cinematic"
+        }
+      ]
+    }
+  ]
+}

@@ -119,6 +119,23 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v997 separate terminal piers
+
+Three glazed airside piers extend the passenger lounges onto their existing
+visual-only pads. Open gaps preserve the individual lounge silhouettes. The
+piers and rotundas have no collision, routes, gate identities or simulator
+authority. The [v996 overview](../evidence/goal53/after/v996-piers-spot-airport-overview.png)
+shows the added frontage; the [apron view](../evidence/goal53/after/v996-piers-spot-apron-operation.png)
+still contains broad empty pavement. The pier ends remain unoccupied and the
+airport-wide visual gate remains FAIL. This is a modest frontage improvement.
+
+The [v997 Shipping suite](../evidence/goal53/runtime/v997-piers-reference-index.json)
+records the source and executable hashes, 12 original views and warmed Overview.
+Samples ranged from 63.3 to 88.0 FPS, with zero sampled frames above 500 ms.
+The build succeeded. KAUO remains DATA_BLOCKED and the C++ simulator remains
+authoritative. Three portfolio-worthy views and final live/film sign-off remain
+unverified.
+
 ### v978 stand paint and packaged suite
 
 The [v978 Shipping suite](../evidence/goal53/runtime/v978-stand-paint-index.json)
