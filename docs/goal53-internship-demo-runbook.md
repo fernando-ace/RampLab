@@ -1,6 +1,28 @@
 # Goal 53 internship demonstration runbook
 
-## Current build rehearsal
+## Current candidate rehearsal
+
+The launcher prefers the a26 Shipping package. The
+[v1032 rehearsal](../evidence/goal53/runtime/v1032-live-rehearsal.json)
+completed two turnarounds, one reassignment and zero collisions or unresolved
+requests at 36x in a window. Manual camera interaction and subjective audio
+remain unverified. Use 10x for the presentation.
+
+The [v1031 film](../evidence/goal53/ramplab-internship-v1031-review.mp4)
+uses the a26 build across separately recorded cinematic and live recovery runs.
+The [edit receipt](../evidence/goal53/ramplab-internship-v1031-review.json),
+[contact sheet](../evidence/goal53/v1031-presentation-contact.jpg) and
+[audit](../evidence/goal53/runtime/v1031-film-audit.json) document the cut.
+The contact sheet shows clearer pavement differentiation and a readable
+recovery monitor. Broad apron areas remain sparse.
+
+Rebuild from local source captures with
+
+~~~powershell
+python tools/goal53/build_goal53_internship_presentation.py --body-source evidence/goal53/runtime/v1030-film-body-captures.json --establishing-source evidence/goal53/runtime/v1030-establishing-source.json --recovery-source evidence/goal53/runtime/v1030-recovery-source.json --output artifacts/NEW-presentation.mp4
+~~~
+
+## Previous v1002 build rehearsal
 
 The launcher now prefers the v1002 Shipping build used by the v1006 recovery
 capture. Preflight reports whether the selected executable matches that capture.

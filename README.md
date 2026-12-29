@@ -6,9 +6,9 @@ RampLab simulates aircraft surface movement, ground-service assignments and
 turnaround recovery at a fictional airport. A packaged Unreal viewer renders
 the authoritative C++23 state and exposes the simulator's recovery events.
 
-[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1018-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
+[Watch the 75-second demonstration draft](evidence/goal53/ramplab-internship-v1031-review.mp4) · [Live presenter runbook](docs/goal53-internship-demo-runbook.md) · [Acceptance matrix](docs/goal53-asset-first-production-visuals.md)
 
-![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1004-boarding-reference-active-aircraft-service.png)
+![Packaged aircraft and assigned baggage train](evidence/goal53/after/v1028-split-apron-full-active-aircraft-service.png)
 
 ## Demonstration
 
@@ -21,7 +21,7 @@ narration and an original score.
 
 | Airport context | Aircraft and taxi |
 | --- | --- |
-| ![Packaged airport overview](evidence/goal53/after/v1004-boarding-reference-airport-overview.png) | ![Packaged cinematic aircraft](evidence/goal53/after/v1004-boarding-reference-cinematic-hero.png) |
+| ![Packaged airport overview](evidence/goal53/after/v1028-split-apron-full-airport-overview.png) | ![Packaged cinematic aircraft](evidence/goal53/after/v1028-split-apron-full-cinematic-hero.png) |
 
 ## Architecture
 
@@ -88,13 +88,13 @@ provides five simultaneous occupied gates in a separate workload.
 ## Verification
 
 - [233 C++ tests](evidence/goal53/runtime/v957-ctest.log) passed in the recorded regression.
-- The [current Shipping suite](evidence/goal53/runtime/v1004-boarding-reference-index.json)
-  covers 12 original views and warmed Overview at 61.684–91.103 FPS.
+- The [current Shipping suite](evidence/goal53/runtime/v1028-split-apron-full-index.json)
+  covers 12 original views and warmed Overview at 49.838–81.752 FPS.
   No sampled frame exceeded 500 ms on the test host.
-- The [current live rehearsal](evidence/goal53/runtime/v1016-live-rehearsal.json)
+- The [current live rehearsal](evidence/goal53/runtime/v1032-live-rehearsal.json)
   completed two turnarounds with one reassignment, zero collisions and zero
   unresolved requests.
-- The [film edit receipt](evidence/goal53/ramplab-internship-v1018-review.json)
+- The [film edit receipt](evidence/goal53/ramplab-internship-v1031-review.json)
   identifies the packaged sources and edited sequences.
 
 ## Scope and limitations

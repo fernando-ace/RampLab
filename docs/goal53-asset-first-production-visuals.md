@@ -5993,3 +5993,17 @@ passed 233/233. These results apply to the recorded host and build.
 
 The existing v1018 film and live launcher remain tied to v1002 until the
 new candidate is rehearsed and reviewed. Goal 53 remains incomplete.
+
+## v1031 presentation and v1032 live rehearsal
+
+The [75-second film](../evidence/goal53/ramplab-internship-v1031-review.mp4)
+uses the a26 Shipping build throughout. Its
+[contact sheet](../evidence/goal53/v1031-presentation-contact.jpg) and
+[technical audit](../evidence/goal53/runtime/v1031-film-audit.json) document
+framing and format. Separate cinematic and live runs supply the footage.
+The [windowed rehearsal](../evidence/goal53/runtime/v1032-live-rehearsal.json)
+completed two turnarounds with one reassignment, zero collisions and zero
+unresolved requests at 36x playback.
+
+The updated launcher selects this build when available. The visual gate
+remains FAIL and manual camera and subjective audio sign-off remain unverified.
