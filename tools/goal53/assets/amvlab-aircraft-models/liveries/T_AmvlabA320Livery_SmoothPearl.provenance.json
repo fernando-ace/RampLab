@@ -1,0 +1,19 @@
+{
+  "source": "tools/goal53/assets/amvlab-aircraft-models/liveries/T_AmvlabA320Livery_Pearl.png",
+  "source_sha256": "723e45e10215806aea477615485260afd90a822c31f1a3b8d5948daa9f52b373",
+  "upstream": "A320_nologo by amvlab, CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Continuous antialiased fuselage waterline; preserves window and door islands.",
+  "output_sha256": "ce5f1ce0a30e7c1476dbb4f26565655847c00229aa76f42b0e1ef5ad938e653c",
+  "generator": "tools/goal53/generate_aircraft_smooth_pearl.py",
+  "unreal_assets": [
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/M_AmvlabA320Livery_SmoothPearl.uasset",
+      "sha256": "7a451e6b1d87b383b5ad404892eb7568446494844e09116188f85e77bf8cd7c5"
+    },
+    {
+      "path": "unreal/RampLabViewer/Content/Goal53/Aircraft/T_AmvlabA320Livery_SmoothPearl.uasset",
+      "sha256": "e0dfbd958539cb054def1822b30fa6a70b150df12eb306886037cd9949f7f0fd"
+    }
+  ]
+}
