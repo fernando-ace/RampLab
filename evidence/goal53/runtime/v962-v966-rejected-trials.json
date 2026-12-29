@@ -1,0 +1,22 @@
+{
+  "status": "rejected",
+  "trials": [
+    {
+      "commit": "0573d862",
+      "revert": "d0685f89",
+      "reason": "The CC0 donor main gear already contains paired tires. Duplicating the assembly produced overlapping extra tires in the packaged rear-quarter view.",
+      "image": "after/v964-dual-main-cinematic-hero.png",
+      "image_sha256": "8add4d5a9534a14560863d80d4ccd32741b169dcc90344f7854275570cbfe3c1"
+    },
+    {
+      "commit": "ad8a6ce5",
+      "revert": "0244f2e0",
+      "reason": "Continuous canopy did not materially improve the dotted distant skyline compared with the baseline.",
+      "image": "after/v966-canopy-cinematic-hero.png",
+      "image_sha256": "e3e2bb40a9cfbaf3c6b79ad758121c5a05a46cadc97dd9d929dfb866b6e96455"
+    }
+  ],
+  "baseline": "after/v955-connected-frontage-reference-cinematic-hero.png",
+  "complete": false,
+  "baseline_sha256": "20042cb2963f43de0108c93f4706a30f2e3bbe4c635b29f56dcb0360ccbf32d3"
+}
