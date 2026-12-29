@@ -1,0 +1,155 @@
+{
+	"duration_seconds": 1770,
+	"completed_turnarounds": 2,
+	"total_turnarounds": 2,
+	"failed_turnarounds": 0,
+	"task_reassignments": 1,
+	"collisions": 0,
+	"unresolved_requests": 0,
+	"events": [
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 9,
+			"time_seconds": 20,
+			"aircraft": "AX101",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 1
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 12,
+			"time_seconds": 35,
+			"aircraft": "AX101",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 4
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 14,
+			"time_seconds": 81,
+			"aircraft": "AX101",
+			"vehicle": "FuelTruck-1",
+			"task_id": 2
+		},
+		{
+			"type": "TurnaroundVehicleUnavailable",
+			"sequence": 18,
+			"time_seconds": 90,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-1",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskReassigned",
+			"sequence": 20,
+			"time_seconds": 90,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 28,
+			"time_seconds": 243,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 3
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 46,
+			"time_seconds": 532,
+			"aircraft": "AX101",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 5
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 54,
+			"time_seconds": 652,
+			"aircraft": "AX101",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 6
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 55,
+			"time_seconds": 652,
+			"aircraft": "AX101",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 75,
+			"time_seconds": 692,
+			"aircraft": "AR401",
+			"vehicle": "crew:Deboarding:1",
+			"task_id": 7
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 83,
+			"time_seconds": 707,
+			"aircraft": "AR401",
+			"vehicle": "crew:CabinCleaning:1",
+			"task_id": 10
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 94,
+			"time_seconds": 821,
+			"aircraft": "AR401",
+			"vehicle": "FuelTruck-1",
+			"task_id": 8
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 99,
+			"time_seconds": 923,
+			"aircraft": "AR401",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 9
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 105,
+			"time_seconds": 936,
+			"aircraft": "AX101",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 108,
+			"time_seconds": 1091,
+			"aircraft": "AR401",
+			"vehicle": "BaggageCart-Backup",
+			"task_id": 11
+		},
+		{
+			"type": "TurnaroundTaskCompleted",
+			"sequence": 112,
+			"time_seconds": 1211,
+			"aircraft": "AR401",
+			"vehicle": "crew:PushbackPreparation:1",
+			"task_id": 12
+		},
+		{
+			"type": "TurnaroundReadyForDeparture",
+			"sequence": 113,
+			"time_seconds": 1211,
+			"aircraft": "AR401",
+			"vehicle": "",
+			"task_id": 0
+		},
+		{
+			"type": "AircraftDeparted",
+			"sequence": 144,
+			"time_seconds": 1770,
+			"aircraft": "AR401",
+			"vehicle": "",
+			"task_id": 0
+		}
+	]
+}
