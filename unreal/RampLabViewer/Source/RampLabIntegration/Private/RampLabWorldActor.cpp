@@ -2864,19 +2864,24 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
         CameraDistance = FMath::Clamp(CameraDistance - Controller->GetInputAnalogKeyState(EKeys::MouseWheelAxis) * 5000.0f,
             MinimumCameraDistance, 260000.0f);
     }
-    // A restrained presentation-only orbit adds parallax to the showcase.
-    // Keep the underlying follow angles and all reference presets unchanged.
+    // A single eased camera move gives each presentation shot depth.
+    // Reference cameras and simulator transforms remain unchanged.
     float PresentationYaw = CameraYaw;
     float PresentationPitch = CameraPitch;
+    float PresentationDistance = CameraDistance;
     if (Subsystem != nullptr && Subsystem->IsDemoMode()
+        && !Subsystem->HasManualCameraOverride()
         && (AppliedCameraPreset == TEXT("CEO Hero") || AppliedCameraPreset == TEXT("CEO Establishing")
             || AppliedCameraPreset == TEXT("CEO Apron Panorama"))) {
-        const float CameraPhase = static_cast<float>(GetWorld()->GetTimeSeconds()) * 0.27f;
-        PresentationYaw += 6.0f * FMath::Sin(CameraPhase);
-        PresentationPitch += 1.2f * FMath::Sin(CameraPhase * 0.7f);
+        PresentationShotElapsed = FMath::Min(18.0f, PresentationShotElapsed + DeltaSeconds);
+        const float T = PresentationShotElapsed / 18.0f;
+        const float Ease = T * T * (3.0f - 2.0f * T);
+        PresentationYaw += FMath::Lerp(-5.0f, 5.0f, Ease);
+        PresentationPitch += FMath::Lerp(0.8f, -0.8f, Ease);
+        PresentationDistance *= FMath::Lerp(1.02f, 0.96f, Ease);
     }
     const FRotator Rotation(PresentationPitch, PresentationYaw, 0.0f);
-    const FVector TargetLocation = CameraFocus - Rotation.Vector() * CameraDistance;
+    const FVector TargetLocation = CameraFocus - Rotation.Vector() * PresentationDistance;
     if (bDemoCameraTransitionActive && Subsystem != nullptr && Subsystem->IsDemoMode()) {
         const float BlendDurationSeconds = AppliedCameraPreset == TEXT("Demo Taxi Follow")
             || (AppliedCameraPreset == TEXT("Demo Service Follow") || AppliedCameraPreset == TEXT("Demo Service Context")) ? 0.9f : 2.4f;
@@ -2898,6 +2903,7 @@ void ARampLabWorldActor::UpdateCamera(float DeltaSeconds)
 
 void ARampLabWorldActor::ApplyCameraPreset(const FString& Preset)
 {
+    if (AppliedCameraPreset != Preset) PresentationShotElapsed = 0.0f;
     AppliedCameraPreset = Preset;
     const auto* Subsystem = GetGameInstance()->GetSubsystem<URampLabSimulationSubsystem>();
     const bool bDemoAirport = IsDemoAirport(Subsystem);

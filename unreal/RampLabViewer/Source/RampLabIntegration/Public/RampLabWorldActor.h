@@ -192,6 +192,7 @@ private:
     FRotator DemoCameraTransitionStartRotation{FRotator::ZeroRotator};
     float DemoCameraTransitionElapsed{0.0f};
     bool bDemoCameraTransitionActive{false};
+    float PresentationShotElapsed{0.0f};
     FRampLabAirportPlacement Placement;
     FVector CameraFocus{FVector::ZeroVector};
     float CameraDistance{62000.0f};
