@@ -3146,12 +3146,12 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                     auto* PierCaps = CylinderBatch(TEXT("DemoAirsidePierCaps"), LinkRoof);
                     for (const double LoungeX : {-100.0, 100.0, 300.0}) {
                         const double PierX = LoungeX - 24.0;
-                        AddLink(PierX, 342.0, 44.0, false);
-                        FVector DrumPosition = ToLocal({PierX, 320.0}, 820.0);
+                        AddLink(PierX, 353.5, 21.0, false);
+                        FVector DrumPosition = ToLocal({PierX, 343.0}, 820.0);
                         DrumPosition.Z += OperationalLayerOffsetCm;
                         PierDrums->AddInstance(FTransform(FRotator::ZeroRotator, DrumPosition,
                             FVector(5.4, 5.4, 3.7)));
-                        FVector CapPosition = ToLocal({PierX, 320.0}, 1020.0);
+                        FVector CapPosition = ToLocal({PierX, 343.0}, 1020.0);
                         CapPosition.Z += OperationalLayerOffsetCm;
                         PierCaps->AddInstance(FTransform(FRotator::ZeroRotator, CapPosition,
                             FVector(5.8, 5.8, 0.28)));
@@ -3159,7 +3159,7 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                             const double Angle = Rib * UE_TWO_PI / 12.0;
                             AddBox(TEXT("DemoAirsidePierMullion"),
                                 ToLocal({PierX + 2.7 * FMath::Cos(Angle),
-                                    320.0 + 2.7 * FMath::Sin(Angle)}, 820.0),
+                                    343.0 + 2.7 * FMath::Sin(Angle)}, 820.0),
                                 FVector(0.16, 0.16, 3.8), 0.0f, LinkSteel);
                         }
                     }
@@ -3176,8 +3176,8 @@ void ARampLabAirportEnvironment::BuildOperationalContext()
                         const double AircraftLength = Bounds.GetSize().X / 100.0;
                         const double AircraftHeight = Bounds.GetSize().Z / 100.0;
                         const double AircraftX = LoungeX + 22.0;
-                        // The display mesh faces along X. Centre the cabin on
-                        // the apron pad independently of the mesh pivot.
+                        // The display mesh faces along X with its nose
+                        // toward the boarding tunnel at yaw 180.
                         const double DoorX = AircraftX - AircraftLength * 0.32;
                         const double DoorY = 343.0;
                         const double StartX = PierX + 2.0;
