@@ -1,0 +1,22 @@
+{
+  "configuration": "Shipping",
+  "binary_sha256": "64411b59249507e5d09d1ea7535a6a3073ec50d7dadf36a66a89a9cc0adec6ea",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "scenario": "scenarios\\internship_live_demo.yaml",
+  "captures": [
+    {
+      "phase": "disruption",
+      "image": "evidence\\goal53\\after\\v985-recovery-monitor-disruption.png",
+      "image_sha256": "c28b8c2976ce7cec66b8e457acd720aa9d5d923f2349dce84ac0161ddf72310a",
+      "log": null,
+      "log_sha256": null
+    },
+    {
+      "phase": "ready",
+      "image": "evidence\\goal53\\after\\v985-recovery-monitor-ready.png",
+      "image_sha256": "097eab01cb3412f7899de2c579f4928ccdbc2ae87a963f3d3f0776afe87743cb",
+      "log": null,
+      "log_sha256": null
+    }
+  ]
+}

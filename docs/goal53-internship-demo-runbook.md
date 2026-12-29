@@ -56,6 +56,23 @@ zero collisions and zero unresolved requests. The viewer was closed after
 the rehearsal. Interactive camera control and subjective audio sign-off
 remain unverified.
 
+## Recovery monitor
+
+The launcher prefers the local v984 Shipping overlay when present. The
+[disruption](../evidence/goal53/after/v985-recovery-monitor-disruption.png)
+and [readiness](../evidence/goal53/after/v985-recovery-monitor-ready.png)
+captures show the revised event monitor in the packaged viewer. The monitor
+reports the outage, backup assignment and readiness from simulator events.
+The [capture receipt](../evidence/goal53/runtime/v985-recovery-monitor-index.json)
+records the binary and scenario hashes. The v951 package remains a fallback
+when the overlay is unavailable.
+
+The live launcher enables the baggage-detail camera by default. The
+[detail capture](../evidence/goal53/after/v987-baggage-detail-disruption.png)
+shows the assigned train and recovery monitor. Use `-BaggageDetail:$false`
+to return to the wider baggage framing. The detail view can be dark when
+the train passes through the baggage court's shade.
+
 ## Latest live rehearsal
 
 The [v961 first frame](../evidence/goal53/after/v961-live-first-frame.png)

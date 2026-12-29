@@ -25,6 +25,8 @@ def main() -> None:
     parser.add_argument('--scenario', type=Path, default=ROOT / 'scenarios/internship_live_demo.yaml')
     parser.add_argument('--label', required=True)
     parser.add_argument('--shipping', action='store_true', help='Shipping builds may omit runtime log messages')
+    parser.add_argument('--camera-preset', default='CEO_Hero', choices=('CEO_Hero', 'Demo_Baggage_Follow', 'Demo_Service_Follow'))
+    parser.add_argument('--baggage-detail', action='store_true')
     args = parser.parse_args()
     binary, scenario = args.binary.resolve(), args.scenario.resolve()
     if not binary.is_file() or not scenario.is_file() or not args.label.replace('-', '').isalnum():
@@ -40,9 +42,11 @@ def main() -> None:
         command = [str(binary), '-windowed', '-ForceRes', '-ResX=1920', '-ResY=1200', '-NoSplash',
                    '-RampLabDemoAirport', '-RampLabDemo', f'-RampLabScenarioFile={scenario}',
                    '-RampLabPlaybackSpeed=10', '-RampLabPresenterHUD', '-RampLabHideControlPanel',
-                   '-RampLabCameraPreset=CEO_Hero', '-RampLabFixedCamera', f'-RampLabScreenshot={image}',
+                   f'-RampLabCameraPreset={args.camera_preset}', '-RampLabFixedCamera', f'-RampLabScreenshot={image}',
                    f'-RampLabScreenshotDelaySeconds={delay}', '-RampLabScreenshotSettleSeconds=1.5',
                    f'-abslog={log}', '-nosound']
+        if args.baggage_detail:
+            command.append('-RampLabBaggageDetailCamera')
         process = subprocess.Popen(command, cwd=binary.parent)
         try:
             deadline = time.monotonic() + delay + 150
@@ -67,7 +71,7 @@ def main() -> None:
         raise FileExistsError(index)
     index.write_text(json.dumps({'configuration': 'Shipping' if args.shipping else 'Development',
                                  'binary_sha256': sha256(binary), 'scenario_sha256': sha256(scenario),
-                                 'scenario': str(scenario.relative_to(ROOT)), 'captures': results}, indent=2) + '\n',
+                                 'scenario': str(scenario.relative_to(ROOT)), 'camera_preset': args.camera_preset, 'baggage_detail': args.baggage_detail, 'captures': results}, indent=2) + '\n',
                      encoding='utf-8')
     print(index)
 

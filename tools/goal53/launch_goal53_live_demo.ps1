@@ -7,7 +7,7 @@ param(
     [ValidateRange(15, 300)]
     [int]$StartupTimeoutSeconds = 180,
     [switch]$Windowed,
-    [switch]$BaggageDetail,
+    [switch]$BaggageDetail = $true,
     [switch]$Daylight,
     [switch]$ResolveOnly
 )
@@ -18,6 +18,7 @@ Push-Location $repositoryRoot
 try {
     if (-not $Executable) {
         $candidates = @(
+            '.\artifacts\goal53-recovery-hud-v984\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-frontage-v951\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-swept-tail-v948\Windows\RampLabViewer.exe',
             '.\artifacts\goal53-live-demo-package\Windows\RampLabViewer.exe',

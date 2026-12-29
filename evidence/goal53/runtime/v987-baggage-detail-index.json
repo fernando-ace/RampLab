@@ -1,0 +1,24 @@
+{
+  "configuration": "Shipping",
+  "binary_sha256": "64411b59249507e5d09d1ea7535a6a3073ec50d7dadf36a66a89a9cc0adec6ea",
+  "scenario_sha256": "88bf1550998026084acdbf60ce2683bd5da0eee8d659d9f5b14eb953770e6e08",
+  "scenario": "scenarios\\internship_live_demo.yaml",
+  "camera_preset": "Demo_Baggage_Follow",
+  "baggage_detail": true,
+  "captures": [
+    {
+      "phase": "disruption",
+      "image": "evidence\\goal53\\after\\v987-baggage-detail-disruption.png",
+      "image_sha256": "f0c06c4ae1e7915086c58c806f21bda8a98bf5d8b16e6a4d327a27ebc761da48",
+      "log": null,
+      "log_sha256": null
+    },
+    {
+      "phase": "ready",
+      "image": "evidence\\goal53\\after\\v987-baggage-detail-ready.png",
+      "image_sha256": "4a950d9b05443e32fa51cacf779af69b37f7e9ebcc40012eec37dbfa67c4fff7",
+      "log": null,
+      "log_sha256": null
+    }
+  ]
+}
