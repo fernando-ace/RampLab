@@ -743,23 +743,23 @@ void URampLabSimulationSubsystem::AttachPresenterHud()
     TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox)
         + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 3)
         [ SNew(STextBlock).Text(FText::FromString(TEXT("RAMPLAB  /  RECOVERY MONITOR")))
-          .Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
+          .Font(FCoreStyle::GetDefaultFontStyle("Bold", 18))
           .ColorAndOpacity(FLinearColor(0.34f, 0.77f, 0.88f)) ];
-    Rows->AddSlot().AutoHeight().Padding(0, 0, 0, 7)
+    Rows->AddSlot().AutoHeight().Padding(0, 0, 0, 10)
     [ SNew(STextBlock).Text(FText::FromString(TEXT("C++23 simulator  /  live event stream")))
-      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14))
       .ColorAndOpacity(FLinearColor(0.68f, 0.74f, 0.78f)) ];
     Rows->AddSlot().AutoHeight()
     [ SNew(STextBlock)
       .Visibility_Lambda([this]() { return PresenterMilestones.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
       .Text(FText::FromString(TEXT("Awaiting a reported disruption")))
-      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+      .Font(FCoreStyle::GetDefaultFontStyle("Regular", 17))
       .ColorAndOpacity(FLinearColor(0.72f, 0.77f, 0.80f)) ];
     for (int32 Index = 0; Index < UE_ARRAY_COUNT(StageNames); ++Index) {
         TSharedRef<SVerticalBox> Stage = SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()
             [ SNew(STextBlock).Text(FText::FromString(StageNames[Index]))
-              .Font(FCoreStyle::GetDefaultFontStyle("Bold", 11))
+              .Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
               .ColorAndOpacity_Lambda([this, Index]() {
                   return FSlateColor(PresenterMilestones.IsValidIndex(Index)
                       ? FLinearColor(0.34f, 0.77f, 0.88f) : FLinearColor(0.38f, 0.43f, 0.46f));
@@ -770,12 +770,12 @@ void URampLabSimulationSubsystem::AttachPresenterHud()
               return FText::FromString(PresenterMilestones.IsValidIndex(Index)
                   ? PresenterMilestones[Index] : FString(TEXT("Awaiting simulator event")));
           })
-          .Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+          .Font(FCoreStyle::GetDefaultFontStyle("Regular", 17))
           .ColorAndOpacity_Lambda([this, Index]() {
               return FSlateColor(PresenterMilestones.IsValidIndex(Index)
                   ? FLinearColor::White : FLinearColor(0.50f, 0.55f, 0.58f));
           }) ];
-        Rows->AddSlot().AutoHeight().Padding(0, 5, 0, 1)
+        Rows->AddSlot().AutoHeight().Padding(0, 8, 0, 2)
         [ SNew(SBox)
           .Visibility_Lambda([this]() {
               return PresenterMilestones.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible;
@@ -787,7 +787,7 @@ void URampLabSimulationSubsystem::AttachPresenterHud()
         [ SNew(SBorder)
           .BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
           .BorderBackgroundColor(FLinearColor(0.012f, 0.025f, 0.034f, 0.93f))
-          .Padding(FMargin(18, 12))
+          .Padding(FMargin(20, 15))
           [ Rows ] ];
     GEngine->GameViewport->AddViewportWidgetContent(PresenterHud.ToSharedRef(), 110);
 }
