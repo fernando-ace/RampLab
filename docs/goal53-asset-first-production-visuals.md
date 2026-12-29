@@ -105,6 +105,24 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v962–v967 presentation review
+
+The [v967 film](../evidence/goal53/ramplab-internship-v967-review.mp4)
+is a 75-second review draft from the v951 Shipping recordings. The
+[edit receipt](../evidence/goal53/ramplab-internship-v967-review.json)
+records shot choices and local narration. The
+[contact sheet](../evidence/goal53/v967-presentation-review-contact.jpg)
+shows the revised chapter framing and simulator-event recap. The
+[technical audit](../evidence/goal53/runtime/v967-film-technical-audit.json)
+records -17.93 LUFS, -2.63 dBTP and no black intervals of 0.3 seconds
+or longer. Subjective listening remains unverified.
+
+The [rejected trials](../evidence/goal53/runtime/v962-v966-rejected-trials.json)
+document an attempted main-wheel duplication and a distant canopy layer.
+The donor already had paired main wheels, and the duplicate overlapped.
+The canopy produced no meaningful improvement in the packaged horizon.
+Both source changes were reverted. The three portfolio-view gate remains open.
+
 ### v955–v961 current presentation review
 
 The [v955 full Shipping suite](../evidence/goal53/runtime/v955-connected-frontage-reference-index.json)

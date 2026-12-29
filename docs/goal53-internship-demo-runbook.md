@@ -1,6 +1,26 @@
 # Goal 53 internship demonstration runbook
 
-## Current film
+## Latest presentation review
+
+The [v967 film](../evidence/goal53/ramplab-internship-v967-review.mp4)
+runs 75 seconds. Its [edit receipt](../evidence/goal53/ramplab-internship-v967-review.json)
+identifies the packaged source footage and local narration. The
+[contact sheet](../evidence/goal53/v967-presentation-review-contact.jpg)
+shows the revised chapter titles and timestamped recovery recap.
+The [technical audit](../evidence/goal53/runtime/v967-film-technical-audit.json)
+measures -17.93 LUFS and -2.63 dBTP with no black intervals of 0.3 seconds
+or longer. Listening sign-off remains unverified. The film combines
+separate deterministic Shipping runs, and the equipment yard is static.
+
+Rebuild with the local v953 source shots referenced by the v954 provenance
+manifest. These source recordings must be present locally and match their
+recorded hashes. The build uses Windows speech synthesis and local FFmpeg.
+
+```powershell
+python tools/goal53/build_goal53_internship_presentation.py --output artifacts/NEW-presentation.mp4
+```
+
+## Earlier v954 film
 
 The [v954 current demonstration draft](../evidence/goal53/ramplab-internship-v954-current.mp4)
 runs 75.08 seconds. The [shot and edit provenance](../evidence/goal53/runtime/v954-film-provenance.json)
