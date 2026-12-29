@@ -105,6 +105,16 @@ demonstration, film, README and live workflow genuinely meet the criteria.
 Passing automated tests, builds, editor screenshots or offline renders alone
 cannot establish readiness. Preserve failed and historical evidence.
 
+### v971–v975 apron trials
+
+The [packaged apron comparison](../evidence/goal53/runtime/v971-v975-apron-assessment.json)
+records two rejected studies. Flush edge drainage was imperceptible at the
+presentation distances. Multiscale weathering increased pixel variation
+slightly and left the broad apron composition unchanged. Both source
+changes were reverted. The first drainage launch crashed in D3D12 shader
+initialization and the same build completed on retry. The spot checks
+covered four views each and do not establish the full performance gate.
+
 ### v962–v967 presentation review
 
 The [v967 film](../evidence/goal53/ramplab-internship-v967-review.mp4)

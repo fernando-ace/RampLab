@@ -1,0 +1,40 @@
+{
+  "trials": [
+    {
+      "label": "v973-drain",
+      "source_commit": "7f730301",
+      "revert_commit": "25526201",
+      "index": "runtime\\v973-drain-index.json",
+      "index_sha256": "f6b9de92807e66f9a4ba63c413bfd1971fb7d8e2f10c667d332ec9d7aa59fe3d",
+      "image": "after/v973-drain-apron-operation.png",
+      "image_sha256": "49c8fd10f050413dad4d84afe9f909dddb53929de4d08b6538d33ef2ae23d5b3",
+      "decision": "rejected",
+      "reason": "The edge grates are too small to read in the packaged overview and service views. No material improvement to the broad apron was visible. The first launch crashed in D3D12 initialization; the retry completed.",
+      "sample_fps_range": [
+        66.186,
+        82.011
+      ],
+      "frames_over_500ms": 0,
+      "full_suite": false
+    },
+    {
+      "label": "v975-weather",
+      "source_commit": "2b070b12",
+      "revert_commit": "f6da46cc",
+      "index": "runtime\\v975-weather-index.json",
+      "index_sha256": "7622ca814b0173bc20e7f8c7ddefbf66708d9c0d6993b81f87fae7b17eaefdab",
+      "image": "after/v975-weather-apron-operation.png",
+      "image_sha256": "0037fc3e6f1598bdcbcc72a146effa22e483789d356df69cdb6e238b7a2ba83f",
+      "decision": "rejected",
+      "reason": "Multiscale weathering increased foreground pixel variation slightly, with no meaningful improvement to airport-wide composition. The original material was restored.",
+      "sample_fps_range": [
+        63.952,
+        82.144
+      ],
+      "frames_over_500ms": 0,
+      "full_suite": false
+    }
+  ],
+  "baseline": "v955-connected-frontage-reference",
+  "spend_usd": 0
+}
